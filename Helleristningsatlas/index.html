@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Helleristningsatlas</title>
 <style>
 /* VOICE: quiet field atlas, the carvings speak.
@@ -63,6 +63,25 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 canvas.glyphs{pointer-events:none}
 @media(max-width:600px){.chip{height:34px;padding:0 10px 0 6px;font-size:13px}.chip .lbl{display:none}.card{grid-template-columns:96px minmax(0,1fr)}.fig{width:96px;height:96px}.fig svg{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none}}
+
+/* Full-screen, safe-area aware atlas shell. Keep both cameras mounted. */
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0}
+#map{touch-action:none}
+.panel,.card{max-width:calc(100% - max(20px,env(safe-area-inset-left) + env(safe-area-inset-right)))}
+.chip,.ib{min-height:44px;touch-action:manipulation}
+.ib{min-width:44px}
+.rng{height:48px;touch-action:none}
+.rng canvas{height:25px}
+.rng input{height:28px}
+.rng input::-webkit-slider-thumb{width:28px;height:28px}
+.rng input::-moz-range-thumb{width:26px;height:26px}
+.x{width:44px;height:44px}
+#formsFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2000;opacity:0;visibility:hidden;pointer-events:none;background:var(--sea);transition:opacity .18s ease,visibility 0s linear .18s}
+body.forms #formsFrame{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease}
+body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
+@media(max-width:600px){.panel{padding:7px 9px 9px}.chips{gap:4px}.chip{height:44px;padding:0 9px 0 5px;font-size:12px}.chip svg{width:18px;height:18px}.ib{width:44px;height:44px}.card{max-height:calc(100dvh - var(--ph,140px) - 65px);overflow:auto}.row .ib{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#formsFrame{transition:none!important}}
 </style></head><body>
 <div id="map" role="application" aria-label="Kart over teikna helleristningar, kvar figur på staden han er hogd"></div>
 <div class="panel glass" id="panel">
@@ -76,12 +95,13 @@ canvas.glyphs{pointer-events:none}
   </div>
 </div>
 <div class="card glass" id="card" hidden aria-live="polite"></div>
+<iframe id="formsFrame" title="Formutforskingsatlas" aria-hidden="true" inert></iframe>
 <div class="boot glass" id="boot" role="status">Lastar teikningane …</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-const FAM = [['Scene / fragment','--f0'],['Menneske','--f1'],['Båt','--f2'],['Dyr','--f3'],['Symbol','--f4']];
+const FAM = [['Uavklart / fragment','--f0'],['Menneske','--f1'],['Båt','--f2'],['Dyr','--f3'],['Symbol','--f4']];
 const ORDER = [3,1,2,4,0];
 const CONFL = ['', 'låg', 'middels', 'høg'];
 const PER = ['Fangstristning, steinalder','Jordbruksristning, bronsealder','Blanda periodar','Udatert'];
@@ -92,14 +112,34 @@ const yr = y => y < 0 ? nf.format(-y) + ' f.Kr.' : y === 0 ? 'Kr.f.' : nf.format
 const span = (a, b) => a < 0 && b < 0 ? `${nf.format(-a)}–${nf.format(-b)} f.Kr.` : `${yr(a)}–${yr(b)}`;
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-const S = {F:null, paths:[], groups:[], fam:store.get('ha.fam',[1,1,1,1,1]).map(Boolean), a:-9000, b:0, hit:null, sel:null};
+const session = {get(k,d){try{return JSON.parse(sessionStorage.getItem(k))??d}catch{return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const SHARED='ha.shared.v2', MAPCAM='ha.map.camera.v2', MODE='ha.mode.v2';
+const initial=session.get(SHARED,{fam:store.get('ha.fam',[0,1,1,1,1]),a:-9000,b:0});
+const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true,true,true];
+const S = {F:null, paths:[], groups:[], fam:validFam(initial.fam), a:Number.isFinite(initial.a)?initial.a:-9000, b:Number.isFinite(initial.b)?initial.b:0, hit:null, sel:null};
+const shared=()=>({fam:S.fam.slice(),a:S.a,b:S.b});
+const frame=$('formsFrame');let frameReady=false,frameStarted=false,wanted=session.get(MODE,'map')==='forms'?'forms':'map';
+function sendState(){session.set(SHARED,shared());if(frameReady)frame.contentWindow.postMessage({type:'ha:state',state:shared()},location.origin)}
+function loadForms(){if(!frameStarted){frameStarted=true;frame.src='view/?embed=1'}}
+function switchMode(mode){wanted=mode==='forms'?'forms':'map';session.set(MODE,wanted);
+ if(wanted==='forms'){loadForms();sendState()}
+ const show=wanted==='forms'&&frameReady;
+ document.body.classList.toggle('forms',show);frame.inert=!show;frame.setAttribute('aria-hidden',String(!show));
+ if(show){frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);frame.focus()}
+ else if(wanted==='map'){map.invalidateSize({pan:false,animate:false});layer.requestDraw();$('gridMode')?.focus({preventScroll:true})}
+}
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data)return;
+ if(e.data.type==='ha:ready'){frameReady=true;sendState();if(wanted==='forms')switchMode('forms')}
+ if(e.data.type==='ha:mode'&&e.data.mode==='map')switchMode('map');
+ if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state;S.fam=validFam(v.fam);if(Number.isFinite(v.a)&&Number.isFinite(v.b)){S.a=Math.max(-9000,Math.min(0,v.a));S.b=Math.max(S.a,Math.min(0,v.b))} A.value=S.a;B.value=S.b;$('span').textContent=span(S.a,S.b);store.set('ha.fam',S.fam.map(Number));session.set(SHARED,shared());renderChips();hist();refresh()}
+});
 let C = {};
 const probe = document.createElement('i'); probe.hidden = true; document.body.appendChild(probe);
 const tokens = () => { const g = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
   C = {land:g('--land'), near:g('--near'), coast:g('--coast'), fam:FAM.map(f => g(f[1])), ink2:g('--ink2'), ink:g('--ink')}; };
 tokens();
 
-const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:3.5, maxZoom:15, zoomSnap:.25, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, maxBounds:[[50,-12],[74,44]], maxBoundsViscosity:.9});
+const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:3.5, maxZoom:19, zoomSnap:0, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, zoomAnimation:false, maxBounds:[[50,-12],[74,44]], maxBoundsViscosity:.9});
 map.createPane('land').style.zIndex = 250;
 const styleLand = f => ({pane:'land', color:C.coast, weight:f.properties.n ? .7 : .45, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
 let land = null;
@@ -109,11 +149,13 @@ const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && 
 const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
 
 const Glyphs = L.Layer.extend({
-  onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c); m.on('moveend zoomend resize viewreset', this.draw, this); this.draw(); },
+  onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs'); m.getPanes().overlayPane.appendChild(this._c); m.on('move zoom moveend zoomend resize viewreset', this.requestDraw, this); this.draw(); },
+  onRemove(m){ m.off('move zoom moveend zoomend resize viewreset',this.requestDraw,this);cancelAnimationFrame(this._raf||0);this._c.remove(); },
+  requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()});},
   draw(){
     if (!S.F) return;
     const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), step = g * .8, sc = g / 100;
-    c.width = Math.round(sz.x * dpr); c.height = Math.round(sz.y * dpr); c.style.width = sz.x + 'px'; c.style.height = sz.y + 'px';
+    const cw=Math.round(sz.x*dpr),ch=Math.round(sz.y*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
     const hx = [], hy = [], hi = [], rows = S.F.rows;
@@ -138,7 +180,7 @@ const Glyphs = L.Layer.extend({
 const layer = new Glyphs();
 
 function pick(cp){
-  const h = S.hit; if (!h) return -1; let best = -1, bd = Math.max(14, h.g * .6) ** 2;
+  const h = S.hit; if (!h) return -1; let best = -1, bd = Math.max(22, h.g * .6) ** 2;
   for (let k = 0; k < h.x.length; k++) { const d = (h.x[k]-cp.x)**2 + (h.y[k]-cp.y)**2; if (d < bd) { bd = d; best = h.i[k]; } }
   return best;
 }
@@ -149,8 +191,8 @@ if (!matchMedia('(pointer:coarse)').matches) { let q = false;
 const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
 function openCard(i){
-  const F = S.F, r = F.rows[i];
-  S.sel = i;
+  if(!visible(i))return;const F = S.F, r = F.rows[i];
+  S.sel = i; const group=S.groups[S.gof[i]]?.ix.filter(visible)||[i],pos=group.indexOf(i);
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
     <div class="meta">
@@ -159,13 +201,13 @@ function openCard(i){
       <p>${esc((r[4] || 'Utan namn').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
       <p>${esc(F.archives[r[8]])} · ${esc(MEDIA[F.media_types[r[15]]] || '')}</p>
       ${r[18] === 1 ? `<p>Motiv klassifisert visuelt av KI, ${esc(CONFL[r[19]])} sikkerheit</p>` : ''}
-      <div class="row">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Opne kjelda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>` : ''}</div></div>
+      <div class="row">${group.length>1?`<button class="ib" data-step="-1" aria-label="Førre motiv">‹</button><span>${pos+1} av ${group.length}</span><button class="ib" data-step="1" aria-label="Neste motiv">›</button>`:""}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Opne kjelda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>` : ''}</div></div>
     <button class="ib x" data-x aria-label="Lukk">✕</button>`;
   card.hidden = false; layer.draw();
 }
 function closeCard(){ card.hidden = true; S.sel = null; layer.draw(); }
 card.addEventListener('click', e => {
-  if (e.target.closest('[data-x]')) return closeCard();
+  if (e.target.closest('[data-x]')) return closeCard(); const b=e.target.closest('[data-step]');if(b&&S.sel!=null){const g=S.groups[S.gof[S.sel]]?.ix.filter(visible)||[];if(g.length)openCard(g[(g.indexOf(S.sel)+Number(b.dataset.step)+g.length)%g.length])}
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
@@ -173,18 +215,24 @@ const chips = $('chips');
 function renderChips(){
   const cnt = [0,0,0,0,0]; if (S.F) S.F.rows.forEach((r, i) => { if (drawn(i) && r[14] >= S.a && r[13] <= S.b) cnt[r[6]]++; });
   chips.innerHTML = ORDER.map(f => `<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}"><svg viewBox="-4 -4 108 108">${S.icon?.[f] ? `<path fill="var(${FAM[f][1]})" fill-rule="evenodd" d="${esc(S.icon[f])}"/>` : `<circle cx="50" cy="50" r="40" fill="var(${FAM[f][1]})"/>`}</svg><span class="lbl">${esc(FAM[f][0].toLocaleLowerCase('nn-NO'))}</span><small>${nf.format(cnt[f])}</small></button>`).join('')
-    + `<span class="grow"></span><a class="ib" href="view/" aria-label="formutforskingsatlas" title="formutforskingsatlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></a><button class="ib" type="button" id="fit" aria-label="Vis heile kartet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
+    + `<span class="grow"></span><a class="ib" id="gridMode" href="view/" aria-label="formutforskingsatlas" title="formutforskingsatlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></a><button class="ib" type="button" id="fit" aria-label="Vis heile kartet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
 }
 chips.addEventListener('click', e => {
-  if (e.target.closest('#fit')) return fit();
+  if (e.target.closest('#gridMode')){e.preventDefault();return switchMode('forms')} if (e.target.closest('#fit')) return fit();
   const b = e.target.closest('[data-f]'); if (!b) return; const f = +b.dataset.f;
-  S.fam[f] = !S.fam[f]; store.set('ha.fam', S.fam.map(Number)); renderChips(); hist(); refresh();
+  S.fam[f] = !S.fam[f]; store.set('ha.fam', S.fam.map(Number)); sendState(); renderChips(); hist(); refresh();
 });
 
 const A = $('a'), B = $('b');
-function onRange(){ let a = +A.value, b = +B.value; if (a > b) [a, b] = [b, a]; S.a = a; S.b = b;
-  $('span').textContent = span(a, b); renderChips(); hist(); refresh(); }
-A.addEventListener('input', onRange); B.addEventListener('input', onRange);
+function onRange(e){ let a=+A.value,b=+B.value;if(a>b){if(e?.target===A){a=b;A.value=a}else{b=a;B.value=b}} S.a=a;S.b=b;
+ $('span').textContent=span(a,b);sendState();renderChips();hist();refresh()}
+A.value=S.a;B.value=S.b;$('span').textContent=span(S.a,S.b);
+A.addEventListener('input',onRange);B.addEventListener('input',onRange);
+const track=A.parentElement;let rangeDrag=null;
+function trackYear(e){const r=track.getBoundingClientRect();return Math.max(-9000,Math.min(0,Math.round((-9000+(e.clientX-r.left)/r.width*9000)/100)*100))}
+track.addEventListener('pointerdown',e=>{if(e.target===A||e.target===B)return;const v=trackYear(e);rangeDrag=Math.abs(v-S.a)<=Math.abs(v-S.b)?A:B;rangeDrag.value=v;onRange({target:rangeDrag});track.setPointerCapture(e.pointerId)});
+track.addEventListener('pointermove',e=>{if(rangeDrag){rangeDrag.value=trackYear(e);onRange({target:rangeDrag})}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(event,()=>{rangeDrag=null});
 function hist(){
   const cv = $('hist'), w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1; if (!w || !S.F) return;
   cv.width = w * dpr; cv.height = h * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
@@ -201,13 +249,19 @@ let rq = false; const refresh = () => { if (rq) return; rq = true; requestAnimat
 
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const fit = (anim = true) => map.fitBounds([[54.6, 4.6],[71.2, 31.2]], {paddingTopLeft:[10,10], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
-const restyle = () => { tokens(); if (land) land.setStyle(styleLand); hist(); layer.draw(); };
+const restyle = () => { if(frameReady)frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);tokens(); if (land) land.setStyle(styleLand); hist(); layer.draw(); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
 new MutationObserver(restyle).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-renderChips(); fit(false);
+renderChips();const savedCamera=session.get(MAPCAM,null);
+if(savedCamera&&Array.isArray(savedCamera.center)&&savedCamera.center.length===2&&savedCamera.center.every(Number.isFinite)&&Number.isFinite(savedCamera.zoom))map.setView(savedCamera.center,savedCamera.zoom,{animate:false});else fit(false);
+function saveMap(){const c=map.getCenter();session.set(MAPCAM,{center:[c.lat,c.lng],zoom:map.getZoom()})}
+map.on('moveend zoomend',saveMap);addEventListener('pagehide',saveMap);saveMap();
+const mapResize=()=>map.invalidateSize({pan:false,animate:false});addEventListener('resize',mapResize);window.visualViewport?.addEventListener('resize',mapResize);
+if(wanted==='forms')loadForms();
 
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); });
-Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.json')]).then(([outline, F, excluded]) => {
+Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.json'),get('review-figures.json')]).then(([outline, F, excluded, review]) => {
+  for(const r of F.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=F.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
   S.excluded = new Set(Object.keys(excluded));
   const ru = outline.features.find(f => f.properties.c === 'RU');
   if (ru) ru.geometry.coordinates = ru.geometry.coordinates.filter(p => !(p[0].length === 5 && p[0].every(([x,y]) => y > 70.9 && y < 71.4 && (x === 1.5 || x === 33.5))));
@@ -223,9 +277,9 @@ Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.jso
   for (let p = 0; p < 8; p++) get(`thumbs-${p}.json`).then(list => {
     list.forEach((d, k) => { const i = p * 1000 + k; if (d) { F.thumbs[i] = d; try { S.paths[i] = new Path2D(d); } catch {} } });
     if (!S.icon) S.icon = {};
-    for (const f of ORDER) if (!S.icon[f]) { const i = list.findIndex((d, k) => d && F.rows[p * 1000 + k][6] === f && d.length > 400); if (i >= 0) S.icon[f] = list[i]; }
+    for (const f of ORDER) if (!S.icon[f]) { const i = list.findIndex((d, k) => d && drawn(p*1000+k) && F.rows[p * 1000 + k][6] === f && d.length > 400); if (i >= 0) S.icon[f] = list[i]; }
     renderChips(); hist(); refresh();
-    if (--left === 0) $('boot').hidden = true; else $('boot').textContent = `Lastar teikningane … ${8 - left}/8`;
+    if (--left === 0) { $('boot').hidden = true; if('requestIdleCallback' in window)requestIdleCallback(loadForms,{timeout:2000});else setTimeout(loadForms,400) } else $('boot').textContent = `Lastar teikningane … ${8 - left}/8`;
   }).catch(err => { console.error(err); $('boot').textContent = 'Nokre teikningar kunne ikkje lastast'; });
 }).catch(err => { console.error(err); $('boot').textContent = 'Kartdata kunne ikkje lastast'; });
 }
