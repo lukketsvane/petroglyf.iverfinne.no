@@ -57,6 +57,12 @@ await ev(f+".document.querySelector('.maplink').click()");await until("!document
 await ev("document.querySelector('#a').value=-4000;document.querySelector('#a').dispatchEvent(new Event('input'))");
 await ev("document.querySelector('#gridMode').click()");await until("document.body.classList.contains('forms')");await sleep(200);
 assert.equal(await ev(f+".document.querySelector('#dateFilter').hidden"),false);
+for(const width of [320,375,390,430,768]){
+ await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:3,mobile:true});await sleep(180);
+ const bar=await ev("(()=>{const el="+f+".document.querySelector('#filters'),r=el.getBoundingClientRect(),buttons=[...el.children].map(b=>b.getBoundingClientRect());return {count:buttons.length,wrap:buttons.some(b=>Math.abs(b.top-buttons[0].top)>1),overflow:el.scrollWidth-el.clientWidth,clipped:buttons.some(b=>b.left<r.left-1||b.right>r.right+1)}})()");
+ console.log('filter row',width,bar);
+ assert.equal(bar.count,5);assert.equal(bar.wrap,false);assert(bar.overflow<=1,'filter overflow at '+width);assert.equal(bar.clipped,false);
+}
 assert.equal(errors.length,0,JSON.stringify(errors));
 console.log('PASS: mobile viewport, both pinch gestures, mode swap, camera retention, family filter, palette, time filter');
 }catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();server.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}

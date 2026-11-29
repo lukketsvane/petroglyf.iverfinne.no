@@ -40,6 +40,20 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 .family{color:var(--family-ink);font-weight:600}
 .family[aria-pressed=false]{opacity:.46}
 .family small{font-weight:400}
+/* One single row of motif filters on every screen width. */
+#filters{display:flex;flex-wrap:nowrap;gap:3px;justify-content:center;min-width:0;overflow-x:auto;scrollbar-width:none}
+#filters::-webkit-scrollbar{display:none}
+#filters .family{flex:0 0 auto;white-space:nowrap;min-width:0}
+#filters .short,#filters .compact{display:none}
+@media(max-width:600px){
+ .panel{width:calc(100% - 20px)}
+ #filters{justify-content:space-between;gap:2px}
+ #filters .family{flex:1 1 auto;padding:0 5px;font-size:10px;min-height:44px}
+ #filters .full,#filters .exact{display:none}
+ #filters .short,#filters .compact{display:inline}
+ #filters .family small{font-size:9px;margin-left:2px}
+}
+@media(max-width:350px){#filters .family{padding:0 3px;font-size:9px}#filters .family small{font-size:8px}}
 </style></head><body>
 <canvas id="grid" aria-label="panorerbart atlas over helleristningsformer"></canvas>
 <div id="status" role="status">lastar former …</div>
@@ -58,6 +72,7 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 'use strict';
 const $=id=>document.getElementById(id),cv=$('grid'),ctx=cv.getContext('2d'),nf=new Intl.NumberFormat('nn-NO');
 const FAM=['uavklart / fragment','menneske','båt','dyr','symbol'],ORDER=[3,1,2,4,0];
+const SHORT=['fragment','menneske','båt','dyr','symbol'];const compact=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+'k':nf.format(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dim={
 ratio:['breidd / høgd',a=>a.m[0]],
@@ -97,7 +112,7 @@ function anchor(){if(!items.length)return null;const c=center(),u=(c.x-cam.x)/ca
 function filters(){
  const counts=[0,0,0,0,0];for(const a of all)if(inTime(a))counts[a.r[6]]++;
  const limited=from!==-9000||to!==0;$('dateFilter').hidden=!limited;$('dateFilter').textContent=limited?nf.format(Math.abs(from))+'–'+nf.format(Math.abs(to))+' f.Kr. ×':'';
- $('filters').innerHTML=ORDER.map(f=>'<button type="button" class="family" data-f="'+f+'" style="--family-ink:var(--f'+f+')" aria-pressed="'+active[f]+'">'+FAM[f]+'<small>'+nf.format(counts[f])+'</small></button>').join('');
+ $('filters').innerHTML=ORDER.map(f=>'<button type="button" class="family" data-f="'+f+'" style="--family-ink:var(--f'+f+')" aria-pressed="'+active[f]+'" aria-label="'+FAM[f]+', '+nf.format(counts[f])+'"><span class="full">'+FAM[f]+'</span><span class="short">'+SHORT[f]+'</span><small class="exact">'+nf.format(counts[f])+'</small><small class="compact">'+compact(counts[f])+'</small></button>').join('');
 }
 function arrange(first=false){
  const prev=anchor(),saved=first?session.get(CAMKEY,null):null;
