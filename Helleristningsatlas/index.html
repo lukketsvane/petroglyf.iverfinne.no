@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Helleristningsatlas</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+/* Layout: the map is the app. One glass pill at the bottom (search, four period dots, fit), one compact card above it
+   when a dot is tapped. No panels, no legend text: colour = period, small dot = registered site, ringed dot = traced figure. */
+:root {
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, .6);
+  --fill: rgba(118, 118, 128, .14);
+  --separator: rgba(60, 60, 67, .2);
+  --tint: #007aff;
+  --material: rgba(250, 250, 252, .8);
+  --glass-edge: rgba(255, 255, 255, .7);
+  --sea: #b9d4e3;
+  --land: #f4f2ee;
+  --land-near: #e9e8e4;
+  --coast: #a7b4ba;
+  --stone: #0e8ea6;
+  --bronze: #e36a12;
+  --mixed: #9b51c8;
+  --unknown: #8e8e93;
+  --dot-edge: #ffffff;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .16), 0 1px 3px rgba(0, 0, 0, .1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --fill: rgba(118, 118, 128, .26); --separator: rgba(84, 84, 88, .6); --tint: #0a84ff;
+    --material: rgba(30, 30, 32, .76); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+    --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+    --shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --fill: rgba(118, 118, 128, .26); --separator: rgba(84, 84, 88, .6); --tint: #0a84ff;
+  --material: rgba(30, 30, 32, .76); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+  --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+html { background: var(--sea); }
+body { background: var(--sea); color: var(--label); font-family: var(--font); font-size: 15px; line-height: 1.3; letter-spacing: -.2px;
+  overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { border: 0; background: transparent; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+#map { position: fixed; inset: 0; background: var(--sea); }
+.glass { background: var(--material); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
+
+/* the pill */
+.bar { position: fixed; z-index: 1300; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 4px; border-radius: 24px; max-width: calc(100% - 24px); }
+.ib { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; color: var(--label); flex: none; }
+.ib:active { background: var(--fill); }
+.ib svg { width: 20px; height: 20px; }
+.pd { width: 12px; height: 12px; border-radius: 50%; transition: transform .2s var(--ease), opacity .2s; }
+[aria-pressed="false"] .pd { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--label-2); opacity: .7; transform: scale(.85); }
+.sep { width: .5px; height: 22px; background: var(--separator); margin: 0 3px; flex: none; }
+.bar input { width: min(260px, 62vw); border: 0; outline: 0; background: transparent; font-size: 17px; padding: 0 4px; }
+.bar input::placeholder { color: var(--label-2); }
+.bar input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* search hits, above the pill */
+.hits { position: fixed; z-index: 1300; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  width: min(360px, calc(100% - 24px)); max-height: 42%; overflow-y: auto; border-radius: 16px; list-style: none; margin: 0; padding: 4px 0; }
+.hits button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; text-align: left; }
+.hits button:active { background: var(--fill); }
+.hits b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hits small { color: var(--label-2); white-space: nowrap; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.fig { box-shadow: 0 0 0 2px var(--dot-edge), 0 0 0 2.6px var(--label-2); }
+
+/* the card */
+.card { position: fixed; z-index: 1300; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  width: min(380px, calc(100% - 24px)); border-radius: 18px; padding: 10px 6px 10px 12px; display: flex; align-items: center; gap: 10px; }
+.card .th { width: 52px; height: 52px; flex: none; border-radius: 10px; background: var(--fill); display: grid; place-items: center; overflow: hidden; }
+.card .th svg { width: 100%; height: 100%; }
+.card .th path { fill: var(--label); }
+.card .tx { flex: 1; min-width: 0; }
+.card b { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 16px; }
+.card b span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card small { display: block; color: var(--label-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.card .ib { width: 36px; height: 36px; color: var(--tint); }
+.card .ib.x { color: var(--label-2); }
+.card .ib svg { width: 18px; height: 18px; }
+.card .pg { font-size: 12px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+
+.boot { position: fixed; z-index: 1400; left: 50%; top: 45%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+  border: 3px solid var(--fill); border-top-color: var(--label-2); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Leaflet essentials (its stylesheet cannot load here) */
+.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; -webkit-tap-highlight-color: transparent; outline: 0; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-container.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-container.leaflet-touch-drag, .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-pane { z-index: 400; } .leaflet-overlay-pane { z-index: 400; } .leaflet-map-pane svg { z-index: 200; } .leaflet-map-pane canvas { z-index: 100; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-grab { cursor: grab; } .leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+canvas.dots { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pd { transition: none; } .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; } }
+</style>
+
+<div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
+
+<div class="bar glass" id="bar" role="toolbar" aria-label="Helleristningsatlas">
+  <button class="ib" type="button" id="find" aria-label="Søk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+  <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Stad eller kommune" aria-label="Søk etter stad eller kommune" hidden>
+  <span id="filters" style="display:contents">
+    <span class="sep"></span>
+    <button class="ib" type="button" data-per="0" aria-pressed="true" aria-label="Steinalder, fangstristningar"><span class="pd" style="background:var(--stone)"></span></button>
+    <button class="ib" type="button" data-per="1" aria-pressed="true" aria-label="Bronsealder, jordbruksristningar"><span class="pd" style="background:var(--bronze)"></span></button>
+    <button class="ib" type="button" data-per="2" aria-pressed="true" aria-label="Blanda periodar"><span class="pd" style="background:var(--mixed)"></span></button>
+    <button class="ib" type="button" data-per="3" aria-pressed="true" aria-label="Udatert"><span class="pd" style="background:var(--unknown)"></span></button>
+    <span class="sep"></span>
+    <button class="ib" type="button" id="fit" aria-label="Vis heile Norden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+  </span>
+  <button class="ib" type="button" id="done" aria-label="Lukk søket" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</div>
+<ul class="hits glass" id="hits" hidden></ul>
+<div class="card glass" id="card" hidden aria-live="polite"></div>
+<div class="boot" id="boot" role="status" aria-label="Lastar"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PER_VARS = ['--stone', '--bronze', '--mixed', '--unknown'];
+  const ICON = {
+    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' };
+  const nf = new Intl.NumberFormat(['nn-NO', 'nb-NO', 'no']);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const yr = y => y < 0 ? `${nf.format(-y)} f.Kr.` : `${nf.format(y)} e.Kr.`;
+  const span = (a, b) => (a == null || b == null) ? '' : (a < 0 && b < 0) ? `${nf.format(-a)}–${nf.format(-b)} f.Kr.` : `${yr(a)}–${yr(b)}`;
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const state = { sites: null, figs: null, per: store.get('atlas.per', [true, true, true, true]), thumbs: {}, near: [], nearIx: 0, pts: null };
+
+  // ---------------------------------------------------------------- map
+  const map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 3.5, maxZoom: 16, zoomSnap: .25, zoomDelta: .5,
+    wheelPxPerZoomLevel: 90, preferCanvas: true, maxBounds: [[52.4, -4], [72.6, 38]], maxBoundsViscosity: .9 });
+  map.createPane('land').style.zIndex = 250;
+  let land = null;
+  const tokens = () => { const cs = getComputedStyle(document.documentElement), g = v => cs.getPropertyValue(v).trim();
+    return { land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER_VARS.map(g) }; };
+  let T = tokens();
+  const styleLand = f => ({ pane: 'land', stroke: true, color: T.coast, weight: f.properties.n ? .7 : .45, fillColor: f.properties.n ? T.land : T.near, fillOpacity: 1 });
+
+  const Dots = L.Layer.extend({
+    onAdd(m) { this._c = L.DomUtil.create('canvas', 'dots leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c);
+      m.on('moveend zoomend resize viewreset', this.redraw, this); this.redraw(); },
+    onRemove(m) { this._c.remove(); m.off('moveend zoomend resize viewreset', this.redraw, this); },
+    redraw() {
+      if (!state.sites) return;
+      const m = this._map, size = m.getSize(), dpr = Math.min(window.devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
+      c.width = Math.round(size.x * dpr); c.height = Math.round(size.y * dpr); c.style.width = size.x + 'px'; c.style.height = size.y + 'px';
+      L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size.x, size.y);
+      const rs = Math.max(1.3, Math.min(5, 1.3 + (z - 4) * .6)), rf = Math.max(2.6, Math.min(7.5, 2.6 + (z - 4) * .7));
+      const hit = { x: [], y: [], kind: [], ix: [] }, pad = 10;
+      const pass = (rows, kind, r) => {
+        const solid = [[], [], [], []], hollow = [[], [], [], []];
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i]; if (!state.per[row[2]]) continue;
+          const p = m.latLngToContainerPoint([row[0], row[1]]);
+          if (p.x < -pad || p.y < -pad || p.x > size.x + pad || p.y > size.y + pad) continue;
+          ((kind === 's' && row[13] === 1) ? hollow : solid)[row[2]].push(p.x, p.y);
+          hit.x.push(p.x); hit.y.push(p.y); hit.kind.push(kind); hit.ix.push(i);
+        }
+        for (let k = 0; k < 4; k++) {
+          const a = solid[k];
+          if (a.length) { ctx.beginPath(); for (let j = 0; j < a.length; j += 2) { ctx.moveTo(a[j] + r, a[j + 1]); ctx.arc(a[j], a[j + 1], r, 0, 6.2832); }
+            ctx.globalAlpha = kind === 's' ? (z < 6 ? .62 : .88) : 1; ctx.fillStyle = T.per[k]; ctx.fill(); ctx.globalAlpha = 1;
+            if (kind === 'f') { ctx.lineWidth = z < 6 ? 1 : 1.5; ctx.strokeStyle = T.edge; ctx.stroke(); } }
+          const h = hollow[k];
+          if (h.length) { ctx.beginPath(); for (let j = 0; j < h.length; j += 2) { ctx.moveTo(h[j] + r + .6, h[j + 1]); ctx.arc(h[j], h[j + 1], r + .6, 0, 6.2832); }
+            ctx.lineWidth = 1.2; ctx.strokeStyle = T.per[k]; ctx.stroke(); }
+        }
+      };
+      pass(state.sites.rows, 's', rs); pass(state.figs.rows, 'f', rf);
+      state.pts = hit;
+    }
+  });
+  const dots = new Dots();
+
+  // ---------------------------------------------------------------- tap a dot
+  const nearest = (cp, radius) => {
+    const h = state.pts; if (!h) return [];
+    const out = [];
+    for (let i = 0; i < h.x.length; i++) { const dx = h.x[i] - cp.x, dy = h.y[i] - cp.y, d = dx * dx + dy * dy;
+      if (d <= radius * radius) out.push([d - (h.kind[i] === 'f' ? 40 : 0), h.kind[i], h.ix[i]]); }
+    return out.sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, kind, ix]) => ({ kind, ix }));
+  };
+  map.on('click', e => { endSearch();
+    const hits = nearest(e.containerPoint, touch ? 22 : 12);
+    if (hits.length) { state.near = hits; state.nearIx = 0; openCard(); } else closeCard(); });
+  if (!touch) { let queued = false;
+    map.on('mousemove', e => { if (queued) return; queued = true;
+      requestAnimationFrame(() => { queued = false; map.getContainer().style.cursor = nearest(e.containerPoint, 10).length ? 'pointer' : ''; }); }); }
+
+  function keepVisible(lat, lon) {                      // nudge the map so the point is not hidden behind the card or pill
+    const size = map.getSize(), p = map.latLngToContainerPoint([lat, lon]), floor = size.y - 160;
+    if (p.y > floor || p.y < 60 || p.x < 20 || p.x > size.x - 20) map.panBy([p.x - size.x / 2, p.y - (size.y - 150) / 2], { animate: true, duration: .4 });
+  }
+
+  // ---------------------------------------------------------------- the card: name, one grey line, link
+  const card = $('card');
+  async function thumb(ix) {
+    const part = Math.floor(ix / 1000);
+    if (!state.thumbs[part]) state.thumbs[part] = fetch(`thumbs-${part}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return (await state.thumbs[part])[ix % 1000];
+  }
+  function openCard() {
+    const hit = state.near[state.nearIx], isFig = hit.kind === 'f', t = isFig ? state.figs : state.sites, r = t.rows[hit.ix];
+    const name = (r[4] || 'Utan namn').split(' / ')[0].trim();
+    const where = isFig ? t.regions[r[5]] : t.municipalities[r[5]];
+    const when = isFig ? span(r[13], r[14]) : span(r[11], r[12]);
+    const link = isFig ? (t.url_prefixes[r[11]] || '') + (r[12] || '') : (t.url_prefixes[r[8]] || '') + (r[9] || '');
+    const pager = state.near.length > 1 ? `<button class="ib" type="button" data-next aria-label="Neste post her"><span class="pg">${state.nearIx + 1}/${state.near.length}</span></button>` : '';
+    card.innerHTML = `${isFig ? '<div class="th" id="th"></div>' : ''}
+      <div class="tx"><b><i class="dot${isFig ? ' fig' : ''}" style="background:var(${PER_VARS[r[2]]})"></i><span>${esc(name)}</span></b>
+      <small>${esc([where, when].filter(Boolean).join(' · '))}</small></div>${pager}
+      ${link ? `<a class="ib" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${isFig ? 'Opne kjelda' : 'Opne i registeret'}">${ICON.out}</a>` : ''}
+      <button class="ib x" type="button" data-close aria-label="Lukk">${ICON.x}</button>`;
+    card.hidden = false; $('hits').hidden = true;
+    if (isFig) { const want = hit.ix;
+      thumb(want).then(d => { const el = $('th'); if (el && d && state.near[state.nearIx]?.ix === want) el.innerHTML = `<svg viewBox="-6 -6 112 112" aria-hidden="true"><path fill-rule="evenodd" d="${esc(d)}"/></svg>`; }).catch(() => {}); }
+    keepVisible(r[0], r[1]);
+  }
+  function closeCard() { card.hidden = true; state.near = []; }
+  card.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) return closeCard();
+    if (e.target.closest('[data-next]')) { state.nearIx = (state.nearIx + 1) % state.near.length; openCard(); }
+  });
+
+  // ---------------------------------------------------------------- the pill: filters, fit, search
+  document.querySelectorAll('[data-per]').forEach(b => {
+    b.setAttribute('aria-pressed', String(state.per[+b.dataset.per]));
+    b.addEventListener('click', () => { const k = +b.dataset.per; state.per[k] = !state.per[k]; b.setAttribute('aria-pressed', String(state.per[k]));
+      store.set('atlas.per', state.per); dots.redraw(); });
+  });
+  const NORDEN = [[54.6, 4.6], [71.2, 31.2]];
+  const fitAll = (animate = true) => map.fitBounds(NORDEN, { paddingTopLeft: [10, 10], paddingBottomRight: [10, 70], animate });
+  $('fit').addEventListener('click', () => fitAll());
+
+  const q = $('q'), hits = $('hits'), norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  let index = null;
+  function startSearch() { closeCard(); $('filters').hidden = true; $('find').hidden = true; q.hidden = false; $('done').hidden = false; q.value = ''; q.focus(); }
+  function endSearch() { if (q.hidden) return; q.blur(); q.hidden = true; $('done').hidden = true; $('find').hidden = false; $('filters').hidden = false; hits.hidden = true; }
+  $('find').addEventListener('click', startSearch);
+  $('done').addEventListener('click', endSearch);
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim()); if (v.length < 2 || !state.sites) { hits.hidden = true; return; }
+    if (!index) { index = [];
+      state.figs.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.figs.regions[r[5]]), 'f', i]));
+      state.sites.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.sites.municipalities[r[5]]), 's', i])); }
+    const seen = new Set(), found = { s: [], f: [] };
+    for (const [text, kind, i] of index) { if (!text.includes(v) || found[kind].length >= 5) continue;
+      const r = (kind === 's' ? state.sites : state.figs).rows[i], key = (r[4] || '').split(' / ')[0] + r[0].toFixed(2);
+      if (seen.has(key)) continue; seen.add(key); found[kind].push(i); if (found.s.length >= 5 && found.f.length >= 5) break; }
+    const rows = [...found.s.map(i => ['s', i]), ...found.f.map(i => ['f', i])];
+    hits.innerHTML = rows.length ? rows.map(([kind, i]) => { const t = kind === 's' ? state.sites : state.figs, r = t.rows[i];
+      return `<li><button type="button" data-kind="${kind}" data-ix="${i}"><i class="dot${kind === 'f' ? ' fig' : ''}" style="background:var(${PER_VARS[r[2]]})"></i>
+        <b>${esc((r[4] || 'Utan namn').split(' / ')[0])}</b><small>${esc(kind === 's' ? t.municipalities[r[5]] : t.regions[r[5]])}</small></button></li>`; }).join('')
+      : '<li><button type="button" disabled><small>Ingen treff</small></button></li>';
+    hits.hidden = false;
+  });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') hits.querySelector('button[data-ix]')?.click(); if (e.key === 'Escape') endSearch(); });
+  hits.addEventListener('click', e => { const b = e.target.closest('button[data-ix]'); if (!b) return;
+    const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
+    endSearch(); map.setView([r[0], r[1]], Math.max(map.getZoom(), 12), { animate: false }); state.near = [{ kind, ix }]; state.nearIx = 0; openCard(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) closeCard(); });
+
+  // ---------------------------------------------------------------- theme and start
+  const restyle = () => { T = tokens(); if (land) land.setStyle(styleLand); dots.redraw(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
+  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  fitAll(false);
+  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+  Promise.all([get('outline.json'), get('sites.json'), get('figures.json')]).then(([outline, sites, figs]) => {
+    land = L.geoJSON(outline, { pane: 'land', interactive: false, style: styleLand }).addTo(map);
+    state.sites = sites; state.figs = figs; dots.addTo(map); $('boot').hidden = true;
+  }).catch(err => { $('boot').hidden = true; console.error(err); });
+})();
+</script>
+
+</body></html>
