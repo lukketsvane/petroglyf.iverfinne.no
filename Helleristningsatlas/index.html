@@ -1,298 +1,235 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="nn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Helleristningsatlas</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-/* Layout: the map is the app. One glass pill at the bottom (search, four period dots, fit), one compact card above it
-   when a dot is tapped. No panels, no legend text: colour = period, small dot = registered site, ringed dot = traced figure. */
-:root {
-  --label: #000000;
-  --label-2: rgba(60, 60, 67, .6);
-  --fill: rgba(118, 118, 128, .14);
-  --separator: rgba(60, 60, 67, .2);
-  --tint: #007aff;
-  --material: rgba(250, 250, 252, .8);
-  --glass-edge: rgba(255, 255, 255, .7);
-  --sea: #b9d4e3;
-  --land: #f4f2ee;
-  --land-near: #e9e8e4;
-  --coast: #a7b4ba;
-  --stone: #0e8ea6;
-  --bronze: #e36a12;
-  --mixed: #9b51c8;
-  --unknown: #8e8e93;
-  --dot-edge: #ffffff;
-  --shadow: 0 8px 28px rgba(0, 0, 0, .16), 0 1px 3px rgba(0, 0, 0, .1);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --ease: cubic-bezier(.32, .72, 0, 1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --fill: rgba(118, 118, 128, .26); --separator: rgba(84, 84, 88, .6); --tint: #0a84ff;
-    --material: rgba(30, 30, 32, .76); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
-    --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
-    --shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --fill: rgba(118, 118, 128, .26); --separator: rgba(84, 84, 88, .6); --tint: #0a84ff;
-  --material: rgba(30, 30, 32, .76); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
-  --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
-  --shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; }
-html { background: var(--sea); }
-body { background: var(--sea); color: var(--label); font-family: var(--font); font-size: 15px; line-height: 1.3; letter-spacing: -.2px;
-  overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-[hidden] { display: none !important; }
-button, input { font: inherit; color: inherit; letter-spacing: inherit; }
-button { border: 0; background: transparent; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
-#map { position: fixed; inset: 0; background: var(--sea); }
-.glass { background: var(--material); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
-  box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
-
-/* the pill */
-.bar { position: fixed; z-index: 1300; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 4px; border-radius: 24px; max-width: calc(100% - 24px); }
-.ib { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; color: var(--label); flex: none; }
-.ib:active { background: var(--fill); }
-.ib svg { width: 20px; height: 20px; }
-.pd { width: 12px; height: 12px; border-radius: 50%; transition: transform .2s var(--ease), opacity .2s; }
-[aria-pressed="false"] .pd { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--label-2); opacity: .7; transform: scale(.85); }
-.sep { width: .5px; height: 22px; background: var(--separator); margin: 0 3px; flex: none; }
-.bar input { width: min(260px, 62vw); border: 0; outline: 0; background: transparent; font-size: 17px; padding: 0 4px; }
-.bar input::placeholder { color: var(--label-2); }
-.bar input::-webkit-search-cancel-button { -webkit-appearance: none; }
-
-/* search hits, above the pill */
-.hits { position: fixed; z-index: 1300; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
-  width: min(360px, calc(100% - 24px)); max-height: 42%; overflow-y: auto; border-radius: 16px; list-style: none; margin: 0; padding: 4px 0; }
-.hits button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; text-align: left; }
-.hits button:active { background: var(--fill); }
-.hits b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hits small { color: var(--label-2); white-space: nowrap; font-size: 13px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.dot.fig { box-shadow: 0 0 0 2px var(--dot-edge), 0 0 0 2.6px var(--label-2); }
-
-/* the card */
-.card { position: fixed; z-index: 1300; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
-  width: min(380px, calc(100% - 24px)); border-radius: 18px; padding: 10px 6px 10px 12px; display: flex; align-items: center; gap: 10px; }
-.card .th { width: 52px; height: 52px; flex: none; border-radius: 10px; background: var(--fill); display: grid; place-items: center; overflow: hidden; }
-.card .th svg { width: 100%; height: 100%; }
-.card .th path { fill: var(--label); }
-.card .tx { flex: 1; min-width: 0; }
-.card b { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 16px; }
-.card b span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card small { display: block; color: var(--label-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.card .ib { width: 36px; height: 36px; color: var(--tint); }
-.card .ib.x { color: var(--label-2); }
-.card .ib svg { width: 18px; height: 18px; }
-.card .pg { font-size: 12px; color: var(--label-2); font-variant-numeric: tabular-nums; }
-
-.boot { position: fixed; z-index: 1400; left: 50%; top: 45%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
-  border: 3px solid var(--fill); border-top-color: var(--label-2); animation: spin .9s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-@media (prefers-reduced-motion: reduce) { .pd { transition: none; } }
-</style>
-
-<div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
-
-<div class="bar glass" id="bar" role="toolbar" aria-label="Helleristningsatlas">
-  <button class="ib" type="button" id="find" aria-label="Søk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
-  <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Stad eller kommune" aria-label="Søk etter stad eller kommune" hidden>
-  <span id="filters" style="display:contents">
-    <span class="sep"></span>
-    <button class="ib" type="button" data-per="0" aria-pressed="true" aria-label="Steinalder, fangstristningar"><span class="pd" style="background:var(--stone)"></span></button>
-    <button class="ib" type="button" data-per="1" aria-pressed="true" aria-label="Bronsealder, jordbruksristningar"><span class="pd" style="background:var(--bronze)"></span></button>
-    <button class="ib" type="button" data-per="2" aria-pressed="true" aria-label="Blanda periodar"><span class="pd" style="background:var(--mixed)"></span></button>
-    <button class="ib" type="button" data-per="3" aria-pressed="true" aria-label="Udatert"><span class="pd" style="background:var(--unknown)"></span></button>
-    <span class="sep"></span>
-    <button class="ib" type="button" id="fit" aria-label="Vis heile Norden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-  </span>
-  <button class="ib" type="button" id="done" aria-label="Lukk søket" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+/* VOICE: quiet field atlas, the carvings speak.
+   IDEA: an archaeologist's survey map with every traced figure pinned where it was cut.
+   PICTURE: the map itself, each figure drawn as its own silhouette, packed in a spiral at its panel.
+   COLOUR and TYPE: granite land, slate sea, five motif-family inks; Inter.
+   LAYOUT: full-bleed map, one glass panel at the bottom (type chips + time range), one card on tap. */
+:root{color-scheme:light dark;
+--sea:light-dark(#cfd9dc,#121a1e);--land:light-dark(#f3f1ec,#24272a);--near:light-dark(#e7e5e0,#1c1f21);--coast:light-dark(#a3adb0,#3d4448);
+--ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#9aa3a8);--glass:light-dark(rgba(250,250,248,.86),rgba(28,31,34,.84));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
+--f0:light-dark(#6b6f75,#a7acb2);--f1:light-dark(#1f5fa8,#6aa8ff);--f2:light-dark(#0b7f78,#3fd0c2);--f3:light-dark(#b3361c,#ff7a55);--f4:light-dark(#a8740a,#f2b632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#map{position:fixed;inset:0;background:var(--sea)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.panel{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(880px,calc(100vw - 20px));padding:10px 12px 12px;z-index:1001}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border-radius:18px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip svg{width:20px;height:20px;flex:none}
+.chip small{color:var(--ink2);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=false]{opacity:.38}
+.chip:focus-visible,.ib:focus-visible,input:focus-visible{outline:2px solid var(--f1);outline-offset:2px}
+.ib{width:36px;height:36px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:18px;height:18px}
+.grow{flex:1}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
+.time b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rng{position:relative;height:40px}
+.rng canvas{position:absolute;inset:0 0 14px;width:100%;height:26px}
+.rng input{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;height:14px;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--land);cursor:pointer}
+.rng input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--land);cursor:pointer}
+.rng input::-webkit-slider-runnable-track{height:14px;background:none}
+.rng input::-moz-range-track{background:none}
+.axis{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
+.card{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 20px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ph,140px) + 10px);padding:12px;z-index:1002;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
+.card[hidden]{display:none}
+.fig{width:132px;height:132px;border-radius:12px;background:var(--land);display:grid;place-items:center}
+.fig svg{width:116px;height:116px}
+.meta h2{margin:0 0 2px;font-size:17px;line-height:1.2;font-weight:650}
+.meta p{margin:0;color:var(--ink2);font-size:13px}
+.meta .when{color:var(--ink);font-weight:600;font-size:14px;margin:6px 0 2px}
+.row{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.row a{color:var(--f1);font-size:13px;text-decoration:none}
+.pg{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.x{position:absolute;top:8px;right:8px;width:30px;height:30px}
+.boot{position:fixed;top:14px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:13px;z-index:1003}
+.boot[hidden]{display:none}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;outline:0}
+.leaflet-container.leaflet-touch-zoom{touch-action:pan-x pan-y}
+.leaflet-container.leaflet-touch-drag,.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
+.leaflet-pane{z-index:400}.leaflet-map-pane canvas{z-index:100}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+canvas.glyphs{pointer-events:none}
+@media(max-width:600px){.chip{height:34px;padding:0 10px 0 6px;font-size:13px}.chip .lbl{display:none}.card{grid-template-columns:96px minmax(0,1fr)}.fig{width:96px;height:96px}.fig svg{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none}}
+</style></head><body>
+<div id="map" role="application" aria-label="Kart over teikna helleristningar, kvar figur på staden han er hogd"></div>
+<div class="panel glass" id="panel">
+  <div class="chips" id="chips" role="group" aria-label="Motivtype"></div>
+  <div class="time">
+    <b id="span">9 000–0 f.Kr.</b>
+    <div class="rng"><canvas id="hist" aria-hidden="true"></canvas>
+      <input id="a" type="range" min="-9000" max="0" step="100" value="-9000" aria-label="Frå år">
+      <input id="b" type="range" min="-9000" max="0" step="100" value="0" aria-label="Til år"></div>
+    <div class="axis"><span>9000 f.Kr.</span><span>6000</span><span>3000</span><span>Kr.f.</span></div>
+  </div>
 </div>
-<ul class="hits glass" id="hits" hidden></ul>
 <div class="card glass" id="card" hidden aria-live="polite"></div>
-<div class="boot" id="boot" role="status" aria-label="Lastar"></div>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<div class="boot glass" id="boot" role="status">Lastar teikningane …</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const PER_VARS = ['--stone', '--bronze', '--mixed', '--unknown'];
-  const ICON = {
-    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
-    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' };
-  const nf = new Intl.NumberFormat(['nn-NO', 'nb-NO', 'no']);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const yr = y => y < 0 ? `${nf.format(-y)} f.Kr.` : `${nf.format(y)} e.Kr.`;
-  const span = (a, b) => (a == null || b == null) ? '' : (a < 0 && b < 0) ? `${nf.format(-a)}–${nf.format(-b)} f.Kr.` : `${yr(a)}–${yr(b)}`;
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-  const touch = matchMedia('(pointer: coarse)').matches;
-  const state = { sites: null, figs: null, per: store.get('atlas.per', [true, true, true, true]), thumbs: {}, near: [], nearIx: 0 };
+{
+const $ = id => document.getElementById(id);
+const FAM = [['Scene / fragment','--f0'],['Menneske','--f1'],['Båt','--f2'],['Dyr','--f3'],['Symbol','--f4']];
+const ORDER = [3,1,2,4,0];
+const MOTIF = {unclassified_motif:'Uklassifisert motiv',anthropomorph:'Menneskefigur',bronze_age_ship:'Bronsealderskip',quadruped_other:'Firfotdyr',reindeer:'Rein',fish:'Fisk',stone_age_boat:'Steinalderbåt',elk_moose:'Elg',footprint:'Fotspor',geometric_spiral:'Spiral / geometrisk',whale_cetacean:'Kval',rider:'Ryttar',sun_wheel:'Solhjul',acrobat_dancer:'Akrobat / dansar',bear:'Bjørn',bird:'Fugl',horse:'Hest',dog_wolf:'Hund / ulv',snake:'Orm',skier:'Skiløpar',hunter_warrior:'Jeger / krigar',lur_blower:'Lurblåsar',handprint:'Handavtrykk',axe_weapon:'Øks / våpen',chariot_plough:'Vogn / plog',tree:'Tre',scene_composite:'Scene, fleire motiv',fragment_unreadable:'Fragment, uleseleg',non_motif_artifact:'Ikkje ristning'};
+const CONFL = ['', 'låg', 'middels', 'høg'];
+const PER = ['Fangstristning, steinalder','Jordbruksristning, bronsealder','Blanda periodar','Udatert'];
+const MEDIA = {bw_tracing:'kalkering',rubbing_frottage:'frottage',rti_3d:'RTI / 3D'};
+const nf = new Intl.NumberFormat(['nn-NO','nb-NO','no']);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yr = y => y < 0 ? nf.format(-y) + ' f.Kr.' : y === 0 ? 'Kr.f.' : nf.format(y) + ' e.Kr.';
+const span = (a, b) => a < 0 && b < 0 ? `${nf.format(-a)}–${nf.format(-b)} f.Kr.` : `${yr(a)}–${yr(b)}`;
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-  // ---------------------------------------------------------------- map
-  const tokens = () => { const cs = getComputedStyle(document.documentElement), g = v => cs.getPropertyValue(v).trim();
-    return { sea: g('--sea'), land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER_VARS.map(g) }; };
-  let T = tokens();
-  const map = new maplibregl.Map({ container: 'map', style: { version: 8, sources: {}, layers: [
-    { id: 'sea', type: 'background', paint: { 'background-color': T.sea } }
-  ] }, center: [17.9, 63], zoom: 3, minZoom: 2.5, maxZoom: 15, pitch: 0, maxPitch: 60, bearing: 0,
-    attributionControl: false, dragRotate: false, touchPitch: true, cooperativeGestures: false, renderWorldCopies: false });
-  map.touchZoomRotate.disableRotation();
-  map.keyboard.disableRotation();
-  const ready = new Promise(resolve => map.once('load', resolve));
-  const layers = ['site-solid', 'site-hollow', 'figures'];
-  const periodColor = () => ['match', ['get', 'period'], 0, T.per[0], 1, T.per[1], 2, T.per[2], 3, T.per[3], T.per[3]];
-  const points = (rows, kind) => ({ type: 'FeatureCollection', features: rows.map((r, ix) => ({
-    type: 'Feature', geometry: { type: 'Point', coordinates: [r[1], r[0]] },
-    properties: { ix, kind, period: r[2], hollow: kind === 's' && r[13] === 1 ? 1 : 0 }
-  })) });
-  const updateFilters = () => {
-    const enabled = ['in', ['get', 'period'], ['literal', state.per.flatMap((v, i) => v ? [i] : [])]];
-    if (!map.getLayer('figures')) return;
-    map.setFilter('site-solid', ['all', enabled, ['==', ['get', 'hollow'], 0]]);
-    map.setFilter('site-hollow', ['all', enabled, ['==', ['get', 'hollow'], 1]]);
-    map.setFilter('figures', enabled);
-  };
-  function addData(outline, sites, figs) {
-    map.addSource('outline', { type: 'geojson', data: outline });
-    map.addLayer({ id: 'land', type: 'fill', source: 'outline', paint: { 'fill-color': ['case', ['==', ['get', 'n'], 1], T.land, T.near] } });
-    map.addLayer({ id: 'coast', type: 'line', source: 'outline', paint: { 'line-color': T.coast, 'line-width': ['case', ['==', ['get', 'n'], 1], .7, .45] } });
-    map.addSource('sites', { type: 'geojson', data: points(sites.rows, 's') });
-    map.addSource('figures', { type: 'geojson', data: points(figs.rows, 'f') });
-    const rs = ['interpolate', ['linear'], ['zoom'], 3, 1.3, 9.1667, 5];
-    const rf = ['interpolate', ['linear'], ['zoom'], 3, 2.6, 10, 7.5];
-    map.addLayer({ id: 'site-solid', type: 'circle', source: 'sites', paint: { 'circle-radius': rs, 'circle-color': periodColor(),
-      'circle-opacity': ['step', ['zoom'], .62, 5, .88], 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
-    map.addLayer({ id: 'site-hollow', type: 'circle', source: 'sites', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.9, 9.1667, 5.6],
-      'circle-color': 'transparent', 'circle-stroke-width': 1.2, 'circle-stroke-color': periodColor(), 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
-    map.addLayer({ id: 'figures', type: 'circle', source: 'figures', paint: { 'circle-radius': rf, 'circle-color': periodColor(),
-      'circle-stroke-width': ['step', ['zoom'], 1, 5, 1.5], 'circle-stroke-color': T.edge, 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
-    updateFilters();
-  }
+const S = {F:null, paths:[], groups:[], fam:store.get('ha.fam',[1,1,1,1,1]).map(Boolean), a:-9000, b:0, hit:null, sel:null};
+let C = {};
+const probe = document.createElement('i'); probe.hidden = true; document.body.appendChild(probe);
+const tokens = () => { const g = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  C = {land:g('--land'), near:g('--near'), coast:g('--coast'), fam:FAM.map(f => g(f[1])), ink2:g('--ink2'), ink:g('--ink')}; };
+tokens();
 
-  const nearest = (cp, radius) => {
-    if (!map.getLayer('figures')) return [];
-    const seen = new Set(), out = [];
-    for (const f of map.queryRenderedFeatures([[cp.x - radius, cp.y - radius], [cp.x + radius, cp.y + radius]], { layers })) {
-      const { kind, ix } = f.properties, key = kind + ix;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const r = (kind === 's' ? state.sites : state.figs).rows[ix], p = map.project([r[1], r[0]]);
-      const d = (p.x - cp.x) ** 2 + (p.y - cp.y) ** 2;
-      if (d <= radius ** 2) out.push([d - (kind === 'f' ? 40 : 0), kind, ix]);
+const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:3.5, maxZoom:15, zoomSnap:.25, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, maxBounds:[[50,-12],[74,44]], maxBoundsViscosity:.9});
+map.createPane('land').style.zIndex = 250;
+const styleLand = f => ({pane:'land', color:C.coast, weight:f.properties.n ? .7 : .45, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
+let land = null;
+
+const drawn = i => !!S.paths[i] && S.F.rows[i][7] !== S.junk;
+const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && r[14] >= S.a && r[13] <= S.b; };
+const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
+
+const Glyphs = L.Layer.extend({
+  onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c); m.on('moveend zoomend resize viewreset', this.draw, this); this.draw(); },
+  draw(){
+    if (!S.F) return;
+    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), step = g * .6, sc = g / 100;
+    c.width = Math.round(sz.x * dpr); c.height = Math.round(sz.y * dpr); c.style.width = sz.x + 'px'; c.style.height = sz.y + 'px';
+    L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
+    const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
+    const hx = [], hy = [], hi = [], rows = S.F.rows;
+    for (const grp of S.groups) {
+      const p = m.latLngToContainerPoint(grp.ll), vis = grp.ix.filter(visible), R = step * Math.sqrt(vis.length) + g;
+      if (!vis.length || p.x < -R || p.y < -R || p.x > sz.x + R || p.y > sz.y + R) continue;
+      vis.forEach((i, k) => {
+        const r = step * Math.sqrt(k + (k ? .5 : 0)), t = k * 2.39996, x = p.x + r * Math.cos(t), y = p.y + r * Math.sin(t);
+        if (x < -g || y < -g || x > sz.x + g || y > sz.y + g) return;
+        const col = C.fam[rows[i][6]], path = S.paths[i];
+        if (g >= 6) {
+          ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (x - g / 2), dpr * (y - g / 2));
+          if (i === S.sel) { ctx.fillStyle = C.ink; ctx.globalAlpha = .12; ctx.fillRect(-8,-8,116,116); ctx.globalAlpha = 1; }
+          ctx.fillStyle = col; ctx.fill(path, 'evenodd');
+        } else { ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, g * .32), 0, 6.2832); ctx.fill(); }
+        hx.push(x); hy.push(y); hi.push(i);
+      });
     }
-    return out.sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, kind, ix]) => ({ kind, ix }));
-  };
-  map.on('click', e => { endSearch();
-    const hits = nearest(e.point, touch ? 22 : 12);
-    if (hits.length) { state.near = hits; state.nearIx = 0; openCard(); } else closeCard(); });
-  if (!touch) { let queued = false;
-    map.on('mousemove', e => { if (queued) return; queued = true;
-      requestAnimationFrame(() => { queued = false; map.getCanvas().style.cursor = nearest(e.point, 10).length ? 'pointer' : ''; }); }); }
-
-  function keepVisible(lat, lon) {                      // nudge the map so the point is not hidden behind the card or pill
-    const size = { x: map.getContainer().clientWidth, y: map.getContainer().clientHeight }, p = map.project([lon, lat]), floor = size.y - 160;
-    if (p.y > floor || p.y < 60 || p.x < 20 || p.x > size.x - 20) map.panBy([p.x - size.x / 2, p.y - (size.y - 150) / 2], { duration: 400 });
+    S.hit = {x:hx, y:hy, i:hi, g};
   }
+});
+const layer = new Glyphs();
 
-  // ---------------------------------------------------------------- the card: name, one grey line, link
-  const card = $('card');
-  async function thumb(ix) {
-    const part = Math.floor(ix / 1000);
-    if (!state.thumbs[part]) state.thumbs[part] = fetch(`thumbs-${part}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    return (await state.thumbs[part])[ix % 1000];
-  }
-  function openCard() {
-    const hit = state.near[state.nearIx], isFig = hit.kind === 'f', t = isFig ? state.figs : state.sites, r = t.rows[hit.ix];
-    const name = (r[4] || 'Utan namn').split(' / ')[0].trim();
-    const where = isFig ? t.regions[r[5]] : t.municipalities[r[5]];
-    const when = isFig ? span(r[13], r[14]) : span(r[11], r[12]);
-    const link = isFig ? (t.url_prefixes[r[11]] || '') + (r[12] || '') : (t.url_prefixes[r[8]] || '') + (r[9] || '');
-    const pager = state.near.length > 1 ? `<button class="ib" type="button" data-next aria-label="Neste post her"><span class="pg">${state.nearIx + 1}/${state.near.length}</span></button>` : '';
-    card.innerHTML = `${isFig ? '<div class="th" id="th"></div>' : ''}
-      <div class="tx"><b><i class="dot${isFig ? ' fig' : ''}" style="background:var(${PER_VARS[r[2]]})"></i><span>${esc(name)}</span></b>
-      <small>${esc([where, when].filter(Boolean).join(' · '))}</small></div>${pager}
-      ${link ? `<a class="ib" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${isFig ? 'Opne kjelda' : 'Opne i registeret'}">${ICON.out}</a>` : ''}
-      <button class="ib x" type="button" data-close aria-label="Lukk">${ICON.x}</button>`;
-    card.hidden = false; $('hits').hidden = true;
-    if (isFig) { const want = hit.ix;
-      thumb(want).then(d => { const el = $('th'); if (el && d && state.near[state.nearIx]?.ix === want) el.innerHTML = `<svg viewBox="-6 -6 112 112" aria-hidden="true"><path fill-rule="evenodd" d="${esc(d)}"/></svg>`; }).catch(() => {}); }
-    keepVisible(r[0], r[1]);
-  }
-  function closeCard() { card.hidden = true; state.near = []; }
-  card.addEventListener('click', e => {
-    if (e.target.closest('[data-close]')) return closeCard();
-    if (e.target.closest('[data-next]')) { state.nearIx = (state.nearIx + 1) % state.near.length; openCard(); }
-  });
+function pick(cp){
+  const h = S.hit; if (!h) return -1; let best = -1, bd = Math.max(14, h.g * .6) ** 2;
+  for (let k = 0; k < h.x.length; k++) { const d = (h.x[k]-cp.x)**2 + (h.y[k]-cp.y)**2; if (d < bd) { bd = d; best = h.i[k]; } }
+  return best;
+}
+map.on('click', e => { const i = pick(e.containerPoint); i < 0 ? closeCard() : openCard(i); });
+if (!matchMedia('(pointer:coarse)').matches) { let q = false;
+  map.on('mousemove', e => { if (q) return; q = true; requestAnimationFrame(() => { q = false; map.getContainer().style.cursor = pick(e.containerPoint) >= 0 ? 'pointer' : ''; }); }); }
 
-  // ---------------------------------------------------------------- the pill: filters, fit, search
-  document.querySelectorAll('[data-per]').forEach(b => {
-    b.setAttribute('aria-pressed', String(state.per[+b.dataset.per]));
-    b.addEventListener('click', () => { const k = +b.dataset.per; state.per[k] = !state.per[k]; b.setAttribute('aria-pressed', String(state.per[k]));
-      store.set('atlas.per', state.per); updateFilters(); });
-  });
-  const NORDEN = [[4.6, 54.6], [31.2, 71.2]];
-  const fitAll = (animate = true) => map.fitBounds(NORDEN, { padding: { top: 10, left: 10, right: 10, bottom: 70 }, pitch: 0, bearing: 0, duration: animate ? 500 : 0 });
-  $('fit').addEventListener('click', () => fitAll());
+const card = $('card');
+const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
+function openCard(i){
+  const F = S.F, r = F.rows[i], grp = S.groups[S.gof[i]], here = grp.ix.filter(visible), n = here.indexOf(i);
+  S.sel = i; S.here = here;
+  const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
+  card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
+    <div class="meta"><h2>${esc(MOTIF[F.motif_classes[r[7]]] || F.motif_classes[r[7]])}</h2>
+      <p>${esc(FAM[r[6]][0])} · ${esc(PER[r[2]])}</p>
+      <p class="when">${esc(span(r[13], r[14]))}</p>
+      <p>${esc((r[4] || 'Utan namn').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
+      <p>${esc(F.archives[r[8]])} · ${esc(MEDIA[F.media_types[r[15]]] || '')} · ${esc(F.licences[r[9]])}</p>
+      ${r[18] === 1 ? `<p>Motiv klassifisert visuelt av KI, ${esc(CONFL[r[19]])} sikkerheit</p>` : ''}
+      <div class="row">${here.length > 1 ? `<button class="ib" data-d="-1" aria-label="Førre figur her">‹</button><span class="pg">${n + 1} av ${here.length} her</span><button class="ib" data-d="1" aria-label="Neste figur her">›</button>` : ''}
+      ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Opne kjelda ↗</a>` : ''}</div></div>
+    <button class="ib x" data-x aria-label="Lukk">✕</button>`;
+  card.hidden = false; layer.draw();
+}
+function closeCard(){ card.hidden = true; S.sel = null; layer.draw(); }
+card.addEventListener('click', e => {
+  if (e.target.closest('[data-x]')) return closeCard();
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const h = S.here, n = (h.indexOf(S.sel) + +b.dataset.d + h.length) % h.length; openCard(h[n]);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
-  const q = $('q'), hits = $('hits'), norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-  let index = null;
-  function startSearch() { closeCard(); $('filters').hidden = true; $('find').hidden = true; q.hidden = false; $('done').hidden = false; q.value = ''; q.focus(); }
-  function endSearch() { if (q.hidden) return; q.blur(); q.hidden = true; $('done').hidden = true; $('find').hidden = false; $('filters').hidden = false; hits.hidden = true; }
-  $('find').addEventListener('click', startSearch);
-  $('done').addEventListener('click', endSearch);
-  q.addEventListener('input', () => {
-    const v = norm(q.value.trim()); if (v.length < 2 || !state.sites) { hits.hidden = true; return; }
-    if (!index) { index = [];
-      state.figs.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.figs.regions[r[5]]), 'f', i]));
-      state.sites.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.sites.municipalities[r[5]]), 's', i])); }
-    const seen = new Set(), found = { s: [], f: [] };
-    for (const [text, kind, i] of index) { if (!text.includes(v) || found[kind].length >= 5) continue;
-      const r = (kind === 's' ? state.sites : state.figs).rows[i], key = (r[4] || '').split(' / ')[0] + r[0].toFixed(2);
-      if (seen.has(key)) continue; seen.add(key); found[kind].push(i); if (found.s.length >= 5 && found.f.length >= 5) break; }
-    const rows = [...found.s.map(i => ['s', i]), ...found.f.map(i => ['f', i])];
-    hits.innerHTML = rows.length ? rows.map(([kind, i]) => { const t = kind === 's' ? state.sites : state.figs, r = t.rows[i];
-      return `<li><button type="button" data-kind="${kind}" data-ix="${i}"><i class="dot${kind === 'f' ? ' fig' : ''}" style="background:var(${PER_VARS[r[2]]})"></i>
-        <b>${esc((r[4] || 'Utan namn').split(' / ')[0])}</b><small>${esc(kind === 's' ? t.municipalities[r[5]] : t.regions[r[5]])}</small></button></li>`; }).join('')
-      : '<li><button type="button" disabled><small>Ingen treff</small></button></li>';
-    hits.hidden = false;
-  });
-  q.addEventListener('keydown', e => { if (e.key === 'Enter') hits.querySelector('button[data-ix]')?.click(); if (e.key === 'Escape') endSearch(); });
-  hits.addEventListener('click', e => { const b = e.target.closest('button[data-ix]'); if (!b) return;
-    const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
-    endSearch(); map.jumpTo({ center: [r[1], r[0]], zoom: Math.max(map.getZoom(), 11) }); state.near = [{ kind, ix }]; state.nearIx = 0; openCard(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) closeCard(); });
+const chips = $('chips');
+function renderChips(){
+  const cnt = [0,0,0,0,0]; if (S.F) S.F.rows.forEach((r, i) => { if (drawn(i) && r[14] >= S.a && r[13] <= S.b) cnt[r[6]]++; });
+  chips.innerHTML = ORDER.map(f => `<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}"><svg viewBox="-4 -4 108 108">${S.icon?.[f] ? `<path fill="var(${FAM[f][1]})" fill-rule="evenodd" d="${esc(S.icon[f])}"/>` : `<circle cx="50" cy="50" r="40" fill="var(${FAM[f][1]})"/>`}</svg><span class="lbl">${esc(FAM[f][0])}</span><small>${nf.format(cnt[f])}</small></button>`).join('')
+    + `<span class="grow"></span><button class="ib" type="button" id="fit" aria-label="Vis heile kartet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
+}
+chips.addEventListener('click', e => {
+  if (e.target.closest('#fit')) return fit();
+  const b = e.target.closest('[data-f]'); if (!b) return; const f = +b.dataset.f;
+  S.fam[f] = !S.fam[f]; store.set('ha.fam', S.fam.map(Number)); renderChips(); hist(); refresh();
+});
 
-  // ---------------------------------------------------------------- theme and start
-  const restyle = () => {
-    T = tokens();
-    if (!map.getLayer('sea')) return;
-    map.setPaintProperty('sea', 'background-color', T.sea);
-    if (!map.getLayer('land')) return;
-    map.setPaintProperty('land', 'fill-color', ['case', ['==', ['get', 'n'], 1], T.land, T.near]);
-    map.setPaintProperty('coast', 'line-color', T.coast);
-    map.setPaintProperty('site-solid', 'circle-color', periodColor());
-    map.setPaintProperty('site-hollow', 'circle-stroke-color', periodColor());
-    map.setPaintProperty('figures', 'circle-color', periodColor());
-    map.setPaintProperty('figures', 'circle-stroke-color', T.edge);
-  };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
-  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  fitAll(false);
-  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
-  Promise.all([get('outline.json'), get('sites.json'), get('figures.json'), ready]).then(([outline, sites, figs]) => {
-    state.sites = sites; state.figs = figs; addData(outline, sites, figs); $('boot').hidden = true;
-  }).catch(err => { $('boot').hidden = true; console.error(err); });
-})();
+const A = $('a'), B = $('b');
+function onRange(){ let a = +A.value, b = +B.value; if (a > b) [a, b] = [b, a]; S.a = a; S.b = b;
+  $('span').textContent = span(a, b); renderChips(); hist(); refresh(); }
+A.addEventListener('input', onRange); B.addEventListener('input', onRange);
+function hist(){
+  const cv = $('hist'), w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1; if (!w || !S.F) return;
+  cv.width = w * dpr; cv.height = h * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const N = 90, bins = Array.from({length:N}, () => [0,0,0,0,0]);
+  S.F.rows.forEach((r, i) => { if (!drawn(i) || !S.fam[r[6]]) return; const a = Math.max(0, Math.floor((r[13] + 9000) / 100)), b = Math.min(N - 1, Math.floor((Math.min(r[14], -1) + 9000) / 100)), wgt = 1 / (b - a + 1);
+    for (let k = a; k <= b; k++) bins[k][r[6]] += wgt; });
+  const mx = Math.max(...bins.map(b => b.reduce((s, v) => s + v, 0))) || 1, bw = w / N;
+  bins.forEach((bin, k) => { const tot = bin.reduce((s, v) => s + v, 0); if (!tot) return;
+    const H = Math.sqrt(tot / mx) * h, on = (k * 100 - 9000) < S.b && ((k + 1) * 100 - 9000) > S.a; let y = h; ctx.globalAlpha = on ? 1 : .22;
+    for (const f of ORDER) { const hh = H * bin[f] / tot; if (!hh) continue; ctx.fillStyle = C.fam[f]; ctx.fillRect(k * bw, y - hh, bw - .5, hh); y -= hh; } });
+  ctx.globalAlpha = 1;
+}
+let rq = false; const refresh = () => { if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; if (S.sel != null && !visible(S.sel)) closeCard(); else layer.draw(); }); };
+
+const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
+const fit = (anim = true) => map.fitBounds([[54.6, 4.6],[71.2, 31.2]], {paddingTopLeft:[10,10], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
+const restyle = () => { tokens(); if (land) land.setStyle(styleLand); hist(); layer.draw(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
+new MutationObserver(restyle).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+renderChips(); fit(false);
+
+const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); });
+Promise.all([get('outline.json'), get('figures.json')]).then(([outline, F]) => {
+  land = L.geoJSON(outline, {pane:'land', interactive:false, style:styleLand}).addTo(map);
+  S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
+  const by = new Map(); S.gof = new Array(F.rows.length);
+  F.rows.forEach((r, i) => { const k = r[0].toFixed(3) + ',' + r[1].toFixed(3); if (!by.has(k)) by.set(k, {ll:[r[0], r[1]], ix:[]}); by.get(k).ix.push(i); });
+  const rank = ORDER.reduce((o, f, k) => (o[f] = k, o), {});
+  S.groups = [...by.values()].sort((a, b) => b.ix.length - a.ix.length);
+  S.groups.forEach((g, gi) => { g.ix.sort((x, y) => rank[F.rows[x][6]] - rank[F.rows[y][6]] || F.rows[x][13] - F.rows[y][13]); g.ix.forEach(i => S.gof[i] = gi); });
+  layer.addTo(map); renderChips(); hist();
+  let left = 8;
+  for (let p = 0; p < 8; p++) get(`thumbs-${p}.json`).then(list => {
+    list.forEach((d, k) => { const i = p * 1000 + k; if (d) { F.thumbs[i] = d; try { S.paths[i] = new Path2D(d); } catch {} } });
+    if (!S.icon) S.icon = {};
+    for (const f of ORDER) if (!S.icon[f]) { const i = list.findIndex((d, k) => d && F.rows[p * 1000 + k][6] === f && d.length > 400); if (i >= 0) S.icon[f] = list[i]; }
+    renderChips(); hist(); refresh();
+    if (--left === 0) $('boot').hidden = true; else $('boot').textContent = `Lastar teikningane … ${8 - left}/8`;
+  }).catch(err => { console.error(err); $('boot').textContent = 'Nokre teikningar kunne ikkje lastast'; });
+}).catch(err => { console.error(err); $('boot').textContent = 'Kartdata kunne ikkje lastast'; });
+}
 </script>
-
 </body></html>
