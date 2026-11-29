@@ -38,6 +38,12 @@ assert.equal(await ev(f+".document.querySelector('#grid').clientWidth"),390);
 assert.equal(await ev(f+".document.querySelector('#grid').clientHeight"),844);
 const gridcam=()=>ev("JSON.parse(sessionStorage.getItem('ha.grid.camera.v2'))");
 const c0=await gridcam();
+assert.equal(await ev(f+".document.querySelector('#card')===null"),true,'grid detail overlay must not exist');
+await touch('touchStart',[[195,340,1]]);await touch('touchEnd',[]);await sleep(350);
+const tapped=await gridcam();
+assert.deepEqual(tapped,c0,'single tap must not change grid camera');
+console.log('single tap leaves atlas unchanged');
+
 await touch('touchStart',[[150,280,1],[240,380,2]]);
 for(let i=1;i<=10;i++)await touch('touchMove',[[150-i*4,280-i*5,1],[240+i*4,380+i*5,2]]);
 await touch('touchEnd',[]);await sleep(200);

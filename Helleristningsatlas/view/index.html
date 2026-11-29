@@ -14,8 +14,6 @@ button,select,a{font:inherit;color:inherit}button,select{border:0;background:var
 .icon{width:34px;height:34px;display:grid;place-items:center;padding:0;flex:none}.icon svg{width:18px;height:18px}.maplink{background:var(--fill);border-radius:50%;text-decoration:none}
 #status{position:fixed;top:10px;right:12px;font-size:11px;color:var(--muted);pointer-events:none}
 #status:empty{display:none}
-#card{position:fixed;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(350px,calc(100% - 28px));aspect-ratio:1;padding:24px;display:grid;place-items:center}
-#card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none}#card[hidden]{display:none}#card>svg{width:100%;height:100%}#card .close,#card .source{position:absolute;top:6px;display:grid;place-items:center;width:34px;height:34px;background:none;border:0;border-radius:0;padding:0;text-decoration:none;color:var(--ink)}#card .close{right:6px}#card .source{left:6px}#card .source svg{width:18px;height:18px}
 @media(max-width:450px){.family{padding:0 7px;font-size:11px}.family small{margin-left:2px}.row select{max-width:118px;padding:0 7px}.row{gap:4px}.panel{padding:6px}}
 
 html,body{height:100%;height:100dvh;position:fixed;inset:0}
@@ -26,8 +24,6 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 .icon{width:44px;height:44px}
 .row select{font-size:16px;max-width:132px}
 .family{min-height:44px;padding:0 10px}
-#card{pointer-events:none}
-#card .close,#card .source{pointer-events:auto;width:44px;height:44px}
 #dateFilter{font-size:11px;min-height:30px;background:transparent;color:var(--muted)}
 #dateFilter[hidden]{display:none}
 #status{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
@@ -66,7 +62,6 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 <button class="icon" id="fit" aria-label="vis alle former" title="vis alle former"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8"/></svg></button>
 <a class="icon maplink" href="../" aria-label="kart" title="kart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></a>
 </div></div>
-<div id="card" class="glass" hidden></div>
 <script>
 (()=>{
 'use strict';
@@ -120,7 +115,7 @@ function arrange(first=false){
  rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,usableH()))))));
  columns=Math.max(1,Math.ceil(a.length/rows));items=[];
  for(let j=0;j<columns;j++)items.push(a.slice(j*rows,(j+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
- $('status').textContent=a.length?'':'ingen former';$('card').hidden=true;stopMomentum();
+ $('status').textContent=a.length?'':'ingen former';stopMomentum();
  let z=cam.z,u=columns*cell/2,v=rows*cell/2;
  if(saved&&[saved.z,saved.u,saved.v].every(Number.isFinite)){z=Math.max(.015,Math.min(12,saved.z));u=saved.u;v=saved.v}
  else if(prev){u=prev.u*columns*cell;v=prev.v*rows*cell;for(let j=0;j<items.length;j++){const k=items[j].findIndex(a=>a.i===prev.id);if(k>=0){u=(j+.5)*cell+prev.dx;v=(k+.5)*cell+prev.dy;break}}}
@@ -146,15 +141,6 @@ function draw(){
 }
 function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
 function zoom(x,y,f){const z=Math.max(.015,Math.min(12,cam.z*f)),ratio=z/cam.z;cam.x=x-(x-cam.x)*ratio;cam.y=y-(y-cam.y)*ratio;cam.z=z;render()}
-function pick(x,y){
- const u=(x-cam.x)/cam.z,v=(y-cam.y)/cam.z,j=Math.floor(u/cell),k=Math.floor(v/cell);
- const hit=Math.min(cell*.49,Math.max(span/2,22/cam.z));if(Math.abs(u-(j+.5)*cell)>hit||Math.abs(v-(k+.5)*cell)>hit)return;
- return items[j]?.[k];
-}
-function open(a){
- const r=a.r,url=(F.url_prefixes[r[11]]||'')+(r[12]||'');$('card').innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--f'+r[6]+')" fill-rule="evenodd" d="'+esc(a.d)+'"/></svg>'+(url?'<a class="source" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="opne kjelda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>':'')+'<button class="close" aria-label="lukk">✕</button>';
- $('card').hidden=false;
-}
 let moved=false,down=null,velocity={x:0,y:0,t:0},momentum=0,lastTap=null;
 const point=e=>({x:e.clientX,y:e.clientY});
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
@@ -178,14 +164,14 @@ cv.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.button!==0)return;
  stopMomentum();cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));
  velocity={x:0,y:0,t:performance.now()};
- if(pointers.size===1){moved=false;down=point(e)}else{moved=true;$('card').hidden=true}
+ if(pointers.size===1){moved=false;down=point(e)}else{moved=true}
 });
 cv.addEventListener('pointermove',e=>{
  const prev=pointers.get(e.pointerId);if(!prev)return;
  const next=point(e),before=[...pointers.values()];pointers.set(e.pointerId,next);
  if(pointers.size===1){
   if(!moved&&dist(next,down)<(e.pointerType==='touch'?7:3))return;
-  const start=moved?prev:down,dx=next.x-start.x,dy=next.y-start.y;moved=true;$('card').hidden=true;
+  const start=moved?prev:down,dx=next.x-start.x,dy=next.y-start.y;moved=true;
   cam.x+=dx;cam.y+=dy;sample(dx,dy);render();
  }else if(pointers.size===2){
   const after=[...pointers.values()],oldMid=mid(...before),newMid=mid(...after),oldDist=dist(...before),newDist=dist(...after);
@@ -200,17 +186,17 @@ function release(e,cancelled=false){
  if(pointers.size){moved=true;down=[...pointers.values()][0];velocity={x:0,y:0,t:performance.now()};return}
  if(cancelled)return;
  if(!moved){const p=point(e),now=performance.now();
-  if(e.pointerType==='touch'&&lastTap&&now-lastTap.t<300&&dist(p,lastTap)<30){lastTap=null;$('card').hidden=true;zoom(p.x,p.y,1.7)}
-  else{lastTap=e.pointerType==='touch'?{...p,t:now}:null;const a=pick(p.x,p.y);if(a)open(a);else $('card').hidden=true}
+  if(e.pointerType==='touch'&&lastTap&&now-lastTap.t<300&&dist(p,lastTap)<30){lastTap=null;zoom(p.x,p.y,1.7)}
+  else{lastTap=e.pointerType==='touch'?{...p,t:now}:null}
  }
  else if(e.pointerType==='touch')glide();
 }
 cv.addEventListener('pointerup',e=>release(e));
 cv.addEventListener('pointercancel',e=>release(e,true));
 cv.addEventListener('lostpointercapture',e=>release(e,true));
-cv.addEventListener('dblclick',e=>{e.preventDefault();stopMomentum();$('card').hidden=true;zoom(e.clientX,e.clientY,1.7)});
+cv.addEventListener('dblclick',e=>{e.preventDefault();stopMomentum();zoom(e.clientX,e.clientY,1.7)});
 cv.addEventListener('wheel',e=>{
- e.preventDefault();stopMomentum();$('card').hidden=true;
+ e.preventDefault();stopMomentum();
  const unit=e.deltaMode===1?16:e.deltaMode===2?H:1;
  if(e.ctrlKey||e.metaKey)zoom(e.clientX,e.clientY,Math.exp(-e.deltaY*unit*.008));
  else{cam.x-=e.deltaX*unit;cam.y-=e.deltaY*unit;render()}
@@ -218,7 +204,7 @@ cv.addEventListener('wheel',e=>{
 let safariScale=1;
 cv.addEventListener('gesturestart',e=>{e.preventDefault();stopMomentum();safariScale=1},{passive:false});
 cv.addEventListener('gesturechange',e=>{
- e.preventDefault();if(!pointers.size&&e.scale>0){zoom(e.clientX??W/2,e.clientY??H/2,e.scale/safariScale);safariScale=e.scale;$('card').hidden=true}
+ e.preventDefault();if(!pointers.size&&e.scale>0){zoom(e.clientX??W/2,e.clientY??H/2,e.scale/safariScale);safariScale=e.scale}
 },{passive:false});
 cv.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];share();filters();arrange()});
@@ -232,7 +218,6 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
   const changed=n.some((v,i)=>v!==active[i])||a!==from||b!==to;active=n;from=a;to=b;session.set(SHARED,{fam:active,a:from,b:to});if(loaded&&changed){filters();arrange()}}
 });
 addEventListener('pagehide',saveCamera);
-$('card').addEventListener('click',e=>{if(e.target.closest('.close'))$('card').hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')$('card').hidden=true});
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
 Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),...Array.from({length:8},(_,i)=>get('thumbs-'+i+'.json'))]).then(([f,m,excluded,review,...parts])=>{
