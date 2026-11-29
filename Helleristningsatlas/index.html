@@ -39,16 +39,15 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .rng input::-moz-range-track{background:none}
 .axis{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
 .card{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 20px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ph,140px) + 10px);padding:12px;z-index:1002;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
+.card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .card[hidden]{display:none}
-.fig{width:132px;height:132px;border-radius:12px;background:var(--land);display:grid;place-items:center}
+.fig{width:132px;height:132px;display:grid;place-items:center}
 .fig svg{width:116px;height:116px}
-.meta h2{margin:0 0 2px;font-size:17px;line-height:1.2;font-weight:650}
 .meta p{margin:0;color:var(--ink2);font-size:13px}
 .meta .when{color:var(--ink);font-weight:600;font-size:14px;margin:6px 0 2px}
 .row{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
 .row a{color:var(--f1);font-size:13px;text-decoration:none}
-.pg{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.x{position:absolute;top:8px;right:8px;width:30px;height:30px}
+.x{position:absolute;top:8px;right:8px;width:30px;height:30px;background:none;border:0;border-radius:0}
 .boot{position:fixed;top:14px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:13px;z-index:1003}
 .boot[hidden]{display:none}
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
@@ -84,7 +83,6 @@ canvas.glyphs{pointer-events:none}
 const $ = id => document.getElementById(id);
 const FAM = [['Scene / fragment','--f0'],['Menneske','--f1'],['Båt','--f2'],['Dyr','--f3'],['Symbol','--f4']];
 const ORDER = [3,1,2,4,0];
-const MOTIF = {unclassified_motif:'Uklassifisert motiv',anthropomorph:'Menneskefigur',bronze_age_ship:'Bronsealderskip',quadruped_other:'Firfotdyr',reindeer:'Rein',fish:'Fisk',stone_age_boat:'Steinalderbåt',elk_moose:'Elg',footprint:'Fotspor',geometric_spiral:'Spiral / geometrisk',whale_cetacean:'Kval',rider:'Ryttar',sun_wheel:'Solhjul',acrobat_dancer:'Akrobat / dansar',bear:'Bjørn',bird:'Fugl',horse:'Hest',dog_wolf:'Hund / ulv',snake:'Orm',skier:'Skiløpar',hunter_warrior:'Jeger / krigar',lur_blower:'Lurblåsar',handprint:'Handavtrykk',axe_weapon:'Øks / våpen',chariot_plough:'Vogn / plog',tree:'Tre',scene_composite:'Scene, fleire motiv',fragment_unreadable:'Fragment, uleseleg',non_motif_artifact:'Ikkje ristning'};
 const CONFL = ['', 'låg', 'middels', 'høg'];
 const PER = ['Fangstristning, steinalder','Jordbruksristning, bronsealder','Blanda periodar','Udatert'];
 const MEDIA = {bw_tracing:'kalkering',rubbing_frottage:'frottage',rti_3d:'RTI / 3D'};
@@ -106,7 +104,7 @@ map.createPane('land').style.zIndex = 250;
 const styleLand = f => ({pane:'land', color:C.coast, weight:f.properties.n ? .7 : .45, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
 let land = null;
 
-const drawn = i => !!S.paths[i] && S.F.rows[i][7] !== S.junk;
+const drawn = i => !!S.paths[i] && S.F.rows[i][7] !== S.junk && !S.excluded.has(S.F.rows[i][17]);
 const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && r[14] >= S.a && r[13] <= S.b; };
 const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
 
@@ -114,7 +112,7 @@ const Glyphs = L.Layer.extend({
   onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c); m.on('moveend zoomend resize viewreset', this.draw, this); this.draw(); },
   draw(){
     if (!S.F) return;
-    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), step = g * .6, sc = g / 100;
+    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), step = g * .8, sc = g / 100;
     c.width = Math.round(sz.x * dpr); c.height = Math.round(sz.y * dpr); c.style.width = sz.x + 'px'; c.style.height = sz.y + 'px';
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
@@ -151,34 +149,31 @@ if (!matchMedia('(pointer:coarse)').matches) { let q = false;
 const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
 function openCard(i){
-  const F = S.F, r = F.rows[i], grp = S.groups[S.gof[i]], here = grp.ix.filter(visible), n = here.indexOf(i);
-  S.sel = i; S.here = here;
+  const F = S.F, r = F.rows[i];
+  S.sel = i;
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
-    <div class="meta"><h2>${esc(MOTIF[F.motif_classes[r[7]]] || F.motif_classes[r[7]])}</h2>
+    <div class="meta">
       <p>${esc(FAM[r[6]][0])} · ${esc(PER[r[2]])}</p>
       <p class="when">${esc(span(r[13], r[14]))}</p>
       <p>${esc((r[4] || 'Utan namn').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
-      <p>${esc(F.archives[r[8]])} · ${esc(MEDIA[F.media_types[r[15]]] || '')} · ${esc(F.licences[r[9]])}</p>
+      <p>${esc(F.archives[r[8]])} · ${esc(MEDIA[F.media_types[r[15]]] || '')}</p>
       ${r[18] === 1 ? `<p>Motiv klassifisert visuelt av KI, ${esc(CONFL[r[19]])} sikkerheit</p>` : ''}
-      <div class="row">${here.length > 1 ? `<button class="ib" data-d="-1" aria-label="Førre figur her">‹</button><span class="pg">${n + 1} av ${here.length} her</span><button class="ib" data-d="1" aria-label="Neste figur her">›</button>` : ''}
-      ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Opne kjelda ↗</a>` : ''}</div></div>
+      <div class="row">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Opne kjelda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>` : ''}</div></div>
     <button class="ib x" data-x aria-label="Lukk">✕</button>`;
   card.hidden = false; layer.draw();
 }
 function closeCard(){ card.hidden = true; S.sel = null; layer.draw(); }
 card.addEventListener('click', e => {
   if (e.target.closest('[data-x]')) return closeCard();
-  const b = e.target.closest('[data-d]'); if (!b) return;
-  const h = S.here, n = (h.indexOf(S.sel) + +b.dataset.d + h.length) % h.length; openCard(h[n]);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
 const chips = $('chips');
 function renderChips(){
   const cnt = [0,0,0,0,0]; if (S.F) S.F.rows.forEach((r, i) => { if (drawn(i) && r[14] >= S.a && r[13] <= S.b) cnt[r[6]]++; });
-  chips.innerHTML = ORDER.map(f => `<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}"><svg viewBox="-4 -4 108 108">${S.icon?.[f] ? `<path fill="var(${FAM[f][1]})" fill-rule="evenodd" d="${esc(S.icon[f])}"/>` : `<circle cx="50" cy="50" r="40" fill="var(${FAM[f][1]})"/>`}</svg><span class="lbl">${esc(FAM[f][0])}</span><small>${nf.format(cnt[f])}</small></button>`).join('')
-    + `<span class="grow"></span><button class="ib" type="button" id="fit" aria-label="Vis heile kartet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
+  chips.innerHTML = ORDER.map(f => `<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}"><svg viewBox="-4 -4 108 108">${S.icon?.[f] ? `<path fill="var(${FAM[f][1]})" fill-rule="evenodd" d="${esc(S.icon[f])}"/>` : `<circle cx="50" cy="50" r="40" fill="var(${FAM[f][1]})"/>`}</svg><span class="lbl">${esc(FAM[f][0].toLocaleLowerCase('nn-NO'))}</span><small>${nf.format(cnt[f])}</small></button>`).join('')
+    + `<span class="grow"></span><a class="ib" href="view/" aria-label="formutforskingsatlas" title="formutforskingsatlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></a><button class="ib" type="button" id="fit" aria-label="Vis heile kartet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
 }
 chips.addEventListener('click', e => {
   if (e.target.closest('#fit')) return fit();
@@ -212,7 +207,10 @@ new MutationObserver(restyle).observe(document.documentElement, {attributes:true
 renderChips(); fit(false);
 
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); });
-Promise.all([get('outline.json'), get('figures.json')]).then(([outline, F]) => {
+Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.json')]).then(([outline, F, excluded]) => {
+  S.excluded = new Set(Object.keys(excluded));
+  const ru = outline.features.find(f => f.properties.c === 'RU');
+  if (ru) ru.geometry.coordinates = ru.geometry.coordinates.filter(p => !(p[0].length === 5 && p[0].every(([x,y]) => y > 70.9 && y < 71.4 && (x === 1.5 || x === 33.5))));
   land = L.geoJSON(outline, {pane:'land', interactive:false, style:styleLand}).addTo(map);
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   const by = new Map(); S.gof = new Array(F.rows.length);

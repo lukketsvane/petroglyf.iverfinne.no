@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Formutforskingsatlas</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#111;--muted:#777;--glass:#f7f7f7ed;--fill:#e7e7e7;--edge:#ddd;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#eee;--muted:#999;--glass:#252525ed;--fill:#393939;--edge:#444}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button,select,a{font:inherit;color:inherit}button,select{border:0;background:var(--fill);border-radius:20px;min-height:34px;padding:0 11px;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.glass{background:var(--glass);box-shadow:0 5px 24px #0002;backdrop-filter:blur(18px);border-radius:18px}
+.panel{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 20px);padding:8px;display:grid;gap:6px}
+.row{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.row select{font-size:13px;max-width:140px}
+.family{font-size:12px;min-height:30px;white-space:nowrap}.family[aria-pressed=false]{opacity:.38}.family small{font-size:10px;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.icon{width:34px;height:34px;display:grid;place-items:center;padding:0;flex:none}.icon svg{width:18px;height:18px}.maplink{background:var(--fill);border-radius:50%;text-decoration:none}
+#status{position:fixed;top:10px;right:12px;font-size:11px;color:var(--muted);pointer-events:none}
+#status:empty{display:none}
+#card{position:fixed;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(350px,calc(100% - 28px));aspect-ratio:1;padding:24px;display:grid;place-items:center}
+#card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none}#card[hidden]{display:none}#card>svg{width:100%;height:100%}#card .close,#card .source{position:absolute;top:6px;display:grid;place-items:center;width:34px;height:34px;background:none;border:0;border-radius:0;padding:0;text-decoration:none;color:var(--ink)}#card .close{right:6px}#card .source{left:6px}#card .source svg{width:18px;height:18px}
+@media(max-width:450px){.family{padding:0 7px;font-size:11px}.family small{margin-left:2px}.row select{max-width:118px;padding:0 7px}.row{gap:4px}.panel{padding:6px}}
+</style></head><body>
+<canvas id="grid" aria-label="panorerbart atlas over helleristningsformer"></canvas>
+<div id="status" role="status">lastar former …</div>
+<div class="panel glass" id="panel">
+<div class="row" id="filters" aria-label="motivfilter"></div>
+<div class="row">
+<select id="x" aria-label="vassrett dimensjon" title="vassrett dimensjon"></select>
+<select id="y" aria-label="loddrett dimensjon" title="loddrett dimensjon"></select>
+<button class="icon" id="fit" aria-label="vis alle former" title="vis alle former"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8"/></svg></button>
+<a class="icon maplink" href="../" aria-label="kart" title="kart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></a>
+</div></div>
+<div id="card" class="glass" hidden></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),cv=$('grid'),ctx=cv.getContext('2d'),nf=new Intl.NumberFormat('nn-NO');
+const FAM=['scene / fragment','menneske','båt','dyr','symbol'],ORDER=[3,1,2,4,0];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dim={
+ratio:['breidd / høgd',a=>a.m[0]],
+density:['fyllingsgrad',a=>a.m[5]],
+solidity:['konveksitet',a=>a.m[1]],
+compactness:['kompaktheit',a=>a.m[2]],
+holes:['hol',a=>a.m[3]],
+components:['delar',a=>a.m[4]],
+date:['årstal',a=>(a.r[13]+a.r[14])/2],
+latitude:['breiddegrad',a=>a.r[0]],
+longitude:['lengdegrad',a=>a.r[1]],
+family:['familie',a=>a.r[6]],
+motif:['motiv',a=>a.r[7]],
+country:['land',a=>a.r[3]],
+period:['periode',a=>a.r[2]],
+archive:['arkiv',a=>a.r[8]],
+none:['ingen',()=>0]
+};
+let F,all=[],items=[],active=[true,true,true,true,true],columns=1,rows=1,W=0,H=0,D=1,cam={x:0,y:0,z:1},dirty=false;
+const cell=64,span=54,assets=new Map(),pointers=new Map();
+for(const id of ['x','y'])$(id).innerHTML=Object.entries(dim).map(([k,d])=>'<option value="'+k+'">'+d[0]+'</option>').join('');
+$('x').value='ratio';$('y').value='density';
+function filters(){
+ const counts=[0,0,0,0,0];for(const a of all)counts[a.r[6]]++;
+ $('filters').innerHTML=ORDER.map(f=>'<button type="button" class="family" data-f="'+f+'" aria-pressed="'+active[f]+'">'+FAM[f]+'<small>'+nf.format(counts[f])+'</small></button>').join('');
+}
+function arrange(){
+ const xs=dim[$('x').value][1],ys=dim[$('y').value][1],a=all.filter(a=>active[a.r[6]]).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
+ rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,H))))));
+ columns=Math.max(1,Math.ceil(a.length/rows));items=[];
+ for(let c=0;c<columns;c++)items.push(a.slice(c*rows,(c+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
+ $('status').textContent=a.length?'':'ingen former';$('card').hidden=true;
+ cam={x:W/2-columns*cell/2,y:H/2-rows*cell/2,z:1};render();
+}
+function fit(){if(!all.length)return;const h=H-$('panel').offsetHeight-22;const z=Math.max(.015,Math.min(2,(W-24)/(columns*cell),(h-24)/(rows*cell)));cam={x:(W-columns*cell*z)/2,y:(h-rows*cell*z)/2,z};render()}
+function render(){if(!dirty){dirty=true;requestAnimationFrame(draw)}}
+function sprite(a,ink){
+ const key=ink+':'+a.i;if(assets.has(key))return assets.get(key);
+ const c=document.createElement('canvas');c.width=c.height=48;const s=c.getContext('2d');s.setTransform(.48,0,0,.48,0,0);s.fillStyle=ink;s.fill(a.path,'evenodd');assets.set(key,c);return c;
+}
+function draw(){
+ dirty=false;const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),paper=css.getPropertyValue('--paper').trim();
+ ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.fillStyle=ink;
+ const {x,y,z}=cam,c=cell*z,g=span*z;if(!items.length)return;
+ const c0=Math.max(0,Math.floor(-x/c)),c1=Math.min(columns-1,Math.floor((W-x)/c)),r0=Math.max(0,Math.floor(-y/c)),r1=Math.min(rows-1,Math.floor((H-y)/c));
+ for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){
+  const a=items[j]?.[k];if(!a)continue;const left=x+(j+.5)*c-g/2,top=y+(k+.5)*c-g/2;
+  if(g<25)ctx.drawImage(sprite(a,ink),left,top,g,g);
+  else{ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(a.path,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
+ }
+}
+function resize(){const oldW=W,oldH=H;W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);cam.x+=(W-oldW)/2;cam.y+=(H-oldH)/2;render()}
+function zoom(x,y,f){const z=Math.max(.015,Math.min(12,cam.z*f)),ratio=z/cam.z;cam.x=x-(x-cam.x)*ratio;cam.y=y-(y-cam.y)*ratio;cam.z=z;render()}
+function pick(x,y){const j=Math.floor((x-cam.x)/(cell*cam.z)),k=Math.floor((y-cam.y)/(cell*cam.z));return items[j]?.[k]}
+function open(a){
+ const r=a.r,url=(F.url_prefixes[r[11]]||'')+(r[12]||'');$('card').innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+esc(a.d)+'"/></svg>'+(url?'<a class="source" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="opne kjelda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>':'')+'<button class="close" aria-label="lukk">✕</button>';
+ $('card').hidden=false;
+}
+let moved=false,down=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){moved=false;down={x:e.clientX,y:e.clientY}}else moved=true});
+cv.addEventListener('pointermove',e=>{
+ const p=pointers.get(e.pointerId);if(!p)return;const q={x:e.clientX,y:e.clientY};if(down&&Math.hypot(q.x-down.x,q.y-down.y)>4)moved=true;
+ if(pointers.size===1){if(moved){cam.x+=q.x-p.x;cam.y+=q.y-p.y;render()}}
+ else if(pointers.size===2){const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1],d0=Math.hypot(p.x-other.x,p.y-other.y),d1=Math.hypot(q.x-other.x,q.y-other.y);if(d0>0){const cx=(p.x+other.x)/2,cy=(p.y+other.y)/2;zoom(cx,cy,d1/d0);cam.x+=(q.x-p.x)/2;cam.y+=(q.y-p.y)/2;render()}}
+ pointers.set(e.pointerId,q);
+});
+cv.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(!pointers.size&&!moved){const a=pick(e.clientX,e.clientY);if(a)open(a);else $('card').hidden=true}});
+cv.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);moved=true});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey||e.deltaMode===1||e.deltaMode===0&&Math.abs(e.deltaY)>=40&&Math.abs(e.deltaX)<1)zoom(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode===1?.08:.002)));else{cam.x-=e.deltaX;cam.y-=e.deltaY;render()}},{passive:false});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];filters();arrange()});
+$('x').addEventListener('change',arrange);$('y').addEventListener('change',arrange);$('fit').addEventListener('click',fit);
+$('card').addEventListener('click',e=>{if(e.target.closest('.close'))$('card').hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')$('card').hidden=true});
+addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);resize();
+const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
+Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),...Array.from({length:8},(_,i)=>get('thumbs-'+i+'.json'))]).then(([f,m,excluded,...parts])=>{
+ F=f;const paths=parts.flat(),junk=f.motif_classes.indexOf('non_motif_artifact');
+ if(paths.length!==f.rows.length||m.rows.length!==f.rows.length)throw Error('ulik lengd på data');
+ all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])||!paths[i]?[]:[{r,i,m:m.rows[i],d:paths[i],path:new Path2D(paths[i])}]);
+ filters();arrange();
+}).catch(e=>{console.error(e);$('status').textContent='kunne ikkje laste former'});
+})();
+</script></body></html>
