@@ -95,20 +95,7 @@ button { border: 0; background: transparent; padding: 0; cursor: pointer; touch-
   border: 3px solid var(--fill); border-top-color: var(--label-2); animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Leaflet essentials (its stylesheet cannot load here) */
-.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
-.leaflet-container { overflow: hidden; -webkit-tap-highlight-color: transparent; outline: 0; }
-.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
-.leaflet-container.leaflet-touch-zoom { touch-action: pan-x pan-y; }
-.leaflet-container.leaflet-touch-drag, .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
-.leaflet-pane { z-index: 400; } .leaflet-overlay-pane { z-index: 400; } .leaflet-map-pane svg { z-index: 200; } .leaflet-map-pane canvas { z-index: 100; }
-.leaflet-zoom-animated { transform-origin: 0 0; }
-.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
-.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
-.leaflet-grab { cursor: grab; } .leaflet-dragging .leaflet-grab { cursor: grabbing; }
-.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
-canvas.dots { pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .pd { transition: none; } .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pd { transition: none; } }
 </style>
 
 <div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
@@ -131,7 +118,8 @@ canvas.dots { pointer-events: none; }
 <div class="card glass" id="card" hidden aria-live="polite"></div>
 <div class="boot" id="boot" role="status" aria-label="Lastar"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script>
 (() => {
   'use strict';
@@ -148,73 +136,72 @@ canvas.dots { pointer-events: none; }
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
                   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const touch = matchMedia('(pointer: coarse)').matches;
-  const state = { sites: null, figs: null, per: store.get('atlas.per', [true, true, true, true]), thumbs: {}, near: [], nearIx: 0, pts: null };
+  const state = { sites: null, figs: null, per: store.get('atlas.per', [true, true, true, true]), thumbs: {}, near: [], nearIx: 0 };
 
   // ---------------------------------------------------------------- map
-  const map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 3.5, maxZoom: 16, zoomSnap: .25, zoomDelta: .5,
-    wheelPxPerZoomLevel: 90, preferCanvas: true, maxBounds: [[52.4, -4], [72.6, 38]], maxBoundsViscosity: .9 });
-  map.createPane('land').style.zIndex = 250;
-  let land = null;
   const tokens = () => { const cs = getComputedStyle(document.documentElement), g = v => cs.getPropertyValue(v).trim();
-    return { land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER_VARS.map(g) }; };
+    return { sea: g('--sea'), land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER_VARS.map(g) }; };
   let T = tokens();
-  const styleLand = f => ({ pane: 'land', stroke: true, color: T.coast, weight: f.properties.n ? .7 : .45, fillColor: f.properties.n ? T.land : T.near, fillOpacity: 1 });
+  const map = new maplibregl.Map({ container: 'map', style: { version: 8, sources: {}, layers: [
+    { id: 'sea', type: 'background', paint: { 'background-color': T.sea } }
+  ] }, center: [17.9, 63], zoom: 3, minZoom: 2.5, maxZoom: 15, pitch: 0, maxPitch: 60, bearing: 0,
+    attributionControl: false, dragRotate: false, touchPitch: true, cooperativeGestures: false, renderWorldCopies: false });
+  map.touchZoomRotate.disableRotation();
+  map.keyboard.disableRotation();
+  const ready = new Promise(resolve => map.once('load', resolve));
+  const layers = ['site-solid', 'site-hollow', 'figures'];
+  const periodColor = () => ['match', ['get', 'period'], 0, T.per[0], 1, T.per[1], 2, T.per[2], 3, T.per[3], T.per[3]];
+  const points = (rows, kind) => ({ type: 'FeatureCollection', features: rows.map((r, ix) => ({
+    type: 'Feature', geometry: { type: 'Point', coordinates: [r[1], r[0]] },
+    properties: { ix, kind, period: r[2], hollow: kind === 's' && r[13] === 1 ? 1 : 0 }
+  })) });
+  const updateFilters = () => {
+    const enabled = ['in', ['get', 'period'], ['literal', state.per.flatMap((v, i) => v ? [i] : [])]];
+    if (!map.getLayer('figures')) return;
+    map.setFilter('site-solid', ['all', enabled, ['==', ['get', 'hollow'], 0]]);
+    map.setFilter('site-hollow', ['all', enabled, ['==', ['get', 'hollow'], 1]]);
+    map.setFilter('figures', enabled);
+  };
+  function addData(outline, sites, figs) {
+    map.addSource('outline', { type: 'geojson', data: outline });
+    map.addLayer({ id: 'land', type: 'fill', source: 'outline', paint: { 'fill-color': ['case', ['==', ['get', 'n'], 1], T.land, T.near] } });
+    map.addLayer({ id: 'coast', type: 'line', source: 'outline', paint: { 'line-color': T.coast, 'line-width': ['case', ['==', ['get', 'n'], 1], .7, .45] } });
+    map.addSource('sites', { type: 'geojson', data: points(sites.rows, 's') });
+    map.addSource('figures', { type: 'geojson', data: points(figs.rows, 'f') });
+    const rs = ['interpolate', ['linear'], ['zoom'], 3, 1.3, 9.1667, 5];
+    const rf = ['interpolate', ['linear'], ['zoom'], 3, 2.6, 10, 7.5];
+    map.addLayer({ id: 'site-solid', type: 'circle', source: 'sites', paint: { 'circle-radius': rs, 'circle-color': periodColor(),
+      'circle-opacity': ['step', ['zoom'], .62, 5, .88], 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
+    map.addLayer({ id: 'site-hollow', type: 'circle', source: 'sites', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.9, 9.1667, 5.6],
+      'circle-color': 'transparent', 'circle-stroke-width': 1.2, 'circle-stroke-color': periodColor(), 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
+    map.addLayer({ id: 'figures', type: 'circle', source: 'figures', paint: { 'circle-radius': rf, 'circle-color': periodColor(),
+      'circle-stroke-width': ['step', ['zoom'], 1, 5, 1.5], 'circle-stroke-color': T.edge, 'circle-pitch-alignment': 'viewport', 'circle-pitch-scale': 'viewport' } });
+    updateFilters();
+  }
 
-  const Dots = L.Layer.extend({
-    onAdd(m) { this._c = L.DomUtil.create('canvas', 'dots leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c);
-      m.on('moveend zoomend resize viewreset', this.redraw, this); this.redraw(); },
-    onRemove(m) { this._c.remove(); m.off('moveend zoomend resize viewreset', this.redraw, this); },
-    redraw() {
-      if (!state.sites) return;
-      const m = this._map, size = m.getSize(), dpr = Math.min(window.devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
-      c.width = Math.round(size.x * dpr); c.height = Math.round(size.y * dpr); c.style.width = size.x + 'px'; c.style.height = size.y + 'px';
-      L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
-      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size.x, size.y);
-      const rs = Math.max(1.3, Math.min(5, 1.3 + (z - 4) * .6)), rf = Math.max(2.6, Math.min(7.5, 2.6 + (z - 4) * .7));
-      const hit = { x: [], y: [], kind: [], ix: [] }, pad = 10;
-      const pass = (rows, kind, r) => {
-        const solid = [[], [], [], []], hollow = [[], [], [], []];
-        for (let i = 0; i < rows.length; i++) {
-          const row = rows[i]; if (!state.per[row[2]]) continue;
-          const p = m.latLngToContainerPoint([row[0], row[1]]);
-          if (p.x < -pad || p.y < -pad || p.x > size.x + pad || p.y > size.y + pad) continue;
-          ((kind === 's' && row[13] === 1) ? hollow : solid)[row[2]].push(p.x, p.y);
-          hit.x.push(p.x); hit.y.push(p.y); hit.kind.push(kind); hit.ix.push(i);
-        }
-        for (let k = 0; k < 4; k++) {
-          const a = solid[k];
-          if (a.length) { ctx.beginPath(); for (let j = 0; j < a.length; j += 2) { ctx.moveTo(a[j] + r, a[j + 1]); ctx.arc(a[j], a[j + 1], r, 0, 6.2832); }
-            ctx.globalAlpha = kind === 's' ? (z < 6 ? .62 : .88) : 1; ctx.fillStyle = T.per[k]; ctx.fill(); ctx.globalAlpha = 1;
-            if (kind === 'f') { ctx.lineWidth = z < 6 ? 1 : 1.5; ctx.strokeStyle = T.edge; ctx.stroke(); } }
-          const h = hollow[k];
-          if (h.length) { ctx.beginPath(); for (let j = 0; j < h.length; j += 2) { ctx.moveTo(h[j] + r + .6, h[j + 1]); ctx.arc(h[j], h[j + 1], r + .6, 0, 6.2832); }
-            ctx.lineWidth = 1.2; ctx.strokeStyle = T.per[k]; ctx.stroke(); }
-        }
-      };
-      pass(state.sites.rows, 's', rs); pass(state.figs.rows, 'f', rf);
-      state.pts = hit;
-    }
-  });
-  const dots = new Dots();
-
-  // ---------------------------------------------------------------- tap a dot
   const nearest = (cp, radius) => {
-    const h = state.pts; if (!h) return [];
-    const out = [];
-    for (let i = 0; i < h.x.length; i++) { const dx = h.x[i] - cp.x, dy = h.y[i] - cp.y, d = dx * dx + dy * dy;
-      if (d <= radius * radius) out.push([d - (h.kind[i] === 'f' ? 40 : 0), h.kind[i], h.ix[i]]); }
+    if (!map.getLayer('figures')) return [];
+    const seen = new Set(), out = [];
+    for (const f of map.queryRenderedFeatures([[cp.x - radius, cp.y - radius], [cp.x + radius, cp.y + radius]], { layers })) {
+      const { kind, ix } = f.properties, key = kind + ix;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const r = (kind === 's' ? state.sites : state.figs).rows[ix], p = map.project([r[1], r[0]]);
+      const d = (p.x - cp.x) ** 2 + (p.y - cp.y) ** 2;
+      if (d <= radius ** 2) out.push([d - (kind === 'f' ? 40 : 0), kind, ix]);
+    }
     return out.sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, kind, ix]) => ({ kind, ix }));
   };
   map.on('click', e => { endSearch();
-    const hits = nearest(e.containerPoint, touch ? 22 : 12);
+    const hits = nearest(e.point, touch ? 22 : 12);
     if (hits.length) { state.near = hits; state.nearIx = 0; openCard(); } else closeCard(); });
   if (!touch) { let queued = false;
     map.on('mousemove', e => { if (queued) return; queued = true;
-      requestAnimationFrame(() => { queued = false; map.getContainer().style.cursor = nearest(e.containerPoint, 10).length ? 'pointer' : ''; }); }); }
+      requestAnimationFrame(() => { queued = false; map.getCanvas().style.cursor = nearest(e.point, 10).length ? 'pointer' : ''; }); }); }
 
   function keepVisible(lat, lon) {                      // nudge the map so the point is not hidden behind the card or pill
-    const size = map.getSize(), p = map.latLngToContainerPoint([lat, lon]), floor = size.y - 160;
-    if (p.y > floor || p.y < 60 || p.x < 20 || p.x > size.x - 20) map.panBy([p.x - size.x / 2, p.y - (size.y - 150) / 2], { animate: true, duration: .4 });
+    const size = { x: map.getContainer().clientWidth, y: map.getContainer().clientHeight }, p = map.project([lon, lat]), floor = size.y - 160;
+    if (p.y > floor || p.y < 60 || p.x < 20 || p.x > size.x - 20) map.panBy([p.x - size.x / 2, p.y - (size.y - 150) / 2], { duration: 400 });
   }
 
   // ---------------------------------------------------------------- the card: name, one grey line, link
@@ -251,10 +238,10 @@ canvas.dots { pointer-events: none; }
   document.querySelectorAll('[data-per]').forEach(b => {
     b.setAttribute('aria-pressed', String(state.per[+b.dataset.per]));
     b.addEventListener('click', () => { const k = +b.dataset.per; state.per[k] = !state.per[k]; b.setAttribute('aria-pressed', String(state.per[k]));
-      store.set('atlas.per', state.per); dots.redraw(); });
+      store.set('atlas.per', state.per); updateFilters(); });
   });
-  const NORDEN = [[54.6, 4.6], [71.2, 31.2]];
-  const fitAll = (animate = true) => map.fitBounds(NORDEN, { paddingTopLeft: [10, 10], paddingBottomRight: [10, 70], animate });
+  const NORDEN = [[4.6, 54.6], [31.2, 71.2]];
+  const fitAll = (animate = true) => map.fitBounds(NORDEN, { padding: { top: 10, left: 10, right: 10, bottom: 70 }, pitch: 0, bearing: 0, duration: animate ? 500 : 0 });
   $('fit').addEventListener('click', () => fitAll());
 
   const q = $('q'), hits = $('hits'), norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
@@ -282,18 +269,28 @@ canvas.dots { pointer-events: none; }
   q.addEventListener('keydown', e => { if (e.key === 'Enter') hits.querySelector('button[data-ix]')?.click(); if (e.key === 'Escape') endSearch(); });
   hits.addEventListener('click', e => { const b = e.target.closest('button[data-ix]'); if (!b) return;
     const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
-    endSearch(); map.setView([r[0], r[1]], Math.max(map.getZoom(), 12), { animate: false }); state.near = [{ kind, ix }]; state.nearIx = 0; openCard(); });
+    endSearch(); map.jumpTo({ center: [r[1], r[0]], zoom: Math.max(map.getZoom(), 11) }); state.near = [{ kind, ix }]; state.nearIx = 0; openCard(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) closeCard(); });
 
   // ---------------------------------------------------------------- theme and start
-  const restyle = () => { T = tokens(); if (land) land.setStyle(styleLand); dots.redraw(); };
+  const restyle = () => {
+    T = tokens();
+    if (!map.getLayer('sea')) return;
+    map.setPaintProperty('sea', 'background-color', T.sea);
+    if (!map.getLayer('land')) return;
+    map.setPaintProperty('land', 'fill-color', ['case', ['==', ['get', 'n'], 1], T.land, T.near]);
+    map.setPaintProperty('coast', 'line-color', T.coast);
+    map.setPaintProperty('site-solid', 'circle-color', periodColor());
+    map.setPaintProperty('site-hollow', 'circle-stroke-color', periodColor());
+    map.setPaintProperty('figures', 'circle-color', periodColor());
+    map.setPaintProperty('figures', 'circle-stroke-color', T.edge);
+  };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   fitAll(false);
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
-  Promise.all([get('outline.json'), get('sites.json'), get('figures.json')]).then(([outline, sites, figs]) => {
-    land = L.geoJSON(outline, { pane: 'land', interactive: false, style: styleLand }).addTo(map);
-    state.sites = sites; state.figs = figs; dots.addTo(map); $('boot').hidden = true;
+  Promise.all([get('outline.json'), get('sites.json'), get('figures.json'), ready]).then(([outline, sites, figs]) => {
+    state.sites = sites; state.figs = figs; addData(outline, sites, figs); $('boot').hidden = true;
   }).catch(err => { $('boot').hidden = true; console.error(err); });
 })();
 </script>
