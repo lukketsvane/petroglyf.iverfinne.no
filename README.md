@@ -6,7 +6,7 @@ Hovudprosjekt for nordisk bergkunst: kjeldeinnsamling, forskingsdatabase, vektor
 
 `helleristninger/` er det lokale forskingsarkivet, med `dataset/figures.jsonl`, `dataset/sites.jsonl`, Parquet-filer, `scientific_record/svg/`, kjeldemanifest, analyse- og sporingsverktøy. `MIGRATION_MANIFEST.json` dokumenterer Git-revisjonen, SHA-256 og manglande råfiler. Arkivet er ikkje offentleg publisert og er ekskludert frå Git.
 
-`Helleristningsatlas/` er det publiserte, kuraterte nettatlaset. Råmateriale og uavklarte figurar skal ikkje automatisk overførast dit. Lokalitetar og individuelle figurar er ulike typar registreringar; koordinatar, kjelder, lisensar og kvalitet må bevarast.
+`Helleristningsatlas/` inneheld den kuraterte atlasgeometrien og dei eksisterande visningsmotorane. Next.js App Router i `app/` rendrar kartet, formutforskinga og dei offentlege JSON-rutene. Råmateriale og uavklarte figurar skal ikkje automatisk overførast dit. Lokalitetar og individuelle figurar er ulike typar registreringar; koordinatar, kjelder, lisensar og kvalitet må bevarast.
 
 ## Import
 
@@ -21,11 +21,13 @@ Importen les forskingsfilene frå `origin/main` utan å endre kjelderepoet sitt 
 ## Nettstad
 
 ```powershell
-python -m http.server 8000 --directory Helleristningsatlas
-node tests/mobile-atlas.mjs
+npm ci
+npm run dev
 ```
 
-Kart: `/`. Formutforsking: `/view/`. Vercel publiserer berre `Helleristningsatlas/` frå `main`.
+Kart: `http://localhost:3000/`. Formutforsking: `/view/`. Køyr `npm test` mot den aktive utviklingsserveren, eller set `ATLAS_URL` til ei anna utgåve. `npm run build` eksporterer den statiske Next.js-appen til `out/`, som Vercel publiserer frå `main`. Det lokale forskingsarkivet blir ikkje med.
+
+`python scripts/build_register.py` byggjer det offentlege registerlaget frå forskingsdatabasen. Registrerte lokalitetar er skilde frå teikna motiv, med kjelde og oppgjeven koordinatpresisjon.
 
 ## Dekningsmål
 

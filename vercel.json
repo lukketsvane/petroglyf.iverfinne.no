@@ -1,1 +1,7 @@
-{ "framework": null, "installCommand": "", "buildCommand": "", "outputDirectory": "Helleristningsatlas", "trailingSlash": true }
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "trailingSlash": true
+}

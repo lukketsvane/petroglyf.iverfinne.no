@@ -3,9 +3,9 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms)),port=18761,debug=18762;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),debug=18762;
 const profile=mkdtempSync(join(tmpdir(),'petroglyf-qa-'));
-const server=spawn(process.env.PYTHON||'python',['-m','http.server',String(port),'--bind','127.0.0.1','--directory','Helleristningsatlas'],{stdio:'ignore'});
+const atlasUrl=process.env.ATLAS_URL||'http://127.0.0.1:3000/';
 const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port='+debug,'--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let ws;try{
 let pages;for(let i=0;i<60;i++){try{pages=await(await fetch('http://127.0.0.1:'+debug+'/json/list')).json();if(pages.length)break}catch{}await sleep(200)}
@@ -16,13 +16,25 @@ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pen
 const ev=async expression=>{const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.exception?.description||x.exceptionDetails.text);return x.result.value};
 const until=async (expr,n=100)=>{for(let i=0;i<n;i++){if(await ev(expr))return;await sleep(200)}throw Error('timeout '+expr+' errors='+JSON.stringify(errors))};
 await send('Runtime.enable');await send('Page.enable');
+await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"});
+
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
 await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
 await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
-await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/'});
+await send('Page.navigate',{url:atlasUrl});
 await until("!!document.querySelector('#boot')?.hidden",150);
 assert.equal(await ev("document.querySelector('#map').clientWidth"),390);
 assert.equal(await ev("document.querySelector('#map').clientHeight"),844);
+const register=await (await fetch(new URL('register.json',atlasUrl))).json();
+assert.equal(register.rows.length,new Set(register.rows.map(r=>r[3])).size,'duplicate register IDs');
+const setRegister=async mode=>{await ev("document.querySelector('#siteMode').value='"+mode+"';document.querySelector('#siteMode').dispatchEvent(new Event('change'))");await sleep(200)};
+for(const mode of [1,2,4,8,15,0,1]){
+ await setRegister(mode);
+ const actual=await ev("Number(document.querySelector('#siteCount').textContent.replace(/[^0-9]/g,''))");
+ assert.equal(actual,register.rows.filter(r=>r[6]&mode).length,'register count for '+mode);
+}
+console.log('PASS: distinct register categories, all '+register.rows.length+' geolocated records and off switch');
+
 const mapcam=()=>ev("JSON.parse(sessionStorage.getItem('ha.map.camera.v2'))");
 const mapBefore=await mapcam();
 const touch=(type,points)=>send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([x,y,id])=>({x,y,id,radiusX:4,radiusY:4}))});
@@ -69,6 +81,23 @@ for(const width of [320,375,390,430,768]){
  console.log('filter row',width,bar);
  assert.equal(bar.count,5);assert.equal(bar.wrap,false);assert(bar.overflow<=1,'filter overflow at '+width);assert.equal(bar.clipped,false);
 }
+const site=register.rows.find(r=>r[2]==='DK'&&(r[6]&1)&&r[10]==='panel_exact'&&register.rows.filter(a=>a[0]===r[0]&&a[1]===r[1]).length===1);
+assert(site,'no individually geolocated Danish carving site');
+await ev(f+".document.querySelector('.maplink').click()");
+await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('#a').value=-9000;document.querySelector('#a').dispatchEvent(new Event('input'));document.querySelector('#b').value=0;document.querySelector('#b').dispatchEvent(new Event('input'));for(let i=0;i<5;i++){const b=document.querySelector('[data-f='+CSS.escape(String(i))+']');if(b.getAttribute('aria-pressed')==='true')b.click()}");
+await setRegister(1);
+await ev("window.__testMap.setView("+JSON.stringify(site.slice(0,2))+",16,{animate:false});void 0");
+await sleep(250);
+const point=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(site.slice(0,2))+")");
+assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside viewport');
+await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
+await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
+assert.equal(await ev("document.querySelector('#card a').getAttribute('href')"),site[11]);
+assert((await ev("document.querySelector('#card').textContent")).includes('registrert feltposisjon'));
+await setRegister(0);
+assert.equal(await ev("document.querySelector('#card').hidden"),true);
+console.log('PASS: Danish register marker at source coordinates, linked record and category deselection');
 assert.equal(errors.length,0,JSON.stringify(errors));
 console.log('PASS: mobile viewport, both pinch gestures, mode swap, camera retention, family filter, palette, time filter');
-}catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();server.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}
+}catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}
