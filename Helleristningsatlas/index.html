@@ -5,7 +5,7 @@
 <style>
 /* VOICE: quiet field atlas, the carvings speak.
    IDEA: an archaeologist's survey map with every traced figure pinned where it was cut.
-   PICTURE: the map itself, each figure drawn as its own silhouette, packed in a spiral at its panel.
+   PICTURE: coordinate-anchored symbols; crowded sites open a separate form collection.
    COLOUR and TYPE: granite land, slate sea, five motif-family inks; Inter.
    LAYOUT: full-bleed map, one glass panel at the bottom (type chips + time range), one card on tap. */
 :root{color-scheme:light dark;
@@ -119,18 +119,18 @@ const initial=session.get(SHARED,{fam:store.get('ha.fam',[0,1,1,1,1]),a:-9000,b:
 const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true,true,true];
 const S = {F:null, paths:[], groups:[], fam:validFam(initial.fam), a:Number.isFinite(initial.a)?initial.a:-9000, b:Number.isFinite(initial.b)?initial.b:0, hit:null, sel:null};
 const shared=()=>({fam:S.fam.slice(),a:S.a,b:S.b});
-const frame=$('formsFrame');let frameReady=false,frameStarted=false,wanted=session.get(MODE,'map')==='forms'?'forms':'map';
+const frame=$('formsFrame');let frameReady=false,frameStarted=false,wanted=session.get(MODE,'map')==='forms'?'forms':'map',wantedScope=null;
 function sendState(){session.set(SHARED,shared());if(frameReady)frame.contentWindow.postMessage({type:'ha:state',state:shared()},location.origin)}
 function loadForms(){if(!frameStarted){frameStarted=true;frame.src='view/?embed=1'}}
-function switchMode(mode){wanted=mode==='forms'?'forms':'map';session.set(MODE,wanted);
- if(wanted==='forms'){loadForms();sendState()}
+function switchMode(mode,scope=null){wanted=mode==='forms'?'forms':'map';wantedScope=scope;session.set(MODE,wanted);
+ if(wanted==='forms'){loadForms();sendState();if(frameReady)frame.contentWindow.postMessage({type:'ha:scope',ids:wantedScope},location.origin)}
  const show=wanted==='forms'&&frameReady;
  document.body.classList.toggle('forms',show);frame.inert=!show;frame.setAttribute('aria-hidden',String(!show));
  if(show){frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);frame.focus()}
  else if(wanted==='map'){map.invalidateSize({pan:false,animate:false});layer.requestDraw();$('gridMode')?.focus({preventScroll:true})}
 }
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data)return;
- if(e.data.type==='ha:ready'){frameReady=true;sendState();if(wanted==='forms')switchMode('forms')}
+ if(e.data.type==='ha:ready'){frameReady=true;sendState();if(wanted==='forms')switchMode('forms',wantedScope)}
  if(e.data.type==='ha:mode'&&e.data.mode==='map')switchMode('map');
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state;S.fam=validFam(v.fam);if(Number.isFinite(v.a)&&Number.isFinite(v.b)){S.a=Math.max(-9000,Math.min(0,v.a));S.b=Math.max(S.a,Math.min(0,v.b))} A.value=S.a;B.value=S.b;$('span').textContent=span(S.a,S.b);store.set('ha.fam',S.fam.map(Number));session.set(SHARED,shared());renderChips();hist();refresh()}
 });
@@ -174,30 +174,36 @@ const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && 
 const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
 
 function layoutGlyphs(m,z,g){
-  const spacing=g>=6?g+12:2*Math.max(1.6,g*.32)+2,step=spacing*.92;
-  const cells=new Map(),positions=[];
-  function reserve(x,y){
-    const cx=Math.floor(x/spacing),cy=Math.floor(y/spacing);
+  const spacing=g+4,cells=new Map(),positions=[];
+  for(const grp of S.groups){
+    const ids=grp.ix.filter(visible);
+    if(!ids.length)continue;
+    const row=S.F.rows[ids[0]],p=m.project([row[0],row[1]],z),x=p.x,y=p.y,cx=Math.floor(x/spacing),cy=Math.floor(y/spacing);
+    let nearest=null,best=Infinity;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
       const q=cells.get((cx+dx)+','+(cy+dy));
-      if(q&&Math.abs(q.x-x)<spacing&&Math.abs(q.y-y)<spacing)return false;
+      if(!q||Math.abs(q.x-x)>=spacing||Math.abs(q.y-y)>=spacing)continue;
+      const distance=(q.x-x)**2+(q.y-y)**2;
+      if(distance<best){nearest=q;best=distance}
     }
-    cells.set(cx+','+cy,{x,y});return true;
+    if(nearest){nearest.ids.push(...ids);continue}
+    const q={i:ids[0],ids,x,y};cells.set(cx+','+cy,q);positions.push(q);
   }
-  for(const grp of S.groups){
-    const p=m.project(grp.ll,z);let k=0;
-    for(const i of grp.ix){
-      if(!visible(i))continue;
-      for(;;){
-        const r=step*Math.sqrt(k+(k?.5:0)),t=k*2.399963229728653;
-        const x=p.x+r*Math.cos(t),y=p.y+r*Math.sin(t);k++;
-        if(reserve(x,y)){positions.push({i,x,y});break}
-      }
-    }
-  }
-  return {z,positions};
+  return {z,g,positions};
 }
 
+function paintCluster(ctx,q,x,y,g,dpr,rows){
+  const counts=[0,0,0,0,0];
+  for(const i of q.ids)counts[rows[i][6]]++;
+  const radius=Math.min(g*.42,10),total=q.ids.length;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  let start=-Math.PI/2;
+  for(let f=0;f<5;f++){
+    if(!counts[f])continue;
+    const end=start+Math.PI*2*counts[f]/total;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,radius,start,end);ctx.closePath();ctx.fillStyle=C.fam[f];ctx.fill();start=end;
+  }
+}
 
 const Glyphs = L.Layer.extend({
   onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs'); m.getPanes().overlayPane.appendChild(this._c); m.on('move zoom moveend zoomend resize viewreset', this.requestDraw, this); this.draw(); },
@@ -205,40 +211,40 @@ const Glyphs = L.Layer.extend({
   requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()});},
   draw(){
     if (!S.F) return;
-    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), sc = g / 100;
+    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = z<9?Math.min(9,glyphPx(z)):Math.min(44,glyphPx(z)*.55), sc = g / 100;
     const cw=Math.round(sz.x*dpr),ch=Math.round(sz.y*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
     const rect=card.hidden?null:card.getBoundingClientRect(),base=m.getContainer().getBoundingClientRect();
     const blocked=(x,y,r)=>rect&&x+r+8>rect.left-base.left&&x-r-8<rect.right-base.left&&y+r+8>rect.top-base.top&&y-r-8<rect.bottom-base.top;
     paintSites(ctx,m,sz,dpr,z,blocked);
-    const hx = [], hy = [], hi = [], rows = S.F.rows;
+    const hx = [], hy = [], hi = [], groups=[], rows = S.F.rows;
     if(!this._layout||this._layout.z!==z)this._layout=layoutGlyphs(m,z,g);
     const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin());
     for(const q of this._layout.positions){
       const i=q.i,x=q.x-origin.x,y=q.y-origin.y;
       if(x<-g||y<-g||x>sz.x+g||y>sz.y+g||blocked(x,y,g/2+1))continue;
       const col=C.fam[rows[i][6]],path=S.paths[i];
-      if(g>=6){
+      if(q.ids.length>1){paintCluster(ctx,q,x,y,g,dpr,rows)}else if(z>=9){
         ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));
         ctx.fillStyle=col;ctx.fill(path,'evenodd');
       }else{
         ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=col;ctx.beginPath();
         ctx.arc(x,y,Math.max(1.6,g*.32),0,Math.PI*2);ctx.fill();
       }
-      hx.push(x);hy.push(y);hi.push(i);
+      hx.push(x);hy.push(y);hi.push(i);groups.push(q.ids);
     }
-    S.hit = {x:hx, y:hy, i:hi, g};
+    S.hit = {x:hx, y:hy, i:hi, groups, g};
   }
 });
 const layer = new Glyphs();
 
 function pick(cp){
-  const h = S.hit; if (!h) return -1; let best = -1, bd = Math.max(22, h.g * .6) ** 2;
-  for (let k = 0; k < h.x.length; k++) { const d = (h.x[k]-cp.x)**2 + (h.y[k]-cp.y)**2; if (d < bd) { bd = d; best = h.i[k]; } }
+  const h = S.hit; if (!h) return -1; let best = -1, bd = Math.max(15, h.g * .6) ** 2;
+  for (let k = 0; k < h.x.length; k++) { const d = (h.x[k]-cp.x)**2 + (h.y[k]-cp.y)**2; if (d < bd) { bd = d; best = k; } }
   return best;
 }
-map.on('click', e => {const i=pick(e.containerPoint);if(i>=0)return openCard(i);const r=pickSite(e.containerPoint);r?openSite(r):closeCard()});
+map.on('click', e => {const k=pick(e.containerPoint);if(k>=0){const ids=S.hit.groups[k];if(ids.length===1)return openCard(ids[0]);closeCard();return switchMode('forms',ids.map(i=>S.F.rows[i][17]))}const r=pickSite(e.containerPoint);r?openSite(r):closeCard()});
 if (!matchMedia('(pointer:coarse)').matches) { let q = false;
   map.on('mousemove', e => { if (q) return; q = true; requestAnimationFrame(() => { q = false; map.getContainer().style.cursor = pick(e.containerPoint)>=0||pickSite(e.containerPoint)?'pointer':''; }); }); }
 
@@ -331,7 +337,7 @@ Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.jso
   land = L.geoJSON(outline, {pane:'land', interactive:false, style:styleLand}).addTo(map);
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   const by = new Map();
-  F.rows.forEach((r, i) => { const k = r[0].toFixed(3) + ',' + r[1].toFixed(3); if (!by.has(k)) by.set(k, {ll:[r[0], r[1]], ix:[]}); by.get(k).ix.push(i); });
+  F.rows.forEach((r, i) => { const k = r[0] + ',' + r[1]; if (!by.has(k)) by.set(k, {ll:[r[0], r[1]], ix:[]}); by.get(k).ix.push(i); });
   const rank = ORDER.reduce((o, f, k) => (o[f] = k, o), {});
   S.groups = [...by.values()].sort((a, b) => b.ix.length - a.ix.length);
   S.groups.forEach(g => g.ix.sort((x, y) => rank[F.rows[x][6]] - rank[F.rows[y][6]] || F.rows[x][13] - F.rows[y][13]));

@@ -18,7 +18,6 @@ const until=async (expr,n=100)=>{for(let i=0;i<n;i++){if(await ev(expr))return;a
 await send('Runtime.enable');await send('Page.enable');
 await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"});
 
-await send('Page.addScriptToEvaluateOnNewDocument',{source:"(()=>{const p=CanvasRenderingContext2D.prototype,f=p.fill,c=p.clearRect;p.clearRect=function(...a){if(this.canvas.classList.contains('glyphs'))this.canvas.__boxes=[];return c.apply(this,a)};p.fill=function(...a){if(this.canvas.classList.contains('glyphs')&&a[0] instanceof Path2D){const m=this.getTransform();(this.canvas.__boxes??=[]).push([m.e,m.f,m.a*100,m.d*100])}return f.apply(this,a)}})()"});
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
 await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
 await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
@@ -107,19 +106,52 @@ assert(cluster,'dense figure cluster unavailable');
 await ev("for(let i=0;i<5;i++){const b=document.querySelector('[data-f='+CSS.escape(String(i))+']');if(b.getAttribute('aria-pressed')==='false')b.click()}");
 await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+",15,{animate:false});void 0");
 await sleep(300);
-const boxes=()=>ev("document.querySelector('canvas.glyphs').__boxes");
-const checkSpacing=async zoom=>{
- await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+","+zoom+",{animate:false});void 0");await sleep(350);
- const b=await boxes();assert(b.length>10,'dense view not rendered at '+zoom);
- let overlaps=0,minGap=Infinity;
- for(let i=0;i<b.length;i++)for(let j=0;j<i;j++){const a=b[i],c=b[j],gap=Math.max(Math.max(a[0],c[0])-Math.min(a[0]+a[2],c[0]+c[2]),Math.max(a[1],c[1])-Math.min(a[1]+a[3],c[1]+c[3]));minGap=Math.min(minGap,gap);if(gap<-.01)overlaps++}
- console.log('glyph spacing',zoom,b.length,'overlaps',overlaps,'min gap',minGap.toFixed(2));
- assert.equal(overlaps,0,'glyph boxes overlap at zoom '+zoom);
+const excluded=await(await fetch(new URL('excluded-figures.json',atlasUrl))).json();
+const review=await(await fetch(new URL('review-figures.json',atlasUrl))).json();
+const junk=figures.motif_classes.indexOf('non_motif_artifact');
+const expected=figures.rows.filter(r=>(r[7]!==junk||Object.hasOwn(review,r[17]))&&!Object.hasOwn(excluded,r[17])&&r[14]>=-9000&&r[13]<=0).length;
+const layout=()=>ev("Object.values(window.__testMap._layers).find(l=>l._layout?.positions)._layout");
+const checkAnchors=async zoom=>{
+ await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+","+zoom+",{animate:false});void 0");await sleep(250);
+ const q=await layout(),ids=q.positions.flatMap(p=>p.ids);
+ assert.equal(ids.length,expected,'all eligible figures accounted for at zoom '+zoom);
+ assert.equal(new Set(ids).size,expected,'duplicate figure membership');
+ assert(q.positions.every(p=>p.ids.includes(p.i)),'marker anchor must be a member');
+ const anchors=await ev("(()=>{const m=window.__testMap,z=m.getZoom(),l=Object.values(m._layers).find(l=>l._layout?.positions)._layout,coords="+JSON.stringify(figures.rows.map(r=>r.slice(0,2)))+";return l.positions.map(p=>({anchor:m.project(coords[p.i],z),members:p.ids.map(i=>m.project(coords[i],z))}))})()");
+ let maxShift=0;
+ for(let i=0;i<q.positions.length;i++){
+  const p=q.positions[i],a=anchors[i];maxShift=Math.max(maxShift,Math.hypot(p.x-a.anchor.x,p.y-a.anchor.y));
+  assert(a.members.every(v=>Math.abs(v.x-p.x)<q.g+4.0001&&Math.abs(v.y-p.y)<q.g+4.0001),'cluster includes a distant source');
+  for(let j=0;j<i;j++){const n=q.positions[j];assert(Math.abs(p.x-n.x)>=q.g+4-1e-6||Math.abs(p.y-n.y)>=q.g+4-1e-6,'overlapping marker frames')}
+ }
+ assert(maxShift<1e-6,'artificial geographic displacement');
+ console.log('PASS: zoom',zoom,q.positions.length,'anchored markers,',ids.length,'figures, displacement',maxShift,'px');
+ return q;
 };
-for(const z of [7,10,13,15,17])await checkSpacing(z);
-await checkSpacing(15);
+for(const z of [4,7,10,13,15,17,19])await checkAnchors(z);
+await ev("window.__testMap.fitBounds([[54.6,4.6],[71.2,31.2]],{animate:false});void 0");await sleep(350);
 if(process.env.ATLAS_SPACING_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SPACING_SCREENSHOT,Buffer.from(shot.data,'base64'))}
-const glyphPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(cluster[0].slice(0,2))+")");
+const l=await checkAnchors(19),group=l.positions.filter(p=>p.ids.length>1).sort((a,b)=>b.ids.length-a.ids.length)[0];
+assert(group,'anchored group unavailable');
+const globalCam=await gridcam();
+await ev("window.__testMap.setView("+JSON.stringify(figures.rows[group.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);
+const groupPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[group.i].slice(0,2))+")");
+await touch('touchStart',[[groupPoint.x,groupPoint.y,1]]);await touch('touchEnd',[]);
+await until("document.body.classList.contains('forms')");
+await until(f+".document.querySelector('#status').textContent.includes('former i gruppa')");
+const scopeCount=await ev("Array.from("+f+".document.querySelectorAll('.family small.exact')).reduce((s,e)=>s+Number(e.textContent.replace(/[^0-9]/g,'')),0)");
+assert.equal(scopeCount,group.ids.length,'local form scope has the exact group membership');
+await ev(f+".document.querySelector('.maplink').click()");await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('#gridMode').click()");await until("document.body.classList.contains('forms')");await until(f+".document.querySelector('#status').textContent===''");
+await sleep(250);
+assert.deepEqual(await gridcam(),globalCam,'group exploration overwrote global form camera');
+await ev(f+".document.querySelector('.maplink').click()");await until("!document.body.classList.contains('forms')");
+console.log('PASS: group tap opens exactly its figures and leaves global camera intact');
+const single=l.positions.find(p=>p.ids.length===1&&figures.rows[p.i][0]>55&&figures.rows[p.i][0]<71);
+assert(single,'no singleton marker');
+await ev("window.__testMap.setView("+JSON.stringify(figures.rows[single.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);
+const glyphPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[single.i].slice(0,2))+")");
+const beforeCard=await ev("document.querySelector('canvas.glyphs').toDataURL()");
 await touch('touchStart',[[glyphPoint.x,glyphPoint.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')",20);
 assert.equal(await ev("document.querySelector('#card [data-step]')===null"),true);
@@ -130,7 +162,7 @@ const alpha=()=>ev("(()=>{const c=document.querySelector('canvas.glyphs'),r=c.ge
 assert.equal(await alpha(),0,'map glyphs overlap transparent card');
 if(process.env.ATLAS_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SCREENSHOT,Buffer.from(shot.data,'base64'))}
 await ev("document.querySelector('#card .x').click()");
-assert(await alpha()>0,'glyphs did not return when card closed');
+assert.equal(await ev("document.querySelector('canvas.glyphs').toDataURL()"),beforeCard,'closing the detail card must restore the previous map');
 console.log('PASS: transparent detail card has no underlying glyphs, no paging controls, glyphs restored on close');
 
 assert.equal(errors.length,0,JSON.stringify(errors));

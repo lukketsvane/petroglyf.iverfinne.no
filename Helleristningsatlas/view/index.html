@@ -91,31 +91,32 @@ const SHARED='ha.shared.v2',CAMKEY='ha.grid.camera.v2',AXES='ha.grid.axes.v2',MO
 const embedded=window.parent!==window&&new URLSearchParams(location.search).has('embed');
 const init=session.get(SHARED,{fam:[false,true,true,true,true],a:-9000,b:0});
 const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true,true,true];
-let F,all=[],items=[],active=validFam(init.fam),from=Number.isFinite(init.a)?init.a:-9000,to=Number.isFinite(init.b)?init.b:0,columns=1,rows=1,W=0,H=0,D=1,cam={x:0,y:0,z:1},dirty=false,loaded=false;
+let F,all=[],items=[],active=validFam(init.fam),from=Number.isFinite(init.a)?init.a:-9000,to=Number.isFinite(init.b)?init.b:0,columns=1,rows=1,W=0,H=0,D=1,cam={x:0,y:0,z:1},dirty=false,loaded=false,scope=null;
 const share=()=>{const state={fam:active.slice(),a:from,b:to};session.set(SHARED,state);if(embedded)parent.postMessage({type:'ha:state',state},location.origin)};
 const inTime=a=>a.r[14]>=from&&a.r[13]<=to;
+const inScope=a=>!scope||scope.has(a.r[17]);
 const cell=104,span=54,assets=new Map(),pointers=new Map();
 for(const id of ['x','y'])$(id).innerHTML=Object.entries(dim).map(([k,d])=>'<option value="'+k+'">'+d[0]+'</option>').join('');
 const axes=session.get(AXES,{x:'ratio',y:'density'});
 $('x').value=Object.hasOwn(dim,axes.x)?axes.x:'ratio';$('y').value=Object.hasOwn(dim,axes.y)?axes.y:'density';
 const usableH=()=>Math.max(80,H-$('panel').offsetHeight-22);
 const center=()=>({x:W/2,y:usableH()/2});
-function saveCamera(){if(!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
+function saveCamera(){if(scope||!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
 function constrain(){if(!items.length)return;const h=usableH(),bw=columns*cell*cam.z,bh=rows*cell*cam.z;
  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));cam.x=bw<=W?(W-bw)/2:clamp(cam.x,W-bw-W*.25,W*.25);cam.y=bh<=h?(h-bh)/2:clamp(cam.y,h-bh-h*.25,h*.25)}
 function anchor(){if(!items.length)return null;const c=center(),u=(c.x-cam.x)/cam.z,v=(c.y-cam.y)/cam.z,j=Math.max(0,Math.min(columns-1,Math.floor(u/cell))),k=Math.max(0,Math.min(rows-1,Math.floor(v/cell))),a=items[j]?.[Math.min(k,(items[j]?.length||1)-1)];return {id:a?.i,u:u/(columns*cell),v:v/(rows*cell),dx:u-(j+.5)*cell,dy:v-(k+.5)*cell}}
 function filters(){
- const counts=[0,0,0,0,0];for(const a of all)if(inTime(a))counts[a.r[6]]++;
+ const counts=[0,0,0,0,0];for(const a of all)if(inScope(a)&&inTime(a))counts[a.r[6]]++;
  const limited=from!==-9000||to!==0;$('dateFilter').hidden=!limited;$('dateFilter').textContent=limited?nf.format(Math.abs(from))+'–'+nf.format(Math.abs(to))+' f.Kr. ×':'';
  $('filters').innerHTML=ORDER.map(f=>'<button type="button" class="family" data-f="'+f+'" style="--family-ink:var(--f'+f+')" aria-pressed="'+active[f]+'" aria-label="'+FAM[f]+', '+nf.format(counts[f])+'"><span class="full">'+FAM[f]+'</span><span class="short">'+SHORT[f]+'</span><small class="exact">'+nf.format(counts[f])+'</small><small class="compact">'+compact(counts[f])+'</small></button>').join('');
 }
 function arrange(first=false){
  const prev=anchor(),saved=first?session.get(CAMKEY,null):null;
- const xs=dim[$('x').value][1],ys=dim[$('y').value][1],a=all.filter(a=>active[a.r[6]]&&inTime(a)).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
+ const xs=dim[$('x').value][1],ys=dim[$('y').value][1],a=all.filter(a=>inScope(a)&&active[a.r[6]]&&inTime(a)).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
  rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,usableH()))))));
  columns=Math.max(1,Math.ceil(a.length/rows));items=[];
  for(let j=0;j<columns;j++)items.push(a.slice(j*rows,(j+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
- $('status').textContent=a.length?'':'ingen former';stopMomentum();
+ $('status').textContent=a.length?(scope?nf.format(a.length)+' former i gruppa':''):'ingen former';stopMomentum();
  let z=cam.z,u=columns*cell/2,v=rows*cell/2;
  if(saved&&[saved.z,saved.u,saved.v].every(Number.isFinite)){z=Math.max(.015,Math.min(12,saved.z));u=saved.u;v=saved.v}
  else if(prev){u=prev.u*columns*cell;v=prev.v*rows*cell;for(let j=0;j<items.length;j++){const k=items[j].findIndex(a=>a.i===prev.id);if(k>=0){u=(j+.5)*cell+prev.dx;v=(k+.5)*cell+prev.dy;break}}}
@@ -213,6 +214,11 @@ $('x').addEventListener('change',axisChange);$('y').addEventListener('change',ax
 $('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange()});
 document.querySelector('.maplink').addEventListener('click',e=>{stopMomentum();saveCamera();session.set(MODE,'map');if(embedded){e.preventDefault();parent.postMessage({type:'ha:mode',mode:'map'},location.origin)}});
 addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent||!e.data)return;
+ if(e.data.type==='ha:scope'){
+  const ids=Array.isArray(e.data.ids)?new Set(e.data.ids):null;
+  const changed=Boolean(ids)!==Boolean(scope)||ids&&(ids.size!==scope?.size||[...ids].some(id=>!scope.has(id)));
+  if(changed){if(!scope)saveCamera();scope=ids;if(loaded){items=[];cam={x:0,y:0,z:1};filters();arrange(!scope)}}
+ }
  if(e.data.type==='ha:activate'){if(e.data.theme==='dark'||e.data.theme==='light')document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme;resize();render()}
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state,n=validFam(v.fam),a=Number.isFinite(v.a)?v.a:-9000,b=Number.isFinite(v.b)?v.b:0;
   const changed=n.some((v,i)=>v!==active[i])||a!==from||b!==to;active=n;from=a;to=b;session.set(SHARED,{fam:active,a:from,b:to});if(loaded&&changed){filters();arrange()}}
