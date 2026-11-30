@@ -1,0 +1,190 @@
+import argparse
+from collections import Counter
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+from urllib.parse import urlsplit
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
+
+DEFAULT_OUTPUT = ROOT / "data/releases/v0.1.0-draft"
+PUBLIC_COLUMNS = {
+    "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer rights_holder licence licence_url commercial_ok confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
+    "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
+    "sources": "source_id source_archive source_folder media_type quarantined sha256 source_url site region country rights_holder licence licence_url commercial_ok raw_status".split(),
+    "dual_trace_qa": "figure_id core_region source_archive media_type motif_family polygon_iou hausdorff_px mean_boundary_dist_px area_delta_pct topology_agreement severity cause_category".split(),
+}
+EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
+EXTRA["trace_iou"] = pa.float64()
+
+
+def schema_for(archive, name):
+    original = pq.read_schema(archive / "dataset" / (name + ".parquet"))
+    types = {f.name: f.type for f in original}
+    return pa.schema([(c, types[c] if c in types else EXTRA[c]) for c in PUBLIC_COLUMNS[name]])
+
+
+def public_url(url):
+    if not url:
+        return True
+    p = urlsplit(url)
+    return p.scheme in ("http", "https") and bool(p.netloc) and not (p.username or p.password)
+
+
+def validate_export(output):
+    output = Path(output)
+    manifest = read_json(output / "MANIFEST.json")
+    require(manifest["status"] == "draft_not_published", "Unexpected release status")
+    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in TABLES)}, "Unexpected manifest files")
+    require({p.name for p in output.iterdir()} == set(manifest["files"]) | {"MANIFEST.json"}, "Unexpected release contents")
+    tables = {}
+    for name, checksum in manifest["files"].items():
+        require(sha256(output / name) == checksum, "Release hash mismatch: " + name)
+        if name.endswith(".parquet"):
+            key = name[:-8]
+            t = pq.read_table(output / name)
+            require(t.column_names == PUBLIC_COLUMNS[key], "Unexpected release fields")
+            require(t.num_rows == manifest["rows"][key], "Release count mismatch")
+            ids = t[TABLES[key]].to_pylist()
+            require(None not in ids and len(set(ids)) == len(ids), "Duplicate or missing ID")
+            tables[key] = t
+    f, s, a, q = (tables[k] for k in ("figures", "sites", "sources", "dual_trace_qa"))
+    require(set(f["source_id"].to_pylist()) <= set(a["source_id"].to_pylist()), "Unlinked figure sources")
+    require(set(x for x in f["site_uid"].to_pylist() if x is not None) <= set(s["site_uid"].to_pylist()), "Unlinked site")
+    require(set(q["figure_id"].to_pylist()) <= set(f["figure_id"].to_pylist()), "Unlinked QA")
+    require(all(f["svg_figures_d"].to_pylist()), "Missing geometry")
+    require("exclude" not in f["atlas_decision"].to_pylist(), "Excluded geometry exported")
+    for t in (f, s, a):
+        require(all(public_url(x) for x in t["source_url"].to_pylist()), "Unexpected source URL")
+    return manifest
+
+
+def build_card(counts, stats, provenance):
+    configs = "\n".join(f"  - config_name: {name}\n    data_files:\n      - split: train\n        path: {name}.parquet" for name in TABLES)
+    return f"""---
+pretty_name: Petroglyf Nordic Rock Art
+language:
+  - en
+license: other
+license_name: mixed-source-provenance
+license_link: https://github.com/lukketsvane/petroglyf.iverfinne.no/blob/main/docs/DATA_POLICY.md
+tags:
+  - archaeology
+  - rock-art
+  - cultural-heritage
+  - svg
+  - geospatial
+  - research
+configs:
+{configs}
+---
+
+# Petroglyf: Nordic Rock Art (draft v0.1.0)
+
+**Release candidate, not a published or fully validated archaeological dataset.**
+
+Petroglyf catalogues derived vector tracings of historical rock carvings and associated records. It contains no source photographs, scans, raw archival image files or QA overlay images. Place names and source classifications are retained as recorded. Four tables are linked by stable identifiers.
+
+| Configuration | Records |
+|---|---:|
+| figures | {counts['figures']:,} |
+| sites | {counts['sites']:,} |
+| sources | {counts['sources']:,} |
+| dual_trace_qa | {counts['dual_trace_qa']:,} |
+
+The figures configuration preserves the archived vector path, original viewBox and even-odd fill rule. Known atlas exclusions and unmatched geometry are omitted. Review records and automated trace disagreements remain explicitly flagged. Independent trace agreement is not archaeological authentication. The source catalogue includes metadata for quarantined images; image content is not included.
+
+## Quality and coverage
+
+- Independent trace-agreement passes included: {stats['trace_agreement_passes']:,}.
+- Figures without an independent second trace: {stats['not_dual_traced']:,}.
+- Coordinates are reported source locations, often site centroids, not measured positions of individual carvings. Country bounding-box checks are only a plausibility screen. Coordinates failing that screen are null in this export.
+- No absolute physical scale is inferred where none is documented.
+- Nordic coverage is incomplete. Missing records are not evidence that no carvings exist.
+
+## Geometry and attribution
+
+Ancient motifs are distinct from modern source representations. These are derived paths, not source image files. Per-record source links, attribution and recorded licence information are retained; they do not constitute blanket rights clearance. This mixed-source candidate is kept local until release review is complete.
+
+## Usage
+
+~~~python
+from datasets import load_dataset
+figures = load_dataset("parquet", data_files="figures.parquet", split="train")
+~~~
+
+The Hub train split is a storage convention, not an evaluation partition. Group by source SHA-256 and archaeological site when designing machine-learning train/test splits. Never randomly split sibling crops from the same source.
+
+## Reproducibility
+
+Source snapshot: {provenance['source_commit']}.
+
+MANIFEST.json contains file checksums, row counts and input fingerprints. Preparation and validation code is available at [Petroglyf](https://github.com/lukketsvane/petroglyf.iverfinne.no). Cite the source institutions and the exact release revision alongside the project.
+"""
+
+
+def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT):
+    archive, database, atlas, output = map(Path, (archive, database, atlas, output))
+    require(not output.exists(), f"Release already exists: {output}. Use a new version directory.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with closing(connect_readonly(database)) as db, tempfile.TemporaryDirectory(prefix="release-", dir=output.parent) as temp:
+        verify_connection(db)
+        verify_inputs(db, archive, atlas)
+        db.row_factory = sqlite3.Row
+        provenance = fingerprint(archive, atlas)
+        stage = Path(temp) / "candidate"
+        stage.mkdir()
+        counts = {}
+        statuses = Counter()
+        where = "geometry_status='matched' AND coalesce(atlas_decision,'')!='exclude' AND coalesce(motif_class,'')!='non_motif_artifact'"
+        queries = {
+            "figures": f"FROM figure_catalog WHERE {where}",
+            "sites": "FROM sites JOIN site_audit USING(site_uid)",
+            "sources": "FROM sources JOIN source_audit USING(source_id)",
+            "dual_trace_qa": f"FROM dual_trace_qa WHERE figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where})",
+        }
+        for name, query in queries.items():
+            schema = schema_for(archive, name)
+            bools = [f.name for f in schema if pa.types.is_boolean(f.type)]
+            cursor = db.execute(f"SELECT {','.join(PUBLIC_COLUMNS[name])} {query} ORDER BY {TABLES[name]}")
+            count = 0
+            with pq.ParquetWriter(stage / (name + ".parquet"), schema, compression="zstd") as writer:
+                while batch := cursor.fetchmany(512):
+                    rows = [dict(r) for r in batch]
+                    for r in rows:
+                        for key in bools:
+                            if r[key] is not None:
+                                r[key] = bool(r[key])
+                        if name in ("figures", "sites") and r["coordinate_status"] != "reported":
+                            r["lat"] = r["lon"] = None
+                        if name == "figures":
+                            statuses[r["dual_trace_qa_status"]] += 1
+                    writer.write_table(pa.Table.from_pylist(rows, schema=schema))
+                    count += len(rows)
+            counts[name] = count
+            print(f"Exported {name}: {count:,}", flush=True)
+        stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
+        (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
+        manifest = {"version": "0.1.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
+        (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        validate_export(stage)
+        stage.rename(output)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=["build", "check"], default="build", nargs="?")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    manifest = build(output=args.output) if args.action == "build" else validate_export(args.output)
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__":
+    main()

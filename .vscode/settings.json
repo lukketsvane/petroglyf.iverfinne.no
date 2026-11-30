@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/out": true,
+    "**/__pycache__": true
+  },
+  "search.exclude": {
+    "**/helleristninger/**": true,
+    "**/data/**": true,
+    "**/atlas/*.json": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
+}

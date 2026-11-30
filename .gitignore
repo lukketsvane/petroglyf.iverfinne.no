@@ -5,3 +5,11 @@ __pycache__/
 /node_modules/
 /.next/
 /out/
+
+/.venv/
+/data/
+/.local/
+/scripts/bedrock.py
+.env
+.env.*
+!.env.example

@@ -94,7 +94,7 @@ assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside
 await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
 assert.equal(await ev("document.querySelector('#card a').getAttribute('href')"),site[11]);
-assert((await ev("document.querySelector('#card').textContent")).includes('registrert feltposisjon'));
+assert((await ev("document.querySelector('#card').textContent")).includes('Reported panel position'));
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);
 console.log('PASS: Danish register marker at source coordinates, linked record and category deselection');
@@ -138,7 +138,7 @@ await ev("window.__testMap.setView("+JSON.stringify(figures.rows[group.i].slice(
 const groupPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[group.i].slice(0,2))+")");
 await touch('touchStart',[[groupPoint.x,groupPoint.y,1]]);await touch('touchEnd',[]);
 await until("document.body.classList.contains('forms')");
-await until(f+".document.querySelector('#status').textContent.includes('former i gruppa')");
+await until(f+".document.querySelector('#status').textContent.includes('forms in group')");
 const scopeCount=await ev("Array.from("+f+".document.querySelectorAll('.family small.exact')).reduce((s,e)=>s+Number(e.textContent.replace(/[^0-9]/g,'')),0)");
 assert.equal(scopeCount,group.ids.length,'local form scope has the exact group membership');
 await ev(f+".document.querySelector('.maplink').click()");await until("!document.body.classList.contains('forms')");

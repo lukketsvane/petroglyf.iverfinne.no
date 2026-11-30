@@ -63,7 +63,7 @@ def main():
     path = ROOT/'helleristninger/dataset/sites.jsonl'
     with path.open(encoding='utf-8-sig') as f:
         data = export(json.loads(line) for line in f if line.strip())
-    target = ROOT/'Helleristningsatlas/register.json'
+    target = ROOT/'atlas/register.json'
     target.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     print(json.dumps({'total':len(data['rows']),'summary':data['summary'],'excluded':data['excluded']},ensure_ascii=False,indent=2))
 

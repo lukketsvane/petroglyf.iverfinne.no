@@ -1,34 +1,80 @@
 # Petroglyf
 
-Hovudprosjekt for nordisk bergkunst: kjeldeinnsamling, forskingsdatabase, vektorisering, kvalitetssikring, kart og formutforsking.
+A scientific research catalogue and visual explorer of Nordic rock art.
 
-## Lokalt
+**Website:** https://petroglyf.iverfinne.no/
+**Form explorer:** https://petroglyf.iverfinne.no/view/
 
-`helleristninger/` er det lokale forskingsarkivet, med `dataset/figures.jsonl`, `dataset/sites.jsonl`, Parquet-filer, `scientific_record/svg/`, kjeldemanifest, analyse- og sporingsverktøy. `MIGRATION_MANIFEST.json` dokumenterer Git-revisjonen, SHA-256 og manglande råfiler. Arkivet er ikkje offentleg publisert og er ekskludert frå Git.
+The objective is to document publicly recorded rock carvings across the Nordic region, preserving source geometry, archaeological context, provenance, uncertainty and attribution. The collection is incomplete and is not an authenticated census of individual ancient motifs.
 
-`Helleristningsatlas/` inneheld den kuraterte atlasgeometrien og dei eksisterande visningsmotorane. Next.js App Router i `app/` rendrar kartet, formutforskinga og dei offentlege JSON-rutene. Råmateriale og uavklarte figurar skal ikkje automatisk overførast dit. Lokalitetar og individuelle figurar er ulike typar registreringar; koordinatar, kjelder, lisensar og kvalitet må bevarast.
+## Quick start
 
-## Import
+Requires Node.js 24 and Python 3.11. Run from the repository root.
 
-På ei ny maskin med jigsaw-repoet i nabomappa, hent kjelderevisjonen med `git fetch origin main` i kjelderepoet. Frå dette prosjektet:
-
-```powershell
-python scripts/import_research.py
-```
-
-Importen les forskingsfilene frå `origin/main` utan å endre kjelderepoet sitt arbeidsområde. Han sjekkar Git-objekthashar og råfilhashar, og nektar å overskrive eit eksisterande forskingsarkiv.
-
-## Nettstad
-
-```powershell
+~~~powershell
 npm ci
 npm run dev
-```
+~~~
 
-Kart: `http://localhost:3000/`. Formutforsking: `/view/`. Køyr `npm test` mot den aktive utviklingsserveren, eller set `ATLAS_URL` til ei anna utgåve. `npm run build` eksporterer den statiske Next.js-appen til `out/`, som Vercel publiserer frå `main`. Det lokale forskingsarkivet blir ikkje med.
+Open http://localhost:3000/. The Next.js application serves both the geographic atlas and the form explorer.
 
-`python scripts/build_register.py` byggjer det offentlege registerlaget frå forskingsdatabasen. Registrerte lokalitetar er skilde frå teikna motiv, med kjelde og oppgjeven koordinatpresisjon.
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-research.txt
+.\.venv\Scripts\python.exe -m research.catalog build
+.\.venv\Scripts\python.exe -m research.catalog check
+.\.venv\Scripts\python.exe -m research.release build
+.\.venv\Scripts\python.exe -m research.release check
+~~~
 
-## Dekningsmål
+The Python commands require the local research snapshot. Restore it once with the import script described below. The public atlas builds without the private archive.
 
-Alle offentleg dokumenterte helleristningar i Noreg, Sverige, Danmark, Finland, Åland, Island, Grønland og Færøyane. Kartfesting skal byggje på dokumenterte koordinatar, ikkje gjetta plasseringar. Skålgroper, hellemåleri, arkivannotasjonar og uavklarte figurar skal skiljast frå sikre ristningar. Full nordisk dekning er ikkje oppnådd.
+## Project layout
+
+| Directory | Responsibility |
+|---|---|
+| app/ | Next.js pages, shared shell and public data routes |
+| atlas/ | Curated web data and existing map/form rendering engines |
+| research/ | Catalogue construction, integrity audits and dataset exports |
+| scripts/ | Snapshot restoration and public register generation |
+| tests/ | Data validation and browser regression tests |
+| docs/ | Data model, methodology, release process and development guide |
+| helleristninger/ | Immutable local research snapshot; original legacy paths preserved |
+| data/ | Generated SQLite database, audit reports and release candidates |
+| .local/ | Private machine-specific notes and configuration |
+
+The last three directories are excluded from Git and from deployment. The public application is intentionally separate from the full research archive. Generated files must not be treated as editable source records.
+
+## Research baseline
+
+The imported source snapshot contains 26,260 figure records, 27,136 site records, 7,007 source records and 1,314 independent dual-trace comparisons. These are record counts, not counts of distinct authenticated carvings or unique archaeological sites.
+
+The initial local release candidate contains 26,026 vector tracings and the linked site, source and QA tables. It is not yet published. Known atlas exclusions are withheld; other uncertainties remain explicit. See [Data model](docs/DATA_MODEL.md), [Data policy](docs/DATA_POLICY.md) and [Release process](docs/RELEASE.md).
+
+## Restore the research snapshot
+
+The historical corpus was migrated from the sibling jigsaw repository. The importer defaults to the exact historical source revision, not the moving main branch. Fetch the original source repository, then run:
+
+~~~powershell
+python scripts/import_research.py
+~~~
+
+The importer verifies Git blob hashes and available raw-file checksums, preserves the source repository and refuses to overwrite an existing research archive. For an alternative source or revision, run the command with --help. A new machine may lack private source files that were never stored in Git.
+
+After restoration, the catalogue and release tools work entirely inside Petroglyf.
+
+## Checks
+
+~~~powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
+npm test
+npm run build
+~~~
+
+Run the browser tests against an active development server. Set ATLAS_URL to test a different deployment. The Python catalogue and release checks additionally validate the full local research snapshot.
+
+Vercel publishes the static Next.js export from main. All development changes are made in the local CYGNUS checkout, tested, committed and pushed normally.
+
+## Research development
+
+Read [Development guide](docs/DEVELOPMENT.md) before modifying source data or importing additional records. Documentation, code identifiers, interface text and newly authored dataset documentation are in English. Original place names, archival terminology and quoted source metadata retain their original language.

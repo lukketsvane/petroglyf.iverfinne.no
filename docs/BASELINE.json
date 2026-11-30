@@ -1,0 +1,129 @@
+{
+  "description": "Audited historical snapshot and initial local release candidate. Raw availability describes CYGNUS at the time of this audit.",
+  "catalogue": {
+    "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc",
+    "parquet_sha256": {
+      "sources": "4a4e2d70c4ccc17db9f044f2647730a8b07484ad0133dfb1901a608c0b43d59e",
+      "sites": "11dcaec41e0f5201536c48ccde43a6762e35b744cb735b91747382c57f765444",
+      "figures": "7aa80bdebf1727a104c0ac8a59def8c567f7403f6bab10de214abd8e26abbb8e",
+      "dual_trace_qa": "e4e9f293efc18991f5708c392807f2bce7134e6ac9a6b67ba4aa59aa97496822"
+    },
+    "atlas_decision_sha256": {
+      "excluded": "bec0517d8f437b39c6dae159465a225d78e328e52ee2e060482adbaef29b20fe",
+      "review": "a284a1fa9ada7b051237ec48b8894977abb252c913c9280bb094dd2e9df84c82"
+    },
+    "schema_version": 1,
+    "counts": {
+      "sources": 7007,
+      "sites": 27136,
+      "figures": 26260,
+      "dual_trace_qa": 1314
+    },
+    "figures_by_country": {
+      "DK": 174,
+      "FI": 15,
+      "NO": 6909,
+      "NORDIC": 5,
+      "SE": 19157
+    },
+    "sites_by_country": {
+      "DK": 495,
+      "FI": 270,
+      "NO": 4666,
+      "NON_NORDIC": 43,
+      "NORDIC": 1,
+      "RU": 3,
+      "SE": 21658
+    },
+    "trace_status": {
+      "disagreement_major": 775,
+      "disagreement_minor": 72,
+      "disagreement_moderate": 380,
+      "not_dual_traced": 24946,
+      "verified_pass": 87
+    },
+    "figure_coordinates": {
+      "missing": 1182,
+      "reported": 25078
+    },
+    "site_coordinates": {
+      "missing": 874,
+      "outside_country_bounds": 2,
+      "reported": 26260
+    },
+    "source_coordinates": {
+      "invalid": 176,
+      "missing": 1680,
+      "outside_country_bounds": 1,
+      "reported": 5150
+    },
+    "geometry": {
+      "matched": 26260
+    },
+    "atlas_decisions": {
+      "exclude": 234,
+      "review": 5
+    },
+    "site_links": {
+      "exact": 20496,
+      "unlinked": 5764
+    },
+    "licences": {
+      "Alta Museum Open Non-Commercial ShareAlike (CC BY-NC-SA-equivalent)": 1894,
+      "CC BY 3.0": 19,
+      "CC BY 4.0": 21148,
+      "CC BY-SA 3.0": 17,
+      "CC BY-SA 4.0": 2365,
+      "CC0 1.0": 33,
+      "Public Domain Mark 1.0": 378,
+      "Public domain": 406
+    },
+    "raw_source_files": {
+      "matched": 931,
+      "missing": 6076
+    },
+    "scale_calibrated": 0
+  },
+  "release_candidate": {
+    "version": "0.1.0-draft",
+    "status": "draft_not_published",
+    "provenance": {
+      "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc",
+      "parquet_sha256": {
+        "sources": "4a4e2d70c4ccc17db9f044f2647730a8b07484ad0133dfb1901a608c0b43d59e",
+        "sites": "11dcaec41e0f5201536c48ccde43a6762e35b744cb735b91747382c57f765444",
+        "figures": "7aa80bdebf1727a104c0ac8a59def8c567f7403f6bab10de214abd8e26abbb8e",
+        "dual_trace_qa": "e4e9f293efc18991f5708c392807f2bce7134e6ac9a6b67ba4aa59aa97496822"
+      },
+      "atlas_decision_sha256": {
+        "excluded": "bec0517d8f437b39c6dae159465a225d78e328e52ee2e060482adbaef29b20fe",
+        "review": "a284a1fa9ada7b051237ec48b8894977abb252c913c9280bb094dd2e9df84c82"
+      }
+    },
+    "rows": {
+      "figures": 26026,
+      "sites": 27136,
+      "sources": 7007,
+      "dual_trace_qa": 1304
+    },
+    "quality": {
+      "trace_agreement_passes": 86,
+      "not_dual_traced": 24722,
+      "qa_status": {
+        "not_dual_traced": 24722,
+        "verified_pass": 86,
+        "disagreement_moderate": 380,
+        "disagreement_major": 766,
+        "disagreement_minor": 72
+      },
+      "withheld_figures": 234
+    },
+    "files": {
+      "dual_trace_qa.parquet": "a64b61dbae260c747a9bf2a8b7a82b88890d8dd096828d5253feb9cd032ce440",
+      "figures.parquet": "caa145924a049068623cfd40df1888a8ebf6e590a9275c689ed8165614167733",
+      "README.md": "43c8ef452ac397842483098bf2ebee7fe217b8d2a2287f068f2d25f571537c87",
+      "sites.parquet": "5c1cee035c3cb26d7932381048f325f25d6efeff2c93a8875942f2a6798375ee",
+      "sources.parquet": "00bb43b4ee9717446999be7a27bb6dfeb42341f14e03b454a56171d74b0cdf45"
+    }
+  }
+}

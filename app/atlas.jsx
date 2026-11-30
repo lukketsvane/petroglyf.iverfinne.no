@@ -4,7 +4,7 @@ import AtlasClient from './atlas-client';
 
 export default function Atlas({ kind }) {
   const file = kind === 'map' ? 'index.html' : 'view/index.html';
-  const html = readFileSync(join(process.cwd(), 'Helleristningsatlas', file), 'utf8');
+  const html = readFileSync(join(process.cwd(), 'atlas', file), 'utf8');
   const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
   const body = html.match(/<body>([\s\S]*?)<\/body>/)[1];
   const source = body.match(/<script src="([^"]+)"[^>]*>/)?.[1];

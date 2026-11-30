@@ -138,14 +138,14 @@ def audit(root):
     return {'figures':len(figures),'sites':len(sites),'geolocated_figures':sum(r.get('lat') is not None and r.get('lon') is not None for r in figures),'svg_files':len(list((root/'scientific_record/svg').glob('*.svg'))),'figures_by_country':dict(collections.Counter(r.get('country') for r in figures))}
 
 def main():
-    base=Path.home()/'Documents'/'GitHub'
+    base=Path(__file__).resolve().parents[2]
     parser=argparse.ArgumentParser()
     parser.add_argument('--source',type=Path,default=base/'jigsaw.iverfinne.no')
     parser.add_argument('--target',type=Path,default=base/'petroglyf.iverfinne.no')
-    parser.add_argument('--ref',default='origin/main')
+    parser.add_argument('--ref',default='dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc')
     a=parser.parse_args()
     repo,target=a.source.resolve(),a.target.resolve()
-    if repo==target or not (target/'Helleristningsatlas/index.html').is_file() or (target/'helleristninger').exists():
+    if repo==target or not (target/'atlas/index.html').is_file() or (target/'helleristninger').exists():
         raise SystemExit('Incorrect destination or research directory already exists')
     assert Path(git(target,'rev-parse','--show-toplevel').decode().strip()).resolve()==target
     commit=git(repo,'rev-parse',a.ref).decode().strip()
