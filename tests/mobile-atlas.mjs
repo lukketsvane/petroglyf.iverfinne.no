@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -98,6 +98,28 @@ assert((await ev("document.querySelector('#card').textContent")).includes('regis
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);
 console.log('PASS: Danish register marker at source coordinates, linked record and category deselection');
+const figures=await(await fetch(new URL('figures.json',atlasUrl))).json();
+const groups=new Map();
+for(const r of figures.rows){const key=r[0].toFixed(3)+','+r[1].toFixed(3);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+const cluster=[...groups.values()].sort((a,b)=>b.length-a.length).find(g=>g[0][0]>54.6&&g[0][0]<71.2&&g.length>100);
+assert(cluster,'dense figure cluster unavailable');
+await ev("for(let i=0;i<5;i++){const b=document.querySelector('[data-f='+CSS.escape(String(i))+']');if(b.getAttribute('aria-pressed')==='false')b.click()}");
+await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+",15,{animate:false});void 0");
+await sleep(300);
+const glyphPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(cluster[0].slice(0,2))+")");
+await touch('touchStart',[[glyphPoint.x,glyphPoint.y,1]]);await touch('touchEnd',[]);await sleep(300);
+await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')",20);
+assert.equal(await ev("document.querySelector('#card [data-step]')===null"),true);
+assert.equal(await ev("getComputedStyle(document.querySelector('#card')).backgroundColor"),'rgba(0, 0, 0, 0)');
+assert.equal(await ev("getComputedStyle(document.querySelector('#card .x')).borderRadius"),'0px');
+const rect=await ev("(()=>{const r=document.querySelector('#card').getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}})()");
+const alpha=()=>ev("(()=>{const c=document.querySelector('canvas.glyphs'),r=c.getBoundingClientRect(),b="+JSON.stringify(rect)+",sx=c.width/r.width,sy=c.height/r.height,x=Math.ceil((b.left-r.left)*sx),y=Math.ceil((b.top-r.top)*sy),w=Math.floor(b.width*sx)-2,h=Math.floor(b.height*sy)-2,d=c.getContext('2d').getImageData(x,y,w,h).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n})()");
+assert.equal(await alpha(),0,'map glyphs overlap transparent card');
+if(process.env.ATLAS_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SCREENSHOT,Buffer.from(shot.data,'base64'))}
+await ev("document.querySelector('#card .x').click()");
+assert(await alpha()>0,'glyphs did not return when card closed');
+console.log('PASS: transparent detail card has no underlying glyphs, no paging controls, glyphs restored on close');
+
 assert.equal(errors.length,0,JSON.stringify(errors));
 console.log('PASS: mobile viewport, both pinch gestures, mode swap, camera retention, family filter, palette, time filter');
 }catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}

@@ -43,7 +43,7 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .card[hidden]{display:none}
 .fig{width:132px;height:132px;display:grid;place-items:center}
 .fig svg{width:116px;height:116px}
-.meta p{margin:0;color:var(--ink2);font-size:13px}
+.card:not(.site) .meta{padding-right:36px}.meta p{margin:0;color:var(--ink);font-size:13px}
 .meta .when{color:var(--ink);font-weight:600;font-size:14px;margin:6px 0 2px}
 .row{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
 .row a{color:var(--f1);font-size:13px;text-decoration:none}
@@ -151,20 +151,20 @@ S.register=[];S.siteSel=null;S.siteHit=[];
 const siteVisible=r=>Boolean(r[6]&Number(siteMode.value))&&(S.a===-9000&&S.b===0||Number.isFinite(r[7])&&Number.isFinite(r[8])&&r[8]>=S.a&&r[7]<=S.b);
 function registerCount(){siteCount.textContent=Number(siteMode.value)?nf.format(S.register.filter(a=>siteVisible(a.r)).length):''}
 siteMode.addEventListener('change',()=>{store.set('ha.siteMode',Number(siteMode.value));registerCount();refresh()});
-function paintSites(ctx,m,sz,dpr,z){
+function paintSites(ctx,m,sz,dpr,z,blocked){
   const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin()),scale=m.getZoomScale(z,0),radius=Math.max(1.1,Math.min(4,1.1+(z-4)*.45));
   const hit=[],cells=new Set(),gap=Math.max(2,radius*1.25);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.beginPath();
   for(const a of S.register){
     if(!siteVisible(a.r))continue;
     const x=a.x*scale-origin.x,y=a.y*scale-origin.y;
-    if(x<-radius||y<-radius||x>sz.x+radius||y>sz.y+radius)continue;
+    if(x<-radius||y<-radius||x>sz.x+radius||y>sz.y+radius||blocked(x,y,radius+1))continue;
     const key=Math.floor(x/gap)+','+Math.floor(y/gap);
     if(cells.has(key))continue;cells.add(key);
     ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,Math.PI*2);hit.push({x,y,r:a.r});
   }
   ctx.fillStyle=C.ink2;ctx.globalAlpha=.42;ctx.fill();ctx.globalAlpha=1;S.siteHit=hit;
-  if(S.siteSel){const a=S.siteSel,x=a.x*scale-origin.x,y=a.y*scale-origin.y;ctx.beginPath();ctx.arc(x,y,radius+3,0,Math.PI*2);ctx.strokeStyle=C.ink;ctx.lineWidth=1.3;ctx.stroke()}
+  if(S.siteSel){const a=S.siteSel,x=a.x*scale-origin.x,y=a.y*scale-origin.y;if(blocked(x,y,radius+5))return;ctx.beginPath();ctx.arc(x,y,radius+3,0,Math.PI*2);ctx.strokeStyle=C.ink;ctx.lineWidth=1.3;ctx.stroke()}
 }
 function pickSite(cp){let best=null,distance=15**2;for(const h of S.siteHit){const d=(h.x-cp.x)**2+(h.y-cp.y)**2;if(d<distance){distance=d;best=h.r}}return best}
 
@@ -183,18 +183,19 @@ const Glyphs = L.Layer.extend({
     const cw=Math.round(sz.x*dpr),ch=Math.round(sz.y*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
-    paintSites(ctx,m,sz,dpr,z);
+    const rect=card.hidden?null:card.getBoundingClientRect(),base=m.getContainer().getBoundingClientRect();
+    const blocked=(x,y,r)=>rect&&x+r+8>rect.left-base.left&&x-r-8<rect.right-base.left&&y+r+8>rect.top-base.top&&y-r-8<rect.bottom-base.top;
+    paintSites(ctx,m,sz,dpr,z,blocked);
     const hx = [], hy = [], hi = [], rows = S.F.rows;
     for (const grp of S.groups) {
       const p = m.latLngToContainerPoint(grp.ll), vis = grp.ix.filter(visible), R = step * Math.sqrt(vis.length) + g;
       if (!vis.length || p.x < -R || p.y < -R || p.x > sz.x + R || p.y > sz.y + R) continue;
       vis.forEach((i, k) => {
         const r = step * Math.sqrt(k + (k ? .5 : 0)), t = k * 2.39996, x = p.x + r * Math.cos(t), y = p.y + r * Math.sin(t);
-        if (x < -g || y < -g || x > sz.x + g || y > sz.y + g) return;
+        if (x < -g || y < -g || x > sz.x + g || y > sz.y + g || blocked(x,y,g/2+1)) return;
         const col = C.fam[rows[i][6]], path = S.paths[i];
         if (g >= 6) {
           ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (x - g / 2), dpr * (y - g / 2));
-          if (i === S.sel) { ctx.fillStyle = C.ink; ctx.globalAlpha = .12; ctx.fillRect(-8,-8,116,116); ctx.globalAlpha = 1; }
           ctx.fillStyle = col; ctx.fill(path, 'evenodd');
         } else { ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, g * .32), 0, 6.2832); ctx.fill(); }
         hx.push(x); hy.push(y); hi.push(i);
@@ -218,7 +219,7 @@ const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
 function openCard(i){
   if(!visible(i))return;card.classList.remove('site');S.siteSel=null;const F = S.F, r = F.rows[i];
-  S.sel = i; const group=S.groups[S.gof[i]]?.ix.filter(visible)||[i],pos=group.indexOf(i);
+  S.sel = i;
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
     <div class="meta">
@@ -227,7 +228,7 @@ function openCard(i){
       <p>${esc((r[4] || 'Utan namn').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
       <p>${esc(F.archives[r[8]])} · ${esc(MEDIA[F.media_types[r[15]]] || '')}</p>
       ${r[18] === 1 ? `<p>Motiv klassifisert visuelt av KI, ${esc(CONFL[r[19]])} sikkerheit</p>` : ''}
-      <div class="row">${group.length>1?`<button class="ib" data-step="-1" aria-label="Førre motiv">‹</button><span>${pos+1} av ${group.length}</span><button class="ib" data-step="1" aria-label="Neste motiv">›</button>`:""}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Opne kjelda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>` : ''}</div></div>
+      <div class="row">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Opne kjelda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a>` : ''}</div></div>
     <button class="ib x" data-x aria-label="Lukk">✕</button>`;
   card.hidden = false; layer.draw();
 }
@@ -241,7 +242,7 @@ function openSite(r){
 }
 function closeCard(){card.hidden=true;S.sel=null;S.siteSel=null;card.classList.remove('site');layer.draw()}
 card.addEventListener('click', e => {
-  if (e.target.closest('[data-x]')) return closeCard(); const b=e.target.closest('[data-step]');if(b&&S.sel!=null){const g=S.groups[S.gof[S.sel]]?.ix.filter(visible)||[];if(g.length)openCard(g[(g.indexOf(S.sel)+Number(b.dataset.step)+g.length)%g.length])}
+  if (e.target.closest('[data-x]')) return closeCard();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
@@ -302,11 +303,11 @@ Promise.all([get('outline.json'), get('figures.json'), get('excluded-figures.jso
   if (ru) ru.geometry.coordinates = ru.geometry.coordinates.filter(p => !(p[0].length === 5 && p[0].every(([x,y]) => y > 70.9 && y < 71.4 && (x === 1.5 || x === 33.5))));
   land = L.geoJSON(outline, {pane:'land', interactive:false, style:styleLand}).addTo(map);
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
-  const by = new Map(); S.gof = new Array(F.rows.length);
+  const by = new Map();
   F.rows.forEach((r, i) => { const k = r[0].toFixed(3) + ',' + r[1].toFixed(3); if (!by.has(k)) by.set(k, {ll:[r[0], r[1]], ix:[]}); by.get(k).ix.push(i); });
   const rank = ORDER.reduce((o, f, k) => (o[f] = k, o), {});
   S.groups = [...by.values()].sort((a, b) => b.ix.length - a.ix.length);
-  S.groups.forEach((g, gi) => { g.ix.sort((x, y) => rank[F.rows[x][6]] - rank[F.rows[y][6]] || F.rows[x][13] - F.rows[y][13]); g.ix.forEach(i => S.gof[i] = gi); });
+  S.groups.forEach(g => g.ix.sort((x, y) => rank[F.rows[x][6]] - rank[F.rows[y][6]] || F.rows[x][13] - F.rows[y][13]));
   layer.addTo(map); renderChips(); hist();
   let left = 8;
   for (let p = 0; p < 8; p++) get(`thumbs-${p}.json`).then(list => {
