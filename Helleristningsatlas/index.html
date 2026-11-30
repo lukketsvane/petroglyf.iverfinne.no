@@ -173,13 +173,39 @@ const drawn = i => !!S.paths[i] && S.F.rows[i][7] !== S.junk && !S.excluded.has(
 const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && r[14] >= S.a && r[13] <= S.b; };
 const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
 
+function layoutGlyphs(m,z,g){
+  const spacing=g>=6?g+12:2*Math.max(1.6,g*.32)+2,step=spacing*.92;
+  const cells=new Map(),positions=[];
+  function reserve(x,y){
+    const cx=Math.floor(x/spacing),cy=Math.floor(y/spacing);
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const q=cells.get((cx+dx)+','+(cy+dy));
+      if(q&&Math.abs(q.x-x)<spacing&&Math.abs(q.y-y)<spacing)return false;
+    }
+    cells.set(cx+','+cy,{x,y});return true;
+  }
+  for(const grp of S.groups){
+    const p=m.project(grp.ll,z);let k=0;
+    for(const i of grp.ix){
+      if(!visible(i))continue;
+      for(;;){
+        const r=step*Math.sqrt(k+(k?.5:0)),t=k*2.399963229728653;
+        const x=p.x+r*Math.cos(t),y=p.y+r*Math.sin(t);k++;
+        if(reserve(x,y)){positions.push({i,x,y});break}
+      }
+    }
+  }
+  return {z,positions};
+}
+
+
 const Glyphs = L.Layer.extend({
   onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs'); m.getPanes().overlayPane.appendChild(this._c); m.on('move zoom moveend zoomend resize viewreset', this.requestDraw, this); this.draw(); },
   onRemove(m){ m.off('move zoom moveend zoomend resize viewreset',this.requestDraw,this);cancelAnimationFrame(this._raf||0);this._c.remove(); },
   requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()});},
   draw(){
     if (!S.F) return;
-    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), step = g * .8, sc = g / 100;
+    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom(), g = glyphPx(z), sc = g / 100;
     const cw=Math.round(sz.x*dpr),ch=Math.round(sz.y*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
@@ -187,19 +213,20 @@ const Glyphs = L.Layer.extend({
     const blocked=(x,y,r)=>rect&&x+r+8>rect.left-base.left&&x-r-8<rect.right-base.left&&y+r+8>rect.top-base.top&&y-r-8<rect.bottom-base.top;
     paintSites(ctx,m,sz,dpr,z,blocked);
     const hx = [], hy = [], hi = [], rows = S.F.rows;
-    for (const grp of S.groups) {
-      const p = m.latLngToContainerPoint(grp.ll), vis = grp.ix.filter(visible), R = step * Math.sqrt(vis.length) + g;
-      if (!vis.length || p.x < -R || p.y < -R || p.x > sz.x + R || p.y > sz.y + R) continue;
-      vis.forEach((i, k) => {
-        const r = step * Math.sqrt(k + (k ? .5 : 0)), t = k * 2.39996, x = p.x + r * Math.cos(t), y = p.y + r * Math.sin(t);
-        if (x < -g || y < -g || x > sz.x + g || y > sz.y + g || blocked(x,y,g/2+1)) return;
-        const col = C.fam[rows[i][6]], path = S.paths[i];
-        if (g >= 6) {
-          ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (x - g / 2), dpr * (y - g / 2));
-          ctx.fillStyle = col; ctx.fill(path, 'evenodd');
-        } else { ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, g * .32), 0, 6.2832); ctx.fill(); }
-        hx.push(x); hy.push(y); hi.push(i);
-      });
+    if(!this._layout||this._layout.z!==z)this._layout=layoutGlyphs(m,z,g);
+    const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin());
+    for(const q of this._layout.positions){
+      const i=q.i,x=q.x-origin.x,y=q.y-origin.y;
+      if(x<-g||y<-g||x>sz.x+g||y>sz.y+g||blocked(x,y,g/2+1))continue;
+      const col=C.fam[rows[i][6]],path=S.paths[i];
+      if(g>=6){
+        ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));
+        ctx.fillStyle=col;ctx.fill(path,'evenodd');
+      }else{
+        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=col;ctx.beginPath();
+        ctx.arc(x,y,Math.max(1.6,g*.32),0,Math.PI*2);ctx.fill();
+      }
+      hx.push(x);hy.push(y);hi.push(i);
     }
     S.hit = {x:hx, y:hy, i:hi, g};
   }
@@ -280,7 +307,7 @@ function hist(){
     for (const f of ORDER) { const hh = H * bin[f] / tot; if (!hh) continue; ctx.fillStyle = C.fam[f]; ctx.fillRect(k * bw, y - hh, bw - .5, hh); y -= hh; } });
   ctx.globalAlpha = 1;
 }
-let rq = false; const refresh = () => { if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r))closeCard();else layer.draw();registerCount(); }); };
+let rq = false; const refresh = () => { layer._layout=null;if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r))closeCard();else layer.draw();registerCount(); }); };
 
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const fit = (anim = true) => map.fitBounds([[54.6, 4.6],[71.2, 31.2]], {paddingTopLeft:[10,10], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});

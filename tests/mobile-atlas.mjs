@@ -18,6 +18,7 @@ const until=async (expr,n=100)=>{for(let i=0;i<n;i++){if(await ev(expr))return;a
 await send('Runtime.enable');await send('Page.enable');
 await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"});
 
+await send('Page.addScriptToEvaluateOnNewDocument',{source:"(()=>{const p=CanvasRenderingContext2D.prototype,f=p.fill,c=p.clearRect;p.clearRect=function(...a){if(this.canvas.classList.contains('glyphs'))this.canvas.__boxes=[];return c.apply(this,a)};p.fill=function(...a){if(this.canvas.classList.contains('glyphs')&&a[0] instanceof Path2D){const m=this.getTransform();(this.canvas.__boxes??=[]).push([m.e,m.f,m.a*100,m.d*100])}return f.apply(this,a)}})()"});
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
 await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
 await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
@@ -106,6 +107,18 @@ assert(cluster,'dense figure cluster unavailable');
 await ev("for(let i=0;i<5;i++){const b=document.querySelector('[data-f='+CSS.escape(String(i))+']');if(b.getAttribute('aria-pressed')==='false')b.click()}");
 await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+",15,{animate:false});void 0");
 await sleep(300);
+const boxes=()=>ev("document.querySelector('canvas.glyphs').__boxes");
+const checkSpacing=async zoom=>{
+ await ev("window.__testMap.setView("+JSON.stringify(cluster[0].slice(0,2))+","+zoom+",{animate:false});void 0");await sleep(350);
+ const b=await boxes();assert(b.length>10,'dense view not rendered at '+zoom);
+ let overlaps=0,minGap=Infinity;
+ for(let i=0;i<b.length;i++)for(let j=0;j<i;j++){const a=b[i],c=b[j],gap=Math.max(Math.max(a[0],c[0])-Math.min(a[0]+a[2],c[0]+c[2]),Math.max(a[1],c[1])-Math.min(a[1]+a[3],c[1]+c[3]));minGap=Math.min(minGap,gap);if(gap<-.01)overlaps++}
+ console.log('glyph spacing',zoom,b.length,'overlaps',overlaps,'min gap',minGap.toFixed(2));
+ assert.equal(overlaps,0,'glyph boxes overlap at zoom '+zoom);
+};
+for(const z of [7,10,13,15,17])await checkSpacing(z);
+await checkSpacing(15);
+if(process.env.ATLAS_SPACING_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SPACING_SCREENSHOT,Buffer.from(shot.data,'base64'))}
 const glyphPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(cluster[0].slice(0,2))+")");
 await touch('touchStart',[[glyphPoint.x,glyphPoint.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')",20);
