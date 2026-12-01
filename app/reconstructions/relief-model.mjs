@@ -1,37 +1,55 @@
 export function grooveDistances(alpha,width,height) {
-  const count=width*height;
-  const field=new Float32Array(count);
-  const diagonal=Math.SQRT2;
-  for(let i=0;i<count;i++)field[i]=alpha[i]>=128?Math.max(width,height):0;
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-    const i=y*width+x;
-    if(!field[i])continue;
-    let v=field[i];
-    if(x>0)v=Math.min(v,field[i-1]+1);else v=Math.min(v,1);
-    if(y>0){
-      v=Math.min(v,field[i-width]+1);
-      if(x>0)v=Math.min(v,field[i-width-1]+diagonal);
-      if(x+1<width)v=Math.min(v,field[i-width+1]+diagonal);
-    }else v=Math.min(v,1);
-    field[i]=v;
+  const field=new Float32Array(width*height);
+  for(let y=0;y<height;y++){
+    const row=y*width;
+    let nearest=-1;
+    for(let x=0;x<width;x++){
+      if(alpha[row+x]<128)nearest=x;
+      field[row+x]=x-nearest;
+    }
+    nearest=width;
+    for(let x=width-1;x>=0;x--){
+      if(alpha[row+x]<128)nearest=x;
+      const d=Math.min(field[row+x],nearest-x);
+      field[row+x]=d*d;
+    }
   }
-  for(let y=height-1;y>=0;y--)for(let x=width-1;x>=0;x--){
-    const i=y*width+x;
-    if(!field[i])continue;
-    let v=field[i];
-    if(x+1<width)v=Math.min(v,field[i+1]+1);else v=Math.min(v,1);
-    if(y+1<height){
-      v=Math.min(v,field[i+width]+1);
-      if(x>0)v=Math.min(v,field[i+width-1]+diagonal);
-      if(x+1<width)v=Math.min(v,field[i+width+1]+diagonal);
-    }else v=Math.min(v,1);
-    field[i]=v;
+  const n=height+2;
+  const costs=new Float64Array(n);
+  const sites=new Int32Array(n);
+  const breaks=new Float64Array(n+1);
+  for(let x=0;x<width;x++){
+    for(let y=0;y<height;y++)costs[y+1]=field[y*width+x];
+    let k=0;
+    sites[0]=0;
+    breaks[0]=-Infinity;breaks[1]=Infinity;
+    for(let q=1;q<n;q++){
+      let v=sites[k];
+      let cut=((costs[q]+q*q)-(costs[v]+v*v))/(2*(q-v));
+      while(cut<=breaks[k]){
+        v=sites[--k];
+        cut=((costs[q]+q*q)-(costs[v]+v*v))/(2*(q-v));
+      }
+      sites[++k]=q;breaks[k]=cut;breaks[k+1]=Infinity;
+    }
+    k=0;
+    for(let y=0;y<height;y++){
+      const q=y+1;
+      while(breaks[k+1]<q)k++;
+      const v=sites[k];
+      field[y*width+x]=Math.sqrt((q-v)*(q-v)+costs[v]);
+    }
   }
   return field;
 }
 
-function localRadii(distance,width,height) {
-  const r=new Float32Array(distance);
+export function reliefPadding(radius){
+  return Math.ceil((10*radius+.5)*(1+1/.45)+2);
+}
+
+function localRadii(distance,width,height,limit) {
+  const r=new Float32Array(distance.length);
+  for(let i=0;i<distance.length;i++)r[i]=Math.min(distance[i],limit);
   const step=.45,diagonal=step*Math.SQRT2;
   for(let pass=0;pass<2;pass++){
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
@@ -64,7 +82,7 @@ function localRadii(distance,width,height) {
 
 export function reliefPixels(alpha,width,height,radius=2) {
   const distance=grooveDistances(alpha,width,height);
-  const radii=localRadii(distance,width,height);
+  const radii=localRadii(distance,width,height,10*radius+.5);
   const data=new Uint8Array(width*height*4);
   for(let i=0;i<distance.length;i++){
     const coverage=alpha[i]/255;

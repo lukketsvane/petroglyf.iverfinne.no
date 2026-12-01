@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {cameraProjection,detailWindow,grooveDistances,reliefPixels} from '../app/reconstructions/relief-model.mjs';
+import {cameraProjection,detailWindow,grooveDistances,reliefPadding,reliefPixels} from '../app/reconstructions/relief-model.mjs';
 
 const mask=Uint8Array.from([
   0,0,0,0,0,0,0,
@@ -32,6 +32,44 @@ assert.equal(z(37),z(43));
 assert(z(40)<65535*.2);
 assert(z(40)>depthAt(16));
 console.log('PASS recessed groove field: depth profile, intact gap, no grooves outside mask');
+const diagonalMask=new Uint8Array(19*19).fill(255);
+diagonalMask[9*19+9]=0;
+assert(Math.abs(grooveDistances(diagonalMask,19,19)[11*19+12]-Math.sqrt(13))<1e-6);
+for(let seed=0;seed<8;seed++){
+  const w=13,h=11,alpha=Uint8Array.from({length:w*h},(_,i)=>(i*17+seed*31+i*i*7)%43<5?0:255);
+  const got=grooveDistances(alpha,w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let expected=Math.min(x+1,w-x,y+1,h-y);
+    for(let j=0;j<h;j++)for(let k=0;k<w;k++){
+      if(alpha[j*w+k]<128)expected=Math.min(expected,Math.hypot(x-k,y-j));
+    }
+    assert(Math.abs(got[y*w+x]-expected)<1e-6);
+  }
+}
+const fieldW=300,fieldH=260;
+const plate=Uint8Array.from({length:fieldW*fieldH},(_,i)=>{
+  const x=i%fieldW,y=Math.floor(i/fieldW);
+  return ((x>40&&x<260&&y>38&&y<222&&!(x>142&&x<148&&y>75&&y<200))||(x>18&&x<40&&y>125&&y<132))?255:0;
+});
+const entire=reliefPixels(plate,fieldW,fieldH,2);
+const tileX=130,tileY=110,tileW=40,tileH=36,halo=reliefPadding(2);
+const extract=(x,y,w,h)=>{
+  const out=new Uint8Array(w*h);
+  for(let j=0;j<h;j++)out.set(plate.subarray((y+j)*fieldW+x,(y+j)*fieldW+x+w),j*w);
+  return out;
+};
+const padW=tileW+2*halo,padH=tileH+2*halo;
+const padded=reliefPixels(extract(tileX-halo,tileY-halo,padW,padH),padW,padH,2);
+const unpadded=reliefPixels(extract(tileX,tileY,tileW,tileH),tileW,tileH,2);
+let oldBoundaryErrors=0;
+for(let y=0;y<tileH;y++)for(let x=0;x<tileW;x++){
+  const i=((y+tileY)*fieldW+x+tileX)*4,j=((y+halo)*padW+x+halo)*4,k=(y*tileW+x)*4;
+  assert.deepEqual(padded.subarray(j,j+4),entire.subarray(i,i+4));
+  if(unpadded[k]!==entire[i]||unpadded[k+1]!==entire[i+1])oldBoundaryErrors++;
+}
+assert(oldBoundaryErrors>0);
+console.log('PASS exact Euclidean distances and padded tile continuity; '+oldBoundaryErrors+' artificial boundary depths eliminated');
+
 assert.equal(detailWindow([1,.8],1200,600,20,1,[0,0]),null);
 const tile=detailWindow([1,.8],1200,600,35,5,[0,0]);
 assert(tile.size[0]<1&&tile.size[1]<.8);
@@ -174,7 +212,7 @@ try {
     await until("document.querySelector('.relief-stage')?.dataset.detail==='overview'");
     console.log('PASS close-up detail field: '+density.toFixed(2)+'x overview sampling; fit restores overview');
   }
-  const handoff=['wikimedia_122019442','shfa_134048','shfa_109847','shfa_133962','unimus:UM:13120486','unimus:UM:13120497','wikimedia_112452596'];
+  const handoff=['wikimedia_122019442','shfa_134048','shfa_109847','shfa_133962','unimus:UM:13120486','unimus:UM:13120497','wikimedia_112452596','wikimedia_112452597','shfa_134252'];
   for(const sid of handoff){
     const source=manifest.sources.find(s=>s.source_id===sid);
     if(!source)continue;

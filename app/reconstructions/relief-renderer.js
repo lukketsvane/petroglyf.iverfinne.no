@@ -1,4 +1,4 @@
-import {cameraProjection,reliefPixels} from './relief-model.mjs';
+import {cameraProjection,reliefPadding,reliefPixels} from './relief-model.mjs';
 
 const vertex=`
 attribute vec2 position;
@@ -252,22 +252,47 @@ export function createReliefRenderer(canvas){
   };
 }
 
-async function rasterRelief(markup,viewBox,nativeMax,maxPixels,maxScale){
+async function rasterRelief(markup,viewBox,nativeMax,maxPixels,maxScale,bounds){
   const [x,y,w,h]=viewBox.trim().split(/[ ,]+/).map(Number);
   const cropMax=Math.max(w,h);
-  const density=Math.min(maxScale,maxPixels/cropMax);
+  let density=Math.min(maxScale,maxPixels/cropMax);
+  if(bounds){
+    const nativeHalo=reliefPadding(Math.max(.65,nativeMax/1800*1.7));
+    density=Math.min(density,4096/(cropMax+2*nativeHalo));
+  }
   const width=Math.max(2,Math.round(w*density)),height=Math.max(2,Math.round(h*density));
-  const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="'+viewBox+'" fill="none">'+markup+'</svg>';
+  const radius=Math.max(.65,nativeMax*density/1800*1.7);
+  let left=0,right=0,top=0,bottom=0;
+  const unitX=w/width,unitY=h/height;
+  if(bounds){
+    const halo=reliefPadding(radius);
+    left=Math.min(halo,Math.max(0,Math.ceil((x-bounds[0])/unitX)));
+    right=Math.min(halo,Math.max(0,Math.ceil((bounds[0]+bounds[2]-x-w)/unitX)));
+    top=Math.min(halo,Math.max(0,Math.ceil((y-bounds[1])/unitY)));
+    bottom=Math.min(halo,Math.max(0,Math.ceil((bounds[1]+bounds[3]-y-h)/unitY)));
+  }
+  const rw=width+left+right,rh=height+top+bottom;
+  const box=[x-left*unitX,y-top*unitY,rw*unitX,rh*unitY].join(' ');
+  const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+rw+'" height="'+rh+'" viewBox="'+box+'" preserveAspectRatio="none" fill="none">'+markup+'</svg>';
   const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml'}));
   try{
     const image=new Image();
     image.src=url;await image.decode();
-    const raster=document.createElement('canvas');raster.width=width;raster.height=height;
-    const context=raster.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0,width,height);
-    const rgba=context.getImageData(0,0,width,height).data;
-    const alpha=new Uint8Array(width*height);
+    const raster=document.createElement('canvas');raster.width=rw;raster.height=rh;
+    const context=raster.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0,rw,rh);
+    const rgba=context.getImageData(0,0,rw,rh).data;
+    const alpha=new Uint8Array(rw*rh);
     for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3];
-    return {width,height,data:reliefPixels(alpha,width,height,Math.max(.65,nativeMax*density/1800*1.7)),density};
+    const field=reliefPixels(alpha,rw,rh,radius);
+    let data=field;
+    if(left||right||top||bottom){
+      data=new Uint8Array(width*height*4);
+      for(let row=0;row<height;row++){
+        const start=((row+top)*rw+left)*4;
+        data.set(field.subarray(start,start+width*4),row*width*4);
+      }
+    }
+    return {width,height,data,density};
   }finally{URL.revokeObjectURL(url);}
 }
 
@@ -276,7 +301,7 @@ export async function buildReliefDetail(markup,model,window){
   const [x,y]=model.viewOrigin;
   const m=model.cropMax;
   const box=[x+start[0]*m,y+start[1]*m,size[0]*m,size[1]*m].join(' ');
-  const tile=await rasterRelief(markup,box,model.nativeMax,2048,16);
+  const tile=await rasterRelief(markup,box,model.nativeMax,2048,16,[x,y,model.frame[0]*m,model.frame[1]*m]);
   return {...tile,start,size};
 }
 
