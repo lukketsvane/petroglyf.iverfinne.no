@@ -195,15 +195,25 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image051.jpg",
       "site": "Åmøya, Stavanger",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 6,
-      "unresolved_strokes": 350,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 43,
+      "unresolved_strokes": 264,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Preserve other contributors and this verified revision. Review touching complexes and fragments separately; do not credit repeated blue outlines or unresolved ink. Continue independent source plates.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-284"
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=51-2",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=51-6",
+      "latest_verified_revision": "amoya-regions-002-handoff.json",
+      "milestone_eligible_ids": [
+        "hs-4a19926c96c6707b02ff4a9a-mid-upper-boat",
+        "hs-4a19926c96c6707b02ff4a9a-mid-left-boat",
+        "hs-4a19926c96c6707b02ff4a9a-right-upper-crew-boat",
+        "hs-4a19926c96c6707b02ff4a9a-right-small-crew-boat",
+        "hs-4a19926c96c6707b02ff4a9a-right-middle-boat",
+        "hs-4a19926c96c6707b02ff4a9a-lower-right-small-boat",
+        "hs-4a19926c96c6707b02ff4a9a-lower-right-u-shaped-boat"
+      ]
     },
     {
       "scene_id": "hs-68532c86a6b06ac58545622a",
@@ -416,11 +426,11 @@
   "figma_sync_status": "verified",
   "milestone_reconciliation": {
     "goal": 10000,
-    "explicit_eligible_ids_confirmed_live": 244,
-    "added_this_batch": 14,
-    "remaining_from_conservative_baseline": 9756,
-    "ledger": "tessem-regions-001-handoff.json",
-    "main_reference": "89ebe8e42030328b91bee8db16b536dfd117e4e6",
-    "scope": "Explicit records only; reconcile earlier batches separately."
+    "explicit_eligible_ids_confirmed_live": 251,
+    "added_this_batch": 7,
+    "remaining_from_conservative_baseline": 9749,
+    "ledger": "amoya-regions-002-handoff.json",
+    "main_reference": "1b1eac9efa592c606d9958c327b0ffe6485ea7ee",
+    "scope": "Explicit source-linked records reconciled with live Figma frames only; no duplicate IDs, missing IDs or unresolved components counted."
   }
 }
