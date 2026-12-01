@@ -4,7 +4,7 @@
 
 Petroglyf studies ancient rock-art motifs through derived vector tracings and factual archaeological records. The release is designed to contain geometry and structured metadata, not source photographs, scans, raw archival plates or QA overlay images.
 
-Preserve the original source identifier, source link, attribution, source checksum and recorded licence fields. A modern source representation and the ancient motif are not the same thing. The recorded source terms are provenance, not a blanket legal conclusion about every derived vector. No project-wide dataset or software licence is assigned by this draft.
+Preserve the original source identifier, source link, attribution, source checksum and recorded licence fields. A modern source representation and the ancient motif are not the same thing. The recorded source terms are provenance, not a blanket legal conclusion about every derived vector. No project-wide dataset or software licence is assigned by this draft. The project owner confirms their own drawings are self-authored and has authorized their use in Petroglyf without granting a Creative Commons licence. Record contribution authorship and permission separately from archival source terms; do not require a CC licence for owner-authored drawings or display archival terms as the licence of those drawings. Preserve actual third-party attribution and any applicable rights for derived artwork.
 
 ## Scientific quality
 

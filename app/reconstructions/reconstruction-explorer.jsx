@@ -83,7 +83,7 @@ export default function ReconstructionExplorer({manifest}) {
       </aside>
       <section className="review-workspace">
         <div className="review-context">
-          <div><p className="review-kicker">Candidate · not archaeologically approved</p><h1>{source.site}</h1><p>{source.source_id} · {source.licence}</p></div>
+          <div><p className="review-kicker">Candidate · not archaeologically approved</p><h1>{source.site}</h1><p>{source.source_id}</p></div>
           <div className="review-selects">
             <select aria-label="Reconstruction variant" value={variantId||''} onChange={e=>{setVariantId(e.target.value);setSelected('');}}>{source.variants.map(v=><option key={v.id} value={v.id}>{candidateLabel(v)} · {v.public?v.element_count+' elements':v.vector_layers+' layers'}</option>)}</select>
             {current&&<select aria-label="Isolate editable element" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Full composition</option>{current.elements.map(e=><option key={e.id} value={e.id}>{e.id}</option>)}</select>}
@@ -98,7 +98,7 @@ export default function ReconstructionExplorer({manifest}) {
         <footer className="review-footer">
           <div className="review-provenance">
             {variant&&<p>{variant.width} × {variant.height} source pixels{variant.public?' · '+variant.element_count+' editable groups':''}</p>}
-            <p>{source.rights_holder}</p>
+            <p>Source documentation: {source.rights_holder}</p>
             <p>Derived tracing; incomplete or uncertain source coverage. Not a verified archaeological scene.</p>
             {source.notes.length>0&&<details><summary>Review notes</summary>{source.notes.map((n,i)=><p key={i}>{n}</p>)}</details>}
           </div>
@@ -107,7 +107,7 @@ export default function ReconstructionExplorer({manifest}) {
             {variant?.public&&<a className="review-export" href={variant.svg_url} download={source.source_id+'-'+variant.id+'.svg'}>export composition SVG</a>}
             <a href={variant?.figma_url||source.figma_url} target="_blank" rel="noreferrer">Figma layers ↗</a>
             {source.source_url&&<a href={source.source_url} target="_blank" rel="noreferrer">source ↗</a>}
-            {source.licence_url&&<a href={source.licence_url} target="_blank" rel="noreferrer">licence ↗</a>}
+            {source.licence_url&&<a href={source.licence_url} target="_blank" rel="noreferrer">source terms ↗</a>}
           </div>
         </footer>
       </section>
