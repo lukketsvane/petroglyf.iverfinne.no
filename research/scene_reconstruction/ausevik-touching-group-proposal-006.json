@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "verified_editable_alternative_review_pending",
+  "scene_id": "hs-306072b720f914f35c243af7",
+  "source_id": "source:306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+  "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+  "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
+  "reference": "Anders Hagen (1970), numbered plate excerpt",
+  "archive_path": "data/helleristninger-com/raw/97d41c9931ae-image032c.jpg",
+  "contributor": "Petroglyf Nordic scene reconstruction agent",
+  "figma_page_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+  "base_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-112",
+  "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=32-14",
+  "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=32-18",
+  "candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=32-64",
+  "unresolved_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=32-19",
+  "unresolved_comments": 0,
+  "svg_export_configured_nodes": 73,
+  "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+  "parent_preserved_in_base": true,
+  "element_nodes": {
+    "hs-306072b720f914f35c243af7-n28-30-neck-junction": "32:7",
+    "hs-306072b720f914f35c243af7-n28-30-lower-foreleg-junction": "32:8",
+    "hs-306072b720f914f35c243af7-n28-30-detached-upper-marks": "32:9",
+    "hs-306072b720f914f35c243af7-n28-30-detached-right-marks": "32:10",
+    "hs-306072b720f914f35c243af7-n28-30-branch-lower-junction": "32:11",
+    "hs-306072b720f914f35c243af7-n28-30-detached-lower-fleck": "32:12",
+    "hs-306072b720f914f35c243af7-n28-30-detached-rear-fleck": "32:13",
+    "hs-306072b720f914f35c243af7-n28-30-n30-visible-patterned-body-legs": "32:3",
+    "hs-306072b720f914f35c243af7-n28-30-upper-branching-contours": "32:4",
+    "hs-306072b720f914f35c243af7-n28-30-n28-29-remaining-touching-group": "32:5"
+  },
+  "partition_elements": [
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-neck-junction",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Uncertain junction between branching contours and patterned torso.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 1539.84375,
+      "bbox": [
+        1150.0,
+        430.0,
+        1196.0,
+        535.0
+      ],
+      "render_pixels": 1652
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-lower-foreleg-junction",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Contact between descending leg-like strokes and the lower transverse form.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 1210.46875,
+      "bbox": [
+        1250.0,
+        550.0,
+        1310.0,
+        595.0
+      ],
+      "render_pixels": 1297
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-detached-upper-marks",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Detached marks above the patterned torso; attribution uncertain.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 1280.625,
+      "bbox": [
+        1225.25,
+        350.25,
+        1280.75,
+        423.75
+      ],
+      "render_pixels": 1378
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-detached-right-marks",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Adjacent right-edge ink; attribution uncertain.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 128.25,
+      "bbox": [
+        1436.0,
+        474.0,
+        1458.75,
+        658.75
+      ],
+      "render_pixels": 162
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-branch-lower-junction",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Shared or adjacent linework between branching and lower forms.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 1099.6875,
+      "bbox": [
+        1080.0,
+        535.0,
+        1178.0,
+        571.0
+      ],
+      "render_pixels": 1188
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-detached-lower-fleck",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Detached mark beside the descending foreleg-like contours; association uncertain.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 28.0,
+      "bbox": [
+        1231.25,
+        628.25,
+        1239.75,
+        635.75
+      ],
+      "render_pixels": 35
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-detached-rear-fleck",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Detached mark beside the rear leg-like contours; association uncertain.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 14.09375,
+      "bbox": [
+        1433.25,
+        651.25,
+        1436.0,
+        657.75
+      ],
+      "render_pixels": 17
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-n30-visible-patterned-body-legs",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Visible patterned torso and descending leg-like contours beside printed label 30; no independent claim about adjoining branch strokes.",
+      "status": "candidate_element",
+      "fill": "#161616",
+      "area": 14681.34375,
+      "bbox": [
+        1196.0,
+        390.25,
+        1464.75,
+        691.75
+      ],
+      "render_pixels": 16295
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-upper-branching-contours",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Visible branching contours; possible relationship to region 30 remains unresolved.",
+      "status": "candidate_element",
+      "fill": "#755337",
+      "area": 5163.625,
+      "bbox": [
+        1066.25,
+        345.25,
+        1201.75,
+        535.0
+      ],
+      "render_pixels": 5677
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n28-30-n28-29-remaining-touching-group",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+      "description": "Remaining linework around printed labels 28–29; no unsupported separation.",
+      "status": "candidate_element",
+      "fill": "#755337",
+      "area": 8278.0625,
+      "bbox": [
+        1008.25,
+        550.25,
+        1250.0,
+        686.75
+      ],
+      "render_pixels": 9067
+    }
+  ],
+  "source_review": "The visible patterned torso and leg-like contours near label 30 are separated provisionally. Upper branching contours and lower linework near labels 28 and 29 remain distinct review complexes, not authenticated individual carvings. Seven junction and adjacent-mark regions are unresolved. No missing contours invented; original parent and earlier revisions preserved. Do not count alternatives twice.",
+  "selection_windows": {
+    "candidates": [
+      [
+        "n30-visible-patterned-body-legs",
+        [
+          [
+            1196,
+            430
+          ],
+          [
+            1300,
+            430
+          ],
+          [
+            1300,
+            375
+          ],
+          [
+            1475,
+            375
+          ],
+          [
+            1475,
+            480
+          ],
+          [
+            1436,
+            500
+          ],
+          [
+            1436,
+            710
+          ],
+          [
+            1375,
+            710
+          ],
+          [
+            1375,
+            555
+          ],
+          [
+            1320,
+            555
+          ],
+          [
+            1325,
+            710
+          ],
+          [
+            1235,
+            710
+          ],
+          [
+            1235,
+            640
+          ],
+          [
+            1251,
+            598
+          ],
+          [
+            1251,
+            555
+          ],
+          [
+            1196,
+            555
+          ]
+        ],
+        "#161616",
+        "Visible patterned torso and descending leg-like contours beside printed label 30; no independent claim about adjoining branch strokes."
+      ],
+      [
+        "upper-branching-contours",
+        [
+          [
+            1045,
+            332
+          ],
+          [
+            1205,
+            332
+          ],
+          [
+            1205,
+            444
+          ],
+          [
+            1167,
+            445
+          ],
+          [
+            1167,
+            535
+          ],
+          [
+            1080,
+            535
+          ],
+          [
+            1045,
+            510
+          ]
+        ],
+        "#755337",
+        "Visible branching contours; possible relationship to region 30 remains unresolved."
+      ]
+    ],
+    "contacts": [
+      [
+        "neck-junction",
+        [
+          1150,
+          430,
+          1196,
+          535
+        ],
+        "Uncertain junction between branching contours and patterned torso."
+      ],
+      [
+        "lower-foreleg-junction",
+        [
+          1250,
+          550,
+          1310,
+          595
+        ],
+        "Contact between descending leg-like strokes and the lower transverse form."
+      ],
+      [
+        "detached-upper-marks",
+        [
+          1210,
+          335,
+          1290,
+          431
+        ],
+        "Detached marks above the patterned torso; attribution uncertain."
+      ],
+      [
+        "detached-right-marks",
+        [
+          1436,
+          474,
+          1475,
+          710
+        ],
+        "Adjacent right-edge ink; attribution uncertain."
+      ],
+      [
+        "branch-lower-junction",
+        [
+          1080,
+          535,
+          1178,
+          571
+        ],
+        "Shared or adjacent linework between branching and lower forms."
+      ],
+      [
+        "detached-lower-fleck",
+        [
+          1230,
+          623,
+          1249,
+          644
+        ],
+        "Detached mark beside the descending foreleg-like contours; association uncertain."
+      ],
+      [
+        "detached-rear-fleck",
+        [
+          1431,
+          625,
+          1445,
+          675
+        ],
+        "Detached mark beside the rear leg-like contours; association uncertain."
+      ]
+    ]
+  },
+  "validation": {
+    "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+    "native_viewbox": "0 0 2226 884",
+    "parent_element_id": "hs-306072b720f914f35c243af7-n28-30",
+    "figma_board_id": "9:110",
+    "figma_base_revision_id": "26:112",
+    "figma_revision_id": "32:14",
+    "figma_composition_id": "32:18",
+    "figma_candidate_id": "32:64",
+    "figma_unresolved_id": "32:19",
+    "candidate_regions": 22,
+    "unresolved_regions": 48,
+    "provisional_complexes": 4,
+    "unchanged_paths": 60,
+    "partition_comparison": {
+      "iou": 1.0,
+      "different_pixels": 0,
+      "a_pixels": 36768,
+      "b_pixels": 36768
+    },
+    "full_comparison": {
+      "iou": 1.0,
+      "different_pixels": 0,
+      "a_pixels": 181962,
+      "b_pixels": 181962
+    },
+    "local_vector_symmetric_difference_area": 0.0,
+    "local_vector_overlap_area": 0.0,
+    "figma_vector_symmetric_difference_area": 0.0,
+    "figma_vector_overlap_area": 0.0,
+    "updated_vector_checks": {
+      "hs-306072b720f914f35c243af7-n28-30-n30-visible-patterned-body-legs": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 16295,
+        "b_pixels": 16295
+      },
+      "hs-306072b720f914f35c243af7-n28-30-upper-branching-contours": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 5677,
+        "b_pixels": 5677
+      },
+      "hs-306072b720f914f35c243af7-n28-30-n28-29-remaining-touching-group": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 9067,
+        "b_pixels": 9067
+      },
+      "hs-306072b720f914f35c243af7-n28-30-neck-junction": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1652,
+        "b_pixels": 1652
+      },
+      "hs-306072b720f914f35c243af7-n28-30-lower-foreleg-junction": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1297,
+        "b_pixels": 1297
+      },
+      "hs-306072b720f914f35c243af7-n28-30-detached-upper-marks": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1378,
+        "b_pixels": 1378
+      },
+      "hs-306072b720f914f35c243af7-n28-30-detached-right-marks": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 162,
+        "b_pixels": 162
+      },
+      "hs-306072b720f914f35c243af7-n28-30-branch-lower-junction": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1188,
+        "b_pixels": 1188
+      },
+      "hs-306072b720f914f35c243af7-n28-30-detached-lower-fleck": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 35,
+        "b_pixels": 35
+      },
+      "hs-306072b720f914f35c243af7-n28-30-detached-rear-fleck": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 17,
+        "b_pixels": 17
+      }
+    },
+    "raw_export_sha256": {
+      "figma-26-157-current-run006.svg": "047225c367e8818361bedad9b24721c43b084be0973f3d8c99e9b9e0625a6757",
+      "figma-26-117-current-run006.svg": "4f451a29e3246565b9c7879be029712c495224c4eba44f4101fceaaad0d0c42a",
+      "figma-006-candidate.svg": "d29c1d66bc99777b7693b64123b51bed74d51840d6feaf5ffb1f85649ede35aa",
+      "figma-006-unresolved.svg": "d787b01dd90f3c0fae4ed103d44195f64693e650bbe4d045c65011610c9f9a7f"
+    },
+    "clean_export_sha256": {
+      "candidate": "77b4939e2bc8a83401731f29b3522ba396f6c25842d524273d9068548e20e00d",
+      "unresolved": "2f152a833642ed76b6745dc2b2cdc42a88ea26380459a18b729f440e29070914",
+      "composition": "bc0cfc904be80043c20e87a9141c16761edf31d0553682b0517fa0bb966795cb"
+    },
+    "local_partition_sha256": "6fd5d951104d0afbd9a5bf5d2c8995fd6225174ece03aff57db985dc41fe3590",
+    "status": "verified_geometry_review_proposal_not_archaeological_approval"
+  },
+  "local_export_directory": "data/nordic-scenes/ausevik-review/partition-006",
+  "visual_check": "Inspected gridded source and overlay, adjusted selection windows, inspected full Figma revision screenshot.",
+  "failed_attempts": [
+    "Initial selection included detached marks and omitted a small part of the underside of the patterned torso. Refined neck, torso and adjacent-mark windows and reran checks. Final vector area and binary raster agree exactly."
+  ],
+  "integration": "Withheld: source reuse rights and catalogue registration are not verified. No matching research.figma_review pack exists. No production publication.",
+  "next_action": "Inspect the latest Figma contributions and source crops for touching group 37?38; preserve uncertainty and review overlap with label 39. Avoid Skogerveien and Namforsen batches claimed by concurrent agents."
+}

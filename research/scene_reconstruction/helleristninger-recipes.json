@@ -1,0 +1,2098 @@
+{
+  "schema_version": 1,
+  "source_page": "https://helleristninger.com/",
+  "notes": "Visually selected tracing plates and candidate element regions. Normalized rectangles are evidence-based aids, not archaeological boundaries. Number labels and unclear features may remain in unresolved ink. Blue recolouring is retained as separate candidate geometry, not chronology.",
+  "plates": [
+    {
+      "file": "image126.jpg",
+      "site": "Holtås",
+      "country": "NO",
+      "reference": "Kristen Møllenhus (1968), tracing as reproduced on the source page",
+      "threshold": 166,
+      "crop": [
+        0.005,
+        0.012,
+        0.993,
+        0.993
+      ],
+      "exclude": [],
+      "labels": [
+        [
+          0.489,
+          0.078
+        ],
+        [
+          0.547,
+          0.183
+        ],
+        [
+          0.407,
+          0.207
+        ],
+        [
+          0.26,
+          0.233
+        ],
+        [
+          0.12,
+          0.417
+        ],
+        [
+          0.253,
+          0.402
+        ],
+        [
+          0.373,
+          0.351
+        ],
+        [
+          0.522,
+          0.316
+        ],
+        [
+          0.723,
+          0.265
+        ],
+        [
+          0.694,
+          0.351
+        ],
+        [
+          0.93,
+          0.346
+        ],
+        [
+          0.575,
+          0.433
+        ],
+        [
+          0.694,
+          0.41
+        ],
+        [
+          0.778,
+          0.516
+        ],
+        [
+          0.476,
+          0.475
+        ],
+        [
+          0.426,
+          0.443
+        ],
+        [
+          0.39,
+          0.524
+        ],
+        [
+          0.412,
+          0.558
+        ],
+        [
+          0.451,
+          0.605
+        ],
+        [
+          0.19,
+          0.599
+        ],
+        [
+          0.081,
+          0.588
+        ],
+        [
+          0.055,
+          0.71
+        ],
+        [
+          0.114,
+          0.736
+        ],
+        [
+          0.196,
+          0.8
+        ],
+        [
+          0.335,
+          0.797
+        ],
+        [
+          0.468,
+          0.758
+        ],
+        [
+          0.539,
+          0.774
+        ],
+        [
+          0.686,
+          0.82
+        ],
+        [
+          0.814,
+          0.776
+        ],
+        [
+          0.948,
+          0.771
+        ],
+        [
+          0.54,
+          0.91
+        ],
+        [
+          0.86,
+          0.903
+        ]
+      ],
+      "labelSize": [
+        0.014,
+        0.013
+      ],
+      "regions": [
+        [
+          "animal",
+          "isolated upper animal",
+          [
+            0.458,
+            0.018,
+            0.55,
+            0.077
+          ],
+          "neutral"
+        ],
+        [
+          "animal_fragment",
+          "isolated head-like outline",
+          [
+            0.51,
+            0.062,
+            0.58,
+            0.167
+          ],
+          "neutral"
+        ],
+        [
+          "animal_fragment",
+          "upper curved outline",
+          [
+            0.37,
+            0.12,
+            0.465,
+            0.2
+          ],
+          "neutral"
+        ],
+        [
+          "animal_fragment",
+          "upper left outline",
+          [
+            0.186,
+            0.18,
+            0.377,
+            0.305
+          ],
+          "neutral"
+        ],
+        [
+          "animal_fragment",
+          "upper right outline",
+          [
+            0.817,
+            0.21,
+            0.985,
+            0.389
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "large highlighted outline",
+          [
+            0.193,
+            0.39,
+            0.49,
+            0.665
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "lower highlighted outline",
+          [
+            0.421,
+            0.78,
+            0.675,
+            0.984
+          ],
+          "blue"
+        ],
+        [
+          "uncertain",
+          "isolated lower-right outline",
+          [
+            0.74,
+            0.848,
+            0.893,
+            0.98
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated central-left animal",
+          [
+            0.19,
+            0.389,
+            0.31,
+            0.483
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right middle animal",
+          [
+            0.655,
+            0.38,
+            0.813,
+            0.526
+          ],
+          "neutral"
+        ],
+        [
+          "animal_fragment",
+          "rightmost fragment",
+          [
+            0.903,
+            0.675,
+            0.998,
+            0.771
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image030b.jpg",
+      "site": "Alta",
+      "country": "NO",
+      "reference": "Karin Tansem (2022), source plate excerpt",
+      "threshold": 176,
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "exclude": [
+        [
+          0.855,
+          0.225,
+          1,
+          0.283
+        ],
+        [
+          0.674,
+          0.335,
+          0.844,
+          0.368
+        ],
+        [
+          0.401,
+          0.576,
+          0.548,
+          0.634
+        ],
+        [
+          0.804,
+          0.744,
+          0.988,
+          0.836
+        ],
+        [
+          0.67,
+          0.911,
+          1,
+          1
+        ]
+      ],
+      "regions": [
+        [
+          "human",
+          "upper-left figure",
+          [
+            0.026,
+            0.005,
+            0.135,
+            0.139
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "top row deer",
+          [
+            0.196,
+            0.008,
+            0.359,
+            0.077
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper left deer",
+          [
+            0.112,
+            0.061,
+            0.245,
+            0.143
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "second row left deer",
+          [
+            0.103,
+            0.12,
+            0.241,
+            0.226
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "second row right deer",
+          [
+            0.225,
+            0.091,
+            0.357,
+            0.193
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper middle deer",
+          [
+            0.374,
+            0.08,
+            0.49,
+            0.147
+          ],
+          "neutral"
+        ],
+        [
+          "uncertain",
+          "isolated body-shaped fragment",
+          [
+            0.416,
+            0.046,
+            0.505,
+            0.085
+          ],
+          "neutral"
+        ],
+        [
+          "boat",
+          "upper central boat with occupants",
+          [
+            0.51,
+            0.02,
+            0.715,
+            0.131
+          ],
+          "neutral"
+        ],
+        [
+          "boat",
+          "upper right boat with occupants",
+          [
+            0.71,
+            0.076,
+            0.975,
+            0.172
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "upper right curved outline",
+          [
+            0.906,
+            0,
+            0.982,
+            0.112
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "central large bear-like form",
+          [
+            0.35,
+            0.148,
+            0.497,
+            0.231
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "small animal to right",
+          [
+            0.491,
+            0.169,
+            0.579,
+            0.225
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "small animal below left",
+          [
+            0.334,
+            0.201,
+            0.403,
+            0.25
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "central deer with upright appendages",
+          [
+            0.394,
+            0.225,
+            0.556,
+            0.385
+          ],
+          "neutral"
+        ],
+        [
+          "boat",
+          "boat and figures holding paired objects",
+          [
+            0.545,
+            0.367,
+            0.822,
+            0.497
+          ],
+          "neutral"
+        ],
+        [
+          "uncertain",
+          "isolated curved form on right",
+          [
+            0.894,
+            0.289,
+            0.997,
+            0.424
+          ],
+          "neutral"
+        ],
+        [
+          "uncertain",
+          "central open polygonal outline",
+          [
+            0.331,
+            0.451,
+            0.506,
+            0.581
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "isolated human-like motif",
+          [
+            0.598,
+            0.5,
+            0.685,
+            0.585
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower-left highlighted animal",
+          [
+            0,
+            0.748,
+            0.253,
+            0.969
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "lower-middle highlighted animal",
+          [
+            0.24,
+            0.648,
+            0.432,
+            0.837
+          ],
+          "blue"
+        ],
+        [
+          "human",
+          "standing human-like figure with raised object",
+          [
+            0.406,
+            0.637,
+            0.559,
+            0.855
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "large segmented outline",
+          [
+            0.619,
+            0.595,
+            0.806,
+            0.904
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image018e.jpg",
+      "site": "Bogge I",
+      "country": "NO",
+      "reference": "Gutorm Gjessing (1936), excerpt",
+      "threshold": 165,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.501,
+          0.08,
+          0.603,
+          0.225
+        ],
+        [
+          0.76,
+          0.816,
+          1,
+          0.99
+        ]
+      ],
+      "regions": [
+        [
+          "animal",
+          "large highlighted outline",
+          [
+            0.132,
+            0.446,
+            0.329,
+            0.887
+          ],
+          "blue"
+        ],
+        [
+          "animal_fragment",
+          "highlighted head",
+          [
+            0.578,
+            0.698,
+            0.632,
+            0.875
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "upper-left animal",
+          [
+            0.003,
+            0.206,
+            0.082,
+            0.375
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated left animal",
+          [
+            0.045,
+            0.395,
+            0.119,
+            0.511
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated lower-left animal",
+          [
+            0.064,
+            0.72,
+            0.135,
+            0.843
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper middle animal",
+          [
+            0.253,
+            0.212,
+            0.34,
+            0.432
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper-middle smaller animal",
+          [
+            0.34,
+            0.25,
+            0.412,
+            0.422
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower left animal",
+          [
+            0.128,
+            0.827,
+            0.207,
+            0.949
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated right animal",
+          [
+            0.714,
+            0.616,
+            0.813,
+            0.803
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image032c.jpg",
+      "site": "Ausevik",
+      "country": "NO",
+      "reference": "Anders Hagen (1970), numbered panel tracing",
+      "threshold": 142,
+      "crop": [
+        0.004,
+        0.008,
+        0.996,
+        0.827
+      ],
+      "exclude": [],
+      "regions": [
+        [
+          "human",
+          "left human-like figure",
+          [
+            0.005,
+            0.55,
+            0.122,
+            0.809
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "isolated upper spiral",
+          [
+            0.546,
+            0.016,
+            0.616,
+            0.21
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "right concentric form",
+          [
+            0.911,
+            0.472,
+            0.992,
+            0.732
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image031b.jpg",
+      "site": "Skogerveien, Drammen",
+      "country": "NO",
+      "reference": "Egil Mikkelsen (1977), after E. S. Engelstad (1934), field B",
+      "threshold": 147,
+      "crop": [
+        0.004,
+        0.005,
+        0.997,
+        0.903
+      ],
+      "exclude": [
+        [
+          0.395,
+          0.045,
+          0.663,
+          0.095
+        ],
+        [
+          0.125,
+          0.292,
+          0.175,
+          0.323
+        ],
+        [
+          0.121,
+          0.675,
+          0.25,
+          0.718
+        ]
+      ],
+      "regions": [
+        [
+          "symbol",
+          "upper-left divided outline",
+          [
+            0.005,
+            0.023,
+            0.083,
+            0.181
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "isolated left oval",
+          [
+            0.122,
+            0.374,
+            0.19,
+            0.487
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "lower-left oval",
+          [
+            0.21,
+            0.54,
+            0.269,
+            0.616
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "middle-left pointed oval",
+          [
+            0.284,
+            0.565,
+            0.349,
+            0.676
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "lower-left vertical oval",
+          [
+            0.289,
+            0.721,
+            0.33,
+            0.832
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "lower horizontal oval",
+          [
+            0.294,
+            0.81,
+            0.395,
+            0.9
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "small lower pointed oval",
+          [
+            0.442,
+            0.75,
+            0.51,
+            0.805
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "right patterned elongated form",
+          [
+            0.787,
+            0.626,
+            0.996,
+            0.834
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image058c.jpg",
+      "site": "Nämforsen G:1",
+      "country": "SE",
+      "reference": "Gustaf Hallström (1960), source plate with editorial recolouring",
+      "threshold": 165,
+      "crop": [
+        0.012,
+        0.168,
+        0.991,
+        0.954
+      ],
+      "exclude": [
+        [
+          0.565,
+          0.706,
+          0.644,
+          0.758
+        ],
+        [
+          0.7,
+          0.87,
+          0.815,
+          0.945
+        ]
+      ],
+      "regions": [
+        [
+          "boat",
+          "lower-left boat",
+          [
+            0.18,
+            0.62,
+            0.372,
+            0.697
+          ],
+          "neutral"
+        ],
+        [
+          "boat",
+          "lower-right boat",
+          [
+            0.477,
+            0.62,
+            0.744,
+            0.697
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated blue animal",
+          [
+            0.24,
+            0.754,
+            0.303,
+            0.819
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "isolated blue animal",
+          [
+            0.352,
+            0.84,
+            0.394,
+            0.893
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "isolated lower blue animal",
+          [
+            0.559,
+            0.89,
+            0.609,
+            0.95
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "upper isolated animal",
+          [
+            0.316,
+            0.193,
+            0.376,
+            0.281
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper-middle animal group",
+          [
+            0.42,
+            0.175,
+            0.527,
+            0.283
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated left animal",
+          [
+            0.055,
+            0.512,
+            0.092,
+            0.581
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated middle animal",
+          [
+            0.35,
+            0.386,
+            0.404,
+            0.46
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated upper-right animal",
+          [
+            0.896,
+            0.335,
+            0.953,
+            0.385
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right group of two animals",
+          [
+            0.709,
+            0.495,
+            0.799,
+            0.577
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "middle highlighted animal",
+          [
+            0.575,
+            0.514,
+            0.649,
+            0.608
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "small lower highlighted boat",
+          [
+            0.563,
+            0.683,
+            0.605,
+            0.724
+          ],
+          "blue"
+        ]
+      ]
+    },
+    {
+      "file": "image025h.jpg",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "reference": "Karin Tansem (2022), part of a larger panel",
+      "threshold": 177,
+      "crop": [
+        0.011,
+        0.011,
+        0.987,
+        0.986
+      ],
+      "exclude": [
+        [
+          0.018,
+          0.087,
+          0.443,
+          0.213
+        ],
+        [
+          0.18,
+          0.024,
+          0.325,
+          0.066
+        ],
+        [
+          0.49,
+          0.078,
+          0.71,
+          0.172
+        ],
+        [
+          0.807,
+          0.093,
+          0.98,
+          0.171
+        ],
+        [
+          0.656,
+          0.516,
+          0.857,
+          0.607
+        ],
+        [
+          0.556,
+          0.855,
+          0.987,
+          0.943
+        ]
+      ],
+      "regions": [
+        [
+          "symbol",
+          "isolated upper patterned form",
+          [
+            0.322,
+            0.005,
+            0.422,
+            0.082
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "middle-left animal",
+          [
+            0.28,
+            0.283,
+            0.417,
+            0.436
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "small right animal",
+          [
+            0.879,
+            0.468,
+            0.978,
+            0.602
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image052.jpg",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "reference": "Karin Tansem (2022), source plate",
+      "threshold": 190,
+      "crop": [
+        0.012,
+        0.012,
+        0.987,
+        0.987
+      ],
+      "exclude": [
+        [
+          0.746,
+          0.025,
+          0.943,
+          0.101
+        ]
+      ],
+      "regions": [
+        [
+          "animal",
+          "upper-left highlighted animal",
+          [
+            0.106,
+            0.258,
+            0.264,
+            0.366
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "highlighted central boat",
+          [
+            0.315,
+            0.373,
+            0.477,
+            0.441
+          ],
+          "blue"
+        ],
+        [
+          "animal_fragment",
+          "highlighted right outline",
+          [
+            0.77,
+            0.337,
+            0.933,
+            0.515
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "highlighted large lower-middle animal",
+          [
+            0.209,
+            0.56,
+            0.437,
+            0.737
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "highlighted right boat group",
+          [
+            0.77,
+            0.533,
+            0.995,
+            0.649
+          ],
+          "blue"
+        ],
+        [
+          "animal_fragment",
+          "lower-left blue outline",
+          [
+            0.028,
+            0.89,
+            0.154,
+            0.96
+          ],
+          "blue"
+        ]
+      ]
+    },
+    {
+      "file": "image051.jpg",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "reference": "Eva and Per Fett (1941), source plate",
+      "threshold": 173,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.686,
+          0.014,
+          0.945,
+          0.106
+        ]
+      ],
+      "regions": [
+        [
+          "animal_fragment",
+          "upper blue outline",
+          [
+            0.07,
+            0.013,
+            0.209,
+            0.148
+          ],
+          "blue"
+        ],
+        [
+          "animal_fragment",
+          "large blue outline on left",
+          [
+            0.046,
+            0.294,
+            0.197,
+            0.5
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "left lower blue boat",
+          [
+            0.089,
+            0.776,
+            0.255,
+            0.907
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "middle lower blue boat",
+          [
+            0.24,
+            0.801,
+            0.331,
+            0.91
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "right lower blue boat",
+          [
+            0.583,
+            0.72,
+            0.768,
+            0.862
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "lower-right blue boat",
+          [
+            0.775,
+            0.857,
+            0.891,
+            0.98
+          ],
+          "blue"
+        ],
+        [
+          "boat",
+          "bottom-left blue boat",
+          [
+            0,
+            0.925,
+            0.105,
+            0.999
+          ],
+          "blue"
+        ]
+      ]
+    },
+    {
+      "file": "image054.jpg",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "reference": "Eva and Per Fett (1941), source plate excerpt",
+      "threshold": 171,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.3,
+          0.069,
+          0.48,
+          0.16
+        ],
+        [
+          0.653,
+          0.844,
+          0.995,
+          0.954
+        ]
+      ],
+      "regions": [
+        [
+          "boat",
+          "large highlighted boat outline",
+          [
+            0,
+            0.001,
+            0.979,
+            0.505
+          ],
+          "blue"
+        ]
+      ]
+    },
+    {
+      "file": "image010c.jpg",
+      "site": "Bardal",
+      "country": "NO",
+      "reference": "Gutorm Gjessing (1936), source plate excerpt",
+      "threshold": 200,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.02,
+          0.738,
+          0.305,
+          0.924
+        ]
+      ],
+      "regions": []
+    },
+    {
+      "file": "image053.jpg",
+      "site": "Leiknes",
+      "country": "NO",
+      "reference": "Gutorm Gjessing (1932), reproduced by Hagen (1970)",
+      "threshold": 178,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.035,
+          0.795,
+          0.49,
+          0.994
+        ],
+        [
+          0.568,
+          0.967,
+          0.87,
+          1
+        ]
+      ],
+      "regions": []
+    },
+    {
+      "file": "image034.jpg",
+      "site": "Tessem, Steinkjer",
+      "country": "NO",
+      "reference": "Grønnesby (1997), tracing as captioned in the reproduced drawing",
+      "threshold": 155,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [
+        [
+          0.021,
+          0.05,
+          0.317,
+          0.12
+        ]
+      ],
+      "regions": [
+        [
+          "symbol",
+          "upper branched mark",
+          [
+            0.42,
+            0.005,
+            0.506,
+            0.127
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "left circle and elongated figure group",
+          [
+            0.02,
+            0.299,
+            0.222,
+            0.545
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "left long-stemmed mark",
+          [
+            0.435,
+            0.245,
+            0.474,
+            0.55
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "central long-stemmed mark",
+          [
+            0.52,
+            0.222,
+            0.623,
+            0.804
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "central-right branched figure",
+          [
+            0.611,
+            0.293,
+            0.678,
+            0.397
+          ],
+          "neutral"
+        ],
+        [
+          "boat",
+          "right central vessel",
+          [
+            0.698,
+            0.375,
+            0.808,
+            0.5
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right animal-like form",
+          [
+            0.875,
+            0.445,
+            0.994,
+            0.584
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right upper animals",
+          [
+            0.89,
+            0.173,
+            0.997,
+            0.38
+          ],
+          "neutral"
+        ],
+        [
+          "symbol",
+          "isolated lower left oval",
+          [
+            0.006,
+            0.57,
+            0.057,
+            0.637
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image127.jpg",
+      "site": "Storsteinen, Alta",
+      "country": "NO",
+      "reference": "Partial tracing reproduced on source page",
+      "threshold": 163,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.997
+      ],
+      "exclude": [],
+      "regions": []
+    },
+    {
+      "file": "image076b.jpg",
+      "site": "Ekeberg, Oslo",
+      "country": "NO",
+      "reference": "Egil Mikkelsen (1977), source plate with editorial recolouring",
+      "threshold": 165,
+      "crop": [
+        0.003,
+        0.003,
+        0.997,
+        0.77
+      ],
+      "exclude": [
+        [
+          0.035,
+          0.09,
+          0.594,
+          0.21
+        ],
+        [
+          0.863,
+          0.577,
+          0.978,
+          0.655
+        ],
+        [
+          0.844,
+          0.472,
+          0.969,
+          0.5
+        ],
+        [
+          0.35,
+          0.734,
+          1,
+          1
+        ]
+      ],
+      "brown": true,
+      "regions": [
+        [
+          "animal",
+          "upper right isolated outline",
+          [
+            0.794,
+            0.02,
+            0.864,
+            0.127
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "lower-left highlighted animal",
+          [
+            0.013,
+            0.553,
+            0.136,
+            0.724
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "lower-middle highlighted animal",
+          [
+            0.13,
+            0.604,
+            0.279,
+            0.783
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "right highlighted animal",
+          [
+            0.69,
+            0.519,
+            0.834,
+            0.664
+          ],
+          "blue"
+        ],
+        [
+          "animal",
+          "left middle outlined animal",
+          [
+            0.247,
+            0.325,
+            0.412,
+            0.503
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "middle outlined animal",
+          [
+            0.503,
+            0.346,
+            0.606,
+            0.464
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper right outlined group",
+          [
+            0.615,
+            0.15,
+            0.83,
+            0.413
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right isolated outline",
+          [
+            0.827,
+            0.235,
+            0.932,
+            0.363
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image079.jpg",
+      "site": "Tanum 271:1, surface A",
+      "country": "SE",
+      "reference": "Tommy Andersson and Andreas Toreld (2014), documentation for hallristning.se, as captioned",
+      "threshold": 176,
+      "crop": [
+        0.16,
+        0.144,
+        0.873,
+        0.618
+      ],
+      "exclude": [
+        [
+          0.41,
+          0.562,
+          0.585,
+          0.618
+        ]
+      ],
+      "regions": [
+        [
+          "human",
+          "left human figure",
+          [
+            0.171,
+            0.15,
+            0.433,
+            0.526
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "middle human figure",
+          [
+            0.431,
+            0.25,
+            0.572,
+            0.527
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "right human figure",
+          [
+            0.575,
+            0.226,
+            0.868,
+            0.617
+          ],
+          "neutral"
+        ]
+      ]
+    },
+    {
+      "file": "image024f.jpg",
+      "site": "Alta, specific panel unresolved",
+      "country": "NO",
+      "reference": "Karin Tansem (2022), reproduced tracing with editorial notes and inset",
+      "composition_note": "Composite publication layout; the inset is not assumed to share a continuous native panel coordinate system.",
+      "threshold": 179,
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "exclude": [
+        [
+          0.015,
+          0.119,
+          0.062,
+          0.15
+        ],
+        [
+          0.716,
+          0.177,
+          0.999,
+          0.298
+        ],
+        [
+          0.207,
+          0.297,
+          0.31,
+          0.364
+        ],
+        [
+          0.391,
+          0.345,
+          0.49,
+          0.414
+        ],
+        [
+          0.616,
+          0.506,
+          0.711,
+          0.563
+        ],
+        [
+          0.846,
+          0.619,
+          0.89,
+          0.65
+        ],
+        [
+          0.067,
+          0.794,
+          0.112,
+          0.954
+        ],
+        [
+          0.31,
+          0.759,
+          0.528,
+          0.875
+        ],
+        [
+          0.209,
+          0.83,
+          0.279,
+          0.979
+        ]
+      ],
+      "regions": [
+        [
+          "human_group",
+          "upper procession",
+          [
+            0.05,
+            0.014,
+            0.397,
+            0.195
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "left upper isolated animal",
+          [
+            0.018,
+            0.244,
+            0.084,
+            0.309
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "left large patterned animal",
+          [
+            0.091,
+            0.23,
+            0.166,
+            0.335
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "small left animal",
+          [
+            0.193,
+            0.285,
+            0.218,
+            0.324
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "central upper animal",
+          [
+            0.25,
+            0.231,
+            0.304,
+            0.302
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated central animal",
+          [
+            0.392,
+            0.239,
+            0.471,
+            0.313
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated central-right animal",
+          [
+            0.479,
+            0.219,
+            0.539,
+            0.282
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated right animal",
+          [
+            0.604,
+            0.22,
+            0.656,
+            0.29
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated rightmost animal",
+          [
+            0.67,
+            0.237,
+            0.717,
+            0.279
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper central small animal",
+          [
+            0.427,
+            0.027,
+            0.474,
+            0.09
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper central patterned animal",
+          [
+            0.495,
+            0.024,
+            0.557,
+            0.075
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "upper right animal",
+          [
+            0.847,
+            0.066,
+            0.91,
+            0.125
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower inset large dark animal",
+          [
+            0.276,
+            0.442,
+            0.375,
+            0.604
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "inset patterned animal",
+          [
+            0.168,
+            0.479,
+            0.285,
+            0.607
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "inset isolated upright figure",
+          [
+            0.34,
+            0.596,
+            0.376,
+            0.704
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right enclosure upper animal",
+          [
+            0.749,
+            0.437,
+            0.805,
+            0.516
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right enclosure middle animal",
+          [
+            0.803,
+            0.525,
+            0.854,
+            0.589
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "right enclosure elongated animal",
+          [
+            0.847,
+            0.525,
+            0.944,
+            0.592
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower-left enclosure large animal",
+          [
+            0.605,
+            0.645,
+            0.705,
+            0.738
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure central animal",
+          [
+            0.679,
+            0.686,
+            0.735,
+            0.757
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure right animal",
+          [
+            0.74,
+            0.713,
+            0.805,
+            0.78
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "isolated lower-right animal",
+          [
+            0.906,
+            0.707,
+            0.95,
+            0.754
+          ],
+          "neutral"
+        ],
+        [
+          "human",
+          "lower enclosure human-like figure",
+          [
+            0.595,
+            0.796,
+            0.63,
+            0.862
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure left animal",
+          [
+            0.63,
+            0.827,
+            0.682,
+            0.883
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure middle animal",
+          [
+            0.684,
+            0.819,
+            0.737,
+            0.888
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure right animal",
+          [
+            0.739,
+            0.82,
+            0.78,
+            0.871
+          ],
+          "neutral"
+        ],
+        [
+          "animal",
+          "lower enclosure right animal",
+          [
+            0.774,
+            0.816,
+            0.835,
+            0.869
+          ],
+          "neutral"
+        ]
+      ]
+    }
+  ],
+  "source_snapshot_sha256": "840e41ea3e3a0119397f04a8bc8328cccaeb7b65160eeebe4219826d948d444f",
+  "inventory_url_order_sha256": "49aa6893a27c52ea8f271f4aa4f55ef3d8790809ce7e4aa88b62f3ad93fcb2df"
+}

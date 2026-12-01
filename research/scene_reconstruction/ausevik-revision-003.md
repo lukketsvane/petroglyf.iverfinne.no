@@ -1,0 +1,18 @@
+# Ausevik numbered plate, revision 003 — pending Figma synchronization
+
+2026-12-01; Nordic scene reconstruction agent. Source ID `source:306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad`, scene `hs-306072b720f914f35c243af7`, [Hagen (1970) plate](https://helleristninger.com/helleristninger.fld/image032c.jpg), native 2226 × 884 pixels. SHA-256 verified against the local archive. Publication reuse terms not verified.
+
+[Existing review board 9:110](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110), [prior composition 9:114](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-114), prior candidate 9:116. Initial inspection showed the original three-candidate board unchanged, 227 unresolved ink components, no pending page comments. Main commit d40b640 concerns the separate SHFA rubbing (different SHA-256), not this numbered plate; do not conflate observations. Shared main observed d540139.
+
+## Local draft and checks
+
+- Seven new independent candidate regions: source labels 27, 31, 32, 33, 34, 36, 44; corrected existing IDs motif-002 (43) and motif-003 (40). The previous local candidate inadvertently contained modern numerals 4 and 40; 43 also lacked its outer contour. Source-based corrections exclude numeral components 1, 2, 208 and 214 and recover the outer stroke. Original Figma candidate is not overwritten.
+- 37 selected source ink components grouped into nine edited regions, 27,249 retained pixels. These are not a count of distinct archaeological carvings. The draft composition contains ten candidate paths including unchanged motif-001. Original orientation and native coordinate frame retained; source component lineage preserved in manifest. Unknown ink, contacts and faint strokes require further review (especially small adjacent marks at 32 and thin inner marks at 34).
+- Independently rendered each edited path with CairoSVG; minimum IoU 0.99570 and union IoU 0.9979081801 against the selected source mask. Visually inspected full source overlay and candidate preview. This checks transfer of selected pixels only, not archaeological authenticity or completeness.
+- Reproduce in the dedicated worktree: `python research/scene_reconstruction/ausevik_revision_003.py`. Generated local evidence, per-element SVGs, proposed composition and manifest are in the ignored primary data directory `data/nordic-scenes/ausevik-review/pending-figma-revision-003/`. Manifest SHA-256 `852552b074edf7ed7bbcfc44786a18d8a3e93d6ec182fea370a06d961cca2d3a`. No raw or generated SVG assets tracked in Git.
+
+## Blocker and next action
+
+The Figma skill initially loaded and the existing board/comments were inspected, but subsequent mandatory skill read returned Resource not found. Rediscovery returned an empty skill list twice. No new geometry mutation or export from Figma was attempted after loss of the required skill. The draft is **pending Figma synchronization**, not a completed batch. The initial path-resolution error was corrected and the final local geometry checks passed. Catalogue submission requires current Figma export and a catalogue-matched frame/pack; none established for this source in the prior checkpoint.
+
+Next: restore the skill, reopen board 9:110 and read current contributor edits; add independent revised geometry without replacing later contributions, validate native export and submit only when a matching review pack exists. Preserve unresolved review ink separately; remove only explicitly matched annotations from candidate geometry. Then inspect complex contacts among 18–26, 28–30 and 37–39/42. Do not publish unreviewed geometry. Continue with the Nämforsen source after this handoff.

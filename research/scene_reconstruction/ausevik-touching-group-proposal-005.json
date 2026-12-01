@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "verified_editable_alternative_review_pending",
+  "scene_id": "hs-306072b720f914f35c243af7",
+  "source_id": "source:306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+  "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+  "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
+  "reference": "Anders Hagen (1970), numbered plate excerpt",
+  "archive_path": "data/helleristninger-com/raw/97d41c9931ae-image032c.jpg",
+  "contributor": "Petroglyf Nordic scene reconstruction agent",
+  "figma_page_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+  "base_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=22-983",
+  "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-112",
+  "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-116",
+  "candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-157",
+  "unresolved_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-117",
+  "unresolved_comments": 0,
+  "svg_export_configured_nodes": 64,
+  "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+  "parent_preserved_in_base": true,
+  "element_nodes": {
+    "hs-306072b720f914f35c243af7-n18-25-contact-18-upper": "26:108",
+    "hs-306072b720f914f35c243af7-n18-25-contact-18-right": "26:109",
+    "hs-306072b720f914f35c243af7-n18-25-contact-24-25": "26:110",
+    "hs-306072b720f914f35c243af7-n18-25-detached-24-foot-marks": "26:111",
+    "hs-306072b720f914f35c243af7-n18-25-n18-visible-concentric": "26:103",
+    "hs-306072b720f914f35c243af7-n18-25-n24-visible-right-figure": "26:104",
+    "hs-306072b720f914f35c243af7-n18-25-n25-visible-upper-figure": "26:105",
+    "hs-306072b720f914f35c243af7-n18-25-remaining-touching-group": "26:106"
+  },
+  "partition_elements": [
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-contact-18-upper",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Upper contact between the concentric contour and adjoining linework.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 491.34375,
+      "bbox": [
+        233.0,
+        344.0,
+        260.0,
+        387.0
+      ],
+      "render_pixels": 550
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-contact-18-right",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Right contact between the concentric contour and adjoining linework.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 656.96875,
+      "bbox": [
+        333.0,
+        403.0,
+        368.0,
+        441.0
+      ],
+      "render_pixels": 716
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-contact-24-25",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Junction between the upper and right figures and the horizontal line.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 1238.03125,
+      "bbox": [
+        594.0,
+        298.0,
+        650.0,
+        361.0
+      ],
+      "render_pixels": 1367
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-detached-24-foot-marks",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Detached marks below label 24 figure; association uncertain.",
+      "status": "unresolved_stroke",
+      "fill": "#969696",
+      "area": 73.5,
+      "bbox": [
+        712.25,
+        376.25,
+        727.75,
+        387.75
+      ],
+      "render_pixels": 92
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-n18-visible-concentric",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Visible concentric contour near printed label 18.",
+      "status": "candidate_element",
+      "fill": "#161616",
+      "area": 5305.980384259681,
+      "bbox": [
+        220.25,
+        359.25,
+        355.6470588235294,
+        507.75
+      ],
+      "render_pixels": 5966
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-n24-visible-right-figure",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Visible right-hand figure near printed label 24.",
+      "status": "candidate_element",
+      "fill": "#161616",
+      "area": 1822.03125,
+      "bbox": [
+        648.0,
+        294.25,
+        723.75,
+        372.75
+      ],
+      "render_pixels": 1944
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-n25-visible-upper-figure",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Visible upper figure near printed label 25.",
+      "status": "candidate_element",
+      "fill": "#161616",
+      "area": 2575.626689189189,
+      "bbox": [
+        549.25,
+        186.25,
+        699.75,
+        333.75
+      ],
+      "render_pixels": 2881
+    },
+    {
+      "element_id": "hs-306072b720f914f35c243af7-n18-25-remaining-touching-group",
+      "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+      "description": "Remaining connected and adjacent linework in the source-labeled 19–23 region; no further segmentation inferred.",
+      "status": "candidate_element",
+      "fill": "#755337",
+      "area": 36007.892926551125,
+      "bbox": [
+        155.25,
+        219.25,
+        804.75,
+        667.75
+      ],
+      "render_pixels": 39966
+    }
+  ],
+  "source_review": "Source labels 18, 24 and 25 guide three conservative visible-region selections, without asserting motif identities. The joined remainder near labels 19?23 stays a touching group. Three shared junction windows and detached marks below label 24 are unresolved. The earlier candidate and all source ink remain represented; no new bridge, chronology or archaeological interpretation is inferred. Neither parent nor alternative should be counted twice.",
+  "selection_windows": {
+    "candidates": [
+      [
+        "n18-visible-concentric",
+        [
+          [
+            200,
+            348
+          ],
+          [
+            239,
+            348
+          ],
+          [
+            241,
+            355
+          ],
+          [
+            266,
+            350
+          ],
+          [
+            303,
+            350
+          ],
+          [
+            331,
+            360
+          ],
+          [
+            347,
+            380
+          ],
+          [
+            356,
+            399
+          ],
+          [
+            358,
+            413
+          ],
+          [
+            356,
+            439
+          ],
+          [
+            353,
+            456
+          ],
+          [
+            349,
+            470
+          ],
+          [
+            341,
+            485
+          ],
+          [
+            329,
+            503
+          ],
+          [
+            260,
+            509
+          ],
+          [
+            209,
+            506
+          ],
+          [
+            207,
+            440
+          ],
+          [
+            210,
+            384
+          ]
+        ],
+        "#161616",
+        "Visible concentric contour near printed label 18."
+      ],
+      [
+        "n24-visible-right-figure",
+        [
+          [
+            641,
+            289
+          ],
+          [
+            735,
+            289
+          ],
+          [
+            747,
+            377
+          ],
+          [
+            646,
+            377
+          ],
+          [
+            637,
+            357
+          ],
+          [
+            635,
+            332
+          ],
+          [
+            639,
+            312
+          ]
+        ],
+        "#161616",
+        "Visible right-hand figure near printed label 24."
+      ],
+      [
+        "n25-visible-upper-figure",
+        [
+          [
+            538,
+            178
+          ],
+          [
+            708,
+            178
+          ],
+          [
+            708,
+            286
+          ],
+          [
+            660,
+            290
+          ],
+          [
+            649,
+            300
+          ],
+          [
+            641,
+            318
+          ],
+          [
+            634,
+            333
+          ],
+          [
+            591,
+            334
+          ],
+          [
+            590,
+            297
+          ],
+          [
+            538,
+            290
+          ]
+        ],
+        "#161616",
+        "Visible upper figure near printed label 25."
+      ]
+    ],
+    "contacts": [
+      [
+        "contact-18-upper",
+        [
+          233,
+          344,
+          260,
+          387
+        ],
+        "Upper contact between the concentric contour and adjoining linework."
+      ],
+      [
+        "contact-18-right",
+        [
+          333,
+          403,
+          368,
+          441
+        ],
+        "Right contact between the concentric contour and adjoining linework."
+      ],
+      [
+        "contact-24-25",
+        [
+          594,
+          298,
+          650,
+          361
+        ],
+        "Junction between the upper and right figures and the horizontal line."
+      ],
+      [
+        "detached-24-foot-marks",
+        [
+          707,
+          373,
+          730,
+          390
+        ],
+        "Detached marks below label 24 figure; association uncertain."
+      ]
+    ]
+  },
+  "validation": {
+    "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+    "native_viewbox": "0 0 2226 884",
+    "parent_element_id": "hs-306072b720f914f35c243af7-n18-25",
+    "figma_board_id": "9:110",
+    "figma_base_revision_id": "22:983",
+    "figma_revision_id": "26:112",
+    "figma_composition_id": "26:116",
+    "figma_candidate_id": "26:157",
+    "figma_unresolved_id": "26:117",
+    "candidate_regions": 20,
+    "unresolved_regions": 41,
+    "touching_groups": 3,
+    "unchanged_paths": 53,
+    "partition_comparison": {
+      "iou": 0.9999813059652665,
+      "different_pixels": 1,
+      "a_pixels": 53493,
+      "b_pixels": 53492
+    },
+    "full_comparison": {
+      "iou": 0.9999945043772636,
+      "different_pixels": 1,
+      "a_pixels": 181963,
+      "b_pixels": 181962
+    },
+    "local_vector_symmetric_difference_area": 0.0,
+    "local_vector_overlap_area": 0.0,
+    "figma_vector_symmetric_difference_area": 0.0,
+    "figma_vector_overlap_area": 7.275957614183426e-12,
+    "updated_vector_checks": {
+      "hs-306072b720f914f35c243af7-n18-25-n18-visible-concentric": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 5966,
+        "b_pixels": 5966
+      },
+      "hs-306072b720f914f35c243af7-n18-25-n24-visible-right-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1944,
+        "b_pixels": 1944
+      },
+      "hs-306072b720f914f35c243af7-n18-25-n25-visible-upper-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 2881,
+        "b_pixels": 2881
+      },
+      "hs-306072b720f914f35c243af7-n18-25-remaining-touching-group": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 39966,
+        "b_pixels": 39966
+      },
+      "hs-306072b720f914f35c243af7-n18-25-contact-18-upper": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 550,
+        "b_pixels": 550
+      },
+      "hs-306072b720f914f35c243af7-n18-25-contact-18-right": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 716,
+        "b_pixels": 716
+      },
+      "hs-306072b720f914f35c243af7-n18-25-contact-24-25": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1367,
+        "b_pixels": 1367
+      },
+      "hs-306072b720f914f35c243af7-n18-25-detached-24-foot-marks": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 92,
+        "b_pixels": 92
+      }
+    },
+    "raw_export_sha256": {
+      "figma-22-1024-current-run005.svg": "0d33801f47ce4e307c6b97f7356a5cab87c927b29e1612a874c0c08affdda3b8",
+      "figma-22-988-unresolved.svg": "1168985b2cd8375f9f39c7983c7c3b88099f9f7d099220e029bbe717491413d7",
+      "figma-005-candidate.svg": "047225c367e8818361bedad9b24721c43b084be0973f3d8c99e9b9e0625a6757",
+      "figma-005-unresolved.svg": "4f451a29e3246565b9c7879be029712c495224c4eba44f4101fceaaad0d0c42a"
+    },
+    "clean_export_sha256": {
+      "candidate": "317c22cef916f01f7fc5bc8452a5f9d9df86ff45d753dfa46e146eaba71b8b36",
+      "unresolved": "e40c3f9f526c33af929bd004b94fc2d8b318202d6585b15289c1694b2cb14208",
+      "composition": "bf48045ded3b07080c2f2920322842cac2c5d9e46f45290809a3c68e2133aea5"
+    },
+    "local_partition_sha256": "dfc33be770d4344201634cce31daccea8fd386437fb881dabaf85fdad23c008a",
+    "status": "verified_geometry_review_proposal_not_archaeological_approval"
+  },
+  "local_export_directory": "data/nordic-scenes/ausevik-review/partition-005",
+  "visual_check": "Inspected source detail crops, colored partition overlay, and complete Figma revision screenshot.",
+  "failed_attempts": [
+    "Initial window included the upper edge of detached marks under label 24 in the right figure; moved all those marks to an explicit unresolved region after magnified source review and reran checks. Final full vector union has zero symmetric-difference area; the native binary renderer differs by one pixel at a partition edge."
+  ],
+  "integration": "Withheld: source reuse rights and catalogue registration are not verified. No matching research.figma_review pack exists. No production publication.",
+  "next_action": "Inspect latest Figma contributions and source crops before reviewing touching groups 28?30 or 37?38, or the remaining 19?23 cluster. Namforsen G:1 is now handled by a concurrent branch contribution; do not duplicate that work."
+}

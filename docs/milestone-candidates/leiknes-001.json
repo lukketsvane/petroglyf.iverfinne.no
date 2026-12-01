@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Leiknes revision only; source-ink partition, not an archaeological census.",
+  "records": [
+    {
+      "source_id": "source:68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+      "source_sha256": "68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image053.jpg",
+      "figma_board": "9:331",
+      "figma_candidate": "43:13",
+      "figma_export_sha256": "a5318f6ac7ffcf4e64e5e2b488ae57a1c52dd8e87d23a917d5d570f81c99e3d1",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-68532c86a6b06ac58545622a-isolated-small-animal"
+      ],
+      "excluded_from_count": [
+        "hs-68532c86a6b06ac58545622a-upper-left-edge",
+        "hs-68532c86a6b06ac58545622a-upper-isolated-fragment",
+        "hs-68532c86a6b06ac58545622a-upper-animal-complex",
+        "hs-68532c86a6b06ac58545622a-middle-animal-complex",
+        "hs-68532c86a6b06ac58545622a-right-upper-outline",
+        "hs-68532c86a6b06ac58545622a-right-lower-outline",
+        "hs-68532c86a6b06ac58545622a-lower-middle-complex",
+        "hs-68532c86a6b06ac58545622a-bottom-complex"
+      ],
+      "minimum_element_iou": 0.9924953095684803,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/leiknes-regions-001/MANIFEST.json",
+      "eligibility_reason": "Only the isolated small animal-like outline is credited. Other partial, touching and cropped regions withheld; cross-source identity remains provisional.",
+      "integration_blocker": "Primary-source reuse and bibliographic review remain pending; no public promotion."
+    }
+  ]
+}
