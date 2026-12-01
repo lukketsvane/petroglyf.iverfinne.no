@@ -95,3 +95,13 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Reproduction: `python scripts/trace_leirfall_upper.py`; all 89 individual mask renders and composition render passed, and script compiles. Candidate SVG SHA-256 `21deef4462f70f1a3bcd82f6807c18dba4b00126351cfe4715620839a1ad4a03`.
 - Figma export verified against the union of previous and new candidate masks: IoU 1.0, zero different pixels, 214 unique IDs; attributes of all 125 previous exported paths identical. Figma export SHA-256 `40cf723e274fbf86880d644806589e7428b9d11da2b88f4f2c35707858461187`; validated candidate submission `10d39dde912b742f6217efd5`. Local batch: `data/nordic-scene-candidates/NR-005/`.
 - Next: review labels 66–89 and 111–173; investigate 1, 104 and 267, then resolve selection contacts and review residual marks. Preserve all Figma contributor edits. No public atlas geometry promoted; full panel coverage and archaeological authenticity remain unverified.
+
+
+## 2026-12-01 / NR-AUSEVIK-001: partial groove reconstruction
+
+- Recovered and inspected the catalogue-matched Ausevik rubbing, shfa_134020, Dietrich Evers / RockCare/THu via SHFA / University of Gothenburg, CC BY 4.0. Source https://shfa.dh.gu.se/image/134020, SHA-256 8ed60a3ee0d7fdb5aa438617a10c6d81837a2d4194862777fe743f4bfbd99928, native frame 2500 x 2141 px.
+- Selected 10 upper and middle groove groups using visually guided stroke corridors and source-local pale contrast. Independently editable vectors preserve the selected binary masks exactly. They are provisional geometric groups, not 10 confirmed archaeological motifs. The lower and left regions are incomplete, and 4,868 overlapping selected pixels remain unresolved.
+- Figma board 13:14, locked original source 13:2, editable candidate 13:3: https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=13-14
+- All ten local individual SVG renders and the combined mask passed exact raster comparison. The Figma-exported composition also matched the local selected mask: 348,328 foreground pixels, zero differing pixels, IoU 1.0, native viewBox 0 0 2500 2141. Export SHA-256 72d575ea131e4365a28018cfe8b161d7e4472c1317b6a63d1bf13ee8e734a66c. Visually inspected the source overlay and Figma comparison screenshot.
+- Reproduction: scripts/trace_ausevik_scene.py. Local evidence and exports: data/nordic-scene-candidates/NR-AUSEVIK-001/. The transfer is verified, not the archaeological interpretation or a complete groove tracing. No production atlas geometry changed.
+- Continue the remaining lower and left regions from the current Figma candidate, preserving contributor changes. Another agent was actively extending Leirfall, so this batch used a distinct source.
