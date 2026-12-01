@@ -102,7 +102,7 @@ class AtlasDataTests(unittest.TestCase):
         rows = figures["rows"]
         ids = [r[17] for r in rows]
         self.assertEqual(len(set(ids)), len(ids))
-        paths = [path for i in range(8) for path in load(f"thumbs-{i}.json")]
+        paths = [path for i in range(-(-len(rows) // 1000)) for path in load(f"thumbs-{i}.json")]
         self.assertEqual(len(paths), len(rows))
         self.assertEqual(len(load("shape-metrics.json")["rows"]), len(rows))
         excluded, review = set(load("excluded-figures.json")), set(load("review-figures.json"))
