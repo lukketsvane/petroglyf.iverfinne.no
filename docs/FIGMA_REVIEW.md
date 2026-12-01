@@ -103,3 +103,8 @@ Leirfall III D: the full 124-group frame (59:8) remains an internal working cand
 ### Viewer payload integrity
 
 The release manifest records SHA-256 for both the native composition SVG and its exact editable geometry JSON payload. The browser checks the JSON bytes before parsing or drawing any paths and rejects an inconsistent cached or changed payload, including changes that leave element counts unchanged. This is a transport integrity check, not source approval; the native geometry and attribution remain unchanged.
+
+
+### Detail at original source edges
+
+High-zoom field blending now fades to the coarse overview only at internal detail-tile boundaries. Edges coincident with the actual native source rectangle retain the high-resolution field instead of imposing an artificial coarse border. Regression tests cover full-frame tiles, interior tiles and clipped corners. Native SVGs and source coordinates are unaffected. [Verified desktop close-up](reconstruction-native-edge-detail.jpg) and [mobile overview](reconstruction-native-edge-mobile.jpg).
