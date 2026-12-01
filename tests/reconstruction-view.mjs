@@ -154,6 +154,12 @@ try {
   await until("!!document.querySelector('.tracing-display')&&!document.querySelector('.relief-stage')");
   await ev("document.querySelector('.relief-switch button:nth-child(1)').click()");
   await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
+  const beforeLoss=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
+  assert(await ev("(()=>{const gl=document.querySelector('.relief-stage canvas').getContext('webgl');window.testContextLoss=gl.getExtension('WEBGL_lose_context');if(!window.testContextLoss)return false;window.testContextLoss.loseContext();return true})()"));
+  await until("document.querySelector('.relief-stage')?.dataset.state==='recovering'");
+  await ev("window.testContextLoss.restoreContext();true");
+  await until("document.querySelector('.relief-stage')?.dataset.state==='ready'&&document.querySelector('.relief-stage canvas').toDataURL()==="+JSON.stringify(beforeLoss));
+  console.log('PASS WebGL context loss and restoration preserve the same relief view');
   const screenshot=await send('Page.captureScreenshot',{format:'png'});
   writeFileSync(join(tmpdir(),'petroglyf-reconstructions-verified.png'),Buffer.from(screenshot.data,'base64'));
   await ev("(()=>{const s=document.querySelector('[aria-label=\"Isolate editable element\"]');s.selectedIndex=1;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");

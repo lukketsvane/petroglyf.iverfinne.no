@@ -235,7 +235,7 @@ export function createReliefRenderer(canvas){
       gl.uniform4f(uniforms.detailEdges,...detailBlendEdges(model.frame,tile.start,tile.size));
     },
     draw({angle,tilt,yaw=0,elevation,depth,zoom,pan}){
-      if(!model||!canvas.clientWidth||!canvas.clientHeight)return false;
+      if(gl.isContextLost()||!model||!canvas.clientWidth||!canvas.clientHeight)return false;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
       const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
