@@ -85,6 +85,11 @@ try {
   await until("document.querySelector('.review-canvas svg')?.querySelectorAll('path').length>0");
   const current=manifest.sources.find(s=>s.source_id==='wikimedia_122019441')?.variants.find(v=>v.public)||published[0];
   assert.equal(await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').options.length"),current.element_count+1);
+  const currentSource=manifest.sources.find(s=>s.variants.some(v=>v.id===current.id));
+  assert.equal(await ev("document.querySelector('.review-context h1').nextElementSibling.textContent"),currentSource.source_id);
+  assert(await ev("document.querySelector('.review-provenance').textContent.includes('Source documentation:')"));
+  if(currentSource.licence_url)assert(await ev("Array.from(document.querySelectorAll('.review-actions a')).some(a=>a.textContent.startsWith('source terms')&&a.href==="+JSON.stringify(currentSource.licence_url)+")"));
+  console.log('PASS archival source terms separated from drawing identity');
   await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
   const before=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
   await ev("(()=>{const e=document.querySelector('[aria-label=\"Light direction\"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'45');e.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
