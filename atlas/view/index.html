@@ -224,7 +224,7 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
 addEventListener('pagehide',saveCamera);
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),...Array.from({length:8},(_,i)=>get('thumbs-'+i+'.json'))]).then(([f,m,excluded,review,...parts])=>{
+get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),...Array.from({length:Math.ceil(f.rows.length/1000)},(_,i)=>get('thumbs-'+i+'.json'))])).then(([f,m,excluded,review,...parts])=>{
  F=f;const paths=parts.flat(),junk=f.motif_classes.indexOf('non_motif_artifact');
  if(paths.length!==f.rows.length||m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
  for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}

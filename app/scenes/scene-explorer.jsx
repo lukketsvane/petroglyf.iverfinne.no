@@ -418,6 +418,7 @@ export default function SceneExplorer({ relief = [] }) {
   const meta = scene ? [
     [scene.country, 'Country'],
     [scene.members.length + '/' + scene.archived_regions + ' regions', 'Traced regions shown / regions archived for this source'],
+    scene.kind === 'candidate_composition' && ['candidate', 'Figma candidate composition: not archaeologically approved'],
     ['partial', 'Source coverage is partial or unknown'],
     scene.legacy_crop_cap && ['cap reached', 'Legacy extraction cap reached: more regions may exist in the source'],
     scene.dimensions_status !== 'reported_dimensions' && ['frame unverified', 'Source frame extent needs review'],

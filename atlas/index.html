@@ -457,7 +457,7 @@ function openComp(c){
   setCard('comp');S.compSel=c.k;
   const F=S.F,sc=c.scene,n=c.ids.length,arch=sc.archived_regions||n;
   let from=Infinity,to=-Infinity;for(const i of c.ids){from=Math.min(from,F.rows[i][13]);to=Math.max(to,F.rows[i][14])}
-  const facts=[sc.country==='NON_NORDIC'?'':sc.country,arch>n?`${nf.format(n)} of ${nf.format(arch)} regions`:`${nf.format(n)} region${n===1?'':'s'}`,'partial source',Number.isFinite(from)?span(from,to):''].filter(Boolean).join(' · ');
+  const facts=[sc.country==='NON_NORDIC'?'':sc.country,arch>n?`${nf.format(n)} of ${nf.format(arch)} regions`:`${nf.format(n)} region${n===1?'':'s'}`,sc.kind==='candidate_composition'?'candidate, not approved':'partial source',Number.isFinite(from)?span(from,to):''].filter(Boolean).join(' · ');
   const link=/^https?:\/\//.test(sc.source_url||'')?sc.source_url:'';
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
     <div class="meta"><p class="name" title="${esc(sc.site)}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
@@ -627,13 +627,14 @@ Promise.all([get('/outline.json'), get('/figures.json'), get('/excluded-figures.
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   buildPlaces(F, Array.isArray(scenes.scenes)?scenes.scenes:[]);
   layer.addTo(map); renderChips(); hist(); bootStep(0);
-  let left = 8;
+  // One thumbnail page per 1,000 figures: the catalogue export decides how many there are.
+  const count = Math.ceil(F.rows.length / 1000); let left = count;
   const pages=[];
-  for (let p = 0; p < 8; p++) pages.push(get(`/thumbs-${p}.json`).then(list => {
+  for (let p = 0; p < count; p++) pages.push(get(`/thumbs-${p}.json`).then(list => {
     list.forEach((d, k) => { const i = p * 1000 + k; if (d) { F.thumbs[i] = d; try { S.paths[i] = new Path2D(d); } catch {} } });
     if (!S.icon) S.icon = {};
     for (const f of ORDER) if (!S.icon[f]) { const i = list.findIndex((d, k) => d && drawn(p*1000+k) && F.rows[p * 1000 + k][6] === f && d.length > 400); if (i >= 0) S.icon[f] = list[i]; }
-    renderChips(); hist(); refresh(); bootStep(8 - --left);
+    renderChips(); hist(); refresh(); bootStep((count - --left) * 8 / count);
   }));
   Promise.all(pages).then(()=>registerReady).then(()=>{
     boot.hidden=true;S.ready=true;applyFocus();
