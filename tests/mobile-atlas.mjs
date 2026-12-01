@@ -93,7 +93,7 @@ const point=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(s
 assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside viewport');
 await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
-assert.equal(await ev("document.querySelector('#acts a').getAttribute('href')"),site[11]);
+assert.equal(await ev("document.querySelector('#acts a')"),null,'site cards carry no record link');
 assert((await ev("document.querySelector('#info').textContent")).includes('Reported panel position'),'card text shows in the panel row');
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);

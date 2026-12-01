@@ -480,7 +480,7 @@ function openSite(r){
   const kinds=[[1,'Registered carving site'],[2,'cup mark'],[4,'rock paintings'],[8,'Unclassified register record']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' · ');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
-  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p><div class="row acts"><a href="'+esc(r[11])+'" target="_blank" rel="noopener" aria-label="Open register record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a></div></div>';
+  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p></div>';
   card.hidden=false;dock();layer.draw();
 }
 // A card shows only the drawing: its actions replace the motif chips and its text replaces the site selector.
