@@ -60,7 +60,6 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 <select id="x" aria-label="Horizontal dimension" title="Horizontal dimension"></select>
 <select id="y" aria-label="Vertical dimension" title="Vertical dimension"></select>
 <button class="icon" id="fit" aria-label="Fit all forms" title="Fit all forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8"/></svg></button>
-<a class="icon maplink" href="../" aria-label="map" title="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></a>
 </div></div>
 <script>
 (()=>{
@@ -212,7 +211,6 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');i
 const axisChange=()=>{session.set(AXES,{x:$('x').value,y:$('y').value});arrange()};
 $('x').addEventListener('change',axisChange);$('y').addEventListener('change',axisChange);$('fit').addEventListener('click',fit);
 $('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange()});
-document.querySelector('.maplink').addEventListener('click',e=>{stopMomentum();saveCamera();session.set(MODE,'map');if(embedded){e.preventDefault();parent.postMessage({type:'ha:mode',mode:'map'},location.origin)}});
 addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent||!e.data)return;
  if(e.data.type==='ha:scope'){
   const ids=Array.isArray(e.data.ids)?new Set(e.data.ids):null;

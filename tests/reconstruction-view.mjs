@@ -99,8 +99,9 @@ console.log('PASS native detail remains at real panel edges; only internal tile 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const base=process.env.RECONSTRUCTION_URL||'http://127.0.0.1:18764/';
 const server=process.env.RECONSTRUCTION_URL?null:spawn('python',['-m','http.server','18764','--bind','127.0.0.1','--directory','out'],{stdio:'ignore'});
+const debugPort=Number(process.env.RECONSTRUCTION_DEBUG_PORT||18765);
 const profile=mkdtempSync(join(tmpdir(),'petroglyf-recon-'));
-const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=18765','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port='+debugPort,'--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let ws;
 try {
   let manifest;
@@ -127,25 +128,41 @@ try {
   }
   console.log('PASS export hashes, source dimensions, IDs, status: '+published.length+' compositions / '+published.reduce((n,v)=>n+v.element_count,0)+' groups');
   let pages;
-  for(let i=0;i<80;i++){try{pages=await(await fetch('http://127.0.0.1:18765/json/list')).json();if(pages.length)break}catch{}await sleep(150)}
-  assert(pages?.length);
-  ws=new WebSocket(pages[0].webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+  for(let i=0;i<80;i++){try{pages=await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json();if(pages.some(p=>p.type==='page'))break}catch{}await sleep(150)}
+  assert(pages?.some(p=>p.type==='page'));
+  ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
   let seq=0;const pending=new Map(),errors=[];
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))};
   const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
   const ev=async expression=>{const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.exception?.description||x.exceptionDetails.text);return x.result.value};
   const until=async expr=>{for(let i=0;i<100;i++){if(await ev(expr))return;await sleep(100)}throw Error('Timeout '+expr+' '+errors.join('\n'))};
+  // One screen: no page scroll, the explorer stays inside the view frame and its workspace never overflows.
+  const fits="(()=>{const s=document.scrollingElement,page=document.querySelector('.pg-page'),p=page?page.getBoundingClientRect():{top:0,left:0,right:innerWidth,bottom:innerHeight},r=document.querySelector('.rx').getBoundingClientRect(),w=document.querySelector('.rx-work');return s.scrollHeight<=innerHeight&&s.scrollWidth<=innerWidth&&r.top>=p.top-.5&&r.bottom<=p.bottom+.5&&r.left>=p.left-.5&&r.right<=p.right+.5&&w.scrollHeight<=w.clientHeight+1&&w.scrollWidth<=w.clientWidth+1})()";
+  // Integrity statements stay on screen: candidate status, partial/uncertain coverage, no verification, attribution, inferred depth.
+  const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker'),c=document.querySelector('.relief-caption');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)&&vis(document.querySelector('.rx-credit'))&&(!document.querySelector('.relief-stage')||vis(c)&&/inferred, not measured/.test(c.textContent))})()";
+  const sceneOf=Object.fromEntries((await(await fetch(new URL('scenes.json',base))).json()).scenes.map(s=>[s.source_id,s.id]).reverse());
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:new URL('reconstructions/',base).href});
-  await until("document.querySelector('.review-canvas svg')?.querySelectorAll('path').length>0");
+  await until("document.querySelector('.rx-drawing')?.querySelectorAll('path').length>0");
   const current=manifest.sources.find(s=>s.source_id==='wikimedia_122019441')?.variants.find(v=>v.public)||published[0];
   assert.equal(await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').options.length"),current.element_count+1);
   const currentSource=manifest.sources.find(s=>s.variants.some(v=>v.id===current.id));
-  assert.equal(await ev("document.querySelector('.review-context h1').nextElementSibling.textContent"),currentSource.source_id);
-  assert(await ev("document.querySelector('.review-provenance').textContent.includes('Source documentation:')"));
-  if(currentSource.licence_url)assert(await ev("Array.from(document.querySelectorAll('.review-actions a')).some(a=>a.textContent.startsWith('source terms')&&a.href==="+JSON.stringify(currentSource.licence_url)+")"));
+  assert.equal(await ev("document.querySelector('.rx').dataset.source"),currentSource.source_id);
+  assert.equal(await ev("document.querySelector('.rx-credit').textContent"),'Source: '+currentSource.rights_holder);
+  if(currentSource.licence_url)assert(await ev("Array.from(document.querySelectorAll('.rx-actions a')).some(a=>a.getAttribute('aria-label').startsWith('Source terms')&&a.href==="+JSON.stringify(currentSource.licence_url)+")"));
+  if(currentSource.source_url)assert(await ev("(()=>{const a=document.querySelector('.rx-actions a[aria-label=\"Source record\"]');return a.href==="+JSON.stringify(currentSource.source_url)+"&&a.title.includes("+JSON.stringify(currentSource.source_id)+")})()"));
   console.log('PASS archival source terms separated from drawing identity');
+  assert.equal(await ev("document.querySelector('.rx-variants')"),null,'a single-variant source shows no variant switch');
+  if(sceneOf[currentSource.source_id]){
+    const scene=encodeURIComponent(sceneOf[currentSource.source_id]);
+    assert.equal(await ev("document.querySelector('.rx-nav a[aria-label=\"Open in scene explorer\"]')?.getAttribute('href')"),'/scenes/?scene='+scene);
+    assert.equal(await ev("document.querySelector('.rx-nav a[aria-label=\"Show on map\"]')?.getAttribute('href')"),'/?scene='+scene);
+  }
+  await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
+  assert(await ev(fits),'explorer must fit 1366x850 without page scroll');
+  assert(await ev(caveats),'integrity statements must be visible at 1366x850');
+  console.log('PASS one-screen desktop layout, visible caveats and scene cross-link');
   await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
   const before=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
   await ev("(()=>{const e=document.querySelector('[aria-label=\"Light direction\"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'45');e.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
@@ -163,14 +180,14 @@ try {
   const screenshot=await send('Page.captureScreenshot',{format:'png'});
   writeFileSync(join(tmpdir(),'petroglyf-reconstructions-verified.png'),Buffer.from(screenshot.data,'base64'));
   await ev("(()=>{const s=document.querySelector('[aria-label=\"Isolate editable element\"]');s.selectedIndex=1;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
-  await until("document.querySelector('.review-canvas svg')?.getAttribute('aria-label')==='Isolated candidate element'");
-  assert(await ev("Array.from(document.querySelectorAll('.review-actions button')).some(b=>b.textContent.includes('export element'))"));
+  await until("document.querySelector('.rx-drawing')?.getAttribute('aria-label')==='Isolated candidate element'");
+  assert(await ev("!!document.querySelector('.rx-actions button[aria-label=\"Download element SVG\"]')"));
   await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').selectedIndex=0;document.querySelector('[aria-label=\"Isolate editable element\"]').dispatchEvent(new Event('change',{bubbles:true}))");
-  await until("document.querySelector('.review-canvas svg')?.getAttribute('aria-label')==='Candidate composition'");
+  await until("document.querySelector('.rx-drawing')?.getAttribute('aria-label')==='Candidate composition'");
   const representative=manifest.sources.find(s=>s.source_id==='shfa_134020'&&s.variants.some(v=>v.public));
   if(representative){
-    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.includes("+JSON.stringify(representative.source_id)+"));e.click();return true})()");
-    await until("document.querySelector('.review-context h1')?.textContent.includes('Ausevik')&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    await ev("(()=>{const e=document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(representative.source_id)+")+']');e.click();return true})()");
+    await until("document.querySelector('.rx-head h1')?.textContent.includes('Ausevik')&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
     const setRange=async(label,value)=>ev("(()=>{const e=document.querySelector('[aria-label="+JSON.stringify(label)+"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,"+JSON.stringify(String(value))+");e.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
     const canvasData=()=>ev("document.querySelector('.relief-stage canvas').toDataURL()");
     let previous=await canvasData();
@@ -195,6 +212,19 @@ try {
     assert(await ev("document.documentElement.scrollWidth<=390"));
     assert(await ev("document.querySelector('.relief-stage canvas').clientWidth>0&&document.querySelector('.relief-stage canvas').clientHeight>0"));
     await until("document.querySelector('.relief-stage canvas').width<=390&&document.querySelector('.relief-stage').dataset.state==='ready'");
+    assert(await ev(fits),'explorer must fit 390x844 without page scroll');
+    assert(await ev(caveats),'integrity statements must be visible at 390x844');
+    assert(await ev("document.querySelector('.relief-stage canvas').clientHeight>=360"),'mobile relief keeps most of the screen');
+    assert.equal(await ev("getComputedStyle(document.querySelector('.relief-sliders')).display"),'none','sliders fold behind the light toggle on phones');
+    await ev("document.querySelector('.rx-tune').click()");
+    await until("document.querySelector('.rx-tune').getAttribute('aria-expanded')==='true'&&document.querySelector('[aria-label=\"Light elevation\"]').getBoundingClientRect().width>0");
+    previous=await canvasData();
+    await setRange('Light elevation',30);
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
+    assert(await ev(fits),'open light panel must not scroll the page');
+    await ev("document.querySelector('.rx-tune').click()");
+    await until("getComputedStyle(document.querySelector('.relief-sliders')).display==='none'");
+    console.log('PASS mobile one-screen layout, visible caveats, folded light and view sliders');
     const oldZoom=await ev("Number(document.querySelector('.relief-stage').dataset.zoom)");
     await ev(`(()=>{const el=document.querySelector('.relief-stage canvas'),r=el.getBoundingClientRect();
       const capture=el.setPointerCapture;el.setPointerCapture=()=>{};
@@ -209,7 +239,7 @@ try {
     await until("Number(document.querySelector('.relief-stage').dataset.zoom)>"+(oldZoom*2.1));
     const zoomed=await ev("Number(document.querySelector('.relief-stage').dataset.zoom)");
     assert(Math.abs(zoomed/oldZoom-2.25)<.1);
-    await ev("Array.from(document.querySelectorAll('.relief-controls button')).find(b=>b.textContent==='Fit').click()");
+    await ev("document.querySelector('.relief-controls button[aria-label=\"Fit\"]').click()");
     await until("Number(document.querySelector('.relief-stage').dataset.zoom)===1");
     console.log('PASS mobile two-pointer gesture handler: '+(zoomed/oldZoom).toFixed(2)+'x');
     await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
@@ -221,7 +251,7 @@ try {
     const density=await ev("Number(document.querySelector('.relief-stage').dataset.fieldDensity)");
     const closeup=await send('Page.captureScreenshot',{format:'png'});
     writeFileSync(join(tmpdir(),'petroglyf-relief-detail.png'),Buffer.from(closeup.data,'base64'));
-    await ev("Array.from(document.querySelectorAll('.relief-controls button')).find(b=>b.textContent==='Fit').click()");
+    await ev("document.querySelector('.relief-controls button[aria-label=\"Fit\"]').click()");
     await until("document.querySelector('.relief-stage')?.dataset.detail==='overview'");
     console.log('PASS close-up detail field: '+density.toFixed(2)+'x overview sampling; fit restores overview');
   }
@@ -231,10 +261,10 @@ try {
     if(!source)continue;
     const v=source.variants.find(v=>v.public);
     assert(v,sid+' missing public candidate');
-    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.endsWith("+JSON.stringify(sid)+"));e.click();return true})()");
-    await until("document.querySelector('.review-context h1').nextElementSibling.textContent==="+JSON.stringify(sid)+"&&document.querySelector('.review-canvas svg')?.querySelectorAll('path').length==="+v.element_count+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    await ev("(()=>{const e=document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(sid)+")+']');e.click();return true})()");
+    await until("document.querySelector('.rx').dataset.source==="+JSON.stringify(sid)+"&&document.querySelector('.rx-drawing')?.querySelectorAll('path').length==="+v.element_count+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
     assert.equal(await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').options.length"),v.element_count+1,sid);
-    assert(await ev("document.querySelector('.review-actions a[download]').href.endsWith("+JSON.stringify(v.svg_url)+")"));
+    assert(await ev("document.querySelector('.rx-actions a[download]').href.endsWith("+JSON.stringify(v.svg_url)+")"));
     const snap=await send('Page.captureScreenshot',{format:'png'});
     writeFileSync(join(tmpdir(),'petroglyf-handoff-'+v.id+'.png'),Buffer.from(snap.data,'base64'));
     if(sid==='shfa_134308'){
@@ -248,8 +278,8 @@ try {
   }
   const bro=manifest.sources.find(s=>s.source_id==='shfa_109847'&&s.variants.some(v=>v.public));
   if(bro){
-    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.endsWith('shfa_109847'));e.click();return true})()");
-    await until("document.querySelector('.review-canvas svg')?.querySelectorAll('path').length===56&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    await ev("(()=>{const e=document.querySelector('.rx-sources button[data-source=\"shfa_109847\"]');e.click();return true})()");
+    await until("document.querySelector('.rx-drawing')?.querySelectorAll('path').length===56&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await until("document.querySelector('.relief-stage canvas').width<=390");
     assert(await ev("document.documentElement.scrollWidth<=390"));
@@ -264,20 +294,43 @@ try {
     if(!v?.reason?.startsWith('Superseded after source review:'))continue;
     assert.equal(v.public,false);
     for(const suffix of ['.svg','.json'])assert.equal((await fetch(new URL('reconstruction-data/'+id+suffix,base))).status,404);
-    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.endsWith("+JSON.stringify(sid)+"));e.click();return true})()");
-    await until("document.querySelector('.review-withheld')?.textContent.includes('Superseded after source review:')");
-    assert.equal(await ev("document.querySelector('.review-actions a[download]')===null"),true);
+    await ev("(()=>{const e=[...document.querySelectorAll('.rx-sources button')].find(b=>b.dataset.source==="+JSON.stringify(sid)+");e.click();return true})()");
+    await until("document.querySelector('.rx-withheld')?.textContent.includes('Superseded after source review:')");
+    assert.equal(await ev("document.querySelector('.rx-actions a[download]')===null"),true);
+  }
+  const multi=manifest.sources.find(s=>s.variants.filter(v=>v.public).length>1);
+  if(multi){
+    const [first,second]=multi.variants.filter(v=>v.public);
+    await ev("(()=>{document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(multi.source_id)+")+']').click();return true})()");
+    await until("document.querySelector('.rx').dataset.source==="+JSON.stringify(multi.source_id)+"&&document.querySelector('[aria-label=\"Isolate editable element\"]')?.options.length==="+(first.element_count+1));
+    assert.equal(await ev("document.querySelectorAll('.rx-variants button').length"),multi.variants.length);
+    await ev("document.querySelector('.rx-variants button[data-variant=\""+second.id+"\"]').click()");
+    await until("document.querySelector('[aria-label=\"Isolate editable element\"]')?.options.length==="+(second.element_count+1)+"&&new URLSearchParams(location.search).get('variant')==="+JSON.stringify(second.id)+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    assert(await ev("document.querySelector('.rx-actions a[download]').href.endsWith("+JSON.stringify(second.svg_url)+")"));
+    console.log('PASS variant switch keeps its own geometry, download and URL');
   }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){
-    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.includes("+JSON.stringify(restricted.source_id)+"));e.click();return true})()");
-    await until("!!document.querySelector('.review-withheld')");
-    assert.equal(await ev("document.querySelector('.review-actions a[download]')===null"),true);
+    await ev("(()=>{const e=document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(restricted.source_id)+")+']');e.click();return true})()");
+    await until("!!document.querySelector('.rx-withheld')");
+    assert.equal(await ev("document.querySelector('.rx-actions a[download]')===null"),true);
   }
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   assert(await ev("document.documentElement.scrollWidth<=390"));
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('PASS browser composition, element isolation/export control, restricted-source handling, mobile width');
+  const linked=manifest.sources.find(s=>sceneOf[s.source_id]&&s.variants.some(v=>v.public)&&s.source_id!=='wikimedia_122019441');
+  if(linked){
+    const sid=JSON.stringify(linked.source_id),scene=sceneOf[linked.source_id];
+    await ev("history.pushState(null,'','?source='+encodeURIComponent("+sid+"));true");
+    await until("document.querySelector('.rx')?.dataset.source==="+sid);
+    assert(await ev(fits),'explorer must fit 390x844 after a URL change');
+    await ev("document.querySelector('.rx-nav a[aria-label=\"Open in scene explorer\"]').click();true");
+    await until("location.pathname==='/scenes/'&&new URLSearchParams(location.search).get('scene')==="+JSON.stringify(scene));
+    await ev("history.back();true");
+    await until("location.pathname==='/reconstructions/'&&document.querySelector('.rx')?.dataset.source==="+sid);
+    console.log('PASS ?source= drives the explorer; scene cross-link and back navigation round-trip without reload');
+  }
   const tamper=await send('Page.addScriptToEvaluateOnNewDocument',{source:`{
     const original=window.fetch.bind(window);
     window.fetch=async(...args)=>{
@@ -289,8 +342,8 @@ try {
     };
   }`});
   await send('Page.navigate',{url:new URL('reconstructions/',base).href});
-  await until("document.querySelector('.review-canvas')?.textContent.includes('Geometry integrity mismatch')");
-  assert.equal(await ev("document.querySelector('.review-canvas svg')===null"),true);
+  await until("document.querySelector('.rx-canvas')?.textContent.includes('Geometry integrity mismatch')");
+  assert.equal(await ev("document.querySelector('.rx-drawing')===null"),true);
   const integrityScreenshot=await send('Page.captureScreenshot',{format:'png'});
   writeFileSync(join(tmpdir(),'petroglyf-integrity-hold.png'),Buffer.from(integrityScreenshot.data,'base64'));
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:tamper.identifier});

@@ -1,5 +1,4 @@
-import Atlas from './atlas';
-
+// The map lives in the persistent shell (app/shell.jsx) so it survives view changes.
 export default function Page() {
-  return <Atlas kind="map" />;
+  return null;
 }
