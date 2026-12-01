@@ -1,0 +1,110 @@
+{
+  "candidate_svg_sha256": "6b28fffab7ca984bb54f3719955ae99707358771bfbc832c043a1cc73111f765",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14307515.json",
+  "figma_candidate": "153:20",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=153-20",
+  "frame_id": "frame:eb394628f05409d7b190a1ca39f02904c598ca980b36e281f2d91b7bfd2abbb3",
+  "method": "Årum Søndre, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 14 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 153:20 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c1",
+      "path_sha256": "17e5fbd723415bd62473383a71025d54ece737cb7c5b4993d627c1ce8feb7a97"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c10",
+      "path_sha256": "6728f5ac7a0ef5a7bf5bd30f2bdaeb80706ad5aa509e7bf047ab4c0daa9fd6f9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c11",
+      "path_sha256": "0f967e84a26dd2b1e9fe9392c7660c545688f3aafa14c89267d3e95fe8930cf2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c12",
+      "path_sha256": "640cc5b0839434a40621ed722e9d4d0ba2efe12bbe7954eff121ca5175cf1b26"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c13",
+      "path_sha256": "10acde5c908f4564fe126fef49f42ccb0ab1f33c9c8f1af74e37c5ecce96429a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c14",
+      "path_sha256": "e48af7d220f758c891af7f015dc3450ec7542971eb68632c63413728ea91599d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c2",
+      "path_sha256": "01530ca0e11a9f3a3a78f8738d973c82ed53a8686eace574dd1568fe9a0e8019"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c3",
+      "path_sha256": "0d0a6bff1c746cd34d3b0f602ff6862abb7625f1131bdacb040e5fb447087239"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c5",
+      "path_sha256": "3bd404155b3829be8be3bdd2b4ed561d9868c4b756bc0b2520b9133ca9fef86c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c6",
+      "path_sha256": "ac17dd1fe33fdf6f78136b8d284d9724a505e6063cbd2a0cbcc117e4d7c7e782"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c7",
+      "path_sha256": "41da98647627cca59fc5d116c445a3311de68f44ebfa28645ab4902c6673a62d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-c9",
+      "path_sha256": "c1c43747d5bdb33f5d676f12ae8cfd5d8b5f2da5c7dc90d9ecef0d6b79f312fa"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-dot-4",
+      "path_sha256": "fa4e84f94a6f8f4d22a3bca5789cfb0ce431b430e9330473936421ae0fc7129b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307515-dot-8",
+      "path_sha256": "4b3c0c8ad669a63de62366c51e869399a91ac4f78a62ae764d7e27418208a8a6"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14307515",
+  "source_mask_iou": 1.0,
+  "source_sha256": "eb394628f05409d7b190a1ca39f02904c598ca980b36e281f2d91b7bfd2abbb3",
+  "submission_id": "fc6dffd598c1c6fbd0c0ee06",
+  "view_box": [
+    0,
+    0,
+    5238,
+    3600
+  ]
+}
