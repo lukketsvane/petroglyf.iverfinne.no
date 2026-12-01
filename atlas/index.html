@@ -28,7 +28,7 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .ib{width:36px;height:36px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;text-decoration:none}
 .ib svg{width:18px;height:18px}
 .grow{flex:1}
-.register-controls{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink2);font-size:12px}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;border-radius:16px;padding:6px 10px;min-height:34px;max-width:70%;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr;padding-right:48px}.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
+.register-controls{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink2);font-size:12px}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;border-radius:16px;padding:6px 10px;min-height:34px;max-width:70%;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr}.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
 .time b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rng{position:relative;height:40px}
 .rng canvas{position:absolute;inset:0 0 14px;width:100%;height:26px}
@@ -43,7 +43,7 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .card[hidden]{display:none}
 .fig{width:132px;height:132px;display:grid;place-items:center}
 .fig svg{width:116px;height:116px}
-.card:not(.site) .meta{padding-right:36px}.meta p{margin:0;color:var(--ink);font-size:13px}
+.meta p{margin:0;color:var(--ink);font-size:13px}
 .meta .when{color:var(--ink);font-weight:600;font-size:14px;margin:6px 0 2px}
 .meta .name{font-weight:600;font-size:14px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta .q{color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
@@ -58,7 +58,6 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;max-height:116px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .thumbs button{min-height:44px;border:0;padding:0;background:none;cursor:pointer;display:block}
 .thumbs canvas{width:100%;height:auto;aspect-ratio:1;display:block}
-.x{position:absolute;top:8px;right:8px;width:30px;height:30px;background:none;border:0;border-radius:0}
 .boot{position:fixed;top:var(--pg-top,0px);left:0;right:0;height:2px;z-index:1003;pointer-events:none;background:var(--fill)}
 .boot::after{content:"";display:block;height:100%;width:var(--p,6%);background:var(--ink2);transition:width .3s ease}
 .boot.err{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--pg-top,0px) + 10px);height:auto;padding:8px 14px;font-size:13px;background:var(--glass);border:1px solid var(--edge);border-radius:18px}
@@ -90,7 +89,6 @@ body{position:fixed;inset:0}
 .rng input{height:28px}
 .rng input::-webkit-slider-thumb{width:28px;height:28px}
 .rng input::-moz-range-thumb{width:26px;height:26px}
-.x{width:44px;height:44px}
 #formsFrame{position:fixed;left:0;top:var(--pg-top,0px);width:100%;height:calc(100% - var(--pg-top,0px));border:0;z-index:2000;opacity:0;visibility:hidden;pointer-events:none;background:var(--sea);transition:opacity .18s ease,visibility 0s linear .18s}
 body.forms #formsFrame{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease}
 body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
@@ -438,8 +436,7 @@ function openCard(i){
       <p>${esc((r[4] || 'Unnamed').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
       ${MEDIA[F.media_types[r[15]]] ? `<p>${esc(MEDIA[F.media_types[r[15]]])}</p>` : ''}
       ${r[18] === 1 ? `<p>AI-classified · ${esc(CONFL[r[19]])} confidence</p>` : ''}
-      <div class="row acts">${act('data-nav','View source composition','scene','/scenes/?figure='+encodeURIComponent(r[17]))}${link?act('','Open source record','link',link,true):''}</div></div>
-    <button class="ib x" data-x aria-label="Close">✕</button>`;
+      <div class="row acts">${act('data-nav','View source composition','scene','/scenes/?figure='+encodeURIComponent(r[17]))}${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden = false; layer.draw();
 }
 // The composition card: the whole composition, one quiet line of facts, and pictogram actions.
@@ -463,8 +460,7 @@ function openComp(c){
   const link=/^https?:\/\//.test(sc.source_url||'')?sc.source_url:'';
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
     <div class="meta"><p class="name" title="${esc(sc.site)}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
-      <div class="row acts">${act('data-nav','Open in scene explorer','scene','/scenes/?scene='+encodeURIComponent(sc.id))}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>
-    <button class="ib x" data-x aria-label="Close">✕</button>`;
+      <div class="row acts">${act('data-nav','Open in scene explorer','scene','/scenes/?scene='+encodeURIComponent(sc.id))}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden=false;layer.draw();
 }
 // The location card: every composition at a stack or point, each one tap from its own card.
@@ -478,8 +474,7 @@ function openLoc(p){
   const title=[...names].sort((a,b)=>b[1]-a[1])[0][0]+(names.size>1?` +${names.size-1}`:'');
   card.innerHTML=`<div class="thumbs">${cs.map(k=>`<button type="button" data-comp="${k}" aria-label="${esc(S.comps[k].name)}" title="${esc(S.comps[k].name)}"><canvas></canvas></button>`).join('')}</div>
     <div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(cs.length)} compositions · ${nf.format(ids.length)} traced regions</p>
-      <div class="row acts">${act('data-zoom','Zoom in to these compositions','zoom')}${act('data-explore','Explore these forms','forms')}</div></div>
-    <button class="ib x" data-x aria-label="Close">✕</button>`;
+      <div class="row acts">${act('data-zoom','Zoom in to these compositions','zoom')}${act('data-explore','Explore these forms','forms')}</div></div>`;
   card.hidden=false;layer.draw();paintThumbs();
 }
 function paintThumbs(){
@@ -494,7 +489,7 @@ function openSite(r){
   const kinds=[[1,'Registered carving site'],[2,'cup mark'],[4,'rock paintings'],[8,'Unclassified register record']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' · ');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
-  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p><div class="row"><a href="'+esc(r[11])+'" target="_blank" rel="noopener" aria-label="Open register record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a></div></div><button class="ib x" data-x aria-label="Close">✕</button>';
+  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p><div class="row"><a href="'+esc(r[11])+'" target="_blank" rel="noopener" aria-label="Open register record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a></div></div>';
   card.hidden=false;layer.draw();
 }
 function closeCard(){card.hidden=true;setCard('');layer.draw()}
@@ -545,8 +540,7 @@ function applyFocus(){
   reveal(c);focusComp(c,false,ZMOS);
 }
 card.addEventListener('click', e => {
-  if (e.target.closest('[data-x]')) return closeCard();
-  const nav=e.target.closest('a[data-nav]');
+    const nav=e.target.closest('a[data-nav]');
   if(nav&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();return go(nav.getAttribute('href'))}
   const comp=e.target.closest('[data-comp]');
   if(comp)return openComp(S.comps[+comp.dataset.comp]);

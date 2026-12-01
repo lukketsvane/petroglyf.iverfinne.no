@@ -174,7 +174,7 @@ assert.equal(await ev("window.__noReload"),1,'scene action reloaded the page');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("location.pathname==='/'&&getComputedStyle(document.querySelector('.pg-atlas')).display!=='none'");
 await ev("history.pushState(null,'','/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+"));window.petroglyfAtlas.route('map',location.search);void 0");
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card a[data-nav]')?.getAttribute('href')==='/scenes/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+")&&location.search===''");
-await ev("document.querySelector('#card .x').click()");
+await ev("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
 console.log('PASS: composition sheets on the map; tile tap stays on the map; card actions open the scene and exactly its forms; ?scene= focuses; both cameras retained');
 const single=l.positions.find(p=>p.ids.length===1&&figures.rows[p.i][0]>55&&figures.rows[p.i][0]<71);
 assert(single,'no singleton marker');
@@ -188,12 +188,12 @@ await touch('touchStart',[[glyphPoint.x,glyphPoint.y,1]]);await touch('touchEnd'
 await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')",20);
 assert.equal(await ev("document.querySelector('#card [data-step]')===null"),true);
 assert.equal(await ev("getComputedStyle(document.querySelector('#card')).backgroundColor"),'rgba(0, 0, 0, 0)');
-assert.equal(await ev("getComputedStyle(document.querySelector('#card .x')).borderRadius"),'0px');
+assert.equal(await ev("document.querySelector('#card [aria-label=Close]')"),null,'cards close by tapping outside, not with a button');
 const rect=await ev("(()=>{const r=document.querySelector('#card').getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}})()");
 const alpha=()=>ev("(()=>{const c=document.querySelector('canvas.glyphs'),r=c.getBoundingClientRect(),b="+JSON.stringify(rect)+",sx=c.width/r.width,sy=c.height/r.height,x=Math.ceil((b.left-r.left)*sx),y=Math.ceil((b.top-r.top)*sy),w=Math.floor(b.width*sx)-2,h=Math.floor(b.height*sy)-2,d=c.getContext('2d').getImageData(x,y,w,h).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n})()");
 assert.equal(await alpha(),0,'map glyphs overlap transparent card');
 if(process.env.ATLAS_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SCREENSHOT,Buffer.from(shot.data,'base64'))}
-await ev("document.querySelector('#card .x').click()");
+await ev("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
 assert.equal(await ev("document.querySelector('canvas.glyphs').toDataURL()"),beforeCard,'closing the detail card must restore the previous map');
 console.log('PASS: transparent detail card has no underlying glyphs, no paging controls, glyphs restored on close');
 
