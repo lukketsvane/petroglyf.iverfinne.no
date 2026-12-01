@@ -6,7 +6,8 @@
 
 records: <job dir> holds records.jsonl and index.json from `bedrock_batch.py prepare`.
 plates: crops are rendered on the fly, plate by plate, for the components that pass the eligibility rule (spec.json
-`eligible`, plus the ids a contact-sheet review rejected in review.json), so nothing large is stored.
+`eligible`, plus the ids a contact-sheet review rejected in review.json), so nothing large is stored. Set MANTLE_CLASSES
+(for example figure,dot) to add every traced component of those first-guess classes.
 Answers are appended to <dir>/answers.<model>.jsonl; a rerun only sends what has no answer yet.
 apply: writes <plate folder>/review.json from every answers file in <out dir>: a rule-eligible component is kept only
 where every model answered "carving". A review.json written by a contact-sheet review is left alone.
@@ -15,6 +16,7 @@ Signs requests with the current AWS sign-in through boto3; region eu-north-1. `p
 import base64
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -78,8 +80,11 @@ def crops(folder):
     wanted = set(json.loads((folder / "spec.json").read_text(encoding="utf8")).get("eligible", []))
     if (folder / "review.json").exists():
         wanted |= {int(re.sub(r"\D", "", key) or 0) for key in json.loads((folder / "review.json").read_text(encoding="utf8")).get("reject", {})}
+    info = json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))
+    if os.environ.get("MANTLE_CLASSES"):
+        wanted |= {c["id"] for c in info["components"] if c.get("guess") in os.environ["MANTLE_CLASSES"].split(",")}
     _, image, _ = trace_source.source_record(scene["source_id"], trace_source.shared_root())
-    labels = trace_source.ink_components(image, json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))["mask"])[0]
+    labels = trace_source.ink_components(image, info["mask"])[0]
     pixels = np.asarray(image)
     owner = np.zeros(int(labels.max()) + 1, dtype=np.int32)
     for number, element in enumerate(scene["elements"], 1):
