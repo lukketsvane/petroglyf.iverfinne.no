@@ -77,3 +77,12 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Alternate panel 9:19; [editable native frame 9:22](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-22), 934 x 1042 px. Four individually editable paths: bow-and-archer, raised-object, standing-anthropomorph, boat-hull-and-unassigned-contact-regions.
 - Exported the Figma frame with IDs and compared each path and the combined mask at native resolution against the local SVGs. All four and the union: IoU 1.0, zero differing pixels. Export SHA-256: a612b474678adb11319c2d7da189607a05e40e192e6b56460fe8c3803327b3c7. Local QA: data/figma-review/sync-pilots/alta-boat-parts-qa.json.
 - Candidate only: exact transfer of the proposed partition, not archaeological validation. Keep the alternate separate from the parent composition; do not count both as distinct finds. No production geometry changed.
+
+
+## 2026-12-01 / NR-002 and NR-003 source comparison synchronization
+
+- SHA-256 verified both original archival JPGs against the source catalogue and uploaded them unchanged to the existing review boards. Preserved existing candidates, archived reference vectors, and concurrent contributions.
+- Leirfall III C: board 6:2, locked original plate 9:152 (2073 x 2414 px), existing candidate 6:8 retains 125 editable vectors. https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=6-2
+- Kalnes 1: board 6:13, locked original rubbing 9:129 (1377 x 770 px), existing candidate 6:19 retains 11 editable vectors. Imported the earlier manual centerline alternative into 9:153, preserving all 11 named motif groups and 44 editable vector paths. https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=6-13
+- Verified native dimensions, group IDs, vector counts, locks, and existing candidate counts after placement. Inspected the rendered Kalnes comparison board. Manual estimated widths and incomplete source coverage remain provisional; this is a structural synchronization, not new archaeological approval or a new round-trip raster check.
+- No production geometry changed. Next: source-based refinement and the remaining Leirfall upper-panel regions. Do not overwrite the other agents' new Alta and Tanum contributions.
