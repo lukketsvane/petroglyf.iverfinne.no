@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "895f4160084c143e268b43b0bd2798ab76367f4c2049c6ab767fc4391a9f3602",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_110589.json",
+  "figma_candidate": "143:64",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-64",
+  "frame_id": "frame:ce48ccd387adb08027e4a2f89f87f2c4b640f09cd13db3be39f59c80ae2d8e12",
+  "method": "Rörby Tossene / Tossene 1:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 2 paths is the exact outline of the ink components that the tracing spec assigns to one figure (56 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:64 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110589-c12",
+      "path_sha256": "adfddf74c9a1a8920a352ebc6c858f9feda9dcd39460288b1b9e9d6d6fb5c73b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110589-c13",
+      "path_sha256": "027374b737eb3e48250b78c3c12d371c27e73c5836f00abc5ad9ed44f4d695fe"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_110589",
+  "source_mask_iou": 1.0,
+  "source_sha256": "ce48ccd387adb08027e4a2f89f87f2c4b640f09cd13db3be39f59c80ae2d8e12",
+  "submission_id": "f6f0b403a8e1c217da842ac8",
+  "view_box": [
+    0,
+    0,
+    4189,
+    3307
+  ]
+}

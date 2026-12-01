@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "df07d120d5ffab0c58a49ff531ba4f531dba185cbc1f311bdad6647f9421e132",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_108996.json",
+  "figma_candidate": "143:32",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-32",
+  "frame_id": "frame:932eff34ce88cb32f0a97b3f549e1571f6d29698b54081708405eb42fad8b21f",
+  "method": "Sotetorp Tanum / Tanum 356:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 2 paths is the exact outline of the ink components that the tracing spec assigns to one figure (14 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:32 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-108996-c1",
+      "path_sha256": "ed5703db61f1d7b087d92a620689ec3780f82c38e8ac7a918b22086882734816"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-108996-c2",
+      "path_sha256": "9840b9632505b4c7aeb45da2cdd7e1afaf3f70a5f394e8e1e5f4787c81b8f193"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_108996",
+  "source_mask_iou": 1.0,
+  "source_sha256": "932eff34ce88cb32f0a97b3f549e1571f6d29698b54081708405eb42fad8b21f",
+  "submission_id": "a7fedde33f4a32848ea99225",
+  "view_box": [
+    0,
+    0,
+    770,
+    615
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "candidate_svg_sha256": "cb752be8c01493a4a8626d7899a986592fe8f3b17d73291d56008b5db48b5e88",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_135080.json",
+  "figma_candidate": "143:7",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-7",
+  "frame_id": "frame:2b7093d1dfc827b000de1c9ba535d83dd4d2962f0c202036405d9431cd4d8303",
+  "method": "Grevinge Själland: new candidate traced from the original plate with scripts/trace_source.py. Each of the 3 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:7 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135080-c1",
+      "path_sha256": "28e5c66a2276b2f0d676ed33c6773bded434c31c500a1315a71078cb5e50cafb"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135080-c2",
+      "path_sha256": "6039bd3ebe5beddaa31f91ce66c23b2f2a680872bf5ef29072255167bf05cc16"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135080-c3",
+      "path_sha256": "db43807d979bb27d6efe55be2f578a1131382247bf5dc5df4e29878b51893820"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_135080",
+  "source_mask_iou": 1.0,
+  "source_sha256": "2b7093d1dfc827b000de1c9ba535d83dd4d2962f0c202036405d9431cd4d8303",
+  "submission_id": "b65e84eda4a961736a7db839",
+  "view_box": [
+    0,
+    0,
+    1712,
+    1368
+  ]
+}

@@ -590,3 +590,14 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Current Figma metadata confirms Tanum 65:1 frame 19:14 now contains 162 vectors; Leirfall III C 6:8 has 303 corrected vectors. Database source-review evidence identifies printed labels and stray ink in the old public variants. Both old versions (468 groups total) withheld, without publishing the corrected but still partly unresolved frames. Exact previous source and SVG hashes plus evidence recorded in docs/reconstruction-withdrawals.json; exporter removes direct SVG/JSON assets and refuses accidental republication.
 - Remaining 25 compositions / 1,660 public groups retain identical SVG and geometry hashes. Default viewer falls back to an available public composition. Five exporter tests, 18 coordination tests, build and local browser suite passed, including 404 for the four withdrawn asset URLs. Desktop/mobile screenshots inspected; no relief algorithm or geometry edits. Figma skill unavailable for configuration-aware refresh; dispatch remains closed. No paid inference.
+
+
+## 2026-12-01 / Scripted tracing of clean SHFA plates, and three plates traced by agents
+
+- `scripts/auto_trace.py` traces a clean plate without an agent: text-like rows and what hangs on them are left out, every other ink component is a path, and a path is eligible by rule (a substantial ink component with three pixels of clear paper around it). Whole plates are accepted or rejected on a QA sheet; paths are not reviewed one by one.
+- 22 Swedish and Danish SHFA plates accepted and added to the registry: 419 paths, 212 eligible by rule. Before them, Ydstines, Leirfall I B and Vingen UM 13120490 were traced from agent-written specs and reviewed: 56 eligible. Commits d6e5aa2, b5cd842, a833d4e, d6bb291 and the one carrying this entry.
+- The registry now holds 46 sources, 730 eligible candidate groups and 1223 withheld observations.
+- Figma boards 136:2 to 144:74: every candidate was uploaded from disk as editable vectors, its configured SVG export equals the submission byte for byte, and each stored submission reproduces the traced ink masks with 0 differing pixels.
+- Not submitted: ten Vingen plates, because they may repeat figures on the ingested UniMus Vingen sheets; ten plates where the scale arrow, scale text or title letters were taken for figures.
+- Blocked: `catalog_cutover.py swap` is refused while `fidelity-release` holds the release claim (run fidelity-withdraw-20261201T1538Z, since 15:50 UTC). The staged catalogue is built; until the swap, `research.catalog check` reports the live catalogue as stale. The new boards are newer than `shared-live-inventory.json`.
+- Next: fetch and verify the 2,828 SHFA tracings whose originals are missing locally; they feed the same scripted route.

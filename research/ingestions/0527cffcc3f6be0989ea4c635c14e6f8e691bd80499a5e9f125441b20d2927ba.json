@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "04be46c3696a36e86bce0f57f3111ea1b329afa1eb9aa4f9a6fe07a86a2ae7a5",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_135083.json",
+  "figma_candidate": "143:2",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-2",
+  "frame_id": "frame:0527cffcc3f6be0989ea4c635c14e6f8e691bd80499a5e9f125441b20d2927ba",
+  "method": "Herrestrup Själland: new candidate traced from the original plate with scripts/trace_source.py. Each of the 2 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:2 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135083-c1",
+      "path_sha256": "4c0912c391f84383af9f7ec0525678ea288f52084d0c67a677a84520082f57e6"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135083-c2",
+      "path_sha256": "62cda5d0fb0df0e226903b584438ade3f56768bf3f655c7d13bba02c1d02c53a"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_135083",
+  "source_mask_iou": 1.0,
+  "source_sha256": "0527cffcc3f6be0989ea4c635c14e6f8e691bd80499a5e9f125441b20d2927ba",
+  "submission_id": "df93be3a90b1dfda0fd052ee",
+  "view_box": [
+    0,
+    0,
+    1712,
+    1368
+  ]
+}

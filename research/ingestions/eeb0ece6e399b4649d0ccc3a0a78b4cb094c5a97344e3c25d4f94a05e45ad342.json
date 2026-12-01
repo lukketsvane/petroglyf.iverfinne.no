@@ -1,0 +1,44 @@
+{
+  "candidate_svg_sha256": "8f5d25cea7c269828158d5ce6cb6a4db04fc91453120ef30bab5b0f5091e240e",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_109001.json",
+  "figma_candidate": "143:74",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-74",
+  "frame_id": "frame:eeb0ece6e399b4649d0ccc3a0a78b4cb094c5a97344e3c25d4f94a05e45ad342",
+  "method": "Sotetorp Tanum / Tanum 357:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 3 paths is the exact outline of the ink components that the tracing spec assigns to one figure (13 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:74 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-109001-c1",
+      "path_sha256": "5bb4bb55ca5060341a83c3301c431e5ae07a8185e10ae40872bef44eb20d9053"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-109001-c2",
+      "path_sha256": "7633dbb226f584ab6fa8a2dd16ec1199c50251de3c69eaf9642a842d9a208a50"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-109001-c5",
+      "path_sha256": "a23e31deb0d1b00b1ebcc0d044858bc3935e0158e17a176a47c4683678b4eee3"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_109001",
+  "source_mask_iou": 1.0,
+  "source_sha256": "eeb0ece6e399b4649d0ccc3a0a78b4cb094c5a97344e3c25d4f94a05e45ad342",
+  "submission_id": "073aa324399ecf0338af0844",
+  "view_box": [
+    0,
+    0,
+    770,
+    615
+  ]
+}

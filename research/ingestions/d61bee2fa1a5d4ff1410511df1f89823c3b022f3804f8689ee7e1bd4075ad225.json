@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "4058bacf3b5d6c385091043cc42927ac6650934d83686c9d352b7d05c39c90b5",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_135084.json",
+  "figma_candidate": "143:69",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=143-69",
+  "frame_id": "frame:d61bee2fa1a5d4ff1410511df1f89823c3b022f3804f8689ee7e1bd4075ad225",
+  "method": "Jaegersborg Dyrehave Själland: new candidate traced from the original plate with scripts/trace_source.py. Each of the 2 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 143:69 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135084-c1",
+      "path_sha256": "fd12bf9df85ff8849a7af203c2683d8e1247b63b1f988e504c002210bfb7f286"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-135084-c2",
+      "path_sha256": "61589aa106eb3768b17a208dd9c6e4d9694d6d0a6b6a5c8c490b40b7bc625612"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_135084",
+  "source_mask_iou": 1.0,
+  "source_sha256": "d61bee2fa1a5d4ff1410511df1f89823c3b022f3804f8689ee7e1bd4075ad225",
+  "submission_id": "a13ebd56e4a53aab4ea4a0c3",
+  "view_box": [
+    0,
+    0,
+    1712,
+    1368
+  ]
+}
