@@ -1,0 +1,323 @@
+{
+  "catalogue_provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "coverage": {
+    "all": {
+      "archive_counts": {
+        "altarockart": 1894,
+        "digitaltmuseum": 314,
+        "europeana": 34,
+        "ksamsok": 136,
+        "kuas_europeana": 10,
+        "museovirasto_europeana": 2,
+        "shfa": 21070,
+        "unimus": 2293,
+        "wikimedia": 482,
+        "zenodo_shfa": 25
+      },
+      "country_counts": {
+        "DK": 174,
+        "FI": 15,
+        "NO": 6909,
+        "NORDIC": 5,
+        "SE": 19157
+      },
+      "date_midpoint_counts": {
+        "-1000.0": 177,
+        "-1100.0": 3581,
+        "-1150.0": 1325,
+        "-1200.0": 14920,
+        "-1250.0": 64,
+        "-1500.0": 9,
+        "-2500.0": 790,
+        "-2700.0": 1188,
+        "-2750.0": 483,
+        "-3100.0": 644,
+        "-3150.0": 140,
+        "-3500.0": 126,
+        "-3600.0": 85,
+        "-4250.0": 24,
+        "-4400.0": 153,
+        "-4500.0": 1938,
+        "-4700.0": 449,
+        "-600.0": 16,
+        "-7500.0": 25,
+        "None": 123
+      },
+      "dated_records": 26137,
+      "dating_precision_records": 26137,
+      "distinct_date_midpoints": 19,
+      "family_counts": {
+        "animal": 2364,
+        "human": 2210,
+        "scene_or_unclassified": 14057,
+        "symbol": 703,
+        "vessel": 6926
+      },
+      "panel_exact_coordinates": 1,
+      "physical_width_records": 0,
+      "records": 26260,
+      "scale_calibrated": 0
+    },
+    "not_flagged": {
+      "archive_counts": {
+        "altarockart": 1736,
+        "digitaltmuseum": 314,
+        "europeana": 34,
+        "ksamsok": 136,
+        "kuas_europeana": 8,
+        "museovirasto_europeana": 2,
+        "shfa": 17268,
+        "unimus": 2241,
+        "wikimedia": 471,
+        "zenodo_shfa": 25
+      },
+      "country_counts": {
+        "DK": 172,
+        "FI": 15,
+        "NO": 6339,
+        "NORDIC": 5,
+        "SE": 15704
+      },
+      "date_midpoint_counts": {
+        "-1000.0": 177,
+        "-1100.0": 3488,
+        "-1150.0": 1237,
+        "-1200.0": 11627,
+        "-1250.0": 61,
+        "-1500.0": 9,
+        "-2500.0": 780,
+        "-2700.0": 1071,
+        "-2750.0": 427,
+        "-3100.0": 642,
+        "-3150.0": 139,
+        "-3500.0": 122,
+        "-3600.0": 84,
+        "-4250.0": 24,
+        "-4400.0": 147,
+        "-4500.0": 1633,
+        "-4700.0": 418,
+        "-600.0": 16,
+        "-7500.0": 25,
+        "None": 108
+      },
+      "dated_records": 22127,
+      "dating_precision_records": 22127,
+      "distinct_date_midpoints": 19,
+      "family_counts": {
+        "animal": 2009,
+        "human": 1982,
+        "scene_or_unclassified": 12082,
+        "symbol": 606,
+        "vessel": 5556
+      },
+      "panel_exact_coordinates": 0,
+      "physical_width_records": 0,
+      "records": 22235,
+      "scale_calibrated": 0
+    }
+  },
+  "matched_morphology": {
+    "by_country_archive": {
+      "NO/shfa": {
+        "distinct_reported_country_panel_ids": 7,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 7,
+        "median_vessel_minus_human_compactness": -0.0156,
+        "median_vessel_minus_human_solidity": 0.0091,
+        "median_vessel_to_human_aspect_ratio": 5.13247,
+        "panel_archive_units": 7,
+        "vessel_aspect_ratio_higher_units": 7
+      },
+      "NO/unimus": {
+        "distinct_reported_country_panel_ids": 1,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 1,
+        "median_vessel_minus_human_compactness": 0.10915,
+        "median_vessel_minus_human_solidity": 0.3185,
+        "median_vessel_to_human_aspect_ratio": 3.99748,
+        "panel_archive_units": 1,
+        "vessel_aspect_ratio_higher_units": 1
+      },
+      "NO/wikimedia": {
+        "distinct_reported_country_panel_ids": 1,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 1,
+        "median_vessel_minus_human_compactness": -0.3159,
+        "median_vessel_minus_human_solidity": -0.3233,
+        "median_vessel_to_human_aspect_ratio": 7.38322,
+        "panel_archive_units": 1,
+        "vessel_aspect_ratio_higher_units": 1
+      },
+      "SE/shfa": {
+        "distinct_reported_country_panel_ids": 290,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 389,
+        "median_vessel_minus_human_compactness": -0.01623,
+        "median_vessel_minus_human_solidity": -0.04752,
+        "median_vessel_to_human_aspect_ratio": 5.06979,
+        "panel_archive_units": 290,
+        "vessel_aspect_ratio_higher_units": 290
+      }
+    },
+    "overall": {
+      "distinct_reported_country_panel_ids": 299,
+      "equal_aspect_ratio_units": 0,
+      "matched_source_frames": 398,
+      "median_vessel_minus_human_compactness": -0.0162,
+      "median_vessel_minus_human_solidity": -0.0435,
+      "median_vessel_to_human_aspect_ratio": 5.07714,
+      "panel_archive_units": 299,
+      "vessel_aspect_ratio_higher_units": 299
+    }
+  },
+  "matched_morphology_minimum_two_per_family": {
+    "by_country_archive": {
+      "NO/shfa": {
+        "distinct_reported_country_panel_ids": 6,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 6,
+        "median_vessel_minus_human_compactness": -0.0163,
+        "median_vessel_minus_human_solidity": -0.01422,
+        "median_vessel_to_human_aspect_ratio": 6.4237,
+        "panel_archive_units": 6,
+        "vessel_aspect_ratio_higher_units": 6
+      },
+      "SE/shfa": {
+        "distinct_reported_country_panel_ids": 133,
+        "equal_aspect_ratio_units": 0,
+        "matched_source_frames": 154,
+        "median_vessel_minus_human_compactness": -0.0156,
+        "median_vessel_minus_human_solidity": -0.04643,
+        "median_vessel_to_human_aspect_ratio": 5.22311,
+        "panel_archive_units": 133,
+        "vessel_aspect_ratio_higher_units": 133
+      }
+    },
+    "overall": {
+      "distinct_reported_country_panel_ids": 139,
+      "equal_aspect_ratio_units": 0,
+      "matched_source_frames": 160,
+      "median_vessel_minus_human_compactness": -0.0156,
+      "median_vessel_minus_human_solidity": -0.0446,
+      "median_vessel_to_human_aspect_ratio": 5.22311,
+      "panel_archive_units": 139,
+      "vessel_aspect_ratio_higher_units": 139
+    }
+  },
+  "matched_morphology_qa_pass_only": {
+    "by_country_archive": {},
+    "overall": {
+      "matched_source_frames": 0,
+      "panel_archive_units": 0
+    }
+  },
+  "method": {
+    "contrast": "vessel minus human medians within the same source frame; natural log width/height; original orientation; no physical-size inference",
+    "limitations": "archive traces and motif labels are provisional; source panels may be aliases; QA selection is not random; descriptive results only; no archaeological authentication or causal inference",
+    "selection": "exclude every atlas decision; require known reported panel and valid metrics; QA pass sensitivity requires explicit pass",
+    "unit": "reported country/panel/archive, with matched source frames equally weighted within unit"
+  },
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc",
+  "trace_repeatability_all": {
+    "by_media": {
+      "bw_tracing": {
+        "equal_source_weight_mean_iou": 0.61744,
+        "mean_iou": 0.62123,
+        "median_iou": 0.65426,
+        "records": 1033,
+        "severity": {
+          "major": 506,
+          "minor": 72,
+          "moderate": 368,
+          "pass": 87
+        },
+        "sources": 850
+      },
+      "rti_3d": {
+        "equal_source_weight_mean_iou": 0.18221,
+        "mean_iou": 0.18001,
+        "median_iou": 0.1577,
+        "records": 87,
+        "severity": {
+          "major": 87
+        },
+        "sources": 63
+      },
+      "rubbing_frottage": {
+        "equal_source_weight_mean_iou": 0.40134,
+        "mean_iou": 0.40378,
+        "median_iou": 0.39076,
+        "records": 194,
+        "severity": {
+          "major": 182,
+          "moderate": 12
+        },
+        "sources": 136
+      }
+    },
+    "overall": {
+      "equal_source_weight_mean_iou": 0.56329,
+      "mean_iou": 0.55992,
+      "median_iou": 0.58676,
+      "records": 1314,
+      "severity": {
+        "major": 775,
+        "minor": 72,
+        "moderate": 380,
+        "pass": 87
+      },
+      "sources": 1049
+    }
+  },
+  "trace_repeatability_not_flagged": {
+    "by_media": {
+      "bw_tracing": {
+        "equal_source_weight_mean_iou": 0.62575,
+        "mean_iou": 0.62773,
+        "median_iou": 0.65474,
+        "records": 843,
+        "severity": {
+          "major": 408,
+          "minor": 62,
+          "moderate": 334,
+          "pass": 39
+        },
+        "sources": 698
+      },
+      "rti_3d": {
+        "equal_source_weight_mean_iou": 0.18221,
+        "mean_iou": 0.18001,
+        "median_iou": 0.1577,
+        "records": 87,
+        "severity": {
+          "major": 87
+        },
+        "sources": 63
+      },
+      "rubbing_frottage": {
+        "equal_source_weight_mean_iou": 0.40134,
+        "mean_iou": 0.40378,
+        "median_iou": 0.39076,
+        "records": 194,
+        "severity": {
+          "major": 182,
+          "moderate": 12
+        },
+        "sources": 136
+      }
+    },
+    "overall": {
+      "equal_source_weight_mean_iou": 0.56058,
+      "mean_iou": 0.55442,
+      "median_iou": 0.58313,
+      "records": 1124,
+      "severity": {
+        "major": 677,
+        "minor": 62,
+        "moderate": 346,
+        "pass": 39
+      },
+      "sources": 897
+    }
+  }
+}
