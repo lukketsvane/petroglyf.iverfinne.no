@@ -1,0 +1,35 @@
+﻿{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Brattebakken 9:3a, independently source-numbered 481; partial geometry, other observations withheld.",
+  "records": [
+    {
+      "source_id": "shfa_134376",
+      "source_sha256": "53be69312a3057a83a6ca50c9989fc72b0362eb7899221729cdb06d039dfe03c",
+      "source_url": "https://shfa.dh.gu.se/image/134376",
+      "figma_board": "87:2",
+      "figma_candidate": "87:4",
+      "figma_export_sha256": "733dcceb220ef381285371c106fbcdc153ce12576958484cd57f64661424bfd7",
+      "submission_id": "b4f9800d6a3ddc5cb0d61450",
+      "eligible_ids": [
+        "new-review-53be69312a30-481-animal-like"
+      ],
+      "excluded_from_count": [
+        "new-review-53be69312a30-480-outline",
+        "new-review-53be69312a30-483-central-joined"
+      ],
+      "source_mask_iou": 1,
+      "minimum_element_iou": 1,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/astra-fleet/jobs/53be69312a3057a83a6ca50c9989fc72b0362eb7899221729cdb06d039dfe03c/source-review-v2/scene.json",
+      "eligibility_reason": "Source numbering and coherent animal-like body/head support one distinct provisional observation (481). No unsupported link to detached parallel strokes. 480 cropped and 483 unresolved contacts; withheld. 482a/b, 484, detached strokes and text/scale excluded; partial source reconstruction.",
+      "source_rights": "Archive recorded CC BY 4.0, Johannes Bøe / Universitetet i Bergen via SHFA; separate source provenance.",
+      "native_dimensions": [
+        3182,
+        1780
+      ]
+    }
+  ]
+}
