@@ -80,11 +80,11 @@ for v in items:
         "review_status": "candidate_not_approved", "local_manifest": integration["local_manifest"],
         "eligibility_reason": review["eligibility_reason"],
         "unresolved": review["unresolved"] + ("".join(f" {p}: {f}" for p, f in sorted(findings.items())) if findings else ""),
-        "traced_by": "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
+        "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01" if v.get("review_mode") == "sheet" else "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
         "tracing_note": trace["method_note"],
         "tracing": {"mask": scene["mask"], "inventory_sha256": scene["inventory_sha256"], "ink_components": trace["components"], "groups": verify_json["paths"],
                     "excluded_components": verify_json["excluded_components"], "unassigned_components": verify_json["unassigned_components"]},
-        "reviewed_by": ("eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script" if v.get("review_mode") == "tracer" else
+        "reviewed_by": (f"{v['reviewer']}: contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script" if v.get("review_mode") == "sheet" else "eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script" if v.get("review_mode") == "tracer" else
                         ("one reviewer and one independent verifier per source" if verified else "one reviewer per source, independent of the tracer") + " (Claude Sonnet), source images inspected through review sheets"),
         "decisions": reasons,
     }
