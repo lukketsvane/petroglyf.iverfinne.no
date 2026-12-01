@@ -19,6 +19,9 @@ Objective: Maximize verified results per token, not activity, reasoning volume o
 * Stop investigating once sufficient evidence exists to implement and verify.
 * Save concrete checkpoints. Report changed files, verified results, remaining blockers and commit IDs.
 * Compact context between independent tasks. Preserve decisions, constraints, evidence and unresolved issues.
+* Use deterministic tracing and validation first. Send only compact contact sheets or genuinely ambiguous crops to a model; never send complete SVGs or component inventories.
+* Start a fresh, narrowly scoped session for each independent review batch; do not resume large prior contexts. Default to the cheapest sufficient model and low effort.
+* Target at most 1,500 total model tokens per eligible group (including cache reads and cache writes), against the 15,000 baseline. Log comparable usage and verified eligible yield; if the target is missed, change approach before scaling. Never reduce source fidelity or review requirements to hit the target.
 * Autonomous work must advance through bounded, verifiable deliverables, not endless analysis.
 
 Completion rule: When the acceptance criteria pass, stop. Do not invent additional work.
