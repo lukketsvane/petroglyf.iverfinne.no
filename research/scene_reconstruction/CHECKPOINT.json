@@ -20,7 +20,13 @@
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
       "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-6"
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-6",
+      "milestone_eligible_ids": [
+        "hs-28bfbc88b213395a14dea639-motif-001",
+        "hs-28bfbc88b213395a14dea639-motif-002",
+        "hs-28bfbc88b213395a14dea639-motif-003"
+      ],
+      "latest_verified_revision": "storsteinen-regions-001-handoff.json"
     },
     {
       "scene_id": "hs-306072b720f914f35c243af7",
@@ -290,15 +296,27 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image127.jpg",
       "site": "Storsteinen, Alta",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 0,
-      "unresolved_strokes": 606,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 14,
+      "unresolved_strokes": 592,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Continue Storsteinen isolated right-hand figures and source attribution; reconcile concurrent Leiknes and other eligible records. Avoid ambiguous central contact clusters.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
       "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-370"
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-370",
+      "latest_verified_revision": "storsteinen-regions-001-handoff.json",
+      "figma_candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=43-25",
+      "milestone_eligible_ids": [
+        "hs-f593d5d16813cca2b5506141-left-upper-animal",
+        "hs-f593d5d16813cca2b5506141-left-mid-animal",
+        "hs-f593d5d16813cca2b5506141-left-lower-animal",
+        "hs-f593d5d16813cca2b5506141-central-left-animal",
+        "hs-f593d5d16813cca2b5506141-lower-left-solid-animal",
+        "hs-f593d5d16813cca2b5506141-lower-left-small-animal",
+        "hs-f593d5d16813cca2b5506141-central-solid-figure",
+        "hs-f593d5d16813cca2b5506141-central-upper-animal"
+      ]
     },
     {
       "scene_id": "hs-a3a114dc16f073e88b11fcd9",
@@ -380,10 +398,10 @@
   "figma_sync_status": "verified",
   "milestone_reconciliation": {
     "goal": 10000,
-    "explicit_eligible_ids_confirmed_live": 188,
-    "added_this_batch": 1,
-    "remaining_from_conservative_baseline": 9812,
-    "ledger": "leiknes-regions-001-handoff.json",
+    "explicit_eligible_ids_confirmed_live": 199,
+    "added_this_batch": 11,
+    "remaining_from_conservative_baseline": 9801,
+    "ledger": "storsteinen-regions-001-handoff.json",
     "main_reference": "43d3e4be9af76782325d4eb06545411d1d1719f5"
   }
 }

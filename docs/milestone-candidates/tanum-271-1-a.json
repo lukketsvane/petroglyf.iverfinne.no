@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Source-specific eligibility, not archaeological authentication.",
+  "records": [
+    {
+      "source_id": "source:28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+      "source_sha256": "28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image079.jpg",
+      "site": "Tanum 271:1, surface A",
+      "reference": "Tommy Andersson and Andreas Toreld, 2014, hallristning.se, as captioned",
+      "figma_board": "9:2",
+      "figma_candidate": "9:8",
+      "figma_export_sha256": "b55a7256fcce866ec4e2b21d84b0b44e4914e6bcace7bbc4d6822d72437f9716",
+      "normalized_path_export_sha256": "8b538b86a2ab8117d22edddf1ac62a98227f681e9b8837424f0ec7df87fff6f0",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-28bfbc88b213395a14dea639-motif-001",
+        "hs-28bfbc88b213395a14dea639-motif-002",
+        "hs-28bfbc88b213395a14dea639-motif-003"
+      ],
+      "excluded_from_count": [],
+      "minimum_element_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/tanum-eligibility-001/verification.json",
+      "eligibility_reason": "Three visibly separate human-like figures from the captioned plate; source heading, scale bar, rock edge, arrows, publication caption and tiny unresolved ink excluded. Previous Batch 002 groups newly reconciled, not newly drawn in this run.",
+      "integration_blocker": "No exact source-hash catalogue match; equivalent independent verification recorded. Reuse rights unverified; do not publish. Cross-observation identity remains provisional."
+    }
+  ]
+}

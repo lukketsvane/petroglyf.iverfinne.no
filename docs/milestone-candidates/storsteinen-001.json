@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Source-specific eligibility, not archaeological authentication.",
+  "records": [
+    {
+      "source_id": "source:f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+      "source_sha256": "f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image127.jpg",
+      "site": "Storsteinen, Alta",
+      "reference": "Knut Helskog tracing of approximately half the panel, as captioned; later website author's blue additions excluded",
+      "figma_board": "9:366",
+      "figma_candidate": "43:25",
+      "figma_export_sha256": "b3de274eb9790c83ecddb5cc8fdffdc56ee823674bbd0b57dcdd13c7a044f9e2",
+      "normalized_path_export_sha256": "d2965d626e6cf47907ed5f9609b11b1ecffd4de3f3accd0ecbc07f1c8a3822d6",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-f593d5d16813cca2b5506141-left-upper-animal",
+        "hs-f593d5d16813cca2b5506141-left-mid-animal",
+        "hs-f593d5d16813cca2b5506141-left-lower-animal",
+        "hs-f593d5d16813cca2b5506141-central-left-animal",
+        "hs-f593d5d16813cca2b5506141-lower-left-solid-animal",
+        "hs-f593d5d16813cca2b5506141-lower-left-small-animal",
+        "hs-f593d5d16813cca2b5506141-central-solid-figure",
+        "hs-f593d5d16813cca2b5506141-central-upper-animal"
+      ],
+      "excluded_from_count": [
+        "hs-f593d5d16813cca2b5506141-left-lower-human",
+        "hs-f593d5d16813cca2b5506141-left-mid-human",
+        "hs-f593d5d16813cca2b5506141-left-upper-human",
+        "hs-f593d5d16813cca2b5506141-lower-left-human",
+        "hs-f593d5d16813cca2b5506141-right-lower-boat",
+        "hs-f593d5d16813cca2b5506141-right-upright-figure"
+      ],
+      "minimum_element_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/storsteinen-regions-001/partition.json",
+      "eligibility_reason": "Eight visually separable animal/figure-like forms selected by comparing original pixels and overlay. Six small upright or ambiguous/contact-bearing groups withheld. The frame is only a partial tracing. No attribution to a prehistoric artist, dating, or completeness claimed.",
+      "integration_blocker": "No exact source-hash catalogue match; equivalent independent verification recorded. Reuse rights unverified; do not publish. Cross-observation identity remains provisional."
+    }
+  ]
+}
