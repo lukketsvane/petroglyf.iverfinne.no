@@ -5,6 +5,11 @@
     python mantle_review.py apply <out dir> <plate folder | @file with folders>...
     python mantle_review.py kind <out dir> <model id> <workers> <plate folder | @file with folders>...
 
+    python mantle_review.py groups <out dir> <model id> <workers> <plate folder | @file with folders>...
+
+groups: one request per candidate figure in groups.json (group_strokes.py): the plate with the group highlighted and a
+close crop; path_id is "g<first component id>-<members>". MANTLE_ONLY there is a list of "<folder name>/<path_id>".
+
 MANTLE_VARIANT (default none) is a comma-separated list: sharp adds drawing conventions to the question, context
 (plates only) adds the whole plate downscaled with the crop's place marked. MANTLE_FLEX=1 asks for the flex service
 tier. MANTLE_ONLY=<json list of path ids> restricts `plates` to those paths. `kind` asks once per plate what kind of
@@ -57,6 +62,16 @@ KIND = (
     "solid = carved figures are filled black shapes or thick strokes. outline = carved figures are drawn as thin or double "
     "contour lines. cracks = most of the ink is thin crack, fissure or flake outlines, with few carved figures. "
     "mixed = solid figures together with a large amount of crack or outline drawing."
+)
+GROUP = (
+    "Both images come from an archaeological documentation plate of prehistoric rock carvings. First: the whole plate, downscaled, "
+    "with one group of strokes drawn in magenta inside a magenta box. Second: a close crop of the same group. Judge only the magenta ink.\n"
+    "Carved figures (ships, animals, humans, wheels, cup marks, footprints) may be solid or drawn as outlines or double lines.\n"
+    'Answer with one JSON object and nothing else: {"verdict": "figure" | "part" | "several" | "natural" | "annotation" | "unclear", '
+    '"motif": "one word", "confidence": 0.0-1.0}\n'
+    "figure = the magenta ink is one complete carved figure or sign. part = a piece of a larger figure whose other ink is not magenta. "
+    "several = two or more separate figures. natural = cracks, fissures, flaking, rock edges. annotation = printed text, numbers, "
+    "scale bar, north arrow, frame or boundary line. A meaningless stroke or tangle is not a figure."
 )
 VARIANT = [name for name in os.environ.get("MANTLE_VARIANT", "").split(",") if name]
 
@@ -164,15 +179,15 @@ def crops(folder):
         yield scene["source_id"], element["path_id"], data
 
 
-def plate(folder):
+def plate(folder, make=None):
     try:
-        return list(crops(folder))
+        return list((make or crops)(folder))
     except (Exception, SystemExit) as error:
         print("skipped", folder.name, str(error)[:160])
         return []
 
 
-def run(directory, model, workers, groups):
+def run(directory, model, workers, groups, question=None):
     directory.mkdir(parents=True, exist_ok=True)
     log = directory / f"answers.{re.sub(r'[^A-Za-z0-9.]+', '-', model)}.jsonl"
     done = set()
@@ -182,7 +197,7 @@ def run(directory, model, workers, groups):
     with ThreadPoolExecutor(workers) as executor, open(log, "a", encoding="utf8") as out:
         for group in groups:
             todo = [item for item in group if item[:2] not in done]
-            for (source_id, path_id, _), (answer, prompt, completion) in zip(todo, executor.map(lambda item: ask(model, item[2]), todo)):
+            for (source_id, path_id, _), (answer, prompt, completion) in zip(todo, executor.map(lambda item: ask(model, item[2], question), todo)):
                 out.write(json.dumps({"source_id": source_id, "path_id": path_id, "answer": answer, "prompt_tokens": prompt, "completion_tokens": completion}, ensure_ascii=False) + "\n")
                 totals["sent"] += 1
                 totals["prompt_tokens"] += prompt
@@ -190,6 +205,41 @@ def run(directory, model, workers, groups):
                 verdicts[str(answer.get("verdict"))] = verdicts.get(str(answer.get("verdict")), 0) + 1
             out.flush()
     print(json.dumps({"model": model, **totals, "verdicts": verdicts}))
+
+
+def group_crops(folder):
+    import numpy as np
+    from PIL import Image, ImageDraw
+    import trace_source
+    found = json.loads((folder / "groups.json").read_text(encoding="utf8"))
+    only = os.environ.get("MANTLE_ONLY")
+    only = set(json.loads(Path(only).read_text(encoding="utf8"))) if only else None
+    wanted = [(f"g{c['ids'][0]}-{len(c['ids'])}", c) for c in found["candidates"]]
+    wanted = [(key, c) for key, c in wanted if only is None or f"{folder.name}/{key}" in only]
+    if not wanted:
+        return
+    info = json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))
+    _, image, _ = trace_source.source_record(info["source_id"], trace_source.shared_root())
+    labels = trace_source.ink_components(image, info["mask"])[0]
+    pixels = np.asarray(image)
+    scale = min(1.0, 896 / max(image.size))
+    small = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))), Image.LANCZOS)
+    for key, c in wanted:
+        x0, y0, x1, y1 = c["bbox"]
+        pad = max(40, int(0.35 * max(x1 - x0, y1 - y0)))
+        window = (slice(max(0, y0 - pad), min(image.height, y1 + pad)), slice(max(0, x0 - pad), min(image.width, x1 + pad)))
+        crop = pixels[window].copy()
+        crop[np.isin(labels[window], c["ids"])] = TARGET
+        close = Image.fromarray(crop)
+        zoom = min(4.0, 640 / max(close.size))
+        close = close.resize((max(1, round(close.width * zoom)), max(1, round(close.height * zoom))), Image.LANCZOS)
+        mask = np.isin(labels[y0:y1, x0:x1], c["ids"]).astype(np.uint8) * 255
+        left, top = int(x0 * scale), int(y0 * scale)
+        spot = Image.fromarray(mask).resize((max(1, round((x1 - x0) * scale)), max(1, round((y1 - y0) * scale))), Image.BOX).point(lambda v: 255 if v > 8 else 0)
+        whole = small.copy()
+        whole.paste(Image.new("RGB", spot.size, TARGET), (left, top), spot)
+        ImageDraw.Draw(whole).rectangle((left - 4, top - 4, left + spot.width + 4, top + spot.height + 4), outline=TARGET, width=2)
+        yield info["source_id"], key, (encode(whole), encode(close))
 
 
 def kinds(directory, model, workers, plates):
@@ -242,6 +292,8 @@ if __name__ == "__main__":
         run(directory, sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 8, [list(records(directory))])
     elif mode == "plates":
         run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder) for folder in folders(sys.argv[5:])))
+    elif mode == "groups":
+        run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder, group_crops) for folder in folders(sys.argv[5:])), GROUP)
     elif mode == "kind":
         kinds(directory, sys.argv[3], int(sys.argv[4]), folders(sys.argv[5:]))
     elif mode == "apply":
