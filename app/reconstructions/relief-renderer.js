@@ -107,7 +107,8 @@ void main(){
   vec2 micro=texture2D(stoneShape,uv).rg*2.-1.;
   micro.y=-micro.y;
   float footprint=scale*modelScale/screenSize.y;
-  float detail=clamp(.00085/footprint,.12,1.);
+  float overview=smoothstep(.00055,.00165,footprint);
+  float detail=clamp(.00085/footprint,.12,1.)*(1.-.55*overview);
   vec2 floorGrain=texture2D(stoneShape,uv*3.1+vec2(.37,.81)).rg*2.-1.;
   floorGrain.y=-floorGrain.y;
   float closeDetail=1.-smoothstep(.00028,.0012,footprint);
@@ -124,7 +125,7 @@ void main(){
     float penumbra=.00014/modelScale+stepSize*.035;
     shadow=min(shadow,1.-.84*smoothstep(0.,penumbra,block));
   }
-  vec3 srgb=texture2D(stoneColor,uv).rgb;
+  vec3 srgb=texture2D(stoneColor,uv,overview*2.).rgb;
   vec3 fineColor=texture2D(stoneColor,uv*4.7+vec2(.21,.53)).rgb;
   float fineLuma=dot(fineColor,vec3(.2126,.7152,.0722));
   srgb*=mix(1.,.62+fineLuma*.86,closeDetail*.85);
@@ -132,7 +133,7 @@ void main(){
   srgb=mix(srgb,vec3(luminance),.22);
   vec3 rock=pow(max(srgb,vec3(.001)),vec3(2.2));
   vec3 fresh=mix(rock,vec3(dot(rock,vec3(.2126,.7152,.0722))),.25)*1.17;
-  rock=mix(rock,fresh,cut*.58);
+  rock=mix(rock,fresh,cut*.58*(1.-.7*overview));
   float cavity=smoothstep(0.,.55,d);
   vec2 pixel=vec2(scale/screenSize.y,scale/(screenSize.y*c));
   float coverage=.4*cut;
@@ -140,8 +141,7 @@ void main(){
   coverage+=.15*sampleField(p+vec2(-pixel.x*.36,pixel.y*.36)).b;
   coverage+=.15*sampleField(p+vec2(pixel.x*.36,-pixel.y*.36)).b;
   coverage+=.15*sampleField(p-vec2(pixel.x*.36,pixel.y*.36)).b;
-  float unresolvedScale=smoothstep(.00065,.0021,footprint);
-  float microOcclusion=1.-coverage*mix(.08,.34,unresolvedScale);
+  float microOcclusion=1.-coverage*mix(.08,.78,overview);
   float ambient=(.28+.34*max(0.,n.z))*(1.-.30*cavity)*microOcclusion;
   vec3 rgb=rock*(ambient*vec3(.86,.94,1.04)+shade*shadow*microOcclusion*1.65*vec3(1.08,1.01,.90));
   vec3 view=normalize(vec3(0.,-s,c));

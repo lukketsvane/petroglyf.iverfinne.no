@@ -77,3 +77,10 @@ Derived asset SHA-256:
 - rock-01-surface.webp: 146258612cc85bbec2b3959f3429d43262fc24d2a6cecf4cb7c382ee979a26ec
 
 The browser verification checks rounded depth profiles, independent gaps, zero groove depth outside the mask, lighting azimuth/elevation, tilt/depth/zoom changes, tracing mode, independent SVG export, source geometry checksums, and responsive layout. [Verified Ausevik preview](reconstruction-relief-preview.jpg) and [verified close-up](reconstruction-relief-detail.jpg). The close-up browser test measured 2.41 times the overview sampling density and verified that Fit restores the overview.
+
+
+### Native export revalidation and large-panel readability
+
+Before transferring a previously validated candidate, fetch its current Figma export and compare the ordered stable element IDs, geometry commands and attributes against the source-checksum-matched validated native export. The asset renderer can wrap the candidate in a background rectangle and limit large SVGs to 4096 px. Isolate the candidate group; do not publish the background. Where the live export is uniformly downscaled, compare all corresponding numeric path coordinates within the export rounding tolerance, and retain the original-size validated export rather than rescaling rounded coordinates. Withhold any changed or unverified geometry for review.
+
+At distant viewing scales, reduced stone-grain detail and source-mask-constrained occlusion improve visibility of fine grooves without thickening the source paths. Close-up detail and exact tracing exports remain separate from this interpretive shading. [Bro desktop](reconstruction-bro-overview.jpg) and [mobile](reconstruction-bro-mobile.jpg); [Lilleborge](reconstruction-lilleborge.jpg).
