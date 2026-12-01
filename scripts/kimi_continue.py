@@ -22,8 +22,8 @@ def usd(value):
     return Decimal(str(value))
 
 def reserve(credit, posted, history, jobs, month):
-    if not 1<=jobs<=4:
-        raise ValueError("Batch must contain 1–4 jobs")
+    if not 1<=jobs<=8:
+        raise ValueError("Batch must contain 1–8 jobs")
     cost=CALL_RESERVE*jobs
     prior=sum((usd(x["reserved_usd"]) for x in history if x["month"]==month),Decimal(0))
     all_prior=sum((usd(x["reserved_usd"]) for x in history),Decimal(0))
@@ -41,7 +41,11 @@ def verify_job(job):
         raise ValueError("Source catalogue mismatch")
     a.source_path(job)
 
-def run(workers):
+def run(workers, jobs_per_batch=None):
+    if jobs_per_batch is None:
+        jobs_per_batch=workers
+    if not 1<=workers<=4 or not 1<=jobs_per_batch<=8:
+        raise ValueError("Worker or batch limit exceeded")
     with LOCK.open("x",encoding="utf8") as f:
         f.write(a.now())
     try:
@@ -80,7 +84,7 @@ def run(workers):
                 continue
             verify_job(job)
             jobs.append((p.parent,job))
-            if len(jobs)==workers:
+            if len(jobs)==jobs_per_batch:
                 break
         if not jobs:
             return {"status":"no_unclaimed_jobs"}
@@ -130,5 +134,6 @@ def run(workers):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--workers",type=int,choices=range(1,5),default=4)
+    p.add_argument("--jobs",type=int,choices=range(1,9))
     args=p.parse_args()
-    run(args.workers)
+    run(args.workers,args.jobs)

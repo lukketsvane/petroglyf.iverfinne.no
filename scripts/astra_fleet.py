@@ -307,7 +307,7 @@ def status():
 def main():
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest="action",required=True)
-    p=sub.add_parser("prepare");p.add_argument("--limit",type=int,default=10,choices=range(1,11))
+    p=sub.add_parser("prepare");p.add_argument("--limit",type=int,default=10,choices=range(1,101))
     p=sub.add_parser("run");p.add_argument("--workers",type=int,default=10,choices=range(1,11))
     sub.add_parser("status")
     args=parser.parse_args()
