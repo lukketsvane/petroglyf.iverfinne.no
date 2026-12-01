@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Ekeberg revision only; not an archaeological census.",
+  "records": [
+    {
+      "source_id": "source:3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+      "source_sha256": "3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image076b.jpg",
+      "figma_board": "9:384",
+      "figma_candidate": "46:53",
+      "figma_export_sha256": "2655eeee676e7d7dc94d44e91f1f65e8971c9231832893041d8f408103020daf",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-3ad2e1e7fd053943c7634e55-n01",
+        "hs-3ad2e1e7fd053943c7634e55-n02",
+        "hs-3ad2e1e7fd053943c7634e55-n05",
+        "hs-3ad2e1e7fd053943c7634e55-n12",
+        "hs-3ad2e1e7fd053943c7634e55-n13"
+      ],
+      "excluded_from_count": [
+        "hs-3ad2e1e7fd053943c7634e55-n04",
+        "hs-3ad2e1e7fd053943c7634e55-n03",
+        "hs-3ad2e1e7fd053943c7634e55-n07",
+        "hs-3ad2e1e7fd053943c7634e55-n08-11",
+        "hs-3ad2e1e7fd053943c7634e55-n14"
+      ],
+      "minimum_element_iou": 0.9783950617283951,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/ekeberg-numbered-002/MANIFEST.json",
+      "eligibility_reason": "Five separately numbered, visibly isolated animal-like outlines. Other partial, touching or ambiguous regions withheld.",
+      "integration_blocker": "Source-specific review and catalogue linkage pending; no public promotion."
+    }
+  ]
+}

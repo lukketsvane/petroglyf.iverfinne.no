@@ -161,15 +161,16 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image076b.jpg",
       "site": "Ekeberg, Oslo",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 8,
-      "unresolved_strokes": 286,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 10,
+      "unresolved_strokes": 29,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Review source region 6 and the touching complex 8-11; preserve the current Figma revision.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-388"
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-42",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-46",
+      "revision_handoff": "research/scene_reconstruction/ekeberg-numbered-001-handoff.json"
     },
     {
       "scene_id": "hs-46ad86242f02b9f8322baf7c",
@@ -398,10 +399,10 @@
   "figma_sync_status": "verified",
   "milestone_reconciliation": {
     "goal": 10000,
-    "explicit_eligible_ids_confirmed_live": 199,
-    "added_this_batch": 11,
-    "remaining_from_conservative_baseline": 9801,
-    "ledger": "storsteinen-regions-001-handoff.json",
-    "main_reference": "43d3e4be9af76782325d4eb06545411d1d1719f5"
+    "explicit_eligible_ids_confirmed_live": 230,
+    "added_this_batch": 5,
+    "remaining_from_conservative_baseline": 9770,
+    "ledger": "ekeberg-numbered-001-handoff.json",
+    "main_reference": "89ebe8e42030328b91bee8db16b536dfd117e4e6"
   }
 }
