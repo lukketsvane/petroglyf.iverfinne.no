@@ -1,4 +1,4 @@
-import {cameraProjection,reliefPadding,reliefPixels} from './relief-model.mjs';
+import {cameraProjection,detailBlendEdges,reliefPadding,reliefPixels} from './relief-model.mjs';
 
 const vertex=`
 attribute vec2 position;
@@ -13,6 +13,7 @@ uniform sampler2D field;
 uniform sampler2D detailField;
 uniform vec2 detailOrigin;
 uniform vec2 detailSize;
+uniform vec4 detailEdges;
 uniform sampler2D stoneColor;
 uniform sampler2D stoneShape;
 uniform vec2 frame;
@@ -53,8 +54,8 @@ vec3 sampleField(vec2 p){
   if(detailSize.x>0.&&detailSize.y>0.){
     vec2 tile=(p-detailOrigin)/detailSize;
     if(tile.x>=0.&&tile.y>=0.&&tile.x<=1.&&tile.y<=1.){
-      vec2 margin=min(tile,1.-tile);
-      float blend=smoothstep(0.,.09,min(margin.x,margin.y));
+      vec4 margin=mix(vec4(1.),vec4(tile,1.-tile),detailEdges);
+      float blend=smoothstep(0.,.09,min(min(margin.x,margin.y),min(margin.z,margin.w)));
       return mix(coarse,texture2D(detailField,tile).rgb,blend);
     }
   }
@@ -201,7 +202,7 @@ export function createReliefRenderer(canvas){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);
-  const uniforms=Object.fromEntries(['field','detailField','detailOrigin','detailSize','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','yaw','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const uniforms=Object.fromEntries(['field','detailField','detailOrigin','detailSize','detailEdges','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','yaw','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
   gl.uniform1i(uniforms.field,0);gl.uniform1i(uniforms.stoneColor,1);gl.uniform1i(uniforms.stoneShape,2);gl.uniform1i(uniforms.detailField,3);gl.uniform2f(uniforms.detailSize,0,0);
   let model=null,materialReady=false;
   function uploadStone(unit,tex,img,mipmap){
@@ -231,6 +232,7 @@ export function createReliefRenderer(canvas){
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,tile.width,tile.height,0,gl.RGBA,gl.UNSIGNED_BYTE,tile.data);
       gl.uniform2f(uniforms.detailOrigin,...tile.start);
       gl.uniform2f(uniforms.detailSize,...tile.size);
+      gl.uniform4f(uniforms.detailEdges,...detailBlendEdges(model.frame,tile.start,tile.size));
     },
     draw({angle,tilt,yaw=0,elevation,depth,zoom,pan}){
       if(!model||!canvas.clientWidth||!canvas.clientHeight)return false;

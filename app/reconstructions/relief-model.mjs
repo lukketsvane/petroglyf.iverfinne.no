@@ -115,6 +115,12 @@ export function cameraProjection(frame,width,height,tilt,yaw=0,zoom=1) {
   }};
 }
 
+export function detailBlendEdges(frame,start,size) {
+  const epsilon=1e-6;
+  return [Number(start[0]>epsilon),Number(start[1]>epsilon),
+    Number(start[0]+size[0]<frame[0]-epsilon),Number(start[1]+size[1]<frame[1]-epsilon)];
+}
+
 export function detailWindow(frame,width,height,tilt,zoom,pan,yaw=0) {
   if(zoom<2||width<=0||height<=0)return null;
   const projection=cameraProjection(frame,width,height,tilt,yaw,zoom);

@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {cameraProjection,detailWindow,grooveDistances,reliefPadding,reliefPixels} from '../app/reconstructions/relief-model.mjs';
+import {cameraProjection,detailWindow,detailBlendEdges,grooveDistances,reliefPadding,reliefPixels} from '../app/reconstructions/relief-model.mjs';
 
 const mask=Uint8Array.from([
   0,0,0,0,0,0,0,
@@ -89,6 +89,12 @@ const rotatedTile=detailWindow([1,.8],1200,600,35,5,[0,0],90);
 assert(rotatedTile.start[0]<.5&&rotatedTile.start[0]+rotatedTile.size[0]>.5);
 assert(rotatedTile.size[0]<1&&rotatedTile.size[1]<.8);
 console.log('PASS bounded detail window, rotated fit and native-coordinate pan');
+assert.deepEqual(detailBlendEdges([1,.8], [0,0], [1,.8]), [0,0,0,0]);
+assert.deepEqual(detailBlendEdges([1,.8], [0,.2], [.4,.6]), [0,1,1,0]);
+assert.deepEqual(detailBlendEdges([1,.8], [.2,.1], [.4,.3]), [1,1,1,1]);
+assert.deepEqual(detailBlendEdges([1,.8], [.6,0], [.4,.5]), [1,0,0,1]);
+console.log('PASS native detail remains at real panel edges; only internal tile seams blend');
+
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const base=process.env.RECONSTRUCTION_URL||'http://127.0.0.1:18764/';
