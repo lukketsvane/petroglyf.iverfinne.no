@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Bak Vehammaren 2:7a nr 180, 182 / Askeladden 117465 (shfa_134300), 18 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "shfa_134300",
+      "source_sha256": "e417b7e614e1a8db967ade92d09bf3af6ee878d8e32741fbc6dd0941bf1c6b5a",
+      "source_url": "https://shfa.dh.gu.se/image/134300",
+      "figma_board": "157:5725",
+      "figma_candidate": "157:5149",
+      "figma_export_sha256": "196c32c0a25e3d0e35aee34f9e016292d202464c2c2b9b607ece5376df2d2de9",
+      "submission_id": "ead505f696c739c3015133ad",
+      "eligible_ids": [
+        "new-shfa-134300-c6"
+      ],
+      "excluded_from_count": [
+        "new-shfa-134300-c10",
+        "new-shfa-134300-c11",
+        "new-shfa-134300-c12",
+        "new-shfa-134300-c13",
+        "new-shfa-134300-c14",
+        "new-shfa-134300-c18",
+        "new-shfa-134300-c19",
+        "new-shfa-134300-c20",
+        "new-shfa-134300-c21",
+        "new-shfa-134300-c22",
+        "new-shfa-134300-c3",
+        "new-shfa-134300-c5",
+        "new-shfa-134300-c7",
+        "new-shfa-134300-c8",
+        "new-shfa-134300-dot-2",
+        "new-shfa-134300-dot-4",
+        "new-shfa-134300-dot-9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-a/e417b7e614e1a8db967ade92d09bf3af6ee878d8e32741fbc6dd0941bf1c6b5a/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 18 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 157:5149 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-a/e417b7e614e1a8db967ade92d09bf3af6ee878d8e32741fbc6dd0941bf1c6b5a/scene.json",
+      "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "bc2f9c69d663f0b9f5a361a09a6afdf257e9a83888ab5a7004aec34eb0854b32",
+        "ink_components": 26,
+        "groups": 18,
+        "excluded_components": 7,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "claude-sonnet-5-5: contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-134300-c10": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c11": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c12": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c13": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c14": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c18": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c19": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c20": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c21": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c22": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c3": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c5": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c6": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-134300-c7": "not asserted as one complete, separate figure",
+        "new-shfa-134300-c8": "not asserted as one complete, separate figure",
+        "new-shfa-134300-dot-2": "round mark",
+        "new-shfa-134300-dot-4": "round mark",
+        "new-shfa-134300-dot-9": "round mark"
+      }
+    }
+  ]
+}

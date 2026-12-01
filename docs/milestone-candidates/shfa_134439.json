@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Teigen 7:11c / Askeladden 145528-11 (shfa_134439), 8 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "shfa_134439",
+      "source_sha256": "bfb6152af70396203108ec6d2bf38913f863aaa5fdd33d2d2f4ae3b78e63c047",
+      "source_url": "https://shfa.dh.gu.se/image/134439",
+      "figma_board": "157:5620",
+      "figma_candidate": "157:5364",
+      "figma_export_sha256": "4b8c181806c622e9227f8d6db978b2cabc3569bddfd9748ed945ccdb6c3510bf",
+      "submission_id": "d5ddad0ccf4b0a61f10ff3a8",
+      "eligible_ids": [
+        "new-shfa-134439-c1"
+      ],
+      "excluded_from_count": [
+        "new-shfa-134439-c2",
+        "new-shfa-134439-c3",
+        "new-shfa-134439-c4",
+        "new-shfa-134439-c5",
+        "new-shfa-134439-c6",
+        "new-shfa-134439-c7",
+        "new-shfa-134439-c8"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-a/bfb6152af70396203108ec6d2bf38913f863aaa5fdd33d2d2f4ae3b78e63c047/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 8 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 157:5364 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-a/bfb6152af70396203108ec6d2bf38913f863aaa5fdd33d2d2f4ae3b78e63c047/scene.json",
+      "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "c823a44dad83ec647211e140c7a6e4511ee41249a087cf97b1da11d98ca85e3e",
+        "ink_components": 9,
+        "groups": 8,
+        "excluded_components": 1,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "claude-sonnet-5-5: contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-134439-c1": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-134439-c2": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c3": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c4": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c5": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c6": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c7": "not asserted as one complete, separate figure",
+        "new-shfa-134439-c8": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

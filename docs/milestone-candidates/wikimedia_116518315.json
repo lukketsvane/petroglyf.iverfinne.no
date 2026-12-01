@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Selbustrand (wikimedia_116518315), 23 traced paths, 2 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_116518315",
+      "source_sha256": "6cb83121c7d223af313bf801e7eebefb8b6231bcacbeb80ed67307640a9780f0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Selbustrand_rock_art_Gr%C3%B8tte_IV.jpg",
+      "figma_board": "157:5578",
+      "figma_candidate": "157:5338",
+      "figma_export_sha256": "95a1a03eff7ba7c87ce096e09a1884dc064360ef20161726127f34044e54a189",
+      "submission_id": "c5fae46933d5c68e81ffab20",
+      "eligible_ids": [
+        "new-wikimedia-116518315-c22",
+        "new-wikimedia-116518315-c7"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-116518315-c1",
+        "new-wikimedia-116518315-c10",
+        "new-wikimedia-116518315-c11",
+        "new-wikimedia-116518315-c13",
+        "new-wikimedia-116518315-c14",
+        "new-wikimedia-116518315-c16",
+        "new-wikimedia-116518315-c17",
+        "new-wikimedia-116518315-c23",
+        "new-wikimedia-116518315-c24",
+        "new-wikimedia-116518315-c3",
+        "new-wikimedia-116518315-c4",
+        "new-wikimedia-116518315-c6",
+        "new-wikimedia-116518315-c9",
+        "new-wikimedia-116518315-dot-12",
+        "new-wikimedia-116518315-dot-15",
+        "new-wikimedia-116518315-dot-18",
+        "new-wikimedia-116518315-dot-19",
+        "new-wikimedia-116518315-dot-2",
+        "new-wikimedia-116518315-dot-25",
+        "new-wikimedia-116518315-dot-5",
+        "new-wikimedia-116518315-dot-8"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-a/6cb83121c7d223af313bf801e7eebefb8b6231bcacbeb80ed67307640a9780f0/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 23 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 157:5338 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-a/6cb83121c7d223af313bf801e7eebefb8b6231bcacbeb80ed67307640a9780f0/scene.json",
+      "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "7cc890c7ed1bdd55b485e46fa58adebde91b258fd6bc9c79ec785e572d17420d",
+        "ink_components": 25,
+        "groups": 23,
+        "excluded_components": 0,
+        "unassigned_components": 2
+      },
+      "reviewed_by": "claude-sonnet-5-5: contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-116518315-c1": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c13": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c14": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c16": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c17": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c22": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518315-c23": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c24": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c3": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c4": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-c7": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518315-c9": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518315-dot-12": "round mark",
+        "new-wikimedia-116518315-dot-15": "round mark",
+        "new-wikimedia-116518315-dot-18": "round mark",
+        "new-wikimedia-116518315-dot-19": "round mark",
+        "new-wikimedia-116518315-dot-2": "round mark",
+        "new-wikimedia-116518315-dot-25": "round mark",
+        "new-wikimedia-116518315-dot-5": "round mark",
+        "new-wikimedia-116518315-dot-8": "round mark"
+      }
+    }
+  ]
+}
