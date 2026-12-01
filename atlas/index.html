@@ -17,7 +17,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #map{position:fixed;inset:0;background:var(--sea)}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:0;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:0;}
 .panel{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(880px,calc(100vw - 20px));padding:10px 12px 12px;z-index:1001}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
@@ -184,7 +184,7 @@ const siteVisible=r=>Boolean(r[6]&Number(siteMode.value))&&(S.a===-9000&&S.b===0
 function registerCount(){siteCount.textContent=Number(siteMode.value)?nf.format(S.register.filter(a=>siteVisible(a.r)).length):''}
 siteMode.addEventListener('change',()=>{store.set('ha.siteMode',Number(siteMode.value));registerCount();refresh()});
 function paintSites(ctx,m,sz,dpr,z,blocked){
-  const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin()),scale=m.getZoomScale(z,0),radius=Math.max(1.1,Math.min(4,1.1+(z-4)*.45));
+  const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin()),scale=m.getZoomScale(z,0),radius=Math.max(.9,Math.min(2,.9+(z-4)*.15));
   const hit=[],cells=new Set(),gap=Math.max(2,radius*1.25);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.beginPath();
   for(const a of S.register){
@@ -195,7 +195,7 @@ function paintSites(ctx,m,sz,dpr,z,blocked){
     if(cells.has(key))continue;cells.add(key);
     ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,Math.PI*2);hit.push({x,y,r:a.r});
   }
-  ctx.fillStyle=C.ink2;ctx.globalAlpha=.42;ctx.fill();ctx.globalAlpha=1;S.siteHit=hit;
+  ctx.fillStyle=C.ink2;ctx.globalAlpha=.24;ctx.fill();ctx.globalAlpha=1;S.siteHit=hit;
   if(S.siteSel){const a=S.siteSel,x=a.x*scale-origin.x,y=a.y*scale-origin.y;if(blocked(x,y,radius+5))return;ctx.beginPath();ctx.arc(x,y,radius+3,0,Math.PI*2);ctx.strokeStyle=C.ink;ctx.lineWidth=1.3;ctx.stroke()}
 }
 function pickSite(cp){let best=null,distance=15**2;for(const h of S.siteHit){const d=(h.x-cp.x)**2+(h.y-cp.y)**2;if(d<distance){distance=d;best=h.r}}return best}
@@ -308,13 +308,7 @@ function tileAt(p,lx,ly){const T=p.T,r=Math.floor(ly/T);if(r<0||r>=p.rows)return
 
 // Tiles: a land-coloured ground with a faint edge, then every member placed by its own transform.
 // Members hidden by the filters stay faintly in place so each composition remains whole.
-function paintGround(ctx,x,y,T,k){
-  const gap=Math.max(1,T*.05),w=T-gap;
-  ctx.setTransform(k,0,0,k,0,0);ctx.beginPath();
-  ctx.rect(x+gap/2,y+gap/2,w,w);ctx.fillStyle=C.land;ctx.fill();
-}
 function paintComp(ctx,c,x,y,T,k){
-  paintGround(ctx,x,y,T,k);
   const [bx0,by0,bx1,by1]=c.box,bw=bx1-bx0,bh=by1-by0,pad=Math.max(1,T*.05)/2+Math.max(1.5,T*.07),s=(T-2*pad)/Math.max(bw,bh),dx=x+(T-bw*s)/2-bx0*s,dy=y+(T-bh*s)/2-by0*s,rows=S.F.rows;
   for(const pass of [0,1])for(const [i,ms,tx,ty] of c.members){
     const p=S.paths[i];if(!p||!drawn(i))continue;const on=visible(i);if(on!==!!pass)continue;
@@ -339,7 +333,6 @@ function drawTile(ctx,c,x,y,T,dpr){
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(cv,x,y,T,T);
 }
-function ring(ctx,x,y,T,dpr){const gap=Math.max(1,T*.05);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=1.6;ctx.strokeStyle=C.ink;ctx.strokeRect(x+gap/2-.8,y+gap/2-.8,T-gap+1.6,T-gap+1.6)}
 
 function paintCluster(ctx,q,x,y,g,dpr,rows){
   const counts=[0,0,0,0,0];
@@ -379,14 +372,12 @@ const Glyphs = L.Layer.extend({
         const T=p.T,ox=x-p.cols*T/2,oy=y-p.rows*T/2,r0=Math.max(0,Math.floor(-oy/T)),r1=Math.min(p.rows-1,Math.floor((sz.y-oy)/T));
         for(let r=r0;r<=r1;r++){
           const cnt=rowCount(p,r),sh=ox+(p.cols-cnt)*T/2,c0=Math.max(0,Math.floor(-sh/T)),c1=Math.min(cnt-1,Math.floor((sz.x-sh)/T));
-          for(let q=c0;q<=c1;q++){const tx=sh+q*T,ty=oy+r*T;if(covered(tx,ty,T,T))continue;const k=p.cs[r*p.cols+q];drawTile(ctx,S.comps[k],tx,ty,T,dpr);if(k===S.compSel)ring(ctx,tx,ty,T,dpr)}
+          for(let q=c0;q<=c1;q++){const tx=sh+q*T,ty=oy+r*T;if(covered(tx,ty,T,T))continue;const k=p.cs[r*p.cols+q];drawTile(ctx,S.comps[k],tx,ty,T,dpr)}
         }
       }else if(p.kind==='stack'){
         if(covered(x-p.hx,y-p.hy,2*p.hx,2*p.hy))continue;
         const T=p.T,tx=x-T/2,ty=y-T/2;
-        if(p.n>1)for(const o of [2*OFF,OFF])paintGround(ctx,tx+o,ty-o,T,dpr);
         drawTile(ctx,S.comps[p.top],tx,ty,T,dpr);
-        if(p.top===S.compSel||S.locSel&&S.locSel.loc===p.loc)ring(ctx,tx,ty,T,dpr);
       }else{
         if(blocked(x,y,g/2+1))continue;
         const i=p.i;
