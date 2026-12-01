@@ -12,13 +12,14 @@ from xml.etree import ElementTree as ET
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import ingest
 from .scenes import ANNOTATIONS, build_scenes, validate_scenes, scene_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "helleristninger"
 DATABASE = ROOT / "data/catalog.sqlite3"
 ATLAS = ROOT / "atlas"
-VERSION = 2
+VERSION = 3
 TABLES = {"sources": "source_id", "sites": "site_uid", "figures": "figure_id", "dual_trace_qa": "figure_id"}
 SVG = "{http://www.w3.org/2000/svg}"
 BOUNDS = {"NO": (57.5, 71.6, 4, 32), "SE": (55, 69.5, 10, 25), "DK": (54.4, 58, 7.5, 16), "FI": (59.5, 70.2, 19, 32)}
@@ -37,6 +38,11 @@ def sha256(path):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def json_sha256(path):
+    """Checksum of the parsed content, so line-ending conversion on checkout cannot make the catalogue look stale."""
+    return hashlib.sha256(json.dumps(read_json(path), ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf8")).hexdigest()
 
 
 def quote(name):
@@ -128,6 +134,7 @@ def load_table(db, name, table):
 def verify_connection(db):
     require(db.execute("PRAGMA user_version").fetchone()[0] == VERSION, "Catalogue schema changed; rebuild it")
     validate_scenes(db)
+    ingest.validate(db)
     require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity failure")
     require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Foreign-key failure")
     require(db.execute("SELECT count(*) FROM figures JOIN sources USING(source_id) WHERE figures.sha256 IS NOT sources.sha256").fetchone()[0] == 0, "Source hash mismatch")
@@ -145,6 +152,7 @@ def summarize(db):
     return {
         "schema_version": VERSION,
         "scenes": scene_summary(db),
+        "ingestions": ingest.summary(db),
         "counts": {t: db.execute(f"SELECT count(*) FROM {quote(t)}").fetchone()[0] for t in TABLES},
         "figures_by_country": tally("SELECT country,count(*) FROM figures GROUP BY country"),
         "sites_by_country": tally("SELECT country,count(*) FROM sites GROUP BY country"),
@@ -167,25 +175,28 @@ def inputs(archive, atlas):
     return files, decisions
 
 
-def fingerprint(archive, atlas):
+def fingerprint(archive, atlas, registry=ingest.REGISTRY, ingestion=True):
     files, decisions = inputs(archive, atlas)
     return {
-        "scene_annotations_sha256": sha256(ANNOTATIONS),
+        **({"ingestion_sha256": ingest.fingerprint(registry)} if ingestion else {}),
+        "scene_annotations_sha256": json_sha256(ANNOTATIONS),
         "source_manifest_sha256": {p.relative_to(archive).as_posix():sha256(p) for p in sorted((archive/"sources").glob("*/manifest.jsonl"))},
         "source_commit": read_json(archive / "MIGRATION_MANIFEST.json")["source_commit"],
         "parquet_sha256": {k: sha256(p) for k, p in files.items()},
-        "atlas_decision_sha256": {k: sha256(p) for k, p in decisions.items()},
+        "atlas_decision_sha256": {k: json_sha256(p) for k, p in decisions.items()},
     }
 
 
-def verify_inputs(db, archive, atlas):
-    require({k: json.loads(v) for k, v in db.execute("SELECT key,value FROM provenance")} == fingerprint(archive, atlas), "Catalogue is stale: rebuild it")
+def verify_inputs(db, archive, atlas, registry=ingest.REGISTRY, ingestion=True):
+    """Review packs depend only on the archive, so they pass ingestion=False and stay usable while the registry grows."""
+    stored = {k: json.loads(v) for k, v in db.execute("SELECT key,value FROM provenance") if ingestion or k != "ingestion_sha256"}
+    require(stored == fingerprint(archive, atlas, registry, ingestion), "Catalogue is stale: rebuild it")
 
 
-def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS):
+def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS, registry=ingest.REGISTRY, submissions=ingest.SUBMISSIONS):
     archive, output, atlas = map(Path, (archive, output, atlas))
     files, decision_files = inputs(archive, atlas)
-    provenance = fingerprint(archive, atlas)
+    provenance = fingerprint(archive, atlas, registry)
     decisions = [(i, "exclude" if k == "excluded" else "review", reason) for k, p in decision_files.items() for i, reason in read_json(p).items()]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="catalog-", dir=output.parent) as temp:
@@ -243,8 +254,9 @@ def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS):
                 LEFT JOIN atlas_decisions d USING(figure_id)
                 LEFT JOIN dual_trace_qa q USING(figure_id)
             """)
-            print("Reconstructing source compositions", flush=True)
-            build_scenes(db, archive)
+            print("Reconstructing source compositions and replaying validated Figma submissions", flush=True)
+            build_scenes(db, archive, before_annotations=lambda: ingest.apply(db, registry, submissions))
+            db.executescript(ingest.VIEWS)
             verify_connection(db)
             summary = summarize(db)
             db.commit()
@@ -264,13 +276,15 @@ def main():
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--database", type=Path, default=DATABASE)
     parser.add_argument("--atlas", type=Path, default=ATLAS)
+    parser.add_argument("--registry", type=Path, default=ingest.REGISTRY)
+    parser.add_argument("--submissions", type=Path, default=ingest.SUBMISSIONS)
     args = parser.parse_args()
     if args.action == "build":
-        report = build(args.archive, args.database, args.atlas)
+        report = build(args.archive, args.database, args.atlas, args.registry, args.submissions)
     else:
         with closing(connect_readonly(args.database)) as db:
             verify_connection(db)
-            verify_inputs(db, args.archive, args.atlas)
+            verify_inputs(db, args.archive, args.atlas, args.registry)
             report = summarize(db)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

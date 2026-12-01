@@ -176,10 +176,11 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
             "sources": "FROM sources JOIN source_audit USING(source_id)",
             "dual_trace_qa": f"FROM dual_trace_qa WHERE figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where})",
         }
-        eligible = f"SELECT element_id FROM elements WHERE review_status!='rejected' AND (figure_id IS NULL OR figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where}))"
+        # Figma candidates are not released here: publishing them is a separate, gated decision that must carry their ingestion records.
+        eligible = f"SELECT element_id FROM elements WHERE review_status!='rejected' AND kind!='figma_trace' AND (figure_id IS NULL OR figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where}))"
         queries.update({
             "source_frames": "FROM source_frames",
-            "scenes": "FROM scenes",
+            "scenes": "FROM scenes WHERE kind!='candidate_composition'",
             "elements": f"FROM elements WHERE element_id IN ({eligible})",
             "scene_members": f"FROM scene_members WHERE element_id IN ({eligible})",
             "element_relations": f"FROM element_relations WHERE parent_element_id IN ({eligible}) AND child_element_id IN ({eligible})",

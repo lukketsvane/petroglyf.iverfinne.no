@@ -23,21 +23,21 @@ CREATE TABLE source_frames (
 CREATE TABLE scenes (
     scene_id TEXT PRIMARY KEY, frame_id TEXT NOT NULL REFERENCES source_frames(frame_id),
     parent_scene_id TEXT REFERENCES scenes(scene_id), kind TEXT NOT NULL
-        CHECK(kind IN ('source_composition','observed_scene','motif_group')),
+        CHECK(kind IN ('source_composition','candidate_composition','observed_scene','motif_group')),
     review_status TEXT NOT NULL CHECK(review_status IN ('unreviewed','candidate','reviewed','rejected')),
     description TEXT NOT NULL, evidence TEXT NOT NULL
 );
 CREATE TABLE elements (
     element_id TEXT PRIMARY KEY, frame_id TEXT NOT NULL REFERENCES source_frames(frame_id),
     figure_id TEXT UNIQUE REFERENCES figures(figure_id),
-    kind TEXT NOT NULL CHECK(kind IN ('archive_trace','manual_trace')),
+    kind TEXT NOT NULL CHECK(kind IN ('archive_trace','manual_trace','figma_trace')),
     motif_class TEXT NOT NULL, review_status TEXT NOT NULL
         CHECK(review_status IN ('unreviewed','candidate','reviewed','rejected')),
     path_d TEXT, fill_rule TEXT NOT NULL CHECK(fill_rule IN ('evenodd','nonzero')),
     a REAL NOT NULL, b REAL NOT NULL, c REAL NOT NULL, d REAL NOT NULL, e REAL NOT NULL, f REAL NOT NULL,
     evidence TEXT NOT NULL,
     CHECK((kind='archive_trace' AND figure_id IS NOT NULL AND path_d IS NULL)
-       OR (kind='manual_trace' AND figure_id IS NULL AND path_d IS NOT NULL))
+       OR (kind IN ('manual_trace','figma_trace') AND figure_id IS NULL AND path_d IS NOT NULL))
 );
 CREATE TABLE scene_members (
     scene_id TEXT NOT NULL REFERENCES scenes(scene_id), element_id TEXT NOT NULL REFERENCES elements(element_id),
@@ -147,7 +147,7 @@ def validate_scenes(db):
     validate_hierarchy(db.execute("SELECT parent_scene_id,scene_id FROM scenes WHERE parent_scene_id IS NOT NULL"),"scene nesting")
     validate_hierarchy(db.execute("SELECT parent_element_id,child_element_id FROM element_relations WHERE relation='part_of' AND review_status!='rejected'"),"motif nesting")
     require(not db.execute("SELECT 1 FROM figures f LEFT JOIN elements e USING(figure_id) WHERE e.element_id IS NULL LIMIT 1").fetchone(),"Unplaced archived figure")
-    require(not db.execute("SELECT 1 FROM elements e LEFT JOIN scene_members m ON e.element_id=m.element_id LEFT JOIN scenes s ON m.scene_id=s.scene_id AND s.kind='source_composition' GROUP BY e.element_id HAVING count(s.scene_id)!=1 LIMIT 1").fetchone(),"Element must belong to exactly one source composition")
+    require(not db.execute("SELECT 1 FROM elements e LEFT JOIN scene_members m ON e.element_id=m.element_id LEFT JOIN scenes s ON m.scene_id=s.scene_id AND s.kind IN ('source_composition','candidate_composition') GROUP BY e.element_id HAVING count(s.scene_id)!=1 OR max(s.kind)!=CASE WHEN e.kind='figma_trace' THEN 'candidate_composition' ELSE 'source_composition' END LIMIT 1").fetchone(),"Element must belong to exactly one composition of its own representation")
     for e in db.execute("SELECT a,b,c,d,e,f FROM elements"):
         require(all(math.isfinite(x) for x in e) and abs(e[0]*e[3]-e[1]*e[2])>1e-12,"Invalid affine transform")
     require(not db.execute("SELECT 1 FROM elements e JOIN figures f USING(figure_id) JOIN source_frames sf USING(frame_id) WHERE sf.source_id!=f.source_id OR e.a!=1 OR e.b!=0 OR e.c!=0 OR e.d!=1 OR e.e!=crop_x OR e.f!=crop_y LIMIT 1").fetchone(),"Archive placement mismatch")
@@ -159,12 +159,13 @@ def scene_summary(db):
     return {k:db.execute(f"SELECT count(*) FROM {k}").fetchone()[0] for k in SCENE_KEYS} | {
         "multi_element_compositions":db.execute("SELECT count(*) FROM (SELECT s.scene_id FROM scenes s JOIN scene_members m USING(scene_id) WHERE s.kind='source_composition' GROUP BY s.scene_id HAVING count(*)>1)").fetchone()[0],
         "reviewed_archaeological_scenes":db.execute("SELECT count(*) FROM scenes WHERE kind='observed_scene' AND review_status='reviewed'").fetchone()[0],
+        "elements_by_kind":dict(db.execute("SELECT kind,count(*) FROM elements GROUP BY kind ORDER BY kind")),
         "source_frames_at_legacy_crop_cap":db.execute("SELECT count(*) FROM (SELECT frame_id FROM elements WHERE kind='archive_trace' GROUP BY frame_id HAVING count(*)>=24)").fetchone()[0],
         "frame_dimensions":dict(db.execute("SELECT dimensions_status,count(*) FROM source_frames GROUP BY dimensions_status")),
     }
 
 
-def build_scenes(db,archive,annotations=ANNOTATIONS):
+def build_scenes(db,archive,annotations=ANNOTATIONS,before_annotations=None):
     db.executescript(SCHEMA)
     dims=source_dimensions(Path(archive))
     frames={}
@@ -181,6 +182,8 @@ def build_scenes(db,archive,annotations=ANNOTATIONS):
         frame,root=frames[source_id]
         db.execute("INSERT INTO elements VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(fid,frame,fid,"archive_trace",motif,"unreviewed",None,"evenodd",1,0,0,1,x,y,"Native source-image crop recorded by the scientific tracing pipeline."))
         db.execute("INSERT INTO scene_members VALUES (?,?,?)",(root,fid,"Recorded source-frame placement"))
+    if before_annotations:
+        before_annotations()
     authored=json.loads(Path(annotations).read_text(encoding="utf-8"))
     require(authored["schema_version"]==1,"Unsupported scene annotation version")
     for table in ("scenes","elements","scene_members","element_relations","scene_relations"):
@@ -201,7 +204,7 @@ def allowed_elements(db):
 SELECT e.element_id,e.frame_id,e.figure_id,e.geometry_d,e.fill_rule,e.a,e.b,e.c,e.d,e.e,e.f,e.motif_class
 FROM element_geometry e
 WHERE coalesce(e.atlas_decision,'')!='exclude' AND coalesce(e.motif_class,'')!='non_motif_artifact'
-AND e.review_status!='rejected' ORDER BY e.frame_id,e.element_id
+AND e.review_status!='rejected' AND e.kind!='figma_trace' ORDER BY e.frame_id,e.element_id
 """)
 
 

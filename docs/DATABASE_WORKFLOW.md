@@ -36,6 +36,24 @@ Discover Nordic sources
 
 Uncertain matches or failed validation return to review, not publication. New catalogue integration must be demonstrated and tested end-to-end; an editable Figma candidate is not automatically a new published atlas figure. Preserve the immutable archive and implement reproducible ingestion rather than ad hoc SQL changes that a rebuild would discard.
 
+## Catalogue ingestion
+
+The database owner integrates from a detached worktree, never in place, because the catalogue file and the working tree are shared:
+
+~~~powershell
+$main = "C:\Users\Iver\Documents\GitHub\petroglyf.iverfinne.no"
+& "$main\.venv\Scripts\python.exe" -m research.ingest add --evidence docs/milestone-candidates/<record>.json --database "$main\data\catalog.sqlite3" --archive "$main\helleristninger" --submissions "$main\data\figma-review\submissions"
+git commit research/ingestions -m "Ingest <source>"
+& "$main\.venv\Scripts\python.exe" scripts/catalog_cutover.py stage
+& "$main\.venv\Scripts\python.exe" scripts/catalog_cutover.py swap --push
+~~~
+
+Before `add`, export the candidate frame from Figma with its configured SVG setting and confirm that its SHA-256 equals the stored submission: the catalogue ingests what Figma holds now, not a stale draft.
+
+`add` turns a committed evidence record into a registry record under `research/ingestions/`. It fails closed unless the source SHA-256 matches the catalogue and the original file, the frame has reported dimensions, the archival reference is unchanged since submission, the record names one validated submission whose stored SVG has the recorded export checksum and Figma candidate, the round trip is recorded as exact, no integration blocker and no second evidence record exist, the source is unclaimed, every submitted path is either eligible or explicitly excluded, and every path is a `new-*` path in native coordinates inside the frame. A record without an eligible group is skipped. Repeating `add` changes nothing; replacing an integrated submission requires `--supersede`.
+
+`catalog_cutover.py stage` builds `data/catalog-staging/` with the worktree's code and verifies it against the shared inputs. `swap` takes `data/catalog.cutover.lock`, keeps the previous catalogue as a hard link, replaces the catalogue, fast-forwards main, runs both checks from the shared checkout and pushes. It refuses during a release claim, when an ingested source is claimed, and when the commits touch website inputs. The build replays the registry, so ingested elements survive every rebuild. The tables and the counting rule are in [Data model](DATA_MODEL.md).
+
 ## Start here
 
 Read [agent instructions](../AGENTS.md), [coordination](PROJECT_COORDINATION.md), [Figma review](FIGMA_REVIEW.md), [data policy](DATA_POLICY.md) and the latest [work ledger](NORDIC_WORK_LEDGER.md). Inspect current SQLite foreign keys, live Figma inventory, and pending jobs before making changes. Use the existing coordination registry and one publication owner; avoid duplicate workers or spending outside existing fleet gates. Use Copilot CLI for eligible bounded jobs if available. Keep dated, geolocated, tagged and source-linked geometry scientifically traceable, record unknowns explicitly, and distinguish the existing atlas count from independently verified new motifs.

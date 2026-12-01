@@ -51,7 +51,7 @@ def frame_record(db, frame_id):
         SELECT e.element_id,e.geometry_d,e.fill_rule,e.a,e.b,e.c,e.d,e.e,e.f,
             e.atlas_decision,e.dual_trace_qa_status,f.view_box,f.svg_sha256,e.review_status,e.motif_class
         FROM element_geometry e LEFT JOIN figure_catalog f USING(figure_id)
-        WHERE e.frame_id=? AND e.geometry_d IS NOT NULL ORDER BY e.element_id
+        WHERE e.frame_id=? AND e.kind='archive_trace' AND e.geometry_d IS NOT NULL ORDER BY e.element_id
         """, (frame_id,))
     elements = []
     for r in rows:
@@ -169,7 +169,7 @@ def main():
     send.add_argument("--output", type=Path, default=ROOT / "data/figma-review/submissions")
     args = parser.parse_args()
     with closing(connect_readonly(DATABASE)) as db:
-        verify_inputs(db, ARCHIVE, ATLAS)
+        verify_inputs(db, ARCHIVE, ATLAS, ingestion=False)
         if args.command == "pack":
             if args.limit < 1 or args.offset < 0:
                 raise ValueError("Invalid batch range")

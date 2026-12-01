@@ -11,6 +11,7 @@ One shared project, not four competing datasets.
 | manual-nordic | Disjoint Nordic panels, earlier source-board corrections and constituent motifs |
 | kimi-fleet | Existing credit-limited AWS dispatcher and proposal review handoff |
 | fidelity-release | Consolidation, export, viewer fidelity, tests, integration and public deployment |
+| database | Catalogue schema, reproducible ingestion of validated Figma submissions, source and frame registration, and its bounded review and tracing fleet |
 
 ## Claim before changing anything
 
@@ -73,3 +74,9 @@ Only submission-backed pairs with matching stored SVG hash, verified round-trip 
 ## Live geometry reconciliation
 
 The release coordinator can run `python scripts/verify_live_milestone.py` after collecting current Figma frame IDs, board IDs, export SHA-256 values and stable element names in `data/figma-review/shared-live-verification-*.json`. Where the live SVG serialization differs, save the actual downloaded SVG to `data/coordination/milestone-raw-exports/<node-id-with-hyphen>.svg`. The verifier compares each named path and the native composition against checksum-verified stored evidence, rather than treating different serialized bytes as changed geometry. Keep these snapshots dated and refresh after any edit. The canonical `project_coordination.py audit` intersects this checkpoint with the current source register and includes it under milestone.live_geometry_checkpoint. Formal submission-backed and independently verified groups remain separate; do not add the two independent count systems or count alternate revisions.
+
+## Catalogue cut-over
+
+The catalogue file `data/catalog.sqlite3` and the working tree are shared, so a change that needs a new catalogue reaches both in one step, run by the database owner. Commits are prepared in a detached worktree; `python scripts/catalog_cutover.py stage` builds and verifies `data/catalog-staging/` with that worktree's code, and `swap --push` takes `data/catalog.cutover.lock`, replaces the catalogue, fast-forwards main, re-runs the catalogue and ingestion checks from the shared checkout and pushes. Nobody runs `research.catalog build` against the shared catalogue while others work. While the lock file exists, a "stale" or "schema changed" message means wait, not rebuild. The cut-over refuses during a release claim, when a source being ingested is claimed, and when its commits touch website inputs. Review packs and submissions do not depend on the ingestion registry and stay usable while it grows. `data/figma-review/submissions/` is an immutable build input: never edit or delete a stored submission.
+
+The database owner claims sources like any other owner before its fleet reviews or traces them. Catalogue ingestion itself reads only validated submissions and refuses a source that someone else has claimed.

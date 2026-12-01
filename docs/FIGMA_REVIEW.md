@@ -40,6 +40,8 @@ Submission checks the catalogue fingerprint, source identity and native frame, r
 
 A reviewer must compare the proposed geometry against the actual source, decide whether regions represent independent motifs or parts of a composition, assess completeness and uncertainty, and approve a separately reviewed integration into the catalogue. Geometry import/export validation does not establish archaeological accuracy.
 
+Catalogue ingestion is its own recorded step: `research.ingest add` with the source's evidence record, described in [Database workflow](DATABASE_WORKFLOW.md). It records the candidate at candidate status, upgrades nothing and is not the approved integration above. A validated submission that has not been ingested is not a catalogue record. Give every new region an ID that contains the source ID, and keep candidate frames unclipped: a clipped frame exports a clip path that submission rejects.
+
 ## First review cases
 
 - Tossene 46:2: `shfa_127397`, source-confirmed modern scale/direction annotation excluded; the remaining three archived paths are retained, not certified as correct.

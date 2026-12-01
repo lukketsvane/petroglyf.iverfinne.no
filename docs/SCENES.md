@@ -20,6 +20,7 @@ For example, an image showing a group of boats can be preserved as one source co
 | scene_members | Many-to-many element membership, with evidence |
 | element_relations | Explicit component and cross-source motif identity assertions |
 | scene_relations | Explicit cross-source same-scene assertions |
+| ingestions, ingested_elements | Validated Figma submissions replayed into the catalogue (version 3); see [Data model](DATA_MODEL.md) |
 
 The element_geometry view resolves an archived element to its canonical figure path, or a manual element to its independently recorded path. Render each path separately with its fill rule and affine matrix (a b c d e f). Combining paths into a single even-odd fill can incorrectly cancel overlapping regions.
 
@@ -28,6 +29,8 @@ For archived, uncalibrated native-pixel crops, the transform is matrix(1 0 0 1 c
 Reported frame dimensions are joined by source hash. When dimensions conflict with the actual crop extent, the observed extent is retained and flagged. Neither perspective photographs nor source plates establish metric scale on the rock surface. Cross-image same-scene links do not register or stitch the images; that needs independent spatial evidence.
 
 ## Authoring reviewed observations
+
+Elements of kind `figma_trace` come only from the ingestion registry and belong to their frame's `candidate_composition` scene; they are a second, unreconciled representation of the source frame, so count one representation per frame, never both. Their geometry never enters research/scene_annotations.json, which is public. Authored scenes and relations may refer to them by element ID.
 
 Add evidence-based observations to research/scene_annotations.json. Existing source compositions and archived elements are generated automatically. Author new scene IDs, a valid frame ID, an optional parent scene ID, kind, review status, description and evidence. Author manual elements with their own path and affine transform. Add scene membership and component relations explicitly.
 
