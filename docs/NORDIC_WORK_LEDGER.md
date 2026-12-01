@@ -520,3 +520,11 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-01 / Main-only queue freshness guard
 
 - Coordination queue now uses the recorded timezone-aware Figma observation timestamp, not file modification time. Missing, invalid, future or older-than-ten-minute observations cannot authorize dispatch. The audit reads committed main only; obsolete agent branch lookup removed. Regression and all coordination tests passed. No geometry, source claims, or publication changed. Configuration-aware inventory remains stale; preserve existing candidates and withhold dispatch until refreshed.
+
+
+## 2026-12-01 / Configuration-aware Figma refresh restored
+
+- Figma Plugin API read succeeded at 12:57:18.512 UTC: 58 unique source review boards, 115 existing/candidate frame entries (including historical internal wrappers), full source SHA evidence resolved against the catalogue. Read native frame dimensions, actual SVG ID settings and independently configured vector counts. Eight older nonempty candidate frames lack individual SVG settings and remain internal; no review or publication gate relaxed.
+- Current milestone checkpoint at 12:58:16.794 UTC: 319 unique registered eligible source/element pairs matched exact live candidate/board vector IDs and source hashes. 279 submission-backed, 40 equivalent stored-export/live-ID matches; 396 raw model proposals before review; 27 public variants / 2,128 editable regions. This was a configuration and identity check, not a new geometry hash audit. No unresolved Figma comments.
+- Reproduced audit crash on the committed Brattebakken UTF-8 BOM manifest and fixed only its JSON decoding path. All 16 coordination tests passed. Shared inventory and milestone snapshot refreshed, queue fresh and dispatch-ready, zero legacy lease conflicts; three pre-existing fleet metadata conflicts remain quarantined. No other source claims changed.
+- Production index and all 54 asset checksums verified against committed main; no geometry changes, new publication or inference expenditure.

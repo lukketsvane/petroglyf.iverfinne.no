@@ -61,7 +61,7 @@ def milestone_records():
     records = {}
     for ref in refs:
         for path in git("ls-tree","-r","--name-only",ref,"docs/milestone-candidates").splitlines():
-            for r in json.loads(git("show",ref+":"+path))["records"]:
+            for r in json.loads(git("show",ref+":"+path).removeprefix(chr(65279)))["records"]:
                 key = (r["source_sha256"],r["figma_candidate"],r["figma_export_sha256"],
                        tuple(sorted(r["eligible_ids"])))
                 if key not in records:

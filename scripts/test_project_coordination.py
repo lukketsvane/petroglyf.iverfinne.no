@@ -63,6 +63,13 @@ class CoordinationTests(unittest.TestCase):
                 c.require_release(path,claim["token"])
 
 class InventoryTests(unittest.TestCase):
+    def test_committed_milestone_records_accept_utf8_bom(self):
+        import project_inventory as inventory
+        from unittest.mock import patch
+        record={"source_sha256":"a"*64,"figma_candidate":"1:2","figma_export_sha256":"b"*64,"eligible_ids":["one"]}
+        with patch.object(inventory,"git",side_effect=["docs/milestone-candidates/example.json\n",chr(65279)+json.dumps({"records":[record]})]):
+            self.assertEqual(inventory.milestone_records()[0]["eligible_ids"],["one"])
+
     def test_alternative_revisions_are_not_added(self):
         import project_inventory as inventory
         from unittest.mock import patch
