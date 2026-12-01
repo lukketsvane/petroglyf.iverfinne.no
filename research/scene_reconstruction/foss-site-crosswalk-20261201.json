@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only provenance and site registration handoff; no geometry changes or source claims",
+  "based_on": "foss-source-provenance-20261201.json",
+  "main_observed": "208f0b3",
+  "branch_base": "e1e6b3a",
+  "figma": {
+    "page": "3:2",
+    "source_boards": 52,
+    "unresolved_comments": 0,
+    "matching_foss_board_names": 0,
+    "skill_blocker": "skills__list returned [] after resource lookup failed; read-only metadata inspected, no geometry writes or export verification",
+    "queue_status": "stale; dispatch_ready false"
+  },
+  "records": [
+    {
+      "source_sha256": "f7f509894df69a667efb4dbf78f6e4cd6186e4465db9aa6e32964dae68646950",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image109.jpg",
+      "native_dimensions": [
+        1844,
+        926
+      ],
+      "site_caption": "Foss IV, field A",
+      "proposed_site_uid": "askeladden:8398-1",
+      "registry_id": "8398-1",
+      "registry_url": "https://kulturminnesok.no/ra/lokalitet/8398",
+      "evidence": "Existing catalogue sites table identifies FOSS SØNDRE / Foss IV in Melhus as 8398-1. This is a matching site-level label, not a verified field-A registration. Direct official web retrieval failed.",
+      "canonical_source_id": null,
+      "local_exact_hash_verified": true,
+      "catalogue_source_hash_matches": 0,
+      "decision": "Proposed site association only. Keep field A observation separate; confirm Fig. 82 in the original publication before asserting panel identity."
+    },
+    {
+      "source_sha256": "aa82e89a38ea42ee3d35926df8819fd2e7d4043e936dd86c0bcd38b3dc016660",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image108.jpg",
+      "native_dimensions": [
+        1282,
+        488
+      ],
+      "site_caption": "Foss II",
+      "proposed_site_uid": "askeladden:28252-1",
+      "registry_id": "28252-1",
+      "registry_url": "https://kulturminnesok.no/ra/lokalitet/28252",
+      "evidence": "Local sites table matches Foss II, Melhus, 28252-1. NTNU museum 2012 fieldwork report by Eva Lindgaard independently identifies this panel, with before/after cleaning photographs in several orientations. NTNU's 2023 report index independently corroborates the ID.",
+      "references": [
+        "https://www.academia.edu/80247082/Rapporter_for_feltarbeider_ved_bergkunstfelter_i_Midt_Norge_2012_Bergkunstprosjektet_NTNU_Vitenskapsmuseet_",
+        "https://www.ntnu.no/museum/utgravingsrapporter/2023"
+      ],
+      "canonical_source_id": null,
+      "local_exact_hash_verified": true,
+      "catalogue_source_hash_matches": 0,
+      "decision": "Site association corroborated; original Fig. 78/79 plate and photograph versus tracing layout still require independent source review. No new motif identities inferred."
+    }
+  ],
+  "additional_bibliography": {
+    "url": "https://www.academia.edu/78912013/Transforming_bodies_and_rock_art_Late_Bronze_Age_mortuary_rituals_at_Sandbrauta",
+    "finding": "Published literature cites Marstrander & Sognnes 1999 pp. 50–63 for the Foss cluster; use as a page-range lead, not confirmation of exact figure pages."
+  },
+  "failed_attempts": [
+    "National Library digital book URL and item URL inaccessible through web tool",
+    "Direct Kulturminnesøk and data.kulturminne.no URLs inaccessible through web tool"
+  ],
+  "milestone": {
+    "new_eligible": 0,
+    "last_recorded_submission_backed": 275,
+    "last_checkpoint": "2026-12-01T05:50:50.694104+00:00",
+    "remaining_at_checkpoint": 9725,
+    "fresh_live_export_reconciliation": false
+  },
+  "next": "Catalogue owner to register exact image hashes as separate observations and link only evidenced site IDs; refresh Figma inventory and queue, obtain claim, review original plates and reconstruct Foss IV first. No inference or publication."
+}

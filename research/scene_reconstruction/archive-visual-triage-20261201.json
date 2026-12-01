@@ -1,0 +1,197 @@
+{
+    "schema_version":  1,
+    "checked_at":  "2026-12-01T04:24:19.7511055Z",
+    "main_commit":  "d9a869053a82f680574ec491d73ec4964c2ac30b",
+    "branch_commit":  "1d9563a5d2b73bfe2e68f7a82125e611249ee98d",
+    "figma_page":  "3:2",
+    "live_source_boards":  52,
+    "unresolved_comments":  0,
+    "blocker":  "Installed skill list empty; Figma metadata and comments accessible, required mutation/export skill unavailable. Shared queue stale, no source claims taken. Eight exact image hashes absent from catalogue; request canonical registration before geometry.",
+    "scope":  "Read-only visual triage, no new geometry, claims, rights assignment or publication. Region bounds are approximate native pixel rectangles [left,top,right,bottom], not contours.",
+    "milestone_added":  0,
+    "latest_shared_audit":  {
+                                "checked_at":  "2026-12-01T03:54:55.135178+00:00",
+                                "submission_backed_eligible_groups":  275,
+                                "remaining":  9725,
+                                "fresh_export_reverification":  false
+                            },
+    "next_source_sha256":  "f7f509894df69a667efb4dbf78f6e4cd6186e4465db9aa6e32964dae68646950",
+    "next_action":  "Register exact Foss IV field A source hash through canonical queue; refresh live inventory and acquire manual-nordic claim before source writes. Review Foss II next.",
+    "records":  [
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image109.jpg",
+                        "source_sha256":  "f7f509894df69a667efb4dbf78f6e4cd6186e4465db9aa6e32964dae68646950",
+                        "native_width":  1844,
+                        "native_height":  926,
+                        "file":  "raw/81a0b14c6b5f-image109.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Foss IV, field A",
+                        "source_attribution":  "Figure 82; K. Sognnes, tracing 1991 (printed caption).",
+                        "disposition":  "priority_register_then_review",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  [
+                                               {
+                                                   "bounds":  [
+                                                                  44,
+                                                                  28,
+                                                                  852,
+                                                                  357
+                                                              ],
+                                                   "purpose":  "Upper-left numbered observations 1–11; keep numbered dot clusters and uncertain line contacts distinct from labels."
+                                               },
+                                               {
+                                                   "bounds":  [
+                                                                  636,
+                                                                  673,
+                                                                  803,
+                                                                  804
+                                                              ],
+                                                   "purpose":  "Lower-left observations 12–13; thin outlines need manual review."
+                                               },
+                                               {
+                                                   "bounds":  [
+                                                                  963,
+                                                                  765,
+                                                                  1046,
+                                                                  843
+                                                              ],
+                                                   "purpose":  "Observation 14; short parallel strokes, provisional."
+                                               },
+                                               {
+                                                   "bounds":  [
+                                                                  1064,
+                                                                  279,
+                                                                  1802,
+                                                                  829
+                                                              ],
+                                                   "purpose":  "Right-hand observations 15–28; the repeated apparent label 15 and overlapping boat outlines need source comparison."
+                                               }
+                                           ],
+                        "annotation_exclusions":  "Printed figure caption, border, scale and numbers; thin survey/crack lines crossing the motifs require manual contact review.",
+                        "cross_observation":  "Compare Foss, Melhus catalogue source unimus:VM:14874375; different SHA-256, no identity established.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image108.jpg",
+                        "source_sha256":  "aa82e89a38ea42ee3d35926df8819fd2e7d4043e936dd86c0bcd38b3dc016660",
+                        "native_width":  1282,
+                        "native_height":  488,
+                        "file":  "raw/f997abd24c2f-image108.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Foss II",
+                        "source_attribution":  "Figure 78, S. Marstrander photograph 1957; Figure 79, K. Sognnes tracing 1991 (printed captions).",
+                        "disposition":  "priority_register_then_review",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  [
+                                               {
+                                                   "bounds":  [
+                                                                  665,
+                                                                  9,
+                                                                  1266,
+                                                                  431
+                                                              ],
+                                                   "purpose":  "Right-hand tracing only; four foot-shaped outlines and dot groups. Left photograph is corroboration, not a second motif count."
+                                               }
+                                           ],
+                        "annotation_exclusions":  "Publication captions, borders, right-side scale, numerical labels and thin boundary marks; retain cup-mark grouping uncertainty.",
+                        "cross_observation":  "Compare Foss, Melhus catalogue source unimus:VM:14874375; do not equate the two Foss panels or independent observations.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image007g.png",
+                        "source_sha256":  "5989de32f65180a3b97aa9281849138b9fd65db12de870a1ff4f39acfef4f405",
+                        "native_width":  986,
+                        "native_height":  1226,
+                        "file":  "raw/4a481534ab2d-image007g.png",
+                        "canonical_id":  null,
+                        "site_caption":  "Leirfall III A and B",
+                        "source_attribution":  "Figures 107 and 109, S. Marstrander tracing 1967; Figure 106 photograph 1967; collage credits Marstrander \u0026 Sognnes 1999.",
+                        "disposition":  "alternate_observation_seek_primary",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Editorial composite layout, bleed-through text, photograph outlines, scales and labels.",
+                        "cross_observation":  "Field A duplicates a panel already represented by wikimedia_122019442 (not byte identical); seek a separate original field B plate and compare against existing Leirfall sources.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image047c.jpg",
+                        "source_sha256":  "1aae871f182b91dfa187ae45194a605e92936737316320b6ee959dbbecb0e905",
+                        "native_width":  1642,
+                        "native_height":  1130,
+                        "file":  "raw/54f0fa85bd16-image047c.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Kivik",
+                        "source_attribution":  "Editorial collage labels photos from GermanicMythology.com; exact primary origin and permission unresolved.",
+                        "disposition":  "prefer_catalogue_primary_sources",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Modern caption, decorative colour, slab edges and texture; preserve distinct slab frames.",
+                        "cross_observation":  "Kiviksgraven catalogue sources including shfa_135275–shfa_135281; compare original slabs before considering new candidates.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image073.jpg",
+                        "source_sha256":  "1dcc7a9099616a3bd4c9f36062901ccf95b329a56ef4f683ef0b04aaaddb75df",
+                        "native_width":  2346,
+                        "native_height":  1548,
+                        "file":  "raw/d85dcaf23575-image073.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Naquane Great Rock, Valcamonica",
+                        "source_attribution":  "Virtual tour screenshot, credit visible to EuroPreArt and institutions.",
+                        "disposition":  "defer_outside_nordic_scope",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Extensive editorial labels, arrows, red circles, icons, logos and browser-style navigation; do not adopt website interpretations.",
+                        "cross_observation":  "Italian source, not a Nordic panel.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image011e.jpg",
+                        "source_sha256":  "cb3bcb845351e91b1f31174bbf0ce38ec0b32f0907b5de52d7bf50040d619609",
+                        "native_width":  1522,
+                        "native_height":  1024,
+                        "file":  "raw/b719cd762e14-image011e.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Bardal",
+                        "source_attribution":  "Caption embedded in image credits Gjessing 1936 tracing.",
+                        "disposition":  "cross_observation_review",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Overlaid red/blue text, rectangular grid, survey lines and hatched damage areas. Do not remove a crossing mechanically if it intersects motif ink.",
+                        "cross_observation":  "Existing board 9:316 (different source hash); compare overlapping panel extents before assigning new motif IDs.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image026.jpg",
+                        "source_sha256":  "f667c7fe6b2b0408baef15830935b2c300a411488513218658ec80a68173245a",
+                        "native_width":  1082,
+                        "native_height":  1414,
+                        "file":  "raw/bf2fe4b851c9-image026.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Vingen, plate 32",
+                        "source_attribution":  "Printed heading Bergens Museums Skrifter nr. 15, Vingen, Tafel 32; author not asserted from this image.",
+                        "disposition":  "cross_observation_review",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Sheet layout, labels, scale bars and fine rock outlines; numbered figures are source observations, not necessarily distinct carvings.",
+                        "cross_observation":  "Compare existing numbered Vingen sheets and especially repeated 768/related observations; do not assert a physically continuous scene.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    },
+                    {
+                        "source_url":  "https://helleristninger.com/helleristninger.fld/image033d.jpg",
+                        "source_sha256":  "26639eba4fee6b52c1e73b948bf0ac0072fbce4fe701b3406b5f8f08884ae7a1",
+                        "native_width":  2572,
+                        "native_height":  828,
+                        "file":  "raw/e177f45c6490-image033d.jpg",
+                        "canonical_id":  null,
+                        "site_caption":  "Holtås",
+                        "source_attribution":  "Screenshot of Norwegian Wikipedia article, primary author and original plate unresolved.",
+                        "disposition":  "alternate_observation_seek_primary",
+                        "inspection":  "native source image visually inspected",
+                        "review_regions":  null,
+                        "annotation_exclusions":  "Browser chrome, blue editorial rectangle, caption, scale and source numbers.",
+                        "cross_observation":  "Existing Holtaas board 8:11; likely overlapping source observation, not exact hash equivalence. Recover original scan and reconcile panel extent.",
+                        "geometry_status":  "not reconstructed; not milestone eligible"
+                    }
+                ]
+}
