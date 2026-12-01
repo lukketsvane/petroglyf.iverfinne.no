@@ -1,0 +1,104 @@
+{
+  "candidate_svg_sha256": "79d602f38b723249fb84d4b935c7c2461faf1f4aa4057bac0b8eee433a7cab3b",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_134274.json",
+  "figma_candidate": "157:5120",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=157-5120",
+  "frame_id": "frame:a9c815b9b4785feaca670591a2e0a2021149f76df00b52472783211b9f8101b2",
+  "method": "Bak Vehammaren 2:1c nr156-163 / Askeladden 117465-1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 13 paths is the exact outline of the ink components that the tracing spec assigns to one figure (4 components excluded as printed annotation, 2 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 157:5120 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c10",
+      "path_sha256": "0006fa03c1332be904cfd213794d31eb3e79970d38685f188f15807a6bc15eac"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c11",
+      "path_sha256": "560e4814712e8c1d259bc7e97dfe7c764d6f3dd0997ed98bec122c10685666c4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c12",
+      "path_sha256": "6fb8051f77df30093e7b1bca41baeb46eebad698a78ce63c7a56718f10d37ae1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c14",
+      "path_sha256": "756d3f6d03e0a5584f692fdddd731bef95fcee51857a722acb7ca0d0b502e306"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c18",
+      "path_sha256": "68dedf8bdb6d8a1e522268911036b91f2d7414943c869332b959d3ae650e481f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c2",
+      "path_sha256": "f718e00e0e55f8cdfe5a02e5f9d927f41fbaf845b925703b962d6cbceb87b259"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c3",
+      "path_sha256": "0c8a99785a53151a5e64c213487fdc1074610ec1b631a15e1594aa6ec155903d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c4",
+      "path_sha256": "1f0dd18a1602030d2e395f5206ae8710fb5a7efd9cb80755d042ae37f8165c8b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c5",
+      "path_sha256": "0b4d24c4e20cfa06b9ad8989611c99576dec6209d1974f9f843ab47b0670e5bf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c7",
+      "path_sha256": "b9f9b5a54a990634254bda73946a5f6be078ac63285716c5e978ad2d8f18e139"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c8",
+      "path_sha256": "6d62e62f67ef673a91b15fb3ca458e222cf4b52da6f4d6fe111adff7eee9e8b2"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-c9",
+      "path_sha256": "47a8316bd85c792e54d8c711a1f025343c8c5b91096710f63d1037d98f4d9f7e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134274-dot-6",
+      "path_sha256": "f83893d5ff39bdd31eed6e82ced9256c1f29783f57e3f3a3db7bae3b2560caae"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_134274",
+  "source_mask_iou": 1.0,
+  "source_sha256": "a9c815b9b4785feaca670591a2e0a2021149f76df00b52472783211b9f8101b2",
+  "submission_id": "aa9aace2ec1de5cf7dd683ff",
+  "view_box": [
+    0,
+    0,
+    4058,
+    2187
+  ]
+}

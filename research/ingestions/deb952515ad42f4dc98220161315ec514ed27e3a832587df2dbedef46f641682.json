@@ -1,0 +1,152 @@
+{
+  "candidate_svg_sha256": "2094873440f15fa3bbd0a7dbdaca6fbf072ab270c09c92213ddf368d306111e1",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14307482.json",
+  "figma_candidate": "157:5281",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=157-5281",
+  "frame_id": "frame:deb952515ad42f4dc98220161315ec514ed27e3a832587df2dbedef46f641682",
+  "method": "Molteberg Søndre, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 21 paths is the exact outline of the ink components that the tracing spec assigns to one figure (1 components excluded as printed annotation, 19 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 157:5281 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c1",
+      "path_sha256": "ef72d089c974635a3d82211cd5a3a29b43c7b85ce3219082f59c5cece2d6d4c5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c10",
+      "path_sha256": "e7e3b1cdd2d6730a8f4fd131b3b5dfb5ec526a98d0b30c9a3ce2bf271af26156"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c11",
+      "path_sha256": "404e05b9247a0cf02e866f1b17abf9355a97526a2896477c4cbfe0c2484d86ea"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c17",
+      "path_sha256": "90b8b4b734cc1b7433b2d5bb4a054beee8550c7ac6410f0ed900d3ddca63cd11"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c2",
+      "path_sha256": "2cc21ffa0712e3e4b68bc8423c8182740554516a05852521bf49d6acef82ab2e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c20",
+      "path_sha256": "5280106f9c71e9cd619b8eab9694e43036a87f9279a271f4bbe57408b0386ebe"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c25",
+      "path_sha256": "d1aee98869b0ffe0c908347a9a1b298632d530033ab411fb78711af3ff875159"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c29",
+      "path_sha256": "63dab6f61c4de27b9d3ef9eb9ca7b4db3ad0487eccde05a38422865db8c2ad98"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c3",
+      "path_sha256": "2da31496097ac50303272657e74d4206161511288ba77cb722bc9c3b6eb4ffd2"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c30",
+      "path_sha256": "fdbec81be33139448ab1deb1894989bc451182b4da043b37d7ad08f00bb5fa55"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c31",
+      "path_sha256": "591dba6220affc52160fcd42a7dc03659aee0b073a2ef60232ecf7fbc756ee2e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c32",
+      "path_sha256": "f094ca0c210d7cc54ce1b006b52cac605e54a249cf8a25e82a9f5792053479bf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c4",
+      "path_sha256": "61136afcfa9444230e441f2d668a99ced4d9bba384c8a43d8d6ba0959c645e0e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c5",
+      "path_sha256": "d68b90b0d8897ee0ef70919505bc24066dee52fb91f3439f1d858c5a2c5edf42"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c6",
+      "path_sha256": "a24b425af98d55169e45fea0a191b5bd2546c82ccac4eea9d2b8e312569a3114"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c7",
+      "path_sha256": "432ba9c9a7879e5784c976daac76a72bc010353466ff6d7b789e5fb3d3b4fde4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c8",
+      "path_sha256": "e5dc013dfc44ec9ed240feb28bcda537c5e4ec90047024e9615f869f55a2f03a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-c9",
+      "path_sha256": "489621f010f96f3ad0a854f8626a3a5229df61e6ed833eb531211287f33b0b11"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-dot-12",
+      "path_sha256": "304241677b225ee42c3357edff034129f198e8a83f882c5fc09d403cf030b87c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-dot-26",
+      "path_sha256": "a4bf4ac28ca331ca4f9df043ab0d59e876cecd929cc731208193ba1fd46d44d7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307482-dot-33",
+      "path_sha256": "0e0dedb85a2f45cec228c0f4a352c8e3410f713dbf823c30be87d4ee90f4407d"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14307482",
+  "source_mask_iou": 1.0,
+  "source_sha256": "deb952515ad42f4dc98220161315ec514ed27e3a832587df2dbedef46f641682",
+  "submission_id": "143aef8dc7753d26f28fe6dc",
+  "view_box": [
+    0,
+    0,
+    640,
+    437
+  ]
+}

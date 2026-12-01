@@ -1,0 +1,134 @@
+{
+  "candidate_svg_sha256": "196c32c0a25e3d0e35aee34f9e016292d202464c2c2b9b607ece5376df2d2de9",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_134300.json",
+  "figma_candidate": "157:5149",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=157-5149",
+  "frame_id": "frame:e417b7e614e1a8db967ade92d09bf3af6ee878d8e32741fbc6dd0941bf1c6b5a",
+  "method": "Bak Vehammaren 2:7a nr 180, 182 / Askeladden 117465: new candidate traced from the original plate with scripts/trace_source.py. Each of the 18 paths is the exact outline of the ink components that the tracing spec assigns to one figure (7 components excluded as printed annotation, 1 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 157:5149 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c10",
+      "path_sha256": "80c0cf1e3aa1c44c8000912dab2984bcaa05d4e9cc3d83a2b04c37c67124d8e6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c11",
+      "path_sha256": "65c9311ccc102ae47f29c08034f5e2b1596581eaf8728e941a0b45465b7e27c7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c12",
+      "path_sha256": "6b3c88996f8750f600845d3e1c0fa16916dc49f6d233ff329b08631dd30d6265"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c13",
+      "path_sha256": "5d500a6564d5b06f8ffbae1bf97d95465a54269e288ed92b44401624f1ce9dfe"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c14",
+      "path_sha256": "122f2a4a92b6b2d3bee580cab05b7efdc31949c5ad11d01440e875033afbfc8f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c18",
+      "path_sha256": "e87759c3c7d9e2e30b94fe1c07189b8e182062391ec1558c17a5c7dd0bfb1f4a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c19",
+      "path_sha256": "40d8f06c3cfcf06896c626779fd515a953cd808746052a76fa04d1eccbb4fa7e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c20",
+      "path_sha256": "3c296f099c0b1e78e0923f0023a7821bb6c07654d5f54131212f6c7a07b53a4b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c21",
+      "path_sha256": "b376dbba49167b8553b5118a608b63dc2d48bc3fa89f5cefe6ce4a3d0da9e2d1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c22",
+      "path_sha256": "b2bff57b96e400bd4f3bffc6d3588c9bd09075c6f09c33615ae0d65848d8ee71"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c3",
+      "path_sha256": "545a8baefe21fcb31841cf937ac20059fdc71d28334ff95e77b89381530af010"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c5",
+      "path_sha256": "fa4453b1a1e6259a64312051a5cc5319391fef0a4f9c1963adb20adff880a07c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c6",
+      "path_sha256": "fee52932dc10842e603b99354996e89175084cf7c7eac3f47cd6aaa2437cc1c4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c7",
+      "path_sha256": "e305779a7c0af2acfce178a4bbb0c1d7fabcda290704e4349b7d644d3fef3f71"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-c8",
+      "path_sha256": "66608387b7d673de3fa28c87dee20c2f2d5297cde2a276cb456c88dd105a5e02"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-dot-2",
+      "path_sha256": "5d2e12fc68321a378c9027d8d084e0291931721da0edd726759566996f733c54"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-dot-4",
+      "path_sha256": "c76565ccb4e00f1b64f90c9266b04cf438ab8adc4bd4c811ce53301a4c8e8f99"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-134300-dot-9",
+      "path_sha256": "f3de32c93761d5385ea85b89efbfe6dcea01538d24ece2ec24a1d19e5d802a22"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_134300",
+  "source_mask_iou": 1.0,
+  "source_sha256": "e417b7e614e1a8db967ade92d09bf3af6ee878d8e32741fbc6dd0941bf1c6b5a",
+  "submission_id": "ead505f696c739c3015133ad",
+  "view_box": [
+    0,
+    0,
+    2844,
+    1558
+  ]
+}
