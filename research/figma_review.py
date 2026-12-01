@@ -50,7 +50,7 @@ def frame_record(db, frame_id):
     rows = db.execute("""
         SELECT e.element_id,e.geometry_d,e.fill_rule,e.a,e.b,e.c,e.d,e.e,e.f,
             e.atlas_decision,e.dual_trace_qa_status,f.view_box,f.svg_sha256,e.review_status,e.motif_class
-        FROM element_geometry e LEFT JOIN figure_catalog f USING(figure_id)
+        FROM element_geometry e LEFT JOIN figure_audit f USING(figure_id)
         WHERE e.frame_id=? AND e.kind='archive_trace' AND e.geometry_d IS NOT NULL ORDER BY e.element_id
         """, (frame_id,))
     elements = []
@@ -173,10 +173,9 @@ def main():
         if args.command == "pack":
             if args.limit < 1 or args.offset < 0:
                 raise ValueError("Invalid batch range")
-            queue = queue_rows(db)
+            queue = queue_rows(db, args.source_id)
             if args.source_id:
                 wanted = set(args.source_id)
-                queue = [r for r in queue if r["source_id"] in wanted]
                 if {r["source_id"] for r in queue} != wanted:
                     raise ValueError("Unknown source ID")
             queue = queue[args.offset:args.offset + args.limit]

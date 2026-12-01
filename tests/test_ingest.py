@@ -7,6 +7,7 @@ import unittest
 
 from research import ingest
 from research.figma_review import frame_record, svg_bytes
+from research.workbench import queue_rows
 from research.scenes import allowed_elements, build_scenes, validate_scenes
 
 
@@ -127,6 +128,16 @@ class IngestTests(unittest.TestCase):
         self.add(db)
         self.apply(db)
         return db
+
+    def test_targeted_review_queue_matches_full_queue(self):
+        db = self.f.catalogue()
+        full = queue_rows(db)
+        self.assertEqual(len(full), 2)
+        self.assertEqual(queue_rows(db, ["source_a"]), [r for r in full if r["source_id"] == "source_a"])
+        self.assertEqual(queue_rows(db, ["source_b", "source_a", "source_b"]), full)
+        self.assertEqual(queue_rows(db, ["missing"]), [])
+        self.assertEqual(queue_rows(db, []), [])
+        db.close()
 
     def test_source_to_figma_to_catalogue_is_reproducible(self):
         f = self.f

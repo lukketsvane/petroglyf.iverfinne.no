@@ -37,7 +37,7 @@ def bounds(path):
     return [float(lo[0]), float(lo[1]), float(hi[0]-lo[0]), float(hi[1]-lo[1])]
 
 
-def queue_rows(db):
+def queue_rows(db, source_ids=None):
     sql = """
     SELECT sf.frame_id,s.source_id,s.site,s.country,s.source_url,sf.dimensions_status,
         sa.raw_status,count(f.figure_id) AS archived_regions,
@@ -49,11 +49,17 @@ def queue_rows(db):
     FROM source_frames sf JOIN sources s USING(source_id) JOIN source_audit sa USING(source_id)
     JOIN elements e USING(frame_id) JOIN figures f USING(figure_id)
     LEFT JOIN atlas_decisions ad USING(figure_id)
-    GROUP BY sf.frame_id ORDER BY sf.frame_id
     """
+    params = ()
+    if source_ids is not None:
+        params = tuple(sorted(set(source_ids)))
+        if not params:
+            return []
+        sql += " WHERE sf.source_id IN (" + ",".join("?" for _ in params) + ")"
+    sql += " GROUP BY sf.frame_id ORDER BY sf.frame_id"
     cols = ["frame_id","source_id","site","country","source_url","dimensions_status","raw_status","archived_regions","excluded_regions","flagged_regions","major_disagreements","trace_agreements","not_dual_traced"]
     rows = []
-    for r in db.execute(sql):
+    for r in db.execute(sql, params):
         row = dict(zip(cols, r))
         row["legacy_crop_cap"] = row["archived_regions"] >= 24
         flagged = row["legacy_crop_cap"] or row["dimensions_status"] != "reported_dimensions" or row["excluded_regions"] or row["flagged_regions"] or row["major_disagreements"]
