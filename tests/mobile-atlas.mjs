@@ -93,8 +93,8 @@ const point=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(s
 assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside viewport');
 await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
-assert.equal(await ev("document.querySelector('#card a').getAttribute('href')"),site[11]);
-assert((await ev("document.querySelector('#card').textContent")).includes('Reported panel position'));
+assert.equal(await ev("document.querySelector('#acts a').getAttribute('href')"),site[11]);
+assert((await ev("document.querySelector('#info').textContent")).includes('Reported panel position'),'card text shows in the panel row');
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);
 console.log('PASS: Danish register marker at source coordinates, linked record and category deselection');
@@ -155,7 +155,7 @@ assert.deepEqual(await mapcam(),groupCamera,'tile tap moved the camera');
 assert.equal(await ev("document.querySelector('#card').dataset.scene"),firstScene.id,'composition card opens the tapped composition');
 await until("document.querySelectorAll('#card .fig svg path').length==="+firstScene.members.filter(m=>eligible(m[0])).length);
 if(process.env.GROUP_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.GROUP_SCREENSHOT,Buffer.from(shot.data,'base64'))}
-await ev("document.querySelector('#card [data-explore]').click()");
+await ev("document.querySelector('#acts [data-explore]').click()");
 await until("document.body.classList.contains('forms')");
 await until(f+".document.querySelector('#status').textContent.includes('forms in group')");
 const scopeCount=await ev("Array.from("+f+".document.querySelectorAll('.family small.exact')).reduce((s,e)=>s+Number(e.textContent.replace(/[^0-9]/g,'')),0)");

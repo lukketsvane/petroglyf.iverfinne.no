@@ -36,6 +36,9 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .rng input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--land);cursor:pointer}
 .rng input::-webkit-slider-runnable-track{height:14px;background:none}
 .rng input::-moz-range-track{background:none}
+#info{display:none;min-width:0;flex:1;color:var(--ink)}#info p{margin:0;font-size:12px;line-height:1.35;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#info p:first-child{font-size:14px;font-weight:600;color:var(--ink)}
+#acts{display:none;margin:0}.docked #acts{display:flex}.docked #chips{display:none}
+.docked #info{display:block}.docked #siteMode,.docked #siteCount{display:none}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
 .card{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 20px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ph,140px) + 10px);padding:12px;z-index:1002;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
 .card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -96,8 +99,8 @@ body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
 </style></head><body>
 <div id="map" role="application" aria-label="Map of recorded rock art compositions"></div>
 <div class="panel glass" id="panel">
-  <div class="chips" id="chips" role="group" aria-label="Motif type"></div>
-  <div class="register-controls"><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+  <div class="chips" id="chips" role="group" aria-label="Motif type"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div>
+  <div class="register-controls"><div id="info" aria-live="polite"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
   <div class="time">
     <div class="rng"><canvas id="hist" aria-hidden="true"></canvas>
       <input id="a" type="range" min="-9000" max="0" step="100" value="-9000" aria-label="From year">
@@ -425,7 +428,7 @@ function openCard(i){
       ${MEDIA[F.media_types[r[15]]] ? `<p>${esc(MEDIA[F.media_types[r[15]]])}</p>` : ''}
       ${r[18] === 1 ? `<p>AI-classified · ${esc(CONFL[r[19]])} confidence</p>` : ''}
       <div class="row acts">${link?act('','Open source record','link',link,true):''}</div></div>`;
-  card.hidden = false; layer.draw();
+  card.hidden = false; dock(); layer.draw();
 }
 // The composition card: the whole composition, one quiet line of facts, and pictogram actions.
 function compSvg(c){
@@ -449,7 +452,7 @@ function openComp(c){
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
     <div class="meta"><p class="name" title="${esc(sc.site)}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
       <div class="row acts">${S.relief?.has(sc.source_id)?act('data-nav','Relief reconstruction','scene','/reconstructions/?source='+encodeURIComponent(sc.source_id)):''}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>`;
-  card.hidden=false;layer.draw();
+  card.hidden=false;dock();layer.draw();
 }
 // The location card: every composition at a stack or point, each one tap from its own card.
 function openLoc(p){
@@ -463,7 +466,7 @@ function openLoc(p){
   card.innerHTML=`<div class="thumbs">${cs.map(k=>`<button type="button" data-comp="${k}" aria-label="${esc(S.comps[k].name)}" title="${esc(S.comps[k].name)}"><canvas></canvas></button>`).join('')}</div>
     <div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(cs.length)} compositions · ${nf.format(ids.length)} traced regions</p>
       <div class="row acts">${act('data-zoom','Zoom in to these compositions','zoom')}${act('data-explore','Explore these forms','forms')}</div></div>`;
-  card.hidden=false;layer.draw();paintThumbs();
+  card.hidden=false;dock();layer.draw();paintThumbs();
 }
 function paintThumbs(){
   const dpr=Math.min(devicePixelRatio||1,2.5),list=[...card.querySelectorAll('.thumbs canvas')];let k=0;
@@ -478,9 +481,11 @@ function openSite(r){
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
   card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p><div class="row"><a href="'+esc(r[11])+'" target="_blank" rel="noopener" aria-label="Open register record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a></div></div>';
-  card.hidden=false;layer.draw();
+  card.hidden=false;dock();layer.draw();
 }
-function closeCard(){card.hidden=true;setCard('');layer.draw()}
+// A card shows only the drawing: its actions replace the motif chips and its text replaces the site selector.
+function dock(){const ps=[...card.querySelectorAll('.meta > p')],a=card.querySelector('.row.acts');$('info').innerHTML=ps.map(p=>p.outerHTML).join('');ps.forEach(p=>p.remove());$('acts').innerHTML=a?a.innerHTML:'';a?.remove();$('panel').classList.toggle('docked',ps.length>0||!!a)}
+function closeCard(){card.hidden=true;setCard('');$('info').innerHTML='';$('acts').innerHTML='';$('panel').classList.remove('docked');layer.draw()}
 
 /* Camera moves that the person asks for: zoom to a composition or into a stack. The target zoom is the
    first at which the place becomes a mosaic with comfortably large tiles; the target sits in the middle
@@ -527,7 +532,7 @@ function applyFocus(){
   if(!c||!c.ids.some(drawn))return;
   reveal(c);focusComp(c,false,ZMOS);
 }
-card.addEventListener('click', e => {
+const onCard = e => {
   if(!e.target.closest('a,button'))return closeCard();
     const nav=e.target.closest('a[data-nav]');
   if(nav&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();return go(nav.getAttribute('href'))}
@@ -539,7 +544,8 @@ card.addEventListener('click', e => {
     const scope=ids.filter(visible).map(i=>S.F.rows[i][17]);
     if(!scope.length)return;closeCard();pendingScope=scope;return go('/view/');
   }
-});
+};
+card.addEventListener('click',onCard);$('acts').addEventListener('click',onCard);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
 const chips = $('chips');
