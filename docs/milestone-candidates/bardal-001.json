@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Bardal batch only; no duplicate revision or connected-component credit.",
+  "records": [
+    {
+      "source_id": "source:e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+      "source_sha256": "e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image010c.jpg",
+      "figma_board": "9:316",
+      "figma_candidate": "36:25",
+      "figma_export_sha256": "d5097b9cac1aff70bf1f3b3fc88398a2a35b7ba8cad3e3bfce1fa46ba0aefd72",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-e1c6ee5dee7c1bc68cc84f57-n30",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n32"
+      ],
+      "excluded_from_count": [
+        "hs-e1c6ee5dee7c1bc68cc84f57-n13",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n19",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n20",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n21",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n31",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n37",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n38"
+      ],
+      "minimum_element_iou": 0.9589652096342551,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/bardal-review-001/partition.json",
+      "eligibility_reason": "Only separately labelled, visibly isolated closed outlines 30 and 32 are credited; all other partial or ambiguous source regions withheld. Cross-observation identity remains provisional.",
+      "integration_blocker": "No catalogue-matched review pack or verified reuse rights. Internal Figma review only."
+    }
+  ]
+}

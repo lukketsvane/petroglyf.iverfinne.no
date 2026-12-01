@@ -252,15 +252,20 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image010c.jpg",
       "site": "Bardal",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 0,
-      "unresolved_strokes": 729,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 9,
+      "unresolved_strokes": 692,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Review higher-yield unclaimed source plates and explicit milestone eligibility for earlier validated groups. In Bardal, inspect the remaining numbered regions including 25?27 and upper-left crossing lines, keeping annotation and contacts unresolved. Reconcile other agents before selecting the next batch.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-320"
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=36-15",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=36-19",
+      "latest_verified_revision": "bardal-regions-001-handoff.json",
+      "milestone_eligible_ids": [
+        "hs-e1c6ee5dee7c1bc68cc84f57-n30",
+        "hs-e1c6ee5dee7c1bc68cc84f57-n32"
+      ]
     },
     {
       "scene_id": "hs-f35b86a79624105e1e91f0b3",
@@ -371,5 +376,14 @@
   },
   "figma_workspace": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
   "figma_sync_manifest": "research/scene_reconstruction/figma-sync-002.json",
-  "figma_sync_status": "verified"
+  "figma_sync_status": "verified",
+  "milestone_reconciliation": {
+    "goal": 10000,
+    "explicit_eligible_ids_confirmed_live": 155,
+    "added_this_batch": 2,
+    "remaining_from_conservative_baseline": 9845,
+    "ledger": "bardal-regions-001-handoff.json",
+    "main_reference": "b087f4ca7b38d7137bb1ad1905c2e9a1d958c2ba",
+    "scope": "Explicit records only; reconcile earlier batches separately."
+  }
 }
