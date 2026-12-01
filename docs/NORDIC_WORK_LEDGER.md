@@ -601,3 +601,11 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Not submitted: ten Vingen plates, because they may repeat figures on the ingested UniMus Vingen sheets; ten plates where the scale arrow, scale text or title letters were taken for figures.
 - Blocked: `catalog_cutover.py swap` is refused while `fidelity-release` holds the release claim (run fidelity-withdraw-20261201T1538Z, since 15:50 UTC). The staged catalogue is built; until the swap, `research.catalog check` reports the live catalogue as stale. The new boards are newer than `shared-live-inventory.json`.
 - Next: fetch and verify the 2,828 SHFA tracings whose originals are missing locally; they feed the same scripted route.
+
+## 2026-12-01 / PILOT-01: contact-sheet review of 12 batch-traced plates
+
+- Plates: 12 highest-yield batch traces, all with Figma exports equal to the local candidates; 38 contact sheets reviewed by claude-sonnet-5-5 in one pass. Rule eligibility 1,340; kept 193, rejected 1,147.
+- Ingested nine plates (2,745 paths, 193 eligible, 2,552 withheld): shfa_134344, shfa_110106, shfa_110655, shfa_110863, shfa_112837, unimus:KHM:14307115, shfa_112835, shfa_110126, shfa_122461. Evidence `14e8914`, registry `4bd505d`, catalogue swapped.
+- No eligible group, not integrated: shfa_110110, shfa_110109, shfa_134506 (boards exist).
+- Finding: the rule takes rock cracks and flake outlines (Aspeberget sheets), double-line outline strokes (Vingen, Hardbakken) and printed text for figures. Filter these plate types before review.
+- Cost: about 10 million tokens including cache reads, over 50,000 per eligible group; the 1,500 target is missed, so do not scale this route as run.
