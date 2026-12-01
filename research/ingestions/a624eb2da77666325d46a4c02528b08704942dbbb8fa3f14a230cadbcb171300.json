@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "422d7e05ae3b3f8ff2be3130e0da97b6a36933ab2d9ada70f8dd69803c571062",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "Two prominent separate human-like groups; provisional boundaries, no inferred relationship.",
+  "evidence_record": "docs/milestone-candidates/lilleborge-vingen.json",
+  "figma_candidate": "32:395",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=32-395",
+  "frame_id": "frame:a624eb2da77666325d46a4c02528b08704942dbbb8fa3f14a230cadbcb171300",
+  "method": "Two provisional human-like groove groups, source-guided native outlines, faint upper marks and ambiguous texture withheld. Boundaries remain provisional.",
+  "minimum_element_iou": 0.9871393672649452,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-lilleborge-134048-left-human-like",
+      "path_sha256": "b1755373ad1985fb97b9374bf7fd2a796fad839e424c7aa9b907e4dd0c67e634"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-lilleborge-134048-right-human-like",
+      "path_sha256": "c1e406acead0a721b33cefd2e34181038a1ce25744e40d0e909e01b687b99465"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf reconstruction agent",
+  "schema_version": 1,
+  "source_id": "shfa_134048",
+  "source_mask_iou": 0.9896412969663798,
+  "source_sha256": "a624eb2da77666325d46a4c02528b08704942dbbb8fa3f14a230cadbcb171300",
+  "submission_id": "da55f7e03cae574fea03cfdf",
+  "view_box": [
+    0,
+    0,
+    769,
+    940
+  ]
+}

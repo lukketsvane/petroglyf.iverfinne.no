@@ -1,0 +1,44 @@
+{
+  "candidate_svg_sha256": "733dcceb220ef381285371c106fbcdc153ce12576958484cd57f64661424bfd7",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "Source numbering and coherent animal-like body/head support one distinct provisional observation (481). No unsupported link to detached parallel strokes. 480 cropped and 483 unresolved contacts; withheld. 482a/b, 484, detached strokes and text/scale excluded; partial source reconstruction.",
+  "evidence_record": "docs/milestone-candidates/brattebakken-9-3a.json",
+  "figma_candidate": "87:4",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=87-4",
+  "frame_id": "frame:53be69312a3057a83a6ca50c9989fc72b0362eb7899221729cdb06d039dfe03c",
+  "method": "Source-labelled observations 480, 481, 483; 481 selected animal-like body/head, preserve open gaps; cropped 480 and ambiguous 483 withheld from strict count; 482a/b, 484, detached strokes and printed labels/scale excluded.",
+  "minimum_element_iou": 1,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-review-53be69312a30-480-outline",
+      "path_sha256": "03c3c1b76ef9f112f4a8e621fd22bbb4344e6fb0ad2f193c4dca396ede9fff60"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-review-53be69312a30-481-animal-like",
+      "path_sha256": "9f077f74bbf77c5143fabb3f7663da142250cd1e338b964cbcea97f750cb62ce"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-review-53be69312a30-483-central-joined",
+      "path_sha256": "f688ea54d5f6012bac49b4b92d69deffca5d2861d6a2d7c10fc40243a4aaf554"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf manual-primary",
+  "schema_version": 1,
+  "source_id": "shfa_134376",
+  "source_mask_iou": 1,
+  "source_sha256": "53be69312a3057a83a6ca50c9989fc72b0362eb7899221729cdb06d039dfe03c",
+  "submission_id": "b4f9800d6a3ddc5cb0d61450",
+  "view_box": [
+    0,
+    0,
+    3182,
+    1780
+  ]
+}

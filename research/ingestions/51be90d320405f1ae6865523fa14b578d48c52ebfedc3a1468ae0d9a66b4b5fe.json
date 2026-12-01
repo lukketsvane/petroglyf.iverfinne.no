@@ -1,0 +1,44 @@
+{
+  "candidate_svg_sha256": "247ae3722479f12d49b9ea949422c7e3a188a5e5bf91f6f94739e5133eaa28c9",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "Two distinct coherent source-depicted complexes, each independently editable, verified against original archival bytes and selected masks. Do not partition the touching strokes or assert motif class, chronology, or cross-source identity. Isolated round mark retained but withheld from strict count. Printed title, direction arrow, scale and project attribution excluded from geometry.",
+  "evidence_record": "docs/milestone-candidates/tossene-8-2.json",
+  "figma_candidate": "75:2",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=75-2",
+  "frame_id": "frame:51be90d320405f1ae6865523fa14b578d48c52ebfedc3a1468ae0d9a66b4b5fe",
+  "method": "Independent primary plate inspection and lossless editable transfer of three separate observations. Printed text, direction and scale excluded. Right contact remains grouped; isolated round observation withheld from strict milestone.",
+  "minimum_element_iou": 1,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110598-left-branch",
+      "path_sha256": "fc6ae37d29943ab1e5811e3066f0689dc956ff916f75b5170eda445463f49067"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110598-right-complex",
+      "path_sha256": "f45b23f2685fe52b50178bd76a4a3597c83cb1d814adf68f20c1cccfa20a944f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110598-round",
+      "path_sha256": "839ec57c5288aa65379033f5c3c7e9054e5c557ab453d23d8982a87d85ec635b"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "manual-primary",
+  "schema_version": 1,
+  "source_id": "shfa_110598",
+  "source_mask_iou": 1,
+  "source_sha256": "51be90d320405f1ae6865523fa14b578d48c52ebfedc3a1468ae0d9a66b4b5fe",
+  "submission_id": "8fe776aac1d04bfe57218c4e",
+  "view_box": [
+    0,
+    0,
+    457,
+    724
+  ]
+}
