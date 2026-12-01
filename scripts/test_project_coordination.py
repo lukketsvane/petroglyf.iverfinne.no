@@ -63,6 +63,20 @@ class CoordinationTests(unittest.TestCase):
                 c.require_release(path,claim["token"])
 
 class InventoryTests(unittest.TestCase):
+    def test_latest_uses_observation_not_file_modification(self):
+        import os
+        import project_inventory as inventory
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            older=root/"milestone-live-older.json"
+            newer=root/"milestone-live-newer.json"
+            for path,stamp in [(older,"2026-01-01T00:00:00Z"),(newer,"2026-01-01T01:00:00Z"),(root/"milestone-live-invalid.json","2026-01-02"),(root/"milestone-live-future.json","2999-01-01T00:00:00Z")]:
+                path.write_text(json.dumps({"checked_at":stamp}),encoding="utf8")
+            os.utime(older,(2000000000,2000000000))
+            with patch.object(inventory,"OUT",root):
+                self.assertEqual(inventory.latest("milestone-live-*.json"),newer)
+
     def test_committed_milestone_records_accept_utf8_bom(self):
         import project_inventory as inventory
         from unittest.mock import patch

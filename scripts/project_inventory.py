@@ -30,7 +30,16 @@ def digest(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 def latest(pattern):
-    return max(OUT.glob(pattern), key=lambda p:p.stat().st_mtime, default=None)
+    current=datetime.now(timezone.utc)
+    observations=[]
+    for p in OUT.glob(pattern):
+        try:
+            checked=datetime.fromisoformat(read(p)["checked_at"])
+            if checked.tzinfo is not None and checked<=current:
+                observations.append((checked,p))
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
+    return max(observations,default=(None,None))[1]
 
 def valid_sha(s):
     return isinstance(s, str) and bool(HEX.fullmatch(s))

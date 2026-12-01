@@ -528,3 +528,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Current milestone checkpoint at 12:58:16.794 UTC: 319 unique registered eligible source/element pairs matched exact live candidate/board vector IDs and source hashes. 279 submission-backed, 40 equivalent stored-export/live-ID matches; 396 raw model proposals before review; 27 public variants / 2,128 editable regions. This was a configuration and identity check, not a new geometry hash audit. No unresolved Figma comments.
 - Reproduced audit crash on the committed Brattebakken UTF-8 BOM manifest and fixed only its JSON decoding path. All 16 coordination tests passed. Shared inventory and milestone snapshot refreshed, queue fresh and dispatch-ready, zero legacy lease conflicts; three pre-existing fleet metadata conflicts remain quarantined. No other source claims changed.
 - Production index and all 54 asset checksums verified against committed main; no geometry changes, new publication or inference expenditure.
+
+
+## 2026-12-01 / Milestone observation ordering guard
+
+- The milestone audit now selects the latest timezone-aware actual observation rather than filesystem modification time; future, malformed and timezone-free timestamps cannot supersede valid evidence. Regression reproduced the old incorrect selection and all 17 coordination tests passed. Live metadata confirmed 58 distinct review boards and no unresolved comments; the Figma editing skill was unavailable, so the configuration-aware checkpoint remains stale and dispatch is correctly withheld. Historical checkpoint: 319 matched eligible IDs, 279 submission-backed; no new geometry or expenditure. The local public manifest audit found no invalid assets (27 compositions, 2,128 groups).
