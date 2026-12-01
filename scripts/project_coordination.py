@@ -128,6 +128,35 @@ def geometry_checkpoint(root, rows):
     }
 
 
+def ingestion_geometry_checkpoint(root, rows):
+    candidates=[]
+    for path in (root/"data/coordination").glob("ingestion-live-figma-*.json"):
+        try:
+            report=read_json(path)
+            checked=datetime.fromisoformat(report["checked_at"])
+            if checked.tzinfo is not None and checked<=datetime.now(timezone.utc) and report.get("file_key")=="dOPvaWA8tmgTXTdrdirHKz" and report.get("page_id")=="3:2":
+                required={"source_sha256","source_id","figma_candidate","figma_board","recorded_export_sha256","live_export_sha256","submission_id","eligible_ids","matches_evidence_and_stored_submission"}
+                if report["records"] and all(required <= r.keys() for r in report["records"]):
+                    candidates.append((checked,path,report))
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
+    if not candidates:
+        return {"status":"no_ingestion_geometry_checkpoint"}
+    _,path,report=max(candidates,key=lambda item:(item[0],item[1]))
+    current={(r["source_sha256"],r["candidate_id"],r["board_id"],r["recorded_export_sha256"]):r for r in rows}
+    accepted=set()
+    for r in report["records"]:
+        key=(r["source_sha256"],r["figma_candidate"],r["figma_board"],r["recorded_export_sha256"])
+        match=current.get(key)
+        if (match and r["matches_evidence_and_stored_submission"] is True and r["live_export_sha256"]==key[3]
+                and match.get("submission_id") and r["submission_id"]==match["submission_id"]
+                and r["source_id"]==match["source_id"] and r["eligible_ids"]==len(match["recorded_eligible_ids"])):
+            accepted.update((key[0],ident) for ident in set(match["counted_ids"]) & set(match["recorded_eligible_ids"]))
+    return {"status":"dated_ingestion_geometry_checkpoint","checked_at":report["checked_at"],
+            "evidence":path.relative_to(root).as_posix(),"verified_pairs":len(accepted),
+            "note":"Previously observed exact live export hashes reconciled with current eligible submission evidence. Overlaps other geometry checkpoints; never add their totals."}
+
+
 def audit(root):
     inventory = read_json(root / "data/figma-review/shared-live-inventory.json")
     boards = inventory["boards"]
@@ -216,6 +245,7 @@ def audit(root):
     result["source_identity_conflicts"]=combined["identity_conflicts"]
     result["milestone_evidence"]=rows
     result["milestone"]["live_geometry_checkpoint"] = geometry_checkpoint(root, rows)
+    result["milestone"]["ingestion_geometry_checkpoint"] = ingestion_geometry_checkpoint(root, rows)
     result["figma_inventory"]=combined["figma_snapshot"]
     return result
 

@@ -134,3 +134,6 @@ Figma Plugin API access restored. Load the Figma skill and open a session before
 
 
 Select the milestone live-ID checkpoint by its recorded timezone-aware checked_at observation, not file modification time. Ignore malformed, timezone-free and future observations; metadata-only reads must not renew the configuration-aware queue.
+
+
+The audit reports dated ingestion export verification separately from earlier live geometry checkpoints. Match exact source hash, source ID, board, candidate, submission, export SHA-256 and eligible evidence before counting; paths-only checks are not eligibility evidence. These sets overlap and must not be summed. Metadata-only reads cannot reopen the shared dispatch queue.

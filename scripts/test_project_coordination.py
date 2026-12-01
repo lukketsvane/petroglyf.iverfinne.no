@@ -21,6 +21,24 @@ class CoordinationTests(unittest.TestCase):
             self.assertEqual(result["submission_backed_pairs"],1)
             self.assertEqual(c.geometry_checkpoint(root,[dict(current,recorded_export_sha256="c"*64)])["verified_pairs"],0)
 
+    def test_ingestion_geometry_evidence_is_dated_and_not_added_twice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/"data/coordination/ingestion-live-figma-test.json"
+            path.parent.mkdir(parents=True)
+            proof={"source_sha256":"a"*64,"source_id":"s","figma_candidate":"1:2","figma_board":"1:1","submission_id":"sub","recorded_export_sha256":"b"*64,"live_export_sha256":"b"*64,"matches_evidence_and_stored_submission":True,"eligible_ids":2}
+            row={"source_sha256":"a"*64,"source_id":"s","candidate_id":"1:2","board_id":"1:1","submission_id":"sub","recorded_export_sha256":"b"*64,"recorded_eligible_ids":["one","two"],"counted_ids":["one"]}
+            report={"checked_at":"2026-01-01T12:00:00+00:00","file_key":"dOPvaWA8tmgTXTdrdirHKz","page_id":"3:2","records":[proof,proof]}
+            path.write_text(json.dumps(report),encoding="utf8")
+            path.with_name("ingestion-live-figma-paths-only.json").write_text(json.dumps(dict(report,checked_at="2026-01-02T12:00:00+00:00",records=[{"source_id":"s","paths":2,"matches_stored_submission":True}])),encoding="utf8")
+            result=c.ingestion_geometry_checkpoint(root,[row])
+            self.assertEqual(result["verified_pairs"],1)
+            self.assertEqual(result["checked_at"],report["checked_at"])
+            self.assertEqual(c.ingestion_geometry_checkpoint(root,[dict(row,submission_id="other")])["verified_pairs"],0)
+            self.assertEqual(c.ingestion_geometry_checkpoint(root,[dict(row,recorded_export_sha256="c"*64)])["verified_pairs"],0)
+            path.write_text(json.dumps(dict(report,checked_at="2999-01-01T00:00:00+00:00")),encoding="utf8")
+            self.assertEqual(c.ingestion_geometry_checkpoint(root,[row])["status"],"no_ingestion_geometry_checkpoint")
+
     def test_parallel_alias_claims(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"claims.sqlite3"
