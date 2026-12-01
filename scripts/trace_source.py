@@ -104,7 +104,8 @@ def exact_path(mask, dx, dy):
         corners = [p for k, p in enumerate(loop) if (loop[k - 1][0] == p[0]) != (p[0] == loop[(k + 1) % len(loop)][0])]
         x, y = corners[0]
         text = [f"M{x + dx} {y + dy}"]
-        for nx, ny in corners[1:]:
+        # Figma writes the closing segment explicitly; doing the same keeps this file identical to its export.
+        for nx, ny in corners[1:] + corners[:1]:
             text.append(f"H{nx + dx}" if ny == y else f"V{ny + dy}")
             x, y = nx, ny
         parts.append("".join(text) + "Z")
