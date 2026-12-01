@@ -1,0 +1,42 @@
+{
+  "source_sha256": "6d8bf47b07c33153624bd229d057e343ec7751384ca2fcf49085e7aa76134646",
+  "source_id": "shfa_108976",
+  "status": "candidate_pending_review",
+  "roi": [
+    [
+      257,
+      195,
+      335,
+      269
+    ],
+    [
+      393,
+      71,
+      445,
+      121
+    ],
+    [
+      414,
+      134,
+      600,
+      258
+    ],
+    [
+      68,
+      451,
+      298,
+      633
+    ]
+  ],
+  "threshold": 105,
+  "minimum_component_pixels": 4,
+  "coverage": "selected dark regions only; not a complete archaeological interpretation",
+  "source_url": "https://shfa.dh.gu.se/image/108976",
+  "rights_holder": "Tanums Hällristningsmuseum / Tanums Hällristningsmuseum Underslös (via SHFA / University of Gothenburg)",
+  "licence": "CC BY 4.0",
+  "candidate_sha256": "2fff6c54f86a75e002e20e5914131b2d8572ae0c7169a1a1b16aa1b48d2a30a5",
+  "figma_node": "5:2",
+  "path_count": 46,
+  "extraction_method": "grayscale threshold within manually selected source windows, 8-connected component area filter, OpenCV RETR_CCOMP / CHAIN_APPROX_SIMPLE; holes retained with evenodd fill",
+  "review_note": "Source checked against archived plate. Selected dark-mark regions are proposed geometry, not authenticated individual motifs. Faint marks and region grouping still need review."
+}
