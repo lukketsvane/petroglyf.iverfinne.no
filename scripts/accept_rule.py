@@ -165,8 +165,10 @@ def matrix(features, got, models):
             row += [float(kind == name) for name in (*MOTIFS, "other")]
             words.append(kind)
         figures = sum(str(answers[s].get("verdict")) == "figure" for s in slots)
-        row += [float(figures == n) for n in range(5)]
-        row += [float(words[0] == words[1] and words[0] not in ("none", "other")), float(words[2] == words[3] and words[2] not in ("none", "other"))]
+        row += [float(figures == n) for n in range(len(slots) + 1)]
+        for q in range(len(QUESTIONS)):
+            said = words[q * len(models):(q + 1) * len(models)]
+            row += [float(len(models) > 1 and len(set(said)) == 1 and said[0] not in ("none", "other"))]
         row += [float(np.mean(share[v["folder"]]))]
         row += [v["shape"][name] for name in sorted(v["shape"])]
         keys.append(k)
