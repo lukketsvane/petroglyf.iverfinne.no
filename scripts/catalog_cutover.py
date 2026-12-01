@@ -1,9 +1,10 @@
 """Bring a verified catalogue and the commit that needs it into the shared checkout together.
 
-The catalogue file and the working tree are shared by every agent, so they must change as one step.
-Run from the integration worktree whose HEAD holds the commits to integrate:
+The catalogue file and the working tree are shared, so they must change as one step.
+Run from the shared checkout on main once the commits to integrate are committed there
+(an integration worktree whose HEAD holds them works as well):
 
-    python scripts/catalog_cutover.py stage     build and verify data/catalog-staging/ with this worktree's code
+    python scripts/catalog_cutover.py stage     build and verify data/catalog-staging/ with this checkout's code
     python scripts/catalog_cutover.py swap      swap the catalogue, fast-forward main, check; add --push to publish
 
 While data/catalog.cutover.lock exists a "stale" or "schema changed" message means wait, not rebuild.
@@ -84,10 +85,13 @@ def replace_with_retry(source, target, seconds=600, pause=0.25):
 def preconditions(root, commit):
     p = paths(root)
     git(root, "fetch", "--quiet", "origin")
-    main = git(root, "rev-parse", "main")
-    require(git(root, "rev-parse", "--abbrev-ref", "HEAD") == "main" and main == git(root, "rev-parse", "origin/main"), "shared checkout must be on main and level with origin/main")
-    require(subprocess.call(["git", "-C", str(root), "merge-base", "--is-ancestor", main, commit]) == 0, "the commit does not continue from main; rebase the integration worktree")
-    changed = git(root, "diff", "--name-only", main, commit).splitlines()
+    main, origin = git(root, "rev-parse", "main"), git(root, "rev-parse", "origin/main")
+    ancestor = lambda older, newer: subprocess.call(["git", "-C", str(root), "merge-base", "--is-ancestor", older, newer]) == 0
+    # From the shared checkout, main already holds the commits and may be ahead of origin; from a worktree it must be level.
+    require(git(root, "rev-parse", "--abbrev-ref", "HEAD") == "main" and (main == origin or (root == WORKTREE and ancestor(origin, main))),
+            "shared checkout must be on main and level with origin/main, or ahead of it when run from that checkout")
+    require(ancestor(main, commit), "the commit does not continue from main; rebase the integration worktree")
+    changed = git(root, "diff", "--name-only", origin, commit).splitlines()
     require(not [c for c in changed if c.split("/")[0] in WEB_PATHS], "the commit touches website inputs")
     require(git(root, "status", "--porcelain", "--", *changed) == "", "the shared checkout has local changes in files this commit updates")
     sources = {"source:" + Path(c).stem for c in changed if c.startswith("research/ingestions/")}
@@ -138,7 +142,6 @@ def main():
     parser.add_argument("--push", action="store_true")
     args = parser.parse_args()
     root = shared_root()
-    require(root != WORKTREE, "run this from the integration worktree, not from the shared checkout")
     print(json.dumps(stage(root) if args.action == "stage" else swap(root, args.push), indent=2))
 
 
