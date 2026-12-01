@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Leitet 8:6e; five verified editable observations, all withheld from strict milestone.",
+  "records": [
+    {
+      "source_id": "shfa_134458",
+      "source_sha256": "0d0b72bbf7b237d13fb99307cf142282a884891b37bb3eb79d6c04404a887a64",
+      "source_url": "https://shfa.dh.gu.se/image/134458",
+      "figma_board": "94:8",
+      "figma_candidate": "94:2",
+      "figma_export_sha256": "d4c070a1c533b40fd676ff76eb6068d99527423ade010d3298c7f170c8b0fe95",
+      "submission_id": "0ddedc89a7b6c54eadafd0eb",
+      "eligible_ids": [],
+      "excluded_from_count": [
+        "new-review-0d0b72bbf7b2-lower-left-loop",
+        "new-review-0d0b72bbf7b2-lower-small-outline",
+        "new-review-0d0b72bbf7b2-lower-angular-outline",
+        "new-review-0d0b72bbf7b2-lower-right-curve",
+        "new-review-0d0b72bbf7b2-far-right-outline-complex"
+      ],
+      "source_mask_iou": 1,
+      "minimum_element_iou": 1,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/astra-fleet/jobs/0d0b72bbf7b237d13fb99307cf142282a884891b37bb3eb79d6c04404a887a64/source-review-v2/scene.json",
+      "eligibility_reason": "Five separated provisional lower-panel observations; open and nested outlines, motif identities and contacts unresolved. Upper intersecting outlines, fissures, labels and scale withheld; partial source review only.",
+      "source_rights": "Archive: Egil Bakka / University of Bergen via SHFA, recorded CC BY 4.0; separate source provenance, no implied contribution licence.",
+      "native_dimensions": [
+        5807,
+        2259
+      ]
+    }
+  ]
+}
