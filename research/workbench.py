@@ -100,7 +100,7 @@ def export_workbench(db, atlas, index):
                 path, rule, *matrix = db.execute("SELECT geometry_d,fill_rule,a,b,c,d,e,f FROM element_geometry WHERE element_id=? AND frame_id=?",(r[17],frame)).fetchone()
                 box = path_thumb(path)[2]
                 extents.append([box[0]+matrix[4],box[1]+matrix[5],box[0]+box[2]+matrix[4],box[1]+box[3]+matrix[5]])
-                elements.append({"id":r[17],"index":i,"family":0,"motif_class":"unclassified_motif","path":path,"view_box":None,"bounds":box,
+                elements.append({"id":r[17],"index":i,"family":r[6],"motif_class":"unclassified_motif","path":path,"view_box":None,"bounds":box,
                     "fill_rule":rule,"matrix":matrix,"svg_sha256":hashlib.sha256(path.encode("utf8")).hexdigest(),"qa_status":"not_dual_traced",
                     "trace_iou":None,"review_status":"candidate","review_reason":None,"date_from":r[13],"date_to":r[14],"geo_level":"site_context","geo_precision_m":r[16]})
                 continue

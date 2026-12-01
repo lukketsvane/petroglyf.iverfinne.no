@@ -336,6 +336,8 @@ def export_candidates(db,atlas):
         lat,lon,period,country,site,region,archive,start,end,media,precision,url=r
         return [lat,lon,code("periods",period or "unknown"),code("countries",country),site,code("regions",region),0,unclassified,code("archives",archive),code("licences",""),code("rights_holders",""),code("url_prefixes",""),url or "",start,end,code("media_types",media),precision,None,0,0]
     unplaced=set()
+    # Families assigned from contact sheets (atlas/candidate-motifs.json), flagged like the atlas's own visual classifications.
+    motifs=json.loads((atlas/"candidate-motifs.json").read_text(encoding="utf8")) if (atlas/"candidate-motifs.json").exists() else {}
     for eid,sid,start,end,native,rule,a,b,c,d,e,f,scene in eligible_candidates(db):
         require((a,b,c,d)==(1,0,0,1) and rule in ("evenodd","nonzero"),"Unsupported candidate transform")
         context=next((by_id[i] for i in first.get(sid,()) if i in by_id),None) or catalogue_context(sid)
@@ -345,6 +347,8 @@ def export_candidates(db,atlas):
         thumb,_,extent=path_thumb(native)
         row=list(context)
         row[6],row[7],row[17],row[18],row[19]=0,unclassified,eid,0,0
+        if eid in motifs:
+            row[6],row[18],row[19]=F["families"].index(motifs[eid]),F["motif_sources"].index("ai_visual_contact_sheet"),2
         row[13]=context[13] if start is None else start
         row[14]=context[14] if end is None else end
         rows.append(row);thumbs.append(thumb);metrics.append(candidate_metrics(thumb,extent))
