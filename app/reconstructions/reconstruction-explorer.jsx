@@ -82,7 +82,6 @@ export default function ReconstructionExplorer({manifest}) {
   useEffect(()=>{setZoom(1);},[viewBox,reliefBox,variantId]);
   const inner=current?current.defs+'<g'+attrs(current.group_attributes)+'>'+(element?element.svg:current.elements.map(e=>e.svg).join(''))+'</g>':'';
   return <main className="scene-shell review-shell">
-    <header className="scene-header"><nav aria-label="Atlas views"><a href="/">map</a><a href="/view/">forms</a><a href="/scenes/">scenes</a><span aria-current="page">reconstructions</span></nav><a href={manifest.workspace} target="_blank" rel="noreferrer">Figma ↗</a></header>
     <div className="scene-layout">
       <aside className="scene-list">
         <label htmlFor="reconstruction-search">Reconstruction workspace</label>

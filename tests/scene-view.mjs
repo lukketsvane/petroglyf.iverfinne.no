@@ -1,0 +1,71 @@
+import {spawn} from 'node:child_process';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),debug=18772;
+const profile=mkdtempSync(join(tmpdir(),'petroglyf-scene-'));
+const atlasUrl=process.env.ATLAS_URL||'http://127.0.0.1:3000/';
+const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port='+debug,'--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+let ws;try{
+let pages;for(let i=0;i<60;i++){try{pages=await(await fetch('http://127.0.0.1:'+debug+'/json/list')).json();if(pages.length)break}catch{}await sleep(200)}
+assert(pages?.length,'Chrome unavailable');ws=new WebSocket(pages[0].webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+let seq=0;const pending=new Map(),errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}}else if(m.method==='Runtime.exceptionThrown'){errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))}};
+const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expression=>{const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.exception?.description||x.exceptionDetails.text);return x.result.value};
+const until=async (expr,n=100)=>{for(let i=0;i<n;i++){if(await ev(expr))return;await sleep(200)}throw Error('timeout '+expr+' errors='+JSON.stringify(errors))};
+await send('Runtime.enable');await send('Page.enable');
+
+const touch=(type,points)=>send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([x,y,id])=>({x,y,id,radiusX:4,radiusY:4}))});
+await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+const figures=await(await fetch(new URL('figures.json',atlasUrl))).json();
+const sceneIndex=await(await fetch(new URL('scenes.json',atlasUrl))).json();
+const targetScene=sceneIndex.scenes.find(s=>s.members.length>8);
+assert(targetScene,'No multi-element composition');
+const targetId=figures.rows[targetScene.members[0][0]][17];
+await send('Emulation.setDeviceMetricsOverride',{width:1200,height:800,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url:new URL('scenes/?figure='+encodeURIComponent(targetId),atlasUrl).href});
+await until("!!document.querySelector('#source-composition path')",150);
+const native=await(await fetch(new URL(targetScene.geometry_url,atlasUrl))).json();
+const actual=await ev("Array.from(document.querySelectorAll('#source-composition path')).map(p=>[p.dataset.element,p.getAttribute('transform'),p.getAttribute('d'),p.getAttribute('fill-rule')])");
+assert.deepEqual(actual,native.elements.map(e=>[e.id,'matrix('+e.matrix.join(' ')+')',e.path,e.fill_rule]));
+assert.equal(await ev("performance.getEntriesByType('resource').filter(e=>/thumbs-\\d+\\.json/.test(e.name)).length"),0,'scene fetched the whole thumbnail corpus');
+const fitted=await ev("document.querySelector('#source-composition').getAttribute('viewBox')");
+await ev("document.querySelector('[aria-label=\"Zoom in\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')!=="+JSON.stringify(fitted));
+await ev("document.querySelector('[aria-label=\"Show source frame\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')==="+JSON.stringify(native.frame.join(' ')));
+await ev("document.querySelector('[aria-label=\"Fit traced geometry\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')==="+JSON.stringify(fitted));
+assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),targetScene.members.length-1);
+await ev("document.querySelector('.scene-footer button').click()");
+assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),0);
+await ev("(()=>{const original=URL.createObjectURL;URL.createObjectURL=b=>{window.__exportedSvg=b;return original.call(URL,b)};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.download)click.call(this)}})()");
+await ev("document.querySelector('.svg-export').click()");
+const exported=await ev("window.__exportedSvg.text()");
+assert(exported.includes('partial_or_unknown')&&exported.includes(native.source_sha256),'missing export provenance');
+assert.equal(await ev("window.__exportedSvg.text().then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml');const p=[...d.querySelectorAll('path')],q=[...document.querySelectorAll('#source-composition path')];return p.length===q.length&&p.every((a,i)=>a.getAttribute('d')===q[i].getAttribute('d')&&a.getAttribute('transform')===q[i].getAttribute('transform'))})"),true,'SVG export changed native geometry');
+
+if(process.env.SCENE_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.SCENE_SCREENSHOT,Buffer.from(shot.data,'base64'))}
+await ev("Array.from(document.querySelectorAll('.scene-mode button')).find(b=>b.textContent==='elements').click()");
+await until("!!document.querySelector('.scene-element-grid button')");
+assert.equal(await ev("document.querySelectorAll('.scene-element-grid button').length"),targetScene.members.length);
+await ev("document.querySelector('.scene-element-grid button').click()");
+await until("document.querySelector('.scene-element-grid button').getAttribute('aria-pressed')==='true'");
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await sleep(200);
+assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'scene explorer horizontal overflow');
+await ev("Array.from(document.querySelectorAll('.scene-mode button')).find(b=>b.textContent==='composition').click()");
+await until("!!document.querySelector('#source-composition')");
+const rectScene=await ev("(()=>{const r=document.querySelector('#source-composition').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}})()");
+assert(rectScene.w>50&&rectScene.h>50,'composition has no usable mobile viewport');
+const beforePinch=await ev("document.querySelector('#source-composition').getAttribute('viewBox')");
+await touch('touchStart',[[rectScene.x-25,rectScene.y,1],[rectScene.x+25,rectScene.y,2]]);
+await touch('touchMove',[[rectScene.x-50,rectScene.y,1],[rectScene.x+50,rectScene.y,2]]);
+await touch('touchEnd',[]);await sleep(200);
+assert.notEqual(await ev("document.querySelector('#source-composition').getAttribute('viewBox')"),beforePinch,'scene pinch did not zoom');
+assert.equal(await ev("document.body.classList.contains('forms')"),false);
+console.log('PASS: native archive paths and transforms, lazy loading, SVG export, fit, zoom, pinch and mobile layout');
+assert.equal(errors.length,0,JSON.stringify(errors));
+}catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}
