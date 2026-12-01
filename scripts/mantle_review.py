@@ -3,6 +3,12 @@
     python mantle_review.py records <job dir> <model id> [workers]
     python mantle_review.py plates <out dir> <model id> <workers> <plate folder | @file with folders>...
     python mantle_review.py apply <out dir> <plate folder | @file with folders>...
+    python mantle_review.py kind <out dir> <model id> <workers> <plate folder | @file with folders>...
+
+MANTLE_VARIANT (default none) is a comma-separated list: sharp adds drawing conventions to the question, context
+(plates only) adds the whole plate downscaled with the crop's place marked. MANTLE_FLEX=1 asks for the flex service
+tier. MANTLE_ONLY=<json list of path ids> restricts `plates` to those paths. `kind` asks once per plate what kind of
+drawing it is and writes <out dir>/kinds.<model>.json.
 
 records: <job dir> holds records.jsonl and index.json from `bedrock_batch.py prepare`.
 plates: crops are rendered on the fly, plate by plate, for the components that pass the eligibility rule (spec.json
@@ -37,9 +43,33 @@ CREDENTIALS = boto3.Session(region_name=REGION).get_credentials()
 URL = f"https://bedrock-mantle.{REGION}.api.aws/v1/chat/completions"
 
 
-def ask(model, jpeg):
-    body = json.dumps({"model": model, "max_tokens": 200, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": PROMPT}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + jpeg}}]}]}).encode()
+SHARP = (
+    "\nHow these plates are drawn: carved figures are solid black shapes or thick strokes. Thin wiggly or branching lines, and thin "
+    "closed outlines of irregular patches, are cracks or flaking of the rock: answer natural. Where figures are drawn in outline or "
+    "double lines, a single stroke or a segment of an outline is partial. Printed captions, numbers, letters, scale bars, north "
+    "arrows, frames and dashed boundary lines are annotation. A solid figure that a crack line merely touches is still carving."
+)
+CONTEXT = ("\nThe second image is the whole plate, downscaled; the magenta rectangle marks where the crop comes from. "
+           "Use it to see how figures, cracks and captions are drawn on this plate.")
+KIND = (
+    "This is a whole archaeological documentation plate of prehistoric rock carvings, downscaled. How is it drawn?\n"
+    'Answer with one JSON object and nothing else: {"kind": "solid" | "outline" | "cracks" | "mixed", "note": "..."}\n'
+    "solid = carved figures are filled black shapes or thick strokes. outline = carved figures are drawn as thin or double "
+    "contour lines. cracks = most of the ink is thin crack, fissure or flake outlines, with few carved figures. "
+    "mixed = solid figures together with a large amount of crack or outline drawing."
+)
+VARIANT = [name for name in os.environ.get("MANTLE_VARIANT", "").split(",") if name]
+
+
+def ask(model, jpeg, prompt=None):
+    images = [jpeg] if isinstance(jpeg, str) else list(jpeg)
+    if prompt is None:
+        prompt = PROMPT + (SHARP if "sharp" in VARIANT else "") + (CONTEXT if len(images) > 1 else "")
+    asked = {"model": model, "max_tokens": 200, "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}] + [
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image}} for image in images]}]}
+    if os.environ.get("MANTLE_FLEX"):
+        asked["service_tier"] = "flex"
+    body = json.dumps(asked).encode()
     last = ""
     for attempt in range(4):
         request = AWSRequest(method="POST", url=URL, data=body, headers={"Content-Type": "application/json"})
@@ -72,6 +102,22 @@ def records(job):
             yield entry["source_id"], entry["path_id"], row["modelInput"]["messages"][0]["content"][0]["source"]["data"]
 
 
+def encode(picture):
+    buffer = io.BytesIO()
+    picture.save(buffer, "JPEG", quality=85)
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+def overview(image, box=None):
+    from PIL import Image, ImageDraw
+    scale = min(1.0, 896 / max(image.size))
+    small = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))), Image.LANCZOS)
+    if box:
+        x0, y0, x1, y1 = (round(value * scale) for value in box)
+        ImageDraw.Draw(small).rectangle((x0 - 4, y0 - 4, x1 + 4, y1 + 4), outline=TARGET, width=4)
+    return encode(small)
+
+
 def crops(folder):
     import numpy as np
     from PIL import Image
@@ -91,7 +137,11 @@ def crops(folder):
     for number, element in enumerate(scene["elements"], 1):
         owner[element["components"]] = number
     elements = owner[labels]
+    only = os.environ.get("MANTLE_ONLY")
+    only = set(json.loads(Path(only).read_text(encoding="utf8"))) if only else None
     for number, (element, found) in enumerate(zip(scene["elements"], ndimage.find_objects(elements, len(scene["elements"]))), 1):
+        if only is not None and element["path_id"] not in only:
+            continue
         if found is None or not wanted & set(element["components"]):
             continue
         (y0, y1), (x0, x1) = ((s.start, s.stop) for s in found)
@@ -108,9 +158,10 @@ def crops(folder):
         sheet = Image.new("RGB", (2 * size[0] + 12, size[1]), BAND)
         sheet.paste(Image.fromarray(crop).resize(size, resample), (0, 0))
         sheet.paste(Image.fromarray(marked.astype("uint8")).resize(size, resample), (size[0] + 12, 0))
-        buffer = io.BytesIO()
-        sheet.save(buffer, "JPEG", quality=85)
-        yield scene["source_id"], element["path_id"], base64.b64encode(buffer.getvalue()).decode()
+        data = encode(sheet)
+        if "context" in VARIANT:
+            data = (data, overview(image, (window[1].start, window[0].start, window[1].stop, window[0].stop)))
+        yield scene["source_id"], element["path_id"], data
 
 
 def plate(folder):
@@ -139,6 +190,23 @@ def run(directory, model, workers, groups):
                 verdicts[str(answer.get("verdict"))] = verdicts.get(str(answer.get("verdict")), 0) + 1
             out.flush()
     print(json.dumps({"model": model, **totals, "verdicts": verdicts}))
+
+
+def kinds(directory, model, workers, plates):
+    import trace_source
+    root = trace_source.shared_root()
+
+    def one(folder):
+        source_id = json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))["source_id"]
+        answer, prompt, completion = ask(model, overview(trace_source.source_record(source_id, root)[1]), KIND)
+        return folder.name, {"source_id": source_id, "answer": answer, "prompt_tokens": prompt, "completion_tokens": completion}
+
+    directory.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(workers) as executor:
+        out = dict(executor.map(one, plates))
+    (directory / f"kinds.{re.sub(r'[^A-Za-z0-9.]+', '-', model)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+    print(json.dumps({"model": model, "plates": len(out), "prompt_tokens": sum(r["prompt_tokens"] for r in out.values()),
+                      "completion_tokens": sum(r["completion_tokens"] for r in out.values())}))
 
 
 def apply(directory, folders):
@@ -174,6 +242,8 @@ if __name__ == "__main__":
         run(directory, sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 8, [list(records(directory))])
     elif mode == "plates":
         run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder) for folder in folders(sys.argv[5:])))
+    elif mode == "kind":
+        kinds(directory, sys.argv[3], int(sys.argv[4]), folders(sys.argv[5:]))
     elif mode == "apply":
         apply(directory, folders(sys.argv[3:]))
     else:
