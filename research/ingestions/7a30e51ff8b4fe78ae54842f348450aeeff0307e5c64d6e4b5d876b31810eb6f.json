@@ -1,0 +1,92 @@
+{
+  "candidate_svg_sha256": "48be713ba046afe18e0c7d4c20cbc62a63ab6f180f10948c30234ee912d7b085",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_110663.json",
+  "figma_candidate": "138:305",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=138-305",
+  "frame_id": "frame:7a30e51ff8b4fe78ae54842f348450aeeff0307e5c64d6e4b5d876b31810eb6f",
+  "method": "Valla Östergård Tossene / Tossene 19:6: new candidate traced from the original plate with scripts/trace_source.py. Each of the 11 paths is the exact outline of the ink components that the tracing spec assigns to one figure (50 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 138:305 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c11",
+      "path_sha256": "7b396b0363225bf2ea046acd506f2fdccd869c6270fa63aca2e026b4bd72779b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c12",
+      "path_sha256": "125a4a26b001a97b9346aaa35827b5fb5ef0263d97e4f6fbb0b15dcc36c0c04e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c13",
+      "path_sha256": "08a564d0957401c703a60fc299f60b717c84928b53a32f9aabf34e555793d222"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c16",
+      "path_sha256": "4e039f563407b1bd3d4900eb5e6806570254c199d205a01a1d299954b1d5bdc1"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c17",
+      "path_sha256": "a93ae0628cc49702d61a32bdf2b2209f078fe5a1299b3f04eba885a057ce0fad"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c18",
+      "path_sha256": "5ceb06360f77cb32555c4c10923018e8f1a774c5e127182e5cd1de4fe817ce3d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c19",
+      "path_sha256": "415b751d9f0e03656853cd1885f8a79acfb4c0350452c270dfc6734a00c8f451"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-c21",
+      "path_sha256": "9e23c8a2c839636e255f83446469c5e648ef48cbe1d472a5058c81c46de9c2e3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-dot-14",
+      "path_sha256": "00da4f3cf905811a3f593b73f4848b8ef6dde2de616d397a018b6c8bb7051070"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-dot-15",
+      "path_sha256": "2ab72372d507aeb5448cef70cf24ac63fe72f87045cb4908c486fb3a03112448"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-110663-dot-20",
+      "path_sha256": "669d2882d1519f3a34025b50b8db6c3576b3a31d932be1745bf3822c5f1dc29b"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_110663",
+  "source_mask_iou": 1.0,
+  "source_sha256": "7a30e51ff8b4fe78ae54842f348450aeeff0307e5c64d6e4b5d876b31810eb6f",
+  "submission_id": "d51ba9c62f02454ef605eb7e",
+  "view_box": [
+    0,
+    0,
+    1354,
+    1144
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "candidate_svg_sha256": "7e8a9d76ba4576dc563b4d0efecfbaee0411c35d9d5e93992b3256248c2fc01e",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_127508.json",
+  "figma_candidate": "138:319",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=138-319",
+  "frame_id": "frame:cbc29b8972bef9d8da18e2c973a69c26011a25c3cc4dc304b1d4a1199f5312bd",
+  "method": "Ellene Tossene / Tossene 114:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 22 paths is the exact outline of the ink components that the tracing spec assigns to one figure (57 components excluded as printed annotation, 1 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 138:319 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c15",
+      "path_sha256": "6e66375187a7c2f6137da13b130f08f6ad4480eaec93273202d8b8ce1876e250"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c16",
+      "path_sha256": "180342294a694899dfb0a7539f2d8e39e088d58bf2bf57344ac9762b662a7dfd"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c17",
+      "path_sha256": "e48191ffa4a8b79049982541b4efe35761ee01e743e946c8aab142bb95fb8b91"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c19",
+      "path_sha256": "e7259ad787abee5bf419e56f41ea8b6198f534150b8e4fb1e7f198646d6841d4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c20",
+      "path_sha256": "b0cc78a995b41a0821ba7746d5f20cb640db4ec737818b4891790dddf3c1153a"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c22",
+      "path_sha256": "3bc366de0ff806f5347d537d22378bcf34f0b8ef21725f674dc6e0ef1fa0c344"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c23",
+      "path_sha256": "b353a0ee79068dee3f6974f10947366e5a2d7e6d16e5218515fb2c1908c6f2e2"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c24",
+      "path_sha256": "5839546770446dd94ac2f7672b2a7a0e7223788793600c98aec4b6d5f6ad11f7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c25",
+      "path_sha256": "981d7a35dc7a6d50d526ed589cc012a6ee2a4b2937d164e2392a01a469d43ecd"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c26",
+      "path_sha256": "08286b0f606901b7ee37d0dc3b647c379e59d534e113256c0769d1fe86e92c0d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c27",
+      "path_sha256": "6ff7d3ad743c02f436511c591604f426f7815c71aa28f5a0bebb6cd5d2f18330"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c28",
+      "path_sha256": "cdb3bb9249e08a35eddf6048ae882300a32dbb90406c1167bea1f98cfa55c88c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c29",
+      "path_sha256": "c11265a7852fc029957f9e39c5bacb6fda5d174d55f8a8118052ccc2c12220e7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c30",
+      "path_sha256": "acd983c879fa6babb682a85d55e434989b742ac94d383338a0b6e4e2e9f9e7b8"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c32",
+      "path_sha256": "2d32b85afa49a47b06cc89b5f7fc406af96560708f8392af301aa415deec09bc"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-c33",
+      "path_sha256": "5b89c8ccb8f7b09421f96162bedb4e3bf1f1939ca11fde50e39c5e3ac6cc08f7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-14",
+      "path_sha256": "5484f0b2fbb97512734ef684696686a2111c980067aceb3380a99b3f8d5307fc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-21",
+      "path_sha256": "73ec4674bf29be798a80ea31d86135892123990e96ef74bd9d8b7477669dd909"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-31",
+      "path_sha256": "cc4ee5abe83fde82c666f09d24fb9d2f1e27e11966babd16aee25f07f7bead5a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-37",
+      "path_sha256": "cc292c6909a540768b123d83161ad161b821625ab208a69e1f70999638eb40d9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-38",
+      "path_sha256": "e89419e6961434240f3873ee2873e45800fd9f0228462c96fa8e9b88509fcb1e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127508-dot-40",
+      "path_sha256": "0520a110824b734d4fb27af32e0c9e9f4e1b6e299b1394252a5aa4d0f4e73566"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_127508",
+  "source_mask_iou": 1.0,
+  "source_sha256": "cbc29b8972bef9d8da18e2c973a69c26011a25c3cc4dc304b1d4a1199f5312bd",
+  "submission_id": "904a37eba7047ab388fcff81",
+  "view_box": [
+    0,
+    0,
+    3236,
+    2207
+  ]
+}

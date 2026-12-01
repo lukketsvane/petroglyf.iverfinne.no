@@ -1,0 +1,32 @@
+{
+  "candidate_svg_sha256": "dd427cc1a664222328819008adda29b3cc5a7a4747aca5143166503778898059",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_127540.json",
+  "figma_candidate": "138:405",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=138-405",
+  "frame_id": "frame:eb77bdf747ffa5a21b35afebdcf18a777131ef66eee2423ac93bc83aae0f51c0",
+  "method": "Prästgärde Tossene / Tossene 374:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 1 paths is the exact outline of the ink components that the tracing spec assigns to one figure (52 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 138:405 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-127540-c12",
+      "path_sha256": "e0b9f9cb090540a717cfda938e6ae7fb5d0009905f16e1d3d35d1df8d92d9caa"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_127540",
+  "source_mask_iou": 1.0,
+  "source_sha256": "eb77bdf747ffa5a21b35afebdcf18a777131ef66eee2423ac93bc83aae0f51c0",
+  "submission_id": "690672024088fd82b32ab771",
+  "view_box": [
+    0,
+    0,
+    598,
+    532
+  ]
+}
