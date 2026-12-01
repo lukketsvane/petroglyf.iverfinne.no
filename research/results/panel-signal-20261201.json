@@ -1,0 +1,293 @@
+{
+  "catalogue_provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "cohort": "Swedish Bohuslan/Tanum, SHFA black-and-white tracings, assigned 1300-1100 BCE, manifest/title panel IDs, no atlas decisions.",
+  "geographic_method": "Exploratory distance-decay test: merge coordinates rounded to 4 decimal places, median of source medians at each registered location. Compare same-class shape distances for 0.5-3 km versus 10-30 km, requiring at least three neighbors in each band and weighting focal locations equally. Permute location feature vectors within record-count bins (3-4,5-8,9-16,17+) while preserving spatial graph. Coordinates are reported site centroids, not individual carving locations. Distinct sites can still share recording practices or date confounds.",
+  "hypothesis": "Same-class silhouettes from different source files assigned to the same reported panel have more similar geometry than files assigned to different panels.",
+  "limitations": "Different source files can depict the same ancient carving or derive from one archival drawing; reported panel identifiers can be aliases. Motif labels are provisional, and archival drawing conventions, crop differences and extraction errors remain confounded. A significant result is evidence of catalogue-level panel signal, not cultural or individual authorship.",
+  "method": "Source-level median descriptors, pooled fractional ranks, Euclidean distance, equal weight to panels; randomize source vectors across reported panel slots within source motif count bins (2, 3-4, 5-8, 9+), preserving panel source counts. Nearest-neighbor ties split fractionally. Primary descriptors omit width/height because of possible classification circularity. Secondary stricter cohort requires three records per file. Two primary motif classes, exploratory; not a preregistered archaeological test.",
+  "permutations": 1999,
+  "results": {
+    "anthropomorph": {
+      "2": {
+        "panels": 24,
+        "primary_excluding_aspect": {
+          "distance_reduction_percent": 15.764,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 4.167,
+          "observed_mean_distance": 0.312371,
+          "permutation_mean_distance": 0.370827,
+          "permutation_p_one_sided": 0.0265
+        },
+        "records": 174,
+        "sensitivity_all_descriptors": {
+          "distance_reduction_percent": 14.348,
+          "features": [
+            "log_aspect_ratio",
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 10.417,
+          "observed_mean_distance": 0.326953,
+          "permutation_mean_distance": 0.381721,
+          "permutation_p_one_sided": 0.0205
+        },
+        "sensitivity_outline_only": {
+          "distance_reduction_percent": 17.103,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio"
+          ],
+          "nearest_other_source_same_panel_percent": 3.125,
+          "observed_mean_distance": 0.287548,
+          "permutation_mean_distance": 0.346872,
+          "permutation_p_one_sided": 0.071
+        },
+        "source_frames": 51,
+        "within_panel_pairs": 31
+      },
+      "3": {
+        "panels": 8,
+        "primary_excluding_aspect": {
+          "distance_reduction_percent": 41.942,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 31.25,
+          "observed_mean_distance": 0.210917,
+          "permutation_mean_distance": 0.363287,
+          "permutation_p_one_sided": 0.0015
+        },
+        "records": 87,
+        "sensitivity_all_descriptors": {
+          "distance_reduction_percent": 45.824,
+          "features": [
+            "log_aspect_ratio",
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 50.0,
+          "observed_mean_distance": 0.204747,
+          "permutation_mean_distance": 0.377931,
+          "permutation_p_one_sided": 0.0005
+        },
+        "sensitivity_outline_only": {
+          "distance_reduction_percent": 51.453,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio"
+          ],
+          "nearest_other_source_same_panel_percent": 31.25,
+          "observed_mean_distance": 0.172178,
+          "permutation_mean_distance": 0.354664,
+          "permutation_p_one_sided": 0.004
+        },
+        "source_frames": 17,
+        "within_panel_pairs": 10
+      },
+      "geographic_signal": {
+        "3": {
+          "directed_far_pairs": 4654,
+          "directed_near_pairs": 713,
+          "focal_locations": 83,
+          "locations": 119,
+          "outline_only": {
+            "far_distance": 0.357447,
+            "near_distance": 0.280152,
+            "near_distance_reduction_percent": 21.624,
+            "null_mean_near_minus_far": -0.000723,
+            "permutation_p_one_sided": 0.0005
+          },
+          "primary": {
+            "far_distance": 0.376519,
+            "near_distance": 0.31326,
+            "near_distance_reduction_percent": 16.801,
+            "null_mean_near_minus_far": -0.000235,
+            "permutation_p_one_sided": 0.0005
+          },
+          "records": 555
+        },
+        "5": {
+          "directed_far_pairs": 251,
+          "directed_near_pairs": 52,
+          "focal_locations": 14,
+          "locations": 41,
+          "outline_only": {
+            "far_distance": 0.382284,
+            "near_distance": 0.295681,
+            "near_distance_reduction_percent": 22.654,
+            "null_mean_near_minus_far": -0.001119,
+            "permutation_p_one_sided": 0.0445
+          },
+          "primary": {
+            "far_distance": 0.394503,
+            "near_distance": 0.315822,
+            "near_distance_reduction_percent": 19.944,
+            "null_mean_near_minus_far": -0.001147,
+            "permutation_p_one_sided": 0.025
+          },
+          "records": 293
+        }
+      }
+    },
+    "bronze_age_ship": {
+      "2": {
+        "panels": 69,
+        "primary_excluding_aspect": {
+          "distance_reduction_percent": 16.245,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 4.348,
+          "observed_mean_distance": 0.31431,
+          "permutation_mean_distance": 0.375272,
+          "permutation_p_one_sided": 0.0005
+        },
+        "records": 719,
+        "sensitivity_all_descriptors": {
+          "distance_reduction_percent": 17.123,
+          "features": [
+            "log_aspect_ratio",
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 8.019,
+          "observed_mean_distance": 0.317164,
+          "permutation_mean_distance": 0.382694,
+          "permutation_p_one_sided": 0.0005
+        },
+        "sensitivity_outline_only": {
+          "distance_reduction_percent": 25.84,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio"
+          ],
+          "nearest_other_source_same_panel_percent": 3.986,
+          "observed_mean_distance": 0.263488,
+          "permutation_mean_distance": 0.355298,
+          "permutation_p_one_sided": 0.0005
+        },
+        "source_frames": 176,
+        "within_panel_pairs": 186
+      },
+      "3": {
+        "panels": 42,
+        "primary_excluding_aspect": {
+          "distance_reduction_percent": 21.944,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 7.937,
+          "observed_mean_distance": 0.292666,
+          "permutation_mean_distance": 0.374945,
+          "permutation_p_one_sided": 0.0005
+        },
+        "records": 508,
+        "sensitivity_all_descriptors": {
+          "distance_reduction_percent": 21.766,
+          "features": [
+            "log_aspect_ratio",
+            "solidity",
+            "compactness",
+            "fill_ratio",
+            "log_holes",
+            "log_components"
+          ],
+          "nearest_other_source_same_panel_percent": 11.984,
+          "observed_mean_distance": 0.298793,
+          "permutation_mean_distance": 0.381919,
+          "permutation_p_one_sided": 0.0005
+        },
+        "sensitivity_outline_only": {
+          "distance_reduction_percent": 28.14,
+          "features": [
+            "solidity",
+            "compactness",
+            "fill_ratio"
+          ],
+          "nearest_other_source_same_panel_percent": 4.563,
+          "observed_mean_distance": 0.256774,
+          "permutation_mean_distance": 0.357326,
+          "permutation_p_one_sided": 0.0005
+        },
+        "source_frames": 102,
+        "within_panel_pairs": 88
+      },
+      "geographic_signal": {
+        "3": {
+          "directed_far_pairs": 65313,
+          "directed_near_pairs": 7524,
+          "focal_locations": 355,
+          "locations": 388,
+          "outline_only": {
+            "far_distance": 0.362289,
+            "near_distance": 0.305217,
+            "near_distance_reduction_percent": 15.753,
+            "null_mean_near_minus_far": 9.4e-05,
+            "permutation_p_one_sided": 0.0005
+          },
+          "primary": {
+            "far_distance": 0.380338,
+            "near_distance": 0.330053,
+            "near_distance_reduction_percent": 13.221,
+            "null_mean_near_minus_far": 0.000251,
+            "permutation_p_one_sided": 0.0005
+          },
+          "records": 2470
+        },
+        "5": {
+          "directed_far_pairs": 20248,
+          "directed_near_pairs": 2410,
+          "focal_locations": 183,
+          "locations": 219,
+          "outline_only": {
+            "far_distance": 0.36113,
+            "near_distance": 0.311316,
+            "near_distance_reduction_percent": 13.794,
+            "null_mean_near_minus_far": 2.4e-05,
+            "permutation_p_one_sided": 0.0005
+          },
+          "primary": {
+            "far_distance": 0.380035,
+            "near_distance": 0.332668,
+            "near_distance_reduction_percent": 12.464,
+            "null_mean_near_minus_far": 5.9e-05,
+            "permutation_p_one_sided": 0.0005
+          },
+          "records": 1890
+        }
+      }
+    }
+  },
+  "seed": 20261201,
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc"
+}
