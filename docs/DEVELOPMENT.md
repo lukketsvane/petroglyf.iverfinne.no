@@ -30,3 +30,7 @@ The atlas/ directory contains the existing rendering engines and public data. Ke
 Python 3.11 with the pinned research requirements isolates research tooling from global packages. The npm lockfile pins web dependencies. Use the unit tests, full local catalogue/manifest checks, browser regression tests and production build before pushing. Leave unrelated local changes untouched.
 
 Original source-language names and source text are preserved. All new interface text, code identifiers, documentation and release notes are English.
+
+## Scene reconstruction
+
+Retain source frames, individual elements and authored scene memberships independently. Rebuild the local compositions and public scene index with research.scenes export after catalogue changes. See [Scenes](SCENES.md) for evidence and coordinate requirements.

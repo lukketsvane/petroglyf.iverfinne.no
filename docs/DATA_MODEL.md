@@ -50,3 +50,7 @@ WHERE country = 'NO'
 ~~~
 
 For a full source-to-figure audit, join by source_id and compare the source SHA-256. For evaluation splits, group by source hash and site to prevent sibling-crop leakage.
+
+## Scenes and elements (schema version 2)
+
+The catalogue now includes source_frames, scenes, elements, scene_members, element_relations and scene_relations. See [Scenes and elements](SCENES.md) for their semantics, native-coordinate transforms and validation requirements. Automatic source compositions are not reviewed archaeological scene interpretations.

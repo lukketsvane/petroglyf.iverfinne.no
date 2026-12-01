@@ -12,11 +12,13 @@ from xml.etree import ElementTree as ET
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from .scenes import ANNOTATIONS, build_scenes, validate_scenes, scene_summary
+
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "helleristninger"
 DATABASE = ROOT / "data/catalog.sqlite3"
 ATLAS = ROOT / "atlas"
-VERSION = 1
+VERSION = 2
 TABLES = {"sources": "source_id", "sites": "site_uid", "figures": "figure_id", "dual_trace_qa": "figure_id"}
 SVG = "{http://www.w3.org/2000/svg}"
 BOUNDS = {"NO": (57.5, 71.6, 4, 32), "SE": (55, 69.5, 10, 25), "DK": (54.4, 58, 7.5, 16), "FI": (59.5, 70.2, 19, 32)}
@@ -124,6 +126,8 @@ def load_table(db, name, table):
 
 
 def verify_connection(db):
+    require(db.execute("PRAGMA user_version").fetchone()[0] == VERSION, "Catalogue schema changed; rebuild it")
+    validate_scenes(db)
     require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity failure")
     require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Foreign-key failure")
     require(db.execute("SELECT count(*) FROM figures JOIN sources USING(source_id) WHERE figures.sha256 IS NOT sources.sha256").fetchone()[0] == 0, "Source hash mismatch")
@@ -140,6 +144,7 @@ def summarize(db):
         return dict(db.execute(sql).fetchall())
     return {
         "schema_version": VERSION,
+        "scenes": scene_summary(db),
         "counts": {t: db.execute(f"SELECT count(*) FROM {quote(t)}").fetchone()[0] for t in TABLES},
         "figures_by_country": tally("SELECT country,count(*) FROM figures GROUP BY country"),
         "sites_by_country": tally("SELECT country,count(*) FROM sites GROUP BY country"),
@@ -165,6 +170,8 @@ def inputs(archive, atlas):
 def fingerprint(archive, atlas):
     files, decisions = inputs(archive, atlas)
     return {
+        "scene_annotations_sha256": sha256(ANNOTATIONS),
+        "source_manifest_sha256": {p.relative_to(archive).as_posix():sha256(p) for p in sorted((archive/"sources").glob("*/manifest.jsonl"))},
         "source_commit": read_json(archive / "MIGRATION_MANIFEST.json")["source_commit"],
         "parquet_sha256": {k: sha256(p) for k, p in files.items()},
         "atlas_decision_sha256": {k: sha256(p) for k, p in decisions.items()},
@@ -236,6 +243,8 @@ def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS):
                 LEFT JOIN atlas_decisions d USING(figure_id)
                 LEFT JOIN dual_trace_qa q USING(figure_id)
             """)
+            print("Reconstructing source compositions", flush=True)
+            build_scenes(db, archive)
             verify_connection(db)
             summary = summarize(db)
             db.commit()

@@ -12,18 +12,24 @@ import pyarrow.parquet as pq
 
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
 
-DEFAULT_OUTPUT = ROOT / "data/releases/v0.1.0-draft"
+from .scenes import SCENE_COLUMNS, SCENE_KEYS
+
+DEFAULT_OUTPUT = ROOT / "data/releases/v0.2.0-draft"
+KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS}
 PUBLIC_COLUMNS = {
     "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer rights_holder licence licence_url commercial_ok confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
     "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
     "sources": "source_id source_archive source_folder media_type quarantined sha256 source_url site region country rights_holder licence licence_url commercial_ok raw_status".split(),
     "dual_trace_qa": "figure_id core_region source_archive media_type motif_family polygon_iou hausdorff_px mean_boundary_dist_px area_delta_pct topology_agreement severity cause_category".split(),
 }
+PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
 EXTRA["trace_iou"] = pa.float64()
 
 
 def schema_for(archive, name):
+    if name in SCENE_COLUMNS:
+        return pa.schema([(c, pa.int64() if c in ("width_px","height_px") else pa.float64() if c in ("a","b","c","d","e","f") else pa.large_string() if c=="path_d" else pa.string()) for c in PUBLIC_COLUMNS[name]])
     original = pq.read_schema(archive / "dataset" / (name + ".parquet"))
     types = {f.name: f.type for f in original}
     return pa.schema([(c, types[c] if c in types else EXTRA[c]) for c in PUBLIC_COLUMNS[name]])
@@ -40,7 +46,7 @@ def validate_export(output):
     output = Path(output)
     manifest = read_json(output / "MANIFEST.json")
     require(manifest["status"] == "draft_not_published", "Unexpected release status")
-    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in TABLES)}, "Unexpected manifest files")
+    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in KEYS)}, "Unexpected manifest files")
     require({p.name for p in output.iterdir()} == set(manifest["files"]) | {"MANIFEST.json"}, "Unexpected release contents")
     tables = {}
     for name, checksum in manifest["files"].items():
@@ -50,8 +56,8 @@ def validate_export(output):
             t = pq.read_table(output / name)
             require(t.column_names == PUBLIC_COLUMNS[key], "Unexpected release fields")
             require(t.num_rows == manifest["rows"][key], "Release count mismatch")
-            ids = t[TABLES[key]].to_pylist()
-            require(None not in ids and len(set(ids)) == len(ids), "Duplicate or missing ID")
+            ids = list(zip(*(t[k].to_pylist() for k in KEYS[key])))
+            require(all(None not in row for row in ids) and len(set(ids)) == len(ids), "Duplicate or missing ID")
             tables[key] = t
     f, s, a, q = (tables[k] for k in ("figures", "sites", "sources", "dual_trace_qa"))
     require(set(f["source_id"].to_pylist()) <= set(a["source_id"].to_pylist()), "Unlinked figure sources")
@@ -61,11 +67,23 @@ def validate_export(output):
     require("exclude" not in f["atlas_decision"].to_pylist(), "Excluded geometry exported")
     for t in (f, s, a):
         require(all(public_url(x) for x in t["source_url"].to_pylist()), "Unexpected source URL")
+    frames, scenes, elements = (tables[k].to_pylist() for k in ("source_frames","scenes","elements"))
+    frame_ids={r["frame_id"] for r in frames}
+    scene_frames={r["scene_id"]:r["frame_id"] for r in scenes}
+    element_frames={r["element_id"]:r["frame_id"] for r in elements}
+    figure_ids=set(f["figure_id"].to_pylist())
+    source_ids=set(a["source_id"].to_pylist())
+    require(all(r["source_id"] in source_ids for r in frames),"Unlinked frame source")
+    require(all(r["frame_id"] in frame_ids and (r["parent_scene_id"] is None or scene_frames.get(r["parent_scene_id"])==r["frame_id"]) for r in scenes),"Invalid scene hierarchy")
+    require(all(r["frame_id"] in frame_ids and ((r["figure_id"] in figure_ids and r["kind"]=="archive_trace") or (r["figure_id"] is None and r["kind"]=="manual_trace" and r["path_d"])) for r in elements),"Unlinked element")
+    require(all(r["scene_id"] in scene_frames and r["element_id"] in element_frames and scene_frames[r["scene_id"]]==element_frames[r["element_id"]] for r in tables["scene_members"].to_pylist()),"Invalid membership")
+    require(all(r["parent_element_id"] in element_frames and r["child_element_id"] in element_frames for r in tables["element_relations"].to_pylist()),"Unlinked component")
+    require(all(r["scene_id"] in scene_frames and r["related_scene_id"] in scene_frames for r in tables["scene_relations"].to_pylist()),"Unlinked scene relation")
     return manifest
 
 
 def build_card(counts, stats, provenance):
-    configs = "\n".join(f"  - config_name: {name}\n    data_files:\n      - split: train\n        path: {name}.parquet" for name in TABLES)
+    configs = "\n".join(f"  - config_name: {name}\n    data_files:\n      - split: train\n        path: {name}.parquet" for name in KEYS)
     return f"""---
 pretty_name: Petroglyf Nordic Rock Art
 language:
@@ -84,11 +102,11 @@ configs:
 {configs}
 ---
 
-# Petroglyf: Nordic Rock Art (draft v0.1.0)
+# Petroglyf: Nordic Rock Art (draft v0.2.0)
 
 **Release candidate, not a published or fully validated archaeological dataset.**
 
-Petroglyf catalogues derived vector tracings of historical rock carvings and associated records. It contains no source photographs, scans, raw archival image files or QA overlay images. Place names and source classifications are retained as recorded. Four tables are linked by stable identifiers.
+Petroglyf catalogues derived vector tracings of historical rock carvings and associated records. It contains no source photographs, scans, raw archival image files or QA overlay images. Place names and source classifications are retained as recorded. Ten tables are linked by stable identifiers.
 
 | Configuration | Records |
 |---|---:|
@@ -96,6 +114,16 @@ Petroglyf catalogues derived vector tracings of historical rock carvings and ass
 | sites | {counts['sites']:,} |
 | sources | {counts['sources']:,} |
 | dual_trace_qa | {counts['dual_trace_qa']:,} |
+| source_frames | {counts['source_frames']:,} |
+| scenes | {counts['scenes']:,} |
+| elements | {counts['elements']:,} |
+| scene_members | {counts['scene_members']:,} |
+| element_relations | {counts['element_relations']:,} |
+| scene_relations | {counts['scene_relations']:,} |
+
+## Scenes and elements
+
+Each source composition reassembles existing traces using their original crop offsets. It is a partial reconstruction of a source image, not a verified archaeological scene. Source-frame dimensions and their evidence status are retained. Elements have independent identities, affine transforms and many-to-many scene memberships; manually authored component and cross-source scene relationships are distinct from automatic placement. Archived elements reference the original figure path; manual elements carry their own path. Render elements independently with their recorded transforms and fill rules, not as one concatenated even-odd path. The archive's original extraction limit was 24 regions per source, so completeness must never be inferred. Multiple source observations may depict the same physical panel; they are not automatically merged.
 
 The figures configuration preserves the archived vector path, original viewBox and even-odd fill rule. Known atlas exclusions and unmatched geometry are omitted. Review records and automated trace disagreements remain explicitly flagged. Independent trace agreement is not archaeological authentication. The source catalogue includes metadata for quarantined images; image content is not included.
 
@@ -148,10 +176,19 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
             "sources": "FROM sources JOIN source_audit USING(source_id)",
             "dual_trace_qa": f"FROM dual_trace_qa WHERE figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where})",
         }
+        eligible = f"SELECT element_id FROM elements WHERE review_status!='rejected' AND (figure_id IS NULL OR figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where}))"
+        queries.update({
+            "source_frames": "FROM source_frames",
+            "scenes": "FROM scenes",
+            "elements": f"FROM elements WHERE element_id IN ({eligible})",
+            "scene_members": f"FROM scene_members WHERE element_id IN ({eligible})",
+            "element_relations": f"FROM element_relations WHERE parent_element_id IN ({eligible}) AND child_element_id IN ({eligible})",
+            "scene_relations": "FROM scene_relations",
+        })
         for name, query in queries.items():
             schema = schema_for(archive, name)
             bools = [f.name for f in schema if pa.types.is_boolean(f.type)]
-            cursor = db.execute(f"SELECT {','.join(PUBLIC_COLUMNS[name])} {query} ORDER BY {TABLES[name]}")
+            cursor = db.execute(f"SELECT {','.join(PUBLIC_COLUMNS[name])} {query} ORDER BY {','.join(KEYS[name])}")
             count = 0
             with pq.ParquetWriter(stage / (name + ".parquet"), schema, compression="zstd") as writer:
                 while batch := cursor.fetchmany(512):
@@ -170,7 +207,7 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
             print(f"Exported {name}: {count:,}", flush=True)
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
         (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
-        manifest = {"version": "0.1.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
+        manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
         (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         validate_export(stage)
         stage.rename(output)

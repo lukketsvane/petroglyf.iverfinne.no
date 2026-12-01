@@ -1,0 +1,48 @@
+{
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc",
+  "catalogue_schema_version": 2,
+  "scene_catalogue": {
+    "source_frames": 3937,
+    "scenes": 3937,
+    "elements": 26260,
+    "scene_members": 26260,
+    "element_relations": 0,
+    "scene_relations": 0,
+    "multi_element_compositions": 3526,
+    "reviewed_archaeological_scenes": 0,
+    "source_frames_at_legacy_crop_cap": 98,
+    "frame_dimensions": {
+      "reported_dimensions": 3923,
+      "reported_extent_conflict": 14
+    }
+  },
+  "public_scene_compositions": 900,
+  "public_scene_elements": 7055,
+  "release_version": "0.2.0-draft",
+  "release_status": "draft_not_published",
+  "release_rows": {
+    "figures": 26026,
+    "sites": 27136,
+    "sources": 7007,
+    "dual_trace_qa": 1304,
+    "source_frames": 3937,
+    "scenes": 3937,
+    "elements": 26026,
+    "scene_members": 26026,
+    "element_relations": 0,
+    "scene_relations": 0
+  },
+  "release_hashes": {
+    "dual_trace_qa.parquet": "a64b61dbae260c747a9bf2a8b7a82b88890d8dd096828d5253feb9cd032ce440",
+    "element_relations.parquet": "4cd7c99c9a6c42d1601d69c61ab8691ad27535ac6258dacb65f8dda2531c2570",
+    "elements.parquet": "5ac1167dc232189c277df019f4bfd12f539a8aeeef2c86e629523d6ebbcf3d7b",
+    "figures.parquet": "caa145924a049068623cfd40df1888a8ebf6e590a9275c689ed8165614167733",
+    "README.md": "5121eea5019b073e7e6c8b94ddc92b880ddb25fe653d9e070366db08d8ca8874",
+    "scene_members.parquet": "a4107bf64dcf4774e3bc1a666ca8129f471ef6d590c0a8d00030e1fa8dc54092",
+    "scene_relations.parquet": "d6021021236d99a9abae9f8279e7d0f6e4f30b87ec2ffc6fcf1d9509665993f0",
+    "scenes.parquet": "e3b40f8e66cb0d719290b0592821f5b7336e73457d521dde27a1433aba057635",
+    "sites.parquet": "5c1cee035c3cb26d7932381048f325f25d6efeff2c93a8875942f2a6798375ee",
+    "source_frames.parquet": "fb1d1c88be91f3f57cc8a75455986077027f445a27d71c471e3346b57a8ca531",
+    "sources.parquet": "00bb43b4ee9717446999be7a27bb6dfeb42341f14e03b454a56171d74b0cdf45"
+  }
+}

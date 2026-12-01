@@ -7,7 +7,7 @@ import unittest
 import pyarrow as pa
 
 from research.catalog import coordinate_status, geometry, load_table, raw_status, safe_path, sha256
-from research.release import public_url, validate_export
+from research.release import KEYS, public_url, validate_export
 from scripts.build_register import export
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,7 +67,7 @@ class ResearchTests(unittest.TestCase):
     def test_release_rejects_tampering(self):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp)
-            names = ["README.md", "figures.parquet", "sites.parquet", "sources.parquet", "dual_trace_qa.parquet"]
+            names = ["README.md", *(k+".parquet" for k in KEYS)]
             for name in names:
                 (p / name).write_bytes(b"example")
             manifest = {"status": "draft_not_published", "files": {n: sha256(p / n) for n in names}}

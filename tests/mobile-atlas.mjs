@@ -165,6 +165,28 @@ await ev("document.querySelector('#card .x').click()");
 assert.equal(await ev("document.querySelector('canvas.glyphs').toDataURL()"),beforeCard,'closing the detail card must restore the previous map');
 console.log('PASS: transparent detail card has no underlying glyphs, no paging controls, glyphs restored on close');
 
+const sceneIndex=await(await fetch(new URL('scenes.json',atlasUrl))).json();
+const targetScene=sceneIndex.scenes.find(s=>s.members.length>8);
+assert(targetScene,'No multi-element composition');
+const targetId=figures.rows[targetScene.members[0][0]][17];
+await send('Emulation.setDeviceMetricsOverride',{width:1200,height:800,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url:new URL('scenes/?figure='+encodeURIComponent(targetId),atlasUrl).href});
+await until("!!document.querySelector('#source-composition path')",150);
+const actual=await ev("Array.from(document.querySelectorAll('#source-composition path')).map(p=>[p.dataset.element,p.getAttribute('transform')])");
+assert.deepEqual(actual,targetScene.members.map(([i,k,x,y])=>[figures.rows[i][17],'matrix('+k+' 0 0 '+k+' '+x+' '+y+')']));
+assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),targetScene.members.length-1);
+await ev("document.querySelector('.scene-footer button').click()");
+assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),0);
+if(process.env.SCENE_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.SCENE_SCREENSHOT,Buffer.from(shot.data,'base64'))}
+await ev("Array.from(document.querySelectorAll('.scene-mode button')).find(b=>b.textContent==='elements').click()");
+await until("!!document.querySelector('.scene-element-grid button')");
+assert.equal(await ev("document.querySelectorAll('.scene-element-grid button').length"),targetScene.members.length);
+await ev("document.querySelector('.scene-element-grid button').click()");
+await until("document.querySelector('.scene-element-grid button').getAttribute('aria-pressed')==='true'");
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await sleep(200);
+assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'scene explorer horizontal overflow');
+console.log('PASS: source composition restores exact element transforms, element view and mobile layout');
 assert.equal(errors.length,0,JSON.stringify(errors));
 console.log('PASS: mobile viewport, both pinch gestures, mode swap, camera retention, family filter, palette, time filter');
 }catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}

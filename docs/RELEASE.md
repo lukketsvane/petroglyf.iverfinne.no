@@ -16,7 +16,7 @@ The builder creates data/catalog.sqlite3 atomically. It validates primary keys, 
 .\.venv\Scripts\python.exe -m research.release check
 ~~~
 
-Default destination: data/releases/v0.1.0-draft/.
+Default destination: data/releases/v0.2.0-draft/.
 
 The package contains:
 
@@ -24,7 +24,8 @@ The package contains:
 - sites.parquet: recorded locations, including records without coordinates.
 - sources.parquet: source metadata and availability status only.
 - dual_trace_qa.parquet: comparisons linked to included figures.
-- README.md: English dataset card with four Hugging Face configurations.
+- source_frames, scenes, elements, scene_members, element_relations and scene_relations Parquet tables: source-coordinate compositions, element geometry references and explicit scene/component relationships.
+- README.md: English dataset card with ten Hugging Face configurations.
 - MANIFEST.json: input fingerprints, row counts, quality summary and SHA-256 for every payload file.
 
 No raw images, overlay images, private filesystem paths or source credentials belong in the package. The build withholds known atlas exclusions and geometry mismatches. Other review and disagreement statuses are explicit. The original archive retains every record.

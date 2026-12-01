@@ -5,6 +5,8 @@ A scientific research catalogue and visual explorer of Nordic rock art.
 **Website:** https://petroglyf.iverfinne.no/
 **Form explorer:** https://petroglyf.iverfinne.no/view/
 
+**Scene explorer:** https://petroglyf.iverfinne.no/scenes/
+
 The objective is to document publicly recorded rock carvings across the Nordic region, preserving source geometry, archaeological context, provenance, uncertainty and attribution. The collection is incomplete and is not an authenticated census of individual ancient motifs.
 
 ## Quick start
@@ -22,6 +24,7 @@ Open http://localhost:3000/. The Next.js application serves both the geographic 
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-research.txt
 .\.venv\Scripts\python.exe -m research.catalog build
+.\.venv\Scripts\python.exe -m research.scenes export
 .\.venv\Scripts\python.exe -m research.catalog check
 .\.venv\Scripts\python.exe -m research.release build
 .\.venv\Scripts\python.exe -m research.release check
@@ -49,7 +52,7 @@ The last three directories are excluded from Git and from deployment. The public
 
 The imported source snapshot contains 26,260 figure records, 27,136 site records, 7,007 source records and 1,314 independent dual-trace comparisons. These are record counts, not counts of distinct authenticated carvings or unique archaeological sites.
 
-The initial local release candidate contains 26,026 vector tracings and the linked site, source and QA tables. It is not yet published. Known atlas exclusions are withheld; other uncertainties remain explicit. See [Data model](docs/DATA_MODEL.md), [Data policy](docs/DATA_POLICY.md) and [Release process](docs/RELEASE.md).
+The initial local release candidate contains 26,026 vector tracings and the linked site, source and QA tables. It is not yet published. Known atlas exclusions are withheld; other uncertainties remain explicit. The scene-aware catalogue adds 3,937 partial source compositions with original element placements. See [Scene model](docs/SCENES.md), [Data model](docs/DATA_MODEL.md), [Data policy](docs/DATA_POLICY.md) and [Release process](docs/RELEASE.md).
 
 ## Restore the research snapshot
 
