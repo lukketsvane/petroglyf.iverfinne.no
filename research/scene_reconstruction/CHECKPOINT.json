@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "coordination_reference": "https://chatgpt.com/g/g-p-6b0dfa6efc988191a4adeba23bcb1c20-petroglyf-iverfinne-no/c/6b0c385b-0b38-83eb-8e34-0626ae55f1d2",
+  "shared_main_observed": "345a97e",
+  "batch_manifest_sha256": "181841cb0975ee81ab7bb5ef370246f3d6b44f4ded828820994bc9b298fcc03b",
+  "scope": "Full Nordic source compositions and evidence-based constituent motif separation. All new project language English.",
+  "work_partition": "Source acquisition and bulk tracing are already active on the shared checkout; focus this branch on semantic motif separation, annotation removal and review-ready handoffs. Do not repeat existing pilots.",
+  "queue": [
+    {
+      "scene_id": "hs-28bfbc88b213395a14dea639",
+      "source_sha256": "28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image079.jpg",
+      "site": "Tanum 271:1, surface A",
+      "country": "SE",
+      "state": "candidate_visual_check_complete",
+      "candidate_elements": 3,
+      "unresolved_strokes": 1,
+      "catalogue_source_matches": [],
+      "next_action": "Prepare deduplicated candidate import; compare primary documentation before archaeological approval."
+    },
+    {
+      "scene_id": "hs-306072b720f914f35c243af7",
+      "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
+      "site": "Ausevik",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 3,
+      "unresolved_strokes": 227,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-20eec1b93018a9087f48cab6",
+      "source_sha256": "20eec1b93018a9087f48cab66ccbf150eed9b49b3696044644f32f69c0732034",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image058c.jpg",
+      "site": "Nämforsen G:1",
+      "country": "SE",
+      "state": "motif_separation_pending",
+      "candidate_elements": 13,
+      "unresolved_strokes": 1192,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-9021515d3172e6421462f6d6",
+      "source_sha256": "9021515d3172e6421462f6d64b6f3570497f1ae6bb0f280536d815ca01728369",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image018e.jpg",
+      "site": "Bogge I",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 9,
+      "unresolved_strokes": 201,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-f19a19ce619703589e9c7eef",
+      "source_sha256": "f19a19ce619703589e9c7eefc22ad0090f1964f9fa7b5a4c67fee23930309e38",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image031b.jpg",
+      "site": "Skogerveien, Drammen",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 8,
+      "unresolved_strokes": 55,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-2ada80079ebd4149072b7a35",
+      "source_sha256": "2ada80079ebd4149072b7a358b7d6636fe4bcf8a84cde2057eba0ab84daf0e9e",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image025h.jpg",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 2,
+      "unresolved_strokes": 41,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-3ad2e1e7fd053943c7634e55",
+      "source_sha256": "3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image076b.jpg",
+      "site": "Ekeberg, Oslo",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 8,
+      "unresolved_strokes": 286,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-46ad86242f02b9f8322baf7c",
+      "source_sha256": "46ad86242f02b9f8322baf7c4d0c676cc15ba5932c7619546a9196d61473e8cf",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image052.jpg",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 6,
+      "unresolved_strokes": 372,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-4a19926c96c6707b02ff4a9a",
+      "source_sha256": "4a19926c96c6707b02ff4a9a7b2cc4c202b36625af42bd449f331011988ae4b5",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image051.jpg",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 6,
+      "unresolved_strokes": 350,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-68532c86a6b06ac58545622a",
+      "source_sha256": "68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image053.jpg",
+      "site": "Leiknes",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 0,
+      "unresolved_strokes": 23,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-87bcec3679618f7c80789bed",
+      "source_sha256": "87bcec3679618f7c80789bedcdadabb9d41edbaadadfe93f10dada1e3ce4e81c",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image054.jpg",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 1,
+      "unresolved_strokes": 610,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image034.jpg",
+      "site": "Tessem, Steinkjer",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 8,
+      "unresolved_strokes": 48,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-e1c6ee5dee7c1bc68cc84f57",
+      "source_sha256": "e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image010c.jpg",
+      "site": "Bardal",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 0,
+      "unresolved_strokes": 729,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-f35b86a79624105e1e91f0b3",
+      "source_sha256": "f35b86a79624105e1e91f0b38736f7b8c57f3d1d1204d10d40916e59a8ebec64",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image024f.jpg",
+      "site": "Alta, specific panel unresolved",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 23,
+      "unresolved_strokes": 419,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-f593d5d16813cca2b5506141",
+      "source_sha256": "f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image127.jpg",
+      "site": "Storsteinen, Alta",
+      "country": "NO",
+      "state": "motif_separation_pending",
+      "candidate_elements": 0,
+      "unresolved_strokes": 606,
+      "catalogue_source_matches": [],
+      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+    },
+    {
+      "scene_id": "hs-a3a114dc16f073e88b11fcd9",
+      "source_sha256": "a3a114dc16f073e88b11fcd9a23389fd48f82ec365f20baca45dfaf60fa1b51b",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image126.jpg",
+      "site": "Holtås",
+      "country": "NO",
+      "state": "coordinate_existing_pilot",
+      "candidate_elements": 10,
+      "unresolved_strokes": 280,
+      "catalogue_source_matches": [],
+      "next_action": "Coordinate with the existing pilot owner before further changes."
+    },
+    {
+      "scene_id": "hs-e060c149b2ea129d5434d17d",
+      "source_sha256": "e060c149b2ea129d5434d17d48b9b8f30c7140914caa807468544a06318f3cd5",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image030b.jpg",
+      "site": "Alta",
+      "country": "NO",
+      "state": "coordinate_existing_pilot",
+      "candidate_elements": 18,
+      "unresolved_strokes": 98,
+      "catalogue_source_matches": [],
+      "next_action": "Coordinate with the existing pilot owner before further changes."
+    }
+  ],
+  "visual_check": {
+    "source_sha256": "28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+    "scene_id": "hs-28bfbc88b213395a14dea639",
+    "site": "Tanum 271:1, surface A",
+    "source_reference": "Tommy Andersson and Andreas Toreld (2014), documentation for hallristning.se, as captioned",
+    "status": "candidate_visual_check_complete",
+    "observations": "Compared source plate and reconstruction visually. All three human-shaped figures are individually present in their original relative placement. The heading, red rock-edge marking, scale bar and publication caption are not visible in the candidate rendering. The two-pixel residual remains unclassified. This is not archaeological expert validation.",
+    "candidate_members": [
+      {
+        "element_id": "hs-28bfbc88b213395a14dea639-motif-001",
+        "bbox": [
+          226,
+          201,
+          246,
+          467
+        ],
+        "geometry_sha256": "816c9703e76a44e3372db78daaa6d3df3857a57022b644ccff3a83c93869b909"
+      },
+      {
+        "element_id": "hs-28bfbc88b213395a14dea639-motif-002",
+        "bbox": [
+          492,
+          336,
+          130,
+          334
+        ],
+        "geometry_sha256": "17e73755a31ee4f4076bbb9019e220830f1e2ff46bd20d758bf17c0b9b11ce6e"
+      },
+      {
+        "element_id": "hs-28bfbc88b213395a14dea639-motif-003",
+        "bbox": [
+          648,
+          304,
+          290,
+          490
+        ],
+        "geometry_sha256": "126a79c9c619e580c150ba230d45eba1919bad287edc91891542043d14c4d017"
+      }
+    ],
+    "unresolved_pixels": 2,
+    "local_batch": "data/nordic-scenes/batch-002"
+  }
+}
