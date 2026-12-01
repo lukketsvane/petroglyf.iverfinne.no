@@ -152,8 +152,8 @@ await until("!document.querySelector('#card').hidden&&document.querySelector('#c
 assert.equal(await ev("document.body.classList.contains('forms')"),false,'tile tap switched views');
 assert.equal(await ev("location.href"),groupUrl);
 assert.deepEqual(await mapcam(),groupCamera,'tile tap moved the camera');
-assert.equal(await ev("document.querySelector('#card a[data-nav]').getAttribute('href')"),'/scenes/?scene='+encodeURIComponent(firstScene.id),'composition card opens the tapped composition');
-assert.equal(await ev("document.querySelectorAll('#card .fig svg path').length"),firstScene.members.filter(m=>eligible(m[0])).length,'card draws the whole composition');
+assert.equal(await ev("document.querySelector('#card').dataset.scene"),firstScene.id,'composition card opens the tapped composition');
+await until("document.querySelectorAll('#card .fig svg path').length==="+firstScene.members.filter(m=>eligible(m[0])).length);
 if(process.env.GROUP_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.GROUP_SCREENSHOT,Buffer.from(shot.data,'base64'))}
 await ev("document.querySelector('#card [data-explore]').click()");
 await until("document.body.classList.contains('forms')");
@@ -165,17 +165,10 @@ await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await u
 await sleep(250);
 assert.deepEqual(await gridcam(),globalCam,'group exploration overwrote global form camera');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
-await ev("window.__noReload=1;void 0");
-await touch('touchStart',[[tile.x,tile.y,1]]);await touch('touchEnd',[]);
-await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('comp')");
-await ev("document.querySelector('#card a[data-nav]').click()");
-await until("location.pathname==='/scenes/'&&new URLSearchParams(location.search).get('scene')==="+JSON.stringify(firstScene.id));
-assert.equal(await ev("window.__noReload"),1,'scene action reloaded the page');
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("location.pathname==='/'&&getComputedStyle(document.querySelector('.pg-atlas')).display!=='none'");
 await ev("history.pushState(null,'','/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+"));window.petroglyfAtlas.route('map',location.search);void 0");
-await until("!document.querySelector('#card').hidden&&document.querySelector('#card a[data-nav]')?.getAttribute('href')==='/scenes/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+")&&location.search===''");
+await until("!document.querySelector('#card').hidden&&document.querySelector('#card').dataset.scene==="+JSON.stringify(firstScene.id)+"&&location.search===''");
 await ev("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
-console.log('PASS: composition sheets on the map; tile tap stays on the map; card actions open the scene and exactly its forms; ?scene= focuses; both cameras retained');
+console.log('PASS: composition sheets on the map; tile tap stays on the map; the forms action opens exactly its forms; ?scene= focuses; both cameras retained');
 const single=l.positions.find(p=>p.ids.length===1&&figures.rows[p.i][0]>55&&figures.rows[p.i][0]<71);
 assert(single,'no singleton marker');
 await ev("window.__testMap.setView("+JSON.stringify(figures.rows[single.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);

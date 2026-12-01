@@ -311,8 +311,7 @@ function tileAt(p,lx,ly){const T=p.T,r=Math.floor(ly/T);if(r<0||r>=p.rows)return
 function paintGround(ctx,x,y,T,k){
   const gap=Math.max(1,T*.05),w=T-gap;
   ctx.setTransform(k,0,0,k,0,0);ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(x+gap/2,y+gap/2,w,w,Math.min(4,T*.1));else ctx.rect(x+gap/2,y+gap/2,w,w);
-  ctx.fillStyle=C.land;ctx.fill();ctx.lineWidth=1/k;ctx.strokeStyle=C.coast;ctx.globalAlpha=.7;ctx.stroke();ctx.globalAlpha=1;
+  ctx.rect(x+gap/2,y+gap/2,w,w);ctx.fillStyle=C.land;ctx.fill();
 }
 function paintComp(ctx,c,x,y,T,k){
   paintGround(ctx,x,y,T,k);
@@ -423,7 +422,7 @@ if (!matchMedia('(pointer:coarse)').matches) { let q = false;
 
 const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
-const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');S.sel=null;S.siteSel=null;S.compSel=null;S.locSel=null};
+const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.compSel=null;S.locSel=null};
 function openCard(i){
   S.need?.([i],()=>S.sel===i&&openCard(i));
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
@@ -436,7 +435,7 @@ function openCard(i){
       <p>${esc((r[4] || 'Unnamed').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
       ${MEDIA[F.media_types[r[15]]] ? `<p>${esc(MEDIA[F.media_types[r[15]]])}</p>` : ''}
       ${r[18] === 1 ? `<p>AI-classified · ${esc(CONFL[r[19]])} confidence</p>` : ''}
-      <div class="row acts">${act('data-nav','View source composition','scene','/scenes/?figure='+encodeURIComponent(r[17]))}${link?act('','Open source record','link',link,true):''}</div></div>`;
+      <div class="row acts">${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden = false; layer.draw();
 }
 // The composition card: the whole composition, one quiet line of facts, and pictogram actions.
@@ -453,14 +452,14 @@ function openComp(c){
   if(!c)return closeCard();
   S.need?.(c.ids,()=>S.compSel===c.k&&openComp(c));
   if(!c.scene)return openCard(c.ids.find(visible)??c.ids[0]);
-  setCard('comp');S.compSel=c.k;
+  setCard('comp');S.compSel=c.k;card.dataset.scene=c.scene.id;
   const F=S.F,sc=c.scene,n=c.ids.length,arch=sc.archived_regions||n;
   let from=Infinity,to=-Infinity;for(const i of c.ids){from=Math.min(from,F.rows[i][13]);to=Math.max(to,F.rows[i][14])}
   const facts=[sc.country==='NON_NORDIC'?'':sc.country,arch>n?`${nf.format(n)} of ${nf.format(arch)} regions`:`${nf.format(n)} region${n===1?'':'s'}`,sc.kind==='candidate_composition'?'candidate, not approved':'partial source',Number.isFinite(from)?span(from,to):''].filter(Boolean).join(' · ');
   const link=/^https?:\/\//.test(sc.source_url||'')?sc.source_url:'';
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
     <div class="meta"><p class="name" title="${esc(sc.site)}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
-      <div class="row acts">${act('data-nav','Open in scene explorer','scene','/scenes/?scene='+encodeURIComponent(sc.id))}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>`;
+      <div class="row acts">${S.relief?.has(sc.source_id)?act('data-nav','Relief reconstruction','scene','/reconstructions/?source='+encodeURIComponent(sc.source_id)):''}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden=false;layer.draw();
 }
 // The location card: every composition at a stack or point, each one tap from its own card.
@@ -613,6 +612,7 @@ const bootStep=k=>{boot.style.setProperty('--p',(6+k*11.75)+'%');boot.setAttribu
 const bootFail=msg=>{boot.className='boot err';boot.setAttribute('role','alert');boot.removeAttribute('aria-valuenow');boot.textContent=msg};
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); });
 // Registered sites are context, not needed to draw the tracings: they load alongside without holding the map back.
+get('/reconstruction-data/index.json').then(m=>{S.relief=new Set(m.sources.filter(s=>s.variants.some(v=>v.public)).map(s=>s.source_id))}).catch(()=>{});
 const registerReady=get('/register.json').then(register=>{S.register=register.rows.map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});registerCount();layer.requestDraw()}).catch(err=>{console.error(err)});
 Promise.all([get('/outline.json'), get('/figures.json'), get('/excluded-figures.json'),get('/review-figures.json'),get('/scenes.json').catch(err=>{console.error(err);return {scenes:[]}})]).then(([outline, F, excluded, review, scenes]) => {
   for(const r of F.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=F.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}

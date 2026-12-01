@@ -155,7 +155,6 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
           <h1 data-source={source.source_id}>{source.site}</h1>
         </div>
         {scene&&<nav className="rx-nav" aria-label="Same composition elsewhere">
-          <Link href={'/scenes/?scene='+encodeURIComponent(scene)} aria-label="Open in scene explorer" title="Open this composition in the scene explorer"><Icon name="scene"/></Link>
           <Link href={'/?scene='+encodeURIComponent(scene)} aria-label="Show on map" title="Show this composition on the map"><Icon name="map"/></Link>
         </nav>}
         {(source.variants.length>1||variant?.public)&&<div className="rx-selects">

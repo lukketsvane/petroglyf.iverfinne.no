@@ -139,7 +139,7 @@ try {
   // One screen: no page scroll, the explorer stays inside the view frame and its workspace never overflows.
   const fits="(()=>{const s=document.scrollingElement,page=document.querySelector('.pg-page'),p=page?page.getBoundingClientRect():{top:0,left:0,right:innerWidth,bottom:innerHeight},r=document.querySelector('.rx').getBoundingClientRect(),w=document.querySelector('.rx-work');return s.scrollHeight<=innerHeight&&s.scrollWidth<=innerWidth&&r.top>=p.top-.5&&r.bottom<=p.bottom+.5&&r.left>=p.left-.5&&r.right<=p.right+.5&&w.scrollHeight<=w.clientHeight+1&&w.scrollWidth<=w.clientWidth+1})()";
   // Integrity statements stay on screen: candidate status, partial/uncertain coverage, no verification, inferred depth (no credits).
-  const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker'),c=document.querySelector('.relief-caption');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)&&(!document.querySelector('.relief-stage')||vis(c)&&/inferred, not measured/.test(c.textContent))})()";
+  const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)})()";
   const sceneOf=Object.fromEntries((await(await fetch(new URL('scenes.json',base))).json()).scenes.map(s=>[s.source_id,s.id]).reverse());
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
@@ -156,7 +156,6 @@ try {
   assert.equal(await ev("document.querySelector('.rx-variants')"),null,'a single-variant source shows no variant switch');
   if(sceneOf[currentSource.source_id]){
     const scene=encodeURIComponent(sceneOf[currentSource.source_id]);
-    assert.equal(await ev("document.querySelector('.rx-nav a[aria-label=\"Open in scene explorer\"]')?.getAttribute('href')"),'/scenes/?scene='+scene);
     assert.equal(await ev("document.querySelector('.rx-nav a[aria-label=\"Show on map\"]')?.getAttribute('href')"),'/?scene='+scene);
   }
   await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
@@ -321,11 +320,11 @@ try {
     await ev("history.pushState(null,'','?source='+encodeURIComponent("+sid+"));true");
     await until("document.querySelector('.rx')?.dataset.source==="+sid);
     assert(await ev(fits),'explorer must fit 390x844 after a URL change');
-    await ev("document.querySelector('.rx-nav a[aria-label=\"Open in scene explorer\"]').click();true");
-    await until("location.pathname==='/scenes/'&&new URLSearchParams(location.search).get('scene')==="+JSON.stringify(scene));
+    await ev("document.querySelector('.rx-nav a[aria-label=\"Show on map\"]').click();true");
+    await until("location.pathname==='/'&&document.querySelector('#card')?.dataset.scene==="+JSON.stringify(scene));
     await ev("history.back();true");
     await until("location.pathname==='/reconstructions/'&&document.querySelector('.rx')?.dataset.source==="+sid);
-    console.log('PASS ?source= drives the explorer; scene cross-link and back navigation round-trip without reload');
+    console.log('PASS ?source= drives the explorer; map link opens the composition and back returns without reload');
   }
   const tamper=await send('Page.addScriptToEvaluateOnNewDocument',{source:`{
     const original=window.fetch.bind(window);

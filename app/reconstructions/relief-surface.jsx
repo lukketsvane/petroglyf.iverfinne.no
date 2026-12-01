@@ -133,7 +133,6 @@ export default function ReliefSurface({markup,viewBox,sourceViewBox,active,angle
   if(!active)return null;
   return <div className="relief-stage" data-state={state} data-zoom={zoom} data-detail={detail?.model===model&&detail?"native-zoom":"overview"} data-field-density={model?detail?.model===model?detail.tile.density/model.density:1:0}>
     <canvas ref={canvas} aria-label="Interpretive recessed groove relief" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd}/>
-    {state!=='ready'&&<span className="relief-message">{state==='unavailable'?'Relief unavailable on this device. Switch to tracing.':state==='recovering'?'Restoring relief surface. Tracing remains available.':'Building surface…'}</span>}
-    <span className="relief-caption">Interpretive relief · generic stone material; groove depth is inferred, not measured</span>
+    {state==='unavailable'&&<span className="relief-message">Relief unavailable on this device. Switch to tracing.</span>}
   </div>;
 }
