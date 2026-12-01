@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Leirfall Tb187 black-and-white tracing plate (Petersen 1923), 23 traced paths reviewed against overview and both contact sheets.",
+  "records": [
+    {
+      "source_id": "wikimedia_122466342",
+      "source_sha256": "b9d7eb0b86239f1d7ed9cdfd9ee77ec9e8a657e9956896d352260b66240865c5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Leirfall_Tb187_Kalkering_1B_Petersen_1923.jpg",
+      "figma_board": "136:11",
+      "figma_candidate": "135:140",
+      "figma_export_sha256": "d63daa1f35dfa19b2e3a5b273f10b818e79356ae86dd5345f7fa43fe1668d2cd",
+      "submission_id": "02578cb5425ceb625aca38eb",
+      "eligible_ids": [
+        "new-wikimedia-122466342-lower-02",
+        "new-wikimedia-122466342-middle-01",
+        "new-wikimedia-122466342-middle-02",
+        "new-wikimedia-122466342-middle-04",
+        "new-wikimedia-122466342-middle-05",
+        "new-wikimedia-122466342-middle-06",
+        "new-wikimedia-122466342-middle-07",
+        "new-wikimedia-122466342-middle-09",
+        "new-wikimedia-122466342-upper-03",
+        "new-wikimedia-122466342-upper-04",
+        "new-wikimedia-122466342-upper-06",
+        "new-wikimedia-122466342-upper-08",
+        "new-wikimedia-122466342-upper-09",
+        "new-wikimedia-122466342-upper-11"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-122466342-lower-01",
+        "new-wikimedia-122466342-lower-03",
+        "new-wikimedia-122466342-middle-03",
+        "new-wikimedia-122466342-middle-08",
+        "new-wikimedia-122466342-upper-01",
+        "new-wikimedia-122466342-upper-02",
+        "new-wikimedia-122466342-upper-05",
+        "new-wikimedia-122466342-upper-07",
+        "new-wikimedia-122466342-upper-10"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/DB-TRACE-001/b9d7eb0b86239f1d7ed9cdfd9ee77ec9e8a657e9956896d352260b66240865c5/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 23 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 135:140 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/DB-TRACE-001/b9d7eb0b86239f1d7ed9cdfd9ee77ec9e8a657e9956896d352260b66240865c5/scene.json",
+      "eligibility_reason": "Applied the strict rule: eligible only when a path is one isolated, closed or clearly complete figure outline sitting on source ink. Withheld contact complexes (lower-01, lower-03, middle-03), open arcs and strokes (middle-08, upper-01, upper-02, upper-07, upper-10) and the irregular branching form upper-05, where extent is uncertain. In total 14 are eligible and 9 are withheld. The plate has no numbered entries, so each distinct oval or outline was treated as one figure.",
+      "unresolved": "Open-ended figures such as upper-06, middle-01 and upper-09 were judged eligible although their outlines are open or have small gaps. The small detached arc (component 21) next to middle-03 is untraced and was not evaluated. Whether the open arcs are carvings or partial outlines cannot be told from the image. new-wikimedia-122466342-middle-03: Inspected on the source crop: the path holds no printed ink. The small hook above it is a separate ink component that the tracing spec leaves unassigned. The path joins a looped figure and a divided oval through a line and stays withheld as a contact complex.",
+      "traced_by": "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
+      "tracing_note": "The plate has no printed figure numbers, so each carved outline became one group with neutral position names (upper-01..11, middle-01..09, lower-01..03, ordered by x within three y-bands). I excluded only what the plate prints as annotation: frame lines (1, 106, 107), the 'Tb 187' label, the N letter and arrow, the caption text, the '0' and '50 cm' numerals, and the scale bar (83 components). I kept the supplied mask, and the build's review sheets and residual image show all outlines on carving ink with only annotation left untraced.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "84e41299391cf2499f64aea303deb7f904200fb0cb2bc31cae39f7da5d678099",
+        "ink_components": 107,
+        "groups": 23,
+        "excluded_components": 83,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "database review fleet: one reviewer and one independent verifier per source (Claude Sonnet), source images inspected through review sheets, 2026-12-01",
+      "decisions": {
+        "new-wikimedia-122466342-lower-01": "two oval outlines touching/fused in one path (contact complex)",
+        "new-wikimedia-122466342-lower-02": "single closed oval outline, isolated, red sits on ink",
+        "new-wikimedia-122466342-lower-03": "oval fused with neighbouring open outline; two figures in one path",
+        "new-wikimedia-122466342-middle-01": "one elongated outline with cross stroke, isolated and complete",
+        "new-wikimedia-122466342-middle-02": "closed capsule outline with cross bar, isolated; no detached stub seen in crop",
+        "new-wikimedia-122466342-middle-03": "withheld; fleet flagged: Not in the eligible list. Its crop shows a separate small black hook just above the outline, which is untraced. It looks like a stray mark, not printed text. The path itself joins two figures (a triangle-and-line shape and a divided oval). I saw no title, number, scale bar, north arrow or frame ink inside any outline.; integration owner: Inspected on the source crop: the path holds no printed ink. The small hook above it is a separate ink component that the tracing spec leaves unassigned. The path joins a looped figure and a divided oval through a line and stays withheld as a contact complex.",
+        "new-wikimedia-122466342-middle-04": "single closed oval outline, isolated",
+        "new-wikimedia-122466342-middle-05": "single closed oval outline, isolated",
+        "new-wikimedia-122466342-middle-06": "single closed oval outline, isolated",
+        "new-wikimedia-122466342-middle-07": "single closed oval outline, isolated",
+        "new-wikimedia-122466342-middle-08": "open L-shaped stroke, fragment-like",
+        "new-wikimedia-122466342-middle-09": "single closed oval outline, isolated",
+        "new-wikimedia-122466342-upper-01": "open arc, fragment",
+        "new-wikimedia-122466342-upper-02": "small open arc, fragment",
+        "new-wikimedia-122466342-upper-03": "single closed elongated oval, isolated",
+        "new-wikimedia-122466342-upper-04": "single closed oval, isolated",
+        "new-wikimedia-122466342-upper-05": "irregular branching open curved form, extent and coherence uncertain",
+        "new-wikimedia-122466342-upper-06": "D-shaped outline with cross stroke, one connected isolated figure",
+        "new-wikimedia-122466342-upper-07": "open dome/arch with gap at base, incomplete outline",
+        "new-wikimedia-122466342-upper-08": "single closed oval, isolated",
+        "new-wikimedia-122466342-upper-09": "near-closed oval with tiny gap, isolated, complete as drawn",
+        "new-wikimedia-122466342-upper-10": "open U-shaped stroke, not a closed figure",
+        "new-wikimedia-122466342-upper-11": "single closed oval, isolated"
+      }
+    }
+  ]
+}
