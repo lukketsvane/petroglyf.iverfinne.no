@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "verified_editable_alternative_review_pending",
+  "source_id": "hs-306072b720f914f35c243af7",
+  "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+  "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
+  "reference": "Anders Hagen (1970), numbered plate excerpt",
+  "archive_path": "data/helleristninger-com/raw/97d41c9931ae-image032c.jpg",
+  "contributor": "Petroglyf Nordic scene reconstruction agent",
+  "figma_page_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+  "base_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-273",
+  "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=22-983",
+  "candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=22-1024",
+  "unresolved_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=22-988",
+  "unresolved_comments": 0,
+  "proposed_changes": [
+    {
+      "id": "hs-306072b720f914f35c243af7-n33",
+      "component_ids": [
+        54,
+        66,
+        70,
+        72,
+        76
+      ],
+      "fill": "#161616",
+      "bbox": [
+        1118,
+        252,
+        180,
+        96
+      ],
+      "pixels": 2881,
+      "source_parent": "hs-306072b720f914f35c243af7-n33",
+      "status": "candidate_element"
+    },
+    {
+      "id": "hs-306072b720f914f35c243af7-unassigned-059",
+      "component_ids": [
+        59
+      ],
+      "fill": "#969696",
+      "bbox": [
+        1128,
+        262,
+        10,
+        11
+      ],
+      "pixels": 64,
+      "source_parent": "hs-306072b720f914f35c243af7-n33",
+      "status": "unresolved_stroke"
+    },
+    {
+      "id": "hs-306072b720f914f35c243af7-unassigned-068",
+      "component_ids": [
+        68
+      ],
+      "fill": "#969696",
+      "bbox": [
+        1140,
+        285,
+        12,
+        11
+      ],
+      "pixels": 64,
+      "source_parent": "hs-306072b720f914f35c243af7-n33",
+      "status": "unresolved_stroke"
+    },
+    {
+      "id": "hs-306072b720f914f35c243af7-unassigned-069",
+      "component_ids": [
+        69
+      ],
+      "fill": "#969696",
+      "bbox": [
+        1134,
+        288,
+        5,
+        5
+      ],
+      "pixels": 16,
+      "source_parent": "hs-306072b720f914f35c243af7-n33",
+      "status": "unresolved_stroke"
+    }
+  ],
+  "source_review": "Compared the nine overlapping regions of draft 003 with the later numbered-001 Figma candidate and inspected source crops. Three detached marks to the left of the principal n33 outline have uncertain association and are reclassified as unresolved, not discarded. Retain the source-supported n34 interior stroke. Do not re-add ambiguous marks beneath n31; they may be modern annotation. Other regions and the contributor revision remain unchanged. Three touching groups remain unsplit. No archaeological identity, completeness, chronology or authentication is inferred.",
+  "comparison_to_local_draft_003": {
+    "27": {
+      "iou": 0.9964071856287425,
+      "different": 6,
+      "figma_only": 6,
+      "comparison_only": 0
+    },
+    "31": {
+      "iou": 0.7998212689901698,
+      "different": 672,
+      "figma_only": 8,
+      "comparison_only": 664
+    },
+    "32": {
+      "iou": 0.9982795698924731,
+      "different": 4,
+      "figma_only": 4,
+      "comparison_only": 0
+    },
+    "33": {
+      "iou": 0.9507438016528925,
+      "different": 149,
+      "figma_only": 149,
+      "comparison_only": 0
+    },
+    "34": {
+      "iou": 0.9518213866039953,
+      "different": 82,
+      "figma_only": 82,
+      "comparison_only": 0
+    },
+    "36": {
+      "iou": 0.9976784677887406,
+      "different": 4,
+      "figma_only": 4,
+      "comparison_only": 0
+    },
+    "44": {
+      "iou": 0.9993074792243767,
+      "different": 2,
+      "figma_only": 2,
+      "comparison_only": 0
+    },
+    "43": {
+      "iou": 0.9994590695997115,
+      "different": 3,
+      "figma_only": 3,
+      "comparison_only": 0
+    },
+    "40": {
+      "iou": 0.9973221117061974,
+      "different": 14,
+      "figma_only": 14,
+      "comparison_only": 0
+    }
+  },
+  "validation": {
+    "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+    "native_viewbox": "0 0 2226 884",
+    "figma_board_id": "9:110",
+    "figma_base_revision_id": "19:273",
+    "figma_revision_id": "22:983",
+    "figma_candidate_id": "22:1024",
+    "figma_unresolved_id": "22:988",
+    "candidate_regions": 17,
+    "unresolved_regions": 37,
+    "touching_groups": 3,
+    "unchanged_paths": 50,
+    "partition_comparison": {
+      "iou": 1.0,
+      "different_pixels": 0,
+      "a_pixels": 3015,
+      "b_pixels": 3015
+    },
+    "full_comparison": {
+      "iou": 1.0,
+      "different_pixels": 0,
+      "a_pixels": 181963,
+      "b_pixels": 181963
+    },
+    "updated_vector_checks": {
+      "hs-306072b720f914f35c243af7-n33": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 2876,
+        "b_pixels": 2876
+      },
+      "hs-306072b720f914f35c243af7-unassigned-059": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 63,
+        "b_pixels": 63
+      },
+      "hs-306072b720f914f35c243af7-unassigned-068": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 62,
+        "b_pixels": 62
+      },
+      "hs-306072b720f914f35c243af7-unassigned-069": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 14,
+        "b_pixels": 14
+      }
+    },
+    "raw_export_sha256": {
+      "figma-19-279-current.svg": "116fa2aae5276b308729cce03317ce241118890464baa45ab8c041847cb8102d",
+      "figma-19-278-original-unresolved.svg": "863c444926ca354fdeb0bd0184949d7a7686ea97732bb958422c0b05e531db25",
+      "figma-22-1024-proposal.svg": "0d33801f47ce4e307c6b97f7356a5cab87c927b29e1612a874c0c08affdda3b8",
+      "figma-22-988-unresolved.svg": "1168985b2cd8375f9f39c7983c7c3b88099f9f7d099220e029bbe717491413d7"
+    },
+    "clean_export_sha256": {
+      "candidate": "6523cdca38e4d1ad3452e55015e3034baa70a4de206753b3488f779d4a0ab903",
+      "unresolved": "256626e2e8cfe4296e26ba58ebfecbae4c5aa1a906fe872d9b12e94256ec190a",
+      "composition": "67c5caa30c2a7869b03bb3d15914c69dde0281108feb545d5fb0c592c1ac027e"
+    },
+    "source_partition_sha256": "88be5062244c5861db0631cb7d5c7a711e28c0b353f194d09c58197c869a77d2",
+    "status": "verified_geometry_review_proposal_not_archaeological_approval"
+  },
+  "local_export_directory": "data/nordic-scenes/ausevik-review",
+  "visual_check": "Source crops, full Figma proposal screenshot and independent native SVG render inspected.",
+  "failed_attempts": [
+    "Direct Figma SVG response exceeded output limit; asset export succeeded. Initial opaque-background mask metric corrected by excluding background; the final independent flattened-path check verifies exact geometry. Clone initially landed on page root; moved into the existing review board and verified."
+  ],
+  "integration": "Withheld. Existing catalogue_source_matches is empty and no matching review pack exists; research.figma_review submit cannot be performed without verified source/frame registration and rights. Source reuse rights unverified. Do not publish.",
+  "next_action": "Review touching groups 18?25, 28?30 and 37?38 only with source evidence; then inspect N?mforsen G:1 (hs-20eec1b93018a9087f48cab6, board 9:209) for an unclaimed batch. Bogge is being handled by a concurrent agent."
+}
