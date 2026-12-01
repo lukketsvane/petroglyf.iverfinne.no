@@ -169,7 +169,8 @@ def reconcile(active_claims):
     for file,key,label in [
         (FLEET/"scale-queue.json","sources","scale_queue"),
         (ROOT/"data/nordic-scenes/parallel-preflight-001/manifest.json","ready","manual_preflight"),
-        (FLEET/"source-frame-registration-proposals-20261201.json","source_frames","frame_registration_pending")
+        (FLEET/"source-frame-registration-proposals-20261201.json","source_frames","frame_registration_pending"),
+        (ROOT/"research/source-frame-proposals/helleristninger-com.json","source_frames","frame_registration_pending")
     ]:
         if file.is_file():
             for r in read(file).get(key,[]):
