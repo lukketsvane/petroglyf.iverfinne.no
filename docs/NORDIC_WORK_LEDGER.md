@@ -69,3 +69,11 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Verification after placement: every original SVG group ID present exactly once, zero missing or additional groups, each group contains editable vectors, native frame sizes match the source images, and source image frames are locked. Inspected rendered Figma board screenshots. This is structural and visual import verification, not a pixel-exact round-trip or archaeological approval.
 - Both boards are candidates. Holtaas retains source annotations and unresolved fragments; Alta retains uncertain contact boundaries. Rights for public release of the website-source images have not been verified. No production atlas geometry was changed.
 - Continue from the latest shared Figma review contributions; do not replace these boards with stale local files. The remaining bulk extraction inventory is not a verified reconstruction backlog.
+
+
+## 2026-12-01 / NR-001 Alta alternate partition synchronization
+
+- Added the four previously reconstructed boat parts to the existing Alta source board, without replacing its 87-group main candidate or locked source reference. Source composition ID e060c149b2ea129d; source SHA-256 e060c149b2ea129d5434d17d48b9b8f30c7140914caa807468544a06318f3cd5.
+- Alternate panel 9:19; [editable native frame 9:22](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-22), 934 x 1042 px. Four individually editable paths: bow-and-archer, raised-object, standing-anthropomorph, boat-hull-and-unassigned-contact-regions.
+- Exported the Figma frame with IDs and compared each path and the combined mask at native resolution against the local SVGs. All four and the union: IoU 1.0, zero differing pixels. Export SHA-256: a612b474678adb11319c2d7da189607a05e40e192e6b56460fe8c3803327b3c7. Local QA: data/figma-review/sync-pilots/alta-boat-parts-qa.json.
+- Candidate only: exact transfer of the proposed partition, not archaeological validation. Keep the alternate separate from the parent composition; do not count both as distinct finds. No production geometry changed.
