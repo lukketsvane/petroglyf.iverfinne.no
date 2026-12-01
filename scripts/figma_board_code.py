@@ -20,10 +20,6 @@ for folder in (Path(p) for p in sys.argv[2:]):
     configs.append({
         "sourceId": scene["source_id"], "title": scene["site"], "identity": scene["source_id"],
         "url": scene["source_url"], "sha": scene["source_sha256"], "width": scene["frame"][0], "height": scene["frame"][1], "paths": verify["paths"],
-        "note": (f"{verify['paths']} paths, each the exact outline of the ink components that the tracing spec assigns to one figure; "
-                 f"{verify['excluded_components']} components excluded as printed annotation; {verify['unassigned_components']} left unassigned. "
-                 "Connected regions are not authenticated motifs."),
-        "contributor": "Contributor: Petroglyf database fleet (spec by Claude Sonnet, scripts/trace_source.py) · Status: candidate, not approved · Preserve native coordinates.",
         "candidateUpload": uploads["candidate_node"], "originalUpload": uploads["original_node"], "expectedSha": verify["candidate_svg_sha256"], "expectedBytes": len(svg),
     })
 template = Path(__file__).with_name("figma_board_template.js").read_text(encoding="utf8")

@@ -58,7 +58,7 @@ const build = async CFG => {
   const board = figma.createFrame();
   board.name = 'Review / ' + CFG.sourceId;
   board.x = 0; board.y = boardY;
-  board.resize(boardW, notesTop + 4 * 24 + 22);
+  board.resize(boardW, notesTop + 2 * 24 + 22);
   board.fills = [{ type: 'SOLID', color: { r: 0.9607843160629272, g: 0.9607843160629272, b: 0.95686274766922 } }];
   board.clipsContent = false;
   const INK = { r: 0.0941176488995552, g: 0.0941176488995552, b: 0.10588235408067703 };
@@ -83,8 +83,6 @@ const build = async CFG => {
   text('02 / Candidate composition · ' + CFG.paths + ' editable paths', 'Bold', 18, PAD + W + GAP, 112, W);
   text('Source: ' + CFG.url + '  |  Native frame: ' + W + ' × ' + H + ' px', 'Medium', 15, PAD, notesTop, full);
   text('SHA-256: ' + CFG.sha, 'Medium', 15, PAD, notesTop + 24, full);
-  text(CFG.note, 'Medium', 15, PAD, notesTop + 48, full);
-  text(CFG.contributor, 'Medium', 15, PAD, notesTop + 72, full);
 
   board.appendChild(orig);
   orig.name = 'ORIGINAL | ' + CFG.sourceId;
