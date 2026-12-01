@@ -162,3 +162,11 @@ The linked ChatGPT project conversation was not readable through the connected b
 - [Figma review board 19:2](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-2), locked source 19:7, [editable candidate 19:205](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-205). Original dimensions retained, all 57 unique paths independently editable. Existing contributors' boards preserved.
 - Current Figma export was validated against every individual local region and the full source frame: IoU 1.0, zero differing pixels. Export SHA-256 32974d7df6e69fa1f6c89b7c3ce9471550670c0945cfc205df0d386ba5c54ca2; candidate submission 31380776a0e2d9bd223236d4 passed repository validation. Reproduction: python scripts/trace_borg_plate.py. Local outputs: data/nordic-scene-candidates/BORG-PLATE-7-2/2bdce3134995c471d316310137c907463ea5de39ac9ae755d57ca704ff8c8f39/ and data/figma-review/submissions/.
 - Next: reconcile the Borg 7:1/7:2 identity using authoritative source records and review unresolved contact boundaries. Keep this geometry in the Figma review queue; no public atlas geometry or geographic record was changed.
+
+
+## 2026-12-01 / Figma candidate app handoff: Evenhus, Borg, Tanum 65:1
+
+- Refreshed the live Figma inventory and configured 256 additional SVG export settings. The snapshot contains 26 source boards and 47 nonempty export-configured frames.
+- Published three additional candidate compositions: Evenhus (11 groups), Borg (57), and Tanum 65:1 (165). Current Figma SVG downloads retained all 233 groups and native dimensions. Borg remains a source-plate candidate with conflicting catalogue/plate identity; no geographic assignment is made.
+- Public preview now contains 10 candidate variants and 719 independently exportable groups; 37 review frames remain indexed without public geometry. The new Ausevik website-source variants remain withheld pending reuse-rights review.
+- Local production build and reconstruction browser tests passed. No raw plates or archaeological approval were added.
