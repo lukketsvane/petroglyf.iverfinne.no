@@ -48,10 +48,14 @@ From the repository root:
 .\.venv\Scripts\python.exe -m research.release check
 ~~~
 
-The local vector compositions and their checksum manifest are under data/scenes/. The public /scenes/ explorer uses only the existing eligible atlas shapes, reconstructing their original position from the verified normalization transform.
+The local vector compositions and their checksum manifest are under data/scenes/. The public /scenes/ explorer uses only the existing eligible atlas shapes, with an individually loadable JSON payload for each source frame under public/scene-data/. Each payload retains the exact archived path, native viewBox, affine transform, source attribution and trace-review status. The index includes payload checksums. The workspace can fit the observed geometry, show the full source frame, pan and zoom, isolate individual elements, and export a composition or element SVG with provenance metadata.
 
 The first reconstruction pass includes 3,937 source compositions, of which 3,526 contain multiple archived regions. The database retains 26,260 archived elements; known exclusions are withheld from the composition SVGs and release candidate. There are 98 frames at the legacy 24-region extraction cap. No complete archaeological scene count or reviewed semantic grouping is claimed by this automatic pass.
 
 ## Future validation
 
 Review source imagery and scene boundaries, record partial and missing elements, separate modern annotation from ancient motifs, and register multiple source observations only when their correspondence can be documented. Keep the original source, extracted region, interpreted component and scene membership distinct.
+
+## Review workbench
+
+Run research.workbench check to verify the public payload hashes and compare every exported path and transform with the local catalogue. The scenes export also regenerates data/scene-review-queue.csv, covering all source frames. The queue distinguishes reviewable sources from missing originals, and flags major tracing disagreements, dimension conflicts, known exclusions and legacy crop limits. Its order is a practical review priority, not an archaeological confidence ranking. New ingestion candidates are not automatically promoted to the public atlas.

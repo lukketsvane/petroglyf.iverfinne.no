@@ -9,7 +9,8 @@
   "search.exclude": {
     "**/helleristninger/**": true,
     "**/data/**": true,
-    "**/atlas/*.json": true
+    "**/atlas/*.json": true,
+    "**/public/scene-data/**": true
   },
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
 }

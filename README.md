@@ -25,6 +25,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-research.txt
 .\.venv\Scripts\python.exe -m research.catalog build
 .\.venv\Scripts\python.exe -m research.scenes export
+.\.venv\Scripts\python.exe -m research.workbench check
 .\.venv\Scripts\python.exe -m research.catalog check
 .\.venv\Scripts\python.exe -m research.release build
 .\.venv\Scripts\python.exe -m research.release check
@@ -38,6 +39,7 @@ The Python commands require the local research snapshot. Restore it once with th
 |---|---|
 | app/ | Next.js pages, shared shell and public data routes |
 | atlas/ | Curated web data and existing map/form rendering engines |
+| public/scene-data/ | Generated native SVG path payloads, loaded one composition at a time |
 | research/ | Catalogue construction, integrity audits and dataset exports |
 | scripts/ | Snapshot restoration and public register generation |
 | tests/ | Data validation and browser regression tests |

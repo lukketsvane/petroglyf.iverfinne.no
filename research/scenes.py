@@ -278,8 +278,9 @@ FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USIN
     require(frames,"No web scene matches")
     rows=sorted(frames.values(),key=lambda v:(-len(v["members"]),v["id"]))
     payload={"schema_version":1,"coverage":"partial_source_compositions","scenes":rows,"unmatched_figures":len(misses)}
-    (atlas/"scenes.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":")),encoding="utf8")
-    return {"web_compositions":len(rows),"web_elements":sum(len(r["members"]) for r in rows),"unmatched_figures":len(misses)}
+    from .workbench import export_workbench
+    report=export_workbench(db,atlas,payload)
+    return {"web_compositions":len(rows),"web_elements":sum(len(r["members"]) for r in rows),"unmatched_figures":len(misses),**report}
 
 
 def main():

@@ -187,11 +187,26 @@ const targetId=figures.rows[targetScene.members[0][0]][17];
 await send('Emulation.setDeviceMetricsOverride',{width:1200,height:800,deviceScaleFactor:1,mobile:false});
 await send('Page.navigate',{url:new URL('scenes/?figure='+encodeURIComponent(targetId),atlasUrl).href});
 await until("!!document.querySelector('#source-composition path')",150);
-const actual=await ev("Array.from(document.querySelectorAll('#source-composition path')).map(p=>[p.dataset.element,p.getAttribute('transform')])");
-assert.deepEqual(actual,targetScene.members.map(([i,k,x,y])=>[figures.rows[i][17],'matrix('+k+' 0 0 '+k+' '+x+' '+y+')']));
+const native=await(await fetch(new URL(targetScene.geometry_url,atlasUrl))).json();
+const actual=await ev("Array.from(document.querySelectorAll('#source-composition path')).map(p=>[p.dataset.element,p.getAttribute('transform'),p.getAttribute('d'),p.getAttribute('fill-rule')])");
+assert.deepEqual(actual,native.elements.map(e=>[e.id,'matrix('+e.matrix.join(' ')+')',e.path,e.fill_rule]));
+assert.equal(await ev("performance.getEntriesByType('resource').filter(e=>/thumbs-\\d+\\.json/.test(e.name)).length"),0,'scene fetched the whole thumbnail corpus');
+const fitted=await ev("document.querySelector('#source-composition').getAttribute('viewBox')");
+await ev("document.querySelector('[aria-label=\"Zoom in\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')!=="+JSON.stringify(fitted));
+await ev("document.querySelector('[aria-label=\"Show source frame\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')==="+JSON.stringify(native.frame.join(' ')));
+await ev("document.querySelector('[aria-label=\"Fit traced geometry\"]').click()");
+await until("document.querySelector('#source-composition').getAttribute('viewBox')==="+JSON.stringify(fitted));
 assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),targetScene.members.length-1);
 await ev("document.querySelector('.scene-footer button').click()");
 assert.equal(await ev("document.querySelectorAll('#source-composition .muted').length"),0);
+await ev("(()=>{const original=URL.createObjectURL;URL.createObjectURL=b=>{window.__exportedSvg=b;return original.call(URL,b)};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.download)click.call(this)}})()");
+await ev("document.querySelector('.svg-export').click()");
+const exported=await ev("window.__exportedSvg.text()");
+assert(exported.includes('partial_or_unknown')&&exported.includes(native.source_sha256),'missing export provenance');
+assert.equal(await ev("window.__exportedSvg.text().then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml');const p=[...d.querySelectorAll('path')],q=[...document.querySelectorAll('#source-composition path')];return p.length===q.length&&p.every((a,i)=>a.getAttribute('d')===q[i].getAttribute('d')&&a.getAttribute('transform')===q[i].getAttribute('transform'))})"),true,'SVG export changed native geometry');
+
 if(process.env.SCENE_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.SCENE_SCREENSHOT,Buffer.from(shot.data,'base64'))}
 await ev("Array.from(document.querySelectorAll('.scene-mode button')).find(b=>b.textContent==='elements').click()");
 await until("!!document.querySelector('.scene-element-grid button')");
@@ -201,7 +216,17 @@ await until("document.querySelector('.scene-element-grid button').getAttribute('
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
 await sleep(200);
 assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'scene explorer horizontal overflow');
-console.log('PASS: source composition restores exact element transforms, element view and mobile layout');
+await ev("Array.from(document.querySelectorAll('.scene-mode button')).find(b=>b.textContent==='composition').click()");
+await until("!!document.querySelector('#source-composition')");
+const rectScene=await ev("(()=>{const r=document.querySelector('#source-composition').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}})()");
+assert(rectScene.w>50&&rectScene.h>50,'composition has no usable mobile viewport');
+const beforePinch=await ev("document.querySelector('#source-composition').getAttribute('viewBox')");
+await touch('touchStart',[[rectScene.x-25,rectScene.y,1],[rectScene.x+25,rectScene.y,2]]);
+await touch('touchMove',[[rectScene.x-50,rectScene.y,1],[rectScene.x+50,rectScene.y,2]]);
+await touch('touchEnd',[]);await sleep(200);
+assert.notEqual(await ev("document.querySelector('#source-composition').getAttribute('viewBox')"),beforePinch,'scene pinch did not zoom');
+assert.equal(await ev("document.body.classList.contains('forms')"),false);
+console.log('PASS: native archive paths and transforms, lazy loading, SVG export, fit, zoom, pinch and mobile layout');
 assert.equal(errors.length,0,JSON.stringify(errors));
 console.log('PASS: mobile viewport, both pinch gestures, mode swap, camera retention, family filter, palette, time filter');
 }catch(e){console.error(e);process.exitCode=1}finally{ws?.close();chrome.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}}

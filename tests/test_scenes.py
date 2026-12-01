@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from research.scenes import build_scenes, frame_dimensions, normalized_transform, validate_scenes
+from research.workbench import check_public
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -81,3 +82,9 @@ class SceneTests(unittest.TestCase):
         self.assertEqual({m[0] for m in members},expected)
         self.assertTrue(all(m[1]>0 and all(math.isfinite(v) for v in m[1:]) for m in members))
         self.assertTrue(all(s["width"]>0 and s["height"]>0 for s in index["scenes"]))
+
+    def test_native_scene_payloads(self):
+        result=check_public(ROOT/"atlas")
+        index=json.loads((ROOT/"atlas/scenes.json").read_text(encoding="utf8"))
+        self.assertEqual(result["native_payloads"],len(index["scenes"]))
+        self.assertEqual(result["native_elements"],sum(len(s["members"]) for s in index["scenes"]))
