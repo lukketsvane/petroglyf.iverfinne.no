@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,7 +160,7 @@ def rasterize(d, width, height):
 
 
 def numbered_images(image, labels, components, out, excluded=()):
-    """An overview and enlarged tiles with every ink component tinted and numbered."""
+    """An overview and enlarged, overlapping tiles with every ink component tinted and numbered."""
     rng = np.random.default_rng(7)
     palette = rng.integers(40, 215, size=(len(components) + 1, 3), dtype=np.uint8)
     palette[0] = 255
@@ -175,20 +175,31 @@ def numbered_images(image, labels, components, out, excluded=()):
         pen.text((c["bbox"][0] * scale, max(0, c["bbox"][1] * scale - 10)), str(c["id"]), fill="black")
     overview.save(out / "numbered.jpg", quality=88)
     image.resize(overview.size, Image.LANCZOS).save(out / "source.jpg", quality=88)
-    tiles, size = [], 1200
-    if scale < 0.75:
-        for ty in range(0, height, size):
-            for tx in range(0, width, size):
-                inside = [c for c in components if c["bbox"][0] < tx + size and c["bbox"][2] > tx and c["bbox"][1] < ty + size and c["bbox"][3] > ty]
-                if not inside:
-                    continue
-                tile = Image.blend(image.crop((tx, ty, min(width, tx + size), min(height, ty + size))), tinted.crop((tx, ty, min(width, tx + size), min(height, ty + size))), 0.55)
-                pen = ImageDraw.Draw(tile)
-                for c in inside:
-                    pen.text((max(0, c["bbox"][0] - tx) + 2, max(0, c["bbox"][1] - ty - 11)), str(c["id"]), fill=(200, 0, 0))
-                name = f"tile-y{ty:05d}-x{tx:05d}.jpg"
-                tile.save(out / name, quality=88)
-                tiles.append({"file": name, "origin": [tx, ty], "components": [c["id"] for c in inside]})
+    # Enlarged tiles: the tinted components over the source, each id on a white label, readable also on small plates.
+    columns, rows = min(5, max(1, -(-width // 600))), min(5, max(1, -(-height // 450)))
+    step_x, step_y, overlap = -(-width // columns), -(-height // rows), 30
+    zoom = max(1.0, min(4.0, 1500 / (step_x + overlap)))
+    font = ImageFont.load_default(size=15)
+    tiles = []
+    for row in range(rows):
+        for column in range(columns):
+            x0, y0 = max(0, column * step_x - overlap), max(0, row * step_y - overlap)
+            x1, y1 = min(width, (column + 1) * step_x + overlap), min(height, (row + 1) * step_y + overlap)
+            inside = [c for c in components if c["bbox"][0] < x1 and c["bbox"][2] > x0 and c["bbox"][1] < y1 and c["bbox"][3] > y0]
+            if not inside:
+                continue
+            box = (x0, y0, x1, y1)
+            tile = Image.blend(image.crop(box), tinted.crop(box), 0.6).resize((round((x1 - x0) * zoom), round((y1 - y0) * zoom)), Image.NEAREST if zoom >= 2 else Image.LANCZOS)
+            pen = ImageDraw.Draw(tile)
+            for c in inside:
+                cx, cy = (max(c["bbox"][0], x0) - x0) * zoom, (max(c["bbox"][1], y0) - y0) * zoom
+                label = str(c["id"])
+                left, top = max(0, cx - 2), max(0, cy - 17)
+                pen.rectangle((left, top, left + 9 * len(label) + 4, top + 16), fill="white", outline=tuple(int(v) for v in palette[c["id"]]))
+                pen.text((left + 2, top), label, fill="black", font=font)
+            name = f"tile-r{row + 1}-c{column + 1}.jpg"
+            tile.save(out / name, quality=90)
+            tiles.append({"file": name, "source_box": [x0, y0, x1, y1], "zoom": round(zoom, 3), "components": [c["id"] for c in inside]})
     return {"overview_scale": scale, "tiles": tiles}
 
 
