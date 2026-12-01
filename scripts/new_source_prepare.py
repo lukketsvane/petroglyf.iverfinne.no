@@ -24,6 +24,12 @@ for sid in sys.argv[4:]:
         print("skip", sid, "not in the catalogue with a frame")
         continue
     sha, raw, site, country, url, holder, licence, media, title, w, h, regions = row
+    if (root / "research/ingestions" / (sha + ".json")).is_file() or db.execute(
+        "SELECT 1 FROM ingestions i JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE s.sha256=? LIMIT 1",
+        (sha,),
+    ).fetchone():
+        print("skip", sid, "already ingested")
+        continue
     key = sha[:12]
     if sid not in held:
         out = subprocess.run([str(venv), "scripts/project_coordination.py", "claim", "--owner", "database", "--run", "database-trace-" + key, "--source-id", sid, "--sha256", sha],
