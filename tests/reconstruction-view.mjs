@@ -4,12 +4,31 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {grooveDistances,reliefPixels} from '../app/reconstructions/relief-model.mjs';
+
+const mask=Uint8Array.from([
+  0,0,0,0,0,0,0,
+  0,255,255,255,0,255,0,
+  0,255,255,255,0,255,0,
+  0,255,255,255,0,255,0,
+  0,0,0,0,0,0,0
+]);
+const distance=grooveDistances(mask,7,5);
+assert.equal(distance[2*7+2],2);
+assert.equal(distance[2*7+4],0);
+assert.equal(distance[2*7+5],1);
+const relief=reliefPixels(mask,7,5);
+const depthAt=i=>relief[i*4]*256+relief[i*4+1];
+assert(depthAt(16)>depthAt(15));
+assert.equal(depthAt(18),0);
+assert.equal(depthAt(19),depthAt(15));
+console.log('PASS recessed groove field: depth profile, intact gap, no grooves outside mask');
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const base=process.env.RECONSTRUCTION_URL||'http://127.0.0.1:18764/';
 const server=process.env.RECONSTRUCTION_URL?null:spawn('python',['-m','http.server','18764','--bind','127.0.0.1','--directory','out'],{stdio:'ignore'});
 const profile=mkdtempSync(join(tmpdir(),'petroglyf-recon-'));
-const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=18765','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_BIN||(process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':'chromium'),['--headless=new','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=18765','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let ws;
 try {
   let manifest;
@@ -49,6 +68,14 @@ try {
   await until("document.querySelector('.review-canvas svg')?.querySelectorAll('path').length>0");
   const current=manifest.sources.find(s=>s.source_id==='wikimedia_122019441')?.variants.find(v=>v.public)||published[0];
   assert.equal(await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').options.length"),current.element_count+1);
+  await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
+  const before=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
+  await ev("(()=>{const e=document.querySelector('[aria-label=\"Light direction\"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'45');e.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
+  await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(before));
+  await ev("document.querySelector('.relief-switch button:nth-child(2)').click()");
+  await until("!!document.querySelector('.tracing-display')&&!document.querySelector('.relief-stage')");
+  await ev("document.querySelector('.relief-switch button:nth-child(1)').click()");
+  await until("document.querySelector('.relief-stage')?.dataset.state==='ready'");
   const screenshot=await send('Page.captureScreenshot',{format:'png'});
   writeFileSync(join(tmpdir(),'petroglyf-reconstructions-verified.png'),Buffer.from(screenshot.data,'base64'));
   await ev("(()=>{const s=document.querySelector('[aria-label=\"Isolate editable element\"]');s.selectedIndex=1;s.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
@@ -56,6 +83,31 @@ try {
   assert(await ev("Array.from(document.querySelectorAll('.review-actions button')).some(b=>b.textContent.includes('export element'))"));
   await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').selectedIndex=0;document.querySelector('[aria-label=\"Isolate editable element\"]').dispatchEvent(new Event('change',{bubbles:true}))");
   await until("document.querySelector('.review-canvas svg')?.getAttribute('aria-label')==='Candidate composition'");
+  const representative=manifest.sources.find(s=>s.source_id==='shfa_134020'&&s.variants.some(v=>v.public));
+  if(representative){
+    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.includes("+JSON.stringify(representative.source_id)+"));e.click();return true})()");
+    await until("document.querySelector('.review-context h1')?.textContent.includes('Ausevik')&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    const setRange=async(label,value)=>ev("(()=>{const e=document.querySelector('[aria-label="+JSON.stringify(label)+"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,"+JSON.stringify(String(value))+");e.dispatchEvent(new Event('input',{bubbles:true}));return true})()");
+    const canvasData=()=>ev("document.querySelector('.relief-stage canvas').toDataURL()");
+    let previous=await canvasData();
+    await setRange('Light direction',225);
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
+    previous=await canvasData();
+    await setRange('Viewing tilt',35);
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
+    previous=await canvasData();
+    await setRange('Interpretive depth',1.3);
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
+    const snap=await send('Page.captureScreenshot',{format:'png'});
+    writeFileSync(join(tmpdir(),'petroglyf-relief-ausevik.png'),Buffer.from(snap.data,'base64'));
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    assert(await ev("document.documentElement.scrollWidth<=390"));
+    assert(await ev("document.querySelector('.relief-stage canvas').clientWidth>0&&document.querySelector('.relief-stage canvas').clientHeight>0"));
+    await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
+    const view=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
+    await ev("document.querySelector('[aria-label=\"Zoom in\"]').click()");
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(view));
+  }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){
     await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.includes("+JSON.stringify(restricted.source_id)+"));e.click();return true})()");

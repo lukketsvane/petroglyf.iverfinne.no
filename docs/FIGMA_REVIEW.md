@@ -63,3 +63,10 @@ node tests/reconstruction-view.mjs
 ~~~
 
 The export script checks native dimensions, candidate layer counts, distinct IDs, recorded reuse terms and SVG structure; it outputs the public index and downloadable geometry in public/reconstruction-data/. Review the generated manifest and geometry, commit only the intended snapshot, and push main. After deployment, set RECONSTRUCTION_URL to https://petroglyf.iverfinne.no/ and rerun the browser test to verify the actual public assets. Preserve source attribution and candidate status in composition and independent-element SVG exports. A successful handoff does not establish archaeological completeness or authority.
+
+
+## Interpretive relief viewer
+
+The reconstruction explorer defaults to a shaded recessed-groove height field derived from the published candidate SVG alpha mask. A distance-to-edge profile controls groove depth without joining disconnected marks or replacing the original paths. Surface normals, directional shadows, oblique viewing, source-relative procedural stone grain and adjustable depth are display-only. Depth and surface texture are not measured from the archival images. Neither the rendering nor the controls establish a metric 3D reconstruction. Use Tracing to inspect and export the unchanged source-frame vectors.
+
+The browser verification checks the height profile, intact gaps, zero groove depth outside the mask, lighting/tilt/depth/zoom changes, tracing mode, independent SVG export, source geometry checksums, and responsive layout. [Verified Ausevik preview](reconstruction-relief-preview.jpg).

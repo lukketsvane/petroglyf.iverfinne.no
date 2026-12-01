@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
+import ReliefSurface from './relief-surface';
 
 const number = new Intl.NumberFormat('en-GB');
 const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -25,6 +26,13 @@ export default function ReconstructionExplorer({manifest}) {
   const [selected,setSelected]=useState('');
   const [error,setError]=useState('');
   const [viewBox,setViewBox]=useState('');
+  const [reliefBox,setReliefBox]=useState('');
+  const [mode,setMode]=useState('relief');
+  const [angle,setAngle]=useState(225);
+  const [tilt,setTilt]=useState(22);
+  const [depth,setDepth]=useState(1);
+  const [zoom,setZoom]=useState(1);
+  const [resetKey,setResetKey]=useState(0);
   const group=useRef(null);
   const source=sources.find(s=>s.source_id===sourceId)||first;
   const variant=source.variants.find(v=>v.id===variantId);
@@ -56,11 +64,12 @@ export default function ReconstructionExplorer({manifest}) {
   },[variant]);
   useEffect(()=>{
     if(!current)return;
-    if(!element){setViewBox(current.viewBox);return;}
     const b=group.current?.getBBox();
-    if(b&&b.width+b.height>0){const p=Math.max(b.width,b.height,1)*.1;setViewBox([b.x-p,b.y-p,Math.max(b.width,1)+2*p,Math.max(b.height,1)+2*p].join(' '));}
-    else setViewBox(current.viewBox);
+    const fit=b&&b.width+b.height>0?(()=>{const p=Math.max(b.width,b.height,1)*.07;return [b.x-p,b.y-p,Math.max(b.width,1)+2*p,Math.max(b.height,1)+2*p].join(' ');})():current.viewBox;
+    setViewBox(element?fit:current.viewBox);
+    setReliefBox(fit);
   },[current,element]);
+  useEffect(()=>{setZoom(1);},[viewBox,reliefBox,variantId]);
   const inner=current?current.defs+'<g'+attrs(current.group_attributes)+'>'+(element?element.svg:current.elements.map(e=>e.svg).join(''))+'</g>':'';
   return <main className="scene-shell review-shell">
     <header className="scene-header"><nav aria-label="Atlas views"><a href="/">map</a><a href="/view/">forms</a><a href="/scenes/">scenes</a><span aria-current="page">reconstructions</span></nav><a href={manifest.workspace} target="_blank" rel="noreferrer">Figma ↗</a></header>
@@ -79,8 +88,11 @@ export default function ReconstructionExplorer({manifest}) {
             {current&&<select aria-label="Isolate editable element" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Full composition</option>{current.elements.map(e=><option key={e.id} value={e.id}>{e.id}</option>)}</select>}
           </div>
         </div>
-        <div className="review-canvas">
-          {variant?.public?(current?<svg aria-label={element?'Isolated candidate element':'Candidate composition'} viewBox={viewBox||current.viewBox} xmlns="http://www.w3.org/2000/svg" role="img" fill="none"><g ref={group} dangerouslySetInnerHTML={{__html:inner}}/></svg>:<p>{error||'Loading reconstruction…'}</p>):<div className="review-withheld"><h2>Figma review only</h2><p>{variant?.reason||'No candidate geometry available.'} Public geometry is withheld until reuse rights and source review permit export.</p><a href={variant?.figma_url||source.figma_url} target="_blank" rel="noreferrer">Open editable Figma layers ↗</a></div>}
+        <div className="review-canvas" data-mode={mode}>
+          {variant?.public?(current?<><div className="relief-toolbar">
+            <div className="relief-switch"><button aria-pressed={mode==='relief'} onClick={()=>setMode('relief')}>Relief</button><button aria-pressed={mode==='tracing'} onClick={()=>setMode('tracing')}>Tracing</button></div>
+            {mode==='relief'&&<div className="relief-controls"><label>Light<input aria-label="Light direction" type="range" min="0" max="360" value={angle} onChange={e=>setAngle(+e.target.value)}/></label><label>Tilt<input aria-label="Viewing tilt" type="range" min="0" max="55" value={tilt} onChange={e=>setTilt(+e.target.value)}/></label><label>Depth<input aria-label="Interpretive depth" type="range" min=".3" max="2" step=".1" value={depth} onChange={e=>setDepth(+e.target.value)}/></label><button aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(.6,z/1.3))}>-</button><button aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(12,z*1.3))}>+</button><button onClick={()=>{setZoom(1);setResetKey(k=>k+1);}}>Fit</button></div>}
+          </div><div className="review-geometry"><svg className={mode==='relief'?'tracing-measure':'tracing-display'} aria-label={element?'Isolated candidate element':'Candidate composition'} viewBox={viewBox||current.viewBox} xmlns="http://www.w3.org/2000/svg" role="img" fill="none"><g ref={group} dangerouslySetInnerHTML={{__html:inner}}/></svg><ReliefSurface markup={inner} viewBox={reliefBox||current.viewBox} sourceViewBox={current.viewBox} active={mode==='relief'} angle={angle} tilt={tilt} depth={depth} zoom={zoom} onZoom={setZoom} resetKey={resetKey}/></div></>:<p>{error||'Loading reconstruction…'}</p>):<div className="review-withheld"><h2>Figma review only</h2><p>{variant?.reason||'No candidate geometry available.'} Public geometry is withheld until reuse rights and source review permit export.</p><a href={variant?.figma_url||source.figma_url} target="_blank" rel="noreferrer">Open editable Figma layers ↗</a></div>}
         </div>
         <footer className="review-footer">
           <div className="review-provenance">
