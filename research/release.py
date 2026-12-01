@@ -103,11 +103,27 @@ configs:
 {configs}
 ---
 
-# Petroglyf: Nordic Rock Art (draft v0.2.0)
+# Petroglyf: Nordic Rock Art
 
-**Release candidate, not a published or fully validated archaeological dataset.**
+![Tree of forms: 50 archived traces in 25 shape clusters](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/tree-of-forms.png)
 
-Petroglyf catalogues derived vector tracings of historical rock carvings and associated records. It contains no source photographs, scans, raw archival image files or QA overlay images. Place names and source classifications are retained as recorded. Ten tables are linked by stable identifiers.
+Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries.
+
+[Atlas](https://petroglyf.iverfinne.no/) · [Form explorer](https://petroglyf.iverfinne.no/view/) · [Figma](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) · [GitHub](https://github.com/lukketsvane/petroglyf.iverfinne.no)
+
+*Shape similarity, not evolutionary ancestry. The figures below show selected archived vectors in original orientation, normalized for display.*
+
+## Visual research
+
+![Vessel morphology](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/vessel-morphology.png)
+
+![Human morphology](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/human-morphology.png)
+
+[Full morphology atlas](https://petroglyf.iverfinne.no/morphology.html) · [Selection, method and image hashes](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/selection.json)
+
+## Dataset contents
+
+**Research release candidate (v0.2.0), not fully archaeologically validated.** Ten linked tables contain derived vector paths and associated metadata, not raw source images, photographs, scans or QA overlays. Original place names and source classifications are retained.
 
 | Configuration | Records |
 |---|---:|

@@ -1,12 +1,20 @@
 # Petroglyf
 
-Petroglyf aims to become the world's largest and most comprehensive scientific database of petroglyphs.
+![Tree of forms: 50 archived traces in 25 shape clusters](docs/images/morphology-20261202/tree-of-forms.png)
 
-Every carving is individually traced, classified, dated, geolocated and linked to its original sources, preserving both individual motifs and complete compositions.
-
-Starting with the Nordic countries, the ambition is to establish an unprecedented global resource for archaeological research, comparative analysis, education and exploration.
+Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries. The aim is a comprehensive global scientific resource.
 
 [Atlas](https://petroglyf.iverfinne.no/) · [Form explorer](https://petroglyf.iverfinne.no/view/) · [Figma](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) · [Dataset](https://huggingface.co/datasets/lukketsvane/petroglyf)
+
+A similarity tree of 50 selected archived traces, grouped by silhouette distance. Not an evolutionary lineage.
+
+## Visual research
+
+![Vessel morphology](docs/images/morphology-20261202/vessel-morphology.png)
+
+![Human morphology](docs/images/morphology-20261202/human-morphology.png)
+
+[Explore the full morphology atlas](https://petroglyf.iverfinne.no/morphology.html) · [Selection and method](docs/images/morphology-20261202/selection.json)
 
 [Getting started](docs/GETTING_STARTED.md) · [Database workflow](docs/DATABASE_WORKFLOW.md) · [Data model](docs/DATA_MODEL.md) · [Agent coordination](AGENTS.md)
 
