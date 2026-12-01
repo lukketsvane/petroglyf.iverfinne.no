@@ -87,7 +87,18 @@ def structural_annotations(components, labels, width, height):
     return out
 
 
-def eligible_by_rule(components, labels, left_out):
+def thin_line_plate(components, labels, ids):
+    """Plate drawn in thin lines (outline figures, cracks, dashes): most candidates are mostly boundary pixels."""
+    edges = []
+    for c in components:
+        if c["id"] in ids:
+            x0, y0, x1, y1 = c["bbox"]
+            mask = labels[y0:y1, x0:x1] == c["id"]
+            edges.append((mask & ~ndimage.binary_erosion(mask)).sum() / c["pixels"])
+    return bool(edges) and float(np.median(edges)) > .15
+
+
+def isolated_figures(components, labels, left_out):
     """Substantial figure components that keep three pixels of clear paper to every other traced component."""
     traced = {c["id"] for c in components if c["id"] not in left_out and c["guess"] in ("figure", "dot")}
     out = []
@@ -102,6 +113,15 @@ def eligible_by_rule(components, labels, left_out):
         if not (set(np.unique(window[near])) - {0, c["id"]}) & traced:
             out.append(c["id"])
     return out
+
+
+def eligible_by_rule(components, labels, left_out):
+    """Large, not too sparse isolated figures; none on a thin-line plate."""
+    ids = set(isolated_figures(components, labels, left_out))
+    if thin_line_plate(components, labels, ids):
+        return []
+    return [c["id"] for c in components if c["id"] in ids and c["pixels"] >= .00035 * labels.size
+            and c["pixels"] >= .12 * (c["bbox"][2] - c["bbox"][0]) * (c["bbox"][3] - c["bbox"][1])]
 
 
 def trace(folder):

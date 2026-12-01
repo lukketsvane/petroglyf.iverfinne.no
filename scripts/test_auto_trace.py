@@ -38,6 +38,31 @@ class AnnotationTests(unittest.TestCase):
         cs=[component(1,[100,100,118,130],270),component(2,[200,200,260,260],3600)]
         self.assertEqual(trace.eligible_by_rule(cs,labels,set()), [2])
 
+    def test_component_small_for_its_plate_is_not_eligible(self):
+        labels = np.zeros((2000,2000), dtype=np.int32)
+        labels[100:130,100:130]=1
+        labels[200:260,200:260]=2
+        cs=[component(1,[100,100,130,130],900),component(2,[200,200,260,260],3600)]
+        self.assertEqual(trace.eligible_by_rule(cs,labels,set()), [2])
+
+    def test_sparse_component_is_not_eligible(self):
+        labels = np.zeros((1000,1000), dtype=np.int32)
+        labels[100:300,100:110]=1
+        labels[290:300,100:300]=1
+        labels[500:600,500:600]=2
+        cs=[component(1,[100,100,300,300],3900),component(2,[500,500,600,600],10000)]
+        self.assertEqual(trace.eligible_by_rule(cs,labels,set()), [2])
+
+    def test_thin_line_plate_has_no_eligible_components(self):
+        labels = np.zeros((600,600), dtype=np.int32)
+        cs=[]
+        for i, x in enumerate((20,220,420), 1):
+            labels[100:200,x:x+100]=i
+            labels[108:192,x+8:x+92]=0
+            cs.append(component(i,[x,100,x+100,200],int((labels==i).sum())))
+        self.assertTrue(trace.thin_line_plate(cs,labels,{1,2,3}))
+        self.assertEqual(trace.eligible_by_rule(cs,labels,set()), [])
+
 
 if __name__ == "__main__":
     unittest.main()
