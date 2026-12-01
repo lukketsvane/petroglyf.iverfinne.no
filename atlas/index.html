@@ -17,18 +17,18 @@
 html,body{height:100%;margin:0}
 body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #map{position:fixed;inset:0;background:var(--sea)}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:0;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .panel{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(880px,calc(100vw - 20px));padding:10px 12px 12px;z-index:1001}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border-radius:18px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .chip svg{width:20px;height:20px;flex:none}
 .chip small{color:var(--ink2);font-variant-numeric:tabular-nums}
 .chip[aria-pressed=false]{opacity:.38}
 .chip:focus-visible,.ib:focus-visible,input:focus-visible,.thumbs button:focus-visible{outline:2px solid var(--f1);outline-offset:2px}
-.ib{width:36px;height:36px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;text-decoration:none}
+.ib{width:36px;height:36px;border:0;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;text-decoration:none}
 .ib svg{width:18px;height:18px}
 .grow{flex:1}
-.register-controls{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink2);font-size:12px}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;border-radius:16px;padding:6px 10px;min-height:34px;max-width:70%;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr}.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
+.register-controls{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink2);font-size:12px}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;padding:6px 10px;min-height:34px;max-width:70%;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr}.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
 .time b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rng{position:relative;height:40px}
 .rng canvas{position:absolute;inset:0 0 14px;width:100%;height:26px}
@@ -60,7 +60,7 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .thumbs canvas{width:100%;height:auto;aspect-ratio:1;display:block}
 .boot{position:fixed;top:var(--pg-top,0px);left:0;right:0;height:2px;z-index:1003;pointer-events:none;background:var(--fill)}
 .boot::after{content:"";display:block;height:100%;width:var(--p,6%);background:var(--ink2);transition:width .3s ease}
-.boot.err{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--pg-top,0px) + 10px);height:auto;padding:8px 14px;font-size:13px;background:var(--glass);border:1px solid var(--edge);border-radius:18px}
+.boot.err{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--pg-top,0px) + 10px);height:auto;padding:8px 14px;font-size:13px;background:var(--glass);border:0}
 .boot.err::after{display:none}
 .boot[hidden]{display:none}
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
@@ -358,7 +358,7 @@ function paintCluster(ctx,q,x,y,g,dpr,rows){
 const Glyphs = L.Layer.extend({
   onAdd(m){ this._c = L.DomUtil.create('canvas','glyphs'); m.getPanes().overlayPane.appendChild(this._c); m.on('move zoom moveend zoomend resize viewreset', this.requestDraw, this); this.draw(); },
   onRemove(m){ m.off('move zoom moveend zoomend resize viewreset',this.requestDraw,this);cancelAnimationFrame(this._raf||0);this._c.remove(); },
-  requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()});},
+  requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()})},
   draw(){
     if (!S.F||!this._map) return;
     const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
