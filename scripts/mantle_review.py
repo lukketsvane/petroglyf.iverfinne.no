@@ -8,7 +8,7 @@
     python mantle_review.py groups <out dir> <model id> <workers> <plate folder | @file with folders>...
 
 groups: one request per candidate figure in groups.json (group_strokes.py): the plate with the group highlighted and a
-close crop; path_id is "g<first component id>-<members>". MANTLE_ONLY there is a list of "<folder name>/<path_id>".
+close crop (MANTLE_VARIANT=strict adds a stricter question); path_id is "g<first component id>-<members>". MANTLE_ONLY there is a list of "<folder name>/<path_id>".
 
 MANTLE_VARIANT (default none) is a comma-separated list: sharp adds drawing conventions to the question, context
 (plates only) adds the whole plate downscaled with the crop's place marked. MANTLE_FLEX=1 asks for the flex service
@@ -72,6 +72,11 @@ GROUP = (
     "figure = the magenta ink is one complete carved figure or sign. part = a piece of a larger figure whose other ink is not magenta. "
     "several = two or more separate figures. natural = cracks, fissures, flaking, rock edges. annotation = printed text, numbers, "
     "scale bar, north arrow, frame or boundary line. A meaningless stroke or tangle is not a figure."
+)
+STRICT = (
+    "\nBe strict: most candidates are NOT figures. Answer figure only if you can name what it depicts and nothing of it is missing. "
+    "A single line, arc or bar, a piece of an outline, a group of two or more figures, speckle noise or texture from a photograph, "
+    "and shapes following cracks are never figure. When in doubt, answer part, natural or unclear."
 )
 VARIANT = [name for name in os.environ.get("MANTLE_VARIANT", "").split(",") if name]
 
@@ -293,7 +298,7 @@ if __name__ == "__main__":
     elif mode == "plates":
         run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder) for folder in folders(sys.argv[5:])))
     elif mode == "groups":
-        run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder, group_crops) for folder in folders(sys.argv[5:])), GROUP)
+        run(directory, sys.argv[3], int(sys.argv[4]), (plate(folder, group_crops) for folder in folders(sys.argv[5:])), GROUP + (STRICT if "strict" in VARIANT else ""))
     elif mode == "kind":
         kinds(directory, sys.argv[3], int(sys.argv[4]), folders(sys.argv[5:]))
     elif mode == "apply":
