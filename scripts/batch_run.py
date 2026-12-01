@@ -287,7 +287,7 @@ def tokens(path):
             except (ValueError, AttributeError):
                 continue
             content = message.get("content")
-            uploading = uploading or any(isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name", "").endswith("__upload_assets") for b in content if isinstance(content, list))
+            uploading = uploading or any(isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name", "").endswith("__upload_assets") for b in (content if isinstance(content, list) else []))
             if not usage or message.get("id") in seen:
                 continue
             seen.add(message.get("id"))
