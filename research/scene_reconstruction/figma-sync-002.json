@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "workspace_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "source_batch": "data/nordic-scenes/batch-002",
+  "source_manifest_sha256": "181841cb0975ee81ab7bb5ef370246f3d6b44f4ded828820994bc9b298fcc03b",
+  "shared_main_observed": "5236cdd357ccb87ab962ff69c24512754ed2e6da",
+  "sync_status": "verified",
+  "summary": {
+    "source_compositions": 17,
+    "candidate_elements": 118,
+    "unresolved_ink_components": 5538,
+    "editable_review_ink_vectors": 31,
+    "editable_vectors_total": 149,
+    "import_chunks": 24,
+    "reused_source_boards": 2
+  },
+  "verification": "Every imported SVG vector matched its local canonical contour signature in native frame coordinates (including quarter-pixel positions, no rotation or rescale, and even-odd winding); final independent node inventory checked source identity, native frame dimensions, all candidate and unresolved batches and vector counts. Unresolved connected components are represented by grouped editable compound paths, not independently authenticated motifs. This verifies synchronization, not archaeological completeness.",
+  "records": [
+    {
+      "scene_id": "hs-a3a114dc16f073e88b11fcd9",
+      "site": "Holtås",
+      "country": "NO",
+      "source_sha256": "a3a114dc16f073e88b11fcd9a23389fd48f82ec365f20baca45dfaf60fa1b51b",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image126.jpg",
+      "native_frame_px": [
+        1870,
+        1512
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-11",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-60",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-64",
+      "candidate_elements": 10,
+      "unresolved_strokes": 280,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:66",
+          "count": 10,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:74",
+              "expected": 10,
+              "vectors": 10
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:65",
+          "count": 280,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:71",
+              "expected": 139,
+              "vectors": 2
+            },
+            {
+              "chunk": "001",
+              "id": "9:85",
+              "expected": 141,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-e060c149b2ea129d5434d17d",
+      "site": "Alta",
+      "country": "NO",
+      "source_sha256": "e060c149b2ea129d5434d17d48b9b8f30c7140914caa807468544a06318f3cd5",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image030b.jpg",
+      "native_frame_px": [
+        934,
+        1042
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-2",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-28",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-32",
+      "candidate_elements": 18,
+      "unresolved_strokes": 98,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:34",
+          "count": 18,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:41",
+              "expected": 18,
+              "vectors": 18
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:33",
+          "count": 98,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:39",
+              "expected": 98,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-9021515d3172e6421462f6d6",
+      "site": "Bogge I",
+      "country": "NO",
+      "source_sha256": "9021515d3172e6421462f6d64b6f3570497f1ae6bb0f280536d815ca01728369",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image018e.jpg",
+      "native_frame_px": [
+        2486,
+        836
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-87",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-87",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-91",
+      "candidate_elements": 9,
+      "unresolved_strokes": 201,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:93",
+          "count": 9,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:100",
+              "expected": 9,
+              "vectors": 9
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:92",
+          "count": 201,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:98",
+              "expected": 201,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-306072b720f914f35c243af7",
+      "site": "Ausevik",
+      "country": "NO",
+      "source_sha256": "306072b720f914f35c243af7a2728184ba64defaa4aa8f65326b4dd0e4092cad",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
+      "native_frame_px": [
+        2226,
+        884
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-114",
+      "candidate_elements": 3,
+      "unresolved_strokes": 227,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:116",
+          "count": 3,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:123",
+              "expected": 3,
+              "vectors": 3
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:115",
+          "count": 227,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:121",
+              "expected": 97,
+              "vectors": 1
+            },
+            {
+              "chunk": "001",
+              "id": "9:127",
+              "expected": 130,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-f19a19ce619703589e9c7eef",
+      "site": "Skogerveien, Drammen",
+      "country": "NO",
+      "source_sha256": "f19a19ce619703589e9c7eefc22ad0090f1964f9fa7b5a4c67fee23930309e38",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image031b.jpg",
+      "native_frame_px": [
+        1724,
+        994
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-130",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-130",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-134",
+      "candidate_elements": 8,
+      "unresolved_strokes": 55,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:136",
+          "count": 8,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:143",
+              "expected": 8,
+              "vectors": 8
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:135",
+          "count": 55,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:141",
+              "expected": 55,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-20eec1b93018a9087f48cab6",
+      "site": "Nämforsen G:1",
+      "country": "SE",
+      "source_sha256": "20eec1b93018a9087f48cab66ccbf150eed9b49b3696044644f32f69c0732034",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image058c.jpg",
+      "native_frame_px": [
+        2326,
+        1466
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-209",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-209",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-213",
+      "candidate_elements": 13,
+      "unresolved_strokes": 1192,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:215",
+          "count": 13,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:223",
+              "expected": 13,
+              "vectors": 13
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:214",
+          "count": 1192,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:220",
+              "expected": 406,
+              "vectors": 2
+            },
+            {
+              "chunk": "001",
+              "id": "9:237",
+              "expected": 786,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-2ada80079ebd4149072b7a35",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "source_sha256": "2ada80079ebd4149072b7a358b7d6636fe4bcf8a84cde2057eba0ab84daf0e9e",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image025h.jpg",
+      "native_frame_px": [
+        1600,
+        1310
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-239",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-239",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-243",
+      "candidate_elements": 2,
+      "unresolved_strokes": 41,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:245",
+          "count": 2,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:253",
+              "expected": 2,
+              "vectors": 2
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:244",
+          "count": 41,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:250",
+              "expected": 41,
+              "vectors": 2
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-46ad86242f02b9f8322baf7c",
+      "site": "Kåfjord, Alta",
+      "country": "NO",
+      "source_sha256": "46ad86242f02b9f8322baf7c4d0c676cc15ba5932c7619546a9196d61473e8cf",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image052.jpg",
+      "native_frame_px": [
+        1042,
+        1202
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-256",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-256",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-260",
+      "candidate_elements": 6,
+      "unresolved_strokes": 372,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:262",
+          "count": 6,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:270",
+              "expected": 6,
+              "vectors": 6
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:261",
+          "count": 372,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:267",
+              "expected": 372,
+              "vectors": 2
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-4a19926c96c6707b02ff4a9a",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "source_sha256": "4a19926c96c6707b02ff4a9a7b2cc4c202b36625af42bd449f331011988ae4b5",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image051.jpg",
+      "native_frame_px": [
+        1044,
+        1202
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-284",
+      "candidate_elements": 6,
+      "unresolved_strokes": 350,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:286",
+          "count": 6,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:294",
+              "expected": 6,
+              "vectors": 6
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:285",
+          "count": 350,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:291",
+              "expected": 350,
+              "vectors": 2
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-87bcec3679618f7c80789bed",
+      "site": "Åmøya, Stavanger",
+      "country": "NO",
+      "source_sha256": "87bcec3679618f7c80789bedcdadabb9d41edbaadadfe93f10dada1e3ce4e81c",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image054.jpg",
+      "native_frame_px": [
+        1192,
+        1132
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-301",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-301",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-305",
+      "candidate_elements": 1,
+      "unresolved_strokes": 610,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:307",
+          "count": 1,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:314",
+              "expected": 1,
+              "vectors": 1
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:306",
+          "count": 610,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:312",
+              "expected": 610,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-e1c6ee5dee7c1bc68cc84f57",
+      "site": "Bardal",
+      "country": "NO",
+      "source_sha256": "e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image010c.jpg",
+      "native_frame_px": [
+        1468,
+        964
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-320",
+      "candidate_elements": 0,
+      "unresolved_strokes": 729,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:322",
+          "count": 0,
+          "batches": []
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:321",
+          "count": 729,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:327",
+              "expected": 615,
+              "vectors": 1
+            },
+            {
+              "chunk": "001",
+              "id": "9:329",
+              "expected": 114,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-68532c86a6b06ac58545622a",
+      "site": "Leiknes",
+      "country": "NO",
+      "source_sha256": "68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image053.jpg",
+      "native_frame_px": [
+        1052,
+        1520
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-335",
+      "candidate_elements": 0,
+      "unresolved_strokes": 23,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:337",
+          "count": 0,
+          "batches": []
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:336",
+          "count": 23,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:342",
+              "expected": 23,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "site": "Tessem, Steinkjer",
+      "country": "NO",
+      "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image034.jpg",
+      "native_frame_px": [
+        1342,
+        936
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-348",
+      "candidate_elements": 8,
+      "unresolved_strokes": 48,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:350",
+          "count": 8,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:357",
+              "expected": 8,
+              "vectors": 8
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:349",
+          "count": 48,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:355",
+              "expected": 48,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-f593d5d16813cca2b5506141",
+      "site": "Storsteinen, Alta",
+      "country": "NO",
+      "source_sha256": "f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image127.jpg",
+      "native_frame_px": [
+        2360,
+        778
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-370",
+      "candidate_elements": 0,
+      "unresolved_strokes": 606,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:372",
+          "count": 0,
+          "batches": []
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:371",
+          "count": 606,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:377",
+              "expected": 200,
+              "vectors": 2
+            },
+            {
+              "chunk": "001",
+              "id": "9:380",
+              "expected": 353,
+              "vectors": 1
+            },
+            {
+              "chunk": "002",
+              "id": "9:382",
+              "expected": 53,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-3ad2e1e7fd053943c7634e55",
+      "site": "Ekeberg, Oslo",
+      "country": "NO",
+      "source_sha256": "3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image076b.jpg",
+      "native_frame_px": [
+        1402,
+        918
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-388",
+      "candidate_elements": 8,
+      "unresolved_strokes": 286,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:390",
+          "count": 8,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:398",
+              "expected": 8,
+              "vectors": 8
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:389",
+          "count": 286,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:395",
+              "expected": 286,
+              "vectors": 2
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-28bfbc88b213395a14dea639",
+      "site": "Tanum 271:1, surface A",
+      "country": "SE",
+      "source_sha256": "28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image079.jpg",
+      "native_frame_px": [
+        1110,
+        1294
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-6",
+      "candidate_elements": 3,
+      "unresolved_strokes": 1,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:8",
+          "count": 3,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:15",
+              "expected": 3,
+              "vectors": 3
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:7",
+          "count": 1,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:13",
+              "expected": 1,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    },
+    {
+      "scene_id": "hs-f35b86a79624105e1e91f0b3",
+      "site": "Alta, specific panel unresolved",
+      "country": "NO",
+      "source_sha256": "f35b86a79624105e1e91f0b38736f7b8c57f3d1d1204d10d40916e59a8ebec64",
+      "source_image_url": "https://helleristninger.com/helleristninger.fld/image024f.jpg",
+      "native_frame_px": [
+        1674,
+        1438
+      ],
+      "board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-407",
+      "revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-407",
+      "composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-411",
+      "candidate_elements": 23,
+      "unresolved_strokes": 419,
+      "groups": [
+        {
+          "kind": "candidate",
+          "id": "9:413",
+          "count": 23,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:420",
+              "expected": 23,
+              "vectors": 23
+            }
+          ]
+        },
+        {
+          "kind": "unresolved",
+          "id": "9:412",
+          "count": 419,
+          "batches": [
+            {
+              "chunk": "000",
+              "id": "9:418",
+              "expected": 243,
+              "vectors": 1
+            },
+            {
+              "chunk": "001",
+              "id": "9:444",
+              "expected": 176,
+              "vectors": 1
+            }
+          ]
+        }
+      ],
+      "sync_status": "verified",
+      "archaeological_review_status": "candidate",
+      "publication_status": "not_promoted"
+    }
+  ]
+}

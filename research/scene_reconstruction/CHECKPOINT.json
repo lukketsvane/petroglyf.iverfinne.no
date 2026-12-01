@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "coordination_reference": "https://chatgpt.com/g/g-p-6b0dfa6efc988191a4adeba23bcb1c20-petroglyf-iverfinne-no/c/6b0c385b-0b38-83eb-8e34-0626ae55f1d2",
-  "shared_main_observed": "345a97e",
+  "shared_main_observed": "5236cdd",
   "batch_manifest_sha256": "181841cb0975ee81ab7bb5ef370246f3d6b44f4ded828820994bc9b298fcc03b",
   "scope": "Full Nordic source compositions and evidence-based constituent motif separation. All new project language English.",
-  "work_partition": "Source acquisition and bulk tracing are already active on the shared checkout; focus this branch on semantic motif separation, annotation removal and review-ready handoffs. Do not repeat existing pilots.",
+  "work_partition": "Figma is the authoritative contribution and reconstruction workspace. Check source-specific boards, relevant comments and existing candidate revisions before working. Source acquisition and bulk tracing are active on the shared checkout; this branch focuses on semantic motif separation, source-grounded annotation removal and reviewed handoffs. Never overwrite concurrent contributions or reimport stale geometry.",
   "queue": [
     {
       "scene_id": "hs-28bfbc88b213395a14dea639",
@@ -16,7 +16,11 @@
       "candidate_elements": 3,
       "unresolved_strokes": 1,
       "catalogue_source_matches": [],
-      "next_action": "Prepare deduplicated candidate import; compare primary documentation before archaeological approval."
+      "next_action": "Review the synchronized Figma candidate against primary documentation. Export the latest Figma revision for subsequent validated integration, not the earlier local SVG.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-2",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-6"
     },
     {
       "scene_id": "hs-306072b720f914f35c243af7",
@@ -28,7 +32,11 @@
       "candidate_elements": 3,
       "unresolved_strokes": 227,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-114"
     },
     {
       "scene_id": "hs-20eec1b93018a9087f48cab6",
@@ -40,7 +48,11 @@
       "candidate_elements": 13,
       "unresolved_strokes": 1192,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-209",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-209",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-213"
     },
     {
       "scene_id": "hs-9021515d3172e6421462f6d6",
@@ -52,7 +64,11 @@
       "candidate_elements": 9,
       "unresolved_strokes": 201,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-87",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-87",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-91"
     },
     {
       "scene_id": "hs-f19a19ce619703589e9c7eef",
@@ -64,7 +80,11 @@
       "candidate_elements": 8,
       "unresolved_strokes": 55,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-130",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-130",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-134"
     },
     {
       "scene_id": "hs-2ada80079ebd4149072b7a35",
@@ -76,7 +96,11 @@
       "candidate_elements": 2,
       "unresolved_strokes": 41,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-239",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-239",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-243"
     },
     {
       "scene_id": "hs-3ad2e1e7fd053943c7634e55",
@@ -88,7 +112,11 @@
       "candidate_elements": 8,
       "unresolved_strokes": 286,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-384",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-388"
     },
     {
       "scene_id": "hs-46ad86242f02b9f8322baf7c",
@@ -100,7 +128,11 @@
       "candidate_elements": 6,
       "unresolved_strokes": 372,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-256",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-256",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-260"
     },
     {
       "scene_id": "hs-4a19926c96c6707b02ff4a9a",
@@ -112,7 +144,11 @@
       "candidate_elements": 6,
       "unresolved_strokes": 350,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-280",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-284"
     },
     {
       "scene_id": "hs-68532c86a6b06ac58545622a",
@@ -124,7 +160,11 @@
       "candidate_elements": 0,
       "unresolved_strokes": 23,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-335"
     },
     {
       "scene_id": "hs-87bcec3679618f7c80789bed",
@@ -136,7 +176,11 @@
       "candidate_elements": 1,
       "unresolved_strokes": 610,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-301",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-301",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-305"
     },
     {
       "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
@@ -148,7 +192,11 @@
       "candidate_elements": 8,
       "unresolved_strokes": 48,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-348"
     },
     {
       "scene_id": "hs-e1c6ee5dee7c1bc68cc84f57",
@@ -160,7 +208,11 @@
       "candidate_elements": 0,
       "unresolved_strokes": 729,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-316",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-320"
     },
     {
       "scene_id": "hs-f35b86a79624105e1e91f0b3",
@@ -172,7 +224,11 @@
       "candidate_elements": 23,
       "unresolved_strokes": 419,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-407",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-407",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-411"
     },
     {
       "scene_id": "hs-f593d5d16813cca2b5506141",
@@ -184,7 +240,11 @@
       "candidate_elements": 0,
       "unresolved_strokes": 606,
       "catalogue_source_matches": [],
-      "next_action": "Identify constituent motifs from the plate, exclude annotations explicitly, preserve overlapping geometry and record unresolved boundaries."
+      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-366",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-370"
     },
     {
       "scene_id": "hs-a3a114dc16f073e88b11fcd9",
@@ -196,7 +256,11 @@
       "candidate_elements": 10,
       "unresolved_strokes": 280,
       "catalogue_source_matches": [],
-      "next_action": "Coordinate with the existing pilot owner before further changes."
+      "next_action": "Review both candidate revisions in the existing shared Figma board and coordinate with the other contributor. Do not merge or overwrite automatically.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-11",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-60",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-64"
     },
     {
       "scene_id": "hs-e060c149b2ea129d5434d17d",
@@ -208,7 +272,11 @@
       "candidate_elements": 18,
       "unresolved_strokes": 98,
       "catalogue_source_matches": [],
-      "next_action": "Coordinate with the existing pilot owner before further changes."
+      "next_action": "Review both candidate revisions in the existing shared Figma board and coordinate with the other contributor. Do not merge or overwrite automatically.",
+      "figma_sync_status": "verified",
+      "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-2",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-28",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-32"
     }
   ],
   "visual_check": {
@@ -252,5 +320,8 @@
     ],
     "unresolved_pixels": 2,
     "local_batch": "data/nordic-scenes/batch-002"
-  }
+  },
+  "figma_workspace": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "figma_sync_manifest": "research/scene_reconstruction/figma-sync-002.json",
+  "figma_sync_status": "verified"
 }

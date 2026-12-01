@@ -33,6 +33,12 @@ The recipe and index files are snapshot-pinned. Original images remain in the ex
 
 Use batch-002-index.json and coverage.json for handoff. Match source SHA-256 against the catalogue's sources before adding new source/frame records. Preserve separate observations when identity is unresolved; do not duplicate existing scene geometry or infer archaeological scene membership from proximity. Candidate element records can be mapped into the existing scenes/elements/scene_members schema after deduplication, and unresolved strokes remain a review layer. Do not promote these candidates automatically into the public atlas or Hugging Face release.
 
+## Figma synchronization
+
+The shared [Figma tracing review workspace](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) is the working authority for contributions and corrections. All 17 Batch 002 source compositions are synchronized, with 118 separately editable candidate vectors and 31 editable compound review-ink vectors preserving all 5,538 unresolved components. Alta and Holtaas reuse existing source boards; the earlier local reconstruction is a distinct revision, not a replacement. All imported contours passed native-frame geometric comparison. See [the synchronization manifest](figma-sync-002.json) for board, revision and composition node URLs, source SHA-256 and membership checks.
+
+Read current Figma contributions and relevant comments before starting. Export the latest Figma candidate for a validated Git snapshot; never assume an older local SVG is current. No new reconstruction batch is complete without verified Figma synchronization. The transferred geometry remains a scientific candidate, not an approved archaeological scene. Raw imagery and unreviewed candidates have not been promoted into the public atlas.
+
 ## Remaining scope
 
 17 photographed source records need suitable tracing evidence; eight additional source plates or composite records require review. The linked site index is not fully traversed, and the wider Nordic corpus is not yet covered. Continue scene-by-scene with source-confirmed panel boundaries, original geometry and explicit annotation exclusions. Prioritise the remaining dense compositions, then Sweden, Denmark and other Nordic sources. The raw connected-component count must never be presented as a motif count.
