@@ -1,0 +1,155 @@
+{
+  "cohort": "SHFA, Swedish Bohuslan/Tanum, assigned 1300-1100 BCE; exact site_uid matches; exclude flagged records and known conflicting SHFA 118619/118620; no candidate ingestions.",
+  "cohort_sha256": "e0cee0e5e2b77f95ddcd120c9d029551e9d00c607dafabaaaf520f76e5449cb6",
+  "decision_sha256": {
+    "excluded-figures.json": "69d3181d219ec5547866ff8a9b783a38e78f6c95c3a31360778cfcd817963895",
+    "review-figures.json": "d3e7016e3bdfc0704a3218b77df41f1946da44d450c8ae112ba14b3be0c01652"
+  },
+  "hypothesis": "The recorded vessel fraction differs between black-and-white tracings and rubbings of the same registered site.",
+  "input_records": 10868,
+  "limitations": "Exploratory, not randomized or preregistered. Media may document different subsets of carvings, source labels may be provisional, archive copies and site aliases may remain, and spatially correlated sites may make intervals optimistic. No inference about ancient motif prevalence or causal effects.",
+  "media_order": [
+    "bw_tracing",
+    "rubbing_frottage"
+  ],
+  "method": "Primary: require at least 3 retained records in each medium; equal source-hash weight within site/medium, equal site weight across sites. Vessel fraction denominator includes unclassified records. Exclude hashes spanning site or medium. Paired bootstrap and sign-flip test; secondary label fractions descriptive. Sensitivity: 5 records per medium and record-weighted within site.",
+  "minimum_five": {
+    "conflicting_source_hashes": 0,
+    "label_percent_by_medium": {
+      "animal": [
+        0.0,
+        0.0
+      ],
+      "human": [
+        16.43,
+        13.227
+      ],
+      "scene_or_unclassified": [
+        48.6,
+        57.571
+      ],
+      "symbol": [
+        0.588,
+        3.595
+      ],
+      "vessel": [
+        34.382,
+        25.607
+      ]
+    },
+    "records_by_medium": [
+      1011,
+      1012
+    ],
+    "sites": 51,
+    "source_hashes_by_medium": [
+      139,
+      81
+    ],
+    "vessel_primary": {
+      "bootstrap_95_interval_pp": [
+        1.051,
+        16.769
+      ],
+      "difference_pp": 8.775,
+      "paired_sign_flip_p_two_sided": 0.034,
+      "sites_higher_in_rubbings": 19,
+      "sites_higher_in_tracings": 27,
+      "tied_sites": 5
+    }
+  },
+  "primary": {
+    "conflicting_source_hashes": 0,
+    "label_percent_by_medium": {
+      "animal": [
+        0.0,
+        0.0
+      ],
+      "human": [
+        16.756,
+        14.747
+      ],
+      "scene_or_unclassified": [
+        46.048,
+        55.074
+      ],
+      "symbol": [
+        1.194,
+        4.229
+      ],
+      "vessel": [
+        36.002,
+        25.95
+      ]
+    },
+    "records_by_medium": [
+      1182,
+      1093
+    ],
+    "sites": 67,
+    "source_hashes_by_medium": [
+      159,
+      97
+    ],
+    "vessel_primary": {
+      "bootstrap_95_interval_pp": [
+        3.108,
+        17.15
+      ],
+      "difference_pp": 10.052,
+      "paired_sign_flip_p_two_sided": 0.0074,
+      "sites_higher_in_rubbings": 21,
+      "sites_higher_in_tracings": 34,
+      "tied_sites": 12
+    }
+  },
+  "provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "record_weighted": {
+    "conflicting_source_hashes": 0,
+    "label_percent_by_medium": {
+      "animal": [
+        0.0,
+        0.0
+      ],
+      "human": [
+        16.601,
+        14.575
+      ],
+      "scene_or_unclassified": [
+        46.814,
+        55.073
+      ],
+      "symbol": [
+        0.862,
+        5.124
+      ],
+      "vessel": [
+        35.724,
+        25.228
+      ]
+    },
+    "records_by_medium": [
+      1182,
+      1093
+    ],
+    "sites": 67,
+    "source_hashes_by_medium": [
+      159,
+      97
+    ],
+    "vessel_primary": {
+      "bootstrap_95_interval_pp": [
+        3.588,
+        17.439
+      ],
+      "difference_pp": 10.496,
+      "paired_sign_flip_p_two_sided": 0.0048,
+      "sites_higher_in_rubbings": 20,
+      "sites_higher_in_tracings": 35,
+      "tied_sites": 12
+    }
+  },
+  "resamples": 9999,
+  "seed": 20261201,
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc"
+}
