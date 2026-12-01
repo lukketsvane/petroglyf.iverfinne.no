@@ -75,23 +75,28 @@ def native_box(points, width, height):
     return x,y,r-x,b-y
 
 
-def render_polyline(commands, box):
+def render_polylines(paths, box):
     x,y,w,h = box
     surface = cairo.ImageSurface(cairo.FORMAT_A8,w,h)
     ctx = cairo.Context(surface)
     ctx.translate(-x,-y)
     ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
     ctx.set_source_rgba(0,0,0,1)
-    for command in commands:
-        if command[0] == "M":
-            ctx.move_to(*command[1:])
-        elif command[0] == "L":
-            ctx.line_to(*command[1:])
-        else:
-            ctx.close_path()
-    ctx.fill()
+    for commands in paths:
+        for command in commands:
+            if command[0] == "M":
+                ctx.move_to(*command[1:])
+            elif command[0] == "L":
+                ctx.line_to(*command[1:])
+            else:
+                ctx.close_path()
+        ctx.fill()
     surface.flush()
     return np.frombuffer(surface.get_data(),dtype=np.uint8).reshape(h,surface.get_stride())[:,:w] >= 128
+
+
+def render_polyline(commands, box):
+    return render_polylines([commands], box)
 
 
 def native_pair(d1,d2,width,height):

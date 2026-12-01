@@ -3,6 +3,8 @@ import hashlib
 import io
 import json
 import math
+import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -13,6 +15,11 @@ from PIL import Image
 
 NS = "{http://www.w3.org/2000/svg}"
 ROOT = Path(__file__).resolve().parents[1]
+
+sys.path.insert(0, str(ROOT))
+from research.scene_reconstruction.native_mask_compare import (
+    UnsupportedPath, native_box, parse_polyline, render_polyline, render_polylines,
+)
 
 
 def read(path):
@@ -57,15 +64,40 @@ def mask(box, paths):
         return np.asarray(im.convert("RGBA"))[:,:,3] > 127
 
 
+def native_differences(box, a, b):
+    w, h = map(int, box[2:])
+    if box != (0, 0, w, h) or w*h > 20000000:
+        raise UnsupportedPath("Unsupported native frame")
+    if not all(rule == "evenodd" and re.fullmatch(r"#[0-9a-f]{3}(?:[0-9a-f]{3})?", fill)
+               for _, rule, fill in a.values()):
+        raise UnsupportedPath("Unsupported fill semantics")
+    pa = {k: parse_polyline(t[0]) for k, t in a.items()}
+    pb = {k: pa[k] if a[k] == t else parse_polyline(t[0]) for k, t in b.items()}
+    differences = {}
+    for k in a:
+        if a[k] == b[k]:
+            differences[k] = 0
+            continue
+        crop = native_box(pa[k][1] + pb[k][1], w, h)
+        differences[k] = int(np.count_nonzero(render_polyline(pa[k][0], crop) != render_polyline(pb[k][0], crop)))
+    full = 0 if list(a.items()) == list(b.items()) else int(np.count_nonzero(
+        render_polylines((v[0] for v in pa.values()), (0, 0, w, h)) !=
+        render_polylines((v[0] for v in pb.values()), (0, 0, w, h))))
+    return differences, full
+
+
 def compare(earlier, current):
     box,a = source_paths(earlier)
     live_box,b = source_paths(current)
     assert box == live_box and a.keys() == b.keys()
-    differences={}
     for name in a:
         assert a[name][1:] == b[name][1:], (name,"fill semantics changed")
-        differences[name] = 0 if a[name] == b[name] else int(np.count_nonzero(mask(box,[a[name]]) != mask(box,[b[name]])))
-    full=int(np.count_nonzero(mask(box,a.values()) != mask(box,b.values())))
+    try:
+        differences, full = native_differences(box, a, b)
+    except UnsupportedPath:
+        differences = {name: 0 if a[name] == b[name] else
+                       int(np.count_nonzero(mask(box, [a[name]]) != mask(box, [b[name]]))) for name in a}
+        full = int(np.count_nonzero(mask(box, a.values()) != mask(box, b.values())))
     return {"path_count":len(a),"individual_differing_pixels":sum(differences.values()),"composition_differing_pixels":full,
             "changed_ids":[k for k,v in differences.items() if v],"native_viewbox":list(box)}
 
