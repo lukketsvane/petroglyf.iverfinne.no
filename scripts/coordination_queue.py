@@ -4,7 +4,6 @@ import json
 import re
 import sqlite3
 import subprocess
-import time
 import uuid
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -203,13 +202,23 @@ def build(rows, boards, jobs, claims, triage, fresh=True):
     return {"states":states,"counts":dict(sorted(Counter(r["stage"] for r in states).items())),"next_by_stage":offered,"identity_issues":issues}
 
 
+def inventory_age(inventory, now):
+    try:
+        checked = datetime.fromisoformat(inventory["checked_at"])
+        if checked.tzinfo is None:
+            return None
+        return (now-checked).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def refresh(root):
     inventory_file = root / INVENTORY
     inventory = read(inventory_file)
     if inventory.get("page") != "3:2":
         raise RuntimeError("Expected Figma tracing review page 3:2")
-    age = max(0,time.time()-inventory_file.stat().st_mtime)
-    fresh = age <= 600
+    age = inventory_age(inventory,datetime.now(timezone.utc))
+    fresh = age is not None and 0 <= age <= 600
     preflight = read(root / PREFLIGHT)
     legacy = read_legacy_claims(root)
     claims = read_claims(root)
@@ -219,7 +228,7 @@ def refresh(root):
         "checked_at":datetime.now(timezone.utc).isoformat(),
         "figma_inventory":INVENTORY.as_posix(),
         "figma_inventory_sha256":hashlib.sha256(inventory_file.read_bytes()).hexdigest(),
-        "inventory_age_seconds":round(age,1),
+        "inventory_age_seconds":round(age,1) if age is not None else None,
         "fresh":fresh,
         "dispatch_ready":fresh and not legacy,
         "legacy_claim_conflicts":legacy,

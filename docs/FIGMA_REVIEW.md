@@ -121,3 +121,6 @@ The configured native SVG for candidate 78:2 matches the stored submission byte 
 
 
 Bak Vehammaren production closeout: manifest and all 54 asset hashes verified, full production browser suite passed. A live metadata-only vector-name audit is not a configuration-aware or native SVG hash audit; do not replace the combined checkpoint when source-hash visibility is incomplete.
+
+
+Queue freshness is determined by the actual configuration-aware inventory observation timestamp (checked_at), not filesystem modification time. Copying, checking out or touching a snapshot does not refresh it. Metadata-only observations do not replace configuration-aware evidence. Milestone reconciliation reads committed main only.

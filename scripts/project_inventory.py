@@ -57,9 +57,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], encoding="utf8")
 
 def milestone_records():
-    refs = [x for x in ("main", "agent/nordic-scene-reconstruction")
-            if subprocess.run(["git","-C",str(ROOT),"rev-parse","--verify",x],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0]
+    refs = ["main"]
     records = {}
     for ref in refs:
         for path in git("ls-tree","-r","--name-only",ref,"docs/milestone-candidates").splitlines():

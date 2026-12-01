@@ -1,6 +1,7 @@
 import unittest
+from datetime import datetime, timezone
 
-from coordination_queue import build
+from coordination_queue import build, inventory_age
 
 
 def row(sid,h):
@@ -63,6 +64,14 @@ class QueueTests(unittest.TestCase):
     def test_stale_inventory_offers_nothing(self):
         _,q=self.states(fresh=False)
         self.assertFalse(any(q["next_by_stage"].values()))
+
+    def test_inventory_age_uses_recorded_observation(self):
+        now=datetime(2026,12,1,12,30,tzinfo=timezone.utc)
+        self.assertEqual(inventory_age({"checked_at":"2026-12-01T12:19:59Z"},now),601)
+        self.assertEqual(inventory_age({"checked_at":"2026-12-01T13:25:00+01:00"},now),300)
+        self.assertEqual(inventory_age({"checked_at":"2026-12-01T12:30:01Z"},now),-1)
+        for value in ({},{"checked_at":"invalid"},{"checked_at":"2026-12-01T12:25:00"},{"checked_at":123}):
+            self.assertIsNone(inventory_age(value,now))
 
     def test_photograph_not_vector_queue(self):
         states,q=self.states(triage=[{"source_id":"b","source_sha256":"b"*64,"position":1,"triage":"photographic_reference_manual_review"}])
