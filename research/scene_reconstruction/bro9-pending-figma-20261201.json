@@ -1,0 +1,215 @@
+{
+    "source_id":  "shfa_109852",
+    "sha256":  "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+    "source_url":  "https://shfa.dh.gu.se/image/109852",
+    "site":  "Störreberg Bro / Bro 9:1",
+    "rights_holder":  "Andersson, Tommy och Toreld, Andreas / Stiftelsen för dokumentation av Bohusläns hällristningar (via SHFA / University of Gothenburg)",
+    "licence":  "CC BY 4.0",
+    "licence_url":  "https://creativecommons.org/licenses/by/4.0/",
+    "schema_version":  1,
+    "native_dimensions":  [
+                              2589,
+                              1562
+                          ],
+    "status":  "pending_figma_sync_not_submitted",
+    "figma_blocker":  "Required figma-use skill unavailable; skills list returned empty; live review metadata showed no existing board for source.",
+    "source_selection":  "Manually selected native-coordinate boxes around visually separated dark stippled observations. Neutral dark ink selected using maximum channel \u003c175 and channel range \u003c45. No interpolation, topology repair or invented infill. Red documentation boundaries, modern orange marking, printed labels, black dot clusters and ambiguous or edge-truncated shapes withheld. First overlay exposed four adjacent solid-dot inclusions; these were excluded using explicit native-coordinate windows in revision 002. Selected stipple is not a set of separate motifs; observations remain provisional.",
+    "source_sha256":  "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+    "composition_svg_sha256":  "6757703335be0e1a41026b24a6175299aa3528b95912c5c03830cf4d934c72c8",
+    "composition_render_differing_pixels":  0,
+    "selected_pixels":  72798,
+    "candidate_count":  13,
+    "milestone_credited":  0,
+    "local_path":  "data/nordic-scenes/bro9-20261201T1024/revision-002",
+    "records":  [
+                    {
+                        "element_id":  "new-bro9-74429a62-01",
+                        "label":  "upper-raised-arms",
+                        "selection_bbox":  [
+                                               1476,
+                                               96,
+                                               1605,
+                                               383
+                                           ],
+                        "source_pixels":  8124,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-02",
+                        "label":  "upper-rectangular-with-head",
+                        "selection_bbox":  [
+                                               1655,
+                                               163,
+                                               1751,
+                                               285
+                                           ],
+                        "source_pixels":  3244,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-03",
+                        "label":  "upper-small-human-like",
+                        "selection_bbox":  [
+                                               1735,
+                                               315,
+                                               1812,
+                                               468
+                                           ],
+                        "source_pixels":  2023,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-04",
+                        "label":  "central-raised-arms",
+                        "selection_bbox":  [
+                                               1530,
+                                               396,
+                                               1693,
+                                               685
+                                           ],
+                        "source_pixels":  11656,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-05",
+                        "label":  "right-central-human-like",
+                        "selection_bbox":  [
+                                               1753,
+                                               584,
+                                               1894,
+                                               843
+                                           ],
+                        "source_pixels":  8143,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-06",
+                        "label":  "right-middle-human-like",
+                        "selection_bbox":  [
+                                               1972,
+                                               556,
+                                               2125,
+                                               801
+                                           ],
+                        "source_pixels":  6230,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-07",
+                        "label":  "rightmost-human-like",
+                        "selection_bbox":  [
+                                               2183,
+                                               616,
+                                               2356,
+                                               861
+                                           ],
+                        "source_pixels":  7148,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-08",
+                        "label":  "left-human-like",
+                        "selection_bbox":  [
+                                               313,
+                                               504,
+                                               438,
+                                               697
+                                           ],
+                        "source_pixels":  3496,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-09",
+                        "label":  "left-central-quadruped-like",
+                        "selection_bbox":  [
+                                               723,
+                                               576,
+                                               958,
+                                               711
+                                           ],
+                        "source_pixels":  2625,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-10",
+                        "label":  "central-curved-line",
+                        "selection_bbox":  [
+                                               1143,
+                                               450,
+                                               1342,
+                                               697
+                                           ],
+                        "source_pixels":  3758,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-11",
+                        "label":  "lower-central-left-human-like",
+                        "selection_bbox":  [
+                                               964,
+                                               847,
+                                               1079,
+                                               1068
+                                           ],
+                        "source_pixels":  5680,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-12",
+                        "label":  "lower-central-right-human-like",
+                        "selection_bbox":  [
+                                               1079,
+                                               821,
+                                               1207,
+                                               1114
+                                           ],
+                        "source_pixels":  7629,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro9-74429a62-13",
+                        "label":  "central-quadruped-like",
+                        "selection_bbox":  [
+                                               1324,
+                                               717,
+                                               1587,
+                                               901
+                                           ],
+                        "source_pixels":  3042,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    }
+                ],
+    "figma_review":  {
+                         "status":  "not_synced_skill_unavailable",
+                         "source_board":  null,
+                         "live_review_boards":  55,
+                         "page":  "3:2",
+                         "checked":  "2026-12-01",
+                         "unresolved_comments":  0
+                     },
+    "overlay_review":  "Original and revised overlay visually inspected. Adjacent cup-mark-like dots removed from selected human-like groups; all cup-mark clusters and lower-panel animals withheld from this partial draft. The two lower-central groups and stippled edges require additional source review. No inferred solid fill.",
+    "draft_script_sha256":  "b0c0e97e938a209324fcbf8b7812fcaea8712bd11f199fca4a8a36ed64568f2e",
+    "source_claim_run":  "nordic-20261201T1024-bro9",
+    "next_action":  "After restoring required Figma skill, refresh live source board and claim, create or reuse canonical board with locked source, native candidate and stable path IDs; independently export and compare SVG, then submit through research.figma_review. If another worker has already started this source, reconcile rather than duplicate.",
+    "next_queue_source":  "shfa_109854",
+    "observed_main":  "91e6b1d330d256520c57097736a2bc4a5f75dd8f",
+    "queue_refresh":  {
+                          "source_selected":  "shfa_109852",
+                          "fresh":  true,
+                          "dispatch_ready":  true,
+                          "legacy_claim_conflicts":  0
+                      }
+}
