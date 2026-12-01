@@ -31,6 +31,14 @@ export default function Shell({ atlas, children }) {
 
   useEffect(() => { setHrefs(remembered()); }, []);
   useEffect(() => {
+    // iOS Safari ignores user-scalable=no; its proprietary gesture events are the reliable page-zoom stop.
+    // Views implement their own pinch through pointer events, which this does not affect.
+    const stop = e => e.preventDefault();
+    const opts = { passive: false };
+    for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(type, stop, opts);
+    return () => { for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.removeEventListener(type, stop, opts); };
+  }, []);
+  useEffect(() => {
     if (onAtlas) setBooted(true);
     document.documentElement.dataset.view = section || '';
     // The map engine reads this on boot and reacts to later route changes.
