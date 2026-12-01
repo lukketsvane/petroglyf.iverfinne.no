@@ -36,7 +36,7 @@ def validate(n):
             assert not re.search(r"javascript:|data:|https?://", value, re.I)
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    path.write_bytes((json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
 
 def serial(n):
     return ET.tostring(n, encoding="unicode")

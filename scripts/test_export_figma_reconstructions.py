@@ -63,6 +63,8 @@ class PublicationGateTests(unittest.TestCase):
         self.frame.pop("publication_review")
         self.assertTrue(self.run_export()[0]["public"])
         before=(self.out/"index.json").read_bytes()
+        self.assertTrue(before.endswith(b"\n"))
+        self.assertNotIn(b"\r\n",before)
         self.native.write_text(self.native.read_text(encoding="utf8").replace("H4","H5"),encoding="utf8")
         with self.assertRaisesRegex(ValueError,"fresh publication review"):
             self.run_export()

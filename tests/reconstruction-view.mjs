@@ -225,7 +225,7 @@ try {
     await until("document.querySelector('.relief-stage')?.dataset.detail==='overview'");
     console.log('PASS close-up detail field: '+density.toFixed(2)+'x overview sampling; fit restores overview');
   }
-  const handoff=['wikimedia_122019442','shfa_134048','shfa_109847','shfa_133962','unimus:UM:13120486','unimus:UM:13120497','wikimedia_112452596','wikimedia_112452597','shfa_134252'];
+  const handoff=['wikimedia_122019442','shfa_134048','shfa_109847','shfa_133962','unimus:UM:13120486','unimus:UM:13120497','wikimedia_112452596','wikimedia_112452597','shfa_134252','shfa_134308'];
   for(const sid of handoff){
     const source=manifest.sources.find(s=>s.source_id===sid);
     if(!source)continue;
@@ -237,6 +237,14 @@ try {
     assert(await ev("document.querySelector('.review-actions a[download]').href.endsWith("+JSON.stringify(v.svg_url)+")"));
     const snap=await send('Page.captureScreenshot',{format:'png'});
     writeFileSync(join(tmpdir(),'petroglyf-handoff-'+v.id+'.png'),Buffer.from(snap.data,'base64'));
+    if(sid==='shfa_134308'){
+      await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+      await until("document.querySelector('.relief-stage canvas').width<=390");
+      assert(await ev("document.documentElement.scrollWidth<=390"));
+      const mobile=await send('Page.captureScreenshot',{format:'png'});
+      writeFileSync(join(tmpdir(),'petroglyf-handoff-78-2-mobile.png'),Buffer.from(mobile.data,'base64'));
+      await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
+    }
   }
   const bro=manifest.sources.find(s=>s.source_id==='shfa_109847'&&s.variants.some(v=>v.public));
   if(bro){

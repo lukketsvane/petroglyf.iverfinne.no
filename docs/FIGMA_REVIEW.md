@@ -113,3 +113,8 @@ High-zoom field blending now fades to the coarse overview only at internal detai
 ### Relief context recovery
 
 The viewer now restores the existing model, tile and camera parameters after WebGL context restoration; tracing remains available while the surface recovers. The browser test forces a real context loss and compares the recovered canvas byte-for-byte with its pre-loss view. This does not modify native SVG geometry. [Desktop](reconstruction-context-restored-desktop.jpg) and [mobile](reconstruction-context-restored-mobile.jpg) checks.
+
+
+### Bak Vehammaren 2:10d handoff
+
+The configured native SVG for candidate 78:2 matches the stored submission byte for byte. A forced SVG-format export introduced presentation rectangles; retain only the verified configured native input. The one joined observation is a candidate, not archaeological approval. Manifest serialization uses explicit UTF-8 LF bytes so Windows checkout/export does not alter line endings. [Desktop](reconstruction-bak-vehammaren-desktop.jpg) and [mobile](reconstruction-bak-vehammaren-mobile.jpg) local browser checks.
