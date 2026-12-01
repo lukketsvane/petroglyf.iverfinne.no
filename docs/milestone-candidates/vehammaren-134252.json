@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Vehammaren 1:1e nr44 only; one source-numbered composite, not its interior marks or component fragments.",
+  "records": [
+    {
+      "source_id": "shfa_134252",
+      "source_sha256": "23494e0c6071e7964a0901a32d3c2e3d822b505fdf0cfc42b36270c5631227bc",
+      "source_url": "https://shfa.dh.gu.se/image/134252",
+      "figma_board": "64:2",
+      "figma_candidate": "64:8",
+      "figma_export_sha256": "ed53b1d6b13939f8f318592f9fbd67fb7d969c9bd5908b1cbcc433f690609d8a",
+      "submission_id": "fcbab3ed97f38c9d8dbbe87a",
+      "eligible_ids": [
+        "new-shfa-134252-animal-44"
+      ],
+      "excluded_from_count": [],
+      "withheld_source_components": [
+        19,
+        122
+      ],
+      "excluded_annotation_components": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "source_mask_iou": 0.9984376275257384,
+      "minimum_element_iou": 0.9984376275257384,
+      "minimum_component_iou": 0.9850485436893204,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/VEHAMMAREN-1-1E-44/23494e0c6071e7964a0901a32d3c2e3d822b505fdf0cfc42b36270c5631227bc/review.json",
+      "eligibility_reason": "One identifiable source-numbered animal-like composite, independently editable and export-validated. The printed scale and two isolated specks are omitted. The source truncates the top edge; no inferred closure, separate interior motifs, archaeological authentication or cross-source identity."
+    }
+  ]
+}
