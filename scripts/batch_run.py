@@ -155,10 +155,29 @@ def prepare(batch, state_dir):
     print(json.dumps({"prepared": len(folders), "skipped": len(skipped), "rule_eligible": eligible, "tiles": len(listed), "tile_list": str(state_dir / "tiles.txt")}))
 
 
+def ran_this(path, marker):
+    """Whether this session itself ran the runner with the marker; others may merely mention it."""
+    data = path.read_bytes()
+    if marker.encode() not in data:
+        return False
+    for line in data.decode("utf8", "replace").splitlines():
+        if marker not in line or "batch_run.py" not in line or '"tool_use"' not in line:
+            continue
+        try:
+            content = (json.loads(line).get("message") or {}).get("content")
+        except (ValueError, AttributeError):
+            continue
+        for block in content if isinstance(content, list) else []:
+            command = block.get("type") == "tool_use" and block.get("name") in ("Bash", "PowerShell") and block.get("input", {}).get("command", "")
+            if command and "batch_run.py" in command and marker in command:
+                return True
+    return False
+
+
 def transcript(marker):
-    found = [p for p in TRANSCRIPTS.glob("*.jsonl") if marker.encode() in p.read_bytes()]
+    found = [p for p in TRANSCRIPTS.glob("*.jsonl") if ran_this(p, marker)]
     if not found:
-        raise SystemExit("No transcript contains the marker")
+        raise SystemExit("No transcript ran batch_run.py with this marker")
     return max(found, key=lambda p: p.stat().st_mtime)
 
 
