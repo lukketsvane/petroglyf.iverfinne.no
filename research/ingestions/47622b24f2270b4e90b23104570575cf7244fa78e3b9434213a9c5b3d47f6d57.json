@@ -1,0 +1,62 @@
+{
+  "candidate_svg_sha256": "b08350ccf70f3705a533936e600878a389e3c9ad7e60d3b6a72384a846714731",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "I opened the overview and the only contact sheet (all six paths), and applied the strict definition. Four paths are single, complete, isolated numbered plate entries traced on ink with no printed annotation inside the outline, so they are eligible. Entries b-2 (two separate strokes) and b-3 (a row of ten separate ticks plus a hook) are fragmentary or tick series, so they are withheld. The tracer's ledger says milestone credit is pending cross-source identity reconciliation.",
+  "evidence_record": "docs/milestone-candidates/wikimedia_112452596.json",
+  "figma_candidate": "48:8",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=48-8",
+  "frame_id": "frame:47622b24f2270b4e90b23104570575cf7244fa78e3b9434213a9c5b3d47f6d57",
+  "method": "Source-checked correction: six numbered candidate groups, modern labels, scale and direction excluded. Cross-source deduplication pending.",
+  "minimum_element_iou": null,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-11",
+      "path_sha256": "f8f40c1fa11cbcace753f326e85f174d3f3b5e138a920359b003bfda380361b8"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-12",
+      "path_sha256": "9d9ed4530f3272cbb317f38ed4be98a8fcceb84800a96b19151efe441d9c9c94"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-14-16-17-18-19-20-21-22",
+      "path_sha256": "f7cc5f2b4357dcf5ccbdc70d11d9db21235dea417b9d6e01af20947e785858f6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-23-24",
+      "path_sha256": "43dce23b6c99790f45cb92472752f0190a5bdc4956e9ad589c4cd1c036296dc8"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-28-29-30-31-32-33-34-35-36-37",
+      "path_sha256": "589199c2f1a5edccb2184900d4a36301a0f237e0c13824c7a4fec989e1c9c327"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-astra-47622b24f227-5",
+      "path_sha256": "019dffa81c5b994cb382515bd9cb12edd64a8cf730a55b1dfc7828596609e36d"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf reconstruction agent",
+  "schema_version": 1,
+  "source_id": "wikimedia_112452596",
+  "source_mask_iou": null,
+  "source_sha256": "47622b24f2270b4e90b23104570575cf7244fa78e3b9434213a9c5b3d47f6d57",
+  "submission_id": "03ab1375bcad6a30e3916a6f",
+  "view_box": [
+    0,
+    0,
+    827,
+    720
+  ]
+}

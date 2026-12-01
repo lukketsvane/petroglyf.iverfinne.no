@@ -1,0 +1,368 @@
+{
+  "candidate_svg_sha256": "32974d7df6e69fa1f6c89b7c3ce9471550670c0945cfc205df0d386ba5c54ca2",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "I applied the strict rule that a path counts only if it is one isolated, complete figure-like group whose outline sits on ink, with no contact, edge cut or annotation. This gives 28 eligible. Bars, specks, round marks, plate-edge strokes, damage-contact items, merged or contact figures, a boat whose rigging arc is traced as a separate path, and the long upper boat joined across a scan gap are withheld. None of the 57 paths appears to contain printed annotation ink.",
+  "evidence_record": "docs/milestone-candidates/shfa_115523.json",
+  "figma_candidate": "19:205",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-205",
+  "frame_id": "frame:2bdce3134995c471d316310137c907463ea5de39ac9ae755d57ca704ff8c8f39",
+  "method": "Visually selected motif-like source ink; survey plate says Borg 7:2 whereas catalogue says Borg 7:1. Candidate only; geographic assignment withheld pending identity and contact review. Pixel-exact Figma transfer verified.",
+  "minimum_element_iou": 0.9945205479452055,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-adjacent-short-mark",
+      "path_sha256": "d939325a7a5dd34812d75dfa4222948fdbc8ebe546f5bb687f065830a58ae8df"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-damaged-boat",
+      "path_sha256": "b23f70c04a5e023c91adc1f2781fd64a17a912cfaddd591d997fb95ccc63311f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-double-line-boat",
+      "path_sha256": "9356ad5289c92982ff991c200175643511d6d4f26609536ef03893da6890fa23"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-edge-mark-460",
+      "path_sha256": "454ff1522ac8e54cf7309f0b77b02b3dec879d7a0e39ddbe54a98a2542dd3400"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-edge-mark-461",
+      "path_sha256": "797cb8dc04fc1432407d58dd40f5b35dcbd300c2068f4fc314d82880d063493c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-forked-mark",
+      "path_sha256": "b8d8a9233516b7359755feb3a1706027016ec11d918aed83491603673578d429"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-left-forked-mark",
+      "path_sha256": "9d55282764b9a92a8ab307598126fbb8db7cd4e26d583ee79628a1e75386778e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-looped-boat-region",
+      "path_sha256": "21df589f69b8457bfea79018a45cf9db8334f5e3cdf8ab7f54472ea0e431ad64"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-262",
+      "path_sha256": "fc9fb2548d8b68135f0fcbfb32f8cbbb07623968aa916f4a554c10e7e1d80c87"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-280",
+      "path_sha256": "4c83ebc1a5dd949a930e430b9fd94914b6ce053e74f335458f13fa9e86055129"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-282",
+      "path_sha256": "a9e2243a0a454bf609f1092350888974384ae2a21f705c154c38ddd3ed87e21d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-286",
+      "path_sha256": "9830d47cb67b4bdad8358c062f582644f22d7579ba5887f6ccc4e9cf0ee59c8c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-294",
+      "path_sha256": "bd82fcdd2ac0421959008a3fa0de70effa3a9eae6de48b8b24cb79b2447dc6d0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-boat-adjacent-mark",
+      "path_sha256": "95147bc00661bbfa217e8e4ead1d8146477e3f2ed75a271faff06b8dc23b11ef"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-mark-283",
+      "path_sha256": "013a3a02b7f11617c2952dea15b24d1eee9bf5a5638d11c33e97e67b1cfd5ac0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-mark-293",
+      "path_sha256": "dab60cbb7f3828349cad592ac12800fadf83ae8059297d2f1fb9efa3fef8f743"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-mark-295",
+      "path_sha256": "449d5edfe92fcd8f2a5558187a9ed70043691755a138335ac6b67840cd914125"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-mark-324",
+      "path_sha256": "19a1a267d18b25a59321af03c2226d7d802f80210868c02632a1ed2db026d0c4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-lower-mark-326",
+      "path_sha256": "432a88cd403feec3476f5964e08afd157652e1519e56c889e990e2243adfab82"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-059",
+      "path_sha256": "142d6d7fd70cc36bb2ed2b55fe3ea7834d8b7eb6794955f0d39f993c0fa9a4fc"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-061",
+      "path_sha256": "b4f2ef2fb21da2b71d658abdeba5df1c254811d4bf8f7369bf7b0e7e818cfd8f"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-063",
+      "path_sha256": "0843ca60f88205f3bb7b59c587fa893471d504fb135c34f502bbeb1c9553a88e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-066",
+      "path_sha256": "4d9c51e7738f7ee1088fa9247f1f52f2110b90f687694c4d266a2fbb44f5805e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-069",
+      "path_sha256": "8b1f279ecedafc22daee8f071fc86ace7203dc8110722e1c6c2e80cfc32f1bd1"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-071",
+      "path_sha256": "29f3c205e5835557a6b9d6e74f658500007495e57296d3ee31863ec54e2f9b59"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-072",
+      "path_sha256": "0731edfbfe14ccfc8316e41d57a4449989e3f176953ed393d03974d19601aca9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-073",
+      "path_sha256": "22a6a81ae71b1ec7aeb03e511394e5e176081e105f161c59321eba5e9031e39c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-077",
+      "path_sha256": "b4cfa4351b2397224e2c87c5a8843ee6e5f5b8c4dc3efe9054b9bd4ca7996a2c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-081",
+      "path_sha256": "dddbc3fe25fb0489a4f1a2f3cd6ec98fc5fa6e059056d3723e9b06f9bb4c4997"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-083",
+      "path_sha256": "590088bce0d9773f69fe723cbc695c18946d005b61ee0186204e1c6ab28f640b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-084",
+      "path_sha256": "0fbde3cd197f5833c2b215f8a614027b21fb02f07282299f6e670926e592dfea"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-085",
+      "path_sha256": "ed014c1f755812e1263b8de416f8c3122ffd5bc5cbca19b044a044d55b309f6d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-088",
+      "path_sha256": "70ee6d05322f253f14960115421a73a5bbf6f5dfcc05efe4c85a2e4e40ee73a4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-090",
+      "path_sha256": "b1c2ef37502de8362bd84caa4c906ef339500b1b0adefc5fbc49ea2e9027de59"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-091",
+      "path_sha256": "2ebd5a2fe45b6214cf3bf2e25b8193cecabc7edf675b41522386a78b7949f034"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-092",
+      "path_sha256": "1dc6b508b43c4f98789739f75a0950909336ae1e9d70a957c232f3d6cea2ec4c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-093",
+      "path_sha256": "c34f940084f573aef34ca2f464ae17d6034fba7f93ef8243968197bd4aee298d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-107",
+      "path_sha256": "f43aced2dc5ca14b5af69028b4fbf4c0434749e4e6989f3952516f72bde38061"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-117",
+      "path_sha256": "5aafc79addb64eda6543529206b010d3050628331bcef758744308b038c5f545"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-121",
+      "path_sha256": "c9ee7f5fee10b7e44748355cda31bc172891dea55dcdc8f4e6b558360be17f36"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-124",
+      "path_sha256": "055eb08c12aa32b3cab62a094b3ff799011ec9daa44f25931dac7dcf44887bb4"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-132",
+      "path_sha256": "a5c743bf30ddc77a8cb0bb39ebee386289770e38d2b0930d598b4da2081a2291"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-133",
+      "path_sha256": "b03b1fb115aa34ab7282f1bf27a996350c36d56d3239d94f9057f0cba2352723"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-136",
+      "path_sha256": "b0c6624d38d02956c4fa5ce3b10238889b6e72be7ece5db2e791fd6f98f6ac48"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-140",
+      "path_sha256": "3f0feca6452b6c3bee92e393d55e6c46e4dc9f4d0ef972bd7416a34c190742eb"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-145",
+      "path_sha256": "8afb31a1dcb314071214cd76483ccf764a0ca736a4e238acfe09faf00c73ce45"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-178",
+      "path_sha256": "896f2cd15b32bb1e8da890e2745211916e0dac39f812c5b9db7a378a7e597f6f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-188",
+      "path_sha256": "1f93f3f4e7e8d7eb7bc36ed31557422b526ac830672a5a94205d07fe22dfa0cc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-222",
+      "path_sha256": "60da8b9edc93214fc7a4e29ffc03682851ec44732b5c1c6e6343bffd758dc74f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-225",
+      "path_sha256": "71fbb741f9dbfeaf5ac8c17a012f17047246423c362df605d055ea5b8036a91e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-region-239",
+      "path_sha256": "1a20dbf0f6ffb6f5a55e68b757be19249a1d0262ef0df9f3b882a0d7ec74734f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-right-round-mark",
+      "path_sha256": "7985c92cc75c2ba3feeafb5d6c296fe8a2b5b122696a349f9d8dc0486988c21a"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-spear-bearing-human",
+      "path_sha256": "9782ccfb38ce82e7a4587596829e39addae7480753caec06c4cca1bfae867819"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-upper-human",
+      "path_sha256": "166e7b14ef6dc4809fc6e99b106ba541a97b7ba13ffc255336b9f8a4a4bee58c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-upper-long-boat",
+      "path_sha256": "399b9a2acab1c8bf9394bb4b5c668977e349459e26e5d833b2bcc898bd7089b2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-upper-mark",
+      "path_sha256": "9f9c9fc909388d223f258d34ac7fac2c72b401607c9e73120618fff4ef995773"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-borg-plate-upper-round-mark",
+      "path_sha256": "32fbc87964b5c2ef7ce2cca30736d1476d9ad8ea49985a4f818ef2106b2519ed"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf assisted reconstruction",
+  "schema_version": 1,
+  "source_id": "shfa_115523",
+  "source_mask_iou": 0.999625899077453,
+  "source_sha256": "2bdce3134995c471d316310137c907463ea5de39ac9ae755d57ca704ff8c8f39",
+  "submission_id": "31380776a0e2d9bd223236d4",
+  "view_box": [
+    0,
+    0,
+    2445,
+    3543
+  ]
+}

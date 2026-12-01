@@ -1,0 +1,86 @@
+{
+  "candidate_svg_sha256": "91740929b64fa4281a4d7c290a7c5c4e618d064bc5044603499e61a5d84863c3",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "Source is a rubbing (frottage), so I applied the strict rule. I withheld every path that is cut by a plate edge (1, 6, 9), that has an unresolved contact recorded in the manifest and visible in the crop (2, 3, 4, 5, 7), or that merges several figures or has an uncertain extent (3, 5). Only 8 and 10 are isolated, complete and clear of the edge. No printed annotation ink is visible in the crops or overview.",
+  "evidence_record": "docs/milestone-candidates/shfa_135287.json",
+  "figma_candidate": "25:19",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=25-19",
+  "frame_id": "frame:1bc78b86b168f7042b4a0c92a95d7a850b0c5499b0f5756d3cf12a59c7ff72ee",
+  "method": "Source-guided ten provisional outline groups from Dietrich Evers archival rubbing, four unresolved contacts and texture/edge uncertainty; all current native Figma paths verified, not approved",
+  "minimum_element_iou": null,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-bottom-edge-arc",
+      "path_sha256": "5e06f5aa8b3b58f769aed72bb90a8ceac220530f198dae7329e1fe7bfbcb236d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-lower-left-branch",
+      "path_sha256": "bc78d3634440fefeede618f20487b18c5d30c28435cc864970bba88c8f1357a3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-lower-middle-overlapping",
+      "path_sha256": "db7f887b6dec6bce96c29ba1eb636dd4334e3ce1b7465b30267ba2ee762f1db5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-middle-left-cross",
+      "path_sha256": "ff9a7070105110f37f3ec9aa236d0a5f1542f546dae23ea082ca6137169f3174"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-middle-right-arch-branch",
+      "path_sha256": "63b584a3d9f971b1c3b7bc5a531fcc450e0711495709c40cd0df061f0852bfe7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-right-edge-branch",
+      "path_sha256": "b29344e75c4047b7b79767fc44f68384b46a0810e04f1cf8fb261685be185ddc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-upper-central-loop-branch",
+      "path_sha256": "c23e48c0e91e8c80e5ed2d975a6a53f60a1c9ce27db4b04bdbff90ae99db6cba"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-upper-cross-branch",
+      "path_sha256": "b5a047294cb6efb38443706a74be141fa99a685da4b298fb37b880a8e3501dcc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-upper-left-vertical",
+      "path_sha256": "002173581cfcc2a475c8ac6c48bdf5f09b3d15dbe3a4a15175190f26e00e297c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-bergheim-135287-upper-right-arc",
+      "path_sha256": "fadef41dc9d01a5154b7af56ad0ffe255328b2c2744ddd69997df7ad86b90339"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf reconstruction agent",
+  "schema_version": 1,
+  "source_id": "shfa_135287",
+  "source_mask_iou": null,
+  "source_sha256": "1bc78b86b168f7042b4a0c92a95d7a850b0c5499b0f5756d3cf12a59c7ff72ee",
+  "submission_id": "4f45295137ceccc7207f98d6",
+  "view_box": [
+    0,
+    0,
+    3000,
+    2227
+  ]
+}
