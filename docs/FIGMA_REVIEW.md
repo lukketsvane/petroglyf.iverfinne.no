@@ -108,3 +108,8 @@ The release manifest records SHA-256 for both the native composition SVG and its
 ### Detail at original source edges
 
 High-zoom field blending now fades to the coarse overview only at internal detail-tile boundaries. Edges coincident with the actual native source rectangle retain the high-resolution field instead of imposing an artificial coarse border. Regression tests cover full-frame tiles, interior tiles and clipped corners. Native SVGs and source coordinates are unaffected. [Verified desktop close-up](reconstruction-native-edge-detail.jpg) and [mobile overview](reconstruction-native-edge-mobile.jpg).
+
+
+### Relief context recovery
+
+The viewer now restores the existing model, tile and camera parameters after WebGL context restoration; tracing remains available while the surface recovers. The browser test forces a real context loss and compares the recovered canvas byte-for-byte with its pre-loss view. This does not modify native SVG geometry. [Desktop](reconstruction-context-restored-desktop.jpg) and [mobile](reconstruction-context-restored-mobile.jpg) checks.
