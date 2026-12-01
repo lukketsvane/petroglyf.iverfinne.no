@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Tossene 8:2; independent source review of prior fleet draft. Two coherent spatial complexes, with separate isolated round observation withheld.",
+  "records": [
+    {
+      "source_id": "shfa_110598",
+      "source_sha256": "51be90d320405f1ae6865523fa14b578d48c52ebfedc3a1468ae0d9a66b4b5fe",
+      "source_url": "https://shfa.dh.gu.se/image/110598",
+      "figma_board": "75:6",
+      "figma_candidate": "75:2",
+      "figma_export_sha256": "247ae3722479f12d49b9ea949422c7e3a188a5e5bf91f6f94739e5133eaa28c9",
+      "submission_id": "8fe776aac1d04bfe57218c4e",
+      "eligible_ids": [
+        "new-shfa-110598-left-branch",
+        "new-shfa-110598-right-complex"
+      ],
+      "excluded_from_count": [
+        "new-shfa-110598-round"
+      ],
+      "source_mask_iou": 1,
+      "minimum_element_iou": 1,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/astra-fleet/jobs/51be90d320405f1ae6865523fa14b578d48c52ebfedc3a1468ae0d9a66b4b5fe/source-review-kimi-review-20261201T043440-85d386/scene.json",
+      "eligibility_reason": "Two distinct coherent source-depicted complexes, each independently editable, verified against original archival bytes and selected masks. Do not partition the touching strokes or assert motif class, chronology, or cross-source identity. Isolated round mark retained but withheld from strict count. Printed title, direction arrow, scale and project attribution excluded from geometry.",
+      "source_rights": "Archive: recorded CC BY 4.0; archival provenance separate from any owner-authored drawings.",
+      "native_dimensions": [
+        457,
+        724
+      ]
+    }
+  ]
+}
