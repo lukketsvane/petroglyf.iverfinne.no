@@ -1,9 +1,11 @@
 import copy
+from contextlib import closing
 import hashlib
 import json
 import os
 import re
 import sqlite3
+import subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -82,13 +84,39 @@ def native_svg(f):
     assert elements, key
     return group, defs, elements, method
 
+def committed_public():
+    manifest = json.loads(subprocess.check_output(
+        ["git", "-C", str(ROOT), "show", "HEAD:public/reconstruction-data/index.json"],
+        encoding="utf8",
+    ))
+    return {(s["source_id"], v["id"]): (s["source_sha256"], v["svg_sha256"])
+            for s in manifest["sources"] for v in s["variants"] if v["public"]}
+
+
+def reviewed_native(f, source_sha256):
+    review = f.get("publication_review")
+    if not isinstance(review, dict) or review.get("source_sha256") != source_sha256:
+        return False
+    evidence = review.get("evidence")
+    if not evidence or not isinstance(evidence, str):
+        return False
+    proof = (ROOT / evidence).resolve()
+    if not proof.is_relative_to(ROOT) or not proof.is_file():
+        return False
+    key = f["id"].replace(":", "-")
+    native = WORK / ("5-2-vectors.json" if key == "5-2" else key + ("-native.svg" if key == "14-12" else ".svg"))
+    return native.is_file() and hashlib.sha256(native.read_bytes()).hexdigest() == review.get("native_sha256")
+
+
 def main():
     coordination.require_release(coordination.registry(), os.environ.get("PETROGLYF_RELEASE_TOKEN"))
     inv = json.loads((WORK / "inventory.json").read_text(encoding="utf-8-sig"))["results"]
-    with sqlite3.connect(ROOT / "data/catalog.sqlite3") as db:
+    with closing(sqlite3.connect(ROOT / "data/catalog.sqlite3")) as db:
         db.row_factory = sqlite3.Row
         records = {r["source_id"]: dict(r) for r in db.execute("select source_id,site,country,source_url,sha256,rights_holder,licence,licence_url from sources")}
-    OUT.mkdir(exist_ok=True)
+    previous = committed_public()
+    published = set()
+    pending = {}
     rows = []
     for board in inv:
         sid = board["source"]
@@ -100,7 +128,12 @@ def main():
         row = {"source_id":sid,"site":board["site"],"figma_url":FIGMA+"?node-id="+board["board"].replace(":","-"),"source_url":source["source_url"] if source else url,"source_sha256":source["sha256"] if source else sha,"rights_holder":source["rights_holder"] if source else (board["text"][1] if len(board["text"])>1 else ""),"licence":source["licence"] if source else "Unverified reuse rights","licence_url":source["licence_url"] if source else "","notes":notes,"status":"candidate","handoff":"svg_configured" if all(f["configured"] for f in board["frames"]) else "pending_export_configuration","variants":[]}
         for f in board["frames"]:
             variant = {"id":f["id"].replace(":","-"),"name":f["name"],"width":f["w"],"height":f["h"],"vector_layers":f["count"],"figma_url":FIGMA+"?node-id="+f["id"].replace(":","-"),"status":"unresolved_ink" if f["name"].startswith("UNRESOLVED INK") else "candidate","export_configured":f["configured"]}
-            if eligible and variant["status"] == "candidate" and f["configured"]:
+            identity = (sid, variant["id"])
+            hold = f.get("publication_hold")
+            reviewed = False
+            if eligible and not hold and variant["status"] == "candidate" and f["configured"]:
+                reviewed = reviewed_native(f, row["source_sha256"])
+            if eligible and not hold and variant["status"] == "candidate" and f["configured"] and (identity in previous or reviewed):
                 group, defs, elements, method = native_svg(f)
                 viewbox = f"0 0 {int(f['w'])} {int(f['h'])}"
                 metadata = {"source_id":sid,"source_url":row["source_url"],"source_sha256":row["source_sha256"],"rights_holder":row["rights_holder"],"licence":row["licence"],"licence_url":row["licence_url"],"figma_url":variant["figma_url"],"review_status":"candidate_not_approved","adaptation":method}
@@ -113,14 +146,24 @@ def main():
                 root.append(group)
                 svg = serial(root)
                 path = OUT / (variant["id"] + ".svg")
-                path.write_bytes(svg.encode("utf-8"))
-                variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+path.name,"geometry_url":"/reconstruction-data/"+variant["id"]+".json","svg_sha256":hashlib.sha256(svg.encode()).hexdigest(),"method":method})
-                write_json(OUT / (variant["id"]+".json"), {"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata})
+                svg_hash = hashlib.sha256(svg.encode("utf-8")).hexdigest()
+                if not reviewed and previous.get(identity) != (row["source_sha256"], svg_hash):
+                    raise ValueError(f"{identity}: changed published geometry requires fresh publication review")
+                published.add(identity)
+                pending[path] = svg.encode("utf-8")
+                variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+path.name,"geometry_url":"/reconstruction-data/"+variant["id"]+".json","svg_sha256":svg_hash,"method":method})
+                pending[OUT / (variant["id"]+".json")] = (json.dumps({"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
             else:
-                variant.update({"public":False,"reason":"Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified" if not eligible else "Export configuration pending"})
+                variant.update({"public":False,"reason":hold or ("Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified" if not eligible else "Export configuration pending" if not f["configured"] else "Source-verified publication review pending")})
             row["variants"].append(variant)
         rows.append(row)
     manifest = {"schema":1,"workspace":FIGMA+"?node-id=3-2","review_status":"candidate_not_approved","sources":rows}
+    missing = set(previous) - published
+    if missing:
+        raise ValueError(f"Previously published candidates missing or withheld: {sorted(missing)}; reconcile before release")
+    OUT.mkdir(exist_ok=True)
+    for path, data in pending.items():
+        path.write_bytes(data)
     write_json(OUT/"index.json", manifest)
     public = [v for r in rows for v in r["variants"] if v["public"]]
     print(json.dumps({"boards":len(rows),"configured_frames":sum(len(r["variants"]) for r in rows),"public_variants":len(public),"public_elements":sum(v["element_count"] for v in public),"withheld_frames":sum(not v["public"] for r in rows for v in r["variants"]) }))
