@@ -121,47 +121,61 @@ const checkAnchors=async zoom=>{
  let maxShift=0;
  for(let i=0;i<q.positions.length;i++){
   const p=q.positions[i],a=anchors[i];maxShift=Math.max(maxShift,Math.hypot(p.x-a.anchor.x,p.y-a.anchor.y));
-  assert(a.members.every(v=>Math.abs(v.x-p.x)<q.g+4.0001&&Math.abs(v.y-p.y)<q.g+4.0001),'cluster includes a distant source');
-  for(let j=0;j<i;j++){const n=q.positions[j];assert(Math.abs(p.x-n.x)>=q.g+4-1e-6||Math.abs(p.y-n.y)>=q.g+4-1e-6,'overlapping marker frames')}
+  assert(['mosaic','stack','point'].includes(p.kind),'unknown marker kind '+p.kind);
+  assert(a.members.every(v=>Math.abs(v.x-p.x)<p.r+.001&&Math.abs(v.y-p.y)<p.r+.001),'cluster includes a distant source');
+  for(let j=0;j<i;j++){const n=q.positions[j];assert(Math.abs(p.x-n.x)>=p.hx+n.hx-1e-6||Math.abs(p.y-n.y)>=p.hy+n.hy-1e-6,'overlapping marker frames')}
  }
  assert(maxShift<1e-6,'artificial geographic displacement');
- console.log('PASS: zoom',zoom,q.positions.length,'anchored markers,',ids.length,'figures, displacement',maxShift,'px');
+ const kinds=q.positions.reduce((o,p)=>(o[p.kind]=(o[p.kind]||0)+1,o),{});
+ console.log('PASS: zoom',zoom,q.positions.length,'anchored markers',JSON.stringify(kinds)+',',ids.length,'figures, displacement',maxShift,'px');
  return q;
 };
 for(const z of [4,7,10,13,15,17,19])await checkAnchors(z);
 await ev("window.__testMap.fitBounds([[54.6,4.6],[71.2,31.2]],{animate:false});void 0");await sleep(350);
 if(process.env.ATLAS_SPACING_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.ATLAS_SPACING_SCREENSHOT,Buffer.from(shot.data,'base64'))}
-const l=await checkAnchors(19),group=l.positions.filter(p=>p.ids.length>1).sort((a,b)=>b.ids.length-a.ids.length)[0];
-assert(group,'anchored group unavailable');
+const l=await checkAnchors(19),group=l.positions.filter(p=>p.kind==='mosaic'&&p.scenes.filter(Boolean).length>1).sort((a,b)=>b.cs.length-a.cs.length)[0];
+assert(group,'no composition sheet at full zoom');
+const sceneIndex=await(await fetch(new URL('scenes.json',atlasUrl))).json();
+const sceneById=new Map(sceneIndex.scenes.map(s=>[s.id,s]));
+const eligible=i=>{const r=figures.rows[i];return (r[7]!==junk||Object.hasOwn(review,r[17]))&&!Object.hasOwn(excluded,r[17])};
 const globalCam=await gridcam();
 await ev("window.__testMap.setView("+JSON.stringify(figures.rows[group.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);
-const groupPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[group.i].slice(0,2))+")");
+const sheet=(await layout()).positions.find(p=>p.loc===group.loc);
+const anchor=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[group.i].slice(0,2))+")");
+// The tile under the sheet's centre (a full sheet is wider than a phone at this zoom).
+const row=Math.floor(sheet.rows/2),inRow=Math.min(sheet.cols,sheet.n-row*sheet.cols),shift=(sheet.cols-inRow)*sheet.T/2,col=Math.min(inRow-1,Math.floor((sheet.cols*sheet.T/2-shift)/sheet.T)),k=row*sheet.cols+col;
+const tile={x:anchor.x-sheet.cols*sheet.T/2+shift+(col+.5)*sheet.T,y:anchor.y-sheet.rows*sheet.T/2+(row+.5)*sheet.T};
+const firstScene=sceneById.get(sheet.scenes[k]);assert(firstScene,'centre tile is not a source composition');
 const groupCamera=await mapcam(),groupUrl=await ev("location.href");
-await touch('touchStart',[[groupPoint.x,groupPoint.y,1]]);await touch('touchEnd',[]);
-await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('group')");
-assert.equal(await ev("document.body.classList.contains('forms')"),false,'marker tap switched views');
+await touch('touchStart',[[tile.x,tile.y,1]]);await touch('touchEnd',[]);
+await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('comp')");
+assert.equal(await ev("document.body.classList.contains('forms')"),false,'tile tap switched views');
 assert.equal(await ev("location.href"),groupUrl);
-assert.deepEqual(await mapcam(),groupCamera);
-assert.equal(await ev("document.querySelectorAll('#card [data-figure]').length"),Math.min(4,group.ids.length));
-assert((await ev("document.querySelector('#card').textContent")).includes(new Intl.NumberFormat('en-GB').format(group.ids.length)+' traced regions'));
+assert.deepEqual(await mapcam(),groupCamera,'tile tap moved the camera');
+assert.equal(await ev("document.querySelector('#card a[data-nav]').getAttribute('href')"),'/scenes/?scene='+encodeURIComponent(firstScene.id),'composition card opens the tapped composition');
+assert.equal(await ev("document.querySelectorAll('#card .fig svg path').length"),firstScene.members.filter(m=>eligible(m[0])).length,'card draws the whole composition');
 if(process.env.GROUP_SCREENSHOT){const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.GROUP_SCREENSHOT,Buffer.from(shot.data,'base64'))}
-await ev("document.querySelector('#card [data-figure]').click()");
-await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')");
-assert.equal(await ev("document.body.classList.contains('forms')"),false,'preview switched views');
-await ev("document.querySelector('#card .x').click()");
-await touch('touchStart',[[groupPoint.x,groupPoint.y,1]]);await touch('touchEnd',[]);
-await until("!!document.querySelector('#card [data-explore]')");
 await ev("document.querySelector('#card [data-explore]').click()");
 await until("document.body.classList.contains('forms')");
 await until(f+".document.querySelector('#status').textContent.includes('forms in group')");
 const scopeCount=await ev("Array.from("+f+".document.querySelectorAll('.family small.exact')).reduce((s,e)=>s+Number(e.textContent.replace(/[^0-9]/g,'')),0)");
-assert.equal(scopeCount,group.ids.length,'local form scope has the exact group membership');
+assert.equal(scopeCount,firstScene.members.filter(m=>eligible(m[0])).length,'scoped forms are exactly the composition');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await until(f+".document.querySelector('#status').textContent===''");
 await sleep(250);
 assert.deepEqual(await gridcam(),globalCam,'group exploration overwrote global form camera');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
-console.log('PASS: marker tap stays on map; explicit action opens exactly its figures and retains both cameras');
+await ev("window.__noReload=1;void 0");
+await touch('touchStart',[[tile.x,tile.y,1]]);await touch('touchEnd',[]);
+await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('comp')");
+await ev("document.querySelector('#card a[data-nav]').click()");
+await until("location.pathname==='/scenes/'&&new URLSearchParams(location.search).get('scene')==="+JSON.stringify(firstScene.id));
+assert.equal(await ev("window.__noReload"),1,'scene action reloaded the page');
+await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("location.pathname==='/'&&getComputedStyle(document.querySelector('.pg-atlas')).display!=='none'");
+await ev("history.pushState(null,'','/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+"));window.petroglyfAtlas.route('map',location.search);void 0");
+await until("!document.querySelector('#card').hidden&&document.querySelector('#card a[data-nav]')?.getAttribute('href')==='/scenes/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+")&&location.search===''");
+await ev("document.querySelector('#card .x').click()");
+console.log('PASS: composition sheets on the map; tile tap stays on the map; card actions open the scene and exactly its forms; ?scene= focuses; both cameras retained');
 const single=l.positions.find(p=>p.ids.length===1&&figures.rows[p.i][0]>55&&figures.rows[p.i][0]<71);
 assert(single,'no singleton marker');
 await ev("window.__testMap.setView("+JSON.stringify(figures.rows[single.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);

@@ -13,12 +13,6 @@ const qaLabels = {
   disagreement_minor: 'minor trace disagreement',
   not_dual_traced: 'no independent second trace'
 };
-const licences = {
-  'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
-  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
-  'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
-  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/'
-};
 const get = url => fetch(url).then(r => {
   if (!r.ok) throw Error(url + ': ' + r.status);
   return r.json();
@@ -35,7 +29,7 @@ const aborted = () => Object.assign(Error('aborted'), { name: 'AbortError' });
 function saveSvg(payload, element) {
   const elements = element ? [element] : payload.elements;
   const box = element ? element.view_box : payload.frame.join(' ');
-  const metadata = { source_id: payload.source_id, source_url: payload.source_url, source_sha256: payload.source_sha256, rights_holder: payload.rights_holder, licence: payload.licence, coverage: 'partial_or_unknown', elements: elements.map(e => ({ figure_id:e.id, svg_sha256:e.svg_sha256, qa_status:e.qa_status, review_status:e.review_status })) };
+  const metadata = { source_id: payload.source_id, source_url: payload.source_url, source_sha256: payload.source_sha256, coverage: 'partial_or_unknown', elements: elements.map(e => ({ figure_id:e.id, svg_sha256:e.svg_sha256, qa_status:e.qa_status, review_status:e.review_status })) };
   const paths = elements.map(e => '<path id="'+xml(e.id)+'"'+(element?'':' transform="'+matrix(e)+'"')+' fill="#171717" fill-rule="'+e.fill_rule+'" d="'+xml(e.path)+'"/>').join('\n');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+xml(box)+'"><metadata>'+xml(JSON.stringify(metadata))+'</metadata>\n'+paths+'\n</svg>';
   const url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'}));
@@ -323,7 +317,6 @@ export default function SceneExplorer({ relief = [] }) {
   const [selected, setSelected] = useState(() => sceneIndex ? resolve(sceneIndex, search).selected : null);
   const [loaded, setLoaded] = useState(null);
   const [loadError, setLoadError] = useState(null);
-  const [credit, setCredit] = useState(false);
   const [, bump] = useReducer(n => n + 1, 0);
   const written = useRef(new Set());
   const listRef = useRef(null);
@@ -371,7 +364,7 @@ export default function SceneExplorer({ relief = [] }) {
   const q = useDeferredValue(query.trim().toLowerCase());
   const list = useMemo(() => index ? index.scenes.filter(s => matches(s, q, filter)) : [], [index, q, filter]);
   const at = scene ? list.indexOf(scene) : -1;
-  const pick = useCallback(s => { setSceneId(s.id); setSelected(null); setCredit(false); }, []);
+  const pick = useCallback(s => { setSceneId(s.id); setSelected(null); }, []);
   const step = useCallback(dir => {
     if (!list.length) return;
     pick(list[at < 0 ? (dir > 0 ? 0 : list.length - 1) : (at + dir + list.length) % list.length]);
@@ -402,7 +395,7 @@ export default function SceneExplorer({ relief = [] }) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.target instanceof Element && e.target.closest('input,select,textarea,[contenteditable]:not([contenteditable=false])')) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
-      else if (e.key === 'Escape') { setSelected(null); setCredit(false); }
+      else if (e.key === 'Escape') { setSelected(null); }
     };
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
@@ -432,8 +425,6 @@ export default function SceneExplorer({ relief = [] }) {
     scene.review_count > 0 && [scene.review_count + ' for review', 'Elements flagged for review'],
     [scene.source_id, 'Source record ID']
   ].filter(Boolean) : [];
-  const licence = current?.licence;
-  const credits = current ? [current.rights_holder, licence].filter(Boolean).join(' · ') : '';
   const safeSource = scene?.source_url && /^https?:\/\//.test(scene.source_url) ? scene.source_url : '';
   const empty = failed ? <p className="sx-note">Scene data could not be loaded: {failed} · <Link href="/">map</Link></p> :
     problem ? <p className="sx-note">Could not load composition: {problem}</p> : !current ? <span className="sx-wait" aria-label="Loading exact source geometry"/> : null;
@@ -488,13 +479,6 @@ export default function SceneExplorer({ relief = [] }) {
           </div>}
         </div>
         <footer className="sx-foot">
-          <div className="sx-credit">
-            {credits && <button aria-expanded={credit} onClick={() => setCredit(v => !v)} title={credits} aria-label={'Credit: ' + credits}><span>{credits}</span></button>}
-            {credit && credits && <div className="sx-credit-full" role="note">
-              {current.rights_holder}<br/>
-              {licence && (licences[licence] ? <a href={licences[licence]} target="_blank" rel="noreferrer">{licence}</a> : licence)}{licence ? ' · ' : ''}coverage partial or unknown
-            </div>}
-          </div>
           <div className="sx-actions">
             {selected !== null && <button className="sx-icon" onClick={() => setSelected(null)} aria-label="Clear selection" title="Clear selection"><Icon name="clear"/></button>}
             <button className="sx-icon svg-export" disabled={!current} onClick={() => current && saveSvg(current, element)}

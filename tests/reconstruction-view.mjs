@@ -138,8 +138,8 @@ try {
   const until=async expr=>{for(let i=0;i<100;i++){if(await ev(expr))return;await sleep(100)}throw Error('Timeout '+expr+' '+errors.join('\n'))};
   // One screen: no page scroll, the explorer stays inside the view frame and its workspace never overflows.
   const fits="(()=>{const s=document.scrollingElement,page=document.querySelector('.pg-page'),p=page?page.getBoundingClientRect():{top:0,left:0,right:innerWidth,bottom:innerHeight},r=document.querySelector('.rx').getBoundingClientRect(),w=document.querySelector('.rx-work');return s.scrollHeight<=innerHeight&&s.scrollWidth<=innerWidth&&r.top>=p.top-.5&&r.bottom<=p.bottom+.5&&r.left>=p.left-.5&&r.right<=p.right+.5&&w.scrollHeight<=w.clientHeight+1&&w.scrollWidth<=w.clientWidth+1})()";
-  // Integrity statements stay on screen: candidate status, partial/uncertain coverage, no verification, attribution, inferred depth.
-  const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker'),c=document.querySelector('.relief-caption');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)&&vis(document.querySelector('.rx-credit'))&&(!document.querySelector('.relief-stage')||vis(c)&&/inferred, not measured/.test(c.textContent))})()";
+  // Integrity statements stay on screen: candidate status, partial/uncertain coverage, no verification, inferred depth (no credits).
+  const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker'),c=document.querySelector('.relief-caption');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)&&(!document.querySelector('.relief-stage')||vis(c)&&/inferred, not measured/.test(c.textContent))})()";
   const sceneOf=Object.fromEntries((await(await fetch(new URL('scenes.json',base))).json()).scenes.map(s=>[s.source_id,s.id]).reverse());
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
@@ -149,10 +149,10 @@ try {
   assert.equal(await ev("document.querySelector('[aria-label=\"Isolate editable element\"]').options.length"),current.element_count+1);
   const currentSource=manifest.sources.find(s=>s.variants.some(v=>v.id===current.id));
   assert.equal(await ev("document.querySelector('.rx').dataset.source"),currentSource.source_id);
-  assert.equal(await ev("document.querySelector('.rx-credit').textContent"),'Source: '+currentSource.rights_holder);
-  if(currentSource.licence_url)assert(await ev("Array.from(document.querySelectorAll('.rx-actions a')).some(a=>a.getAttribute('aria-label').startsWith('Source terms')&&a.href==="+JSON.stringify(currentSource.licence_url)+")"));
+  assert.equal(await ev("document.querySelector('.rx-credit')===null&&!document.querySelector('.rx-foot').textContent.includes("+JSON.stringify(currentSource.rights_holder)+")"),true,'no credit line');
+  assert.equal(await ev("Array.from(document.querySelectorAll('.pg-page a')).some(a=>/creativecommons|licen[cs]e/i.test(a.href+a.textContent))"),false,'no licence links');
   if(currentSource.source_url)assert(await ev("(()=>{const a=document.querySelector('.rx-actions a[aria-label=\"Source record\"]');return a.href==="+JSON.stringify(currentSource.source_url)+"&&a.title.includes("+JSON.stringify(currentSource.source_id)+")})()"));
-  console.log('PASS archival source terms separated from drawing identity');
+  console.log('PASS no credits or licence links; source record kept as provenance');
   assert.equal(await ev("document.querySelector('.rx-variants')"),null,'a single-variant source shows no variant switch');
   if(sceneOf[currentSource.source_id]){
     const scene=encodeURIComponent(sceneOf[currentSource.source_id]);

@@ -56,7 +56,7 @@ const exported=await ev("window.__exportedSvg.text()");
 assert(exported.includes('partial_or_unknown')&&exported.includes(native.source_sha256),'missing export provenance');
 assert.equal(await ev("window.__exportedSvg.text().then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml');const p=[...d.querySelectorAll('path')],q=[...document.querySelectorAll('#source-composition path')];return p.length===q.length&&p.every((a,i)=>a.getAttribute('d')===q[i].getAttribute('d')&&a.getAttribute('transform')===q[i].getAttribute('transform'))})"),true,'SVG export changed native geometry');
 assert.equal(await ev("document.querySelector('[aria-label=\"Show on map\"]').getAttribute('href')"),'/?scene='+encodeURIComponent(targetScene.id),'map link');
-assert(await ev("document.querySelector('.sx-credit button').textContent.includes("+JSON.stringify(native.rights_holder)+")"),'rights holder attribution missing');
+assert.equal(await ev("document.querySelector('.sx-credit')===null&&!document.querySelector('.sx-foot').textContent.includes("+JSON.stringify(native.rights_holder)+")"),true,'no credit line');
 assert(await ev("/partial/.test(document.querySelector('.sx-meta').textContent)"),'partial coverage notice missing');
 assert.equal(await ev("document.querySelector('[aria-label=\"Source record\"]')?.getAttribute('href')"),targetScene.source_url,'source link');
 console.log('PASS: native archive paths and transforms, URL sync, SVG export, fit, zoom, map link and provenance');

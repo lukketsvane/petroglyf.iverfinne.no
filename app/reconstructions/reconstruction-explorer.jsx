@@ -14,8 +14,11 @@ const isPublic = s => s.variants.some(v=>v.public);
 const CAVEAT = 'Candidate · partial, uncertain tracing · not archaeologically verified';
 const CAVEAT_FULL = 'Derived tracing; incomplete or uncertain source coverage. Not a verified archaeological scene.';
 
+// Exports keep provenance (source ID, link, checksum, review status), not credits or licences.
+const provenance = ({rights_holder, licence, licence_url, adaptation_licence, adaptation_licence_url, ...rest}) => rest;
+
 function saveElement(payload, element) {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+payload.viewBox+'" fill="none"><metadata>'+escapeXml(JSON.stringify({...payload.metadata,element_id:element.id}))+'</metadata>'+payload.defs+'<g'+attrs(payload.group_attributes)+'>'+element.svg+'</g></svg>';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+payload.viewBox+'" fill="none"><metadata>'+escapeXml(JSON.stringify({...provenance(payload.metadata),element_id:element.id}))+'</metadata>'+payload.defs+'<g'+attrs(payload.group_attributes)+'>'+element.svg+'</g></svg>';
   const url = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   const a = document.createElement('a');
   a.href=url;a.download=element.id.replace(/[^a-z0-9_-]/gi,'-')+'.svg';a.click();
@@ -191,13 +194,11 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
         </div>}
       </div>
       <footer className="rx-foot">
-        <p className="rx-credit">Source: {source.rights_holder}</p>
         <div className="rx-actions">
           {current&&element&&<button aria-label="Download element SVG" title={'Download '+element.id+' (SVG)'} onClick={()=>saveElement(current,element)}><Icon name="element"/></button>}
           {variant?.public&&<a href={variant.svg_url} download={source.source_id+'-'+variant.id+'.svg'} aria-label="Download composition SVG" title="Download candidate composition (SVG)"><Icon name="download"/></a>}
           <a href={figma} target="_blank" rel="noreferrer" aria-label="Editable Figma layers" title="Editable layers in Figma"><Icon name="layers"/></a>
           {source.source_url&&<a href={source.source_url} target="_blank" rel="noreferrer" aria-label="Source record" title={'Source record · '+source.source_id}><Icon name="record"/></a>}
-          {source.licence_url&&<a className="rx-terms" href={source.licence_url} target="_blank" rel="noreferrer" aria-label={'Source terms'+(source.licence?': '+source.licence:'')} title="Source terms">{source.licence||<Icon name="terms"/>}</a>}
           <details className="rx-info" ref={info}>
             <summary title="Details"><Icon name="info"/><span className="rx-sr">Details</span></summary>
             <div className="rx-info-panel">
