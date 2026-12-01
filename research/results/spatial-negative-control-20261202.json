@@ -1,0 +1,384 @@
+{
+  "catalogue_provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "hypothesis": "Modern annotation geometry provides a negative control for apparent spatial structure in ancient motif candidates.",
+  "limitations": "Exclusion labels and motif classes are not independently authenticated. Negative control marks can be standardized or vary by annotation type, so a null control result does not prove ancient causation. Common nonzero signals indicate that recording and processing can generate local structure. No inference of authorship or diffusion. Existing source dates and locations not independently verified.",
+  "method": "Same SHFA black-and-white cohort as panel_signal. Only source files containing both target and control records are used. Site centroid coordinates rounded to 4 decimals, median source features aggregated by location. Identical geographic graph for both groups, equal focal location weights, near 0.5-3 km, far 10-30 km; at least 3 neighbors in each band. Five rank descriptors excluding aspect ratio, plus outline-only sensitivity. Joint permutation of paired location vectors within bins of motif count, control count and single/multiple source files. Contrast uses near-minus-far divided by each group mean all-pair distance. Contrast randomization is an exploratory sharp-null diagnostic, not a test of equal nonzero effects.",
+  "permutations": 1999,
+  "primary_analysis": "Scale marks, at least three motif records and one scale record per location, matched on source file; ship class primary because of sample size. Human class and other annotation categories are exploratory sensitivity checks.",
+  "results": {
+    "anthropomorph": {
+      "all_annotations_2_2": {
+        "control_records": 127,
+        "far_pairs": 103,
+        "focal_locations": 7,
+        "locations": 37,
+        "matched_source_files": 61,
+        "motif_records": 139,
+        "movable_locations": 35,
+        "near_pairs": 25,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.3655,
+          "contrast_motif_minus_control_normalized_distance": -0.016116,
+          "modern_controls": {
+            "far_distance": 0.353007,
+            "near_distance": 0.327189,
+            "normalized_near_minus_far": -0.070726,
+            "permutation_p_one_sided": 0.2895,
+            "reduction_percent": 7.314
+          },
+          "motifs": {
+            "far_distance": 0.403956,
+            "near_distance": 0.372548,
+            "normalized_near_minus_far": -0.086842,
+            "permutation_p_one_sided": 0.1775,
+            "reduction_percent": 7.775
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.2755,
+          "contrast_motif_minus_control_normalized_distance": -0.0373,
+          "modern_controls": {
+            "far_distance": 0.401268,
+            "near_distance": 0.378112,
+            "normalized_near_minus_far": -0.060847,
+            "permutation_p_one_sided": 0.265,
+            "reduction_percent": 5.771
+          },
+          "motifs": {
+            "far_distance": 0.415029,
+            "near_distance": 0.378037,
+            "normalized_near_minus_far": -0.098147,
+            "permutation_p_one_sided": 0.1055,
+            "reduction_percent": 8.913
+          }
+        }
+      },
+      "all_annotations_3_1": {
+        "control_records": 120,
+        "far_pairs": 473,
+        "focal_locations": 21,
+        "locations": 58,
+        "matched_source_files": 77,
+        "motif_records": 245,
+        "movable_locations": 56,
+        "near_pairs": 82,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.0225,
+          "contrast_motif_minus_control_normalized_distance": -0.228633,
+          "modern_controls": {
+            "far_distance": 0.373368,
+            "near_distance": 0.389739,
+            "normalized_near_minus_far": 0.045309,
+            "permutation_p_one_sided": 0.6075,
+            "reduction_percent": -4.385
+          },
+          "motifs": {
+            "far_distance": 0.370715,
+            "near_distance": 0.305458,
+            "normalized_near_minus_far": -0.183324,
+            "permutation_p_one_sided": 0.0155,
+            "reduction_percent": 17.603
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.052,
+          "contrast_motif_minus_control_normalized_distance": -0.140668,
+          "modern_controls": {
+            "far_distance": 0.3662,
+            "near_distance": 0.362463,
+            "normalized_near_minus_far": -0.01023,
+            "permutation_p_one_sided": 0.4145,
+            "reduction_percent": 1.02
+          },
+          "motifs": {
+            "far_distance": 0.374848,
+            "near_distance": 0.319264,
+            "normalized_near_minus_far": -0.150898,
+            "permutation_p_one_sided": 0.017,
+            "reduction_percent": 14.829
+          }
+        }
+      },
+      "characters_1_1": {
+        "control_records": 60,
+        "far_pairs": 45,
+        "focal_locations": 9,
+        "locations": 28,
+        "matched_source_files": 29,
+        "motif_records": 47,
+        "movable_locations": 25,
+        "near_pairs": 28,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.2825,
+          "contrast_motif_minus_control_normalized_distance": 0.006686,
+          "modern_controls": {
+            "far_distance": 0.358585,
+            "near_distance": 0.269864,
+            "normalized_near_minus_far": -0.238889,
+            "permutation_p_one_sided": 0.247,
+            "reduction_percent": 24.742
+          },
+          "motifs": {
+            "far_distance": 0.422572,
+            "near_distance": 0.336512,
+            "normalized_near_minus_far": -0.232203,
+            "permutation_p_one_sided": 0.0775,
+            "reduction_percent": 20.366
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.5055,
+          "contrast_motif_minus_control_normalized_distance": 0.038859,
+          "modern_controls": {
+            "far_distance": 0.383516,
+            "near_distance": 0.268886,
+            "normalized_near_minus_far": -0.299198,
+            "permutation_p_one_sided": 0.0555,
+            "reduction_percent": 29.889
+          },
+          "motifs": {
+            "far_distance": 0.425356,
+            "near_distance": 0.32485,
+            "normalized_near_minus_far": -0.260339,
+            "permutation_p_one_sided": 0.0275,
+            "reduction_percent": 23.629
+          }
+        }
+      },
+      "scale_3_1": {
+        "control_records": 61,
+        "far_pairs": 132,
+        "focal_locations": 9,
+        "locations": 45,
+        "matched_source_files": 59,
+        "motif_records": 192,
+        "movable_locations": 43,
+        "near_pairs": 32,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.526,
+          "contrast_motif_minus_control_normalized_distance": 0.020007,
+          "modern_controls": {
+            "far_distance": 0.377712,
+            "near_distance": 0.375975,
+            "normalized_near_minus_far": -0.004792,
+            "permutation_p_one_sided": 0.414,
+            "reduction_percent": 0.46
+          },
+          "motifs": {
+            "far_distance": 0.369817,
+            "near_distance": 0.375275,
+            "normalized_near_minus_far": 0.015215,
+            "permutation_p_one_sided": 0.4785,
+            "reduction_percent": -1.476
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.5225,
+          "contrast_motif_minus_control_normalized_distance": 0.003359,
+          "modern_controls": {
+            "far_distance": 0.361996,
+            "near_distance": 0.343369,
+            "normalized_near_minus_far": -0.052396,
+            "permutation_p_one_sided": 0.251,
+            "reduction_percent": 5.146
+          },
+          "motifs": {
+            "far_distance": 0.378709,
+            "near_distance": 0.360849,
+            "normalized_near_minus_far": -0.049037,
+            "permutation_p_one_sided": 0.288,
+            "reduction_percent": 4.716
+          }
+        }
+      }
+    },
+    "bronze_age_ship": {
+      "all_annotations_2_2": {
+        "control_records": 623,
+        "far_pairs": 9183,
+        "focal_locations": 136,
+        "locations": 170,
+        "matched_source_files": 267,
+        "motif_records": 926,
+        "movable_locations": 169,
+        "near_pairs": 1277,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.9875,
+          "contrast_motif_minus_control_normalized_distance": 0.069597,
+          "modern_controls": {
+            "far_distance": 0.363735,
+            "near_distance": 0.316059,
+            "normalized_near_minus_far": -0.134377,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 13.107
+          },
+          "motifs": {
+            "far_distance": 0.362007,
+            "near_distance": 0.338706,
+            "normalized_near_minus_far": -0.06478,
+            "permutation_p_one_sided": 0.0145,
+            "reduction_percent": 6.436
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.8245,
+          "contrast_motif_minus_control_normalized_distance": 0.023448,
+          "modern_controls": {
+            "far_distance": 0.382694,
+            "near_distance": 0.34755,
+            "normalized_near_minus_far": -0.09363,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 9.183
+          },
+          "motifs": {
+            "far_distance": 0.382292,
+            "near_distance": 0.355685,
+            "normalized_near_minus_far": -0.070182,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 6.96
+          }
+        }
+      },
+      "all_annotations_3_1": {
+        "control_records": 638,
+        "far_pairs": 28194,
+        "focal_locations": 244,
+        "locations": 273,
+        "matched_source_files": 364,
+        "motif_records": 1593,
+        "movable_locations": 271,
+        "near_pairs": 3845,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.9515,
+          "contrast_motif_minus_control_normalized_distance": 0.038815,
+          "modern_controls": {
+            "far_distance": 0.368483,
+            "near_distance": 0.319665,
+            "normalized_near_minus_far": -0.137464,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 13.248
+          },
+          "motifs": {
+            "far_distance": 0.357322,
+            "near_distance": 0.322055,
+            "normalized_near_minus_far": -0.098649,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 9.87
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.7655,
+          "contrast_motif_minus_control_normalized_distance": 0.01416,
+          "modern_controls": {
+            "far_distance": 0.380962,
+            "near_distance": 0.341079,
+            "normalized_near_minus_far": -0.107878,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 10.469
+          },
+          "motifs": {
+            "far_distance": 0.373912,
+            "near_distance": 0.338995,
+            "normalized_near_minus_far": -0.093718,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 9.338
+          }
+        }
+      },
+      "characters_1_1": {
+        "control_records": 329,
+        "far_pairs": 3479,
+        "focal_locations": 83,
+        "locations": 118,
+        "matched_source_files": 128,
+        "motif_records": 366,
+        "movable_locations": 117,
+        "near_pairs": 561,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.804,
+          "contrast_motif_minus_control_normalized_distance": 0.075592,
+          "modern_controls": {
+            "far_distance": 0.370863,
+            "near_distance": 0.334994,
+            "normalized_near_minus_far": -0.100111,
+            "permutation_p_one_sided": 0.0385,
+            "reduction_percent": 9.672
+          },
+          "motifs": {
+            "far_distance": 0.370397,
+            "near_distance": 0.361457,
+            "normalized_near_minus_far": -0.024519,
+            "permutation_p_one_sided": 0.1625,
+            "reduction_percent": 2.414
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.7085,
+          "contrast_motif_minus_control_normalized_distance": 0.049751,
+          "modern_controls": {
+            "far_distance": 0.374873,
+            "near_distance": 0.338862,
+            "normalized_near_minus_far": -0.097687,
+            "permutation_p_one_sided": 0.023,
+            "reduction_percent": 9.606
+          },
+          "motifs": {
+            "far_distance": 0.385102,
+            "near_distance": 0.366978,
+            "normalized_near_minus_far": -0.047936,
+            "permutation_p_one_sided": 0.03,
+            "reduction_percent": 4.706
+          }
+        }
+      },
+      "scale_3_1": {
+        "control_records": 300,
+        "far_pairs": 15753,
+        "focal_locations": 193,
+        "locations": 223,
+        "matched_source_files": 297,
+        "motif_records": 1236,
+        "movable_locations": 219,
+        "near_pairs": 3001,
+        "outline_only": {
+          "contrast_joint_randomization_p_one_sided": 0.986,
+          "contrast_motif_minus_control_normalized_distance": 0.061265,
+          "modern_controls": {
+            "far_distance": 0.363317,
+            "near_distance": 0.313809,
+            "normalized_near_minus_far": -0.138488,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 13.627
+          },
+          "motifs": {
+            "far_distance": 0.358253,
+            "near_distance": 0.33054,
+            "normalized_near_minus_far": -0.077223,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 7.736
+          }
+        },
+        "primary": {
+          "contrast_joint_randomization_p_one_sided": 0.978,
+          "contrast_motif_minus_control_normalized_distance": 0.042469,
+          "modern_controls": {
+            "far_distance": 0.356417,
+            "near_distance": 0.312989,
+            "normalized_near_minus_far": -0.123678,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 12.185
+          },
+          "motifs": {
+            "far_distance": 0.372549,
+            "near_distance": 0.342364,
+            "normalized_near_minus_far": -0.081209,
+            "permutation_p_one_sided": 0.0005,
+            "reduction_percent": 8.102
+          }
+        }
+      }
+    }
+  },
+  "seed": 20261202,
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc"
+}
