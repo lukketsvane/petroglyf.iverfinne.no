@@ -9,8 +9,9 @@ plates: crops are rendered on the fly, plate by plate, for the components that p
 `eligible`, plus the ids a contact-sheet review rejected in review.json), so nothing large is stored. Set MANTLE_CLASSES
 (for example figure,dot) to add every traced component of those first-guess classes.
 Answers are appended to <dir>/answers.<model>.jsonl; a rerun only sends what has no answer yet.
-apply: writes <plate folder>/review.json from every answers file in <out dir>: a rule-eligible component is kept only
-where every model answered "carving". A review.json written by a contact-sheet review is left alone.
+apply: writes <plate folder>/review.mantle.json from every answers file in <out dir>: a rule-eligible component is kept
+only where every model answered "carving". The file is advisory: on 2026-12-01 crops without plate context made both
+models accept crack outlines and outline strokes that a contact-sheet review rejects, so it does not replace review.json.
 Signs requests with the current AWS sign-in through boto3; region eu-north-1. `plates` needs numpy, scipy and Pillow.
 """
 import base64
@@ -148,10 +149,7 @@ def apply(directory, folders):
             answers.setdefault((row["source_id"], row["path_id"]), {})[model] = row["answer"]
     models = sorted({model for answer in answers.values() for model in answer})
     for folder in folders:
-        target = folder / "review.json"
-        if target.exists() and "method" not in json.loads(target.read_text(encoding="utf8")):
-            print("kept the existing contact-sheet review:", folder.name)
-            continue
+        target = folder / "review.mantle.json"
         scene = json.loads((folder / "build/scene.json").read_text(encoding="utf8"))
         eligible = json.loads((folder / "spec.json").read_text(encoding="utf8")).get("eligible", [])
         paths = {element["components"][0]: element["path_id"] for element in scene["elements"] if len(element["components"]) == 1}
