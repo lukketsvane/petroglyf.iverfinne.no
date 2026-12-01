@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Tessem batch only; no duplicate revision or connected-component credit.",
+  "records": [
+    {
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image034.jpg",
+      "figma_board": "9:344",
+      "figma_candidate": "46:105",
+      "figma_export_sha256": "0631bbe82ecda176a3acd7c960f9fe736e622570b55474808453cea76465c831",
+      "submission_id": null,
+      "eligible_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring"
+      ],
+      "excluded_from_count": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-touching-group",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-angular-mark",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-branched-line",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upright-bent-form",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-small-open-curve",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-comb-form",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-central-crossbar",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-central-looped-form",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-spiral-and-stem",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-zigzag",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-open-u"
+      ],
+      "minimum_element_iou": 0.9942363112391931,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scenes/tessem-review-001/partition.json",
+      "eligibility_reason": "14 coherent and visually separate source-supported candidate groups. Existing 8 candidates are not counted again. Open fragments, uncertain touching groups and unresolved ink are excluded from strict milestone credit.",
+      "integration_blocker": "No catalogue-matched review pack; archaeological reference reuse terms are unverified. Owner-authored drawings do not require Creative Commons licensing; do not conflate them with archival source material."
+    }
+  ]
+}

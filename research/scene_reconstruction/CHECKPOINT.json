@@ -244,15 +244,32 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image034.jpg",
       "site": "Tessem, Steinkjer",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 8,
-      "unresolved_strokes": 48,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 33,
+      "unresolved_strokes": 22,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Inspect current Figma claims and remaining Kafjord, Amoya or other large plates; prioritize distinct coherent candidate groups and reconcile prior eligible geometry without duplicates. Preserve owner authorship policy and separate historical source attribution.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-348"
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-97",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-101",
+      "latest_verified_revision": "tessem-regions-001-handoff.json",
+      "milestone_eligible_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group",
+        "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring"
+      ]
     },
     {
       "scene_id": "hs-e1c6ee5dee7c1bc68cc84f57",
@@ -399,10 +416,11 @@
   "figma_sync_status": "verified",
   "milestone_reconciliation": {
     "goal": 10000,
-    "explicit_eligible_ids_confirmed_live": 230,
-    "added_this_batch": 5,
-    "remaining_from_conservative_baseline": 9770,
-    "ledger": "ekeberg-numbered-001-handoff.json",
-    "main_reference": "89ebe8e42030328b91bee8db16b536dfd117e4e6"
+    "explicit_eligible_ids_confirmed_live": 244,
+    "added_this_batch": 14,
+    "remaining_from_conservative_baseline": 9756,
+    "ledger": "tessem-regions-001-handoff.json",
+    "main_reference": "89ebe8e42030328b91bee8db16b536dfd117e4e6",
+    "scope": "Explicit records only; reconcile earlier batches separately."
   }
 }

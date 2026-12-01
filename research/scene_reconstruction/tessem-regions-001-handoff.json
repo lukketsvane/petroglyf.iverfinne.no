@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "status": "verified_editable_candidate_review_pending",
+  "date": "2026-12-01",
+  "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+  "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+  "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+  "source_image_url": "https://helleristninger.com/helleristninger.fld/image034.jpg",
+  "reference": "Grønnesby (1997), tracing as captioned",
+  "archive_path": "data/helleristninger-com/raw/6cc9cca127ae-image034.jpg",
+  "contributor": "Petroglyf Nordic scene reconstruction agent",
+  "figma_page_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2",
+  "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-344",
+  "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-97",
+  "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-101",
+  "figma_candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-105",
+  "figma_unresolved_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=46-102",
+  "prior_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-348",
+  "unresolved_comments": 0,
+  "svg_export_configured_nodes": 37,
+  "new_candidate_elements": [
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-touching-group",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Upper connected group with intersecting outlines",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00010"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9983746444534742,
+        "different_pixels": 8,
+        "a_pixels": 4914,
+        "b_pixels": 4922
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-angular-mark",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Isolated open angular outline",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00012"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9988479262672811,
+        "different_pixels": 1,
+        "a_pixels": 867,
+        "b_pixels": 868
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Upper-right animal-like form",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00014"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9975124378109452,
+        "different_pixels": 2,
+        "a_pixels": 802,
+        "b_pixels": 804
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-branched-line",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Upper open branching contour",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00015"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9943227899432279,
+        "different_pixels": 7,
+        "a_pixels": 1226,
+        "b_pixels": 1233
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upright-bent-form",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Bent upright form with adjacent dot retained separately",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00017"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 812,
+        "b_pixels": 812
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Small crossed figure at right",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00020"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9968553459119497,
+        "different_pixels": 2,
+        "a_pixels": 634,
+        "b_pixels": 636
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Small oval consisting of two visible strokes",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00021",
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00023"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9959677419354839,
+        "different_pixels": 1,
+        "a_pixels": 247,
+        "b_pixels": 248
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Prominent branching figure",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00025"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9960068454078722,
+        "different_pixels": 7,
+        "a_pixels": 1746,
+        "b_pixels": 1753
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Animal-like outline below the right upper group",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00027"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9953703703703703,
+        "different_pixels": 5,
+        "a_pixels": 1075,
+        "b_pixels": 1080
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-small-open-curve",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Small open curved mark",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00029"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9978947368421053,
+        "different_pixels": 1,
+        "a_pixels": 474,
+        "b_pixels": 475
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Left of the two independent central upright figures",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00031"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9977401129943503,
+        "different_pixels": 2,
+        "a_pixels": 883,
+        "b_pixels": 885
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Right of the two independent central upright figures",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00032"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.995366079703429,
+        "different_pixels": 5,
+        "a_pixels": 1074,
+        "b_pixels": 1079
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-right-comb-form",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Right open comb-like contour",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00037"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9974446337308348,
+        "different_pixels": 3,
+        "a_pixels": 1171,
+        "b_pixels": 1174
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-central-crossbar",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Central transverse bar and upright stroke",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00038"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 726,
+        "b_pixels": 726
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Long curved vessel outline with upright strokes",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00040"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9990473166084471,
+        "different_pixels": 3,
+        "a_pixels": 3146,
+        "b_pixels": 3149
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-central-looped-form",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Central looped outline below crossbar",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00041"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9980353634577603,
+        "different_pixels": 3,
+        "a_pixels": 1524,
+        "b_pixels": 1527
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Right isolated looped form",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00045"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9985390796201608,
+        "different_pixels": 2,
+        "a_pixels": 1367,
+        "b_pixels": 1369
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Lower-right animal-like form; adjacent dot withheld",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00049"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9960348929421095,
+        "different_pixels": 5,
+        "a_pixels": 1256,
+        "b_pixels": 1261
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-spiral-and-stem",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Concentric outline joined to a curved stem; identity unresolved",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00051"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9988368711834835,
+        "different_pixels": 4,
+        "a_pixels": 3435,
+        "b_pixels": 3439
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Isolated lower-left branching contour",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00052"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9954648526077098,
+        "different_pixels": 6,
+        "a_pixels": 1317,
+        "b_pixels": 1323
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Small lower animal-like figure",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00055"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9942363112391931,
+        "different_pixels": 4,
+        "a_pixels": 690,
+        "b_pixels": 694
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-zigzag",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Open lower zigzag contour",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00058"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9990059642147118,
+        "different_pixels": 1,
+        "a_pixels": 1005,
+        "b_pixels": 1006
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Lower-left vessel-like contour and attached strokes, counted as one group",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00061"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.9987878787878788,
+        "different_pixels": 5,
+        "a_pixels": 4120,
+        "b_pixels": 4125
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-open-u",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Lower open U-shaped mark",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": false,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00063"
+      ],
+      "fill": "#755337",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 0.996219281663516,
+        "different_pixels": 2,
+        "a_pixels": 527,
+        "b_pixels": 529
+      }
+    },
+    {
+      "element_id": "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring",
+      "scene_id": "hs-d0ba9ebaec4bbc975b57c6ed",
+      "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+      "description": "Lower ring with intersecting internal divisions",
+      "status": "candidate_element",
+      "review_status": "candidate_not_approved",
+      "eligible_for_milestone": true,
+      "source_component_ids": [
+        "hs-d0ba9ebaec4bbc975b57c6ed-stroke-neutral-00064"
+      ],
+      "fill": "#161616",
+      "fill_rule": "evenodd",
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_mask_comparison": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1391,
+        "b_pixels": 1391
+      }
+    }
+  ],
+  "source_review": "25 new candidate regions selected from 26 previously unresolved ink components. Retain 22 unassigned components and all eight earlier candidate paths unchanged. Retain dark tracing geometry without inventing pale linework or treating components as authenticated carvings. Fourteen coherent groups receive provisional milestone credit; eleven uncertain or open groups do not.",
+  "validation": {
+    "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+    "native_viewbox": "0 0 1342 936",
+    "figma_board_id": "9:344",
+    "figma_revision_id": "46:97",
+    "figma_composition_id": "46:101",
+    "figma_candidate_id": "46:105",
+    "figma_unresolved_id": "46:102",
+    "prior_candidate_regions": 8,
+    "new_candidate_regions": 25,
+    "candidate_regions": 33,
+    "unresolved_vectors": 1,
+    "assigned_source_components": 26,
+    "unresolved_source_components": 22,
+    "unchanged_prior_paths": 8,
+    "source_mask_min_iou": 0.9942363112391931,
+    "source_mask_comparisons": {
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-touching-group": {
+        "iou": 0.9983746444534742,
+        "different_pixels": 8,
+        "a_pixels": 4914,
+        "b_pixels": 4922
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-angular-mark": {
+        "iou": 0.9988479262672811,
+        "different_pixels": 1,
+        "a_pixels": 867,
+        "b_pixels": 868
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal": {
+        "iou": 0.9975124378109452,
+        "different_pixels": 2,
+        "a_pixels": 802,
+        "b_pixels": 804
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-branched-line": {
+        "iou": 0.9943227899432279,
+        "different_pixels": 7,
+        "a_pixels": 1226,
+        "b_pixels": 1233
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upright-bent-form": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 812,
+        "b_pixels": 812
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure": {
+        "iou": 0.9968553459119497,
+        "different_pixels": 2,
+        "a_pixels": 634,
+        "b_pixels": 636
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval": {
+        "iou": 0.9959677419354839,
+        "different_pixels": 1,
+        "a_pixels": 247,
+        "b_pixels": 248
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure": {
+        "iou": 0.9960068454078722,
+        "different_pixels": 7,
+        "a_pixels": 1746,
+        "b_pixels": 1753
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal": {
+        "iou": 0.9953703703703703,
+        "different_pixels": 5,
+        "a_pixels": 1075,
+        "b_pixels": 1080
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-small-open-curve": {
+        "iou": 0.9978947368421053,
+        "different_pixels": 1,
+        "a_pixels": 474,
+        "b_pixels": 475
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure": {
+        "iou": 0.9977401129943503,
+        "different_pixels": 2,
+        "a_pixels": 883,
+        "b_pixels": 885
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure": {
+        "iou": 0.995366079703429,
+        "different_pixels": 5,
+        "a_pixels": 1074,
+        "b_pixels": 1079
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-comb-form": {
+        "iou": 0.9974446337308348,
+        "different_pixels": 3,
+        "a_pixels": 1171,
+        "b_pixels": 1174
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-crossbar": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 726,
+        "b_pixels": 726
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat": {
+        "iou": 0.9990473166084471,
+        "different_pixels": 3,
+        "a_pixels": 3146,
+        "b_pixels": 3149
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-looped-form": {
+        "iou": 0.9980353634577603,
+        "different_pixels": 3,
+        "a_pixels": 1524,
+        "b_pixels": 1527
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form": {
+        "iou": 0.9985390796201608,
+        "different_pixels": 2,
+        "a_pixels": 1367,
+        "b_pixels": 1369
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal": {
+        "iou": 0.9960348929421095,
+        "different_pixels": 5,
+        "a_pixels": 1256,
+        "b_pixels": 1261
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-spiral-and-stem": {
+        "iou": 0.9988368711834835,
+        "different_pixels": 4,
+        "a_pixels": 3435,
+        "b_pixels": 3439
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark": {
+        "iou": 0.9954648526077098,
+        "different_pixels": 6,
+        "a_pixels": 1317,
+        "b_pixels": 1323
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal": {
+        "iou": 0.9942363112391931,
+        "different_pixels": 4,
+        "a_pixels": 690,
+        "b_pixels": 694
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-zigzag": {
+        "iou": 0.9990059642147118,
+        "different_pixels": 1,
+        "a_pixels": 1005,
+        "b_pixels": 1006
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group": {
+        "iou": 0.9987878787878788,
+        "different_pixels": 5,
+        "a_pixels": 4120,
+        "b_pixels": 4125
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-open-u": {
+        "iou": 0.996219281663516,
+        "different_pixels": 2,
+        "a_pixels": 527,
+        "b_pixels": 529
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1391,
+        "b_pixels": 1391
+      }
+    },
+    "base_candidate_sha256": "44c9d2066a75086ba2ff79e3ff706457a1ecc68e6bcfe5761fc013fed61fc06f",
+    "base_unresolved_sha256": "8b923ce53ba3a26e24c938f27e21a45fe879f0f5040b591fc41bb3b0a3f93b4f",
+    "candidate_export_sha256": "0631bbe82ecda176a3acd7c960f9fe736e622570b55474808453cea76465c831",
+    "unresolved_export_sha256": "dd5e458a573806d1d5bfd49f7c99a918dc12a30f432ac634a689a252b53abe9c",
+    "clean_export_sha256": {
+      "candidate": "1eefca0f82342c721df95210f3e381f5f769cc29fb883c798460754f57809e15",
+      "unresolved": "cb120c0635148f64efab86d807d9103ce769e36282fe69ddc6e0612ac9caa316",
+      "composition": "86cadd9ec8bd61d9fde6036cf0e9a001eca7a4a9283ef239c848d3381690967b"
+    },
+    "full_comparison": {
+      "iou": 1.0,
+      "different_pixels": 0,
+      "a_pixels": 76938,
+      "b_pixels": 76938
+    },
+    "individual_roundtrip": {
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-001": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 2873,
+        "b_pixels": 2873
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-002": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 8914,
+        "b_pixels": 8914
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-003": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 3714,
+        "b_pixels": 3714
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-004": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 15188,
+        "b_pixels": 15188
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-006": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 707,
+        "b_pixels": 707
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-007": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 2634,
+        "b_pixels": 2634
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-008": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1983,
+        "b_pixels": 1983
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-motif-009": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 981,
+        "b_pixels": 981
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-touching-group": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 4914,
+        "b_pixels": 4914
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-angular-mark": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 867,
+        "b_pixels": 867
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 802,
+        "b_pixels": 802
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-branched-line": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1226,
+        "b_pixels": 1226
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upright-bent-form": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 812,
+        "b_pixels": 812
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 634,
+        "b_pixels": 634
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 247,
+        "b_pixels": 247
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1746,
+        "b_pixels": 1746
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1075,
+        "b_pixels": 1075
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-small-open-curve": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 474,
+        "b_pixels": 474
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 883,
+        "b_pixels": 883
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1074,
+        "b_pixels": 1074
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-comb-form": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1171,
+        "b_pixels": 1171
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-crossbar": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 726,
+        "b_pixels": 726
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 3146,
+        "b_pixels": 3146
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-looped-form": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1524,
+        "b_pixels": 1524
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1367,
+        "b_pixels": 1367
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1256,
+        "b_pixels": 1256
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-spiral-and-stem": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 3435,
+        "b_pixels": 3435
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1317,
+        "b_pixels": 1317
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 690,
+        "b_pixels": 690
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-zigzag": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1005,
+        "b_pixels": 1005
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 4120,
+        "b_pixels": 4120
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-open-u": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 527,
+        "b_pixels": 527
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 1391,
+        "b_pixels": 1391
+      },
+      "hs-d0ba9ebaec4bbc975b57c6ed-unresolved-001": {
+        "iou": 1.0,
+        "different_pixels": 0,
+        "a_pixels": 3515,
+        "b_pixels": 3515
+      }
+    },
+    "milestone_eligible_ids": [
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group",
+      "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring"
+    ],
+    "local_partition_sha256": "c50981ed3beee45c19fffa550c4efc51a6b94147f95d8a8519fbedc91a42754d",
+    "status": "verified_geometry_review_proposal_not_archaeological_approval"
+  },
+  "visual_check": "Inspected source plate, source overlay, and complete Figma revision screenshot.",
+  "failed_attempts": [
+    "Initial base residual comparison failed an overly strict .99999 IoU threshold by one raster pixel. Recorded the exact one-pixel difference; complete composition and final Figma round-trip comparisons are pixel-identical. No source geometry was added or discarded to force agreement."
+  ],
+  "authorship": {
+    "owner_declaration": "The user states their own Petroglyf drawings are self-authored; no Creative Commons licence assigned. Separate attribution of historical references and any verified archive reuse terms. Do not infer ownership of all third-party source-derived materials.",
+    "figma_guidance_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-10",
+    "main_policy_commit": "d57bc6a5c509fd935ed43f9fed325b15382cdbaf"
+  },
+  "integration": "No catalogue-matched review pack; archaeological reference reuse terms are unverified. Owner-authored drawings do not require Creative Commons licensing; do not conflate them with archival source material.",
+  "milestone_reconciliation": {
+    "goal": 10000,
+    "references": {
+      "main": "89ebe8e42030328b91bee8db16b536dfd117e4e6",
+      "HEAD": "575bbea8569450d44f58adf6037f4834716904b2"
+    },
+    "explicit_eligible_ids_confirmed_live": 244,
+    "added_this_batch": 14,
+    "gap_to_target_using_conservative_baseline": 9756,
+    "records": [
+      {
+        "source_id": "shfa_133962",
+        "source_sha256": "2d4910020ea16c52aaddd6469721e423a46bff08156c4d9e488441744151d651",
+        "figma_candidate": "44:6",
+        "eligible_ids_confirmed": [
+          "new-balken-133962-upper-left-boat",
+          "new-balken-133962-upper-left-double-hull",
+          "new-balken-133962-upper-right-animal",
+          "new-balken-133962-upper-right-antlered-animal",
+          "new-balken-133962-upper-right-inverted-animal",
+          "new-balken-133962-upper-right-animal-small",
+          "new-balken-133962-upper-right-boat",
+          "new-balken-133962-left-animal",
+          "new-balken-133962-right-tall-human",
+          "new-balken-133962-right-boat",
+          "new-balken-133962-right-human",
+          "new-balken-133962-large-central-boat",
+          "new-balken-133962-left-sole-outline",
+          "new-balken-133962-right-standing-human",
+          "new-balken-133962-far-right-small-boat",
+          "new-balken-133962-central-lower-animal",
+          "new-balken-133962-central-small-boat",
+          "new-balken-133962-left-lower-boat",
+          "new-balken-133962-central-small-animal",
+          "new-balken-133962-large-lower-boat",
+          "new-balken-133962-left-bottom-boat",
+          "new-balken-133962-lower-right-boat",
+          "new-balken-133962-lower-left-boat",
+          "new-balken-133962-lower-small-boat",
+          "new-balken-133962-lower-upright-human",
+          "new-balken-133962-lower-small-boat-right"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "shfa_109847",
+        "source_sha256": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+        "figma_candidate": "35:8",
+        "eligible_ids_confirmed": [
+          "new-bro-7-1-upper-left-crew-boat",
+          "new-bro-7-1-upper-left-round-mark",
+          "new-bro-7-1-upper-left-right-round-mark",
+          "new-bro-7-1-upper-middle-boat",
+          "new-bro-7-1-upper-middle-spiral",
+          "new-bro-7-1-central-left-spiral-boat",
+          "new-bro-7-1-central-upright-human",
+          "new-bro-7-1-lower-center-long-boat",
+          "new-bro-7-1-lower-edge-animal",
+          "new-bro-7-1-upper-mid-round-mark-a",
+          "new-bro-7-1-upper-mid-round-mark-b",
+          "new-bro-7-1-central-small-round-mark",
+          "new-bro-7-1-central-right-round-mark-a",
+          "new-bro-7-1-central-right-round-mark-b",
+          "new-bro-7-1-central-right-round-mark-c",
+          "new-bro-7-1-upper-right-inner-round-mark-a",
+          "new-bro-7-1-upper-right-inner-round-mark-b",
+          "new-bro-7-1-upper-right-round-mark",
+          "new-bro-7-1-middle-long-boat",
+          "new-bro-7-1-small-upright-human",
+          "new-bro-7-1-dumbbell-upper",
+          "new-bro-7-1-dumbbell-lower",
+          "new-bro-7-1-right-thin-human",
+          "new-bro-7-1-right-edge-round-mark-a",
+          "new-bro-7-1-right-edge-round-mark-b",
+          "new-bro-7-1-middle-right-round-mark",
+          "new-bro-7-1-middle-round-mark",
+          "new-bro-7-1-middle-right-animal",
+          "new-bro-7-1-lower-upright-human",
+          "new-bro-7-1-lower-animal-left",
+          "new-bro-7-1-lower-animal-middle",
+          "new-bro-7-1-lower-animal-right"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "wikimedia_122019442",
+        "source_sha256": "8b26b1ca889f159628fe307b53913f8195072e4a1882312365168a2a6469b5f8",
+        "figma_candidate": "32:247",
+        "eligible_ids_confirmed": [
+          "new-leirfall-iii-a-2",
+          "new-leirfall-iii-a-3",
+          "new-leirfall-iii-a-5",
+          "new-leirfall-iii-a-7",
+          "new-leirfall-iii-a-9",
+          "new-leirfall-iii-a-10",
+          "new-leirfall-iii-a-11",
+          "new-leirfall-iii-a-13",
+          "new-leirfall-iii-a-14",
+          "new-leirfall-iii-a-15",
+          "new-leirfall-iii-a-16",
+          "new-leirfall-iii-a-17",
+          "new-leirfall-iii-a-18",
+          "new-leirfall-iii-a-19",
+          "new-leirfall-iii-a-20",
+          "new-leirfall-iii-a-21",
+          "new-leirfall-iii-a-22",
+          "new-leirfall-iii-a-23",
+          "new-leirfall-iii-a-24",
+          "new-leirfall-iii-a-25",
+          "new-leirfall-iii-a-26",
+          "new-leirfall-iii-a-27",
+          "new-leirfall-iii-a-28",
+          "new-leirfall-iii-a-29",
+          "new-leirfall-iii-a-30",
+          "new-leirfall-iii-a-31",
+          "new-leirfall-iii-a-32",
+          "new-leirfall-iii-a-35",
+          "new-leirfall-iii-a-36",
+          "new-leirfall-iii-a-37",
+          "new-leirfall-iii-a-38",
+          "new-leirfall-iii-a-40",
+          "new-leirfall-iii-a-42",
+          "new-leirfall-iii-a-44",
+          "new-leirfall-iii-a-45",
+          "new-leirfall-iii-a-46",
+          "new-leirfall-iii-a-47",
+          "new-leirfall-iii-a-48",
+          "new-leirfall-iii-a-49",
+          "new-leirfall-iii-a-50",
+          "new-leirfall-iii-a-51",
+          "new-leirfall-iii-a-52",
+          "new-leirfall-iii-a-53",
+          "new-leirfall-iii-a-54",
+          "new-leirfall-iii-a-56",
+          "new-leirfall-iii-a-57",
+          "new-leirfall-iii-a-58",
+          "new-leirfall-iii-a-60",
+          "new-leirfall-iii-a-62",
+          "new-leirfall-iii-a-63",
+          "new-leirfall-iii-a-66",
+          "new-leirfall-iii-a-67",
+          "new-leirfall-iii-a-68",
+          "new-leirfall-iii-a-70",
+          "new-leirfall-iii-a-71",
+          "new-leirfall-iii-a-72",
+          "new-leirfall-iii-a-73",
+          "new-leirfall-iii-a-74",
+          "new-leirfall-iii-a-75",
+          "new-leirfall-iii-a-76",
+          "new-leirfall-iii-a-78",
+          "new-leirfall-iii-a-79",
+          "new-leirfall-iii-a-80",
+          "new-leirfall-iii-a-82",
+          "new-leirfall-iii-a-83",
+          "new-leirfall-iii-a-84",
+          "new-leirfall-iii-a-90",
+          "new-leirfall-iii-a-92",
+          "new-leirfall-iii-a-93",
+          "new-leirfall-iii-a-96",
+          "new-leirfall-iii-a-97",
+          "new-leirfall-iii-a-98",
+          "new-leirfall-iii-a-99",
+          "new-leirfall-iii-a-101",
+          "new-leirfall-iii-a-102",
+          "new-leirfall-iii-a-103",
+          "new-leirfall-iii-a-104",
+          "new-leirfall-iii-a-105",
+          "new-leirfall-iii-a-106",
+          "new-leirfall-iii-a-107",
+          "new-leirfall-iii-a-109",
+          "new-leirfall-iii-a-110",
+          "new-leirfall-iii-a-111",
+          "new-leirfall-iii-a-113",
+          "new-leirfall-iii-a-115",
+          "new-leirfall-iii-a-117",
+          "new-leirfall-iii-a-118",
+          "new-leirfall-iii-a-120",
+          "new-leirfall-iii-a-129",
+          "new-leirfall-iii-a-132",
+          "new-leirfall-iii-a-133",
+          "new-leirfall-iii-a-134",
+          "new-leirfall-iii-a-135",
+          "new-leirfall-iii-a-136",
+          "new-leirfall-iii-a-137",
+          "new-leirfall-iii-a-138",
+          "new-leirfall-iii-a-140",
+          "new-leirfall-iii-a-141",
+          "new-leirfall-iii-a-142",
+          "new-leirfall-iii-a-143",
+          "new-leirfall-iii-a-144",
+          "new-leirfall-iii-a-145",
+          "new-leirfall-iii-a-146",
+          "new-leirfall-iii-a-147",
+          "new-leirfall-iii-a-148",
+          "new-leirfall-iii-a-152",
+          "new-leirfall-iii-a-153",
+          "new-leirfall-iii-a-154",
+          "new-leirfall-iii-a-155",
+          "new-leirfall-iii-a-157",
+          "new-leirfall-iii-a-160"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "shfa_134048",
+        "source_sha256": "a624eb2da77666325d46a4c02528b08704942dbbb8fa3f14a230cadbcb171300",
+        "figma_candidate": "32:395",
+        "eligible_ids_confirmed": [
+          "new-lilleborge-134048-left-human-like",
+          "new-lilleborge-134048-right-human-like"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "unimus:UM:13120497",
+        "source_sha256": "73128ae21fdbcbca00d3f69acbec78473fa9c847e16e25d9970eed11d8175e54",
+        "figma_candidate": "27:18",
+        "eligible_ids_confirmed": [
+          "new-vingen-um13120497-253",
+          "new-vingen-um13120497-248"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "unimus:UM:13120486",
+        "source_sha256": "ab332242d8d937378a3fa26deb6965db6a353d9953b06d01b92f27af4286953f",
+        "figma_candidate": "30:8",
+        "eligible_ids_confirmed": [
+          "new-vingen-um13120486-349a",
+          "new-vingen-um13120486-401",
+          "new-vingen-um13120486-509",
+          "new-vingen-um13120486-537"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "shfa_127479",
+        "source_sha256": "6f29e49b021421581da8a7e350ca8bb2e9a9aa061eca045759d0d7cbb20cffba",
+        "figma_candidate": "32:157",
+        "eligible_ids_confirmed": [
+          "new-shfa-127479-upper-double-line-boat",
+          "new-shfa-127479-upper-small-boat",
+          "new-shfa-127479-upper-right-boat",
+          "new-shfa-127479-upper-right-small-boat",
+          "new-shfa-127479-central-upper-boat",
+          "new-shfa-127479-upper-inverted-boat",
+          "new-shfa-127479-upper-round-mark",
+          "new-shfa-127479-upper-crew-boat",
+          "new-shfa-127479-spiral-hull",
+          "new-shfa-127479-left-round-mark",
+          "new-shfa-127479-left-wheel-bearing-composite",
+          "new-shfa-127479-right-upper-boat",
+          "new-shfa-127479-left-large-crew-boat",
+          "new-shfa-127479-right-spiral-crew-boat",
+          "new-shfa-127479-right-round-mark-52",
+          "new-shfa-127479-right-round-mark-53",
+          "new-shfa-127479-right-round-mark-55",
+          "new-shfa-127479-right-large-boat",
+          "new-shfa-127479-right-round-mark-65",
+          "new-shfa-127479-right-outer-hull",
+          "new-shfa-127479-central-lower-boat",
+          "new-shfa-127479-left-vertical-crew-boat",
+          "new-shfa-127479-central-round-mark",
+          "new-shfa-127479-right-lower-round-mark",
+          "new-shfa-127479-bottom-hull-135",
+          "new-shfa-127479-bottom-hull-136"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "shfa_117543",
+        "source_sha256": "530ba98b37d308e802765a2972962954d7894581025ceb9dd5b81d3c028a8d0c",
+        "figma_candidate": "32:209",
+        "eligible_ids_confirmed": [
+          "new-shfa-117543-d5a-boat",
+          "new-shfa-117543-upper-animal-23",
+          "new-shfa-117543-central-animal-31",
+          "new-shfa-117543-central-animal-42",
+          "new-shfa-117543-central-animal-44",
+          "new-shfa-117543-lower-left-boat-47",
+          "new-shfa-117543-lower-animal-52",
+          "new-shfa-117543-lower-animal-53"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+        "source_sha256": "e1c6ee5dee7c1bc68cc84f5776fcb530de525a23472bdb0c38b977eabbaadb30",
+        "figma_candidate": "36:25",
+        "eligible_ids_confirmed": [
+          "hs-e1c6ee5dee7c1bc68cc84f57-n30",
+          "hs-e1c6ee5dee7c1bc68cc84f57-n32"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+        "source_sha256": "3ad2e1e7fd053943c7634e553faf241eece531acea68419b82fa00e197612486",
+        "figma_candidate": "46:53",
+        "eligible_ids_confirmed": [
+          "hs-3ad2e1e7fd053943c7634e55-n01",
+          "hs-3ad2e1e7fd053943c7634e55-n02",
+          "hs-3ad2e1e7fd053943c7634e55-n05",
+          "hs-3ad2e1e7fd053943c7634e55-n12",
+          "hs-3ad2e1e7fd053943c7634e55-n13"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+        "source_sha256": "68532c86a6b06ac58545622a1653d5407aa0411883e2ac9f4465d59c27f93f3e",
+        "figma_candidate": "43:13",
+        "eligible_ids_confirmed": [
+          "hs-68532c86a6b06ac58545622a-isolated-small-animal"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+        "source_sha256": "f593d5d16813cca2b5506141912889b40c6e093ecbb03cde9bcdbdbb45792194",
+        "figma_candidate": "43:25",
+        "eligible_ids_confirmed": [
+          "hs-f593d5d16813cca2b5506141-left-upper-animal",
+          "hs-f593d5d16813cca2b5506141-left-mid-animal",
+          "hs-f593d5d16813cca2b5506141-left-lower-animal",
+          "hs-f593d5d16813cca2b5506141-central-left-animal",
+          "hs-f593d5d16813cca2b5506141-lower-left-solid-animal",
+          "hs-f593d5d16813cca2b5506141-lower-left-small-animal",
+          "hs-f593d5d16813cca2b5506141-central-solid-figure",
+          "hs-f593d5d16813cca2b5506141-central-upper-animal"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+        "source_sha256": "28bfbc88b213395a14dea639d31b71bf64480421ca8fe68d61153c524717894f",
+        "figma_candidate": "9:8",
+        "eligible_ids_confirmed": [
+          "hs-28bfbc88b213395a14dea639-motif-001",
+          "hs-28bfbc88b213395a14dea639-motif-002",
+          "hs-28bfbc88b213395a14dea639-motif-003"
+        ],
+        "missing": [],
+        "duplicates": []
+      },
+      {
+        "source_id": "source:d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+        "source_sha256": "d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc",
+        "figma_candidate": "46:105",
+        "eligible_ids_confirmed": [
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-right-animal",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-crossed-figure",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-upper-left-oval",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-central-right-branching-figure",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-right-lower-animal",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-left-upright-figure",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-right-upright-figure",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-long-boat",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-right-looped-form",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-right-animal",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-left-branching-mark",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-small-lower-animal",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-left-vessel-group",
+          "hs-d0ba9ebaec4bbc975b57c6ed-new-lower-divided-ring"
+        ],
+        "missing": [],
+        "duplicates": []
+      }
+    ],
+    "scope": "Deduplicated by source checksum and element ID across explicit main and branch ledgers. This is a conservative verified baseline, not exhaustive or authenticated archaeological count."
+  },
+  "local_export_directory": "data/nordic-scenes/tessem-review-001",
+  "next_action": "Inspect current Figma claims and remaining Kafjord, Amoya or other large plates; prioritize distinct coherent candidate groups and reconcile prior eligible geometry without duplicates. Preserve owner authorship policy and separate historical source attribution."
+}
