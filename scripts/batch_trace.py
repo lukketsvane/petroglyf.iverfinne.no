@@ -42,6 +42,7 @@ def run(source):
             heavy.unlink(missing_ok=True)
         shutil.rmtree(folder / "build/review", ignore_errors=True)
     row["seconds"] = round(time.time() - started, 1)
+    folder.mkdir(parents=True, exist_ok=True)
     done.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf8")
     return row
 
