@@ -40,6 +40,12 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .axis{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
 .card{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 20px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ph,140px) + 10px);padding:12px;z-index:1002;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
 .card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card.group{grid-template-columns:1fr;padding-right:48px;gap:5px}
+.group-previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.group-previews button{display:grid;place-items:center;min-height:44px;height:64px;padding:4px;border:0;background:none;cursor:pointer}
+.group-previews svg{width:100%;height:100%;max-width:64px}
+.group-action{font:inherit;font-size:13px;min-height:44px;padding:0;border:0;background:none;color:var(--f1);cursor:pointer}
+.card.group .meta{padding-right:0}
 .card[hidden]{display:none}
 .fig{width:132px;height:132px;display:grid;place-items:center}
 .fig svg{width:116px;height:116px}
@@ -244,14 +250,15 @@ function pick(cp){
   for (let k = 0; k < h.x.length; k++) { const d = (h.x[k]-cp.x)**2 + (h.y[k]-cp.y)**2; if (d < bd) { bd = d; best = k; } }
   return best;
 }
-map.on('click', e => {const k=pick(e.containerPoint);if(k>=0){const ids=S.hit.groups[k];if(ids.length===1)return openCard(ids[0]);closeCard();return switchMode('forms',ids.map(i=>S.F.rows[i][17]))}const r=pickSite(e.containerPoint);r?openSite(r):closeCard()});
+map.on('click', e => {const k=pick(e.containerPoint);if(k>=0){const ids=S.hit.groups[k];if(ids.length===1)return openCard(ids[0]);return openGroup(ids)}const r=pickSite(e.containerPoint);r?openSite(r):closeCard()});
 if (!matchMedia('(pointer:coarse)').matches) { let q = false;
   map.on('mousemove', e => { if (q) return; q = true; requestAnimationFrame(() => { q = false; map.getContainer().style.cursor = pick(e.containerPoint)>=0||pickSite(e.containerPoint)?'pointer':''; }); }); }
 
 const card = $('card');
+S.groupSel=null;
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
 function openCard(i){
-  if(!visible(i))return;card.classList.remove('site');S.siteSel=null;const F = S.F, r = F.rows[i];
+  if(!visible(i))return;card.classList.remove('site','group');S.groupSel=null;S.siteSel=null;const F = S.F, r = F.rows[i];
   S.sel = i;
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
@@ -265,17 +272,32 @@ function openCard(i){
     <button class="ib x" data-x aria-label="Close">✕</button>`;
   card.hidden = false; layer.draw();
 }
+function openGroup(ids){
+  S.sel=null;S.siteSel=null;S.groupSel=ids.filter(visible);
+  if(!S.groupSel.length)return closeCard();
+  card.classList.remove('site');card.classList.add('group');
+  const rows=S.groupSel.map(i=>S.F.rows[i]),names=[...new Set(rows.map(r=>(r[4]||'Unnamed').split(' / ')[0]))];
+  const previews=S.groupSel.slice(0,4).map(i=>'<button type="button" data-figure="'+i+'" aria-label="Inspect '+esc(FAM[S.F.rows[i][6]][0].toLowerCase())+' tracing">'+svgOf(i,'var('+FAM[S.F.rows[i][6]][1]+')')+'</button>').join('');
+  card.innerHTML='<div class="group-previews">'+previews+'</div><div class="meta"><p>'+nf.format(rows.length)+' traced regions</p><p>'+esc(names.length===1?names[0]:nf.format(names.length)+' recorded site names')+'</p><div class="row"><button type="button" class="group-action" data-explore>explore forms</button></div></div><button class="ib x" data-x aria-label="Close">✕</button>';
+  card.hidden=false;layer.draw();
+}
 function openSite(r){
-  S.sel=null;S.siteSel=S.register.find(a=>a.r===r);card.classList.add('site');
+  S.sel=null;S.groupSel=null;S.siteSel=S.register.find(a=>a.r===r);card.classList.remove('group');card.classList.add('site');
   const kinds=[[1,'Registered carving site'],[2,'cup mark'],[4,'rock paintings'],[8,'Unclassified register record']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' · ');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
   card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p><div class="row"><a href="'+esc(r[11])+'" target="_blank" rel="noopener" aria-label="Open register record"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg></a></div></div><button class="ib x" data-x aria-label="Close">✕</button>';
   card.hidden=false;layer.draw();
 }
-function closeCard(){card.hidden=true;S.sel=null;S.siteSel=null;card.classList.remove('site');layer.draw()}
+function closeCard(){card.hidden=true;S.sel=null;S.siteSel=null;S.groupSel=null;card.classList.remove('site','group');layer.draw()}
 card.addEventListener('click', e => {
   if (e.target.closest('[data-x]')) return closeCard();
+  const preview=e.target.closest('[data-figure]');
+  if(preview)return openCard(Number(preview.dataset.figure));
+  if(e.target.closest('[data-explore]')&&S.groupSel){
+    const ids=S.groupSel.filter(visible).map(i=>S.F.rows[i][17]);
+    closeCard();return switchMode('forms',ids);
+  }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
@@ -313,7 +335,7 @@ function hist(){
     for (const f of ORDER) { const hh = H * bin[f] / tot; if (!hh) continue; ctx.fillStyle = C.fam[f]; ctx.fillRect(k * bw, y - hh, bw - .5, hh); y -= hh; } });
   ctx.globalAlpha = 1;
 }
-let rq = false; const refresh = () => { layer._layout=null;if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r))closeCard();else layer.draw();registerCount(); }); };
+let rq = false; const refresh = () => { layer._layout=null;if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r))closeCard();else if(S.groupSel)openGroup(S.groupSel);else layer.draw();registerCount(); }); };
 
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const fit = (anim = true) => map.fitBounds([[54.6, 4.6],[71.2, 31.2]], {paddingTopLeft:[10,10], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
