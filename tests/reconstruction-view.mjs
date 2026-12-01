@@ -258,6 +258,16 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
   }
   console.log('PASS new source handoff rendering, native region membership, downloads and mobile canvas');
+  for(const [sid,id] of [['shfa_110450','19-14'],['wikimedia_122019441','6-8']]){
+    const source=manifest.sources.find(s=>s.source_id===sid);
+    const v=source?.variants.find(v=>v.id===id);
+    if(!v?.reason?.startsWith('Superseded after source review:'))continue;
+    assert.equal(v.public,false);
+    for(const suffix of ['.svg','.json'])assert.equal((await fetch(new URL('reconstruction-data/'+id+suffix,base))).status,404);
+    await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.endsWith("+JSON.stringify(sid)+"));e.click();return true})()");
+    await until("document.querySelector('.review-withheld')?.textContent.includes('Superseded after source review:')");
+    assert.equal(await ev("document.querySelector('.review-actions a[download]')===null"),true);
+  }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){
     await ev("(()=>{const e=[...document.querySelectorAll('.scene-list-scroll button')].find(b=>b.textContent.includes("+JSON.stringify(restricted.source_id)+"));e.click();return true})()");

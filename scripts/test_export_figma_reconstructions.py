@@ -81,6 +81,26 @@ class PublicationGateTests(unittest.TestCase):
         self.assertFalse(variant["public"])
         self.assertEqual(variant["reason"],"Unresolved ink")
 
+    def test_reviewed_withdrawal_removes_old_downloads_and_blocks_republication(self):
+        self.approve()
+        variant=self.run_export()[0]
+        self.previous={("source","1-2"):(self.sha,variant["svg_sha256"])}
+        path=self.root/"docs/reconstruction-withdrawals.json"
+        path.parent.mkdir()
+        record={"source_id":"source","variant_id":"1-2","source_sha256":self.sha,
+                "svg_sha256":"b"*64,"reason":"Superseded ink","evidence":"proof.json"}
+        path.write_text(json.dumps([record]),encoding="utf8")
+        with self.assertRaisesRegex(ValueError,"withdrawal"):
+            self.run_export()
+        self.assertTrue((self.out/"1-2.svg").exists())
+        record["svg_sha256"]=variant["svg_sha256"]
+        path.write_text(json.dumps([record]),encoding="utf8")
+        self.assertFalse(self.run_export()[0]["public"])
+        self.assertFalse((self.out/"1-2.svg").exists())
+        self.assertFalse((self.out/"1-2.json").exists())
+        self.previous={}
+        self.assertFalse(self.run_export()[0]["public"])
+
     def test_mismatched_review_is_withheld(self):
         self.approve()
         self.frame["publication_review"]["source_sha256"]="b"*64

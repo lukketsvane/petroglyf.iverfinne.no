@@ -584,3 +584,9 @@ The linked ChatGPT project conversation was not readable through the connected b
 - For `fidelity-release`: the public variants 19-14 (Tanum 65:1) and 6-8 (Leirfall III C) predate these corrections and still hold the removed ink. The shared live inventory snapshot of 12:57 UTC predates them too: frame 19:14 now has 162 vectors.
 - New tool: `scripts/trace_source.py` traces a black-and-white plate from a small decision spec; every path reproduces its mask pixel for pixel. Tested on Ydstines (wikimedia_115117602), not yet submitted.
 - Next: take one new source through claim, spec, trace, independent review, Figma import, export check, submission, evidence and ingestion with these tools, then run source-specific batches. Still open: frame registration for sources without archived figures, and the originals missing locally for 3,336 framed sources.
+
+
+## 2026-12-01 / Withdraw superseded public geometry
+
+- Current Figma metadata confirms Tanum 65:1 frame 19:14 now contains 162 vectors; Leirfall III C 6:8 has 303 corrected vectors. Database source-review evidence identifies printed labels and stray ink in the old public variants. Both old versions (468 groups total) withheld, without publishing the corrected but still partly unresolved frames. Exact previous source and SVG hashes plus evidence recorded in docs/reconstruction-withdrawals.json; exporter removes direct SVG/JSON assets and refuses accidental republication.
+- Remaining 25 compositions / 1,660 public groups retain identical SVG and geometry hashes. Default viewer falls back to an available public composition. Five exporter tests, 18 coordination tests, build and local browser suite passed, including 404 for the four withdrawn asset URLs. Desktop/mobile screenshots inspected; no relief algorithm or geometry edits. Figma skill unavailable for configuration-aware refresh; dispatch remains closed. No paid inference.

@@ -18,7 +18,7 @@ function saveElement(payload, element) {
 
 export default function ReconstructionExplorer({manifest}) {
   const sources=manifest.sources;
-  const first=sources.find(s=>s.source_id==='wikimedia_122019441')||sources[0];
+  const first=sources.find(s=>s.source_id==='wikimedia_122019441'&&s.variants.some(v=>v.public))||sources.find(s=>s.variants.some(v=>v.public))||sources[0];
   const [sourceId,setSourceId]=useState(first.source_id);
   const [variantId,setVariantId]=useState((first.variants.find(v=>v.public)||first.variants[0])?.id);
   const [query,setQuery]=useState('');

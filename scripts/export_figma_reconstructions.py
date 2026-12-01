@@ -108,6 +108,23 @@ def reviewed_native(f, source_sha256):
     return native.is_file() and hashlib.sha256(native.read_bytes()).hexdigest() == review.get("native_sha256")
 
 
+def withdrawals(previous):
+    path = ROOT / "docs/reconstruction-withdrawals.json"
+    result = {}
+    if not path.is_file():
+        return result
+    for r in json.loads(path.read_text(encoding="utf-8-sig")):
+        identity = (r["source_id"], r["variant_id"])
+        evidence = (ROOT / r["evidence"]).resolve()
+        if (identity in result or not re.fullmatch(r"\d+-\d+", identity[1])
+            or not r["reason"].strip() or not evidence.is_relative_to(ROOT) or not evidence.is_file()
+            or not all(re.fullmatch(r"[a-f0-9]{64}", r[k]) for k in ("source_sha256","svg_sha256"))
+            or identity in previous and previous[identity] != (r["source_sha256"], r["svg_sha256"])):
+            raise ValueError(f"Invalid publication withdrawal: {identity}")
+        result[identity] = r
+    return result
+
+
 def main():
     coordination.require_release(coordination.registry(), os.environ.get("PETROGLYF_RELEASE_TOKEN"))
     inv = json.loads((WORK / "inventory.json").read_text(encoding="utf-8-sig"))["results"]
@@ -115,6 +132,8 @@ def main():
         db.row_factory = sqlite3.Row
         records = {r["source_id"]: dict(r) for r in db.execute("select source_id,site,country,source_url,sha256,rights_holder,licence,licence_url from sources")}
     previous = committed_public()
+    withdrawn = withdrawals(previous)
+    reconciled = set()
     published = set()
     pending = {}
     rows = []
@@ -130,6 +149,12 @@ def main():
             variant = {"id":f["id"].replace(":","-"),"name":f["name"],"width":f["w"],"height":f["h"],"vector_layers":f["count"],"figma_url":FIGMA+"?node-id="+f["id"].replace(":","-"),"status":"unresolved_ink" if f["name"].startswith("UNRESOLVED INK") else "candidate","export_configured":f["configured"]}
             identity = (sid, variant["id"])
             hold = f.get("publication_hold")
+            if identity in withdrawn:
+                record = withdrawn[identity]
+                if record["source_sha256"] != row["source_sha256"]:
+                    raise ValueError(f"Source mismatch for publication withdrawal: {identity}")
+                hold = record["reason"]
+                reconciled.add(identity)
             reviewed = False
             if eligible and not hold and variant["status"] == "candidate" and f["configured"]:
                 reviewed = reviewed_native(f, row["source_sha256"])
@@ -159,12 +184,15 @@ def main():
             row["variants"].append(variant)
         rows.append(row)
     manifest = {"schema":1,"workspace":FIGMA+"?node-id=3-2","review_status":"candidate_not_approved","sources":rows}
-    missing = set(previous) - published
+    missing = set(previous) - published - reconciled
     if missing:
         raise ValueError(f"Previously published candidates missing or withheld: {sorted(missing)}; reconcile before release")
     OUT.mkdir(exist_ok=True)
     for path, data in pending.items():
         path.write_bytes(data)
+    for _, key in reconciled:
+        for suffix in (".svg", ".json"):
+            (OUT / (key + suffix)).unlink(missing_ok=True)
     write_json(OUT/"index.json", manifest)
     public = [v for r in rows for v in r["variants"] if v["public"]]
     print(json.dumps({"boards":len(rows),"configured_frames":sum(len(r["variants"]) for r in rows),"public_variants":len(public),"public_elements":sum(v["element_count"] for v in public),"withheld_frames":sum(not v["public"] for r in rows for v in r["variants"]) }))

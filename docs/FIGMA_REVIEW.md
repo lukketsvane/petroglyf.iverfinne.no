@@ -137,3 +137,8 @@ Select the milestone live-ID checkpoint by its recorded timezone-aware checked_a
 
 
 The audit reports dated ingestion export verification separately from earlier live geometry checkpoints. Match exact source hash, source ID, board, candidate, submission, export SHA-256 and eligible evidence before counting; paths-only checks are not eligibility evidence. These sets overlap and must not be summed. Metadata-only reads cannot reopen the shared dispatch queue.
+
+
+### Withdrawal of superseded public variants
+
+The tracked docs/reconstruction-withdrawals.json record binds a withdrawal to its original source and published SVG hashes, evidence path and reason. A source-checked correction containing unresolved paths does not authorize replacing a public frame. The exporter validates the explicit withdrawal, withholds the frame and deletes obsolete downloadable assets. Remove a withdrawal only after a new publication review of verified candidate geometry. Local verification: [desktop](reconstruction-withdrawal-desktop.jpg), [mobile](reconstruction-withdrawal-mobile.jpg).
