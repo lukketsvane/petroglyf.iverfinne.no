@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "main_commit": "5168678",
+  "branch_base": "9d115e2",
+  "scope": "Read-only source provenance research and canonical-registration handoff; no tracing or Figma mutation",
+  "figma": {
+    "page_id": "3:2",
+    "live_source_boards": 52,
+    "unresolved_comments": 0,
+    "blocker": "skills__list returned []; required figma-use skill unavailable. Read-only metadata does not establish export configuration."
+  },
+  "canonical": {
+    "active_claims_at_check": 0,
+    "queue_status": "stale / dispatch_ready false",
+    "exact_source_hash_matches": 0,
+    "related_source": {
+      "source_id": "unimus:VM:14874375",
+      "sha256": "d0662fd4bebf9a362c638e433e1661d6809cbf2b4c88ab0299fa9176afdbc65c",
+      "site": "Foss, Melhus",
+      "media_type": "painted_photo",
+      "quarantined": true,
+      "source_url": "https://www.unimus.no/portal/#/photos/de5f2e06-249e-4101-a909-4c8544d7f6b6",
+      "raw_path": "sources/norway_archives/quarantine_raw/unimus_vm_14874375_d0662fd4.jpg",
+      "raw_path_present": false,
+      "identity": "Related site only; panel equivalence unproven; do not use as canonical ID for either plate."
+    }
+  },
+  "bibliography": {
+    "title": "Trøndelags jordbruksristninger",
+    "authors": "Sverre Marstrander and Kalle Sognnes",
+    "year": 1999,
+    "series": "Vitark 1",
+    "institution": "NTNU Vitenskapsmuseet",
+    "isbn": "9788251915168",
+    "digital_reference": "https://urn.nb.no/URN:NBN:no-nb_digibok_2017101948100",
+    "evidence": "Bibliographic lead corroborated by https://www.akademika.no/product/serie/Vitark%20%20%20acta%20%20%20archaeologica%20%20%20nidrosiensia and https://commons.wikimedia.org/wiki/File:Leirfall_III_C_kalkering_1967.jpg. Book not opened; exact figure/page attribution remains to be confirmed against the original."
+  },
+  "records": [
+    {
+      "site_caption": "Foss IV, field A",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image109.jpg",
+      "sha256": "f7f509894df69a667efb4dbf78f6e4cd6186e4465db9aa6e32964dae68646950",
+      "native_dimensions": [
+        1844,
+        926
+      ],
+      "local_file": "data/helleristninger-com/raw/81a0b14c6b5f-image109.jpg",
+      "local_sha256_verified": true,
+      "canonical_id": null,
+      "printed_attribution": "Fig. 82, K. Sognnes tracing 1991 (prior visual triage)",
+      "next": "Register as separate archival observation; retrieve original plate from the 1999 volume or museum archive; no verified count or reuse claim."
+    },
+    {
+      "site_caption": "Foss II",
+      "source_url": "https://helleristninger.com/helleristninger.fld/image108.jpg",
+      "sha256": "aa82e89a38ea42ee3d35926df8819fd2e7d4043e936dd86c0bcd38b3dc016660",
+      "native_dimensions": [
+        1282,
+        488
+      ],
+      "local_file": "data/helleristninger-com/raw/f997abd24c2f-image108.jpg",
+      "local_sha256_verified": true,
+      "canonical_id": null,
+      "printed_attribution": "Fig. 78 S. Marstrander photo 1957; Fig. 79 K. Sognnes tracing 1991 (prior visual triage)",
+      "corroboration": {
+        "url": "https://www.norark.no/prosjekter/foss/sikring_av_helleristninger_i_melhus/",
+        "date": "2015-06-11",
+        "finding": "NTNU museum conservation report identifies Foss II at Grønlia as two pairs of footprints and approximately 30 cup marks; photos before treatment in 2012 and after uncovering in 2014 are credited to Eva Lindgaard and Eystein Østmoe respectively. This corroborates panel-level subject matter, not one-to-one tracing identities or completeness."
+      },
+      "next": "Recover original plate and museum photographs for comparison. Keep the photo and tracing as separate observations within the publication layout, not two motif counts; do not infer individual cup-mark identities from the report."
+    }
+  ],
+  "milestone": {
+    "added": 0,
+    "latest_existing_submission_backed_checkpoint": 275,
+    "checkpoint_timestamp": "2026-12-01T04:56:09.733920+00:00",
+    "remaining_at_checkpoint": 9725,
+    "fresh_geometry_reconciliation": false
+  },
+  "next_action": "Handoff to canonical catalogue owner: register the two distinct exact source hashes, retain attribution and unresolved reuse terms; refresh configuration-aware inventory once Figma skills return, then acquire a canonical claim and review Foss IV before Foss II. No AWS calls, public promotion or new claims."
+}
