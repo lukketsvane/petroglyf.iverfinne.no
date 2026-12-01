@@ -76,7 +76,7 @@ def validate_export(output):
     source_ids=set(a["source_id"].to_pylist())
     require(all(r["source_id"] in source_ids for r in frames),"Unlinked frame source")
     require(all(r["frame_id"] in frame_ids and (r["parent_scene_id"] is None or scene_frames.get(r["parent_scene_id"])==r["frame_id"]) for r in scenes),"Invalid scene hierarchy")
-    require(all(r["frame_id"] in frame_ids and ((r["figure_id"] in figure_ids and r["kind"]=="archive_trace") or (r["figure_id"] is None and r["kind"]=="manual_trace" and r["path_d"])) for r in elements),"Unlinked element")
+    require(all(r["frame_id"] in frame_ids and ((r["figure_id"] in figure_ids and r["kind"]=="archive_trace") or (r["figure_id"] is None and r["kind"] in ("manual_trace","figma_trace") and r["path_d"])) for r in elements),"Unlinked element")
     require(all(r["scene_id"] in scene_frames and r["element_id"] in element_frames and scene_frames[r["scene_id"]]==element_frames[r["element_id"]] for r in tables["scene_members"].to_pylist()),"Invalid membership")
     require(all(r["parent_element_id"] in element_frames and r["child_element_id"] in element_frames for r in tables["element_relations"].to_pylist()),"Unlinked component")
     require(all(r["scene_id"] in scene_frames and r["related_scene_id"] in scene_frames for r in tables["scene_relations"].to_pylist()),"Unlinked scene relation")
@@ -124,7 +124,7 @@ Petroglyf catalogues derived vector tracings of historical rock carvings and ass
 
 ## Scenes and elements
 
-Each source composition reassembles existing traces using their original crop offsets. It is a partial reconstruction of a source image, not a verified archaeological scene. Source-frame dimensions and their evidence status are retained. Elements have independent identities, affine transforms and many-to-many scene memberships; manually authored component and cross-source scene relationships are distinct from automatic placement. Archived elements reference the original figure path; manual elements carry their own path. Render elements independently with their recorded transforms and fill rules, not as one concatenated even-odd path. The archive's original extraction limit was 24 regions per source, so completeness must never be inferred. Multiple source observations may depict the same physical panel; they are not automatically merged.
+Each source composition reassembles existing traces using their original crop offsets. It is a partial reconstruction of a source image, not a verified archaeological scene. Source-frame dimensions and their evidence status are retained. Elements have independent identities, affine transforms and many-to-many scene memberships; manually authored component and cross-source scene relationships are distinct from automatic placement. Archived elements reference the original figure path; manual elements carry their own path. Elements of kind `figma_trace`, grouped in `candidate_composition` scenes, are retraced in Figma from the source and passed independent source review (`review_status` candidate); they are not archaeologically approved. They can depict the same ink as archive regions of the same frame, so never add the two representations together. Render elements independently with their recorded transforms and fill rules, not as one concatenated even-odd path. The archive's original extraction limit was 24 regions per source, so completeness must never be inferred. Multiple source observations may depict the same physical panel; they are not automatically merged.
 
 The figures configuration preserves the archived vector path, original viewBox and even-odd fill rule. Known atlas exclusions and unmatched geometry are omitted. Review records and automated trace disagreements remain explicitly flagged. Independent trace agreement is not archaeological authentication. The source catalogue includes metadata for quarantined images; image content is not included.
 
@@ -177,11 +177,11 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
             "sources": "FROM sources JOIN source_audit USING(source_id)",
             "dual_trace_qa": f"FROM dual_trace_qa WHERE figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where})",
         }
-        # Figma candidates are not released here: publishing them is a separate, gated decision that must carry their ingestion records.
-        eligible = f"SELECT element_id FROM elements WHERE review_status!='rejected' AND kind!='figma_trace' AND (figure_id IS NULL OR figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where}))"
+        # Figma candidates are released only where source review found them eligible; withheld observations stay out.
+        eligible = f"SELECT element_id FROM elements WHERE review_status!='rejected' AND (kind='figma_trace' AND element_id IN (SELECT element_id FROM element_catalog WHERE count_status='eligible') OR kind!='figma_trace' AND (figure_id IS NULL OR figure_id IN (SELECT figure_id FROM figure_catalog WHERE {where})))"
         queries.update({
             "source_frames": "FROM source_frames",
-            "scenes": "FROM scenes WHERE kind!='candidate_composition'",
+            "scenes": f"FROM scenes WHERE kind!='candidate_composition' OR scene_id IN (SELECT scene_id FROM scene_members WHERE element_id IN ({eligible}))",
             "elements": f"FROM elements WHERE element_id IN ({eligible})",
             "scene_members": f"FROM scene_members WHERE element_id IN ({eligible})",
             "element_relations": f"FROM element_relations WHERE parent_element_id IN ({eligible}) AND child_element_id IN ({eligible})",
