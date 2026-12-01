@@ -93,10 +93,10 @@ def main():
         notes = [s for s in board["text"] if re.search(r"candidate|unresolved|partial|pending|provisional|rights|excluded|reconstruction|alternate|partition|mounted|continuous rock panel", s, re.I)]
         url = next((m.group(0) for s in board["text"] if (m := re.search(r"https?://[^\s|]+", s))), "")
         sha = next((m.group(0) for s in board["text"] if (m := re.search(r"[a-f0-9]{64}", s))), "")
-        row = {"source_id":sid,"site":board["site"],"figma_url":FIGMA+"?node-id="+board["board"].replace(":","-"),"source_url":source["source_url"] if source else url,"source_sha256":source["sha256"] if source else sha,"rights_holder":source["rights_holder"] if source else (board["text"][1] if len(board["text"])>1 else ""),"licence":source["licence"] if source else "Unverified reuse rights","licence_url":source["licence_url"] if source else "","notes":notes,"status":"candidate","handoff":"svg_configured","variants":[]}
+        row = {"source_id":sid,"site":board["site"],"figma_url":FIGMA+"?node-id="+board["board"].replace(":","-"),"source_url":source["source_url"] if source else url,"source_sha256":source["sha256"] if source else sha,"rights_holder":source["rights_holder"] if source else (board["text"][1] if len(board["text"])>1 else ""),"licence":source["licence"] if source else "Unverified reuse rights","licence_url":source["licence_url"] if source else "","notes":notes,"status":"candidate","handoff":"svg_configured" if all(f["configured"] for f in board["frames"]) else "pending_export_configuration","variants":[]}
         for f in board["frames"]:
             variant = {"id":f["id"].replace(":","-"),"name":f["name"],"width":f["w"],"height":f["h"],"vector_layers":f["count"],"figma_url":FIGMA+"?node-id="+f["id"].replace(":","-"),"status":"unresolved_ink" if f["name"].startswith("UNRESOLVED INK") else "candidate","export_configured":f["configured"]}
-            if eligible and variant["status"] == "candidate":
+            if eligible and variant["status"] == "candidate" and f["configured"]:
                 group, defs, elements, method = native_svg(f)
                 viewbox = f"0 0 {int(f['w'])} {int(f['h'])}"
                 metadata = {"source_id":sid,"source_url":row["source_url"],"source_sha256":row["source_sha256"],"rights_holder":row["rights_holder"],"licence":row["licence"],"licence_url":row["licence_url"],"figma_url":variant["figma_url"],"review_status":"candidate_not_approved","adaptation":method}
@@ -113,7 +113,7 @@ def main():
                 variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+path.name,"geometry_url":"/reconstruction-data/"+variant["id"]+".json","svg_sha256":hashlib.sha256(svg.encode()).hexdigest(),"method":method})
                 write_json(OUT / (variant["id"]+".json"), {"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata})
             else:
-                variant.update({"public":False,"reason":"Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified"})
+                variant.update({"public":False,"reason":"Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified" if not eligible else "Export configuration pending"})
             row["variants"].append(variant)
         rows.append(row)
     manifest = {"schema":1,"workspace":FIGMA+"?node-id=3-2","review_status":"candidate_not_approved","sources":rows}
