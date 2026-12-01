@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from PIL import Image
 
 from reconstruct import masks
 
-BASE=Path(__file__).resolve().parents[5]/"data"
+BASE = Path(subprocess.check_output(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True).strip()).resolve().parent / "data"
 SHA="d0ba9ebaec4bbc975b57c6ed46ed7e7e96d5732cdb6ae09b8ed96cf5a63c06cc"
 SID="hs-"+SHA[:24]
 SOURCE=BASE/"helleristninger-com/raw/6cc9cca127ae-image034.jpg"

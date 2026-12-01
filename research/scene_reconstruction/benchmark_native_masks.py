@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import io
 import json
+import subprocess
 import platform
 import time
 import xml.etree.ElementTree as ET
@@ -13,7 +14,7 @@ from PIL import Image
 
 from native_mask_compare import native_pair, metrics, reference_mask, compare_native_paths, UnsupportedPath
 
-BASE = Path(__file__).resolve().parents[5] / "data"
+BASE = Path(subprocess.check_output(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--path-format=absolute", "--git-common-dir"], text=True).strip()).resolve().parent / "data"
 NS = "{http://www.w3.org/2000/svg}"
 
 
