@@ -32,7 +32,7 @@
       "candidate_elements": 17,
       "unresolved_strokes": 34,
       "catalogue_source_matches": [],
-      "next_action": "Review touching groups 18?25, 28?30 and 37?38 only with source evidence; then inspect N?mforsen G:1 (hs-20eec1b93018a9087f48cab6, board 9:209) for an unclaimed batch. Bogge is being handled by a concurrent agent.",
+      "next_action": "Inspect latest Figma contributions and source crops before reviewing touching groups 28?30 or 37?38, or the remaining 19?23 cluster. Namforsen G:1 is now handled by a concurrent branch contribution; do not duplicate that work.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
       "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-273",
@@ -55,6 +55,18 @@
         "unresolved_regions": 37,
         "full_raster_iou": 1.0,
         "clean_candidate_sha256": "6523cdca38e4d1ad3452e55015e3034baa70a4de206753b3488f779d4a0ab903",
+        "unresolved_comments": 0
+      },
+      "touching_group_proposal_005": {
+        "status": "verified_editable_alternative_review_pending",
+        "ledger": "ausevik-touching-group-proposal-005.json",
+        "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-112",
+        "figma_candidate_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=26-157",
+        "candidate_regions": 20,
+        "unresolved_regions": 41,
+        "full_raster_iou": 0.9999945043772636,
+        "vector_symmetric_difference_area": 0.0,
+        "clean_candidate_sha256": "317c22cef916f01f7fc5bc8452a5f9d9df86ff45d753dfa46e146eaba71b8b36",
         "unresolved_comments": 0
       }
     },
