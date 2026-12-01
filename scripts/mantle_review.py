@@ -8,7 +8,8 @@
     python mantle_review.py groups <out dir> <model id> <workers> <plate folder | @file with folders>...
 
 groups: one request per candidate figure in groups.json (group_strokes.py): the plate with the group highlighted and a
-close crop (MANTLE_VARIANT=strict adds a stricter question); path_id is "g<first component id>-<members>". MANTLE_ONLY there is a list of "<folder name>/<path_id>".
+close crop (MANTLE_VARIANT=strict adds a stricter question,
+MANTLE_GROUPS names another candidate file than groups.json); path_id is "g<first component id>-<members>". MANTLE_ONLY there is a list of "<folder name>/<path_id>".
 
 MANTLE_VARIANT (default none) is a comma-separated list: sharp adds drawing conventions to the question, context
 (plates only) adds the whole plate downscaled with the crop's place marked. MANTLE_FLEX=1 asks for the flex service
@@ -216,7 +217,7 @@ def group_crops(folder):
     import numpy as np
     from PIL import Image, ImageDraw
     import trace_source
-    found = json.loads((folder / "groups.json").read_text(encoding="utf8"))
+    found = json.loads((folder / os.environ.get("MANTLE_GROUPS", "groups.json")).read_text(encoding="utf8"))
     only = os.environ.get("MANTLE_ONLY")
     only = set(json.loads(Path(only).read_text(encoding="utf8"))) if only else None
     wanted = [(f"g{c['ids'][0]}-{len(c['ids'])}", c) for c in found["candidates"]]
