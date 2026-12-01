@@ -1,0 +1,221 @@
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+import uuid
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OWNERS = ("manual-primary", "manual-nordic", "kimi-fleet", "fidelity-release")
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def shared_root():
+    path = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        text=True,
+    ).strip()
+    return Path(path).resolve().parent
+
+def registry():
+    return shared_root() / ".local" / "coordination.sqlite3"
+
+@contextmanager
+def connect(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=30)
+    db.row_factory = sqlite3.Row
+    db.execute("""CREATE TABLE IF NOT EXISTS claims (
+        resource TEXT PRIMARY KEY, source_id TEXT UNIQUE, owner TEXT NOT NULL,
+        run_id TEXT NOT NULL, token TEXT NOT NULL UNIQUE, acquired_at TEXT NOT NULL
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS claim_history (
+        resource TEXT NOT NULL, source_id TEXT, owner TEXT NOT NULL,
+        run_id TEXT NOT NULL, token TEXT NOT NULL, acquired_at TEXT NOT NULL,
+        released_at TEXT NOT NULL, outcome TEXT NOT NULL
+    )""")
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
+
+def acquire(path, owner, run_id, source_id=None, sha256=None):
+    if owner not in OWNERS or not run_id.strip():
+        raise ValueError("Valid owner and run ID required")
+    if source_id is None and sha256 is None:
+        if owner != "fidelity-release":
+            raise ValueError("Only fidelity-release may acquire the release claim")
+        resource = "release"
+    else:
+        if not source_id or not sha256 or not re.fullmatch(r"[a-f0-9]{64}", sha256):
+            raise ValueError("Source ID and lowercase SHA-256 required")
+        resource = "source:" + sha256
+    token = uuid.uuid4().hex
+    with connect(path) as db:
+        db.execute("BEGIN IMMEDIATE")
+        existing = db.execute("SELECT * FROM claims WHERE resource=? OR source_id=?", (resource, source_id)).fetchone()
+        if existing:
+            raise RuntimeError("Already claimed: " + json.dumps({k: existing[k] for k in ("resource", "source_id", "owner", "run_id", "acquired_at")}))
+        row = {"resource": resource, "source_id": source_id, "owner": owner, "run_id": run_id, "token": token, "acquired_at": now()}
+        db.execute("INSERT INTO claims VALUES (:resource,:source_id,:owner,:run_id,:token,:acquired_at)", row)
+    return row
+
+def release(path, token, outcome):
+    if not outcome.strip():
+        raise ValueError("Outcome required")
+    with connect(path) as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT * FROM claims WHERE token=?", (token,)).fetchone()
+        if row is None:
+            raise RuntimeError("No active claim for token")
+        db.execute("INSERT INTO claim_history VALUES (?,?,?,?,?,?,?,?)", (*tuple(row), now(), outcome))
+        db.execute("DELETE FROM claims WHERE token=?", (token,))
+    return {"resource": row["resource"], "released": True, "outcome": outcome}
+
+def active(path):
+    with connect(path) as db:
+        return [dict(r) for r in db.execute("SELECT * FROM claims ORDER BY acquired_at")]
+
+def require_release(path, token):
+    if not token:
+        raise RuntimeError("Acquire the shared release claim and set PETROGLYF_RELEASE_TOKEN")
+    with connect(path) as db:
+        row = db.execute("SELECT * FROM claims WHERE resource='release' AND owner='fidelity-release' AND token=?", (token,)).fetchone()
+        if row is None:
+            raise RuntimeError("Invalid or released publication claim")
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+def audit(root):
+    inventory = read_json(root / "data/figma-review/shared-live-inventory.json")
+    boards = inventory["boards"]
+    board_ids = {b["source_id"]: b for b in boards}
+    manifest = read_json(root / "public/reconstruction-data/index.json")
+    pub = [(s,v) for s in manifest["sources"] for v in s["variants"] if v["public"]]
+    frames = {f["id"]: (b,f) for b in boards for f in b["frames"]}
+    duplicates = sorted({b["source_id"] for b in boards if sum(x["source_id"] == b["source_id"] for x in boards) > 1})
+    published_frames = {v["id"].replace("-", ":") for _,v in pub}
+    failures = []
+    for source,variant in pub:
+        path = root / "public/reconstruction-data" / (variant["id"] + ".svg")
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != variant["svg_sha256"]:
+            failures.append(variant["id"])
+    evidence = {}
+    withheld = []
+    for file in sorted((root / "docs/milestone-candidates").glob("*.json")):
+        for r in read_json(file)["records"]:
+            sha = r.get("source_sha256")
+            sid = r.get("source_id")
+            ids = r.get("eligible_ids", [])
+            excluded = set(r.get("excluded_from_count", []))
+            submission = r.get("submission_id")
+            key = (sha, r.get("figma_candidate"))
+            reason = None
+            if not sha or not re.fullmatch(r"[a-f0-9]{64}", sha) or not ids or len(ids) != len(set(ids)) or excluded.intersection(ids):
+                reason = "invalid eligibility IDs"
+            elif r.get("roundtrip_differing_pixels") != 0:
+                reason = "round-trip not verified"
+            elif r.get("figma_candidate") not in frames or frames[r["figma_candidate"]][0]["source_id"] != sid:
+                reason = "candidate missing or mismatched in live inventory"
+            elif not submission:
+                reason = "no validated submission ID"
+            else:
+                revision = root / "data/figma-review/submissions" / sha / submission / "revision.json"
+                if not revision.is_file():
+                    reason = "submission not available locally"
+                else:
+                    rev = read_json(revision)
+                    if rev.get("source_sha256") != sha or rev.get("source_id") != sid or rev.get("candidate_svg_sha256") != r.get("figma_export_sha256") or not set(ids) <= set(rev.get("paths", [])):
+                        reason = "submission identity or geometry mismatch"
+            if reason:
+                withheld.append({"source_id": sid, "candidate": r.get("figma_candidate"), "groups": len(ids), "reason": reason})
+            elif key in evidence and set(evidence[key]["eligible_ids"]) != set(ids):
+                withheld.append({"source_id": sid, "candidate": r.get("figma_candidate"), "groups": len(ids), "reason": "conflicting eligibility records"})
+                evidence[key]["conflict"] = True
+            else:
+                evidence[key] = r
+    grouped = {}
+    for (sha,node),r in evidence.items():
+        if not r.get("conflict"):
+            grouped.setdefault(sha, []).append(r)
+    strict = set()
+    for sha,records in grouped.items():
+        if len(records) != 1:
+            withheld.extend({"source_id":r["source_id"],"candidate":r["figma_candidate"],"groups":len(r["eligible_ids"]),"reason":"multiple primary candidates for one source hash"} for r in records)
+            continue
+        r = records[0]
+        strict.update((sha,i) for i in r["eligible_ids"])
+    result = {
+        "checked_at": now(),
+        "figma": {"boards":len(boards),"review_frames":len(frames),"duplicate_source_ids":duplicates,"configured_frames":sum(f["configured"] for _,f in frames.values()),"candidate_frames_not_public":sum(f["id"] not in published_frames and not f["name"].startswith("UNRESOLVED INK") for _,f in frames.values())},
+        "git_snapshot": {"source_boards":len(manifest["sources"]),"public_variants":len(pub),"exportable_groups":sum(v["element_count"] for _,v in pub),"invalid_asset_hashes":failures},
+        "milestone": {"goal":10000,"submission_backed_eligible_groups":len(strict),"remaining":max(0,10000-len(strict)),"note":"Deduplicated source-hash/element IDs with verified submission records and current board membership. Not an archaeological census; fresh live SVG hash comparison is still required for release.","withheld_records":withheld},
+        "claims":[{k:v for k,v in r.items() if k!="token"} for r in active(registry())],
+    }
+    import project_inventory
+    combined = project_inventory.reconcile(result["claims"])
+    rows = combined["milestone_evidence"]
+    recorded = {(r["source_sha256"], i) for r in rows for i in r["recorded_eligible_ids"]}
+    live = {(r["source_sha256"], i) for r in rows for i in r["live_confirmed_ids"]}
+    verified = {(r["source_sha256"], i) for r in rows if r.get("submission_id") for i in r["counted_ids"]}
+    equivalent = {(r["source_sha256"], i) for r in rows if not r.get("submission_id") for i in r["counted_ids"]}
+    strict &= verified
+    result["milestone"].update(
+        submission_backed_eligible_groups=len(strict),
+        remaining=max(0,10000-len(strict)),
+        recorded_eligible_pairs=len(recorded),
+        live_id_pairs_at_checkpoint=len(live),
+        equivalent_verified_pairs_pending_submission=len(equivalent-verified),
+        live_id_checkpoint=combined["milestone_live_snapshot"],
+        note="Strict count intersects validated submission evidence, stored SVG checksums and the latest live ID checkpoint. Equivalent verified evidence is separate; refresh live SVG hashes before release."
+    )
+    result["inventory"]={k:v for k,v in combined["summary"].items() if not k.startswith("strict_recorded_") and k!="milestone_remaining"}
+    result["source_register"]=combined["sources"]
+    result["source_identity_conflicts"]=combined["identity_conflicts"]
+    result["milestone_evidence"]=rows
+    result["figma_inventory"]=combined["figma_snapshot"]
+    return result
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("claim")
+    p.add_argument("--owner", choices=OWNERS, required=True)
+    p.add_argument("--run", required=True)
+    p.add_argument("--source-id")
+    p.add_argument("--sha256")
+    p = sub.add_parser("release")
+    p.add_argument("--token", required=True)
+    p.add_argument("--outcome", required=True)
+    sub.add_parser("status")
+    sub.add_parser("audit")
+    args = parser.parse_args()
+    path = registry()
+    if args.command == "claim":
+        if args.source_id:
+            with sqlite3.connect(shared_root() / "data/catalog.sqlite3") as db:
+                row = db.execute("SELECT sha256 FROM sources WHERE source_id=?", (args.source_id,)).fetchone()
+            if row and row[0] != args.sha256:
+                raise RuntimeError("Source checksum conflicts with catalogue")
+        result = acquire(path,args.owner,args.run,args.source_id,args.sha256)
+    elif args.command == "release":
+        result = release(path,args.token,args.outcome)
+    elif args.command == "status":
+        result = [{k:v for k,v in r.items() if k!="token"} for r in active(path)]
+    else:
+        result = audit(shared_root())
+        target = shared_root() / ".local/project-status.json"
+        temp = target.with_name("project-status-" + uuid.uuid4().hex + ".tmp")
+        temp.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
+        temp.replace(target)
+    print(json.dumps(result,ensure_ascii=True))
+
+if __name__ == "__main__":
+    main()

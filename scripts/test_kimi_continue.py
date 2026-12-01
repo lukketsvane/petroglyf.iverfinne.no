@@ -1,5 +1,6 @@
 import contextlib
 import io
+import hashlib
 import tempfile
 import threading
 import time
@@ -26,6 +27,7 @@ class ContinuationTests(unittest.TestCase):
         self.addCleanup(self.stack.close)
         for obj, name, value in (
             (fleet.a, "OUT", self.out),
+            (fleet.coordination, "registry", lambda: self.out / "claims.sqlite3"),
             (fleet, "LEDGER", self.ledger),
             (fleet, "LOCK", self.lock),
             (fleet.a, "claimed", lambda: set()),
@@ -65,7 +67,7 @@ class ContinuationTests(unittest.TestCase):
 
     def job(self, index, source_id, sha=None, attempted=False, stale=False):
         folder = self.out / "jobs" / f"{index:04}"
-        fleet.a.save(folder / "job.json", {"source_id": source_id, "sha256": sha or f"hash-{index}", "stale": stale})
+        fleet.a.save(folder / "job.json", {"source_id": source_id, "sha256": hashlib.sha256((sha or f"hash-{index}").encode()).hexdigest(), "stale": stale})
         if attempted:
             fleet.a.save(folder / "attempt.json", {"status": "prior"})
 
@@ -89,6 +91,16 @@ class ContinuationTests(unittest.TestCase):
         second = fleet.run(4, 8)
         self.assertEqual(second["candidate_groups"], 2)
         self.assertEqual(len(set(self.calls)), 10)
+
+    def test_manual_claim_blocks_fleet_alias(self):
+        self.job(0, "alias", sha="shared")
+        self.job(1, "available")
+        path=self.out / "claims.sqlite3"
+        claim=fleet.coordination.acquire(path,"manual-primary","manual-run","original",hashlib.sha256(b"shared").hexdigest())
+        result=fleet.run(4,8)
+        self.assertEqual(result["candidate_groups"],1)
+        self.assertEqual(self.calls,["available"])
+        self.assertEqual([r["token"] for r in fleet.coordination.active(path)],[claim["token"]])
 
     def test_all_stale_reports_without_worker_calls(self):
         self.job(0, "stale", stale=True)

@@ -1,10 +1,13 @@
 import copy
 import hashlib
 import json
+import os
 import re
 import sqlite3
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+import project_coordination as coordination
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "data/figma-review/app-handoff"
@@ -80,6 +83,7 @@ def native_svg(f):
     return group, defs, elements, method
 
 def main():
+    coordination.require_release(coordination.registry(), os.environ.get("PETROGLYF_RELEASE_TOKEN"))
     inv = json.loads((WORK / "inventory.json").read_text(encoding="utf-8-sig"))["results"]
     with sqlite3.connect(ROOT / "data/catalog.sqlite3") as db:
         db.row_factory = sqlite3.Row

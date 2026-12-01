@@ -10,6 +10,7 @@ from pathlib import Path
 
 import astra_fleet as a
 import kimi_fleet as k
+import project_coordination as coordination
 
 BATCH_LIMIT=Decimal("3")
 MONTH_LIMIT=Decimal("20")
@@ -48,7 +49,10 @@ def run(workers, jobs_per_batch=None):
         raise ValueError("Worker or batch limit exceeded")
     with LOCK.open("x",encoding="utf8") as f:
         f.write(a.now())
+    claims_held=[]
+    batch_id=uuid.uuid4().hex
     try:
+        claim_db=coordination.registry()
         now=datetime.now(timezone.utc)
         month=now.strftime("%Y-%m")
         claims=a.OUT/"figma-claims.json"
@@ -90,6 +94,12 @@ def run(workers, jobs_per_batch=None):
             except (ValueError,OSError) as e:
                 rejected.append({"source_id":job["source_id"],"sha256":job["sha256"],"error":str(e)[:300]})
                 continue
+            try:
+                claim=coordination.acquire(claim_db,"kimi-fleet",batch_id,job["source_id"],job["sha256"])
+            except RuntimeError as e:
+                rejected.append({"source_id":job["source_id"],"sha256":job["sha256"],"error":str(e)[:300]})
+                continue
+            claims_held.append(claim["token"])
             jobs.append((p.parent,job))
             existing.add(job["source_id"])
             hashes.add(job["sha256"])
@@ -101,7 +111,6 @@ def run(workers, jobs_per_batch=None):
             return result
         history=a.load(LEDGER) if LEDGER.is_file() else []
         cost=reserve(available,posted,history,len(jobs),month)
-        batch_id=uuid.uuid4().hex
         record={"batch_id":batch_id,"month":month,"started_at":a.now(),"model":k.MODEL,"credit_usd":str(available),"posted_cost_usd":str(posted),"billing_status":billing,"reserved_usd":str(cost),"source_ids":[j["source_id"] for _,j in jobs],"status":"reserved","preflight_rejected":rejected}
         history.append(record)
         a.save(LEDGER,history)
@@ -140,7 +149,11 @@ def run(workers, jobs_per_batch=None):
         print("SUMMARY "+json.dumps({x:y for x,y in record.items() if x!="results"}),flush=True)
         return record
     finally:
-        LOCK.unlink()
+        try:
+            for token in claims_held:
+                coordination.release(claim_db,token,"dispatch finished or aborted; inspect immutable attempt/result")
+        finally:
+            LOCK.unlink()
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
