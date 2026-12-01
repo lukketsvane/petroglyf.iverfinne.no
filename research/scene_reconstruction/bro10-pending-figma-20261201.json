@@ -1,0 +1,194 @@
+{
+    "source_id":  "shfa_109854",
+    "sha256":  "c01c4497fd696bb0d986a896379b52270758f9c4a9a8dc5ca17c35ffb54b8349",
+    "source_url":  "https://shfa.dh.gu.se/image/109854",
+    "site":  "Störreberg Bro / Bro 10:1",
+    "rights_holder":  "Andersson, Tommy och Toreld, Andreas / Stiftelsen för dokumentation av Bohusläns hällristningar (via SHFA / University of Gothenburg)",
+    "licence":  "CC BY 4.0",
+    "licence_url":  "https://creativecommons.org/licenses/by/4.0/",
+    "schema_version":  1,
+    "native_dimensions":  [
+                              2343,
+                              2255
+                          ],
+    "status":  "pending_figma_sync_not_submitted",
+    "figma_blocker":  "Required figma-use skill absent from installed skills; live metadata showed no source board; configuration-aware queue stale.",
+    "source_selection":  "Manually selected native-coordinate boxes around separated boat-like and quadruped-like observations; neutral dark pixels only. Excluded central touching complex, red survey marks, lower scale, isolated dots and uncertain or truncated traces. First attempt failed overlap validation; three overlapping selections withheld. Revision 003 removes incidental pixels from adjacent boat and animal observations after overlay inspection. No interpolation or chronology inferred; selected groups remain provisional, not authenticated motifs.",
+    "source_sha256":  "c01c4497fd696bb0d986a896379b52270758f9c4a9a8dc5ca17c35ffb54b8349",
+    "composition_svg_sha256":  "1d11fae749a14d25cf5c25486c102370a900bf537f5099b0ec7c8dbdeb44979b",
+    "composition_render_differing_pixels":  0,
+    "selected_pixels":  57856,
+    "candidate_count":  12,
+    "milestone_credited":  0,
+    "local_path":  "data/nordic-scenes/bro10-20261201T1119Z/revision-003",
+    "records":  [
+                    {
+                        "element_id":  "new-bro10-c01c4497-01",
+                        "label":  "upper-short-boat",
+                        "selection_bbox":  [
+                                               1329,
+                                               32,
+                                               1500,
+                                               151
+                                           ],
+                        "source_pixels":  2137,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-02",
+                        "label":  "upper-right-boat",
+                        "selection_bbox":  [
+                                               1885,
+                                               17,
+                                               2164,
+                                               121
+                                           ],
+                        "source_pixels":  4305,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-03",
+                        "label":  "central-long-boat",
+                        "selection_bbox":  [
+                                               880,
+                                               784,
+                                               1608,
+                                               941
+                                           ],
+                        "source_pixels":  18566,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-04",
+                        "label":  "right-upper-quadruped-like",
+                        "selection_bbox":  [
+                                               1902,
+                                               696,
+                                               2092,
+                                               839
+                                           ],
+                        "source_pixels":  4094,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-05",
+                        "label":  "middle-lower-boat",
+                        "selection_bbox":  [
+                                               1133,
+                                               1239,
+                                               1446,
+                                               1405
+                                           ],
+                        "source_pixels":  8156,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-06",
+                        "label":  "lower-left-quadruped-like",
+                        "selection_bbox":  [
+                                               381,
+                                               1482,
+                                               498,
+                                               1576
+                                           ],
+                        "source_pixels":  2248,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-07",
+                        "label":  "lower-left-quadruped-like-3",
+                        "selection_bbox":  [
+                                               616,
+                                               1533,
+                                               720,
+                                               1629
+                                           ],
+                        "source_pixels":  2142,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-08",
+                        "label":  "far-lower-left-quadruped-like",
+                        "selection_bbox":  [
+                                               279,
+                                               1676,
+                                               390,
+                                               1797
+                                           ],
+                        "source_pixels":  2632,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-09",
+                        "label":  "lower-middle-quadruped-like",
+                        "selection_bbox":  [
+                                               626,
+                                               1782,
+                                               784,
+                                               1927
+                                           ],
+                        "source_pixels":  3952,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-10",
+                        "label":  "lower-middle-quadruped-like-2",
+                        "selection_bbox":  [
+                                               865,
+                                               1652,
+                                               1020,
+                                               1774
+                                           ],
+                        "source_pixels":  3507,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-11",
+                        "label":  "lower-right-quadruped-like",
+                        "selection_bbox":  [
+                                               1214,
+                                               1606,
+                                               1361,
+                                               1695
+                                           ],
+                        "source_pixels":  2887,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    },
+                    {
+                        "element_id":  "new-bro10-c01c4497-12",
+                        "label":  "right-lower-quadruped-like",
+                        "selection_bbox":  [
+                                               1523,
+                                               1616,
+                                               1678,
+                                               1748
+                                           ],
+                        "source_pixels":  3230,
+                        "render_differing_pixels":  0,
+                        "status":  "local_draft_pending_figma_sync"
+                    }
+                ],
+    "checked_at":  "2026-12-01T11:23:37.5431672Z",
+    "review_note":  "Native preview and both revision overlays inspected. Removed adjacent fragment of a different boat and adjacent lower animal ink. Three overlapping selections withheld. No full-scene completeness asserted; unselected marks remain in original archive. Figma board absent, 55 live source boards, zero unresolved comments. No live Figma export or candidate submission made.",
+    "reproduction_script":  "data/nordic-scenes/bro10-draft-20261201-rev3.py",
+    "milestone_snapshot":  {
+                               "scope":  "Current live vector-name membership and stored submission/export references only; hashes not re-exported; zero additions from this draft.",
+                               "registered_unique_pairs":  318,
+                               "submission_referenced_live_pairs":  278,
+                               "live_name_matches":  318,
+                               "main_commit":  "6e1f2eea92a10100629375f4dfbffe308106d4fb",
+                               "remaining_submission_referenced_gap":  9722
+                           },
+    "next_source":  "wikimedia_122019443, Leirfall; refresh claims, source hash and live Figma before review"
+}
