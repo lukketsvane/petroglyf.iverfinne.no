@@ -26,7 +26,7 @@ sys.path.insert(0, str(WORKTREE))
 from research import catalog, ingest  # noqa: E402
 
 WEB_PATHS = ("app", "atlas", "public", "package.json", "package-lock.json", "next.config.mjs", "vercel.json")
-SITE_DATA = ("atlas/figures.json", "atlas/scenes.json", "atlas/shape-metrics.json", "atlas/thumbs-*.json", "public/scene-data")
+SITE_DATA = ("atlas/figures.json", "atlas/scenes.json", "atlas/shape-metrics.json", "atlas/forms-lite.json", "atlas/thumbs-*.json", "public/scene-data")
 
 
 def refresh_site(root):

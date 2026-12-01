@@ -54,6 +54,8 @@ assert.equal(await ev(f+".document.querySelector('#card')===null"),true,'grid de
 await touch('touchStart',[[195,340,1]]);await touch('touchEnd',[]);await sleep(350);
 const tapped=await gridcam();
 assert.deepEqual(tapped,c0,'single tap must not change grid camera');
+await ev(f+".dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
+assert.equal(await ev(f+".document.querySelector('#pick').hidden"),true,'Escape clears a picked form');
 console.log('single tap leaves atlas unchanged');
 
 await touch('touchStart',[[150,280,1],[240,380,2]]);

@@ -284,6 +284,58 @@ def candidate_metrics(thumb,extent):
         int(ndimage.label(mask)[1]),round(area/((np.ptp(xs)+1)*(np.ptp(ys)+1)),5),"not_dual_traced"]
 
 
+def raster(thumb, n=24):
+    from PIL import Image, ImageDraw
+    mask = np.zeros((n, n), bool)
+    for part in thumb.split("Z"):
+        pts = [(float(a)*n/100, float(b)*n/100) for a, b in re.findall(r"[ML](-?[\d.e-]+) (-?[\d.e-]+)", part)]
+        if len(pts) > 2:
+            im = Image.new("1", (n, n)); ImageDraw.Draw(im).polygon(pts, fill=1); mask ^= np.array(im, bool)
+    return mask
+
+
+def simplify(points, tolerance):
+    """Douglas-Peucker on one closed ring."""
+    if len(points) < 3:
+        return points
+    a, b = points[0], points[-1]
+    d = b - a
+    norm = np.hypot(*d)
+    dist = np.abs(np.cross(d, points - a))/norm if norm else np.hypot(*(points - a).T)
+    k = int(np.argmax(dist))
+    if dist[k] <= tolerance:
+        return np.array([a, b])
+    return np.vstack([simplify(points[:k+1], tolerance)[:-1], simplify(points[k:], tolerance)])
+
+
+def lite_outline(thumb, tolerance=4.0, smallest=6, rings=8):
+    """A light silhouette for overviews: the largest rings, simplified, integer coordinates in the 0..100 box."""
+    out = []
+    for part in thumb.split("Z"):
+        pts = np.array([(float(a), float(b)) for a, b in re.findall(r"[ML](-?[\d.e-]+) (-?[\d.e-]+)", part)])
+        if len(pts) < 3 or np.ptp(pts, axis=0).max() < smallest:
+            continue
+        ring = []
+        for x, y in np.rint(simplify(pts, tolerance)).astype(int):
+            if not ring or ring[-1] != (x, y):
+                ring.append((x, y))
+        if len(ring) >= 3:
+            out.append((np.ptp(pts, axis=0).max(), "M" + "L".join(f"{x} {y}" for x, y in ring) + "Z"))
+    out.sort(key=lambda r: -r[0])
+    return "".join(r for _, r in out[:rings])
+
+
+def similarity(thumbs):
+    """Shape similarity in two dimensions: silhouettes -> 40 principal components -> t-SNE, scaled to 0..1000."""
+    from sklearn.manifold import TSNE
+    x = np.array([raster(t).ravel() if t else np.zeros(576, bool) for t in thumbs], np.float32)
+    x -= x.mean(axis=0)
+    components = np.linalg.svd(x, full_matrices=False)[2][:40]
+    y = TSNE(n_components=2, init="pca", random_state=0, perplexity=40).fit_transform(x @ components.T)
+    y = (y - y.min(axis=0))/np.maximum(y.max(axis=0) - y.min(axis=0), 1e-9)*1000
+    return np.round(y, 1)
+
+
 def eligible_candidates(db):
     return db.execute("""
 SELECT c.element_id,c.source_id,c.site_context_date_from_year,c.site_context_date_to_year,
@@ -356,8 +408,14 @@ def export_candidates(db,atlas):
     thumbs=[re.sub(r"-?\d+(?:\.\d+)?",lambda m:thumb_number(m.group()),t) if t else t for t in thumbs]
     order=sorted(range(len(rows)),key=lambda i:(math.floor(rows[i][0]*2),math.floor(rows[i][1]*2),rows[i][4] or "",rows[i][17]))
     rows,thumbs,metrics=[rows[i] for i in order],[thumbs[i] for i in order],[metrics[i] for i in order]
+    # The form explorer: light outlines for every form, and a shape-similarity position.
+    lite=[lite_outline(t) if t else "" for t in thumbs]
+    xy=similarity(thumbs)
+    M["fields"]=M["fields"][:7]+["similarity_x","similarity_y"]
+    metrics=[list(m[:7])+[float(a),float(b)] for m,(a,b) in zip(metrics,xy)]
     F["rows"],M["rows"]=rows,metrics
     dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(",",":"))
+    (atlas/"forms-lite.json").write_text(dump(lite),encoding="utf8")
     (atlas/"figures.json").write_text(dump(F),encoding="utf8")
     (atlas/"shape-metrics.json").write_text(dump(M),encoding="utf8")
     pages=math.ceil(len(rows)/PAGE)

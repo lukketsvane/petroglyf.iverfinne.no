@@ -165,6 +165,7 @@ window.petroglyfAtlas={
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data)return;
  if(e.data.type==='ha:ready'){frameReady=true;sendState();if(wanted==='forms')switchMode('forms',wantedScope)}
  if(e.data.type==='ha:mode'&&e.data.mode==='map')go('/');
+ if(e.data.type==='ha:navigate'&&typeof e.data.href==='string'&&e.data.href.startsWith('/'))go(e.data.href);
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state;S.fam=validFam(v.fam);if(Number.isFinite(v.a)&&Number.isFinite(v.b)){S.a=Math.max(-9000,Math.min(0,v.a));S.b=Math.max(S.a,Math.min(0,v.b))} A.value=S.a;B.value=S.b;store.set('ha.fam',S.fam.map(Number));session.set(SHARED,shared());renderChips();hist();refresh()}
 });
 let C = {};

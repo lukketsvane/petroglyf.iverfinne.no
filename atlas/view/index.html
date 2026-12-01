@@ -50,15 +50,15 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
  #filters .family small{font-size:9px;margin-left:2px}
 }
 @media(max-width:350px){#filters .family{padding:0 3px;font-size:9px}#filters .family small{font-size:8px}}
+#pick{flex-wrap:nowrap;justify-content:space-between;gap:10px}#pick[hidden],.row[hidden]{display:none}#pickText{margin:0;min-width:0;display:grid;font-size:12px;color:var(--muted)}#pickText b{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <canvas id="grid" aria-label="Pannable atlas of rock art forms"></canvas>
 <div id="status" role="status">Loading forms …</div>
 <div class="panel glass" id="panel">
-<div class="row" id="filters" aria-label="Motif filters"></div>
+<div class="row" id="filters" aria-label="Motif filters"></div><div class="row" id="pick" hidden><p id="pickText"></p><button class="icon" id="pickMap" aria-label="Show on map" title="Show on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button></div>
 <button id="dateFilter" hidden aria-label="Reset date filter"></button>
 <div class="row">
-<select id="x" aria-label="Horizontal dimension" title="Horizontal dimension"></select>
-<select id="y" aria-label="Vertical dimension" title="Vertical dimension"></select>
+<select id="arrange" aria-label="Arrange forms" title="Arrange forms"></select>
 <button class="icon" id="fit" aria-label="Fit all forms" title="Fit all forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8"/></svg></button>
 </div></div>
 <script>
@@ -86,7 +86,7 @@ archive:['archive',a=>a.r[8]],
 none:['none',()=>0]
 };
 const session={get(k,d){try{return JSON.parse(sessionStorage.getItem(k))??d}catch{return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const SHARED='ha.shared.v2',CAMKEY='ha.grid.camera.v2',AXES='ha.grid.axes.v2',MODE='ha.mode.v2';
+const SHARED='ha.shared.v2',CAMKEY='ha.grid.camera.v2',AXES='ha.grid.arrange.v1',MODE='ha.mode.v2';
 const embedded=window.parent!==window&&new URLSearchParams(location.search).has('embed');
 const init=session.get(SHARED,{fam:[false,true,true,true,true],a:-9000,b:0});
 const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true,true,true];
@@ -94,10 +94,12 @@ let F,all=[],items=[],active=validFam(init.fam),from=Number.isFinite(init.a)?ini
 const share=()=>{const state={fam:active.slice(),a:from,b:to};session.set(SHARED,state);if(embedded)parent.postMessage({type:'ha:state',state},location.origin)};
 const inTime=a=>a.r[14]>=from&&a.r[13]<=to;
 const inScope=a=>!scope||scope.has(a.r[17]);
-const cell=104,span=54,assets=new Map(),pointers=new Map();
-for(const id of ['x','y'])$(id).innerHTML=Object.entries(dim).map(([k,d])=>'<option value="'+k+'">'+d[0]+'</option>').join('');
-const axes=session.get(AXES,{x:'ratio',y:'density'});
-$('x').value=Object.hasOwn(dim,axes.x)?axes.x:'ratio';$('y').value=Object.hasOwn(dim,axes.y)?axes.y:'density';
+const cell=104,span=84,assets=new Map(),pointers=new Map();
+// Arrangements: columns follow the first measure, each column is ordered by the second.
+const sim=k=>a=>a.m[k]??0;
+const ARRANGE={similarity:['similarity',sim(7),sim(8)],date:['date',dim.date[1],sim(8)],place:['place',dim.longitude[1],a=>-a.r[0]],family:['family',dim.family[1],sim(8)],shape:['shape',dim.ratio[1],dim.density[1]]};
+$('arrange').innerHTML=Object.entries(ARRANGE).map(([k,d])=>'<option value="'+k+'">'+d[0]+'</option>').join('');
+const kept=session.get(AXES,'similarity');$('arrange').value=Object.hasOwn(ARRANGE,kept)?kept:'similarity';
 const usableH=()=>Math.max(80,H-$('panel').offsetHeight-22);
 const center=()=>({x:W/2,y:usableH()/2});
 function saveCamera(){if(scope||!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
@@ -111,7 +113,7 @@ function filters(){
 }
 function arrange(first=false){
  const prev=anchor(),saved=first?session.get(CAMKEY,null):null;
- const xs=dim[$('x').value][1],ys=dim[$('y').value][1],a=all.filter(a=>inScope(a)&&active[a.r[6]]&&inTime(a)).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
+ const [,xs,ys]=ARRANGE[$('arrange').value],a=all.filter(a=>inScope(a)&&active[a.r[6]]&&inTime(a)).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
  rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,usableH()))))));
  columns=Math.max(1,Math.ceil(a.length/rows));items=[];
  for(let j=0;j<columns;j++)items.push(a.slice(j*rows,(j+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
@@ -124,27 +126,39 @@ function arrange(first=false){
 function fit(){stopMomentum();if(!all.length)return;const h=usableH();const z=Math.max(.015,Math.min(2,(W-24)/(columns*cell),(h-24)/(rows*cell)));cam={x:(W-columns*cell*z)/2,y:(h-rows*cell*z)/2,z};render()}
 let cameraSaveTimer=0;function queueCameraSave(){if(!cameraSaveTimer)cameraSaveTimer=setTimeout(()=>{cameraSaveTimer=0;saveCamera()},120)}
 function render(){constrain();if(!dirty){dirty=true;requestAnimationFrame(()=>{draw();queueCameraSave()})}}
-function sprite(a,ink){
- const key=ink+':'+a.i;if(assets.has(key))return assets.get(key);
- const c=document.createElement('canvas');c.width=c.height=48;const s=c.getContext('2d');s.setTransform(.48,0,0,.48,0,0);s.fillStyle=ink;s.fill(a.path,'evenodd');if(assets.size>3000)assets.delete(assets.keys().next().value);assets.set(key,c);return c;
+const shape=a=>a.path||a.lp||(a.lite?a.lp=new Path2D(a.lite):null);
+function sprite(a,ink,n=48){
+ const key=n+ink+':'+a.i+(a.path?'':'~');if(assets.has(key))return assets.get(key);
+ const c=document.createElement('canvas');c.width=c.height=n;const s=c.getContext('2d');s.setTransform(n/100,0,0,n/100,0,0);s.fillStyle=ink;s.fill(shape(a),'evenodd');if(assets.size>12000)assets.delete(assets.keys().next().value);assets.set(key,c);return c;
 }
 function draw(){
  dirty=false;const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),paper=css.getPropertyValue('--paper').trim();
- ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.fillStyle=ink;
- const familyColors=Array.from({length:5},(_,f)=>css.getPropertyValue('--f'+f).trim()||ink);const {x,y,z}=cam,c=cell*z,g=span*z;if(!items.length)return;
+ ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+ const colors=Array.from({length:5},(_,f)=>css.getPropertyValue('--f'+f).trim()||ink);const {x,y,z}=cam,c=cell*z,g=span*z;if(!items.length)return;
  const c0=Math.max(0,Math.floor(-x/c)),c1=Math.min(columns-1,Math.floor((W-x)/c)),r0=Math.max(0,Math.floor(-y/c)),r1=Math.min(rows-1,Math.floor((H-y)/c));
- for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){
-  const a=items[j]?.[k];if(!a)continue;const color=familyColors[a.r[6]]||ink;ctx.fillStyle=color;const left=x+(j+.5)*c-g/2,top=y+(k+.5)*c-g/2;
-  if(!a.path){if(g>=8)want.add(Math.floor(a.i/1000));ctx.beginPath();ctx.arc(left+g/2,top+g/2,Math.max(.8,g*.12),0,Math.PI*2);ctx.fill();continue}
-  if(g<25)ctx.drawImage(sprite(a,color),left,top,g,g);
-  else{ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(a.path,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
+ // Overview: one square per form, one fill per motif colour.
+ if(g<4){
+  const d=Math.max(1,g*.6),marks=colors.map(()=>new Path2D()),faint=colors.map(()=>new Path2D());
+  for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){const a=items[j]?.[k];if(!a)continue;(sel&&sel!==a?faint:marks)[a.r[6]].rect(x+(j+.5)*c-d/2,y+(k+.5)*c-d/2,d,d)}
+  colors.forEach((col,f)=>{ctx.fillStyle=col;ctx.globalAlpha=.22;ctx.fill(faint[f]);ctx.globalAlpha=1;ctx.fill(marks[f])});
+  return;
  }
- for(const p of want)page(p);want.clear();
+ let last='';
+ for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){
+  const a=items[j]?.[k];if(!a)continue;const color=colors[a.r[6]]||ink;const left=x+(j+.5)*c-g/2,top=y+(k+.5)*c-g/2;
+  ctx.globalAlpha=sel&&sel!==a?.22:1;
+  if(!a.path&&g>=40)want.add(Math.floor(a.i/1000));
+  const sh=shape(a);
+  if(!sh){if(color!==last){ctx.fillStyle=last=color}const d=Math.max(1,g*.45);ctx.fillRect(left+(g-d)/2,top+(g-d)/2,d,d)}
+  else if(g<25)ctx.drawImage(sprite(a,color,g<12?20:48),left,top,g,g);
+  else{if(color!==last){ctx.fillStyle=last=color}ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(sh,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
+ }
+ ctx.globalAlpha=1;for(const p of want)page(p);want.clear();
 }
-// Tracings arrive by page (1,000 figures) when their forms are drawn large enough to read; until then a dot holds the place.
+// Every form starts as a light silhouette; its full tracing arrives by page (1,000 figures) once it is drawn large.
 const want=new Set(),pages=[];let byIndex=[];
 function page(p){if(pages[p])return;pages[p]=get('thumbs-'+p+'.json').then(list=>{list.forEach((d,k)=>{const a=byIndex[p*1000+k];if(a&&d)a.path=new Path2D(d)});render()}).catch(e=>console.error(e))}
-function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
+function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
 function zoom(x,y,f){const z=Math.max(.015,Math.min(12,cam.z*f)),ratio=z/cam.z;cam.x=x-(x-cam.x)*ratio;cam.y=y-(y-cam.y)*ratio;cam.z=z;render()}
 let moved=false,down=null,velocity={x:0,y:0,t:0},momentum=0,lastTap=null;
 const point=e=>({x:e.clientX,y:e.clientY});
@@ -185,6 +199,13 @@ cv.addEventListener('pointermove',e=>{
   velocity={x:0,y:0,t:performance.now()};
  }
 });
+let sel=null;
+function at(p){const c=cell*cam.z,j=Math.floor((p.x-cam.x)/c),k=Math.floor((p.y-cam.y)/c),a=items[j]?.[k];if(!a)return null;const cx=cam.x+(j+.5)*c,cy=cam.y+(k+.5)*c,h=span*cam.z/2+4;return Math.abs(p.x-cx)<=h&&Math.abs(p.y-cy)<=h?a:null}
+function pick(a){sel=a&&a!==sel?a:null;$('pick').hidden=!sel;$('filters').hidden=!!sel;$('arrange').parentElement.hidden=!!sel;
+ if(sel){const r=sel.r,from=r[13],to=r[14],yr=y=>y<0?nf.format(-y)+' BCE':y===0?'BCE/CE':nf.format(y)+' CE';$('pickText').innerHTML='<b>'+esc((r[4]||'Unnamed').split(' / ')[0])+'</b><span>'+esc(FAM[r[6]])+' · '+esc(from<0&&to<0?nf.format(-from)+'–'+nf.format(-to)+' BCE':yr(from)+'–'+yr(to))+'</span>'}
+ render()}
+$('pickMap').addEventListener('click',()=>{if(!sel)return;const href='/?figure='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)pick(null)});
 function release(e,cancelled=false){
  if(!pointers.has(e.pointerId))return;
  pointers.delete(e.pointerId);
@@ -192,7 +213,7 @@ function release(e,cancelled=false){
  if(cancelled)return;
  if(!moved){const p=point(e),now=performance.now();
   if(e.pointerType==='touch'&&lastTap&&now-lastTap.t<300&&dist(p,lastTap)<30){lastTap=null;zoom(p.x,p.y,1.7)}
-  else{lastTap=e.pointerType==='touch'?{...p,t:now}:null}
+  else{lastTap=e.pointerType==='touch'?{...p,t:now}:null;pick(at(p))}
  }
  else if(e.pointerType==='touch')glide();
 }
@@ -213,8 +234,7 @@ cv.addEventListener('gesturechange',e=>{
 },{passive:false});
 cv.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];share();filters();arrange()});
-const axisChange=()=>{session.set(AXES,{x:$('x').value,y:$('y').value});arrange()};
-$('x').addEventListener('change',axisChange);$('y').addEventListener('change',axisChange);$('fit').addEventListener('click',fit);
+$('arrange').addEventListener('change',()=>{session.set(AXES,$('arrange').value);arrange()});$('fit').addEventListener('click',fit);
 $('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange()});
 addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent||!e.data)return;
  if(e.data.type==='ha:scope'){
@@ -229,11 +249,11 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
 addEventListener('pagehide',saveCamera);
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json')])).then(([f,m,excluded,review])=>{
+get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[])])).then(([f,m,excluded,review,lite])=>{
  F=f;const junk=f.motif_classes.indexOf('non_motif_artifact');
  if(m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
  for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
- all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
+ all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||''}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
  filters();arrange(true);loaded=true;saveCamera();if(embedded)parent.postMessage({type:'ha:ready'},location.origin);
 }).catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
 })();
