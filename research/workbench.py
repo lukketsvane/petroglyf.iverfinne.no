@@ -12,7 +12,7 @@ import sqlite3
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-FRAME_FILE = re.compile(r"[0-9a-f]{64}\.json")
+FRAME_FILE = re.compile(r"(?:candidate-)?[0-9a-f]{64}\.json")
 
 
 def require(condition, message):
@@ -85,15 +85,25 @@ def export_workbench(db, atlas, index):
     f.trace_iou,f.motif_class,f.date_from_year,f.date_to_year,f.geo_level,
     f.geo_precision_m,f.source_id,f.rights_holder,f.licence,e.frame_id
     FROM figure_catalog f JOIN elements e USING(figure_id) WHERE f.figure_id=?"""
+    from .scenes import candidate_thumb
     for scene in index["scenes"]:
-        frame = scene["id"]
+        candidate = scene.get("kind") == "candidate_composition"
+        frame = "frame:"+scene["id"].split(":",1)[1]
         info = frame_records[frame]
-        filename = frame.removeprefix("frame:")+".json"
+        filename = ("candidate-" if candidate else "")+frame.removeprefix("frame:")+".json"
         require(FRAME_FILE.fullmatch(filename), "Unsafe scene filename")
         elements = []
         extents = []
         for i, *_ in scene["members"]:
             r = figures[i]
+            if candidate:
+                path, rule, *matrix = db.execute("SELECT geometry_d,fill_rule,a,b,c,d,e,f FROM element_geometry WHERE element_id=? AND frame_id=?",(r[17],frame)).fetchone()
+                box = candidate_thumb(path)[2]
+                extents.append([box[0]+matrix[4],box[1]+matrix[5],box[0]+box[2]+matrix[4],box[1]+box[3]+matrix[5]])
+                elements.append({"id":r[17],"index":i,"family":0,"motif_class":"unclassified_motif","path":path,"view_box":None,"bounds":box,
+                    "fill_rule":rule,"matrix":matrix,"svg_sha256":hashlib.sha256(path.encode("utf8")).hexdigest(),"qa_status":"not_dual_traced",
+                    "trace_iou":None,"review_status":"candidate","review_reason":None,"date_from":r[13],"date_to":r[14],"geo_level":"site_context","geo_precision_m":r[16]})
+                continue
             record = db.execute(sql,(r[17],))
             columns = [c[0] for c in record.description]
             raw = record.fetchone()
@@ -116,8 +126,8 @@ def export_workbench(db, atlas, index):
             })
         left,top,right,bottom = min(b[0] for b in extents),min(b[1] for b in extents),max(b[2] for b in extents),max(b[3] for b in extents)
         payload = {
-            "schema_version":1,"id":frame,"source_id":scene["source_id"],"source_url":scene["source_url"],
-            "source_sha256":frame.removeprefix("frame:"),"rights_holder":a["rights_holder"],"licence":a["licence"],
+            "schema_version":1,"id":scene["id"],"source_id":scene["source_id"],"source_url":scene["source_url"],
+            "source_sha256":frame.removeprefix("frame:"),**({} if candidate else {"rights_holder":a["rights_holder"],"licence":a["licence"]}),
             "frame":[0,0,scene["width"],scene["height"]],"dimensions_status":info["dimensions_status"],
             "coverage":"partial_or_unknown","bounds":[left,top,right-left,bottom-top],
             "elements":elements,
@@ -167,7 +177,7 @@ def check_public(atlas):
     ids=set()
     for s in index["scenes"]:
         name=s["geometry_url"].removeprefix("/scene-data/")
-        require(FRAME_FILE.fullmatch(name) and s["id"]=="frame:"+name[:-5], "Invalid geometry URL")
+        require(FRAME_FILE.fullmatch(name) and s["id"]==("candidate:"+name[10:-5] if name.startswith("candidate-") else "frame:"+name[:-5]), "Invalid geometry URL")
         require(name not in expected, "Duplicate frame")
         expected.add(name)
         blob=(target/name).read_bytes()
@@ -192,6 +202,11 @@ def check_native(db,atlas):
     for s in index["scenes"]:
         p=load(target/s["geometry_url"].split("/")[-1])
         for e in p["elements"]:
+            if s.get("kind")=="candidate_composition":
+                row=db.execute("SELECT geometry_d,fill_rule,a,b,c,d,e,f FROM element_geometry WHERE element_id=?",(e["id"],)).fetchone()
+                require(row and [row[0],row[1],list(row[2:])]==[e["path"],e["fill_rule"],e["matrix"]],"Native candidate geometry mismatch: "+e["id"])
+                count+=1
+                continue
             row=db.execute("SELECT svg_figures_d,view_box,crop_x,crop_y,svg_sha256,fill_rule FROM figure_catalog WHERE figure_id=?",(e["id"],)).fetchone()
             require(row and row[0]==e["path"] and row[1]==e["view_box"] and e["matrix"]==[1,0,0,1,row[2],row[3]] and e["svg_sha256"]==row[4] and e["fill_rule"]==row[5],"Native archive geometry mismatch: "+e["id"])
             count+=1

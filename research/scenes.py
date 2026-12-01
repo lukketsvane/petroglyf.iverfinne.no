@@ -232,6 +232,98 @@ def export_compositions(db,output):
 
 
 COMMANDS=re.compile(r"[MLZ]")
+CANDIDATE="fg_"
+PAGE=1000
+
+
+def thumb_pages(atlas,rows):
+    return [d for i in range(math.ceil(rows/PAGE)) for d in json.loads((Path(atlas)/f"thumbs-{i}.json").read_text(encoding="utf8"))]
+
+
+def candidate_thumb(native):
+    """Absolute M/L/H/V/Z path -> thumbnail fitted to 4..96, its placement [s,tx,ty] and native extent."""
+    require(re.fullmatch(r"[MLHVZ0-9.\-\s]+",native),"Unsupported candidate path")
+    steps=[];x=y=0.0
+    for cmd,args in re.findall(r"([MLHVZ])([^MLHVZ]*)",native):
+        v=[float(t) for t in args.split()]
+        if cmd=="Z":
+            steps.append(None);continue
+        pts=[(h,y) for h in v] if cmd=="H" else [(x,w) for w in v] if cmd=="V" else list(zip(v[::2],v[1::2]))
+        for k,(x,y) in enumerate(pts):
+            steps.append(("M" if cmd=="M" and k==0 else "L",x,y))
+    xy=np.array([t[1:] for t in steps if t])
+    lo=xy.min(axis=0);extent=xy.max(axis=0)-lo
+    scale=92/max(float(extent.max()),1e-9);offset=(100-extent*scale)/2
+    fmt=lambda v:f"{round(float(v),3)+0:g}"
+    out=["Z" if t is None else t[0]+" ".join(fmt(c) for c in (np.array(t[1:])-lo)*scale+offset) for t in steps]
+    tx,ty=lo-offset/scale
+    return "".join(out),[1/scale,float(tx),float(ty)],[float(lo[0]),float(lo[1]),float(extent[0]),float(extent[1])]
+
+
+def candidate_metrics(thumb,extent):
+    from PIL import Image,ImageDraw
+    from scipy import ndimage
+    from scipy.spatial import ConvexHull
+    n=400
+    mask=np.zeros((n,n),bool)
+    for part in thumb.split("Z"):
+        pts=[(float(a)*n/100,float(b)*n/100) for a,b in re.findall(r"[ML](-?[\d.e-]+) (-?[\d.e-]+)",part)]
+        if len(pts)>2:
+            im=Image.new("1",(n,n));ImageDraw.Draw(im).polygon(pts,fill=1);mask^=np.array(im,bool)
+    ratio=round(extent[2]/max(extent[3],1e-9),5);area=int(mask.sum())
+    if not area:
+        return [ratio,0,0,0,0,0,"not_dual_traced"]
+    ys,xs=np.nonzero(mask)
+    corners=np.concatenate([np.stack([xs+dx,ys+dy],1) for dx in (0,1) for dy in (0,1)])
+    edge=int((mask&~ndimage.binary_erosion(mask)).sum())
+    return [ratio,round(area/ConvexHull(corners).volume,4),round(4*math.pi*area/edge**2,4),int(ndimage.label(~np.pad(mask,1))[1]-1),
+        int(ndimage.label(mask)[1]),round(area/((np.ptp(xs)+1)*(np.ptp(ys)+1)),5),"not_dual_traced"]
+
+
+def eligible_candidates(db):
+    return db.execute("""
+SELECT c.element_id,c.source_id,c.site_context_date_from_year,c.site_context_date_to_year,
+    g.geometry_d,g.fill_rule,g.a,g.b,g.c,g.d,g.e,g.f,m.scene_id
+FROM element_catalog c JOIN element_geometry g USING(element_id) JOIN scene_members m USING(element_id)
+JOIN scenes s ON s.scene_id=m.scene_id AND s.kind='candidate_composition'
+WHERE c.representation='figma_candidate' AND c.count_status='eligible' AND g.review_status!='rejected'
+ORDER BY c.element_id""").fetchall()
+
+
+def export_candidates(db,atlas):
+    """Site figure rows, thumbnails and shape metrics = archive rows + every eligible catalogue candidate."""
+    atlas=Path(atlas)
+    read=lambda f:json.loads((atlas/f).read_text(encoding="utf8"))
+    F=read("figures.json");M=read("shape-metrics.json")
+    base=sum(not r[17].startswith(CANDIDATE) for r in F["rows"])
+    require(all(r[17].startswith(CANDIDATE) for r in F["rows"][base:]),"Candidate rows must follow the archive rows")
+    rows,metrics,thumbs=F["rows"][:base],M["rows"][:base],thumb_pages(atlas,len(F["rows"]))[:base]
+    first={}
+    for fid,sid in db.execute("SELECT figure_id,source_id FROM figures ORDER BY figure_id"):
+        first.setdefault(sid,[]).append(fid)
+    by_id={r[17]:r for r in rows}
+    unclassified=F["motif_classes"].index("unclassified_motif")
+    for eid,sid,start,end,native,rule,a,b,c,d,e,f,scene in eligible_candidates(db):
+        require((a,b,c,d)==(1,0,0,1) and rule in ("evenodd","nonzero"),"Unsupported candidate transform")
+        context=next((by_id[i] for i in first.get(sid,()) if i in by_id),None)
+        require(context,f"No archive site context for {sid}")
+        thumb,_,extent=candidate_thumb(native)
+        row=list(context)
+        row[6],row[7],row[17],row[18],row[19]=0,unclassified,eid,0,0
+        row[13]=context[13] if start is None else start
+        row[14]=context[14] if end is None else end
+        rows.append(row);thumbs.append(thumb);metrics.append(candidate_metrics(thumb,extent))
+    F["rows"],M["rows"]=rows,metrics
+    dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(",",":"))
+    (atlas/"figures.json").write_text(dump(F),encoding="utf8")
+    (atlas/"shape-metrics.json").write_text(dump(M),encoding="utf8")
+    pages=math.ceil(len(rows)/PAGE)
+    for i in range(pages):
+        (atlas/f"thumbs-{i}.json").write_text(dump(thumbs[i*PAGE:(i+1)*PAGE]),encoding="utf8")
+    for extra in atlas.glob("thumbs-*.json"):
+        if int(extra.stem.split("-")[1])>=pages:
+            extra.unlink()
+    return {"web_candidates":len(rows)-base,"web_figures":len(rows),"thumb_pages":pages}
 
 def normalized_transform(native,thumb):
     if COMMANDS.findall(native)!=COMMANDS.findall(thumb):
@@ -255,14 +347,14 @@ def export_web(db,atlas):
     atlas=Path(atlas)
     read=lambda f:json.loads((atlas/f).read_text(encoding="utf8"))
     F=read("figures.json")
-    thumbs=[d for i in range(8) for d in read(f"thumbs-{i}.json")]
+    thumbs=thumb_pages(atlas,len(F["rows"]))
     excluded=read("excluded-figures.json")
     junk=F["motif_classes"].index("non_motif_artifact")
     frames={}
     misses=[]
     for i,(r,d) in enumerate(zip(F["rows"],thumbs)):
         fid=r[17]
-        if r[7]==junk or fid in excluded or not d:
+        if r[7]==junk or fid in excluded or not d or fid.startswith(CANDIDATE):
             continue
         record=db.execute("""SELECT e.frame_id,e.geometry_d,e.e,e.f,s.source_id,s.site,s.country,s.source_url,f.width_px,f.height_px
 FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE e.figure_id=?""",(fid,)).fetchone()
@@ -280,6 +372,14 @@ FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USIN
         frames[frame]["members"].append([i,scale,x+tx,y+ty])
     require(frames,"No web scene matches")
     rows=sorted(frames.values(),key=lambda v:(-len(v["members"]),v["id"]))
+    index={r[17]:i for i,r in enumerate(F["rows"])}
+    candidates=defaultdict(list)
+    for eid,*_,native,_r,_a,_b,_c,_d,e,f,scene in eligible_candidates(db):
+        _,(scale,tx,ty),_=candidate_thumb(native)
+        candidates[scene].append([index[eid],scale,e+tx,f+ty])
+    for scene,members in sorted(candidates.items()):
+        source,site,country,url,w,h=db.execute("SELECT s.source_id,s.site,s.country,s.source_url,f.width_px,f.height_px FROM scenes c JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE c.scene_id=?",(scene,)).fetchone()
+        rows.append({"id":scene,"kind":"candidate_composition","source_id":source,"site":site or "Unnamed site","country":country,"source_url":url,"width":w,"height":h,"members":members})
     payload={"schema_version":1,"coverage":"partial_source_compositions","scenes":rows,"unmatched_figures":len(misses)}
     from .workbench import export_workbench
     report=export_workbench(db,atlas,payload)
@@ -295,6 +395,7 @@ def main():
         report=validate_scenes(db)
         if args.action=="export":
             report["svg_compositions"]=export_compositions(db,ROOT/"data/scenes")
+            report.update(export_candidates(db,ROOT/"atlas"))
             report.update(export_web(db,ROOT/"atlas"))
         print(json.dumps(report,indent=2))
 

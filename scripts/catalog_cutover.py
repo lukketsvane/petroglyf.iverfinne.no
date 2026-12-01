@@ -26,6 +26,18 @@ sys.path.insert(0, str(WORKTREE))
 from research import catalog, ingest  # noqa: E402
 
 WEB_PATHS = ("app", "atlas", "public", "package.json", "package-lock.json", "next.config.mjs", "vercel.json")
+SITE_DATA = ("atlas/figures.json", "atlas/scenes.json", "atlas/shape-metrics.json", "atlas/thumbs-*.json", "public/scene-data")
+
+
+def refresh_site(root):
+    """Regenerate the website's data from the new catalogue and commit it, so new entries appear without code changes."""
+    for module, action in (("research.scenes", "export"), ("research.workbench", "check")):
+        subprocess.check_call([sys.executable, "-m", module, action], cwd=root, stdout=subprocess.DEVNULL)
+    git(root, "add", "--all", "--", *SITE_DATA)
+    if subprocess.call(["git", "-C", str(root), "diff", "--cached", "--quiet", "--", *SITE_DATA]):
+        git(root, "commit", "--quiet", "-m", "Refresh website data from the catalogue", "--", *SITE_DATA)
+        return True
+    return False
 
 
 def git(root, *args):
@@ -126,14 +138,17 @@ def swap(root, push=False):
         for record in ingest.load_registry(root / "research/ingestions"):
             for name in ("candidate.svg", "revision.json"):
                 os.chmod(p["submissions"] / record["source_sha256"] / record["submission_id"] / name, stat.S_IREAD)
+        site = refresh_site(root)
+        dataset = None
         if push:
             subprocess.check_call(["git", "-C", str(root), "push", "--quiet", "origin", "main"])
+            dataset = subprocess.run([sys.executable, "-m", "research.release", "publish"], cwd=root, capture_output=True, text=True).returncode == 0
         p["previous"].unlink(missing_ok=True)
         shutil.rmtree(p["staging"].parent, ignore_errors=True)
     finally:
         p["lock"].unlink(missing_ok=True)
     with closing(catalog.connect_readonly(p["live"])) as db:
-        return {"commit": commit, "pushed": push, "main": git(root, "rev-parse", "main"), **ingest.summary(db)}
+        return {"commit": commit, "pushed": push, "site_refreshed": site, "dataset_published": dataset, "main": git(root, "rev-parse", "main"), **ingest.summary(db)}
 
 
 def main():

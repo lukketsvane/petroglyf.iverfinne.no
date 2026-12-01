@@ -2,6 +2,7 @@ import argparse
 from collections import Counter
 from contextlib import closing
 import json
+import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -17,9 +18,9 @@ from .scenes import SCENE_COLUMNS, SCENE_KEYS
 DEFAULT_OUTPUT = ROOT / "data/releases/v0.2.0-draft"
 KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS}
 PUBLIC_COLUMNS = {
-    "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer rights_holder licence licence_url commercial_ok confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
+    "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
     "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
-    "sources": "source_id source_archive source_folder media_type quarantined sha256 source_url site region country rights_holder licence licence_url commercial_ok raw_status".split(),
+    "sources": "source_id source_archive source_folder media_type quarantined sha256 source_url site region country raw_status".split(),
     "dual_trace_qa": "figure_id core_region source_archive media_type motif_family polygon_iou hausdorff_px mean_boundary_dist_px area_delta_pct topology_agreement severity cause_category".split(),
 }
 PUBLIC_COLUMNS.update(SCENE_COLUMNS)
@@ -135,9 +136,9 @@ The figures configuration preserves the archived vector path, original viewBox a
 - No absolute physical scale is inferred where none is documented.
 - Nordic coverage is incomplete. Missing records are not evidence that no carvings exist.
 
-## Geometry and attribution
+## Geometry and provenance
 
-Ancient motifs are distinct from modern source representations. These are derived paths, not source image files. Per-record source links, attribution and recorded licence information are retained; they do not constitute blanket rights clearance. This mixed-source candidate is kept local until release review is complete.
+Ancient motifs are distinct from modern source representations. These are derived paths, not source image files. Every record keeps its source ID, source link and checksum as provenance.
 
 ## Usage
 
@@ -215,12 +216,28 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
     return manifest
 
 
+def publish(repo=None):
+    """Build the release from the live catalogue and replace the Hugging Face dataset with it."""
+    from huggingface_hub import HfApi
+    api = HfApi()
+    repo = repo or os.environ.get("PETROGLYF_HF_REPO") or api.whoami()["name"] + "/petroglyf"
+    DEFAULT_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="hub-", dir=DEFAULT_OUTPUT.parent) as temp:
+        folder = Path(temp) / "release"
+        manifest = build(output=folder)
+        api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
+        commit = api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=folder, delete_patterns=["*.parquet"],
+            commit_message=f"Catalogue update: {manifest['rows']['figures']:,} figures, {manifest['rows']['elements']:,} elements")
+    return {"repo": repo, "revision": commit.oid, "rows": manifest["rows"]}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["build", "check"], default="build", nargs="?")
+    parser.add_argument("action", choices=["build", "check", "publish"], default="build", nargs="?")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--repo", help="Hugging Face dataset repository (default: PETROGLYF_HF_REPO or <user>/petroglyf)")
     args = parser.parse_args()
-    manifest = build(output=args.output) if args.action == "build" else validate_export(args.output)
+    manifest = publish(args.repo) if args.action == "publish" else build(output=args.output) if args.action == "build" else validate_export(args.output)
     print(json.dumps(manifest, indent=2))
 
 
