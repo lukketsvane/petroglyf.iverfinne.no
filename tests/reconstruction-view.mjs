@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {grooveDistances,reliefPixels} from '../app/reconstructions/relief-model.mjs';
+import {detailWindow,grooveDistances,reliefPixels} from '../app/reconstructions/relief-model.mjs';
 
 const mask=Uint8Array.from([
   0,0,0,0,0,0,0,
@@ -29,7 +29,17 @@ const z=i=>shaped[i*4]*256+shaped[i*4+1];
 assert(z(36)===0&&z(37)<z(38)&&z(38)<z(39)&&z(39)<z(40));
 assert.equal(z(39),z(41));
 assert.equal(z(37),z(43));
+assert(z(40)<65535*.2);
+assert(z(40)>depthAt(16));
 console.log('PASS recessed groove field: depth profile, intact gap, no grooves outside mask');
+assert.equal(detailWindow([1,.8],1200,600,20,1,[0,0]),null);
+const tile=detailWindow([1,.8],1200,600,35,5,[0,0]);
+assert(tile.size[0]<1&&tile.size[1]<.8);
+assert(tile.start[0]<.5&&tile.start[0]+tile.size[0]>.5);
+const edge=detailWindow([1,.8],1200,600,35,5,[-.45,-.35]);
+assert.deepEqual(edge.start,[0,0]);
+assert.equal(detailWindow([1,.8],1200,600,35,5,[3,3]),null);
+console.log('PASS bounded detail window and native-coordinate pan');
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const base=process.env.RECONSTRUCTION_URL||'http://127.0.0.1:18764/';
@@ -117,6 +127,14 @@ try {
     const view=await ev("document.querySelector('.relief-stage canvas').toDataURL()");
     await ev("document.querySelector('[aria-label=\"Zoom in\"]').click()");
     await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(view));
+    await ev("(()=>{const b=document.querySelector('[aria-label=\"Zoom in\"]');return new Promise(resolve=>{let n=0;const timer=setInterval(()=>{b.click();if(++n===6){clearInterval(timer);resolve(true)}},70)})})()");
+    await until("document.querySelector('.relief-stage')?.dataset.detail==='native-zoom'&&Number(document.querySelector('.relief-stage').dataset.fieldDensity)>2");
+    const density=await ev("Number(document.querySelector('.relief-stage').dataset.fieldDensity)");
+    const closeup=await send('Page.captureScreenshot',{format:'png'});
+    writeFileSync(join(tmpdir(),'petroglyf-relief-detail.png'),Buffer.from(closeup.data,'base64'));
+    await ev("Array.from(document.querySelectorAll('.relief-controls button')).find(b=>b.textContent==='Fit').click()");
+    await until("document.querySelector('.relief-stage')?.dataset.detail==='overview'");
+    console.log('PASS close-up detail field: '+density.toFixed(2)+'x overview sampling; fit restores overview');
   }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){

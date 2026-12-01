@@ -71,9 +71,9 @@ export function reliefPixels(alpha,width,height,radius=2) {
     const d=Math.max(0,distance[i]-.5);
     const half=Math.max(.5,radii[i]-.5);
     const u=Math.min(1,d/half);
-    const amplitude=Math.min(1,.28*Math.pow(half/radius,.68));
+    const amplitude=Math.min(1,.10*half/radius);
     const profile=u*u*(3-2*u);
-    const depth=coverage*(d>0?amplitude*profile:.035*coverage);
+    const depth=coverage*(d>0?amplitude*profile:.012*coverage);
     const value=Math.round(depth*65535);
     data[4*i]=value>>8;
     data[4*i+1]=value&255;
@@ -81,4 +81,21 @@ export function reliefPixels(alpha,width,height,radius=2) {
     data[4*i+3]=255;
   }
   return data;
+}
+
+
+export function detailWindow(frame,width,height,tilt,zoom,pan) {
+  if(zoom<2||width<=0||height<=0)return null;
+  const c=Math.cos(tilt*Math.PI/180);
+  const aspect=width/height;
+  const fit=Math.max(frame[0]/aspect,frame[1]*c)*1.12;
+  const scale=fit/zoom;
+  const span=[scale*aspect,scale/c];
+  const center=[frame[0]*.5+pan[0],frame[1]*.5+pan[1]];
+  const pad=Math.max(.035,Math.max(...span)*.22);
+  const start=span.map((v,i)=>Math.max(0,center[i]-v*.5-pad));
+  const end=span.map((v,i)=>Math.min(frame[i],center[i]+v*.5+pad));
+  const size=end.map((v,i)=>v-start[i]);
+  if(size.some(v=>v<=0))return null;
+  return {start,size};
 }

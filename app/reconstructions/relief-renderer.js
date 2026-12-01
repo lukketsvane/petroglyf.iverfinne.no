@@ -10,6 +10,9 @@ const fragment=`
 precision highp float;
 varying vec2 screen;
 uniform sampler2D field;
+uniform sampler2D detailField;
+uniform vec2 detailOrigin;
+uniform vec2 detailSize;
 uniform sampler2D stoneColor;
 uniform sampler2D stoneShape;
 uniform vec2 frame;
@@ -40,7 +43,16 @@ vec2 stoneUV(vec2 p){
 vec3 sampleField(vec2 p){
   vec2 uv=p/frame;
   if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec3(0.);
-  return texture2D(field,uv).rgb;
+  vec3 coarse=texture2D(field,uv).rgb;
+  if(detailSize.x>0.&&detailSize.y>0.){
+    vec2 tile=(p-detailOrigin)/detailSize;
+    if(tile.x>=0.&&tile.y>=0.&&tile.x<=1.&&tile.y<=1.){
+      vec2 margin=min(tile,1.-tile);
+      float blend=smoothstep(0.,.09,min(margin.x,margin.y));
+      return mix(coarse,texture2D(detailField,tile).rgb,blend);
+    }
+  }
+  return coarse;
 }
 float profile(vec3 t){
   return (t.r*65280.+t.g*255.)/65535.;
@@ -53,17 +65,17 @@ float heightAt(vec2 p){
   float peck=1.;
   if(d>0.){
     float grain=texture2D(stoneShape,uv*3.1+vec2(.37,.81)).b;
-    peck=.80+.23*grain+.21*noise(world*710.);
+    peck=.94+.08*grain+.06*noise(world*710.);
   }
   return surface/modelScale-depth*maxDepth*d*peck;
 }
 vec2 intersectSurface(vec2 base,float tangent){
   if(tangent<.001)return base;
   float upper=.011/modelScale;
-  float lower=(-.011-depth*.0085)/modelScale;
-  float stepSize=(upper-lower)/16.;
+  float lower=(-.011-depth*.0038)/modelScale;
+  float stepSize=(upper-lower)/24.;
   float top=upper;
-  for(int i=1;i<=16;i++){
+  for(int i=1;i<=24;i++){
     float z=top-stepSize*float(i);
     if(heightAt(base+vec2(0.,z*tangent))>=z){
       lower=z;
@@ -98,7 +110,10 @@ void main(){
   float detail=clamp(.00085/footprint,.12,1.);
   vec2 floorGrain=texture2D(stoneShape,uv*3.1+vec2(.37,.81)).rg*2.-1.;
   floorGrain.y=-floorGrain.y;
-  vec2 bump=mix(micro*.45,floorGrain*.60,cut*.65)*detail;
+  float closeDetail=1.-smoothstep(.00028,.0012,footprint);
+  vec2 highGrain=texture2D(stoneShape,uv*4.7+vec2(.21,.53)).rg*2.-1.;
+  highGrain.y=-highGrain.y;
+  vec2 bump=(mix(micro*.38,floorGrain*.34,cut*.58)+highGrain*.22*closeDetail)*detail;
   vec3 n=normalize(vec3(-dx+bump.x,-dy+bump.y,1.));
   vec3 light=vec3(cos(azimuth)*cos(elevation),sin(azimuth)*cos(elevation),sin(elevation));
   float shade=max(0.,dot(n,light));
@@ -110,6 +125,9 @@ void main(){
     shadow=min(shadow,1.-.84*smoothstep(0.,penumbra,block));
   }
   vec3 srgb=texture2D(stoneColor,uv).rgb;
+  vec3 fineColor=texture2D(stoneColor,uv*4.7+vec2(.21,.53)).rgb;
+  float fineLuma=dot(fineColor,vec3(.2126,.7152,.0722));
+  srgb*=mix(1.,.62+fineLuma*.86,closeDetail*.85);
   float luminance=dot(srgb,vec3(.2126,.7152,.0722));
   srgb=mix(srgb,vec3(luminance),.22);
   vec3 rock=pow(max(srgb,vec3(.001)),vec3(2.2));
@@ -168,13 +186,17 @@ export function createReliefRenderer(canvas){
   const position=gl.getAttribLocation(program,'position');
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const texture=gl.createTexture(),color=gl.createTexture(),shape=gl.createTexture();
+  const texture=gl.createTexture(),color=gl.createTexture(),shape=gl.createTexture(),detailTexture=gl.createTexture();
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);
-  const uniforms=Object.fromEntries(['field','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
-  gl.uniform1i(uniforms.field,0);gl.uniform1i(uniforms.stoneColor,1);gl.uniform1i(uniforms.stoneShape,2);
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,detailTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+  for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);
+  const uniforms=Object.fromEntries(['field','detailField','detailOrigin','detailSize','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  gl.uniform1i(uniforms.field,0);gl.uniform1i(uniforms.stoneColor,1);gl.uniform1i(uniforms.stoneShape,2);gl.uniform1i(uniforms.detailField,3);gl.uniform2f(uniforms.detailSize,0,0);
   let model=null,materialReady=false;
   function uploadStone(unit,tex,img,mipmap){
     gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -186,7 +208,7 @@ export function createReliefRenderer(canvas){
   }
   return {
     setModel(m){
-      model=m;
+      model=m;gl.uniform2f(uniforms.detailSize,0,0);
       if(!materialReady){
         uploadStone(gl.TEXTURE1,color,m.material[0],true);
         uploadStone(gl.TEXTURE2,shape,m.material[1],false);
@@ -195,7 +217,14 @@ export function createReliefRenderer(canvas){
       gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,m.width,m.height,0,gl.RGBA,gl.UNSIGNED_BYTE,m.data);
       gl.uniform2f(uniforms.frame,m.frame[0],m.frame[1]);
       gl.uniform2f(uniforms.origin,m.origin[0],m.origin[1]);gl.uniform1f(uniforms.modelScale,m.modelScale);
-      gl.uniform1f(uniforms.maxDepth,.0068/m.modelScale);
+      gl.uniform1f(uniforms.maxDepth,.0034/m.modelScale);
+    },
+    setDetail(tile){
+      if(!tile){gl.uniform2f(uniforms.detailSize,0,0);return;}
+      gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,detailTexture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,tile.width,tile.height,0,gl.RGBA,gl.UNSIGNED_BYTE,tile.data);
+      gl.uniform2f(uniforms.detailOrigin,...tile.start);
+      gl.uniform2f(uniforms.detailSize,...tile.size);
     },
     draw({angle,tilt,elevation,depth,zoom,pan}){
       if(!model||!canvas.clientWidth||!canvas.clientHeight)return false;
@@ -213,8 +242,36 @@ export function createReliefRenderer(canvas){
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       return true;
     },
-    dispose(){gl.deleteTexture(texture);gl.deleteTexture(color);gl.deleteTexture(shape);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
+    dispose(){gl.deleteTexture(texture);gl.deleteTexture(color);gl.deleteTexture(shape);gl.deleteTexture(detailTexture);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
   };
+}
+
+async function rasterRelief(markup,viewBox,nativeMax,maxPixels,maxScale){
+  const [x,y,w,h]=viewBox.trim().split(/[ ,]+/).map(Number);
+  const cropMax=Math.max(w,h);
+  const density=Math.min(maxScale,maxPixels/cropMax);
+  const width=Math.max(2,Math.round(w*density)),height=Math.max(2,Math.round(h*density));
+  const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="'+viewBox+'" fill="none">'+markup+'</svg>';
+  const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml'}));
+  try{
+    const image=new Image();
+    image.src=url;await image.decode();
+    const raster=document.createElement('canvas');raster.width=width;raster.height=height;
+    const context=raster.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0,width,height);
+    const rgba=context.getImageData(0,0,width,height).data;
+    const alpha=new Uint8Array(width*height);
+    for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3];
+    return {width,height,data:reliefPixels(alpha,width,height,Math.max(.65,nativeMax*density/1800*1.7)),density};
+  }finally{URL.revokeObjectURL(url);}
+}
+
+export async function buildReliefDetail(markup,model,window){
+  const {start,size}=window;
+  const [x,y]=model.viewOrigin;
+  const m=model.cropMax;
+  const box=[x+start[0]*m,y+start[1]*m,size[0]*m,size[1]*m].join(' ');
+  const tile=await rasterRelief(markup,box,model.nativeMax,2048,16);
+  return {...tile,start,size};
 }
 
 export async function buildReliefModel(markup,viewBox,sourceViewBox){
@@ -222,19 +279,6 @@ export async function buildReliefModel(markup,viewBox,sourceViewBox){
   if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)throw Error('Invalid relief frame');
   const [sx,sy,sw,sh]=sourceViewBox.trim().split(/[ ,]+/).map(Number);
   const nativeMax=Math.max(sw,sh),cropMax=Math.max(w,h);
-  const scale=Math.min(3,2048/cropMax);
-  const width=Math.max(2,Math.round(w*scale)),height=Math.max(2,Math.round(h*scale));
-  const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="'+viewBox+'" fill="none">'+markup+'</svg>';
-  const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml'}));
-  try{
-    const image=new Image();
-    image.src=url;
-    const [,material]=await Promise.all([image.decode(),loadMaterial()]);
-    const raster=document.createElement('canvas');raster.width=width;raster.height=height;
-    const context=raster.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0,width,height);
-    const rgba=context.getImageData(0,0,width,height).data;
-    const alpha=new Uint8Array(width*height);
-    for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3];
-    return {width,height,data:reliefPixels(alpha,width,height,Math.max(.65,nativeMax*scale/1800*1.7)),frame:[w/cropMax,h/cropMax],origin:[(x-sx)/nativeMax,(y-sy)/nativeMax],modelScale:cropMax/nativeMax,material};
-  }finally{URL.revokeObjectURL(url);}
+  const [raster,material]=await Promise.all([rasterRelief(markup,viewBox,nativeMax,2048,3),loadMaterial()]);
+  return {...raster,frame:[w/cropMax,h/cropMax],origin:[(x-sx)/nativeMax,(y-sy)/nativeMax],modelScale:cropMax/nativeMax,viewOrigin:[x,y],cropMax,nativeMax,material};
 }
