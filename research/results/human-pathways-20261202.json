@@ -1,0 +1,6088 @@
+{
+  "provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "question": "Do disjoint samples of sites provide gradual morphological routes between sparse and dense human-like forms?",
+  "cohort": "Visually screened atlas-linked human candidates, Swedish SHFA bw_tracing, bohuslan_tanum, assigned -1300 to -1100; require linked panel/site; exclude major/moderate QA discrepancies, unstable enclosure presence under 128px 3x3 opening/closing, and duplicate 128px masks.",
+  "method": "Original orientation and normalized scale. Endpoints chosen from lowest/highest fill quintiles, aspect ratios within factor 1.3, random seed 20261202, distinct endpoint sites. Split remaining sites into two nonoverlapping pools with seed 20261203; exclude endpoint source hashes and source hashes spanning multiple sites. Edges between different source/panel/site only. Minimize maximum Jaccard distance, then shortest hop count; separately at 64 and 128 pixels. Display first six selected pairs. This is geometric connectivity conditional on sampled candidates, not ancestry, direction of historical change or a causal test.",
+  "cohort_count": 246,
+  "unstable_excluded": 119,
+  "identical_masks_excluded": 0,
+  "unique_sites": 151,
+  "pool_counts": [
+    72,
+    65
+  ],
+  "pool_site_counts": [
+    51,
+    52
+  ],
+  "endpoint_fill_thresholds": [
+    0.202181,
+    0.359007
+  ],
+  "records": [
+    {
+      "id": "hr_01452d25f4e6_003",
+      "site": "Backa Brastad / Brastad 9:1",
+      "source": "shfa_128587",
+      "source_sha256": "01452d25f4e6eaf23d0f3cacf8bd97d8a658879a29ca290709509fe2d095f1d9",
+      "source_url": "https://shfa.dh.gu.se/image/128587",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.196004,
+      "symmetry": 0.284163,
+      "adjusted_symmetry": 0.306671,
+      "holes": 0,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1970:7842",
+      "panel": "L1970:7842 (Brastad 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_025584039316_001",
+      "site": "Vitlycke Tanum / Tanum 833:1",
+      "source": "shfa_130379",
+      "source_sha256": "0255840393164040a10c58c90bf3824fa2edc4016afb07861839d5e71d5bfa9e",
+      "source_url": "https://shfa.dh.gu.se/image/130379",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.248048,
+      "symmetry": 0.134615,
+      "adjusted_symmetry": -0.014309,
+      "holes": 0,
+      "aspect": 0.411111,
+      "site_uid": "raa:L1967:3294",
+      "panel": "L1967:3294 (Tanum 833:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0276b7ee2b03_004",
+      "site": "Lökeberg Foss / Foss 6:1",
+      "source": "shfa_127927",
+      "source_sha256": "0276b7ee2b032a4edf27a44588a9854ea2c14e67f1c727e4b050116238b439d1",
+      "source_url": "https://shfa.dh.gu.se/image/127927",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.251472,
+      "symmetry": 0.091509,
+      "adjusted_symmetry": -0.111951,
+      "holes": 0,
+      "aspect": 0.65,
+      "site_uid": "raa:L1969:518",
+      "panel": "L1969:518 (Foss 6:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_04c98a6f32b5_005",
+      "site": "Lyckan Tossene / Tossene 77:2",
+      "source": "shfa_127449",
+      "source_sha256": "04c98a6f32b50509a0290889461dafb97a01eb45d0241abe6da4cac3fd84ac7e",
+      "source_url": "https://shfa.dh.gu.se/image/127449",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.223611,
+      "symmetry": 0.14528,
+      "adjusted_symmetry": 0.038759,
+      "holes": 0,
+      "aspect": 0.577778,
+      "site_uid": "raa:L1967:6449",
+      "panel": "L1967:6449 (Tossene 77:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_04c98a6f32b5_006",
+      "site": "Lyckan Tossene / Tossene 77:2",
+      "source": "shfa_127449",
+      "source_sha256": "04c98a6f32b50509a0290889461dafb97a01eb45d0241abe6da4cac3fd84ac7e",
+      "source_url": "https://shfa.dh.gu.se/image/127449",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.181222,
+      "symmetry": 0.050564,
+      "adjusted_symmetry": -0.103767,
+      "holes": 0,
+      "aspect": 0.555556,
+      "site_uid": "raa:L1967:6449",
+      "panel": "L1967:6449 (Tossene 77:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_094410a3dcd7_011",
+      "site": "Lilla Arendal Tanum / Tanum 445:1",
+      "source": "shfa_130224",
+      "source_sha256": "094410a3dcd7543fac27b10152f77c5318a7c02d8ee846c226d9af16aa41c432",
+      "source_url": "https://shfa.dh.gu.se/image/130224",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.249399,
+      "symmetry": 0.158298,
+      "adjusted_symmetry": 0.031881,
+      "holes": 0,
+      "aspect": 0.411111,
+      "site_uid": "raa:L1967:2599",
+      "panel": "L1967:2599 (Tanum 445:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_094410a3dcd7_012",
+      "site": "Lilla Arendal Tanum / Tanum 445:1",
+      "source": "shfa_130224",
+      "source_sha256": "094410a3dcd7543fac27b10152f77c5318a7c02d8ee846c226d9af16aa41c432",
+      "source_url": "https://shfa.dh.gu.se/image/130224",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.283333,
+      "symmetry": 0.216415,
+      "adjusted_symmetry": 0.101151,
+      "holes": 0,
+      "aspect": 0.377778,
+      "site_uid": "raa:L1967:2599",
+      "panel": "L1967:2599 (Tanum 445:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0a3786c3c471_000",
+      "site": "Arendal Tanum / Tanum 2367",
+      "source": "shfa_130496",
+      "source_sha256": "0a3786c3c471d17929e97e25edd7ef2ebcb2ea7962d569ba6ce38e5edf76737b",
+      "source_url": "https://shfa.dh.gu.se/image/130496",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.20564,
+      "symmetry": 0.31203,
+      "adjusted_symmetry": 0.339902,
+      "holes": 0,
+      "aspect": 0.733333,
+      "site_uid": "raa:L1959:2975",
+      "panel": "L1959:2975 (Tanum 2367)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0c40dd0be9ed_004",
+      "site": "Österöd Kville / Kville 12:1",
+      "source": "shfa_110094",
+      "source_sha256": "0c40dd0be9ede2748ea452985cbe8e0fe7b751275b9733e96906ac0e4f1d4013",
+      "source_url": "https://shfa.dh.gu.se/image/110094",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.252315,
+      "symmetry": 0.175836,
+      "adjusted_symmetry": 0.06255,
+      "holes": 1,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1969:5066",
+      "panel": "L1969:5066 (Kville 12:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_0c40dd0be9ed_011",
+      "site": "Österöd Kville / Kville 12:1",
+      "source": "shfa_110094",
+      "source_sha256": "0c40dd0be9ede2748ea452985cbe8e0fe7b751275b9733e96906ac0e4f1d4013",
+      "source_url": "https://shfa.dh.gu.se/image/110094",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.362334,
+      "symmetry": 0.212209,
+      "adjusted_symmetry": -0.019155,
+      "holes": 0,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1969:5066",
+      "panel": "L1969:5066 (Kville 12:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0c99eec9a8ab_001",
+      "site": "Övre Hoga Stala / Stala 384",
+      "source": "shfa_130001",
+      "source_sha256": "0c99eec9a8ab6722b1e24fdacfd9af856dcc7e7c41ac2e33f883b747eae249d8",
+      "source_url": "https://shfa.dh.gu.se/image/130001",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.477778,
+      "symmetry": 0.516065,
+      "adjusted_symmetry": 0.388757,
+      "holes": 3,
+      "aspect": 0.172222,
+      "site_uid": "raa:L1960:9974",
+      "panel": "L1960:9974 (Stala 384)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_0d08702d33b8_005",
+      "site": "Torsbo Kville / Kville 159:1",
+      "source": "shfa_114862",
+      "source_sha256": "0d08702d33b87e571ccde560afc6525ee61bf0fcbe86e02649df0a65a08190da",
+      "source_url": "https://shfa.dh.gu.se/image/114862",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.071078,
+      "symmetry": 0.022327,
+      "adjusted_symmetry": -0.029497,
+      "holes": 1,
+      "aspect": 0.377778,
+      "site_uid": "raa:L1969:5867",
+      "panel": "L1969:5867 (Kville 159:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0d0f74960396_005",
+      "site": "Ståleröd Askum / Askum 40:1",
+      "source": "shfa_122396",
+      "source_sha256": "0d0f74960396a8af99ecc8b0a92b9b4a2d43f7a974702f542645c4090d91c848",
+      "source_url": "https://shfa.dh.gu.se/image/122396",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.339548,
+      "symmetry": 0.229458,
+      "adjusted_symmetry": 0.051054,
+      "holes": 0,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1970:4746",
+      "panel": "L1970:4746 (Askum 40:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_0d1eb79def0c_015",
+      "site": "Askum / Askum 6:1",
+      "source": "shfa_122353",
+      "source_sha256": "0d1eb79def0cffb6a32c81002a6061295806df01484ce064f08573a150944864",
+      "source_url": "https://shfa.dh.gu.se/image/122353",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.293126,
+      "symmetry": 0.294656,
+      "adjusted_symmetry": 0.229265,
+      "holes": 2,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1970:5212",
+      "panel": "L1970:5212 (Askum 6:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_1096e97f70ba_001",
+      "site": "Kärra Tanum / Tanum 2347",
+      "source": "shfa_130484",
+      "source_sha256": "1096e97f70bad19ab454b707d2afea7de65621bdfd7e2bef5613f059231f5d2d",
+      "source_url": "https://shfa.dh.gu.se/image/130484",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.212837,
+      "symmetry": 0.149767,
+      "adjusted_symmetry": 0.060572,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1959:2772",
+      "panel": "L1959:2772 (Tanum 2347)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_133c77a69195_002",
+      "site": "Underslös Tanum / Tanum 271:1",
+      "source": "shfa_130162",
+      "source_sha256": "133c77a69195ead35d7e6ff80ed3aa263e94962b693c66d31f1f59db4bc15d42",
+      "source_url": "https://shfa.dh.gu.se/image/130162",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.193355,
+      "symmetry": 0.137092,
+      "adjusted_symmetry": 0.059223,
+      "holes": 0,
+      "aspect": 0.566667,
+      "site_uid": "raa:L1967:2436",
+      "panel": "L1967:2436 (Tanum 271:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_140253477b75_001",
+      "site": "Medbo Brastad / Brastad 126:2",
+      "source": "shfa_128666",
+      "source_sha256": "140253477b7501d80740a76bf33674d8ecaee46b9418f5e3bb5dc052f62e78b9",
+      "source_url": "https://shfa.dh.gu.se/image/128666",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.217159,
+      "symmetry": 0.149879,
+      "adjusted_symmetry": 0.055602,
+      "holes": 1,
+      "aspect": 0.438889,
+      "site_uid": "raa:L1970:8566",
+      "panel": "L1970:8566 (Brastad 126:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_140253477b75_004",
+      "site": "Medbo Brastad / Brastad 126:2",
+      "source": "shfa_128666",
+      "source_sha256": "140253477b7501d80740a76bf33674d8ecaee46b9418f5e3bb5dc052f62e78b9",
+      "source_url": "https://shfa.dh.gu.se/image/128666",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.247254,
+      "symmetry": 0.17085,
+      "adjusted_symmetry": 0.059229,
+      "holes": 0,
+      "aspect": 0.483333,
+      "site_uid": "raa:L1970:8566",
+      "panel": "L1970:8566 (Brastad 126:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_161fe6c26c3c_010",
+      "site": "Immestad Brastad / Brastad 46:1",
+      "source": "shfa_128602",
+      "source_sha256": "161fe6c26c3c3e4c1e456c4cb60685767e4969de8a67ad93deba3430ab88f765",
+      "source_url": "https://shfa.dh.gu.se/image/128602",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.329218,
+      "symmetry": 0.10421,
+      "adjusted_symmetry": -0.20941,
+      "holes": 0,
+      "aspect": 0.6,
+      "site_uid": "raa:L1970:8215",
+      "panel": "L1970:8215 (Brastad 46:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_182b12775fb4_006",
+      "site": "Holländaröd Brastad / Brastad 617",
+      "source": "shfa_128757",
+      "source_sha256": "182b12775fb4d79968751d24c1e34648d8623f70dc61683c89c992f76fb9f944",
+      "source_url": "https://shfa.dh.gu.se/image/128757",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.365702,
+      "symmetry": 0.405258,
+      "adjusted_symmetry": 0.332763,
+      "holes": 0,
+      "aspect": 0.672222,
+      "site_uid": "raa:L1960:8072",
+      "panel": "L1960:8072 (Brastad 617)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_182b12775fb4_010",
+      "site": "Holländaröd Brastad / Brastad 617",
+      "source": "shfa_128757",
+      "source_sha256": "182b12775fb4d79968751d24c1e34648d8623f70dc61683c89c992f76fb9f944",
+      "source_url": "https://shfa.dh.gu.se/image/128757",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.187318,
+      "symmetry": 0.080434,
+      "adjusted_symmetry": -0.047283,
+      "holes": 0,
+      "aspect": 0.55,
+      "site_uid": "raa:L1960:8072",
+      "panel": "L1960:8072 (Brastad 617)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_188151ef55d9_002",
+      "site": "Bärby Svarteborg / Svarteborg 4:1",
+      "source": "shfa_130022",
+      "source_sha256": "188151ef55d987328a95dc49c34214fa5309b3bf08a1bd69e2043d0c0dafdb04",
+      "source_url": "https://shfa.dh.gu.se/image/130022",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.359007,
+      "symmetry": 0.301098,
+      "adjusted_symmetry": 0.161983,
+      "holes": 0,
+      "aspect": 0.366667,
+      "site_uid": "raa:L1968:9863",
+      "panel": "L1968:9863 (Svarteborg 4:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_188151ef55d9_004",
+      "site": "Bärby Svarteborg / Svarteborg 4:1",
+      "source": "shfa_130022",
+      "source_sha256": "188151ef55d987328a95dc49c34214fa5309b3bf08a1bd69e2043d0c0dafdb04",
+      "source_url": "https://shfa.dh.gu.se/image/130022",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.297016,
+      "symmetry": 0.260699,
+      "adjusted_symmetry": 0.16581,
+      "holes": 0,
+      "aspect": 0.3,
+      "site_uid": "raa:L1968:9863",
+      "panel": "L1968:9863 (Svarteborg 4:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_188151ef55d9_005",
+      "site": "Bärby Svarteborg / Svarteborg 4:1",
+      "source": "shfa_130022",
+      "source_sha256": "188151ef55d987328a95dc49c34214fa5309b3bf08a1bd69e2043d0c0dafdb04",
+      "source_url": "https://shfa.dh.gu.se/image/130022",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.230081,
+      "symmetry": 0.059594,
+      "adjusted_symmetry": -0.152738,
+      "holes": 0,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1968:9863",
+      "panel": "L1968:9863 (Svarteborg 4:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_188151ef55d9_011",
+      "site": "Bärby Svarteborg / Svarteborg 4:1",
+      "source": "shfa_130022",
+      "source_sha256": "188151ef55d987328a95dc49c34214fa5309b3bf08a1bd69e2043d0c0dafdb04",
+      "source_url": "https://shfa.dh.gu.se/image/130022",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.354181,
+      "symmetry": 0.337515,
+      "adjusted_symmetry": 0.233051,
+      "holes": 0,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1968:9863",
+      "panel": "L1968:9863 (Svarteborg 4:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_19c89ae5bf11_000",
+      "site": "Ulvesked Tanum / Tanum 1136:2",
+      "source": "shfa_130425",
+      "source_sha256": "19c89ae5bf11d9376032a557d71eba92bc1c094a55bcb5975931720bf33be32e",
+      "source_url": "https://shfa.dh.gu.se/image/130425",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.168068,
+      "symmetry": 0.094886,
+      "adjusted_symmetry": 0.00632,
+      "holes": 0,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1967:4565",
+      "panel": "L1967:4565 (Tanum 1136:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_1a12a9ddbd15_005",
+      "site": "Slänge Tanum / Tanum 158:1",
+      "source": "shfa_113995",
+      "source_sha256": "1a12a9ddbd1554fdb84f374ff4b596bd54e26f8013817564eba438e77f747047",
+      "source_url": "https://shfa.dh.gu.se/image/113995",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.256128,
+      "symmetry": 0.143734,
+      "adjusted_symmetry": -0.006435,
+      "holes": 4,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1968:7703",
+      "panel": "L1968:7703 (Tanum 158:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_1e40d12738c5_010",
+      "site": "Tegneby Svinemyr Tanum / Tanum 6:1",
+      "source": "shfa_136736",
+      "source_sha256": "1e40d12738c50f23766c7b90623eb133efe85686fcdd7b139e98fdff5361a6ab",
+      "source_url": "https://shfa.dh.gu.se/image/136736",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.461169,
+      "symmetry": 0.581465,
+      "adjusted_symmetry": 0.508843,
+      "holes": 1,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1968:7661",
+      "panel": "L1968:7661 (Tanum 6:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_2186b39394d2_007",
+      "site": "Lövåsen Tanum / Tanum 325:1",
+      "source": "shfa_109734",
+      "source_sha256": "2186b39394d2d8a21d9d16bf4e0ab99738bb24608ca53a3fc842762d8dd9e06e",
+      "source_url": "https://shfa.dh.gu.se/image/109734",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.299074,
+      "symmetry": 0.180987,
+      "adjusted_symmetry": 0.010597,
+      "holes": 2,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1967:2632",
+      "panel": "L1967:2632 (Tanum 325:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_2186b39394d2_008",
+      "site": "Lövåsen Tanum / Tanum 325:1",
+      "source": "shfa_109734",
+      "source_sha256": "2186b39394d2d8a21d9d16bf4e0ab99738bb24608ca53a3fc842762d8dd9e06e",
+      "source_url": "https://shfa.dh.gu.se/image/109734",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.348876,
+      "symmetry": 0.314904,
+      "adjusted_symmetry": 0.199809,
+      "holes": 0,
+      "aspect": 0.494444,
+      "site_uid": "raa:L1967:2632",
+      "panel": "L1967:2632 (Tanum 325:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2186b39394d2_019",
+      "site": "Lövåsen Tanum / Tanum 325:1",
+      "source": "shfa_109734",
+      "source_sha256": "2186b39394d2d8a21d9d16bf4e0ab99738bb24608ca53a3fc842762d8dd9e06e",
+      "source_url": "https://shfa.dh.gu.se/image/109734",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.333616,
+      "symmetry": 0.207978,
+      "adjusted_symmetry": 0.016095,
+      "holes": 1,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1967:2632",
+      "panel": "L1967:2632 (Tanum 325:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_2186e991fece_000",
+      "site": "Rom Svarteborg / Svarteborg 17:2",
+      "source": "shfa_130084",
+      "source_sha256": "2186e991fece31e9d022949ecca576a0e5ed041c65777e287346ff046a70d4c8",
+      "source_url": "https://shfa.dh.gu.se/image/130084",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.233467,
+      "symmetry": 0.350629,
+      "adjusted_symmetry": 0.372771,
+      "holes": 0,
+      "aspect": 0.461111,
+      "site_uid": "raa:L1968:9618",
+      "panel": "L1968:9618 (Svarteborg 17:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_22c8b3c049df_003",
+      "site": "Tossene / Tossene 58:5",
+      "source": "shfa_127422",
+      "source_sha256": "22c8b3c049df7a5e4a9b180f207126d056fdf34ed8a1e6c018e3b43b538a1a30",
+      "source_url": "https://shfa.dh.gu.se/image/127422",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.280651,
+      "symmetry": 0.286781,
+      "adjusted_symmetry": 0.229489,
+      "holes": 1,
+      "aspect": 0.644444,
+      "site_uid": "raa:L1967:5982",
+      "panel": "L1967:5982 (Tossene 58:5)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_23a3f501877c_006",
+      "site": "Arendal Ekelid Tanum / Tanum 434:1",
+      "source": "shfa_130209",
+      "source_sha256": "23a3f501877c28d73b2f71b7e6db946cbbc89313c43c32d1c9c13da8aac91f5a",
+      "source_url": "https://shfa.dh.gu.se/image/130209",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.273882,
+      "symmetry": 0.220579,
+      "adjusted_symmetry": 0.120575,
+      "holes": 0,
+      "aspect": 0.427778,
+      "site_uid": "raa:L1967:2429",
+      "panel": "L1967:2429 (Tanum 434:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_23a3f501877c_007",
+      "site": "Arendal Ekelid Tanum / Tanum 434:1",
+      "source": "shfa_130209",
+      "source_sha256": "23a3f501877c28d73b2f71b7e6db946cbbc89313c43c32d1c9c13da8aac91f5a",
+      "source_url": "https://shfa.dh.gu.se/image/130209",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.282986,
+      "symmetry": 0.301086,
+      "adjusted_symmetry": 0.250812,
+      "holes": 0,
+      "aspect": 0.444444,
+      "site_uid": "raa:L1967:2429",
+      "panel": "L1967:2429 (Tanum 434:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2456be3759ec_008",
+      "site": "Vitlycke Tanum / Tanum 6:1",
+      "source": "shfa_130127",
+      "source_sha256": "2456be3759ec7833583190ce44d6ea25cec326303560f44fab37a660d7d92a68",
+      "source_url": "https://shfa.dh.gu.se/image/130127",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.218155,
+      "symmetry": 0.220649,
+      "adjusted_symmetry": 0.183378,
+      "holes": 1,
+      "aspect": 0.622222,
+      "site_uid": "raa:L1968:7661",
+      "panel": "L1968:7661 (Tanum 6:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_248d4f5eb92c_000",
+      "site": "Ånneröd Skee / Skee 625:1",
+      "source": "shfa_114535",
+      "source_sha256": "248d4f5eb92c14ee388d4565430cf45b4247478523d0d10623551e57a4e235cf",
+      "source_url": "https://shfa.dh.gu.se/image/114535",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.446645,
+      "symmetry": 0.541089,
+      "adjusted_symmetry": 0.461859,
+      "holes": 0,
+      "aspect": 0.561111,
+      "site_uid": "raa:L1968:5417",
+      "panel": "L1968:5417 (Skee 625:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_24f074fed087_004",
+      "site": "Säm Tossene / Tossene 381:1",
+      "source": "shfa_127550",
+      "source_sha256": "24f074fed0876af24b8aa743caaade6557b6dad17d18f6de39871a5e2427748c",
+      "source_url": "https://shfa.dh.gu.se/image/127550",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.157126,
+      "symmetry": 0.113393,
+      "adjusted_symmetry": 0.055244,
+      "holes": 0,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1967:7159",
+      "panel": "L1967:7159 (Tossene 381:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_25631309d50c_000",
+      "site": "Holländaröd Brastad / Brastad 139:1",
+      "source": "shfa_128676",
+      "source_sha256": "25631309d50cfd78ce7a5634fa98c6efd37c484aad1ecd028a339c75e283d94f",
+      "source_url": "https://shfa.dh.gu.se/image/128676",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.242353,
+      "symmetry": 0.221143,
+      "adjusted_symmetry": 0.15817,
+      "holes": 4,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1970:8946",
+      "panel": "L1970:8946 (Brastad 139:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_27fe754512a4_001",
+      "site": "Karlslund Kville / Kville 190:1",
+      "source": "shfa_122964",
+      "source_sha256": "27fe754512a49c4fb0025e7b24a9938afef249010a06863da904448d3ba14bd3",
+      "source_url": "https://shfa.dh.gu.se/image/122964",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.590898,
+      "symmetry": 0.584971,
+      "adjusted_symmetry": 0.359933,
+      "holes": 0,
+      "aspect": 0.261111,
+      "site_uid": "raa:L1969:5995",
+      "panel": "L1969:5995 (Kville 190:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_29c70b4750df_004",
+      "site": "Hallind Tanum / Tanum 465:1",
+      "source": "shfa_130256",
+      "source_sha256": "29c70b4750dfe9cfa85937a902dd43f471af8d19134d9832a15ce5a8ef874c8a",
+      "source_url": "https://shfa.dh.gu.se/image/130256",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.243111,
+      "symmetry": 0.36324,
+      "adjusted_symmetry": 0.382877,
+      "holes": 0,
+      "aspect": 0.277778,
+      "site_uid": "raa:L1967:2816",
+      "panel": "L1967:2816 (Tanum 465:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2ae9f8192cf4_002",
+      "site": "Södra Ödsmål 2 Kville / Kville 242:1",
+      "source": "shfa_114892",
+      "source_sha256": "2ae9f8192cf40e97086ff38ebd7f08de321dc42f1ba41bf756f91963ef1379b8",
+      "source_url": "https://shfa.dh.gu.se/image/114892",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.285536,
+      "symmetry": 0.222413,
+      "adjusted_symmetry": 0.109671,
+      "holes": 6,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1969:6249",
+      "panel": "L1969:6249 (Kville 242:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_2c6450b9a0b7_007",
+      "site": "Rished Askum / Askum 69:1",
+      "source": "shfa_122293",
+      "source_sha256": "2c6450b9a0b7da013f7389faaf9503edeaacac4de5b4a6d1cf8947be87b8df1f",
+      "source_url": "https://shfa.dh.gu.se/image/122293",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.235417,
+      "symmetry": 0.159195,
+      "adjusted_symmetry": 0.051332,
+      "holes": 0,
+      "aspect": 0.4,
+      "site_uid": "raa:L1970:4016",
+      "panel": "L1970:4016 (Askum 69:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2c6450b9a0b7_010",
+      "site": "Rished Askum / Askum 69:1",
+      "source": "shfa_122293",
+      "source_sha256": "2c6450b9a0b7da013f7389faaf9503edeaacac4de5b4a6d1cf8947be87b8df1f",
+      "source_url": "https://shfa.dh.gu.se/image/122293",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.280926,
+      "symmetry": 0.130402,
+      "adjusted_symmetry": -0.069822,
+      "holes": 0,
+      "aspect": 0.333333,
+      "site_uid": "raa:L1970:4016",
+      "panel": "L1970:4016 (Askum 69:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2c6450b9a0b7_013",
+      "site": "Rished Askum / Askum 69:1",
+      "source": "shfa_122293",
+      "source_sha256": "2c6450b9a0b7da013f7389faaf9503edeaacac4de5b4a6d1cf8947be87b8df1f",
+      "source_url": "https://shfa.dh.gu.se/image/122293",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.168718,
+      "symmetry": 0.08046,
+      "adjusted_symmetry": -0.023797,
+      "holes": 2,
+      "aspect": 0.361111,
+      "site_uid": "raa:L1970:4016",
+      "panel": "L1970:4016 (Askum 69:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2e44517831ec_007",
+      "site": "Bräcke Brastad / Brastad 612",
+      "source": "shfa_128750",
+      "source_sha256": "2e44517831ecbb785ccead6a0c55c1b702022a7abedf183c341820fc8c56a058",
+      "source_url": "https://shfa.dh.gu.se/image/128750",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.217518,
+      "symmetry": 0.131771,
+      "adjusted_symmetry": 0.019605,
+      "holes": 0,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1960:8030",
+      "panel": "L1960:8030 (Brastad 612)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2e44517831ec_009",
+      "site": "Bräcke Brastad / Brastad 612",
+      "source": "shfa_128750",
+      "source_sha256": "2e44517831ecbb785ccead6a0c55c1b702022a7abedf183c341820fc8c56a058",
+      "source_url": "https://shfa.dh.gu.se/image/128750",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.19937,
+      "symmetry": 0.185223,
+      "adjusted_symmetry": 0.141369,
+      "holes": 0,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1960:8030",
+      "panel": "L1960:8030 (Brastad 612)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_2f683da3bc54_006",
+      "site": "Tegneby Tanum Ryttarscenen / Tanum 72:4",
+      "source": "shfa_109498",
+      "source_sha256": "2f683da3bc54fd07e3516c12cb442f44a0612b1ebfb20591dd0444bf56169762",
+      "source_url": "https://shfa.dh.gu.se/image/109498",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.304847,
+      "symmetry": 0.42128,
+      "adjusted_symmetry": 0.414255,
+      "holes": 1,
+      "aspect": 0.566667,
+      "site_uid": "raa:L1968:7457",
+      "panel": "L1968:7457 (Tanum 72:4)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_2fe9f321b226_003",
+      "site": "Rixö Brastad / Brastad 492:3",
+      "source": "shfa_128730",
+      "source_sha256": "2fe9f321b226064b94a1a3baa350d44f2dff2b1fc9178e591b6af37c0eadc913",
+      "source_url": "https://shfa.dh.gu.se/image/128730",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.169473,
+      "symmetry": 0.067893,
+      "adjusted_symmetry": -0.050956,
+      "holes": 0,
+      "aspect": 0.55,
+      "site_uid": "raa:L1970:9088",
+      "panel": "L1970:9088 (Brastad 492:3)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3043940aa3ff_004",
+      "site": "Råghult Tossene / Tossene 850:1",
+      "source": "shfa_127638",
+      "source_sha256": "3043940aa3ff5b870e9b469706621e87ceef9f72311457c27a019432cdc031af",
+      "source_url": "https://shfa.dh.gu.se/image/127638",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.254274,
+      "symmetry": 0.059527,
+      "adjusted_symmetry": -0.190296,
+      "holes": 0,
+      "aspect": 0.505556,
+      "site_uid": "raa:L1967:8076",
+      "panel": "L1967:8076 (Tossene 850:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_30c3442de17c_009",
+      "site": "Vitlycke Tanum / Tanum 9:1",
+      "source": "shfa_133369",
+      "source_sha256": "30c3442de17c8b73492429d196e64724c95c7b5ffd4290144df82e1a8706dab6",
+      "source_url": "https://shfa.dh.gu.se/image/133369",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.355656,
+      "symmetry": 0.255255,
+      "adjusted_symmetry": 0.079217,
+      "holes": 2,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1968:7662",
+      "panel": "L1968:7662 (Tanum 9:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_34b90114ff6d_007",
+      "site": "Kalleby Hagarna Tanum / Tanum 410:1",
+      "source": "shfa_114328",
+      "source_sha256": "34b90114ff6daeb53b93224a94da259d771b51f4da2c1cf3babd096c8448d7e3",
+      "source_url": "https://shfa.dh.gu.se/image/114328",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.194587,
+      "symmetry": 0.104285,
+      "adjusted_symmetry": -0.007095,
+      "holes": 4,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:2677",
+      "panel": "L1967:2677 (Tanum 410:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_35b6b5f222c8_000",
+      "site": "Bottna / Bottna 47:1",
+      "source": "shfa_114986",
+      "source_sha256": "35b6b5f222c805b07ec45799216eb7ef8a669d0b510596629e8cdbfc89f07f5c",
+      "source_url": "https://shfa.dh.gu.se/image/114986",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.080705,
+      "symmetry": 0.075209,
+      "adjusted_symmetry": 0.064388,
+      "holes": 1,
+      "aspect": 0.516667,
+      "site_uid": "raa:L1970:8135",
+      "panel": "L1970:8135 (Bottna 47:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3650f2e8b2ef_005",
+      "site": "Mellby Bro / Bro 22:1",
+      "source": "shfa_127285",
+      "source_sha256": "3650f2e8b2ef9195cbca11c4c10ef628d080f194faae46e6081deec41e6fabea",
+      "source_url": "https://shfa.dh.gu.se/image/127285",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.146644,
+      "symmetry": 0.146606,
+      "adjusted_symmetry": 0.127823,
+      "holes": 0,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1970:9030",
+      "panel": "L1970:9030 (Bro 22:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_36b2940339e1_008",
+      "site": "Fjäll Bro / Bro 33:1",
+      "source": "shfa_110558",
+      "source_sha256": "36b2940339e18347c305263a64fa3a76a5622eea78f2582446fb1834fc091b6a",
+      "source_url": "https://shfa.dh.gu.se/image/110558",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.285326,
+      "symmetry": 0.247031,
+      "adjusted_symmetry": 0.155126,
+      "holes": 0,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1970:9196",
+      "panel": "L1970:9196 (Bro 33:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3a6421d0499f_000",
+      "site": "Underslös Tanum / Tanum 271:1",
+      "source": "shfa_130161",
+      "source_sha256": "3a6421d0499f67f852913eb5c17c36d4ffb38004cd5dc782173b84a77929d155",
+      "source_url": "https://shfa.dh.gu.se/image/130161",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.220635,
+      "symmetry": 0.219093,
+      "adjusted_symmetry": 0.178094,
+      "holes": 1,
+      "aspect": 0.505556,
+      "site_uid": "raa:L1967:2436",
+      "panel": "L1967:2436 (Tanum 271:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_3a6421d0499f_002",
+      "site": "Underslös Tanum / Tanum 271:1",
+      "source": "shfa_130161",
+      "source_sha256": "3a6421d0499f67f852913eb5c17c36d4ffb38004cd5dc782173b84a77929d155",
+      "source_url": "https://shfa.dh.gu.se/image/130161",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.284286,
+      "symmetry": 0.081195,
+      "adjusted_symmetry": -0.187352,
+      "holes": 0,
+      "aspect": 0.388889,
+      "site_uid": "raa:L1967:2436",
+      "panel": "L1967:2436 (Tanum 271:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_001",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.327485,
+      "symmetry": 0.427479,
+      "adjusted_symmetry": 0.403624,
+      "holes": 0,
+      "aspect": 0.527778,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_003",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.332068,
+      "symmetry": 0.747323,
+      "adjusted_symmetry": 0.783498,
+      "holes": 0,
+      "aspect": 0.561111,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_004",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.326046,
+      "symmetry": 0.430063,
+      "adjusted_symmetry": 0.408655,
+      "holes": 0,
+      "aspect": 0.427778,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_006",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.293267,
+      "symmetry": 0.370819,
+      "adjusted_symmetry": 0.350557,
+      "holes": 0,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_007",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.256006,
+      "symmetry": 0.354429,
+      "adjusted_symmetry": 0.359353,
+      "holes": 0,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3b44b4cc636d_015",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109851",
+      "source_sha256": "3b44b4cc636de7852c624242ce75e0c28e8cd5eb009964cde7f8e4d20daf64d8",
+      "source_url": "https://shfa.dh.gu.se/image/109851",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.24842,
+      "symmetry": 0.171353,
+      "adjusted_symmetry": 0.058747,
+      "holes": 1,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_3c5553964b08_000",
+      "site": "Ståleröd Askum / Askum 26:2",
+      "source": "shfa_122283",
+      "source_sha256": "3c5553964b08be8fcbeada9e9250d4cb8e0ec40bdc8b1b871cf4acd05d1c5768",
+      "source_url": "https://shfa.dh.gu.se/image/122283",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.123898,
+      "symmetry": 0.236488,
+      "adjusted_symmetry": 0.29519,
+      "holes": 6,
+      "aspect": 0.994444,
+      "site_uid": "raa:L1970:5041",
+      "panel": "L1970:5041 (Askum 26:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_3ebd56a25730_004",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_109757",
+      "source_sha256": "3ebd56a25730d72001645941166fadf304f674fbba510942dac751283d8a9fe5",
+      "source_url": "https://shfa.dh.gu.se/image/109757",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.50153,
+      "symmetry": 0.333262,
+      "adjusted_symmetry": -0.00323,
+      "holes": 0,
+      "aspect": 0.383333,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3f8646038ac9_009",
+      "site": "Överby Tossene / Tossene 32:1",
+      "source": "shfa_110870",
+      "source_sha256": "3f8646038ac918f2149b1c2e0a9ea6b375e465140a771d4ea7d62f6b85b76afd",
+      "source_url": "https://shfa.dh.gu.se/image/110870",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.300731,
+      "symmetry": 0.111291,
+      "adjusted_symmetry": -0.143635,
+      "holes": 0,
+      "aspect": 0.422222,
+      "site_uid": "raa:L1967:6165",
+      "panel": "L1967:6165 (Tossene 32:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_3fab8bb8a136_003",
+      "site": "Tossene / Tossene 58:2",
+      "source": "shfa_127420",
+      "source_sha256": "3fab8bb8a1365b2cd6be07b3be8e96eb7b9e4c09dec801d3e5bae52638fa550c",
+      "source_url": "https://shfa.dh.gu.se/image/127420",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.204885,
+      "symmetry": 0.150928,
+      "adjusted_symmetry": 0.072175,
+      "holes": 1,
+      "aspect": 0.644444,
+      "site_uid": "raa:L1967:5789",
+      "panel": "L1967:5789 (Tossene 58:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_3fab8bb8a136_005",
+      "site": "Tossene / Tossene 58:2",
+      "source": "shfa_127420",
+      "source_sha256": "3fab8bb8a1365b2cd6be07b3be8e96eb7b9e4c09dec801d3e5bae52638fa550c",
+      "source_url": "https://shfa.dh.gu.se/image/127420",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.199346,
+      "symmetry": 0.115786,
+      "adjusted_symmetry": 0.010235,
+      "holes": 1,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1967:5789",
+      "panel": "L1967:5789 (Tossene 58:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_4217bb56a862_004",
+      "site": "Hallind Tanum / Tanum 892:2",
+      "source": "shfa_130420",
+      "source_sha256": "4217bb56a862722d8b09075c16f704e13c29f4152d79a3ba4168ab46e9057ee4",
+      "source_url": "https://shfa.dh.gu.se/image/130420",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.357759,
+      "symmetry": 0.155989,
+      "adjusted_symmetry": -0.136832,
+      "holes": 0,
+      "aspect": 0.644444,
+      "site_uid": "raa:L1967:3429",
+      "panel": "L1967:3429 (Tanum 892:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_4848a04c3b67_002",
+      "site": "Tegneby Tanum / Tanum 843:1",
+      "source": "shfa_109736",
+      "source_sha256": "4848a04c3b67ff350c79705feb19ea0e2201c17a822d9ec9e0bbecd63923194b",
+      "source_url": "https://shfa.dh.gu.se/image/109736",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.175166,
+      "symmetry": 0.086598,
+      "adjusted_symmetry": -0.019123,
+      "holes": 0,
+      "aspect": 0.65,
+      "site_uid": "raa:L1967:2871",
+      "panel": "L1967:2871 (Tanum 843:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_48739eae5dae_012",
+      "site": "Valla Västergård Tossene / Tossene 38:1",
+      "source": "shfa_127381",
+      "source_sha256": "48739eae5daebe149251887e3a9ddb410e351f763cbabe10c5782b6e93d179bb",
+      "source_url": "https://shfa.dh.gu.se/image/127381",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.234735,
+      "symmetry": 0.215649,
+      "adjusted_symmetry": 0.156878,
+      "holes": 0,
+      "aspect": 0.594444,
+      "site_uid": "raa:L1967:5930",
+      "panel": "L1967:5930 (Tossene 38:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_4a619661c10a_004",
+      "site": "Kalleby Långemyr Tanum / Tanum 405:1",
+      "source": "shfa_110133",
+      "source_sha256": "4a619661c10a0887cb82046646185463935cfe78e1d50710a1bc46ae43055f80",
+      "source_url": "https://shfa.dh.gu.se/image/110133",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.426045,
+      "symmetry": 0.377765,
+      "adjusted_symmetry": 0.213132,
+      "holes": 4,
+      "aspect": 0.516667,
+      "site_uid": "raa:L1967:2705",
+      "panel": "L1967:2705 (Tanum 405:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_4c21cade6207_000",
+      "site": "Immestad Brastad / Brastad 484:2",
+      "source": "shfa_128724",
+      "source_sha256": "4c21cade6207393c951a018d3425d1a400d70b34918ff2e3b541aa0dd463290b",
+      "source_url": "https://shfa.dh.gu.se/image/128724",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.223466,
+      "symmetry": 0.08977,
+      "adjusted_symmetry": -0.075614,
+      "holes": 0,
+      "aspect": 0.372222,
+      "site_uid": "raa:L1970:8742",
+      "panel": "L1970:8742 (Brastad 484:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_4fa521d5936b_005",
+      "site": "Finntorp Tanum / Tanum 90:1",
+      "source": "shfa_114053",
+      "source_sha256": "4fa521d5936bac21def08f551afb9e7957204faff81986183127742a48ee7acb",
+      "source_url": "https://shfa.dh.gu.se/image/114053",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.457731,
+      "symmetry": 0.583947,
+      "adjusted_symmetry": 0.515612,
+      "holes": 0,
+      "aspect": 0.666667,
+      "site_uid": "raa:L1968:7890",
+      "panel": "L1968:7890 (Tanum 90:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_4fa521d5936b_006",
+      "site": "Finntorp Tanum / Tanum 90:1",
+      "source": "shfa_114053",
+      "source_sha256": "4fa521d5936bac21def08f551afb9e7957204faff81986183127742a48ee7acb",
+      "source_url": "https://shfa.dh.gu.se/image/114053",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.422789,
+      "symmetry": 0.305215,
+      "adjusted_symmetry": 0.077782,
+      "holes": 0,
+      "aspect": 0.544444,
+      "site_uid": "raa:L1968:7890",
+      "panel": "L1968:7890 (Tanum 90:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_535dbdd93c15_003",
+      "site": "Tegneby Tanum / Tanum 105:1",
+      "source": "shfa_109750",
+      "source_sha256": "535dbdd93c15c6293774a1fd0293b7719fac72807e8827c752cd142a7562e35e",
+      "source_url": "https://shfa.dh.gu.se/image/109750",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.485661,
+      "symmetry": 0.424757,
+      "adjusted_symmetry": 0.215016,
+      "holes": 1,
+      "aspect": 0.583333,
+      "site_uid": "raa:L1968:7667",
+      "panel": "L1968:7667 (Tanum 105:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_53610a2747ea_004",
+      "site": "Valla Östergård Tossene / Tossene 19:2",
+      "source": "shfa_110660",
+      "source_sha256": "53610a2747ea73c975e38a1b5435145542c4c650f87ab83b5fabc1d1560e4091",
+      "source_url": "https://shfa.dh.gu.se/image/110660",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.265984,
+      "symmetry": 0.105413,
+      "adjusted_symmetry": -0.102536,
+      "holes": 0,
+      "aspect": 0.677778,
+      "site_uid": "raa:L1967:6795",
+      "panel": "L1967:6795 (Tossene 19:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_5388b96d8752_005",
+      "site": "Överby Tossene / Tossene 35:1",
+      "source": "shfa_127380",
+      "source_sha256": "5388b96d8752d20fcf5767baac7f6e85e29de367b4de3180b6204db3d7c4e8fe",
+      "source_url": "https://shfa.dh.gu.se/image/127380",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.317615,
+      "symmetry": 0.161546,
+      "adjusted_symmetry": -0.057824,
+      "holes": 0,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1967:6155",
+      "panel": "L1967:6155 (Tossene 35:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_539ad7c92676_008",
+      "site": "Medby Hogdal / Hogdal 205:1",
+      "source": "shfa_112134",
+      "source_sha256": "539ad7c92676bcbd650570cceab24ce3e5ecac1220b308159e48fd93c3dc5c39",
+      "source_url": "https://shfa.dh.gu.se/image/112134",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.335273,
+      "symmetry": 0.387085,
+      "adjusted_symmetry": 0.335257,
+      "holes": 0,
+      "aspect": 0.35,
+      "site_uid": "raa:L1969:3571",
+      "panel": "L1969:3571 (Hogdal 205:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_539ad7c92676_009",
+      "site": "Medby Hogdal / Hogdal 205:1",
+      "source": "shfa_112134",
+      "source_sha256": "539ad7c92676bcbd650570cceab24ce3e5ecac1220b308159e48fd93c3dc5c39",
+      "source_url": "https://shfa.dh.gu.se/image/112134",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.234142,
+      "symmetry": 0.170554,
+      "adjusted_symmetry": 0.074773,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1969:3571",
+      "panel": "L1969:3571 (Hogdal 205:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_587754377f20_000",
+      "site": "Säm Tossene / Tossene 429:1",
+      "source": "shfa_127605",
+      "source_sha256": "587754377f207085a0b82f85864d6f7d140738f74f561426c6ac6b7337c4a611",
+      "source_url": "https://shfa.dh.gu.se/image/127605",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.235744,
+      "symmetry": 0.211746,
+      "adjusted_symmetry": 0.14883,
+      "holes": 0,
+      "aspect": 0.588889,
+      "site_uid": "raa:L1967:7121",
+      "panel": "L1967:7121 (Tossene 429:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_5ae4bbd26241_009",
+      "site": "Ryk Kasen Tanum / Tanum 326:1",
+      "source": "shfa_114207",
+      "source_sha256": "5ae4bbd262419e3c9b63a5989f58e97eb1802b44cee555da788d123a0da0f0c3",
+      "source_url": "https://shfa.dh.gu.se/image/114207",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.171767,
+      "symmetry": 0.252324,
+      "adjusted_symmetry": 0.279151,
+      "holes": 4,
+      "aspect": 0.677778,
+      "site_uid": "raa:L1967:2724",
+      "panel": "L1967:2724 (Tanum 326:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_5d5f641100df_005",
+      "site": "Skjuleröd Hogdal / Hogdal 214:1",
+      "source": "shfa_121984",
+      "source_sha256": "5d5f641100df01fab17a3b4cda0004dd3e23e81e34c5b085ae63da9b20c46535",
+      "source_url": "https://shfa.dh.gu.se/image/121984",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.329891,
+      "symmetry": 0.222148,
+      "adjusted_symmetry": 0.050209,
+      "holes": 0,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1969:2990",
+      "panel": "L1969:2990 (Hogdal 214:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_5f2579b18df6_004",
+      "site": "Rån Askum / Askum 433:1",
+      "source": "shfa_122304",
+      "source_sha256": "5f2579b18df62aba057337a7f9ff0690e0d01c5cea5bf8f8f77c32e4be275b4b",
+      "source_url": "https://shfa.dh.gu.se/image/122304",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.151341,
+      "symmetry": 0.108772,
+      "adjusted_symmetry": 0.052862,
+      "holes": 0,
+      "aspect": 0.322222,
+      "site_uid": "raa:L1970:4555",
+      "panel": "L1970:4555 (Askum 433:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_62264f06cbaf_004",
+      "site": "Assleröd Askum / Askum 697:1",
+      "source": "shfa_112754",
+      "source_sha256": "62264f06cbafce76268aade11ff0bb98633c2ab79a549d53cbbf5aef219ebc00",
+      "source_url": "https://shfa.dh.gu.se/image/112754",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.241123,
+      "symmetry": 0.094928,
+      "adjusted_symmetry": -0.089245,
+      "holes": 0,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1970:4603",
+      "panel": "L1970:4603 (Askum 697:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_629075e2b1a8_000",
+      "site": "Flyhov Husaby / Husaby 70:1",
+      "source": "shfa_133277",
+      "source_sha256": "629075e2b1a868abff611ceac98969dd3bfd6061ec9e9e9e4d289610247e3a3e",
+      "source_url": "https://shfa.dh.gu.se/image/133277",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.403247,
+      "symmetry": 0.36035,
+      "adjusted_symmetry": 0.212054,
+      "holes": 4,
+      "aspect": 0.427778,
+      "site_uid": "raa:L1962:5485",
+      "panel": "L1962:5485 (Husaby 70:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_629075e2b1a8_008",
+      "site": "Flyhov Husaby / Husaby 70:1",
+      "source": "shfa_133277",
+      "source_sha256": "629075e2b1a868abff611ceac98969dd3bfd6061ec9e9e9e4d289610247e3a3e",
+      "source_url": "https://shfa.dh.gu.se/image/133277",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.363843,
+      "symmetry": 0.177555,
+      "adjusted_symmetry": -0.097896,
+      "holes": 0,
+      "aspect": 0.666667,
+      "site_uid": "raa:L1962:5485",
+      "panel": "L1962:5485 (Husaby 70:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_63f15ebdc66b_001",
+      "site": "Utby Nedergården Tanum / Tanum 473:1",
+      "source": "shfa_130261",
+      "source_sha256": "63f15ebdc66bdfa63a87f225ebe37d3a7e89d1c8eee71d3dacc5409d0728275f",
+      "source_url": "https://shfa.dh.gu.se/image/130261",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.281513,
+      "symmetry": 0.267083,
+      "adjusted_symmetry": 0.194936,
+      "holes": 0,
+      "aspect": 0.644444,
+      "site_uid": "raa:L1967:3058",
+      "panel": "L1967:3058 (Tanum 473:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_63f15ebdc66b_007",
+      "site": "Utby Nedergården Tanum / Tanum 473:1",
+      "source": "shfa_130261",
+      "source_sha256": "63f15ebdc66bdfa63a87f225ebe37d3a7e89d1c8eee71d3dacc5409d0728275f",
+      "source_url": "https://shfa.dh.gu.se/image/130261",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.268999,
+      "symmetry": 0.058427,
+      "adjusted_symmetry": -0.216957,
+      "holes": 0,
+      "aspect": 0.45,
+      "site_uid": "raa:L1967:3058",
+      "panel": "L1967:3058 (Tanum 473:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_67329436c8ba_000",
+      "site": "Bro 5 Häller / Bro 3:5",
+      "source": "shfa_109838",
+      "source_sha256": "67329436c8ba2f2f04ab9148fb265f81db0f8e8ccf41d5d300f5d61d493a7841",
+      "source_url": "https://shfa.dh.gu.se/image/109838",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.207277,
+      "symmetry": 0.121982,
+      "adjusted_symmetry": 0.012821,
+      "holes": 0,
+      "aspect": 0.394444,
+      "site_uid": "raa:L1970:8368",
+      "panel": "L1970:8368 (Bro 3:5)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_67329436c8ba_004",
+      "site": "Bro 5 Häller / Bro 3:5",
+      "source": "shfa_109838",
+      "source_sha256": "67329436c8ba2f2f04ab9148fb265f81db0f8e8ccf41d5d300f5d61d493a7841",
+      "source_url": "https://shfa.dh.gu.se/image/109838",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.22109,
+      "symmetry": 0.138453,
+      "adjusted_symmetry": 0.028425,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1970:8368",
+      "panel": "L1970:8368 (Bro 3:5)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_6763191d87a3_016",
+      "site": "Tova Tanum / Tanum 816:1",
+      "source": "shfa_130370",
+      "source_sha256": "6763191d87a3a76b284a6c24bd4ca7e17daaea3ef17fd7d20f7e150a7ec0dd3b",
+      "source_url": "https://shfa.dh.gu.se/image/130370",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.320442,
+      "symmetry": 0.11527,
+      "adjusted_symmetry": -0.167357,
+      "holes": 0,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:3048",
+      "panel": "L1967:3048 (Tanum 816:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_6a9e000b42ea_001",
+      "site": "Klättene Lyse / Lyse 69:1",
+      "source": "shfa_109788",
+      "source_sha256": "6a9e000b42ea5ea2452c928897a1ea9381e0c7d68c299bae472a94e037af0b9f",
+      "source_url": "https://shfa.dh.gu.se/image/109788",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.12716,
+      "symmetry": 0.060489,
+      "adjusted_symmetry": -0.014989,
+      "holes": 1,
+      "aspect": 0.4,
+      "site_uid": "raa:L1969:9157",
+      "panel": "L1969:9157 (Lyse 69:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_6ba80334665f_005",
+      "site": "Mörk Gåshult Hogdal / Hogdal 244:2",
+      "source": "shfa_113369",
+      "source_sha256": "6ba80334665fee29c111bab69b7820f71e065af3002d78e42730c4a494cc6259",
+      "source_url": "https://shfa.dh.gu.se/image/113369",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.225625,
+      "symmetry": 0.074405,
+      "adjusted_symmetry": -0.112505,
+      "holes": 2,
+      "aspect": 0.444444,
+      "site_uid": "raa:L1969:3642",
+      "panel": "L1969:3642 (Hogdal 244:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_6d38a99c33eb_010",
+      "site": "Åby Tossene / Tossene 73:1",
+      "source": "shfa_110335",
+      "source_sha256": "6d38a99c33eba0a264acc5bad3056fbe8c7f627f5dea5e93e475093ae2e05d1e",
+      "source_url": "https://shfa.dh.gu.se/image/110335",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.180529,
+      "symmetry": 0.059177,
+      "adjusted_symmetry": -0.08394,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1967:6121",
+      "panel": "L1967:6121 (Tossene 73:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_6dece25794b7_002",
+      "site": "Tanums Prästgård Krokholmen / Tanum 165:1",
+      "source": "shfa_114071",
+      "source_sha256": "6dece25794b77dcaa50076b6f0fa4cc758b72ffd3aa46e3eaadd1ec754ba45ab",
+      "source_url": "https://shfa.dh.gu.se/image/114071",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.524297,
+      "symmetry": 0.493707,
+      "adjusted_symmetry": 0.287474,
+      "holes": 0,
+      "aspect": 0.461111,
+      "site_uid": "raa:L1968:7761",
+      "panel": "L1968:7761 (Tanum 165:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7108c5b5d677_002",
+      "site": "Gidderöd Askum / Askum 37:1",
+      "source": "shfa_122392",
+      "source_sha256": "7108c5b5d6775f749a88b3070465086c44ed5901afe730d03d3cc05139339b0e",
+      "source_url": "https://shfa.dh.gu.se/image/122392",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.267157,
+      "symmetry": 0.118586,
+      "adjusted_symmetry": -0.075225,
+      "holes": 0,
+      "aspect": 0.566667,
+      "site_uid": "raa:L1970:5012",
+      "panel": "L1970:5012 (Askum 37:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_000",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.331754,
+      "symmetry": 0.410142,
+      "adjusted_symmetry": 0.374037,
+      "holes": 0,
+      "aspect": 0.527778,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_001",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.326069,
+      "symmetry": 0.689112,
+      "adjusted_symmetry": 0.726895,
+      "holes": 0,
+      "aspect": 0.564246,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_002",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.330014,
+      "symmetry": 0.427591,
+      "adjusted_symmetry": 0.401536,
+      "holes": 0,
+      "aspect": 0.427778,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_004",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.304065,
+      "symmetry": 0.255736,
+      "adjusted_symmetry": 0.148352,
+      "holes": 0,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_005",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.286481,
+      "symmetry": 0.372062,
+      "adjusted_symmetry": 0.358587,
+      "holes": 0,
+      "aspect": 0.666667,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_006",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.254293,
+      "symmetry": 0.359708,
+      "adjusted_symmetry": 0.368514,
+      "holes": 0,
+      "aspect": 0.611111,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_008",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.410041,
+      "symmetry": 0.586629,
+      "adjusted_symmetry": 0.558386,
+      "holes": 0,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_74429a62cbce_011",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.255148,
+      "symmetry": 0.164186,
+      "adjusted_symmetry": 0.036133,
+      "holes": 1,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_74429a62cbce_017",
+      "site": "Störreberg Bro / Bro 9:1",
+      "source": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.343981,
+      "symmetry": 0.267107,
+      "adjusted_symmetry": 0.11832,
+      "holes": 1,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1970:8750",
+      "panel": "L1970:8750 (Bro 9:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_7497919c998f_007",
+      "site": "Aspeberget Tanum / Tanum 14:1",
+      "source": "shfa_110107",
+      "source_sha256": "7497919c998fd20479337d24ca65bcadc114ae9587fb0d843dfc747e83c29406",
+      "source_url": "https://shfa.dh.gu.se/image/110107",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.102131,
+      "symmetry": 0.012448,
+      "adjusted_symmetry": -0.086361,
+      "holes": 0,
+      "aspect": 0.405556,
+      "site_uid": "raa:L1968:7670",
+      "panel": "L1968:7670 (Tanum 14:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_76e39ca6b6ab_007",
+      "site": "Bärby Svarteborg / Svarteborg 4:1",
+      "source": "shfa_130020",
+      "source_sha256": "76e39ca6b6ab3deff1fad22dbfb8587a5a29ced14e4e926a3c2c580ba887adc9",
+      "source_url": "https://shfa.dh.gu.se/image/130020",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.379716,
+      "symmetry": 0.376258,
+      "adjusted_symmetry": 0.269342,
+      "holes": 1,
+      "aspect": 0.477778,
+      "site_uid": "raa:L1968:9863",
+      "panel": "L1968:9863 (Svarteborg 4:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_772a0e80ceaf_002",
+      "site": "Störreberg Bro / Bro 16:1",
+      "source": "shfa_109866",
+      "source_sha256": "772a0e80ceaf0c4826bb85451e42dd77e1478942b9daf149f6fa2115e8de6dcb",
+      "source_url": "https://shfa.dh.gu.se/image/109866",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.289565,
+      "symmetry": 0.203373,
+      "adjusted_symmetry": 0.068183,
+      "holes": 0,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1970:9199",
+      "panel": "L1970:9199 (Bro 16:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_772a0e80ceaf_005",
+      "site": "Störreberg Bro / Bro 16:1",
+      "source": "shfa_109866",
+      "source_sha256": "772a0e80ceaf0c4826bb85451e42dd77e1478942b9daf149f6fa2115e8de6dcb",
+      "source_url": "https://shfa.dh.gu.se/image/109866",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.328587,
+      "symmetry": 0.583777,
+      "adjusted_symmetry": 0.608581,
+      "holes": 4,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1970:9199",
+      "panel": "L1970:9199 (Bro 16:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_79307613fc62_013",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_133638",
+      "source_sha256": "79307613fc62dca033045841166ee674eb80efd46ec67f32b170b01bbea0361c",
+      "source_url": "https://shfa.dh.gu.se/image/133638",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.45221,
+      "symmetry": 0.389794,
+      "adjusted_symmetry": 0.198486,
+      "holes": 1,
+      "aspect": 0.488889,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_79307613fc62_016",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_133638",
+      "source_sha256": "79307613fc62dca033045841166ee674eb80efd46ec67f32b170b01bbea0361c",
+      "source_url": "https://shfa.dh.gu.se/image/133638",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.401208,
+      "symmetry": 0.072997,
+      "adjusted_symmetry": -0.4428,
+      "holes": 1,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_79307613fc62_017",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_133638",
+      "source_sha256": "79307613fc62dca033045841166ee674eb80efd46ec67f32b170b01bbea0361c",
+      "source_url": "https://shfa.dh.gu.se/image/133638",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.386676,
+      "symmetry": 0.164581,
+      "adjusted_symmetry": -0.16962,
+      "holes": 2,
+      "aspect": 0.627778,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_79820fc9cc33_000",
+      "site": "Assleröd Askum / Askum 15:4",
+      "source": "shfa_122267",
+      "source_sha256": "79820fc9cc337bcbe70fe49381632ec17c9f7c351d433cca4352a18d087724f9",
+      "source_url": "https://shfa.dh.gu.se/image/122267",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.327519,
+      "symmetry": 0.212339,
+      "adjusted_symmetry": 0.033869,
+      "holes": 1,
+      "aspect": 0.477778,
+      "site_uid": "raa:L1970:5039",
+      "panel": "L1970:5039 (Askum 15:4)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_7a891e648607_006",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_109806",
+      "source_sha256": "7a891e6486073a9bb718d5703be458a35ebc27349955d15b317408eb33413a62",
+      "source_url": "https://shfa.dh.gu.se/image/109806",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.284134,
+      "symmetry": 0.265211,
+      "adjusted_symmetry": 0.188724,
+      "holes": 0,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7a891e648607_007",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_109806",
+      "source_sha256": "7a891e6486073a9bb718d5703be458a35ebc27349955d15b317408eb33413a62",
+      "source_url": "https://shfa.dh.gu.se/image/109806",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.291567,
+      "symmetry": 0.242706,
+      "adjusted_symmetry": 0.139804,
+      "holes": 0,
+      "aspect": 0.622222,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7a891e648607_013",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_109806",
+      "source_sha256": "7a891e6486073a9bb718d5703be458a35ebc27349955d15b317408eb33413a62",
+      "source_url": "https://shfa.dh.gu.se/image/109806",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.297372,
+      "symmetry": 0.136011,
+      "adjusted_symmetry": -0.08243,
+      "holes": 0,
+      "aspect": 0.516667,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7a891e648607_014",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_109806",
+      "source_sha256": "7a891e6486073a9bb718d5703be458a35ebc27349955d15b317408eb33413a62",
+      "source_url": "https://shfa.dh.gu.se/image/109806",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.269038,
+      "symmetry": 0.271127,
+      "adjusted_symmetry": 0.215545,
+      "holes": 1,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_7a891e648607_017",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_109806",
+      "source_sha256": "7a891e6486073a9bb718d5703be458a35ebc27349955d15b317408eb33413a62",
+      "source_url": "https://shfa.dh.gu.se/image/109806",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.248682,
+      "symmetry": 0.049473,
+      "adjusted_symmetry": -0.205504,
+      "holes": 0,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7b67621c180b_001",
+      "site": "Rom Svarteborg / Svarteborg 720",
+      "source": "shfa_130113",
+      "source_sha256": "7b67621c180bd01d44091310cbea08759049e24834a8280fb36d188fe313931e",
+      "source_url": "https://shfa.dh.gu.se/image/130113",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.203638,
+      "symmetry": 0.091868,
+      "adjusted_symmetry": -0.044404,
+      "holes": 1,
+      "aspect": 0.627778,
+      "site_uid": "raa:L1959:1998",
+      "panel": "L1959:1998 (Svarteborg 720)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_7c54a1cd3db7_004",
+      "site": "Tegneby Tanum / Tanum 51:1",
+      "source": "shfa_109494",
+      "source_sha256": "7c54a1cd3db783414ae374944784ef12df3b6636a87cde7b7e4cbb330ed956b3",
+      "source_url": "https://shfa.dh.gu.se/image/109494",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.362671,
+      "symmetry": 0.280895,
+      "adjusted_symmetry": 0.119124,
+      "holes": 2,
+      "aspect": 0.316667,
+      "site_uid": "raa:L1968:7768",
+      "panel": "L1968:7768 (Tanum 51:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_7d1682daab22_002",
+      "site": "Klev Tossene / Tossene 2:1",
+      "source": "shfa_110590",
+      "source_sha256": "7d1682daab22d8e00fbb451685f036dd7af224eca839e84729382baae0f32446",
+      "source_url": "https://shfa.dh.gu.se/image/110590",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.25902,
+      "symmetry": 0.115709,
+      "adjusted_symmetry": -0.069639,
+      "holes": 0,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1967:6404",
+      "panel": "L1967:6404 (Tossene 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7d1682daab22_005",
+      "site": "Klev Tossene / Tossene 2:1",
+      "source": "shfa_110590",
+      "source_sha256": "7d1682daab22d8e00fbb451685f036dd7af224eca839e84729382baae0f32446",
+      "source_url": "https://shfa.dh.gu.se/image/110590",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.188371,
+      "symmetry": 0.090785,
+      "adjusted_symmetry": -0.026998,
+      "holes": 0,
+      "aspect": 0.655556,
+      "site_uid": "raa:L1967:6404",
+      "panel": "L1967:6404 (Tossene 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7d1682daab22_011",
+      "site": "Klev Tossene / Tossene 2:1",
+      "source": "shfa_110590",
+      "source_sha256": "7d1682daab22d8e00fbb451685f036dd7af224eca839e84729382baae0f32446",
+      "source_url": "https://shfa.dh.gu.se/image/110590",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.47443,
+      "symmetry": 0.275321,
+      "adjusted_symmetry": -0.081175,
+      "holes": 0,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:6404",
+      "panel": "L1967:6404 (Tossene 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7db60b6a906d_010",
+      "site": "Åby Tossene / Tossene 73:1",
+      "source": "shfa_110336",
+      "source_sha256": "7db60b6a906d26436b3ed147e41727d00b69060bbb75a64e1d01dee64451a432",
+      "source_url": "https://shfa.dh.gu.se/image/110336",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.175173,
+      "symmetry": 0.153367,
+      "adjusted_symmetry": 0.110051,
+      "holes": 0,
+      "aspect": 0.659218,
+      "site_uid": "raa:L1967:6121",
+      "panel": "L1967:6121 (Tossene 73:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7efbefcf536e_006",
+      "site": "Övre Störreberg Bro / Bro 7:1",
+      "source": "shfa_109847",
+      "source_sha256": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+      "source_url": "https://shfa.dh.gu.se/image/109847",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.371908,
+      "symmetry": 0.191604,
+      "adjusted_symmetry": -0.080113,
+      "holes": 0,
+      "aspect": 0.294444,
+      "site_uid": "raa:L1970:8578",
+      "panel": "L1970:8578 (Bro 7:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7efbefcf536e_011",
+      "site": "Övre Störreberg Bro / Bro 7:1",
+      "source": "shfa_109847",
+      "source_sha256": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+      "source_url": "https://shfa.dh.gu.se/image/109847",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.3207,
+      "symmetry": 0.497779,
+      "adjusted_symmetry": 0.506388,
+      "holes": 0,
+      "aspect": 0.405556,
+      "site_uid": "raa:L1970:8578",
+      "panel": "L1970:8578 (Bro 7:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7efbefcf536e_015",
+      "site": "Övre Störreberg Bro / Bro 7:1",
+      "source": "shfa_109847",
+      "source_sha256": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+      "source_url": "https://shfa.dh.gu.se/image/109847",
+      "status": "catalogued_tracing",
+      "motif_class": "unclassified_motif",
+      "fill": 0.184081,
+      "symmetry": 0.064018,
+      "adjusted_symmetry": -0.078131,
+      "holes": 0,
+      "aspect": 0.866667,
+      "site_uid": "raa:L1970:8578",
+      "panel": "L1970:8578 (Bro 7:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_7efbefcf536e_019",
+      "site": "Övre Störreberg Bro / Bro 7:1",
+      "source": "shfa_109847",
+      "source_sha256": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+      "source_url": "https://shfa.dh.gu.se/image/109847",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.399854,
+      "symmetry": 0.199561,
+      "adjusted_symmetry": -0.111856,
+      "holes": 0,
+      "aspect": 0.211111,
+      "site_uid": "raa:L1970:8578",
+      "panel": "L1970:8578 (Bro 7:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_80d98792bf08_021",
+      "site": "Håltane Kville / Kville 100:1",
+      "source": "shfa_116708",
+      "source_sha256": "80d98792bf08d8a8027433a93e1ea82ffa07e68e7235de3f9a41e44f55096c8b",
+      "source_url": "https://shfa.dh.gu.se/image/116708",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.277493,
+      "symmetry": 0.103266,
+      "adjusted_symmetry": -0.124971,
+      "holes": 1,
+      "aspect": 0.65,
+      "site_uid": "raa:L1969:6376",
+      "panel": "L1969:6376 (Kville 100:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_81310283e2c4_005",
+      "site": "Torp Skredsvik / Skredsvik 101:2",
+      "source": "shfa_129154",
+      "source_sha256": "81310283e2c4953bbe67874d6c9fc231f428487c42f1a16fe3700485a182a550",
+      "source_url": "https://shfa.dh.gu.se/image/129154",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.12,
+      "symmetry": 0.069748,
+      "adjusted_symmetry": 0.01182,
+      "holes": 0,
+      "aspect": 0.666667,
+      "site_uid": "raa:L1968:3001",
+      "panel": "L1968:3001 (Skredsvik 101:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_84637420a623_003",
+      "site": "Aspeberget Tanum baksidan / Tanum 18:1",
+      "source": "shfa_110113",
+      "source_sha256": "84637420a62387deb9dee70cdd32654a53f611fa6848293dad930856230d17a9",
+      "source_url": "https://shfa.dh.gu.se/image/110113",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.311684,
+      "symmetry": 0.255074,
+      "adjusted_symmetry": 0.137705,
+      "holes": 6,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1967:2415",
+      "panel": "L1967:2415 (Tanum 18:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_84637420a623_004",
+      "site": "Aspeberget Tanum baksidan / Tanum 18:1",
+      "source": "shfa_110113",
+      "source_sha256": "84637420a62387deb9dee70cdd32654a53f611fa6848293dad930856230d17a9",
+      "source_url": "https://shfa.dh.gu.se/image/110113",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.444284,
+      "symmetry": 0.558658,
+      "adjusted_symmetry": 0.490468,
+      "holes": 4,
+      "aspect": 0.577778,
+      "site_uid": "raa:L1967:2415",
+      "panel": "L1967:2415 (Tanum 18:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_8643e842aaa4_003",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114159",
+      "source_sha256": "8643e842aaa47268233aa4eb82cced9b75d7be9a15593f6bd783e53b72e6b452",
+      "source_url": "https://shfa.dh.gu.se/image/114159",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.393742,
+      "symmetry": 0.32346,
+      "adjusted_symmetry": 0.15681,
+      "holes": 3,
+      "aspect": 0.483333,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_8643e842aaa4_004",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114159",
+      "source_sha256": "8643e842aaa47268233aa4eb82cced9b75d7be9a15593f6bd783e53b72e6b452",
+      "source_url": "https://shfa.dh.gu.se/image/114159",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.216667,
+      "symmetry": 0.345671,
+      "adjusted_symmetry": 0.379259,
+      "holes": 1,
+      "aspect": 0.611111,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_864fce8d754e_012",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114155",
+      "source_sha256": "864fce8d754ebf37adc2b6cf1a4cce59c2cde8abbb9ff76c4755d23a51232ca2",
+      "source_url": "https://shfa.dh.gu.se/image/114155",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.240021,
+      "symmetry": 0.301171,
+      "adjusted_symmetry": 0.293301,
+      "holes": 2,
+      "aspect": 0.6,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_864fce8d754e_014",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114155",
+      "source_sha256": "864fce8d754ebf37adc2b6cf1a4cce59c2cde8abbb9ff76c4755d23a51232ca2",
+      "source_url": "https://shfa.dh.gu.se/image/114155",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.395658,
+      "symmetry": 0.325206,
+      "adjusted_symmetry": 0.157432,
+      "holes": 3,
+      "aspect": 0.483333,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_864fce8d754e_016",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114155",
+      "source_sha256": "864fce8d754ebf37adc2b6cf1a4cce59c2cde8abbb9ff76c4755d23a51232ca2",
+      "source_url": "https://shfa.dh.gu.se/image/114155",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.293553,
+      "symmetry": 0.109988,
+      "adjusted_symmetry": -0.135006,
+      "holes": 0,
+      "aspect": 0.588889,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_87c1338f056b_004",
+      "site": "Gånehed Tanum / Tanum 518:1",
+      "source": "shfa_130367",
+      "source_sha256": "87c1338f056bf27eda32e6537cdc5c3dfb0847e97b9351389dbcfe1f53894e2b",
+      "source_url": "https://shfa.dh.gu.se/image/130367",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.363985,
+      "symmetry": 0.512137,
+      "adjusted_symmetry": 0.49273,
+      "holes": 0,
+      "aspect": 0.322222,
+      "site_uid": "raa:L1967:3569",
+      "panel": "L1967:3569 (Tanum 518:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_87c9f0eb84d2_000",
+      "site": "Anneslätt Askum / Askum 50:3",
+      "source": "shfa_122416",
+      "source_sha256": "87c9f0eb84d213cac05ebdc1dd0f4ac1aa427e267b5d28c333f4ee03546a769b",
+      "source_url": "https://shfa.dh.gu.se/image/122416",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.202181,
+      "symmetry": 0.293405,
+      "adjusted_symmetry": 0.315251,
+      "holes": 6,
+      "aspect": 0.75,
+      "site_uid": "raa:L1970:5082",
+      "panel": "L1970:5082 (Askum 50:3)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_8931f65f87f3_003",
+      "site": "Halvordseröd Tanum / Tanum 208:1",
+      "source": "shfa_130153",
+      "source_sha256": "8931f65f87f3cda1de6eba817262dbad775b5a7cad88a07d5409691e21fb55ad",
+      "source_url": "https://shfa.dh.gu.se/image/130153",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.21997,
+      "symmetry": 0.253565,
+      "adjusted_symmetry": 0.236633,
+      "holes": 0,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1967:2668",
+      "panel": "L1967:2668 (Tanum 208:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_8d510152854c_004",
+      "site": "Lerbäck Tossene / Tossene 81:2",
+      "source": "shfa_127456",
+      "source_sha256": "8d510152854c914a016cca606aac710c039f04eb71e3e071f7ad04ceea1d94de",
+      "source_url": "https://shfa.dh.gu.se/image/127456",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.44,
+      "symmetry": 0.473383,
+      "adjusted_symmetry": 0.361749,
+      "holes": 0,
+      "aspect": 0.361111,
+      "site_uid": "raa:L1967:6124",
+      "panel": "L1967:6124 (Tossene 81:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_8f1744b7c55c_008",
+      "site": "Holländaröd Brastad / Brastad 129:1",
+      "source": "shfa_128669",
+      "source_sha256": "8f1744b7c55c0159a4cb93c0ee53d4db0b519326d2232b85c8624663bf79619a",
+      "source_url": "https://shfa.dh.gu.se/image/128669",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.177584,
+      "symmetry": 0.091306,
+      "adjusted_symmetry": -0.012464,
+      "holes": 0,
+      "aspect": 0.477778,
+      "site_uid": "raa:L1970:8921",
+      "panel": "L1970:8921 (Brastad 129:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_8f1744b7c55c_010",
+      "site": "Holländaröd Brastad / Brastad 129:1",
+      "source": "shfa_128669",
+      "source_sha256": "8f1744b7c55c0159a4cb93c0ee53d4db0b519326d2232b85c8624663bf79619a",
+      "source_url": "https://shfa.dh.gu.se/image/128669",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.219715,
+      "symmetry": 0.202817,
+      "adjusted_symmetry": 0.150614,
+      "holes": 0,
+      "aspect": 0.424581,
+      "site_uid": "raa:L1970:8921",
+      "panel": "L1970:8921 (Brastad 129:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_8f61f36de637_005",
+      "site": "Bärby Svarteborg / Svarteborg 3:2",
+      "source": "shfa_130019",
+      "source_sha256": "8f61f36de6371cbe26cc454590d4e26dd01f2195d563c90a4632a04b23125cba",
+      "source_url": "https://shfa.dh.gu.se/image/130019",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.281404,
+      "symmetry": 0.107165,
+      "adjusted_symmetry": -0.122211,
+      "holes": 0,
+      "aspect": 0.4,
+      "site_uid": "raa:L1959:3757",
+      "panel": "L1959:3757 (Svarteborg 3:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_94de8e1645f9_006",
+      "site": "Tegneby Svinemyr Tanum / Tanum 6:1",
+      "source": "shfa_136737",
+      "source_sha256": "94de8e1645f9b2b2a9cda088e595c44b58b8656f459b37847761530a9946aeb2",
+      "source_url": "https://shfa.dh.gu.se/image/136737",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.113468,
+      "symmetry": 0.161401,
+      "adjusted_symmetry": 0.185526,
+      "holes": 1,
+      "aspect": 0.55,
+      "site_uid": "raa:L1968:7661",
+      "panel": "L1968:7661 (Tanum 6:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_957dbd074b11_005",
+      "site": "Hede Kville / Kville 124:1",
+      "source": "shfa_109945",
+      "source_sha256": "957dbd074b1128cb45a9da6864fc7aac07dda771edfb8430318bba04a6513d57",
+      "source_url": "https://shfa.dh.gu.se/image/109945",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.357029,
+      "symmetry": 0.188526,
+      "adjusted_symmetry": -0.061878,
+      "holes": 7,
+      "aspect": 0.544444,
+      "site_uid": "raa:L1969:6225",
+      "panel": "L1969:6225 (Kville 124:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_994c68398b4e_007",
+      "site": "Lyckan Tossene / Tossene 82:1",
+      "source": "shfa_127460",
+      "source_sha256": "994c68398b4e99075d0e3d9536baa0b792160ab1fdd31e87bc928321df4adc7b",
+      "source_url": "https://shfa.dh.gu.se/image/127460",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.425135,
+      "symmetry": 0.397394,
+      "adjusted_symmetry": 0.249849,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1967:6377",
+      "panel": "L1967:6377 (Tossene 82:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9b85df68eea6_010",
+      "site": "Sparöd Tossene / Tossene 96:1",
+      "source": "shfa_127484",
+      "source_sha256": "9b85df68eea668313a597ee006bb8b55ac4d95e6ea564e771d41537edebadb66",
+      "source_url": "https://shfa.dh.gu.se/image/127484",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.420796,
+      "symmetry": 0.340909,
+      "adjusted_symmetry": 0.151378,
+      "holes": 1,
+      "aspect": 0.411111,
+      "site_uid": "raa:L1967:5978",
+      "panel": "L1967:5978 (Tossene 96:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_9c1d100add04_000",
+      "site": "Torp Tossene / Tossene 446:2",
+      "source": "shfa_127612",
+      "source_sha256": "9c1d100add04dc1e8b408560959388d0b41bc4646c94feabb6ec8a26353ca26f",
+      "source_url": "https://shfa.dh.gu.se/image/127612",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.170145,
+      "symmetry": 0.104669,
+      "adjusted_symmetry": 0.023326,
+      "holes": 1,
+      "aspect": 0.594444,
+      "site_uid": "raa:L1967:7088",
+      "panel": "L1967:7088 (Tossene 446:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_9c1d100add04_004",
+      "site": "Torp Tossene / Tossene 446:2",
+      "source": "shfa_127612",
+      "source_sha256": "9c1d100add04dc1e8b408560959388d0b41bc4646c94feabb6ec8a26353ca26f",
+      "source_url": "https://shfa.dh.gu.se/image/127612",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.245688,
+      "symmetry": 0.228441,
+      "adjusted_symmetry": 0.167347,
+      "holes": 0,
+      "aspect": 0.372222,
+      "site_uid": "raa:L1967:7088",
+      "panel": "L1967:7088 (Tossene 446:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9c53570cf54d_001",
+      "site": "Rished Askum / Askum 72:1",
+      "source": "shfa_122456",
+      "source_sha256": "9c53570cf54da3dabdca6ecea8e4ca0412f5e37283e06ddcb3a88f9881743753",
+      "source_url": "https://shfa.dh.gu.se/image/122456",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.254467,
+      "symmetry": 0.515606,
+      "adjusted_symmetry": 0.571308,
+      "holes": 1,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1970:4248",
+      "panel": "L1970:4248 (Askum 72:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_9c9d33c0c4b2_004",
+      "site": "Vitlycke Tanum / Tanum 835:1",
+      "source": "shfa_130382",
+      "source_sha256": "9c9d33c0c4b27d27f2e56786810bda98b3dbe9f81b62ada55ded457a651ab970",
+      "source_url": "https://shfa.dh.gu.se/image/130382",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.14902,
+      "symmetry": 0.08365,
+      "adjusted_symmetry": 0.006306,
+      "holes": 0,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1967:3530",
+      "panel": "L1967:3530 (Tanum 835:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9d26de8c35a7_007",
+      "site": "Anneslätt Askum / Askum 52:1",
+      "source": "shfa_122420",
+      "source_sha256": "9d26de8c35a74220f1b93038a9a077fc3fb1f551965d2d863a260561a577b929",
+      "source_url": "https://shfa.dh.gu.se/image/122420",
+      "status": "catalogued_tracing",
+      "motif_class": "unclassified_motif",
+      "fill": 0.143823,
+      "symmetry": 0.080349,
+      "adjusted_symmetry": 0.005751,
+      "holes": 1,
+      "aspect": 1.343284,
+      "site_uid": "raa:L1970:5264",
+      "panel": "L1970:5264 (Askum 52:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9d4e98329842_003",
+      "site": "Söby Lur / Lur 426:1",
+      "source": "shfa_129973",
+      "source_sha256": "9d4e98329842aaf3190865c5be896442432e7c30f7e8f4727616a0ff7e5a8a45",
+      "source_url": "https://shfa.dh.gu.se/image/129973",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.237295,
+      "symmetry": 0.154153,
+      "adjusted_symmetry": 0.039114,
+      "holes": 0,
+      "aspect": 0.677778,
+      "site_uid": "raa:L1968:142",
+      "panel": "L1968:142 (Lur 426:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9d62e94a97f0_007",
+      "site": "Arendal Tanum / Tanum 2365",
+      "source": "shfa_130494",
+      "source_sha256": "9d62e94a97f07ad0df6f2d997e0c99a4a8fd8ca45931eb0123da9445c46b23b2",
+      "source_url": "https://shfa.dh.gu.se/image/130494",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.279815,
+      "symmetry": 0.09851,
+      "adjusted_symmetry": -0.139497,
+      "holes": 0,
+      "aspect": 0.333333,
+      "site_uid": "raa:L1959:2876",
+      "panel": "L1959:2876 (Tanum 2365)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9d62e94a97f0_010",
+      "site": "Arendal Tanum / Tanum 2365",
+      "source": "shfa_130494",
+      "source_sha256": "9d62e94a97f07ad0df6f2d997e0c99a4a8fd8ca45931eb0123da9445c46b23b2",
+      "source_url": "https://shfa.dh.gu.se/image/130494",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.167417,
+      "symmetry": 0.236828,
+      "adjusted_symmetry": 0.258884,
+      "holes": 0,
+      "aspect": 0.411111,
+      "site_uid": "raa:L1959:2876",
+      "panel": "L1959:2876 (Tanum 2365)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9dda640ff6d1_011",
+      "site": "Valla Tossene / Tossene 48:1",
+      "source": "shfa_113258",
+      "source_sha256": "9dda640ff6d11f460fcd6d058896ca9091d382b2b3951f4ddf9850210674ed73",
+      "source_url": "https://shfa.dh.gu.se/image/113258",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.158577,
+      "symmetry": 0.024559,
+      "adjusted_symmetry": -0.131487,
+      "holes": 2,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1967:6406",
+      "panel": "L1967:6406 (Tossene 48:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_9e1107f8367c_008",
+      "site": "Håkebytorp Tanum / Tanum 456:1",
+      "source": "shfa_130241",
+      "source_sha256": "9e1107f8367cfc0a99cb5318de1bd691a81c97ed6c53d38f062d3df3bac7d6fa",
+      "source_url": "https://shfa.dh.gu.se/image/130241",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.252222,
+      "symmetry": 0.33414,
+      "adjusted_symmetry": 0.332565,
+      "holes": 0,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1967:2801",
+      "panel": "L1967:2801 (Tanum 456:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9e1107f8367c_009",
+      "site": "Håkebytorp Tanum / Tanum 456:1",
+      "source": "shfa_130241",
+      "source_sha256": "9e1107f8367cfc0a99cb5318de1bd691a81c97ed6c53d38f062d3df3bac7d6fa",
+      "source_url": "https://shfa.dh.gu.se/image/130241",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.315079,
+      "symmetry": 0.282714,
+      "adjusted_symmetry": 0.183564,
+      "holes": 0,
+      "aspect": 0.388889,
+      "site_uid": "raa:L1967:2801",
+      "panel": "L1967:2801 (Tanum 456:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_9e1107f8367c_012",
+      "site": "Håkebytorp Tanum / Tanum 456:1",
+      "source": "shfa_130241",
+      "source_sha256": "9e1107f8367cfc0a99cb5318de1bd691a81c97ed6c53d38f062d3df3bac7d6fa",
+      "source_url": "https://shfa.dh.gu.se/image/130241",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.162899,
+      "symmetry": 0.068103,
+      "adjusted_symmetry": -0.042262,
+      "holes": 0,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1967:2801",
+      "panel": "L1967:2801 (Tanum 456:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_a01961ee6a4a_000",
+      "site": "Backa Brastad / Brastad 2:1",
+      "source": "shfa_110698",
+      "source_sha256": "a01961ee6a4a46241d2461776b28a472588f316c1a5eb0e8800e02fad8be0b05",
+      "source_url": "https://shfa.dh.gu.se/image/110698",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.213841,
+      "symmetry": 0.17284,
+      "adjusted_symmetry": 0.1029,
+      "holes": 0,
+      "aspect": 0.644444,
+      "site_uid": "raa:L1970:7884",
+      "panel": "L1970:7884 (Brastad 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_a19189985168_001",
+      "site": "Hallind Tanum / Tanum 854:1",
+      "source": "shfa_130385",
+      "source_sha256": "a19189985168360b9e49389ccbdf439d42659f141001883379bd9bb6c2f8bdc6",
+      "source_url": "https://shfa.dh.gu.se/image/130385",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.363889,
+      "symmetry": 0.247924,
+      "adjusted_symmetry": 0.052584,
+      "holes": 0,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:3295",
+      "panel": "L1967:3295 (Tanum 854:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_a46007819f9a_000",
+      "site": "Askum / Askum 6:5",
+      "source": "shfa_122358",
+      "source_sha256": "a46007819f9af75228a82d4d3a31e583fa51b013bb33acbefdd429c09740deb1",
+      "source_url": "https://shfa.dh.gu.se/image/122358",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.522629,
+      "symmetry": 0.546202,
+      "adjusted_symmetry": 0.385191,
+      "holes": 3,
+      "aspect": 0.227778,
+      "site_uid": "raa:L1970:5132",
+      "panel": "L1970:5132 (Askum 6:5)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_a4a2bfb01a53_005",
+      "site": "Bärby Svarteborg / Svarteborg 10:1",
+      "source": "shfa_130035",
+      "source_sha256": "a4a2bfb01a5372daeaccbb03d945ff6717ed6eecbccea5e97738680adcd75c5b",
+      "source_url": "https://shfa.dh.gu.se/image/130035",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.167943,
+      "symmetry": 0.128098,
+      "adjusted_symmetry": 0.071103,
+      "holes": 0,
+      "aspect": 0.452514,
+      "site_uid": "raa:L1968:9094",
+      "panel": "L1968:9094 (Svarteborg 10:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_a524dc07164a_008",
+      "site": "Fjäll 1 Bro / Bro 33:1",
+      "source": "shfa_110559",
+      "source_sha256": "a524dc07164ad32e0473143ae45996b9e44dee1fe1d976a9f2d0d6c9c969148a",
+      "source_url": "https://shfa.dh.gu.se/image/110559",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.314191,
+      "symmetry": 0.139779,
+      "adjusted_symmetry": -0.100492,
+      "holes": 0,
+      "aspect": 0.561111,
+      "site_uid": "raa:L1970:9196",
+      "panel": "L1970:9196 (Bro 33:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_a5611532362e_000",
+      "site": "Holländaröd Brastad / Brastad 617",
+      "source": "shfa_128758",
+      "source_sha256": "a5611532362e9b730dab3fa36ee8d0023a9cb19a999327481e3cf905133ff7d3",
+      "source_url": "https://shfa.dh.gu.se/image/128758",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.440307,
+      "symmetry": 0.385789,
+      "adjusted_symmetry": 0.208098,
+      "holes": 0,
+      "aspect": 0.522222,
+      "site_uid": "raa:L1960:8072",
+      "panel": "L1960:8072 (Brastad 617)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ab5af7d9af6e_001",
+      "site": "Backa Brastad / Brastad 16:1",
+      "source": "shfa_128590",
+      "source_sha256": "ab5af7d9af6e01bd44e56b849dd38e7d2afef74c06116177ffae41c8c85e1a28",
+      "source_url": "https://shfa.dh.gu.se/image/128590",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.237931,
+      "symmetry": 0.170226,
+      "adjusted_symmetry": 0.069544,
+      "holes": 0,
+      "aspect": 0.483333,
+      "site_uid": "raa:L1970:8117",
+      "panel": "L1970:8117 (Brastad 16:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ab5af7d9af6e_005",
+      "site": "Backa Brastad / Brastad 16:1",
+      "source": "shfa_128590",
+      "source_sha256": "ab5af7d9af6e01bd44e56b849dd38e7d2afef74c06116177ffae41c8c85e1a28",
+      "source_url": "https://shfa.dh.gu.se/image/128590",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.230159,
+      "symmetry": 0.214236,
+      "adjusted_symmetry": 0.159403,
+      "holes": 0,
+      "aspect": 0.233333,
+      "site_uid": "raa:L1970:8117",
+      "panel": "L1970:8117 (Brastad 16:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ac3d8204877b_015",
+      "site": "Mörk Hogdal / Hogdal 211:1",
+      "source": "shfa_112165",
+      "source_sha256": "ac3d8204877bd0f48740719b9623e7f3799d1a619002fb78d37c9c67e8cd9a34",
+      "source_url": "https://shfa.dh.gu.se/image/112165",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.352003,
+      "symmetry": 0.508583,
+      "adjusted_symmetry": 0.497301,
+      "holes": 2,
+      "aspect": 0.477778,
+      "site_uid": "raa:L1969:3521",
+      "panel": "L1969:3521 (Hogdal 211:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_aee063824a73_003",
+      "site": "Störreberg Bro / Bro 4:1",
+      "source": "shfa_109845",
+      "source_sha256": "aee063824a73ebf27670b809f2636ad568176b6cc763bc7255343d7cf607b987",
+      "source_url": "https://shfa.dh.gu.se/image/109845",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.230466,
+      "symmetry": 0.222627,
+      "adjusted_symmetry": 0.173758,
+      "holes": 0,
+      "aspect": 0.516667,
+      "site_uid": "raa:L1970:9089",
+      "panel": "L1970:9089 (Bro 4:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_aee063824a73_004",
+      "site": "Störreberg Bro / Bro 4:1",
+      "source": "shfa_109845",
+      "source_sha256": "aee063824a73ebf27670b809f2636ad568176b6cc763bc7255343d7cf607b987",
+      "source_url": "https://shfa.dh.gu.se/image/109845",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.27766,
+      "symmetry": 0.153166,
+      "adjusted_symmetry": -0.016633,
+      "holes": 1,
+      "aspect": 0.522222,
+      "site_uid": "raa:L1970:9089",
+      "panel": "L1970:9089 (Bro 4:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_af4439efcdbd_001",
+      "site": "Överby Tossene / Tossene 31:1",
+      "source": "shfa_110869",
+      "source_sha256": "af4439efcdbd952db4e25cac0b46230dc3f6d8c958df071e8487337a13cd3054",
+      "source_url": "https://shfa.dh.gu.se/image/110869",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.289427,
+      "symmetry": 0.214895,
+      "adjusted_symmetry": 0.090547,
+      "holes": 0,
+      "aspect": 0.516667,
+      "site_uid": "raa:L1967:6733",
+      "panel": "L1967:6733 (Tossene 31:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_afc5dc841f6b_002",
+      "site": "Överby Tossene / Tossene 30:1",
+      "source": "shfa_110868",
+      "source_sha256": "afc5dc841f6b8912220ffe7b85a2cb0c88423adfa5fbe209a54eedad3611a9ff",
+      "source_url": "https://shfa.dh.gu.se/image/110868",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.222593,
+      "symmetry": 0.116656,
+      "adjusted_symmetry": -0.017565,
+      "holes": 1,
+      "aspect": 0.583333,
+      "site_uid": "raa:L1967:5976",
+      "panel": "L1967:5976 (Tossene 30:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_afc5dc841f6b_003",
+      "site": "Överby Tossene / Tossene 30:1",
+      "source": "shfa_110868",
+      "source_sha256": "afc5dc841f6b8912220ffe7b85a2cb0c88423adfa5fbe209a54eedad3611a9ff",
+      "source_url": "https://shfa.dh.gu.se/image/110868",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.232222,
+      "symmetry": 0.106698,
+      "adjusted_symmetry": -0.051316,
+      "holes": 0,
+      "aspect": 0.555556,
+      "site_uid": "raa:L1967:5976",
+      "panel": "L1967:5976 (Tossene 30:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b079fbdaa08d_007",
+      "site": "Kalleby Hagarna Tanum / Tanum 248:1",
+      "source": "shfa_114144",
+      "source_sha256": "b079fbdaa08d6ad9db793b25a0d87577c9209f3b2094eb104604a17c5f3e77db",
+      "source_url": "https://shfa.dh.gu.se/image/114144",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.066061,
+      "symmetry": 0.066015,
+      "adjusted_symmetry": 0.06188,
+      "holes": 0,
+      "aspect": 0.305556,
+      "site_uid": "raa:L1967:2611",
+      "panel": "L1967:2611 (Tanum 248:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b239bfd33595_009",
+      "site": "Skibevall 2 Bottna / Bottna 80:1",
+      "source": "shfa_115047",
+      "source_sha256": "b239bfd335957ab7d9161d69b7920cc4e9aea966be8fcd7b130c5261e202bc16",
+      "source_url": "https://shfa.dh.gu.se/image/115047",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.076465,
+      "symmetry": 0.050659,
+      "adjusted_symmetry": 0.021622,
+      "holes": 1,
+      "aspect": 0.611111,
+      "site_uid": "raa:L1970:7559",
+      "panel": "L1970:7559 (Bottna 80:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b3e7e7502fc5_000",
+      "site": "Hogsäm Tossene / Tossene 103:3",
+      "source": "shfa_127496",
+      "source_sha256": "b3e7e7502fc5c7328f84a684dbb24c312c040ac49197623a8d34aa44e963ce1f",
+      "source_url": "https://shfa.dh.gu.se/image/127496",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.23152,
+      "symmetry": 0.298671,
+      "adjusted_symmetry": 0.297268,
+      "holes": 1,
+      "aspect": 0.527778,
+      "site_uid": "raa:L1967:5980",
+      "panel": "L1967:5980 (Tossene 103:3)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_b51e1a94b9c5_005",
+      "site": "Torp Tossene / Tossene 183:1",
+      "source": "shfa_127534",
+      "source_sha256": "b51e1a94b9c529452e3bab1ccb000a6fb9df0d47aaef077ea67e9a56277c7660",
+      "source_url": "https://shfa.dh.gu.se/image/127534",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.299331,
+      "symmetry": 0.146667,
+      "adjusted_symmetry": -0.062107,
+      "holes": 1,
+      "aspect": 0.461111,
+      "site_uid": "raa:L1967:6821",
+      "panel": "L1967:6821 (Tossene 183:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_b51e1a94b9c5_010",
+      "site": "Torp Tossene / Tossene 183:1",
+      "source": "shfa_127534",
+      "source_sha256": "b51e1a94b9c529452e3bab1ccb000a6fb9df0d47aaef077ea67e9a56277c7660",
+      "source_url": "https://shfa.dh.gu.se/image/127534",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.477939,
+      "symmetry": 0.225181,
+      "adjusted_symmetry": -0.211376,
+      "holes": 0,
+      "aspect": 0.383333,
+      "site_uid": "raa:L1967:6821",
+      "panel": "L1967:6821 (Tossene 183:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b686e6ae8f23_001",
+      "site": "Underslös Tanum / Tanum 301:1",
+      "source": "shfa_130169",
+      "source_sha256": "b686e6ae8f230169975062c5a836dd8dfdecffee219341c4d40d80d52b18196e",
+      "source_url": "https://shfa.dh.gu.se/image/130169",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.247874,
+      "symmetry": 0.162569,
+      "adjusted_symmetry": 0.042278,
+      "holes": 0,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1967:2694",
+      "panel": "L1967:2694 (Tanum 301:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b6a8b964c77a_006",
+      "site": "Tegneby Skatteklåvan Tanum / Tanum 65:1",
+      "source": "shfa_110450",
+      "source_sha256": "b6a8b964c77aba9668c1fdb913358a3dc042b793559269aea4c68f895a302934",
+      "source_url": "https://shfa.dh.gu.se/image/110450",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.299252,
+      "symmetry": 0.373376,
+      "adjusted_symmetry": 0.348888,
+      "holes": 2,
+      "aspect": 0.577778,
+      "site_uid": "raa:L1968:7500",
+      "panel": "L1968:7500 (Tanum 65:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_b893741f5c28_003",
+      "site": "Bräcke Brastad / Brastad 141:1",
+      "source": "shfa_128677",
+      "source_sha256": "b893741f5c2825694e9d171d0bf9761c742c368767aec29ce89420f7e0d90623",
+      "source_url": "https://shfa.dh.gu.se/image/128677",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.165156,
+      "symmetry": 0.159029,
+      "adjusted_symmetry": 0.130876,
+      "holes": 1,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1970:8822",
+      "panel": "L1970:8822 (Brastad 141:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_b8a109eb58d4_004",
+      "site": "Lommeland Prästeröd / Lommeland 51:1",
+      "source": "shfa_137035",
+      "source_sha256": "b8a109eb58d47dcd546b8a5c9c4a5708b09e395fba5cd2bc931f0fc5e0785559",
+      "source_url": "https://shfa.dh.gu.se/image/137035",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.297123,
+      "symmetry": 0.222948,
+      "adjusted_symmetry": 0.096012,
+      "holes": 0,
+      "aspect": 0.622222,
+      "site_uid": "raa:L1969:4092",
+      "panel": "L1969:4092 (Lommeland 51:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_bbf2e67726d4_000",
+      "site": "Litsleby Tanum / Tanum 58:1",
+      "source": "shfa_109758",
+      "source_sha256": "bbf2e67726d4ec9f6dc66274c193e9182fc96c1fa86430e87cb7631e11718043",
+      "source_url": "https://shfa.dh.gu.se/image/109758",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.266944,
+      "symmetry": 0.203184,
+      "adjusted_symmetry": 0.096581,
+      "holes": 1,
+      "aspect": 0.777778,
+      "site_uid": "raa:L1968:7504",
+      "panel": "L1968:7504 (Tanum 58:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_c0dd4e77d054_001",
+      "site": "Assleröd Askum / Askum 20:1",
+      "source": "shfa_122278",
+      "source_sha256": "c0dd4e77d0543edb5eaaa7be7c423242943b1021425483faf8ed34bff5a6986a",
+      "source_url": "https://shfa.dh.gu.se/image/122278",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.551265,
+      "symmetry": 0.698734,
+      "adjusted_symmetry": 0.604784,
+      "holes": 7,
+      "aspect": 0.189944,
+      "site_uid": "raa:L1970:4118",
+      "panel": "L1970:4118 (Askum 20:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_c0dd4e77d054_003",
+      "site": "Assleröd Askum / Askum 20:1",
+      "source": "shfa_122278",
+      "source_sha256": "c0dd4e77d0543edb5eaaa7be7c423242943b1021425483faf8ed34bff5a6986a",
+      "source_url": "https://shfa.dh.gu.se/image/122278",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.255775,
+      "symmetry": 0.413737,
+      "adjusted_symmetry": 0.44279,
+      "holes": 6,
+      "aspect": 0.422222,
+      "site_uid": "raa:L1970:4118",
+      "panel": "L1970:4118 (Askum 20:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_c169211e3a2a_007",
+      "site": "Arendal Ekelid Tanum / Tanum 435:2",
+      "source": "shfa_130211",
+      "source_sha256": "c169211e3a2ad8d060fc6804645fa630b6b7c625b98ca753f5ddb2910f8c2b05",
+      "source_url": "https://shfa.dh.gu.se/image/130211",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.237546,
+      "symmetry": 0.094669,
+      "adjusted_symmetry": -0.084703,
+      "holes": 0,
+      "aspect": 0.505556,
+      "site_uid": "raa:L1967:2478",
+      "panel": "L1967:2478 (Tanum 435:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c169211e3a2a_015",
+      "site": "Arendal Ekelid Tanum / Tanum 435:2",
+      "source": "shfa_130211",
+      "source_sha256": "c169211e3a2ad8d060fc6804645fa630b6b7c625b98ca753f5ddb2910f8c2b05",
+      "source_url": "https://shfa.dh.gu.se/image/130211",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.357082,
+      "symmetry": 0.253536,
+      "adjusted_symmetry": 0.073776,
+      "holes": 0,
+      "aspect": 0.505556,
+      "site_uid": "raa:L1967:2478",
+      "panel": "L1967:2478 (Tanum 435:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c169211e3a2a_018",
+      "site": "Arendal Ekelid Tanum / Tanum 435:2",
+      "source": "shfa_130211",
+      "source_sha256": "c169211e3a2ad8d060fc6804645fa630b6b7c625b98ca753f5ddb2910f8c2b05",
+      "source_url": "https://shfa.dh.gu.se/image/130211",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.171495,
+      "symmetry": 0.150399,
+      "adjusted_symmetry": 0.108603,
+      "holes": 0,
+      "aspect": 0.466667,
+      "site_uid": "raa:L1967:2478",
+      "panel": "L1967:2478 (Tanum 435:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c169211e3a2a_020",
+      "site": "Arendal Ekelid Tanum / Tanum 435:2",
+      "source": "shfa_130211",
+      "source_sha256": "c169211e3a2ad8d060fc6804645fa630b6b7c625b98ca753f5ddb2910f8c2b05",
+      "source_url": "https://shfa.dh.gu.se/image/130211",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.252564,
+      "symmetry": 0.254777,
+      "adjusted_symmetry": 0.205405,
+      "holes": 1,
+      "aspect": 0.577778,
+      "site_uid": "raa:L1967:2478",
+      "panel": "L1967:2478 (Tanum 435:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_c4c829c9668e_001",
+      "site": "Rished Askum / Askum 68:2",
+      "source": "shfa_122448",
+      "source_sha256": "c4c829c9668e8c9df11df55d46a35dab7ff7696ff171ddccebd3a4372cb227ba",
+      "source_url": "https://shfa.dh.gu.se/image/122448",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.112421,
+      "symmetry": 0.217367,
+      "adjusted_symmetry": 0.275681,
+      "holes": 0,
+      "aspect": 0.588889,
+      "site_uid": "raa:L1970:4594",
+      "panel": "L1970:4594 (Askum 68:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c50a8099c3de_008",
+      "site": "Bärby Svarteborg / Svarteborg 11:1",
+      "source": "shfa_130038",
+      "source_sha256": "c50a8099c3de7044d197ae17215e4dd606dfd8619dab271f2c9c8a05f569b789",
+      "source_url": "https://shfa.dh.gu.se/image/130038",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.235948,
+      "symmetry": 0.162953,
+      "adjusted_symmetry": 0.05797,
+      "holes": 0,
+      "aspect": 0.566667,
+      "site_uid": "raa:L1968:9352",
+      "panel": "L1968:9352 (Svarteborg 11:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c762f1240c4e_005",
+      "site": "Säm Tossene / Tossene 94:1",
+      "source": "shfa_127481",
+      "source_sha256": "c762f1240c4e2f7833e7f7385ab3452a25636928730070eec102260aff511b7d",
+      "source_url": "https://shfa.dh.gu.se/image/127481",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.387749,
+      "symmetry": 0.292498,
+      "adjusted_symmetry": 0.105936,
+      "holes": 1,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:6274",
+      "panel": "L1967:6274 (Tossene 94:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_c762f1240c4e_010",
+      "site": "Säm Tossene / Tossene 94:1",
+      "source": "shfa_127481",
+      "source_sha256": "c762f1240c4e2f7833e7f7385ab3452a25636928730070eec102260aff511b7d",
+      "source_url": "https://shfa.dh.gu.se/image/127481",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.30144,
+      "symmetry": 0.325192,
+      "adjusted_symmetry": 0.27105,
+      "holes": 0,
+      "aspect": 0.45,
+      "site_uid": "raa:L1967:6274",
+      "panel": "L1967:6274 (Tossene 94:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c7bb599cdfd4_003",
+      "site": "Rished Askum / Askum 68:1",
+      "source": "shfa_122447",
+      "source_sha256": "c7bb599cdfd4de29990355b5c9b1fac0d147567b640f52a5fd4ee11264e51dc0",
+      "source_url": "https://shfa.dh.gu.se/image/122447",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.415904,
+      "symmetry": 0.517488,
+      "adjusted_symmetry": 0.455624,
+      "holes": 2,
+      "aspect": 0.283333,
+      "site_uid": "raa:L1970:4748",
+      "panel": "L1970:4748 (Askum 68:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_c9b116d24a3f_000",
+      "site": "Arendal Tanum / Tanum 453:2",
+      "source": "shfa_130237",
+      "source_sha256": "c9b116d24a3fe3f56e8ea27156f4b279d0c29bd3c32402f7508fddc48859496c",
+      "source_url": "https://shfa.dh.gu.se/image/130237",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.290381,
+      "symmetry": 0.153871,
+      "adjusted_symmetry": -0.033365,
+      "holes": 0,
+      "aspect": 0.372222,
+      "site_uid": "raa:L1967:2659",
+      "panel": "L1967:2659 (Tanum 453:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ca719453f0a4_000",
+      "site": "Askum / Askum 755:1",
+      "source": "shfa_112756",
+      "source_sha256": "ca719453f0a4298effc021b190284301052a82fc3399f1761c60a1a302020f22",
+      "source_url": "https://shfa.dh.gu.se/image/112756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.287722,
+      "symmetry": 0.255515,
+      "adjusted_symmetry": 0.167499,
+      "holes": 0,
+      "aspect": 0.555556,
+      "site_uid": "raa:L1970:6519",
+      "panel": "L1970:6519 (Askum 755:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ca719453f0a4_005",
+      "site": "Askum / Askum 755:1",
+      "source": "shfa_112756",
+      "source_sha256": "ca719453f0a4298effc021b190284301052a82fc3399f1761c60a1a302020f22",
+      "source_url": "https://shfa.dh.gu.se/image/112756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.153811,
+      "symmetry": 0.157367,
+      "adjusted_symmetry": 0.139602,
+      "holes": 1,
+      "aspect": 0.672222,
+      "site_uid": "raa:L1970:6519",
+      "panel": "L1970:6519 (Askum 755:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_ca719453f0a4_008",
+      "site": "Askum / Askum 755:1",
+      "source": "shfa_112756",
+      "source_sha256": "ca719453f0a4298effc021b190284301052a82fc3399f1761c60a1a302020f22",
+      "source_url": "https://shfa.dh.gu.se/image/112756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.29474,
+      "symmetry": 0.254276,
+      "adjusted_symmetry": 0.156984,
+      "holes": 0,
+      "aspect": 0.522222,
+      "site_uid": "raa:L1970:6519",
+      "panel": "L1970:6519 (Askum 755:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ca719453f0a4_009",
+      "site": "Askum / Askum 755:1",
+      "source": "shfa_112756",
+      "source_sha256": "ca719453f0a4298effc021b190284301052a82fc3399f1761c60a1a302020f22",
+      "source_url": "https://shfa.dh.gu.se/image/112756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.283808,
+      "symmetry": 0.198569,
+      "adjusted_symmetry": 0.066374,
+      "holes": 0,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1970:6519",
+      "panel": "L1970:6519 (Askum 755:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_cc95e1f5fe32_000",
+      "site": "Klättene Lyse / Lyse 663",
+      "source": "shfa_109824",
+      "source_sha256": "cc95e1f5fe3232d545ccbdabb5a4ead7205fe42d85ebc1c80c600108ea64c553",
+      "source_url": "https://shfa.dh.gu.se/image/109824",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.190692,
+      "symmetry": 0.143483,
+      "adjusted_symmetry": 0.074467,
+      "holes": 1,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1960:7010",
+      "panel": "L1960:7010 (Lyse 663)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ce36cbe388d1_000",
+      "site": "Utby Tanum / Tanum 889:1",
+      "source": "shfa_130414",
+      "source_sha256": "ce36cbe388d15f8aa3be8644bfbaf2b2bd172991719fcadf200bfb00e7bdc8a3",
+      "source_url": "https://shfa.dh.gu.se/image/130414",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.279067,
+      "symmetry": 0.223043,
+      "adjusted_symmetry": 0.118829,
+      "holes": 0,
+      "aspect": 0.311111,
+      "site_uid": "raa:L1967:2775",
+      "panel": "L1967:2775 (Tanum 889:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ce7b47eebb24_000",
+      "site": "Hallind Tanum / Tanum 464:3",
+      "source": "shfa_130252",
+      "source_sha256": "ce7b47eebb24ee19fa43c82f52639e1f9230b8ec93e75d94e03a629da9d9a7b2",
+      "source_url": "https://shfa.dh.gu.se/image/130252",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.190353,
+      "symmetry": 0.045878,
+      "adjusted_symmetry": -0.126748,
+      "holes": 0,
+      "aspect": 1.077844,
+      "site_uid": "raa:L1967:3456",
+      "panel": "L1967:3456 (Tanum 464:3)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d3247c2b0c9a_010",
+      "site": "Underslös Tanum / Tanum 274:1",
+      "source": "shfa_114348",
+      "source_sha256": "d3247c2b0c9a43b3a7c2a5779db6bc691ac253011f33a07b0770381129e35d8b",
+      "source_url": "https://shfa.dh.gu.se/image/114348",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.489097,
+      "symmetry": 0.342932,
+      "adjusted_symmetry": 0.042328,
+      "holes": 12,
+      "aspect": 0.594444,
+      "site_uid": "raa:L1967:2363",
+      "panel": "L1967:2363 (Tanum 274:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_d39e22ab4acb_000",
+      "site": "Gissleröd Tanum / Tanum 1871",
+      "source": "shfa_130448",
+      "source_sha256": "d39e22ab4acb923432edff2cc6dd651e64019abab47545dde531430317410dcc",
+      "source_url": "https://shfa.dh.gu.se/image/130448",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.343907,
+      "symmetry": 0.459871,
+      "adjusted_symmetry": 0.43608,
+      "holes": 3,
+      "aspect": 0.344444,
+      "site_uid": "raa:L1960:2718",
+      "panel": "L1960:2718 (Tanum 1871)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_004",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_122129",
+      "source_sha256": "d3c5fbe58dc93297b283d0cc6cb0eca92bd75b8202d16c417b939c57b9a147b0",
+      "source_url": "https://shfa.dh.gu.se/image/122129",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.406303,
+      "symmetry": 0.384924,
+      "adjusted_symmetry": 0.251936,
+      "holes": 0,
+      "aspect": 0.577778,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_005",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_122129",
+      "source_sha256": "d3c5fbe58dc93297b283d0cc6cb0eca92bd75b8202d16c417b939c57b9a147b0",
+      "source_url": "https://shfa.dh.gu.se/image/122129",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.315291,
+      "symmetry": 0.338092,
+      "adjusted_symmetry": 0.277554,
+      "holes": 0,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_007",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_122129",
+      "source_sha256": "d3c5fbe58dc93297b283d0cc6cb0eca92bd75b8202d16c417b939c57b9a147b0",
+      "source_url": "https://shfa.dh.gu.se/image/122129",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.362321,
+      "symmetry": 0.241542,
+      "adjusted_symmetry": 0.041994,
+      "holes": 0,
+      "aspect": 0.561111,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_008",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_122129",
+      "source_sha256": "d3c5fbe58dc93297b283d0cc6cb0eca92bd75b8202d16c417b939c57b9a147b0",
+      "source_url": "https://shfa.dh.gu.se/image/122129",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.271937,
+      "symmetry": 0.178528,
+      "adjusted_symmetry": 0.04262,
+      "holes": 0,
+      "aspect": 0.553073,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_011",
+      "site": "Lyse / Lyse 610:1",
+      "source": "shfa_122129",
+      "source_sha256": "d3c5fbe58dc93297b283d0cc6cb0eca92bd75b8202d16c417b939c57b9a147b0",
+      "source_url": "https://shfa.dh.gu.se/image/122129",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.348527,
+      "symmetry": 0.258033,
+      "adjusted_symmetry": 0.094693,
+      "holes": 0,
+      "aspect": 0.461111,
+      "site_uid": "raa:L1968:451",
+      "panel": "L1968:451 (Lyse 610:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d421a8fa14d9_004",
+      "site": "Överby Tossene / Tossene 430:1",
+      "source": "shfa_127607",
+      "source_sha256": "d421a8fa14d9a2a9fafc59a95d13538c07fcfcd25ee68f9bd57de178c584ee78",
+      "source_url": "https://shfa.dh.gu.se/image/127607",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.309259,
+      "symmetry": 0.271743,
+      "adjusted_symmetry": 0.170971,
+      "holes": 0,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1967:6878",
+      "panel": "L1967:6878 (Tossene 430:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_d9344c147a0e_001",
+      "site": "Gissleröd Tanum / Tanum 1871",
+      "source": "shfa_112822",
+      "source_sha256": "d9344c147a0efefeeadae17b5df5b76ab587676db1f4ad5105ec0a786dc9b08d",
+      "source_url": "https://shfa.dh.gu.se/image/112822",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.31155,
+      "symmetry": 0.326073,
+      "adjusted_symmetry": 0.261803,
+      "holes": 0,
+      "aspect": 0.633333,
+      "site_uid": "raa:L1960:2718",
+      "panel": "L1960:2718 (Tanum 1871)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_da9726ee5844_002",
+      "site": "Trättelanda Tanum / Tanum 367:1",
+      "source": "shfa_122125",
+      "source_sha256": "da9726ee584483601961ac06eb68c2c2a393bf06a2e8fad913e2fc6ae4634965",
+      "source_url": "https://shfa.dh.gu.se/image/122125",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.410826,
+      "symmetry": 0.412341,
+      "adjusted_symmetry": 0.293776,
+      "holes": 0,
+      "aspect": 0.433333,
+      "site_uid": "raa:L1967:2719",
+      "panel": "L1967:2719 (Tanum 367:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_da9726ee5844_004",
+      "site": "Trättelanda Tanum / Tanum 367:1",
+      "source": "shfa_122125",
+      "source_sha256": "da9726ee584483601961ac06eb68c2c2a393bf06a2e8fad913e2fc6ae4634965",
+      "source_url": "https://shfa.dh.gu.se/image/122125",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.262567,
+      "symmetry": 0.048686,
+      "adjusted_symmetry": -0.230145,
+      "holes": 0,
+      "aspect": 0.572222,
+      "site_uid": "raa:L1967:2719",
+      "panel": "L1967:2719 (Tanum 367:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_dc9c9a7a59e7_001",
+      "site": "Skådene 5 Bro / Bro 19:2",
+      "source": "shfa_109873",
+      "source_sha256": "dc9c9a7a59e76f356c2799d922b5d6d8b03f6ffabd8a8154daa01caf643af11e",
+      "source_url": "https://shfa.dh.gu.se/image/109873",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.138586,
+      "symmetry": 0.038607,
+      "adjusted_symmetry": -0.074577,
+      "holes": 7,
+      "aspect": 1.090909,
+      "site_uid": "raa:L1970:8635",
+      "panel": "L1970:8635 (Bro 19:2)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_dceb16ead309_013",
+      "site": "Hallind Tanum / Tanum 460:2",
+      "source": "shfa_130245",
+      "source_sha256": "dceb16ead309bc2083443dfaddc1c1ad484f0d4315e16027fc4934f23801d0ed",
+      "source_url": "https://shfa.dh.gu.se/image/130245",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.390646,
+      "symmetry": 0.274121,
+      "adjusted_symmetry": 0.06506,
+      "holes": 0,
+      "aspect": 0.65,
+      "site_uid": "raa:L1967:3260",
+      "panel": "L1967:3260 (Tanum 460:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_e0fd6739bcb9_013",
+      "site": "Tegneby Skatteklåvan Tanum / Tanum 66:1",
+      "source": "shfa_113940",
+      "source_sha256": "e0fd6739bcb91e38890a66c462ae8e6c0cf475f0e89ee73e8138686aa3eb9476",
+      "source_url": "https://shfa.dh.gu.se/image/113940",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.307488,
+      "symmetry": 0.277792,
+      "adjusted_symmetry": 0.18384,
+      "holes": 3,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1968:7697",
+      "panel": "L1968:7697 (Tanum 66:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_e37ace2eac8b_008",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_109756",
+      "source_sha256": "e37ace2eac8b72efbff2ffc102cfa963e316d55ac07f57f3a273abd9b7be29de",
+      "source_url": "https://shfa.dh.gu.se/image/109756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.422222,
+      "symmetry": 0.247796,
+      "adjusted_symmetry": -0.043354,
+      "holes": 1,
+      "aspect": 0.6,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_e37ace2eac8b_009",
+      "site": "Tegneby Tanum / Tanum 48:1",
+      "source": "shfa_109756",
+      "source_sha256": "e37ace2eac8b72efbff2ffc102cfa963e316d55ac07f57f3a273abd9b7be29de",
+      "source_url": "https://shfa.dh.gu.se/image/109756",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.524458,
+      "symmetry": 0.54511,
+      "adjusted_symmetry": 0.380903,
+      "holes": 0,
+      "aspect": 0.455556,
+      "site_uid": "raa:L1968:7499",
+      "panel": "L1968:7499 (Tanum 48:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_e687038aec93_000",
+      "site": "Ulvekärr Svenneby / Svenneby 45:1",
+      "source": "shfa_114701",
+      "source_sha256": "e687038aec93c51cc8f83e61a6506df104c47ec9196972c3f2dc07dbcfc1ff47",
+      "source_url": "https://shfa.dh.gu.se/image/114701",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.164272,
+      "symmetry": 0.043187,
+      "adjusted_symmetry": -0.097488,
+      "holes": 0,
+      "aspect": 0.322222,
+      "site_uid": "raa:L1968:7866",
+      "panel": "L1968:7866 (Svenneby 45:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_e687038aec93_001",
+      "site": "Ulvekärr Svenneby / Svenneby 45:1",
+      "source": "shfa_114701",
+      "source_sha256": "e687038aec93c51cc8f83e61a6506df104c47ec9196972c3f2dc07dbcfc1ff47",
+      "source_url": "https://shfa.dh.gu.se/image/114701",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.128783,
+      "symmetry": 0.074377,
+      "adjusted_symmetry": 0.011102,
+      "holes": 0,
+      "aspect": 0.583333,
+      "site_uid": "raa:L1968:7866",
+      "panel": "L1968:7866 (Svenneby 45:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_e6fa107f214c_000",
+      "site": "Ånneröd Skee / Skee 625:1",
+      "source": "shfa_110009",
+      "source_sha256": "e6fa107f214c6f32276fe6f0c2cdfee512af06c0247f7049bf08edd025180dda",
+      "source_url": "https://shfa.dh.gu.se/image/110009",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.312616,
+      "symmetry": 0.296376,
+      "adjusted_symmetry": 0.210395,
+      "holes": 3,
+      "aspect": 0.533333,
+      "site_uid": "raa:L1968:5417",
+      "panel": "L1968:5417 (Skee 625:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_e70986af1316_003",
+      "site": "Tossene / Tossene 58:1",
+      "source": "shfa_127419",
+      "source_sha256": "e70986af1316db50a62cb4853fd4b0f450fe70ca1ac3322d28cae4e4866fd1ad",
+      "source_url": "https://shfa.dh.gu.se/image/127419",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.428109,
+      "symmetry": 0.131989,
+      "adjusted_symmetry": -0.34082,
+      "holes": 0,
+      "aspect": 0.372222,
+      "site_uid": "raa:L1967:6079",
+      "panel": "L1967:6079 (Tossene 58:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_e84aae3d1c12_013",
+      "site": "Gerum Runohällen Tanum / Tanum 311:1",
+      "source": "shfa_112889",
+      "source_sha256": "e84aae3d1c1251dc1cece6e3dfb000aad28c9f15a7eedaa726c21962676ad21f",
+      "source_url": "https://shfa.dh.gu.se/image/112889",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.536111,
+      "symmetry": 0.538584,
+      "adjusted_symmetry": 0.353517,
+      "holes": 2,
+      "aspect": 0.277778,
+      "site_uid": "raa:L1967:2493",
+      "panel": "L1967:2493 (Tanum 311:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_ea992bba3e3e_002",
+      "site": "Finntorp Tossene / Tossene 106:1",
+      "source": "shfa_127503",
+      "source_sha256": "ea992bba3e3e7862337610d617c8723d3bfab83ce2d54ecd1baa8261302e3d7c",
+      "source_url": "https://shfa.dh.gu.se/image/127503",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.206957,
+      "symmetry": 0.137395,
+      "adjusted_symmetry": 0.04368,
+      "holes": 0,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1967:6115",
+      "panel": "L1967:6115 (Tossene 106:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_edb7f61372cf_005",
+      "site": "Askum / Askum 2:1",
+      "source": "shfa_122351",
+      "source_sha256": "edb7f61372cfd66b481a1e64a99dc7294639b7540f2f95e6b5b54f3ddf4a8162",
+      "source_url": "https://shfa.dh.gu.se/image/122351",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.287879,
+      "symmetry": 0.102515,
+      "adjusted_symmetry": -0.143113,
+      "holes": 0,
+      "aspect": 0.611111,
+      "site_uid": "raa:L1970:5081",
+      "panel": "L1970:5081 (Askum 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_edb7f61372cf_006",
+      "site": "Askum / Askum 2:1",
+      "source": "shfa_122351",
+      "source_sha256": "edb7f61372cfd66b481a1e64a99dc7294639b7540f2f95e6b5b54f3ddf4a8162",
+      "source_url": "https://shfa.dh.gu.se/image/122351",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.34257,
+      "symmetry": 0.207788,
+      "adjusted_symmetry": 0.002296,
+      "holes": 0,
+      "aspect": 0.461111,
+      "site_uid": "raa:L1970:5081",
+      "panel": "L1970:5081 (Askum 2:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_efc7a5affe26_002",
+      "site": "Torp Tossene / Tossene 116:2",
+      "source": "shfa_127510",
+      "source_sha256": "efc7a5affe261fc010856244c42c0bb93b228b075dfbad3c9400176aec53d407",
+      "source_url": "https://shfa.dh.gu.se/image/127510",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.424706,
+      "symmetry": 0.256623,
+      "adjusted_symmetry": -0.028286,
+      "holes": 0,
+      "aspect": 0.472222,
+      "site_uid": "raa:L1967:6875",
+      "panel": "L1967:6875 (Tossene 116:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f0954458ce85_008",
+      "site": "Ryk Kasen Tanum / Tanum 326:1",
+      "source": "shfa_114210",
+      "source_sha256": "f0954458ce85d87350af89c4e817f30aa739203ae24838621f1f378ba21faccd",
+      "source_url": "https://shfa.dh.gu.se/image/114210",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.101784,
+      "symmetry": 0.079168,
+      "adjusted_symmetry": 0.050028,
+      "holes": 1,
+      "aspect": 0.605556,
+      "site_uid": "raa:L1967:2724",
+      "panel": "L1967:2724 (Tanum 326:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f18fb50765ca_004",
+      "site": "Oppen Tanum / Tanum 1371:1",
+      "source": "shfa_130436",
+      "source_sha256": "f18fb50765ca423e1e45116d0cdc5814fbe86ab1d39ff1cd8ecb6e4d122a7614",
+      "source_url": "https://shfa.dh.gu.se/image/130436",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.517816,
+      "symmetry": 0.243902,
+      "adjusted_symmetry": -0.260604,
+      "holes": 0,
+      "aspect": 0.322222,
+      "site_uid": "raa:L1967:4529",
+      "panel": "L1967:4529 (Tanum 1371:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f191c957783f_003",
+      "site": "Rom Svarteborg / Svarteborg 721",
+      "source": "shfa_130114",
+      "source_sha256": "f191c957783f929a7370eeb0645da22d6ce2ec2ed0776f488e8aedb22db15a19",
+      "source_url": "https://shfa.dh.gu.se/image/130114",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.303761,
+      "symmetry": 0.329095,
+      "adjusted_symmetry": 0.274986,
+      "holes": 0,
+      "aspect": 0.361111,
+      "site_uid": "raa:L1959:2012",
+      "panel": "L1959:2012 (Svarteborg 721)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f191c957783f_006",
+      "site": "Rom Svarteborg / Svarteborg 721",
+      "source": "shfa_130114",
+      "source_sha256": "f191c957783f929a7370eeb0645da22d6ce2ec2ed0776f488e8aedb22db15a19",
+      "source_url": "https://shfa.dh.gu.se/image/130114",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.289079,
+      "symmetry": 0.244608,
+      "adjusted_symmetry": 0.146274,
+      "holes": 1,
+      "aspect": 0.65,
+      "site_uid": "raa:L1959:2012",
+      "panel": "L1959:2012 (Svarteborg 721)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_f1da67cd8018_007",
+      "site": "Rom Svarteborg / Svarteborg 13:2",
+      "source": "shfa_130044",
+      "source_sha256": "f1da67cd80181ee08480a6ca46985913f1259bbc6b3ca3cab5b67796341ad2ce",
+      "source_url": "https://shfa.dh.gu.se/image/130044",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.280843,
+      "symmetry": 0.196409,
+      "adjusted_symmetry": 0.066033,
+      "holes": 0,
+      "aspect": 0.483333,
+      "site_uid": "raa:L1968:9620",
+      "panel": "L1968:9620 (Svarteborg 13:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f1da67cd8018_011",
+      "site": "Rom Svarteborg / Svarteborg 13:2",
+      "source": "shfa_130044",
+      "source_sha256": "f1da67cd80181ee08480a6ca46985913f1259bbc6b3ca3cab5b67796341ad2ce",
+      "source_url": "https://shfa.dh.gu.se/image/130044",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.287319,
+      "symmetry": 0.190989,
+      "adjusted_symmetry": 0.046871,
+      "holes": 0,
+      "aspect": 0.511111,
+      "site_uid": "raa:L1968:9620",
+      "panel": "L1968:9620 (Svarteborg 13:2)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f202870ba728_002",
+      "site": "Hakeröd Kville / Kville 228:1",
+      "source": "shfa_114802",
+      "source_sha256": "f202870ba728463b57dc38b32ee5544f96b71bea3e874c4c18c645524713d1f9",
+      "source_url": "https://shfa.dh.gu.se/image/114802",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.292475,
+      "symmetry": 0.317334,
+      "adjusted_symmetry": 0.267563,
+      "holes": 0,
+      "aspect": 0.611111,
+      "site_uid": "raa:L1969:6559",
+      "panel": "L1969:6559 (Kville 228:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f2cf15a2c7cf_005",
+      "site": "Kalleby Västergård Tanum / Tanum 419:1",
+      "source": "shfa_114385",
+      "source_sha256": "f2cf15a2c7cfef4dc21ffb7dc9dd4c412bb68c7f6cf751f83920c655299bf8e3",
+      "source_url": "https://shfa.dh.gu.se/image/114385",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.116204,
+      "symmetry": 0.08658,
+      "adjusted_symmetry": 0.048833,
+      "holes": 2,
+      "aspect": 0.333333,
+      "site_uid": "raa:L1967:2572",
+      "panel": "L1967:2572 (Tanum 419:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f346987b3813_007",
+      "site": "Rished Askum / Askum 69:1",
+      "source": "shfa_113308",
+      "source_sha256": "f346987b38138a0231ab8718e44a17ab1db8f9c16c01e1a439b828add9eee20f",
+      "source_url": "https://shfa.dh.gu.se/image/113308",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.140326,
+      "symmetry": 0.055476,
+      "adjusted_symmetry": -0.040953,
+      "holes": 0,
+      "aspect": 0.322222,
+      "site_uid": "raa:L1970:4016",
+      "panel": "L1970:4016 (Askum 69:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f4633f6c8e3f_000",
+      "site": "Hallind Tanum / Tanum 891:1",
+      "source": "shfa_130417",
+      "source_sha256": "f4633f6c8e3fdde5ae0ef176b9c1aeae6230da39a21e301fecb5c3fdf0ed0bb4",
+      "source_url": "https://shfa.dh.gu.se/image/130417",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.320648,
+      "symmetry": 0.298463,
+      "adjusted_symmetry": 0.204708,
+      "holes": 0,
+      "aspect": 0.333333,
+      "site_uid": "raa:L1967:3299",
+      "panel": "L1967:3299 (Tanum 891:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f5e930dde312_014",
+      "site": "Litsleby Tanum / Tanum 57:1",
+      "source": "shfa_113919",
+      "source_sha256": "f5e930dde3123b3ec2e5e912bbc3b1feaf0304e643692e8b4f74b2f6c2f4108f",
+      "source_url": "https://shfa.dh.gu.se/image/113919",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.288744,
+      "symmetry": 0.091789,
+      "adjusted_symmetry": -0.169558,
+      "holes": 4,
+      "aspect": 0.638889,
+      "site_uid": "raa:L1968:7298",
+      "panel": "L1968:7298 (Tanum 57:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_f5e930dde312_016",
+      "site": "Litsleby Tanum / Tanum 57:1",
+      "source": "shfa_113919",
+      "source_sha256": "f5e930dde3123b3ec2e5e912bbc3b1feaf0304e643692e8b4f74b2f6c2f4108f",
+      "source_url": "https://shfa.dh.gu.se/image/113919",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.277669,
+      "symmetry": 0.088851,
+      "adjusted_symmetry": -0.15847,
+      "holes": 3,
+      "aspect": 0.566667,
+      "site_uid": "raa:L1968:7298",
+      "panel": "L1968:7298 (Tanum 57:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_f7189ea325f1_000",
+      "site": "Fossum Tanum / Tanum 255:1",
+      "source": "shfa_114157",
+      "source_sha256": "f7189ea325f126df80bd1c5591ead7e251a252ec2e231ab5f148457744418fc3",
+      "source_url": "https://shfa.dh.gu.se/image/114157",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.261168,
+      "symmetry": 0.378685,
+      "adjusted_symmetry": 0.39004,
+      "holes": 0,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1967:2564",
+      "panel": "L1967:2564 (Tanum 255:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_f962d316624b_000",
+      "site": "Askum / Askum 659:1",
+      "source": "shfa_122483",
+      "source_sha256": "f962d316624bebf2a0aad6c88920498e81a6241b6dc0bf198da798ed47c071f8",
+      "source_url": "https://shfa.dh.gu.se/image/122483",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.381738,
+      "symmetry": 0.32167,
+      "adjusted_symmetry": 0.169871,
+      "holes": 6,
+      "aspect": 0.522222,
+      "site_uid": "raa:L1970:4653",
+      "panel": "L1970:4653 (Askum 659:1)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_f9f3432014c8_000",
+      "site": "Oppen Tanum / Tanum 1371:3",
+      "source": "shfa_130438",
+      "source_sha256": "f9f3432014c83897947fe50e61f2ab656a2bc46e98c4073e67d0e2655f8bf561",
+      "source_url": "https://shfa.dh.gu.se/image/130438",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.32858,
+      "symmetry": 0.182887,
+      "adjusted_symmetry": -0.028833,
+      "holes": 1,
+      "aspect": 0.538889,
+      "site_uid": "raa:L1967:4352",
+      "panel": "L1967:4352 (Tanum 1371:3)",
+      "stable_enclosure": true
+    },
+    {
+      "id": "hr_fe35c04b27d0_015",
+      "site": "Lilla Arendal Tanum / Tanum 450:1",
+      "source": "shfa_130234",
+      "source_sha256": "fe35c04b27d0c892cc204b5f906276a1bab6e248f71b5e8b452bccb9771fc098",
+      "source_url": "https://shfa.dh.gu.se/image/130234",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.266484,
+      "symmetry": 0.102969,
+      "adjusted_symmetry": -0.108752,
+      "holes": 0,
+      "aspect": 0.505556,
+      "site_uid": "raa:L1967:2457",
+      "panel": "L1967:2457 (Tanum 450:1)",
+      "stable_enclosure": false
+    },
+    {
+      "id": "hr_ff9cdf8ae935_005",
+      "site": "Torp Tossene / Tossene 63:5",
+      "source": "shfa_127430",
+      "source_sha256": "ff9cdf8ae9356f1c44d7d0eeefbd8fa4f903ec4ba0f615ee3b507dd7a674f7cb",
+      "source_url": "https://shfa.dh.gu.se/image/127430",
+      "status": "catalogued_tracing",
+      "motif_class": "anthropomorph",
+      "fill": 0.164414,
+      "symmetry": 0.1444,
+      "adjusted_symmetry": 0.105249,
+      "holes": 0,
+      "aspect": 0.616667,
+      "site_uid": "raa:L1967:5928",
+      "panel": "L1967:5928 (Tossene 63:5)",
+      "stable_enclosure": false
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "start": 44,
+      "end": 85,
+      "direct": {
+        "64": 0.8663101604278075,
+        "128": 0.867816091954023
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              44,
+              174,
+              85
+            ],
+            "bottleneck": 0.7568555758683729,
+            "steps": 2,
+            "total_distance": 1.5031242325847909,
+            "edges": [
+              0.7568555758683729,
+              0.746268656716418
+            ]
+          },
+          {
+            "route": [
+              44,
+              231,
+              230,
+              85
+            ],
+            "bottleneck": 0.7566462167689162,
+            "steps": 3,
+            "total_distance": 2.0936755396472955,
+            "edges": [
+              0.7566462167689162,
+              0.6671159029649596,
+              0.6699134199134199
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              44,
+              173,
+              85
+            ],
+            "bottleneck": 0.7661804922515952,
+            "steps": 2,
+            "total_distance": 1.515534497419554,
+            "edges": [
+              0.7661804922515952,
+              0.7493540051679587
+            ]
+          },
+          {
+            "route": [
+              44,
+              231,
+              230,
+              85
+            ],
+            "bottleneck": 0.7587607922803453,
+            "steps": 3,
+            "total_distance": 2.0955536281979565,
+            "edges": [
+              0.7587607922803453,
+              0.6683233929754805,
+              0.6684694429421308
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.1263457241519399,
+      "reduction_both_128": 0.11711651886240015
+    },
+    {
+      "pair": 2,
+      "start": 245,
+      "end": 242,
+      "direct": {
+        "64": 0.7105263157894737,
+        "128": 0.704157941968292
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              245,
+              78,
+              141,
+              242
+            ],
+            "bottleneck": 0.6800670016750419,
+            "steps": 3,
+            "total_distance": 1.8206434634736341,
+            "edges": [
+              0.6800670016750419,
+              0.6353741496598639,
+              0.5052023121387283
+            ]
+          },
+          {
+            "route": [
+              245,
+              227,
+              242
+            ],
+            "bottleneck": 0.7077562326869806,
+            "steps": 2,
+            "total_distance": 1.208919023384655,
+            "edges": [
+              0.7077562326869806,
+              0.5011627906976744
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              245,
+              78,
+              141,
+              242
+            ],
+            "bottleneck": 0.6914095079232694,
+            "steps": 3,
+            "total_distance": 1.8433767022954521,
+            "edges": [
+              0.6914095079232694,
+              0.6428815295322635,
+              0.5090856648399192
+            ]
+          },
+          {
+            "route": [
+              245,
+              242
+            ],
+            "bottleneck": 0.704157941968292,
+            "steps": 1,
+            "total_distance": 0.704157941968292,
+            "edges": [
+              0.704157941968292
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.003898635477582846,
+      "reduction_both_128": 0.0
+    },
+    {
+      "pair": 3,
+      "start": 127,
+      "end": 19,
+      "direct": {
+        "64": 0.8413957176843775,
+        "128": 0.841708043694141
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              127,
+              82,
+              95,
+              19
+            ],
+            "bottleneck": 0.7365591397849462,
+            "steps": 3,
+            "total_distance": 2.028916870186155,
+            "edges": [
+              0.7365591397849462,
+              0.657608695652174,
+              0.6347490347490348
+            ]
+          },
+          {
+            "route": [
+              127,
+              230,
+              29,
+              19
+            ],
+            "bottleneck": 0.7336956521739131,
+            "steps": 3,
+            "total_distance": 1.9019040856456195,
+            "edges": [
+              0.7336956521739131,
+              0.478643216080402,
+              0.6895652173913044
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              127,
+              82,
+              95,
+              19
+            ],
+            "bottleneck": 0.7383378016085791,
+            "steps": 3,
+            "total_distance": 2.0352460930209033,
+            "edges": [
+              0.7383378016085791,
+              0.6599273057701045,
+              0.6369809856422196
+            ]
+          },
+          {
+            "route": [
+              127,
+              230,
+              29,
+              19
+            ],
+            "bottleneck": 0.7344799785004031,
+            "steps": 3,
+            "total_distance": 1.9022138060108826,
+            "edges": [
+              0.7344799785004031,
+              0.47706137631742096,
+              0.6906724511930585
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.12459842104729768,
+      "reduction_both_128": 0.12281009176517321
+    },
+    {
+      "pair": 4,
+      "start": 152,
+      "end": 193,
+      "direct": {
+        "64": 0.7793493635077794,
+        "128": 0.7965686274509803
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              152,
+              174,
+              193
+            ],
+            "bottleneck": 0.7226148409893993,
+            "steps": 2,
+            "total_distance": 1.397583707739088,
+            "edges": [
+              0.7226148409893993,
+              0.6749688667496887
+            ]
+          },
+          {
+            "route": [
+              152,
+              65,
+              193
+            ],
+            "bottleneck": 0.7241992882562278,
+            "steps": 2,
+            "total_distance": 1.4228462747260924,
+            "edges": [
+              0.7241992882562278,
+              0.6986469864698647
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              152,
+              174,
+              193
+            ],
+            "bottleneck": 0.7323008849557522,
+            "steps": 2,
+            "total_distance": 1.404132307329474,
+            "edges": [
+              0.7323008849557522,
+              0.6718314223737217
+            ]
+          },
+          {
+            "route": [
+              152,
+              65,
+              193
+            ],
+            "bottleneck": 0.7486725663716814,
+            "steps": 2,
+            "total_distance": 1.4587514977620883,
+            "edges": [
+              0.7486725663716814,
+              0.7100789313904068
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.0707642526367459,
+      "reduction_both_128": 0.06012797821647364
+    },
+    {
+      "pair": 5,
+      "start": 46,
+      "end": 228,
+      "direct": {
+        "64": 0.7730263157894737,
+        "128": 0.7778084460391941
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              46,
+              141,
+              95,
+              228
+            ],
+            "bottleneck": 0.5756240822320118,
+            "steps": 3,
+            "total_distance": 1.609548991074309,
+            "edges": [
+              0.5756240822320118,
+              0.490625,
+              0.5432999088422972
+            ]
+          },
+          {
+            "route": [
+              46,
+              202,
+              185,
+              228
+            ],
+            "bottleneck": 0.6353166986564299,
+            "steps": 3,
+            "total_distance": 1.8774022240454138,
+            "edges": [
+              0.6353166986564299,
+              0.6303501945525292,
+              0.6117353308364545
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              46,
+              141,
+              95,
+              228
+            ],
+            "bottleneck": 0.5817307692307693,
+            "steps": 3,
+            "total_distance": 1.6276604457333712,
+            "edges": [
+              0.5817307692307693,
+              0.49163617354939887,
+              0.5542935029532031
+            ]
+          },
+          {
+            "route": [
+              46,
+              202,
+              185,
+              228
+            ],
+            "bottleneck": 0.6415369649805448,
+            "steps": 3,
+            "total_distance": 1.885239825905284,
+            "edges": [
+              0.6415369649805448,
+              0.6288252714708786,
+              0.6148775894538606
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.17814350471678853,
+      "reduction_both_128": 0.17519928171592847
+    },
+    {
+      "pair": 6,
+      "start": 106,
+      "end": 123,
+      "direct": {
+        "64": 0.8626943005181347,
+        "128": 0.8515901060070671
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              106,
+              188,
+              123
+            ],
+            "bottleneck": 0.8520114942528736,
+            "steps": 2,
+            "total_distance": 1.4077987726678893,
+            "edges": [
+              0.8520114942528736,
+              0.5557872784150156
+            ]
+          },
+          {
+            "route": [
+              106,
+              123
+            ],
+            "bottleneck": 0.8626943005181347,
+            "steps": 1,
+            "total_distance": 0.8626943005181347,
+            "edges": [
+              0.8626943005181347
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              106,
+              123
+            ],
+            "bottleneck": 0.8515901060070671,
+            "steps": 1,
+            "total_distance": 0.8515901060070671,
+            "edges": [
+              0.8515901060070671
+            ]
+          },
+          {
+            "route": [
+              106,
+              123
+            ],
+            "bottleneck": 0.8515901060070671,
+            "steps": 1,
+            "total_distance": 0.8515901060070671,
+            "edges": [
+              0.8515901060070671
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.0,
+      "reduction_both_128": 0.0
+    },
+    {
+      "pair": 7,
+      "start": 221,
+      "end": 133,
+      "direct": {
+        "64": 0.8679471788715486,
+        "128": 0.8673740053050398
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              221,
+              82,
+              133
+            ],
+            "bottleneck": 0.8245614035087719,
+            "steps": 2,
+            "total_distance": 1.5267746831868405,
+            "edges": [
+              0.8245614035087719,
+              0.7022132796780685
+            ]
+          },
+          {
+            "route": [
+              221,
+              181,
+              133
+            ],
+            "bottleneck": 0.8374836173001311,
+            "steps": 2,
+            "total_distance": 1.53927288171365,
+            "edges": [
+              0.8374836173001311,
+              0.7017892644135189
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              221,
+              82,
+              133
+            ],
+            "bottleneck": 0.831438127090301,
+            "steps": 2,
+            "total_distance": 1.5276470148633363,
+            "edges": [
+              0.831438127090301,
+              0.6962088877730354
+            ]
+          },
+          {
+            "route": [
+              221,
+              181,
+              133
+            ],
+            "bottleneck": 0.8409238776837996,
+            "steps": 2,
+            "total_distance": 1.541985343988416,
+            "edges": [
+              0.8409238776837996,
+              0.7010614663046162
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.03509840496402594,
+      "reduction_both_128": 0.03049448964283663
+    },
+    {
+      "pair": 8,
+      "start": 145,
+      "end": 103,
+      "direct": {
+        "64": 0.9159335288367546,
+        "128": 0.9222034307803817
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              145,
+              119,
+              103
+            ],
+            "bottleneck": 0.8607809847198642,
+            "steps": 2,
+            "total_distance": 1.690806869102953,
+            "edges": [
+              0.8607809847198642,
+              0.8300258843830889
+            ]
+          },
+          {
+            "route": [
+              145,
+              217,
+              103
+            ],
+            "bottleneck": 0.8863309352517985,
+            "steps": 2,
+            "total_distance": 1.5007658830200796,
+            "edges": [
+              0.8863309352517985,
+              0.6144349477682811
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              145,
+              31,
+              103
+            ],
+            "bottleneck": 0.875,
+            "steps": 2,
+            "total_distance": 1.6720030437836573,
+            "edges": [
+              0.875,
+              0.7970030437836573
+            ]
+          },
+          {
+            "route": [
+              145,
+              151,
+              103
+            ],
+            "bottleneck": 0.8916827852998066,
+            "steps": 2,
+            "total_distance": 1.7521717929020255,
+            "edges": [
+              0.8916827852998066,
+              0.860489007602219
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.032319587233095026,
+      "reduction_both_128": 0.03309535018184451
+    },
+    {
+      "pair": 9,
+      "start": 81,
+      "end": 216,
+      "direct": {
+        "64": 0.8144144144144144,
+        "128": 0.8091193562807332
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              81,
+              179,
+              95,
+              108,
+              96,
+              216
+            ],
+            "bottleneck": 0.6608846487424112,
+            "steps": 5,
+            "total_distance": 3.182226633021039,
+            "edges": [
+              0.6603535353535354,
+              0.5672897196261683,
+              0.6608846487424112,
+              0.643652561247216,
+              0.6500461680517082
+            ]
+          },
+          {
+            "route": [
+              81,
+              225,
+              232,
+              234,
+              216
+            ],
+            "bottleneck": 0.6895927601809955,
+            "steps": 4,
+            "total_distance": 2.610630740197849,
+            "edges": [
+              0.6181533646322379,
+              0.6875,
+              0.6153846153846154,
+              0.6895927601809955
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              81,
+              179,
+              95,
+              108,
+              96,
+              216
+            ],
+            "bottleneck": 0.6664490861618799,
+            "steps": 5,
+            "total_distance": 3.2024803356926808,
+            "edges": [
+              0.6622889305816135,
+              0.5727611940298507,
+              0.6664490861618799,
+              0.6566749930613378,
+              0.6443061318579991
+            ]
+          },
+          {
+            "route": [
+              81,
+              225,
+              88,
+              129,
+              216
+            ],
+            "bottleneck": 0.6896408553041312,
+            "steps": 4,
+            "total_distance": 2.636807591341311,
+            "edges": [
+              0.6282945736434109,
+              0.6300904977375565,
+              0.6887816646562123,
+              0.6896408553041312
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.15326552676891048,
+      "reduction_both_128": 0.1476648655716346
+    },
+    {
+      "pair": 10,
+      "start": 48,
+      "end": 219,
+      "direct": {
+        "64": 0.81871921182266,
+        "128": 0.8192771084337349
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              48,
+              76,
+              141,
+              219
+            ],
+            "bottleneck": 0.7129750982961992,
+            "steps": 3,
+            "total_distance": 1.9662934262704759,
+            "edges": [
+              0.7129750982961992,
+              0.6913183279742765,
+              0.562
+            ]
+          },
+          {
+            "route": [
+              48,
+              232,
+              219
+            ],
+            "bottleneck": 0.748451053283767,
+            "steps": 2,
+            "total_distance": 1.456363511196225,
+            "edges": [
+              0.748451053283767,
+              0.7079124579124579
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              48,
+              76,
+              141,
+              219
+            ],
+            "bottleneck": 0.7147540983606557,
+            "steps": 3,
+            "total_distance": 1.9637419594341656,
+            "edges": [
+              0.7147540983606557,
+              0.6862692203938495,
+              0.5627186406796602
+            ]
+          },
+          {
+            "route": [
+              48,
+              28,
+              219
+            ],
+            "bottleneck": 0.739612188365651,
+            "steps": 2,
+            "total_distance": 1.4410339893135182,
+            "edges": [
+              0.739612188365651,
+              0.7014218009478673
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.08582693251140361,
+      "reduction_both_128": 0.09723806420074943
+    },
+    {
+      "pair": 11,
+      "start": 69,
+      "end": 75,
+      "direct": {
+        "64": 0.7761702127659574,
+        "128": 0.7727370457966029
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              69,
+              34,
+              75
+            ],
+            "bottleneck": 0.6914893617021277,
+            "steps": 2,
+            "total_distance": 1.3697735440077579,
+            "edges": [
+              0.6914893617021277,
+              0.67828418230563
+            ]
+          },
+          {
+            "route": [
+              69,
+              185,
+              29,
+              75
+            ],
+            "bottleneck": 0.7227564102564102,
+            "steps": 3,
+            "total_distance": 2.00681339331313,
+            "edges": [
+              0.7227564102564102,
+              0.6750663129973474,
+              0.6089906700593724
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              69,
+              34,
+              75
+            ],
+            "bottleneck": 0.6947169811320755,
+            "steps": 2,
+            "total_distance": 1.368517386628809,
+            "edges": [
+              0.6947169811320755,
+              0.6738004054967335
+            ]
+          },
+          {
+            "route": [
+              69,
+              230,
+              75
+            ],
+            "bottleneck": 0.7156398104265402,
+            "steps": 2,
+            "total_distance": 1.3189953707620963,
+            "edges": [
+              0.7156398104265402,
+              0.603355560335556
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.06881712494376968,
+      "reduction_both_128": 0.07388960537177558
+    },
+    {
+      "pair": 12,
+      "start": 236,
+      "end": 195,
+      "direct": {
+        "64": 0.9189723320158103,
+        "128": 0.9045299561617146
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              236,
+              172,
+              195
+            ],
+            "bottleneck": 0.8892561983471075,
+            "steps": 2,
+            "total_distance": 1.5338260149902667,
+            "edges": [
+              0.8892561983471075,
+              0.6445698166431594
+            ]
+          },
+          {
+            "route": [
+              236,
+              113,
+              195
+            ],
+            "bottleneck": 0.8924558587479936,
+            "steps": 2,
+            "total_distance": 1.6026007862842255,
+            "edges": [
+              0.8924558587479936,
+              0.7101449275362319
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              236,
+              1,
+              195
+            ],
+            "bottleneck": 0.8727973568281938,
+            "steps": 2,
+            "total_distance": 1.7348787396153742,
+            "edges": [
+              0.8727973568281938,
+              0.8620813827871804
+            ]
+          },
+          {
+            "route": [
+              236,
+              224,
+              195
+            ],
+            "bottleneck": 0.8753587535875359,
+            "steps": 2,
+            "total_distance": 1.5050673534453893,
+            "edges": [
+              0.8753587535875359,
+              0.6297085998578535
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.028854484889280108,
+      "reduction_both_128": 0.032250123255136764
+    },
+    {
+      "pair": 13,
+      "start": 139,
+      "end": 204,
+      "direct": {
+        "64": 0.7788906009244992,
+        "128": 0.7770154373927959
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              139,
+              169,
+              95,
+              204
+            ],
+            "bottleneck": 0.6697142857142857,
+            "steps": 3,
+            "total_distance": 1.8538841202657173,
+            "edges": [
+              0.6697142857142857,
+              0.564299424184261,
+              0.6198704103671706
+            ]
+          },
+          {
+            "route": [
+              139,
+              47,
+              185,
+              224,
+              205,
+              29,
+              204
+            ],
+            "bottleneck": 0.6594885598923284,
+            "steps": 6,
+            "total_distance": 3.8144848453252784,
+            "edges": [
+              0.6409356725146199,
+              0.6077348066298343,
+              0.6530612244897959,
+              0.6594885598923284,
+              0.5963302752293578,
+              0.656934306569343
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              139,
+              169,
+              95,
+              204
+            ],
+            "bottleneck": 0.6796697038724373,
+            "steps": 3,
+            "total_distance": 1.8763812411688534,
+            "edges": [
+              0.6796697038724373,
+              0.5704633204633205,
+              0.6262482168330956
+            ]
+          },
+          {
+            "route": [
+              139,
+              47,
+              185,
+              202,
+              231,
+              233,
+              230,
+              204
+            ],
+            "bottleneck": 0.6607058823529411,
+            "steps": 7,
+            "total_distance": 4.362048937605774,
+            "edges": [
+              0.6486876261897895,
+              0.613448275862069,
+              0.6288252714708786,
+              0.6607058823529411,
+              0.6537438236412011,
+              0.4977670903469598,
+              0.6588709677419354
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.1401689981630635,
+      "reduction_both_128": 0.12528159523701776
+    },
+    {
+      "pair": 14,
+      "start": 182,
+      "end": 208,
+      "direct": {
+        "64": 0.8478931140801644,
+        "128": 0.8487046632124352
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              182,
+              78,
+              179,
+              208
+            ],
+            "bottleneck": 0.6694214876033058,
+            "steps": 3,
+            "total_distance": 1.848035942292892,
+            "edges": [
+              0.6694214876033058,
+              0.5487316421895861,
+              0.6298828125
+            ]
+          },
+          {
+            "route": [
+              182,
+              72,
+              65,
+              144,
+              208
+            ],
+            "bottleneck": 0.6921606118546845,
+            "steps": 4,
+            "total_distance": 2.6334589568923796,
+            "edges": [
+              0.6921606118546845,
+              0.6747826086956522,
+              0.640625,
+              0.6258907363420427
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              182,
+              78,
+              179,
+              208
+            ],
+            "bottleneck": 0.6777133388566694,
+            "steps": 3,
+            "total_distance": 1.8651892432136863,
+            "edges": [
+              0.6777133388566694,
+              0.5548128342245989,
+              0.6326630701324178
+            ]
+          },
+          {
+            "route": [
+              182,
+              185,
+              233,
+              208
+            ],
+            "bottleneck": 0.6971256971256972,
+            "steps": 3,
+            "total_distance": 1.9653185106624727,
+            "edges": [
+              0.6971256971256972,
+              0.6643598615916955,
+              0.6038329519450801
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.18366996929138424,
+      "reduction_both_128": 0.17860036907655952
+    },
+    {
+      "pair": 15,
+      "start": 83,
+      "end": 120,
+      "direct": {
+        "64": 0.8496993987975952,
+        "128": 0.8514899853444065
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              83,
+              179,
+              120
+            ],
+            "bottleneck": 0.7856093979441997,
+            "steps": 2,
+            "total_distance": 1.543467372333024,
+            "edges": [
+              0.7856093979441997,
+              0.7578579743888242
+            ]
+          },
+          {
+            "route": [
+              83,
+              225,
+              185,
+              120
+            ],
+            "bottleneck": 0.8025830258302583,
+            "steps": 3,
+            "total_distance": 2.193336184092943,
+            "edges": [
+              0.8025830258302583,
+              0.7550143266475645,
+              0.6357388316151202
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              83,
+              179,
+              120
+            ],
+            "bottleneck": 0.7927272727272727,
+            "steps": 2,
+            "total_distance": 1.5403338871746182,
+            "edges": [
+              0.7927272727272727,
+              0.7476066144473456
+            ]
+          },
+          {
+            "route": [
+              83,
+              88,
+              147,
+              120
+            ],
+            "bottleneck": 0.8071393158155676,
+            "steps": 3,
+            "total_distance": 2.2559139563991257,
+            "edges": [
+              0.8071393158155676,
+              0.7007698038241867,
+              0.7480048367593712
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.05545063705354025,
+      "reduction_both_128": 0.05208595555108031
+    },
+    {
+      "pair": 16,
+      "start": 201,
+      "end": 9,
+      "direct": {
+        "64": 0.8081791626095424,
+        "128": 0.8134364427259546
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              201,
+              240,
+              148,
+              9
+            ],
+            "bottleneck": 0.7210191082802547,
+            "steps": 3,
+            "total_distance": 2.0874861022610958,
+            "edges": [
+              0.7210191082802547,
+              0.6759465478841871,
+              0.6905204460966543
+            ]
+          },
+          {
+            "route": [
+              201,
+              147,
+              9
+            ],
+            "bottleneck": 0.7057086614173228,
+            "steps": 2,
+            "total_distance": 1.2039003431533084,
+            "edges": [
+              0.7057086614173228,
+              0.49819168173598555
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              201,
+              240,
+              148,
+              9
+            ],
+            "bottleneck": 0.7264659270998415,
+            "steps": 3,
+            "total_distance": 2.0916743302212613,
+            "edges": [
+              0.7264659270998415,
+              0.675465407057516,
+              0.6897429960639037
+            ]
+          },
+          {
+            "route": [
+              201,
+              147,
+              9
+            ],
+            "bottleneck": 0.7063746000492247,
+            "steps": 2,
+            "total_distance": 1.207724735062726,
+            "edges": [
+              0.7063746000492247,
+              0.5013501350135013
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.10784744071828722,
+      "reduction_both_128": 0.10691740750471068
+    },
+    {
+      "pair": 17,
+      "start": 149,
+      "end": 74,
+      "direct": {
+        "64": 0.7162891046386192,
+        "128": 0.7074554294975689
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              149,
+              74
+            ],
+            "bottleneck": 0.7162891046386192,
+            "steps": 1,
+            "total_distance": 0.7162891046386192,
+            "edges": [
+              0.7162891046386192
+            ]
+          },
+          {
+            "route": [
+              149,
+              74
+            ],
+            "bottleneck": 0.7162891046386192,
+            "steps": 1,
+            "total_distance": 0.7162891046386192,
+            "edges": [
+              0.7162891046386192
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              149,
+              74
+            ],
+            "bottleneck": 0.7074554294975689,
+            "steps": 1,
+            "total_distance": 0.7074554294975689,
+            "edges": [
+              0.7074554294975689
+            ]
+          },
+          {
+            "route": [
+              149,
+              74
+            ],
+            "bottleneck": 0.7074554294975689,
+            "steps": 1,
+            "total_distance": 0.7074554294975689,
+            "edges": [
+              0.7074554294975689
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.0,
+      "reduction_both_128": 0.0
+    },
+    {
+      "pair": 18,
+      "start": 157,
+      "end": 36,
+      "direct": {
+        "64": 0.9260204081632653,
+        "128": 0.9207836456558773
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              157,
+              179,
+              36
+            ],
+            "bottleneck": 0.8293241695303551,
+            "steps": 2,
+            "total_distance": 1.5120245914712833,
+            "edges": [
+              0.8293241695303551,
+              0.6827004219409283
+            ]
+          },
+          {
+            "route": [
+              157,
+              88,
+              147,
+              36
+            ],
+            "bottleneck": 0.7550387596899225,
+            "steps": 3,
+            "total_distance": 2.0116724843797176,
+            "edges": [
+              0.7550387596899225,
+              0.6908548707753479,
+              0.5657788539144472
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              157,
+              179,
+              36
+            ],
+            "bottleneck": 0.826124319679175,
+            "steps": 2,
+            "total_distance": 1.5107332347338427,
+            "edges": [
+              0.826124319679175,
+              0.6846089150546678
+            ]
+          },
+          {
+            "route": [
+              157,
+              88,
+              181,
+              36
+            ],
+            "bottleneck": 0.7479355092410539,
+            "steps": 3,
+            "total_distance": 2.008269182405447,
+            "edges": [
+              0.7479355092410539,
+              0.7126296522269676,
+              0.5477040209374257
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.10442128249063576,
+      "reduction_both_128": 0.10280300526979513
+    },
+    {
+      "pair": 19,
+      "start": 124,
+      "end": 71,
+      "direct": {
+        "64": 0.8227848101265823,
+        "128": 0.8199364769118006
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              124,
+              239,
+              161,
+              71
+            ],
+            "bottleneck": 0.7578579743888242,
+            "steps": 3,
+            "total_distance": 2.143581144867713,
+            "edges": [
+              0.7578579743888242,
+              0.6793103448275862,
+              0.7064128256513026
+            ]
+          },
+          {
+            "route": [
+              124,
+              226,
+              71
+            ],
+            "bottleneck": 0.75,
+            "steps": 2,
+            "total_distance": 1.4882431233362912,
+            "edges": [
+              0.75,
+              0.738243123336291
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              124,
+              239,
+              161,
+              71
+            ],
+            "bottleneck": 0.7497832996243861,
+            "steps": 3,
+            "total_distance": 2.1318147986227833,
+            "edges": [
+              0.7497832996243861,
+              0.6784492588369442,
+              0.7035822401614531
+            ]
+          },
+          {
+            "route": [
+              124,
+              226,
+              71
+            ],
+            "bottleneck": 0.7526722090261283,
+            "steps": 2,
+            "total_distance": 1.4835270620982566,
+            "edges": [
+              0.7526722090261283,
+              0.7308548530721283
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.07891107728127533,
+      "reduction_both_128": 0.08203595007629816
+    },
+    {
+      "pair": 20,
+      "start": 51,
+      "end": 223,
+      "direct": {
+        "64": 0.8238482384823849,
+        "128": 0.822311289245157
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              51,
+              172,
+              223
+            ],
+            "bottleneck": 0.7729257641921398,
+            "steps": 2,
+            "total_distance": 1.3876389811497458,
+            "edges": [
+              0.7729257641921398,
+              0.614713216957606
+            ]
+          },
+          {
+            "route": [
+              51,
+              41,
+              223
+            ],
+            "bottleneck": 0.7866666666666666,
+            "steps": 2,
+            "total_distance": 1.5048385926731953,
+            "edges": [
+              0.7866666666666666,
+              0.7181719260065288
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              51,
+              172,
+              223
+            ],
+            "bottleneck": 0.7731277533039648,
+            "steps": 2,
+            "total_distance": 1.38337135105537,
+            "edges": [
+              0.7731277533039648,
+              0.6102435977514054
+            ]
+          },
+          {
+            "route": [
+              51,
+              91,
+              223
+            ],
+            "bottleneck": 0.7804222648752399,
+            "steps": 2,
+            "total_distance": 1.55333177232083,
+            "edges": [
+              0.7804222648752399,
+              0.77290950744559
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.04513157894736852,
+      "reduction_both_128": 0.050940592592823575
+    },
+    {
+      "pair": 21,
+      "start": 11,
+      "end": 107,
+      "direct": {
+        "64": 0.9590973201692524,
+        "128": 0.9559393725766655
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              11,
+              141,
+              107
+            ],
+            "bottleneck": 0.9074380165289256,
+            "steps": 2,
+            "total_distance": 1.5730189068655163,
+            "edges": [
+              0.9074380165289256,
+              0.6655808903365906
+            ]
+          },
+          {
+            "route": [
+              11,
+              72,
+              107
+            ],
+            "bottleneck": 0.8828571428571429,
+            "steps": 2,
+            "total_distance": 1.7204329004329004,
+            "edges": [
+              0.8828571428571429,
+              0.8375757575757575
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              11,
+              141,
+              107
+            ],
+            "bottleneck": 0.9093904448105437,
+            "steps": 2,
+            "total_distance": 1.580935160257698,
+            "edges": [
+              0.9093904448105437,
+              0.6715447154471544
+            ]
+          },
+          {
+            "route": [
+              11,
+              72,
+              107
+            ],
+            "bottleneck": 0.8858578607322326,
+            "steps": 2,
+            "total_distance": 1.7290189549571566,
+            "edges": [
+              0.8858578607322326,
+              0.843161094224924
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.05386242100145833,
+      "reduction_both_128": 0.04869443512997329
+    },
+    {
+      "pair": 22,
+      "start": 0,
+      "end": 132,
+      "direct": {
+        "64": 0.7936507936507936,
+        "128": 0.7918502202643172
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              0,
+              179,
+              132
+            ],
+            "bottleneck": 0.6428571428571429,
+            "steps": 2,
+            "total_distance": 1.2613240418118468,
+            "edges": [
+              0.6428571428571429,
+              0.6184668989547039
+            ]
+          },
+          {
+            "route": [
+              0,
+              185,
+              224,
+              205,
+              233,
+              212,
+              147,
+              132
+            ],
+            "bottleneck": 0.6594885598923284,
+            "steps": 7,
+            "total_distance": 4.405736249417301,
+            "edges": [
+              0.6585760517799353,
+              0.6530612244897959,
+              0.6594885598923284,
+              0.6435786435786436,
+              0.6409666283084005,
+              0.5298507462686567,
+              0.6202143950995406
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              0,
+              179,
+              132
+            ],
+            "bottleneck": 0.6423963133640553,
+            "steps": 2,
+            "total_distance": 1.259723261557351,
+            "edges": [
+              0.6423963133640553,
+              0.6173269481932956
+            ]
+          },
+          {
+            "route": [
+              0,
+              185,
+              202,
+              231,
+              233,
+              212,
+              147,
+              132
+            ],
+            "bottleneck": 0.6607058823529411,
+            "steps": 7,
+            "total_distance": 4.396662115816142,
+            "edges": [
+              0.6588139723801787,
+              0.6288252714708786,
+              0.6607058823529411,
+              0.6537438236412011,
+              0.6398978433598184,
+              0.5257779842080818,
+              0.6288973384030419
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.1690444145356662,
+      "reduction_both_128": 0.16561760615233578
+    },
+    {
+      "pair": 23,
+      "start": 37,
+      "end": 162,
+      "direct": {
+        "64": 0.8333333333333334,
+        "128": 0.8365902964959568
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              37,
+              141,
+              162
+            ],
+            "bottleneck": 0.7543604651162791,
+            "steps": 2,
+            "total_distance": 1.4136370112072942,
+            "edges": [
+              0.7543604651162791,
+              0.6592765460910152
+            ]
+          },
+          {
+            "route": [
+              37,
+              225,
+              162
+            ],
+            "bottleneck": 0.7219430485762144,
+            "steps": 2,
+            "total_distance": 1.4400475443234804,
+            "edges": [
+              0.7219430485762144,
+              0.7181044957472661
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              37,
+              141,
+              162
+            ],
+            "bottleneck": 0.7580007191657677,
+            "steps": 2,
+            "total_distance": 1.413627917290035,
+            "edges": [
+              0.7580007191657677,
+              0.6556271981242673
+            ]
+          },
+          {
+            "route": [
+              37,
+              225,
+              88,
+              162
+            ],
+            "bottleneck": 0.7174550020929259,
+            "steps": 3,
+            "total_distance": 2.0559591157585495,
+            "edges": [
+              0.7174550020929259,
+              0.6300904977375565,
+              0.7084136159280668
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.09476744186046515,
+      "reduction_both_128": 0.09394034052194977
+    },
+    {
+      "pair": 24,
+      "start": 52,
+      "end": 213,
+      "direct": {
+        "64": 0.9177679882525698,
+        "128": 0.8917857142857143
+      },
+      "routes": {
+        "64": [
+          {
+            "route": [
+              52,
+              196,
+              213
+            ],
+            "bottleneck": 0.9086859688195991,
+            "steps": 2,
+            "total_distance": 1.4673846958351577,
+            "edges": [
+              0.9086859688195991,
+              0.5586987270155587
+            ]
+          },
+          {
+            "route": [
+              52,
+              205,
+              213
+            ],
+            "bottleneck": 0.9110251450676983,
+            "steps": 2,
+            "total_distance": 1.559539996552847,
+            "edges": [
+              0.9110251450676983,
+              0.6485148514851485
+            ]
+          }
+        ],
+        "128": [
+          {
+            "route": [
+              52,
+              196,
+              213
+            ],
+            "bottleneck": 0.8797032326444091,
+            "steps": 2,
+            "total_distance": 1.4401389318713944,
+            "edges": [
+              0.8797032326444091,
+              0.5604356992269852
+            ]
+          },
+          {
+            "route": [
+              52,
+              233,
+              213
+            ],
+            "bottleneck": 0.8853333333333333,
+            "steps": 2,
+            "total_distance": 1.490179558869214,
+            "edges": [
+              0.8853333333333333,
+              0.6048462255358807
+            ]
+          }
+        ]
+      },
+      "reduction_both_64": 0.007347001934235986,
+      "reduction_both_128": 0.0072353490855694425
+    }
+  ],
+  "summary": {
+    "64": {
+      "pairs": 24,
+      "median_reduction_both_pools": 0.07483766495901062,
+      "pairs_with_20pct_both": 0,
+      "median_steps_by_pool": [
+        2.0,
+        2.0
+      ]
+    },
+    "128": {
+      "pairs": 24,
+      "median_reduction_both_pools": 0.07796277772403687,
+      "pairs_with_20pct_both": 0,
+      "median_steps_by_pool": [
+        2.0,
+        2.0
+      ]
+    }
+  },
+  "artifacts": {
+    "human-pathways.html": "38520969ac3c113f8316c30dd6b90b20d6a53c84e526bee79cca06883c2b2e33",
+    "human-pathways.png": "258254d61c27c0d62f5f2f6af72971b71dfe1ca53c7a4102b6d64686dd97514a"
+  }
+}

@@ -1,0 +1,1514 @@
+{
+  "question": "Can changes in enclosure topology occur between visually similar observed silhouettes, after matching density, aspect ratio and recording context?",
+  "provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a",
+  "method": "Reuse the same stable-enclosure, visually screened SHFA Bohuslan human cohort. Match bounding-box fill within .05 absolute and aspect ratio within factor 1.3; exclude common site UID, panel, source and source hash. Compare nearest same- vs opposite-enclosure neighbors at 128px using 50 equal-sized draws of reference candidates per query. This is descriptive conditional on geometry and sampling. For display rank cross-enclosure pairs by worst Jaccard distance at 64,128,192px, greedily selecting 16 with distinct site UIDs. Preserve orientation; no synthetic forms. Enclosure presence is stable under one-pixel opening and closing at 128px, not independently archaeologically validated.",
+  "cohort": 246,
+  "matched_queries": 223,
+  "same_vs_opposite_median_gap": 0.0023065794989241485,
+  "same_vs_opposite_mean_gap": 0.0035148142602026435,
+  "fraction_opposite_farther": 0.5112107623318386,
+  "eligible_cross_topology_pairs": 2218,
+  "selected": [
+    {
+      "open": "hr_994c68398b4e_007",
+      "enclosed": "hr_79307613fc62_013",
+      "distances": {
+        "64": 0.41030534351145037,
+        "128": 0.4076190476190476,
+        "192": 0.4089467005076142
+      },
+      "worst_distance": 0.41030534351145037
+    },
+    {
+      "open": "hr_188151ef55d9_011",
+      "enclosed": "hr_74429a62cbce_017",
+      "distances": {
+        "64": 0.4172494172494173,
+        "128": 0.42485380116959065,
+        "192": 0.42411642411642414
+      },
+      "worst_distance": 0.42485380116959065
+    },
+    {
+      "open": "hr_efc7a5affe26_002",
+      "enclosed": "hr_9b85df68eea6_010",
+      "distances": {
+        "64": 0.47570621468926555,
+        "128": 0.47897262207169067,
+        "192": 0.4799045465963326
+      },
+      "worst_distance": 0.4799045465963326
+    },
+    {
+      "open": "hr_2186b39394d2_008",
+      "enclosed": "hr_ac3d8204877b_015",
+      "distances": {
+        "64": 0.4828009828009828,
+        "128": 0.4829388256993544,
+        "192": 0.4889801505817933
+      },
+      "worst_distance": 0.4889801505817933
+    },
+    {
+      "open": "hr_6dece25794b7_002",
+      "enclosed": "hr_535dbdd93c15_003",
+      "distances": {
+        "64": 0.49126984126984125,
+        "128": 0.48736968724939855,
+        "192": 0.4887625477480679
+      },
+      "worst_distance": 0.49126984126984125
+    },
+    {
+      "open": "hr_da9726ee5844_002",
+      "enclosed": "hr_f962d316624b_000",
+      "distances": {
+        "64": 0.5016648168701443,
+        "128": 0.4983370288248337,
+        "192": 0.5025107164727496
+      },
+      "worst_distance": 0.5025107164727496
+    },
+    {
+      "open": "hr_c169211e3a2a_015",
+      "enclosed": "hr_8643e842aaa4_003",
+      "distances": {
+        "64": 0.501123595505618,
+        "128": 0.5055586436909394,
+        "192": 0.5067114093959731
+      },
+      "worst_distance": 0.5067114093959731
+    },
+    {
+      "open": "hr_182b12775fb4_006",
+      "enclosed": "hr_772a0e80ceaf_005",
+      "distances": {
+        "64": 0.53514526710403,
+        "128": 0.5431495696673645,
+        "192": 0.5416536985164436
+      },
+      "worst_distance": 0.5431495696673645
+    },
+    {
+      "open": "hr_5388b96d8752_005",
+      "enclosed": "hr_aee063824a73_004",
+      "distances": {
+        "64": 0.5704514363885089,
+        "128": 0.5658119658119658,
+        "192": 0.5643927806668706
+      },
+      "worst_distance": 0.5704514363885089
+    },
+    {
+      "open": "hr_c762f1240c4e_010",
+      "enclosed": "hr_7a891e648607_014",
+      "distances": {
+        "64": 0.5849624060150376,
+        "128": 0.5762383900928792,
+        "192": 0.5839539607312119
+      },
+      "worst_distance": 0.5849624060150376
+    },
+    {
+      "open": "hr_dceb16ead309_013",
+      "enclosed": "hr_30c3442de17c_009",
+      "distances": {
+        "64": 0.5874067937033969,
+        "128": 0.5814531152970399,
+        "192": 0.5825090135897198
+      },
+      "worst_distance": 0.5874067937033969
+    },
+    {
+      "open": "hr_248d4f5eb92c_000",
+      "enclosed": "hr_d3247c2b0c9a_010",
+      "distances": {
+        "64": 0.5844250363901019,
+        "128": 0.5884047533309327,
+        "192": 0.5883299798792756
+      },
+      "worst_distance": 0.5884047533309327
+    },
+    {
+      "open": "hr_fe35c04b27d0_015",
+      "enclosed": "hr_f191c957783f_006",
+      "distances": {
+        "64": 0.5939024390243902,
+        "128": 0.603437876960193,
+        "192": 0.5980418454935622
+      },
+      "worst_distance": 0.603437876960193
+    },
+    {
+      "open": "hr_7d1682daab22_011",
+      "enclosed": "hr_4a619661c10a_004",
+      "distances": {
+        "64": 0.6153846153846154,
+        "128": 0.6154713576905728,
+        "192": 0.6158554942298043
+      },
+      "worst_distance": 0.6158554942298043
+    },
+    {
+      "open": "hr_ea992bba3e3e_002",
+      "enclosed": "hr_5ae4bbd26241_009",
+      "distances": {
+        "64": 0.6181533646322379,
+        "128": 0.6282945736434109,
+        "192": 0.6181818181818182
+      },
+      "worst_distance": 0.6282945736434109
+    },
+    {
+      "open": "hr_8d510152854c_004",
+      "enclosed": "hr_629075e2b1a8_000",
+      "distances": {
+        "64": 0.647982062780269,
+        "128": 0.6517580872011252,
+        "192": 0.6499434175782723
+      },
+      "worst_distance": 0.6517580872011252
+    }
+  ],
+  "queries": [
+    {
+      "id": "hr_01452d25f4e6_003",
+      "same_candidates": 33,
+      "opposite_candidates": 13,
+      "mean_matched_nearest_distance_gap": 0.030551701753099295
+    },
+    {
+      "id": "hr_025584039316_001",
+      "same_candidates": 32,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": 0.04526990669436968
+    },
+    {
+      "id": "hr_0276b7ee2b03_004",
+      "same_candidates": 45,
+      "opposite_candidates": 25,
+      "mean_matched_nearest_distance_gap": 0.02476363018736319
+    },
+    {
+      "id": "hr_04c98a6f32b5_005",
+      "same_candidates": 45,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": -0.04206399462709189
+    },
+    {
+      "id": "hr_04c98a6f32b5_006",
+      "same_candidates": 28,
+      "opposite_candidates": 14,
+      "mean_matched_nearest_distance_gap": -0.00868915578106896
+    },
+    {
+      "id": "hr_094410a3dcd7_011",
+      "same_candidates": 31,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": -0.10613222593004686
+    },
+    {
+      "id": "hr_094410a3dcd7_012",
+      "same_candidates": 31,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": -0.11130657924936234
+    },
+    {
+      "id": "hr_0a3786c3c471_000",
+      "same_candidates": 28,
+      "opposite_candidates": 13,
+      "mean_matched_nearest_distance_gap": -0.033832974563688244
+    },
+    {
+      "id": "hr_0c40dd0be9ed_004",
+      "same_candidates": 28,
+      "opposite_candidates": 61,
+      "mean_matched_nearest_distance_gap": -0.06746500396795824
+    },
+    {
+      "id": "hr_0c40dd0be9ed_011",
+      "same_candidates": 20,
+      "opposite_candidates": 14,
+      "mean_matched_nearest_distance_gap": -0.028440268527199462
+    },
+    {
+      "id": "hr_0d0f74960396_005",
+      "same_candidates": 25,
+      "opposite_candidates": 15,
+      "mean_matched_nearest_distance_gap": -0.0380639064721399
+    },
+    {
+      "id": "hr_0d1eb79def0c_015",
+      "same_candidates": 22,
+      "opposite_candidates": 40,
+      "mean_matched_nearest_distance_gap": 0.011714310517598676
+    },
+    {
+      "id": "hr_1096e97f70ba_001",
+      "same_candidates": 48,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": 0.0078644941683394
+    },
+    {
+      "id": "hr_133c77a69195_002",
+      "same_candidates": 40,
+      "opposite_candidates": 15,
+      "mean_matched_nearest_distance_gap": -0.04912989354306795
+    },
+    {
+      "id": "hr_140253477b75_001",
+      "same_candidates": 10,
+      "opposite_candidates": 31,
+      "mean_matched_nearest_distance_gap": -0.04706582438684208
+    },
+    {
+      "id": "hr_140253477b75_004",
+      "same_candidates": 54,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": 0.08925648625595403
+    },
+    {
+      "id": "hr_161fe6c26c3c_010",
+      "same_candidates": 35,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": 0.008661620051994407
+    },
+    {
+      "id": "hr_182b12775fb4_006",
+      "same_candidates": 14,
+      "opposite_candidates": 8,
+      "mean_matched_nearest_distance_gap": -0.0347631311071132
+    },
+    {
+      "id": "hr_182b12775fb4_010",
+      "same_candidates": 37,
+      "opposite_candidates": 15,
+      "mean_matched_nearest_distance_gap": -0.007873639151969864
+    },
+    {
+      "id": "hr_188151ef55d9_002",
+      "same_candidates": 13,
+      "opposite_candidates": 4,
+      "mean_matched_nearest_distance_gap": -0.04046966803678188
+    },
+    {
+      "id": "hr_188151ef55d9_004",
+      "same_candidates": 10,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": -0.15451293534831645
+    },
+    {
+      "id": "hr_188151ef55d9_005",
+      "same_candidates": 35,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": 0.0658427690730319
+    },
+    {
+      "id": "hr_188151ef55d9_011",
+      "same_candidates": 27,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": -0.12554700307952324
+    },
+    {
+      "id": "hr_19c89ae5bf11_000",
+      "same_candidates": 23,
+      "opposite_candidates": 8,
+      "mean_matched_nearest_distance_gap": 0.07603718871048963
+    },
+    {
+      "id": "hr_1a12a9ddbd15_005",
+      "same_candidates": 27,
+      "opposite_candidates": 60,
+      "mean_matched_nearest_distance_gap": 0.02598719912158517
+    },
+    {
+      "id": "hr_1e40d12738c5_010",
+      "same_candidates": 7,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.1009320986373168
+    },
+    {
+      "id": "hr_2186b39394d2_007",
+      "same_candidates": 24,
+      "opposite_candidates": 55,
+      "mean_matched_nearest_distance_gap": -0.04033258671467151
+    },
+    {
+      "id": "hr_2186b39394d2_008",
+      "same_candidates": 26,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": -0.12051072025900895
+    },
+    {
+      "id": "hr_2186b39394d2_019",
+      "same_candidates": 15,
+      "opposite_candidates": 33,
+      "mean_matched_nearest_distance_gap": 0.019175888541566245
+    },
+    {
+      "id": "hr_2186e991fece_000",
+      "same_candidates": 38,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": 0.0187375195439524
+    },
+    {
+      "id": "hr_22c8b3c049df_003",
+      "same_candidates": 23,
+      "opposite_candidates": 45,
+      "mean_matched_nearest_distance_gap": 0.02075528611890304
+    },
+    {
+      "id": "hr_23a3f501877c_006",
+      "same_candidates": 42,
+      "opposite_candidates": 14,
+      "mean_matched_nearest_distance_gap": 0.03912318125982787
+    },
+    {
+      "id": "hr_23a3f501877c_007",
+      "same_candidates": 48,
+      "opposite_candidates": 17,
+      "mean_matched_nearest_distance_gap": 0.08248390950012119
+    },
+    {
+      "id": "hr_2456be3759ec_008",
+      "same_candidates": 17,
+      "opposite_candidates": 41,
+      "mean_matched_nearest_distance_gap": 0.014865102305791156
+    },
+    {
+      "id": "hr_248d4f5eb92c_000",
+      "same_candidates": 10,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": -0.014351842569636349
+    },
+    {
+      "id": "hr_24f074fed087_004",
+      "same_candidates": 26,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": -0.025646176863317213
+    },
+    {
+      "id": "hr_25631309d50c_000",
+      "same_candidates": 19,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": -0.05050865368433916
+    },
+    {
+      "id": "hr_2ae9f8192cf4_002",
+      "same_candidates": 24,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": -0.03335786884377103
+    },
+    {
+      "id": "hr_2c6450b9a0b7_007",
+      "same_candidates": 27,
+      "opposite_candidates": 8,
+      "mean_matched_nearest_distance_gap": 0.12125758037444498
+    },
+    {
+      "id": "hr_2c6450b9a0b7_010",
+      "same_candidates": 19,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": 0.060037321764511695
+    },
+    {
+      "id": "hr_2c6450b9a0b7_013",
+      "same_candidates": 7,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.002958918683461551
+    },
+    {
+      "id": "hr_2e44517831ec_007",
+      "same_candidates": 41,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": 0.10381698398954732
+    },
+    {
+      "id": "hr_2e44517831ec_009",
+      "same_candidates": 40,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": 0.017669875654119708
+    },
+    {
+      "id": "hr_2f683da3bc54_006",
+      "same_candidates": 22,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": -0.004365173754835401
+    },
+    {
+      "id": "hr_2fe9f321b226_003",
+      "same_candidates": 26,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": 0.02389969668752302
+    },
+    {
+      "id": "hr_3043940aa3ff_004",
+      "same_candidates": 61,
+      "opposite_candidates": 28,
+      "mean_matched_nearest_distance_gap": 0.058862113915609984
+    },
+    {
+      "id": "hr_30c3442de17c_009",
+      "same_candidates": 15,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.09542118222914525
+    },
+    {
+      "id": "hr_34b90114ff6d_007",
+      "same_candidates": 6,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": -0.017348838939818978
+    },
+    {
+      "id": "hr_3650f2e8b2ef_005",
+      "same_candidates": 25,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": -0.018817290751694492
+    },
+    {
+      "id": "hr_36b2940339e1_008",
+      "same_candidates": 60,
+      "opposite_candidates": 28,
+      "mean_matched_nearest_distance_gap": 0.06643684530300728
+    },
+    {
+      "id": "hr_3a6421d0499f_000",
+      "same_candidates": 20,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": 0.007819855255233188
+    },
+    {
+      "id": "hr_3a6421d0499f_002",
+      "same_candidates": 31,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": 0.1299260040916535
+    },
+    {
+      "id": "hr_3b44b4cc636d_001",
+      "same_candidates": 40,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.024444735435964083
+    },
+    {
+      "id": "hr_3b44b4cc636d_003",
+      "same_candidates": 36,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.07591430592886839
+    },
+    {
+      "id": "hr_3b44b4cc636d_004",
+      "same_candidates": 32,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": -0.10018390978743713
+    },
+    {
+      "id": "hr_3b44b4cc636d_006",
+      "same_candidates": 32,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.02198256493151272
+    },
+    {
+      "id": "hr_3b44b4cc636d_007",
+      "same_candidates": 44,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.0223604271790081
+    },
+    {
+      "id": "hr_3b44b4cc636d_015",
+      "same_candidates": 23,
+      "opposite_candidates": 48,
+      "mean_matched_nearest_distance_gap": 0.07135501272798628
+    },
+    {
+      "id": "hr_3f8646038ac9_009",
+      "same_candidates": 38,
+      "opposite_candidates": 15,
+      "mean_matched_nearest_distance_gap": 0.05922674432130506
+    },
+    {
+      "id": "hr_3fab8bb8a136_003",
+      "same_candidates": 15,
+      "opposite_candidates": 38,
+      "mean_matched_nearest_distance_gap": -0.008948980491556133
+    },
+    {
+      "id": "hr_3fab8bb8a136_005",
+      "same_candidates": 11,
+      "opposite_candidates": 32,
+      "mean_matched_nearest_distance_gap": -0.01771947700642918
+    },
+    {
+      "id": "hr_4217bb56a862_004",
+      "same_candidates": 20,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": 0.01694254941418277
+    },
+    {
+      "id": "hr_4848a04c3b67_002",
+      "same_candidates": 25,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": -0.017653650502320012
+    },
+    {
+      "id": "hr_48739eae5dae_012",
+      "same_candidates": 43,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.008214342005500768
+    },
+    {
+      "id": "hr_4a619661c10a_004",
+      "same_candidates": 12,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": -0.0007956001697770887
+    },
+    {
+      "id": "hr_4c21cade6207_000",
+      "same_candidates": 14,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": -0.010762563862546877
+    },
+    {
+      "id": "hr_4fa521d5936b_005",
+      "same_candidates": 4,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": 0.07348777013001118
+    },
+    {
+      "id": "hr_4fa521d5936b_006",
+      "same_candidates": 9,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.05031487281199906
+    },
+    {
+      "id": "hr_535dbdd93c15_003",
+      "same_candidates": 4,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": -0.11330540221939298
+    },
+    {
+      "id": "hr_53610a2747ea_004",
+      "same_candidates": 37,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": -0.02841960770478563
+    },
+    {
+      "id": "hr_5388b96d8752_005",
+      "same_candidates": 40,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": -0.023290634029576155
+    },
+    {
+      "id": "hr_539ad7c92676_008",
+      "same_candidates": 15,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.03542667251363315
+    },
+    {
+      "id": "hr_539ad7c92676_009",
+      "same_candidates": 47,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": 0.04588885058798018
+    },
+    {
+      "id": "hr_587754377f20_000",
+      "same_candidates": 46,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": 0.04915102357230492
+    },
+    {
+      "id": "hr_5ae4bbd26241_009",
+      "same_candidates": 8,
+      "opposite_candidates": 25,
+      "mean_matched_nearest_distance_gap": -0.07133783161879478
+    },
+    {
+      "id": "hr_5d5f641100df_005",
+      "same_candidates": 46,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": 0.03860621895861492
+    },
+    {
+      "id": "hr_62264f06cbaf_004",
+      "same_candidates": 52,
+      "opposite_candidates": 27,
+      "mean_matched_nearest_distance_gap": 0.04004263296909308
+    },
+    {
+      "id": "hr_629075e2b1a8_000",
+      "same_candidates": 9,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": 0.027415416716980355
+    },
+    {
+      "id": "hr_629075e2b1a8_008",
+      "same_candidates": 16,
+      "opposite_candidates": 8,
+      "mean_matched_nearest_distance_gap": -0.05851096388387134
+    },
+    {
+      "id": "hr_63f15ebdc66b_001",
+      "same_candidates": 44,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.11622914567782136
+    },
+    {
+      "id": "hr_63f15ebdc66b_007",
+      "same_candidates": 47,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.013624285554891731
+    },
+    {
+      "id": "hr_67329436c8ba_000",
+      "same_candidates": 19,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.016102748995453962
+    },
+    {
+      "id": "hr_67329436c8ba_004",
+      "same_candidates": 46,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": -0.01457641807070089
+    },
+    {
+      "id": "hr_6763191d87a3_016",
+      "same_candidates": 38,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.0318264791339321
+    },
+    {
+      "id": "hr_6ba80334665f_005",
+      "same_candidates": 11,
+      "opposite_candidates": 35,
+      "mean_matched_nearest_distance_gap": 0.053655647419735636
+    },
+    {
+      "id": "hr_6d38a99c33eb_010",
+      "same_candidates": 29,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": -0.09513614081019565
+    },
+    {
+      "id": "hr_6dece25794b7_002",
+      "same_candidates": 4,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.008990901201838488
+    },
+    {
+      "id": "hr_7108c5b5d677_002",
+      "same_candidates": 57,
+      "opposite_candidates": 29,
+      "mean_matched_nearest_distance_gap": 0.03716131038372519
+    },
+    {
+      "id": "hr_74429a62cbce_000",
+      "same_candidates": 37,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.03244821183753762
+    },
+    {
+      "id": "hr_74429a62cbce_001",
+      "same_candidates": 37,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.06678519211974426
+    },
+    {
+      "id": "hr_74429a62cbce_002",
+      "same_candidates": 31,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": -0.11788488456951038
+    },
+    {
+      "id": "hr_74429a62cbce_004",
+      "same_candidates": 35,
+      "opposite_candidates": 17,
+      "mean_matched_nearest_distance_gap": -0.039906998972179634
+    },
+    {
+      "id": "hr_74429a62cbce_005",
+      "same_candidates": 28,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.01144598450768845
+    },
+    {
+      "id": "hr_74429a62cbce_006",
+      "same_candidates": 47,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": -0.019603352647745022
+    },
+    {
+      "id": "hr_74429a62cbce_008",
+      "same_candidates": 13,
+      "opposite_candidates": 9,
+      "mean_matched_nearest_distance_gap": 0.040577429563084744
+    },
+    {
+      "id": "hr_74429a62cbce_011",
+      "same_candidates": 22,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": -0.055120901468490524
+    },
+    {
+      "id": "hr_74429a62cbce_017",
+      "same_candidates": 19,
+      "opposite_candidates": 26,
+      "mean_matched_nearest_distance_gap": -0.13572793092464583
+    },
+    {
+      "id": "hr_76e39ca6b6ab_007",
+      "same_candidates": 12,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": -0.06277401538110787
+    },
+    {
+      "id": "hr_772a0e80ceaf_002",
+      "same_candidates": 40,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": -0.036043688502475676
+    },
+    {
+      "id": "hr_772a0e80ceaf_005",
+      "same_candidates": 19,
+      "opposite_candidates": 42,
+      "mean_matched_nearest_distance_gap": -0.09291565332180396
+    },
+    {
+      "id": "hr_79307613fc62_013",
+      "same_candidates": 7,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": -0.18975650144665182
+    },
+    {
+      "id": "hr_79307613fc62_016",
+      "same_candidates": 15,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.11584853694437275
+    },
+    {
+      "id": "hr_79307613fc62_017",
+      "same_candidates": 7,
+      "opposite_candidates": 14,
+      "mean_matched_nearest_distance_gap": 0.03926540498414775
+    },
+    {
+      "id": "hr_79820fc9cc33_000",
+      "same_candidates": 16,
+      "opposite_candidates": 42,
+      "mean_matched_nearest_distance_gap": 0.07757828823379087
+    },
+    {
+      "id": "hr_7a891e648607_006",
+      "same_candidates": 43,
+      "opposite_candidates": 25,
+      "mean_matched_nearest_distance_gap": 0.010583621119281872
+    },
+    {
+      "id": "hr_7a891e648607_007",
+      "same_candidates": 36,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": 0.05899802726707129
+    },
+    {
+      "id": "hr_7a891e648607_013",
+      "same_candidates": 52,
+      "opposite_candidates": 26,
+      "mean_matched_nearest_distance_gap": 0.09717770008111745
+    },
+    {
+      "id": "hr_7a891e648607_014",
+      "same_candidates": 19,
+      "opposite_candidates": 48,
+      "mean_matched_nearest_distance_gap": -0.08190709609735226
+    },
+    {
+      "id": "hr_7a891e648607_017",
+      "same_candidates": 42,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": -0.025897366855812363
+    },
+    {
+      "id": "hr_7b67621c180b_001",
+      "same_candidates": 15,
+      "opposite_candidates": 38,
+      "mean_matched_nearest_distance_gap": 0.15863896195654667
+    },
+    {
+      "id": "hr_7c54a1cd3db7_004",
+      "same_candidates": 1,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.03298035997009155
+    },
+    {
+      "id": "hr_7d1682daab22_002",
+      "same_candidates": 50,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": 0.01781364637691537
+    },
+    {
+      "id": "hr_7d1682daab22_005",
+      "same_candidates": 32,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.0048393539953944555
+    },
+    {
+      "id": "hr_7d1682daab22_011",
+      "same_candidates": 8,
+      "opposite_candidates": 3,
+      "mean_matched_nearest_distance_gap": 0.1131438819180955
+    },
+    {
+      "id": "hr_7db60b6a906d_010",
+      "same_candidates": 24,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": 0.03308205006239255
+    },
+    {
+      "id": "hr_7efbefcf536e_006",
+      "same_candidates": 4,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.08530036186101482
+    },
+    {
+      "id": "hr_7efbefcf536e_011",
+      "same_candidates": 34,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.04811976864270339
+    },
+    {
+      "id": "hr_7efbefcf536e_015",
+      "same_candidates": 2,
+      "opposite_candidates": 4,
+      "mean_matched_nearest_distance_gap": 0.041471627566217
+    },
+    {
+      "id": "hr_80d98792bf08_021",
+      "same_candidates": 43,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": 0.031223199047646012
+    },
+    {
+      "id": "hr_81310283e2c4_005",
+      "same_candidates": 12,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.0017590443693112933
+    },
+    {
+      "id": "hr_84637420a623_003",
+      "same_candidates": 22,
+      "opposite_candidates": 51,
+      "mean_matched_nearest_distance_gap": 0.004226791418647473
+    },
+    {
+      "id": "hr_84637420a623_004",
+      "same_candidates": 7,
+      "opposite_candidates": 9,
+      "mean_matched_nearest_distance_gap": -0.00574010819252426
+    },
+    {
+      "id": "hr_8643e842aaa4_003",
+      "same_candidates": 12,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": -0.05237907882123271
+    },
+    {
+      "id": "hr_8643e842aaa4_004",
+      "same_candidates": 17,
+      "opposite_candidates": 43,
+      "mean_matched_nearest_distance_gap": -0.00255694480602523
+    },
+    {
+      "id": "hr_864fce8d754e_012",
+      "same_candidates": 22,
+      "opposite_candidates": 47,
+      "mean_matched_nearest_distance_gap": -0.019354035669308458
+    },
+    {
+      "id": "hr_864fce8d754e_014",
+      "same_candidates": 12,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": -0.05825399824927089
+    },
+    {
+      "id": "hr_864fce8d754e_016",
+      "same_candidates": 46,
+      "opposite_candidates": 25,
+      "mean_matched_nearest_distance_gap": 0.02732840830440385
+    },
+    {
+      "id": "hr_87c1338f056b_004",
+      "same_candidates": 6,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.05749811544752748
+    },
+    {
+      "id": "hr_87c9f0eb84d2_000",
+      "same_candidates": 11,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": 0.06908221748979576
+    },
+    {
+      "id": "hr_8931f65f87f3_003",
+      "same_candidates": 40,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": -0.03919169998791306
+    },
+    {
+      "id": "hr_8d510152854c_004",
+      "same_candidates": 5,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.09425796413888068
+    },
+    {
+      "id": "hr_8f1744b7c55c_008",
+      "same_candidates": 21,
+      "opposite_candidates": 8,
+      "mean_matched_nearest_distance_gap": 0.02124853532759536
+    },
+    {
+      "id": "hr_8f1744b7c55c_010",
+      "same_candidates": 22,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.0594332329454674
+    },
+    {
+      "id": "hr_8f61f36de637_005",
+      "same_candidates": 39,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": 0.15253220894470038
+    },
+    {
+      "id": "hr_94de8e1645f9_006",
+      "same_candidates": 10,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.0014973917099706947
+    },
+    {
+      "id": "hr_957dbd074b11_005",
+      "same_candidates": 17,
+      "opposite_candidates": 29,
+      "mean_matched_nearest_distance_gap": -0.018616153577051507
+    },
+    {
+      "id": "hr_994c68398b4e_007",
+      "same_candidates": 9,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": -0.11916199984638334
+    },
+    {
+      "id": "hr_9b85df68eea6_010",
+      "same_candidates": 9,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": -0.14289015441314734
+    },
+    {
+      "id": "hr_9c1d100add04_000",
+      "same_candidates": 9,
+      "opposite_candidates": 27,
+      "mean_matched_nearest_distance_gap": -0.017656312771864094
+    },
+    {
+      "id": "hr_9c1d100add04_004",
+      "same_candidates": 24,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": 0.05645121716990304
+    },
+    {
+      "id": "hr_9c53570cf54d_001",
+      "same_candidates": 27,
+      "opposite_candidates": 60,
+      "mean_matched_nearest_distance_gap": -0.02360454628604223
+    },
+    {
+      "id": "hr_9c9d33c0c4b2_004",
+      "same_candidates": 17,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": -0.014484675056423656
+    },
+    {
+      "id": "hr_9d26de8c35a7_007",
+      "same_candidates": 1,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": 0.01804235090751949
+    },
+    {
+      "id": "hr_9d4e98329842_003",
+      "same_candidates": 34,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": 0.04758248399581182
+    },
+    {
+      "id": "hr_9d62e94a97f0_007",
+      "same_candidates": 19,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": 0.03695727837823685
+    },
+    {
+      "id": "hr_9d62e94a97f0_010",
+      "same_candidates": 12,
+      "opposite_candidates": 3,
+      "mean_matched_nearest_distance_gap": -0.004850842388052774
+    },
+    {
+      "id": "hr_9dda640ff6d1_011",
+      "same_candidates": 6,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": 0.015089612273784813
+    },
+    {
+      "id": "hr_9e1107f8367c_008",
+      "same_candidates": 50,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.0866656086091243
+    },
+    {
+      "id": "hr_9e1107f8367c_009",
+      "same_candidates": 30,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": -0.02091509657382783
+    },
+    {
+      "id": "hr_9e1107f8367c_012",
+      "same_candidates": 22,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.024819581419803106
+    },
+    {
+      "id": "hr_a01961ee6a4a_000",
+      "same_candidates": 38,
+      "opposite_candidates": 17,
+      "mean_matched_nearest_distance_gap": 0.09534689377062962
+    },
+    {
+      "id": "hr_a19189985168_001",
+      "same_candidates": 21,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.02479615605253557
+    },
+    {
+      "id": "hr_a4a2bfb01a53_005",
+      "same_candidates": 17,
+      "opposite_candidates": 3,
+      "mean_matched_nearest_distance_gap": -0.014211127049271959
+    },
+    {
+      "id": "hr_a524dc07164a_008",
+      "same_candidates": 48,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": -0.002978840334588988
+    },
+    {
+      "id": "hr_a5611532362e_000",
+      "same_candidates": 11,
+      "opposite_candidates": 11,
+      "mean_matched_nearest_distance_gap": 0.004359729010784519
+    },
+    {
+      "id": "hr_ab5af7d9af6e_001",
+      "same_candidates": 48,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": 0.01937020644794406
+    },
+    {
+      "id": "hr_ac3d8204877b_015",
+      "same_candidates": 15,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.04085259922292222
+    },
+    {
+      "id": "hr_aee063824a73_003",
+      "same_candidates": 46,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": -0.007900603824681336
+    },
+    {
+      "id": "hr_aee063824a73_004",
+      "same_candidates": 25,
+      "opposite_candidates": 63,
+      "mean_matched_nearest_distance_gap": -0.002884543379001976
+    },
+    {
+      "id": "hr_af4439efcdbd_001",
+      "same_candidates": 57,
+      "opposite_candidates": 28,
+      "mean_matched_nearest_distance_gap": 0.03274460848646653
+    },
+    {
+      "id": "hr_afc5dc841f6b_002",
+      "same_candidates": 17,
+      "opposite_candidates": 46,
+      "mean_matched_nearest_distance_gap": -0.006051056086964215
+    },
+    {
+      "id": "hr_afc5dc841f6b_003",
+      "same_candidates": 44,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": -0.029222212929830058
+    },
+    {
+      "id": "hr_b3e7e7502fc5_000",
+      "same_candidates": 23,
+      "opposite_candidates": 48,
+      "mean_matched_nearest_distance_gap": -0.03452347839413048
+    },
+    {
+      "id": "hr_b51e1a94b9c5_005",
+      "same_candidates": 18,
+      "opposite_candidates": 44,
+      "mean_matched_nearest_distance_gap": 0.06775247379090761
+    },
+    {
+      "id": "hr_b51e1a94b9c5_010",
+      "same_candidates": 7,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": -0.07420812333473475
+    },
+    {
+      "id": "hr_b686e6ae8f23_001",
+      "same_candidates": 46,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": 0.08657770642162069
+    },
+    {
+      "id": "hr_b6a8b964c77a_006",
+      "same_candidates": 24,
+      "opposite_candidates": 49,
+      "mean_matched_nearest_distance_gap": -0.019490791012820217
+    },
+    {
+      "id": "hr_b893741f5c28_003",
+      "same_candidates": 22,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": 0.0023065794989241485
+    },
+    {
+      "id": "hr_b8a109eb58d4_004",
+      "same_candidates": 41,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.03092801630193657
+    },
+    {
+      "id": "hr_bbf2e67726d4_000",
+      "same_candidates": 9,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": -0.11115007099927547
+    },
+    {
+      "id": "hr_c0dd4e77d054_003",
+      "same_candidates": 12,
+      "opposite_candidates": 39,
+      "mean_matched_nearest_distance_gap": -0.07344696766728642
+    },
+    {
+      "id": "hr_c169211e3a2a_007",
+      "same_candidates": 52,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.036149312976966025
+    },
+    {
+      "id": "hr_c169211e3a2a_015",
+      "same_candidates": 27,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": 0.0050403918686331714
+    },
+    {
+      "id": "hr_c169211e3a2a_018",
+      "same_candidates": 19,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": 0.025948993262575798
+    },
+    {
+      "id": "hr_c169211e3a2a_020",
+      "same_candidates": 25,
+      "opposite_candidates": 55,
+      "mean_matched_nearest_distance_gap": -0.027966345383155237
+    },
+    {
+      "id": "hr_c4c829c9668e_001",
+      "same_candidates": 9,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": -0.032567754216793095
+    },
+    {
+      "id": "hr_c50a8099c3de_008",
+      "same_candidates": 48,
+      "opposite_candidates": 23,
+      "mean_matched_nearest_distance_gap": -0.007919272786576255
+    },
+    {
+      "id": "hr_c762f1240c4e_005",
+      "same_candidates": 11,
+      "opposite_candidates": 13,
+      "mean_matched_nearest_distance_gap": 0.04607201653451074
+    },
+    {
+      "id": "hr_c762f1240c4e_010",
+      "same_candidates": 42,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": -0.033702302335681715
+    },
+    {
+      "id": "hr_c9b116d24a3f_000",
+      "same_candidates": 30,
+      "opposite_candidates": 5,
+      "mean_matched_nearest_distance_gap": 0.13224364559249246
+    },
+    {
+      "id": "hr_ca719453f0a4_000",
+      "same_candidates": 52,
+      "opposite_candidates": 27,
+      "mean_matched_nearest_distance_gap": 0.006820331810455196
+    },
+    {
+      "id": "hr_ca719453f0a4_005",
+      "same_candidates": 5,
+      "opposite_candidates": 21,
+      "mean_matched_nearest_distance_gap": -0.057929973617336865
+    },
+    {
+      "id": "hr_ca719453f0a4_008",
+      "same_candidates": 56,
+      "opposite_candidates": 27,
+      "mean_matched_nearest_distance_gap": 0.00356552031913159
+    },
+    {
+      "id": "hr_ca719453f0a4_009",
+      "same_candidates": 48,
+      "opposite_candidates": 19,
+      "mean_matched_nearest_distance_gap": 0.10252528688358314
+    },
+    {
+      "id": "hr_cc95e1f5fe32_000",
+      "same_candidates": 32,
+      "opposite_candidates": 13,
+      "mean_matched_nearest_distance_gap": 0.06038106890791703
+    },
+    {
+      "id": "hr_d3247c2b0c9a_010",
+      "same_candidates": 4,
+      "opposite_candidates": 4,
+      "mean_matched_nearest_distance_gap": -0.014895465561136745
+    },
+    {
+      "id": "hr_d39e22ab4acb_000",
+      "same_candidates": 2,
+      "opposite_candidates": 14,
+      "mean_matched_nearest_distance_gap": 0.09617356778657278
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_004",
+      "same_candidates": 13,
+      "opposite_candidates": 10,
+      "mean_matched_nearest_distance_gap": -0.0692201483067929
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_005",
+      "same_candidates": 34,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": 0.03731891143151623
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_007",
+      "same_candidates": 23,
+      "opposite_candidates": 15,
+      "mean_matched_nearest_distance_gap": 0.03840701000755709
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_008",
+      "same_candidates": 52,
+      "opposite_candidates": 25,
+      "mean_matched_nearest_distance_gap": 0.030977150488483405
+    },
+    {
+      "id": "hr_d3c5fbe58dc9_011",
+      "same_candidates": 22,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": 0.10314776151922381
+    },
+    {
+      "id": "hr_d421a8fa14d9_004",
+      "same_candidates": 37,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.010253401318060646
+    },
+    {
+      "id": "hr_d9344c147a0e_001",
+      "same_candidates": 36,
+      "opposite_candidates": 20,
+      "mean_matched_nearest_distance_gap": -0.005987640778768839
+    },
+    {
+      "id": "hr_da9726ee5844_002",
+      "same_candidates": 9,
+      "opposite_candidates": 9,
+      "mean_matched_nearest_distance_gap": 0.0382924570324109
+    },
+    {
+      "id": "hr_da9726ee5844_004",
+      "same_candidates": 57,
+      "opposite_candidates": 28,
+      "mean_matched_nearest_distance_gap": 0.014308266943220717
+    },
+    {
+      "id": "hr_dc9c9a7a59e7_001",
+      "same_candidates": 1,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": -0.0048965308428809175
+    },
+    {
+      "id": "hr_dceb16ead309_013",
+      "same_candidates": 13,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": -0.004799629803695733
+    },
+    {
+      "id": "hr_e0fd6739bcb9_013",
+      "same_candidates": 22,
+      "opposite_candidates": 52,
+      "mean_matched_nearest_distance_gap": -0.018860071974873903
+    },
+    {
+      "id": "hr_e37ace2eac8b_008",
+      "same_candidates": 7,
+      "opposite_candidates": 9,
+      "mean_matched_nearest_distance_gap": -0.04610310834803746
+    },
+    {
+      "id": "hr_e37ace2eac8b_009",
+      "same_candidates": 2,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": -0.009860814497218807
+    },
+    {
+      "id": "hr_e687038aec93_001",
+      "same_candidates": 18,
+      "opposite_candidates": 4,
+      "mean_matched_nearest_distance_gap": -0.00016398178554819065
+    },
+    {
+      "id": "hr_e6fa107f214c_000",
+      "same_candidates": 22,
+      "opposite_candidates": 52,
+      "mean_matched_nearest_distance_gap": -0.008460529740354904
+    },
+    {
+      "id": "hr_e70986af1316_003",
+      "same_candidates": 5,
+      "opposite_candidates": 6,
+      "mean_matched_nearest_distance_gap": 0.016127682239911515
+    },
+    {
+      "id": "hr_e84aae3d1c12_013",
+      "same_candidates": 1,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": 0.08786246290793397
+    },
+    {
+      "id": "hr_ea992bba3e3e_002",
+      "same_candidates": 38,
+      "opposite_candidates": 18,
+      "mean_matched_nearest_distance_gap": -0.08733503139495818
+    },
+    {
+      "id": "hr_edb7f61372cf_005",
+      "same_candidates": 44,
+      "opposite_candidates": 26,
+      "mean_matched_nearest_distance_gap": 0.027341614531707067
+    },
+    {
+      "id": "hr_edb7f61372cf_006",
+      "same_candidates": 26,
+      "opposite_candidates": 16,
+      "mean_matched_nearest_distance_gap": -0.0636068479431201
+    },
+    {
+      "id": "hr_efc7a5affe26_002",
+      "same_candidates": 10,
+      "opposite_candidates": 12,
+      "mean_matched_nearest_distance_gap": 0.020480192101162194
+    },
+    {
+      "id": "hr_f18fb50765ca_004",
+      "same_candidates": 2,
+      "opposite_candidates": 1,
+      "mean_matched_nearest_distance_gap": 0.0705982862599721
+    },
+    {
+      "id": "hr_f191c957783f_003",
+      "same_candidates": 25,
+      "opposite_candidates": 4,
+      "mean_matched_nearest_distance_gap": 0.07299360171975718
+    },
+    {
+      "id": "hr_f191c957783f_006",
+      "same_candidates": 23,
+      "opposite_candidates": 40,
+      "mean_matched_nearest_distance_gap": -0.008915373949260097
+    },
+    {
+      "id": "hr_f1da67cd8018_007",
+      "same_candidates": 58,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.09086867888542521
+    },
+    {
+      "id": "hr_f1da67cd8018_011",
+      "same_candidates": 57,
+      "opposite_candidates": 28,
+      "mean_matched_nearest_distance_gap": 0.08206158983539841
+    },
+    {
+      "id": "hr_f202870ba728_002",
+      "same_candidates": 43,
+      "opposite_candidates": 24,
+      "mean_matched_nearest_distance_gap": 0.016302487219185258
+    },
+    {
+      "id": "hr_f4633f6c8e3f_000",
+      "same_candidates": 18,
+      "opposite_candidates": 2,
+      "mean_matched_nearest_distance_gap": 0.05568907179350593
+    },
+    {
+      "id": "hr_f5e930dde312_014",
+      "same_candidates": 22,
+      "opposite_candidates": 40,
+      "mean_matched_nearest_distance_gap": -0.0018456153751430838
+    },
+    {
+      "id": "hr_f5e930dde312_016",
+      "same_candidates": 23,
+      "opposite_candidates": 57,
+      "mean_matched_nearest_distance_gap": -0.0020198382652837467
+    },
+    {
+      "id": "hr_f7189ea325f1_000",
+      "same_candidates": 58,
+      "opposite_candidates": 27,
+      "mean_matched_nearest_distance_gap": -0.01744645479247127
+    },
+    {
+      "id": "hr_f962d316624b_000",
+      "same_candidates": 14,
+      "opposite_candidates": 22,
+      "mean_matched_nearest_distance_gap": -0.06529694541612446
+    },
+    {
+      "id": "hr_f9f3432014c8_000",
+      "same_candidates": 19,
+      "opposite_candidates": 48,
+      "mean_matched_nearest_distance_gap": 0.004713275297909762
+    },
+    {
+      "id": "hr_fe35c04b27d0_015",
+      "same_candidates": 61,
+      "opposite_candidates": 31,
+      "mean_matched_nearest_distance_gap": -0.06225289669808909
+    },
+    {
+      "id": "hr_ff9cdf8ae935_005",
+      "same_candidates": 23,
+      "opposite_candidates": 7,
+      "mean_matched_nearest_distance_gap": -0.008510961044433772
+    }
+  ],
+  "artifact_sha256": "a715e5c94055d43e315bcbeb94753b085c558fb1a73f316c0d9bd6528f68e09a"
+}
