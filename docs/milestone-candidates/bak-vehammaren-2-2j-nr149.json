@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Bak Vehammaren 2:2j nr149; two provisional observations, neither independently eligible.",
+  "records": [
+    {
+      "source_id": "shfa_134283",
+      "source_sha256": "371cf982917a2714982ac17d2aa054a92c9ac17b96fef2b36952ded39129fc58",
+      "source_url": "https://shfa.dh.gu.se/image/134283",
+      "figma_board": "84:2",
+      "figma_candidate": "84:4",
+      "figma_export_sha256": "9830c7117935fb05bea86bd268ee97e5b2cdbef907345b930167112cfb86ca3c",
+      "submission_id": "383f99a83a044c18bf689791",
+      "eligible_ids": [],
+      "excluded_from_count": [
+        "new-review-371cf982917a-animal-like-outline-complex",
+        "new-review-371cf982917a-interior-strokes"
+      ],
+      "source_mask_iou": 1,
+      "minimum_element_iou": 1,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/astra-fleet/jobs/371cf982917a2714982ac17d2aa054a92c9ac17b96fef2b36952ded39129fc58/source-review-v2/scene.json",
+      "eligibility_reason": "The outline and interior strokes may belong to the same animal-like composition; the association and motif boundaries remain provisional. Both withheld. Cropped right edge strokes and modern scale/text excluded; no inferred connections.",
+      "source_rights": "Archive: recorded CC BY 4.0, Johannes Bøe / Universitetet i Bergen via SHFA; separate source provenance.",
+      "native_dimensions": [
+        3197,
+        2183
+      ]
+    }
+  ]
+}
