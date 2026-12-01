@@ -1,4 +1,4 @@
-import {reliefPixels} from './relief-model.mjs';
+import {cameraProjection,reliefPixels} from './relief-model.mjs';
 
 const vertex=`
 attribute vec2 position;
@@ -22,6 +22,7 @@ uniform vec2 center;
 uniform vec2 screenSize;
 uniform float scale;
 uniform float tilt;
+uniform float yaw;
 uniform float azimuth;
 uniform float elevation;
 uniform float depth;
@@ -39,6 +40,11 @@ float noise(vec2 p){
 }
 vec2 stoneUV(vec2 p){
   return (origin+p*modelScale)*.82+vec2(.17,.31);
+}
+vec2 stoneNormal(vec2 uv){
+  vec2 n=texture2D(stoneShape,uv).rg*2.-1.;
+  n*=1.-2.*mod(floor(uv),2.);
+  return vec2(n.x,-n.y);
 }
 vec3 sampleField(vec2 p){
   vec2 uv=p/frame;
@@ -69,15 +75,15 @@ float heightAt(vec2 p){
   }
   return surface/modelScale-depth*maxDepth*d*peck;
 }
-vec2 intersectSurface(vec2 base,float tangent){
-  if(tangent<.001)return base;
+vec2 intersectSurface(vec2 base,vec2 ray){
+  if(length(ray)<.001)return base;
   float upper=.011/modelScale;
   float lower=(-.011-depth*.0038)/modelScale;
   float stepSize=(upper-lower)/24.;
   float top=upper;
   for(int i=1;i<=24;i++){
     float z=top-stepSize*float(i);
-    if(heightAt(base+vec2(0.,z*tangent))>=z){
+    if(heightAt(base+ray*z)>=z){
       lower=z;
       upper=z+stepSize;
       break;
@@ -85,17 +91,19 @@ vec2 intersectSurface(vec2 base,float tangent){
   }
   for(int i=0;i<5;i++){
     float z=(upper+lower)*.5;
-    if(heightAt(base+vec2(0.,z*tangent))>=z)lower=z;
+    if(heightAt(base+ray*z)>=z)lower=z;
     else upper=z;
   }
-  return base+vec2(0.,(upper+lower)*.5*tangent);
+  return base+ray*((upper+lower)*.5);
 }
 void main(){
   float c=cos(tilt),s=sin(tilt);
   float aspect=screenSize.x/screenSize.y;
   vec2 q=vec2((screen.x-.5)*aspect,(.5-screen.y))*scale;
-  vec2 base=center+vec2(q.x,q.y/c);
-  vec2 p=intersectSurface(base,s/c);
+  vec2 right=vec2(cos(yaw),sin(yaw));
+  vec2 forward=vec2(-right.y,right.x);
+  vec2 base=center+right*q.x+forward*(q.y/c);
+  vec2 p=intersectSurface(base,forward*(s/c));
   float h=heightAt(p);
   float eps=max(.00027/modelScale,min(.0012/modelScale,scale/screenSize.y*.48));
   float dx=(heightAt(p+vec2(eps,0))-heightAt(p-vec2(eps,0)))/(2.*eps);
@@ -104,16 +112,13 @@ void main(){
   vec3 fieldValue=sampleField(p);
   float d=profile(fieldValue);
   float cut=fieldValue.b;
-  vec2 micro=texture2D(stoneShape,uv).rg*2.-1.;
-  micro.y=-micro.y;
+  vec2 micro=stoneNormal(uv);
   float footprint=scale*modelScale/screenSize.y;
   float overview=smoothstep(.00055,.00165,footprint);
   float detail=clamp(.00085/footprint,.12,1.)*(1.-.55*overview);
-  vec2 floorGrain=texture2D(stoneShape,uv*3.1+vec2(.37,.81)).rg*2.-1.;
-  floorGrain.y=-floorGrain.y;
+  vec2 floorGrain=stoneNormal(uv*3.1+vec2(.37,.81));
   float closeDetail=1.-smoothstep(.00028,.0012,footprint);
-  vec2 highGrain=texture2D(stoneShape,uv*4.7+vec2(.21,.53)).rg*2.-1.;
-  highGrain.y=-highGrain.y;
+  vec2 highGrain=stoneNormal(uv*4.7+vec2(.21,.53));
   vec2 bump=(mix(micro*.38,floorGrain*.34,cut*.58)+highGrain*.22*closeDetail)*detail;
   vec3 n=normalize(vec3(-dx+bump.x,-dy+bump.y,1.));
   vec3 light=vec3(cos(azimuth)*cos(elevation),sin(azimuth)*cos(elevation),sin(elevation));
@@ -135,16 +140,17 @@ void main(){
   vec3 fresh=mix(rock,vec3(dot(rock,vec3(.2126,.7152,.0722))),.25)*1.17;
   rock=mix(rock,fresh,cut*.58*(1.-.7*overview));
   float cavity=smoothstep(0.,.55,d);
-  vec2 pixel=vec2(scale/screenSize.y,scale/(screenSize.y*c));
+  vec2 pixelX=right*scale/screenSize.y;
+  vec2 pixelY=forward*scale/(screenSize.y*c);
   float coverage=.4*cut;
-  coverage+=.15*sampleField(p+vec2(pixel.x*.36,pixel.y*.36)).b;
-  coverage+=.15*sampleField(p+vec2(-pixel.x*.36,pixel.y*.36)).b;
-  coverage+=.15*sampleField(p+vec2(pixel.x*.36,-pixel.y*.36)).b;
-  coverage+=.15*sampleField(p-vec2(pixel.x*.36,pixel.y*.36)).b;
+  coverage+=.15*sampleField(p+(pixelX+pixelY)*.36).b;
+  coverage+=.15*sampleField(p+(-pixelX+pixelY)*.36).b;
+  coverage+=.15*sampleField(p+(pixelX-pixelY)*.36).b;
+  coverage+=.15*sampleField(p-(pixelX+pixelY)*.36).b;
   float microOcclusion=1.-coverage*mix(.08,.78,overview);
   float ambient=(.28+.34*max(0.,n.z))*(1.-.30*cavity)*microOcclusion;
   vec3 rgb=rock*(ambient*vec3(.86,.94,1.04)+shade*shadow*microOcclusion*1.65*vec3(1.08,1.01,.90));
-  vec3 view=normalize(vec3(0.,-s,c));
+  vec3 view=vec3(-forward*s,c);
   vec3 halfway=normalize(light+view);
   rgb+=vec3(.018)*pow(max(dot(n,halfway),0.),8.)*shadow*shade*(1.-cut*.35);
   gl_FragColor=vec4(pow(clamp(rgb,0.,1.),vec3(1./2.2)),1.);
@@ -195,13 +201,13 @@ export function createReliefRenderer(canvas){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);
-  const uniforms=Object.fromEntries(['field','detailField','detailOrigin','detailSize','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const uniforms=Object.fromEntries(['field','detailField','detailOrigin','detailSize','stoneColor','stoneShape','frame','origin','modelScale','center','screenSize','scale','tilt','yaw','azimuth','elevation','depth','maxDepth'].map(n=>[n,gl.getUniformLocation(program,n)]));
   gl.uniform1i(uniforms.field,0);gl.uniform1i(uniforms.stoneColor,1);gl.uniform1i(uniforms.stoneShape,2);gl.uniform1i(uniforms.detailField,3);gl.uniform2f(uniforms.detailSize,0,0);
   let model=null,materialReady=false;
   function uploadStone(unit,tex,img,mipmap){
     gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
-    for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.REPEAT);
+    for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.MIRRORED_REPEAT);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mipmap?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
     if(mipmap)gl.generateMipmap(gl.TEXTURE_2D);
@@ -226,17 +232,17 @@ export function createReliefRenderer(canvas){
       gl.uniform2f(uniforms.detailOrigin,...tile.start);
       gl.uniform2f(uniforms.detailSize,...tile.size);
     },
-    draw({angle,tilt,elevation,depth,zoom,pan}){
+    draw({angle,tilt,yaw=0,elevation,depth,zoom,pan}){
       if(!model||!canvas.clientWidth||!canvas.clientHeight)return false;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
       const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
       gl.viewport(0,0,w,h);gl.uniform2f(uniforms.screenSize,w,h);
       const t=tilt*Math.PI/180;
-      const fit=Math.max(model.frame[0]/(w/h),model.frame[1]*Math.cos(t))*1.12;
+      const projection=cameraProjection(model.frame,w,h,tilt,yaw,zoom);
       gl.uniform2f(uniforms.center,model.frame[0]*.5+pan[0],model.frame[1]*.5+pan[1]);
-      gl.uniform1f(uniforms.scale,fit/zoom);
-      gl.uniform1f(uniforms.tilt,t);gl.uniform1f(uniforms.azimuth,angle*Math.PI/180);
+      gl.uniform1f(uniforms.scale,projection.scale);
+      gl.uniform1f(uniforms.tilt,t);gl.uniform1f(uniforms.yaw,yaw*Math.PI/180);gl.uniform1f(uniforms.azimuth,angle*Math.PI/180);
       gl.uniform1f(uniforms.elevation,elevation*Math.PI/180);
       gl.uniform1f(uniforms.depth,depth);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);

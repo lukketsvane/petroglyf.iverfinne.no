@@ -84,13 +84,25 @@ export function reliefPixels(alpha,width,height,radius=2) {
 }
 
 
-export function detailWindow(frame,width,height,tilt,zoom,pan) {
-  if(zoom<2||width<=0||height<=0)return null;
+export function cameraProjection(frame,width,height,tilt,yaw=0,zoom=1) {
   const c=Math.cos(tilt*Math.PI/180);
-  const aspect=width/height;
-  const fit=Math.max(frame[0]/aspect,frame[1]*c)*1.12;
-  const scale=fit/zoom;
-  const span=[scale*aspect,scale/c];
+  const a=yaw*Math.PI/180;
+  const x=Math.cos(a),y=Math.sin(a);
+  const w=Math.abs(x)*frame[0]+Math.abs(y)*frame[1];
+  const h=Math.abs(y)*frame[0]+Math.abs(x)*frame[1];
+  const scale=Math.max(w*height/width,h*c)*1.12/zoom;
+  const unit=scale/height;
+  return {scale,c,x,y,offset(dx,dy){
+    return [unit*(x*dx-y*dy/c),unit*(y*dx+x*dy/c)];
+  }};
+}
+
+export function detailWindow(frame,width,height,tilt,zoom,pan,yaw=0) {
+  if(zoom<2||width<=0||height<=0)return null;
+  const projection=cameraProjection(frame,width,height,tilt,yaw,zoom);
+  const {scale,c,x,y}=projection;
+  const horizontal=scale*width/height,vertical=scale/c;
+  const span=[Math.abs(x)*horizontal+Math.abs(y)*vertical,Math.abs(y)*horizontal+Math.abs(x)*vertical];
   const center=[frame[0]*.5+pan[0],frame[1]*.5+pan[1]];
   const pad=Math.max(.035,Math.max(...span)*.22);
   const start=span.map((v,i)=>Math.max(0,center[i]-v*.5-pad));
