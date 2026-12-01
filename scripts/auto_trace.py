@@ -1,8 +1,7 @@
 """Trace clean black-and-white plates without an agent in the loop.
 
-Text-like clusters and what hangs on them (scale bar, arrow) are left out, every other ink component becomes a path,
-and a path is eligible by rule: a substantial, compact-enough component with no other ink within three pixels.
-Whole plates are then accepted or rejected on the QA sheets; nothing is decided path by path.
+Probable text rows, page frames and rulers are excluded without expanding into nearby ink.
+Eligibility is provisional until source review confirms each motif and exclusion.
 
     python scripts/auto_trace.py <out dir for QA sheets> <source folder>...
 
@@ -21,11 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import trace_source as ts  # noqa: E402
 
 
+def glyph_like(c, width, height):
+    x0, y0, x1, y1 = c["bbox"]
+    w, h = x1 - x0, y1 - y0
+    return (c["guess"] not in ("dot", "edge") and 5 <= h <= .0125 * max(width, height) + 8
+            and .12 * h <= w <= 1.4 * h and .1 <= c["pixels"] / (w * h) <= .85)
+
+
 def text_like(components, width, height):
-    """Ids of glyph-sized components standing in a row, plus low components inside the grown box of such a row."""
-    limit = 0.02 * max(width, height) + 12
-    size = lambda c: (c["bbox"][2] - c["bbox"][0], c["bbox"][3] - c["bbox"][1])
-    glyphs = [c for c in components if 5 <= size(c)[1] <= limit and size(c)[0] <= 2.5 * limit]
+    glyphs = [c for c in components if glyph_like(c, width, height)]
     parent = {c["id"]: c["id"] for c in glyphs}
 
     def find(i):
@@ -35,29 +38,52 @@ def text_like(components, width, height):
         return i
 
     for k, a in enumerate(glyphs):
+        ax0, ay0, ax1, ay1 = a["bbox"]
+        ha = ay1 - ay0
         for b in glyphs[k + 1:]:
-            ha, hb = size(a)[1], size(b)[1]
-            gap = max(a["bbox"][0] - b["bbox"][2], b["bbox"][0] - a["bbox"][2], 0)
-            if abs((a["bbox"][1] + a["bbox"][3]) - (b["bbox"][1] + b["bbox"][3])) / 2 < 0.6 * max(ha, hb) and gap < 1.5 * max(ha, hb) and 0.4 < ha / hb < 2.5:
+            bx0, by0, bx1, by1 = b["bbox"]
+            hb = by1 - by0
+            gap = max(ax0 - bx1, bx0 - ax1)
+            if (0 <= gap <= .85 * max(ha, hb) and .67 <= ha / hb <= 1.5
+                    and abs(ay1 - by1) <= .25 * max(ha, hb)):
                 parent[find(a["id"])] = find(b["id"])
     rows = {}
     for c in glyphs:
         rows.setdefault(find(c["id"]), []).append(c)
     out = set()
     for members in rows.values():
-        if len(members) < 4:
+        if len(members) < 3:
             continue
-        ids = {c["id"] for c in members}
-        glyph = float(np.median([size(c)[1] for c in members]))
-        for _ in range(3):
-            chosen = [c for c in components if c["id"] in ids]
-            x0, y0 = min(c["bbox"][0] for c in chosen) - 2.5 * glyph, min(c["bbox"][1] for c in chosen) - 2.5 * glyph
-            x1, y1 = max(c["bbox"][2] for c in chosen) + 2.5 * glyph, max(c["bbox"][3] for c in chosen) + 2.5 * glyph
-            grown = {c["id"] for c in components if size(c)[1] <= 6 * glyph and x0 <= (c["bbox"][0] + c["bbox"][2]) / 2 <= x1 and y0 <= (c["bbox"][1] + c["bbox"][3]) / 2 <= y1}
-            if grown <= ids:
-                break
-            ids |= grown
-        out |= ids
+        baseline = np.median([c["bbox"][3] for c in members])
+        glyph = np.median([c["bbox"][3] - c["bbox"][1] for c in members])
+        if all(abs(c["bbox"][3] - baseline) <= .25 * glyph for c in members):
+            out.update(c["id"] for c in members)
+    return out
+
+
+def structural_annotations(components, labels, width, height):
+    out = set()
+    for c in components:
+        x0, y0, x1, y1 = c["bbox"]
+        w, h = x1 - x0, y1 - y0
+        if min(x0/width, y0/height, (width-x1)/width, (height-y1)/height) > .06:
+            continue
+        ratio = max(w,h) / min(w,h)
+        fill = c["pixels"] / (w*h)
+        frame = w >= .35*width and h >= .25*height and fill <= .035
+        ruler = ratio >= 10 and max(w,h) >= .08*max(width,height)
+        if not (frame or ruler):
+            continue
+        mask = labels[y0:y1,x0:x1] == c["id"]
+        row = mask.sum(axis=1).max()/w
+        col = mask.sum(axis=0).max()/h
+        if frame and row >= .55 and col >= .8:
+            out.add(c["id"])
+        elif ruler:
+            coverage = mask.any(axis=0 if w>=h else 1).mean()
+            straight = row if w>=h else col
+            if coverage >= .95 and (straight >= .85 or (ratio >= 15 and fill <= .35)):
+                out.add(c["id"])
     return out
 
 
@@ -68,7 +94,7 @@ def eligible_by_rule(components, labels, left_out):
     for c in components:
         x0, y0, x1, y1 = c["bbox"]
         w, h = x1 - x0, y1 - y0
-        if c["id"] not in traced or c["guess"] != "figure" or c["pixels"] < 250 or min(w, h) < 18 or max(w, h) / min(w, h) > 5:
+        if c["id"] not in traced or c["guess"] != "figure" or glyph_like(c, labels.shape[1], labels.shape[0]) or c["pixels"] < 250 or min(w, h) < 18 or max(w, h) / min(w, h) > 5:
             continue
         a, b = max(0, y0 - 4), max(0, x0 - 4)
         window = labels[a:y1 + 4, b:x1 + 4]
@@ -88,10 +114,12 @@ def trace(folder):
     ts.classify(components, width, height)
     gray = np.asarray(image.convert("L"))
     clean = float((gray > 215).mean() + (labels > 0).mean())
-    left_out = text_like(components, width, height)
+    text_rows = text_like(components, width, height)
+    structures = structural_annotations(components, labels, width, height)
+    left_out = text_rows | structures
     chosen = eligible_by_rule(components, labels, left_out)
     delta = {"schema_version": 2, **{k: info[k] for k in ("source_id", "source_sha256", "frame", "mask", "inventory_sha256")},
-             "exclude": [{"ids": sorted(left_out), "reason": "left out by scripts/auto_trace.py: text-like row or a low component beside one (caption, scale, arrow); may include small carving marks near the caption"}] if left_out else [],
+             "exclude": [{"ids": sorted(ids), "reason": reason} for ids, reason in ((text_rows-structures, "Probable printed glyph row; verify against source"), (structures, "Probable page frame or scale bar; verify against source")) if ids],
              "merge": [], "eligible": chosen}
     (folder / "spec.json").write_text(json.dumps(delta) + "\n", encoding="utf8")
     built = subprocess.run([sys.executable, str(Path(__file__).with_name("trace_source.py")), "build", "--spec", str(folder / "spec.json"), "--out", str(folder / "build")], capture_output=True, text=True)
@@ -108,7 +136,7 @@ def trace(folder):
     colour[chosen] = (0, 150, 60)
     thumb = Image.fromarray(colour[labels])
     thumb.thumbnail((760, 560))
-    (folder / "note.txt").write_text("Eligibility by rule (substantial separate ink component); the plate was accepted as a whole on a QA sheet, paths were not reviewed one by one.\n", encoding="utf8")
+    (folder / "note.txt").write_text("Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.\n", encoding="utf8")
     row = {"source_id": info["source_id"], "site": record["site"], "paths": json.loads(built.stdout.strip().splitlines()[-1])["paths"], "eligible": len(chosen),
            "left_out_text": len(left_out), "clean": round(clean, 3), "folder": str(folder)}
     return row, thumb
