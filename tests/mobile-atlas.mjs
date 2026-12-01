@@ -180,6 +180,9 @@ const single=l.positions.find(p=>p.ids.length===1&&figures.rows[p.i][0]>55&&figu
 assert(single,'no singleton marker');
 await ev("window.__testMap.setView("+JSON.stringify(figures.rows[single.i].slice(0,2))+",19,{animate:false});void 0");await sleep(250);
 const glyphPoint=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(figures.rows[single.i].slice(0,2))+")");
+// Tracings load by area: let the pages under this view arrive before comparing pixels.
+for(let n=-1,k=0;k<40;k++){const m=await ev("performance.getEntriesByType('resource').filter(e=>/thumbs-/.test(e.name)).length");if(m===n)break;n=m;await sleep(1500)}
+await sleep(300);
 const beforeCard=await ev("document.querySelector('canvas.glyphs').toDataURL()");
 await touch('touchStart',[[glyphPoint.x,glyphPoint.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&!!document.querySelector('#card .fig svg')",20);

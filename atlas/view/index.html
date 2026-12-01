@@ -135,10 +135,15 @@ function draw(){
  const c0=Math.max(0,Math.floor(-x/c)),c1=Math.min(columns-1,Math.floor((W-x)/c)),r0=Math.max(0,Math.floor(-y/c)),r1=Math.min(rows-1,Math.floor((H-y)/c));
  for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){
   const a=items[j]?.[k];if(!a)continue;const color=familyColors[a.r[6]]||ink;ctx.fillStyle=color;const left=x+(j+.5)*c-g/2,top=y+(k+.5)*c-g/2;
+  if(!a.path){if(g>=8)want.add(Math.floor(a.i/1000));ctx.beginPath();ctx.arc(left+g/2,top+g/2,Math.max(.8,g*.12),0,Math.PI*2);ctx.fill();continue}
   if(g<25)ctx.drawImage(sprite(a,color),left,top,g,g);
   else{ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(a.path,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
  }
+ for(const p of want)page(p);want.clear();
 }
+// Tracings arrive by page (1,000 figures) when their forms are drawn large enough to read; until then a dot holds the place.
+const want=new Set(),pages=[];let byIndex=[];
+function page(p){if(pages[p])return;pages[p]=get('thumbs-'+p+'.json').then(list=>{list.forEach((d,k)=>{const a=byIndex[p*1000+k];if(a&&d)a.path=new Path2D(d)});render()}).catch(e=>console.error(e))}
 function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
 function zoom(x,y,f){const z=Math.max(.015,Math.min(12,cam.z*f)),ratio=z/cam.z;cam.x=x-(x-cam.x)*ratio;cam.y=y-(y-cam.y)*ratio;cam.z=z;render()}
 let moved=false,down=null,velocity={x:0,y:0,t:0},momentum=0,lastTap=null;
@@ -224,11 +229,11 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
 addEventListener('pagehide',saveCamera);
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),...Array.from({length:Math.ceil(f.rows.length/1000)},(_,i)=>get('thumbs-'+i+'.json'))])).then(([f,m,excluded,review,...parts])=>{
- F=f;const paths=parts.flat(),junk=f.motif_classes.indexOf('non_motif_artifact');
- if(paths.length!==f.rows.length||m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
+get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json')])).then(([f,m,excluded,review])=>{
+ F=f;const junk=f.motif_classes.indexOf('non_motif_artifact');
+ if(m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
  for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
- all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])||!paths[i]?[]:[{r,i,m:m.rows[i],d:paths[i],path:new Path2D(paths[i])}]);
+ all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
  filters();arrange(true);loaded=true;saveCamera();if(embedded)parent.postMessage({type:'ha:ready'},location.origin);
 }).catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
 })();

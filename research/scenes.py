@@ -240,9 +240,14 @@ def thumb_pages(atlas,rows):
     return [d for i in range(math.ceil(rows/PAGE)) for d in json.loads((Path(atlas)/f"thumbs-{i}.json").read_text(encoding="utf8"))]
 
 
-def candidate_thumb(native):
+THUMB_DIGITS=1
+thumb_number=lambda v:f"{round(float(v),THUMB_DIGITS)+0:g}"
+
+
+def path_thumb(native):
     """Absolute M/L/H/V/Z path -> thumbnail fitted to 4..96, its placement [s,tx,ty] and native extent."""
-    require(re.fullmatch(r"[MLHVZ0-9.\-\s]+",native),"Unsupported candidate path")
+    native=native.replace(","," ")
+    require(re.fullmatch(r"[MLHVZ0-9.\-\s]+",native),"Unsupported native path")
     steps=[];x=y=0.0
     for cmd,args in re.findall(r"([MLHVZ])([^MLHVZ]*)",native):
         v=[float(t) for t in args.split()]
@@ -254,8 +259,7 @@ def candidate_thumb(native):
     xy=np.array([t[1:] for t in steps if t])
     lo=xy.min(axis=0);extent=xy.max(axis=0)-lo
     scale=92/max(float(extent.max()),1e-9);offset=(100-extent*scale)/2
-    fmt=lambda v:f"{round(float(v),3)+0:g}"
-    out=["Z" if t is None else t[0]+" ".join(fmt(c) for c in (np.array(t[1:])-lo)*scale+offset) for t in steps]
+    out=["Z" if t is None else t[0]+" ".join(thumb_number(c) for c in (np.array(t[1:])-lo)*scale+offset) for t in steps]
     tx,ty=lo-offset/scale
     return "".join(out),[1/scale,float(tx),float(ty)],[float(lo[0]),float(lo[1]),float(extent[0]),float(extent[1])]
 
@@ -291,22 +295,39 @@ ORDER BY c.element_id""").fetchall()
 
 
 def export_candidates(db,atlas):
-    """Site figure rows, thumbnails and shape metrics = archive rows + every eligible catalogue candidate."""
+    """Site figure rows, thumbnails and shape metrics: every eligible archived figure and catalogue candidate, sorted by place."""
     atlas=Path(atlas)
     read=lambda f:json.loads((atlas/f).read_text(encoding="utf8"))
     F=read("figures.json");M=read("shape-metrics.json")
-    base=sum(not r[17].startswith(CANDIDATE) for r in F["rows"])
-    require(all(r[17].startswith(CANDIDATE) for r in F["rows"][base:]),"Candidate rows must follow the archive rows")
-    rows,metrics,thumbs=F["rows"][:base],M["rows"][:base],thumb_pages(atlas,len(F["rows"]))[:base]
+    keep=[i for i,r in enumerate(F["rows"]) if not r[17].startswith(CANDIDATE)]
+    every=thumb_pages(atlas,len(F["rows"]))
+    rows,metrics,thumbs=[F["rows"][i] for i in keep],[M["rows"][i] for i in keep],[every[i] for i in keep]
+    base=len(rows)
+    def code(key,value):
+        if value not in F[key]:
+            F[key].append(value)
+        return F[key].index(value)
     first={}
     for fid,sid in db.execute("SELECT figure_id,source_id FROM figures ORDER BY figure_id"):
         first.setdefault(sid,[]).append(fid)
     by_id={r[17]:r for r in rows}
     unclassified=F["motif_classes"].index("unclassified_motif")
-    def code(key,value):
-        if value not in F[key]:
-            F[key].append(value)
-        return F[key].index(value)
+    on={r[17] for r in rows}
+    archived=0
+    for fc in db.execute("SELECT * FROM figure_catalog WHERE geometry_status='matched' AND coalesce(atlas_decision,'')!='exclude' AND lat IS NOT NULL ORDER BY figure_id"):
+        if fc[0] in on:
+            continue
+        c=dict(zip([d[0] for d in db.execute("SELECT * FROM figure_catalog LIMIT 0").description],fc))
+        url=c["source_url"] or ""
+        prefix=next((k for k,v in enumerate(F["url_prefixes"]) if v and url.startswith(v)),None)
+        rows.append([round(c["lat"],5),round(c["lon"],5),code("periods",c["period"] or "unknown"),code("countries",c["country"]),c["site"],code("regions",c["region"]),
+            code("families",c["motif_family"]),code("motif_classes",c["motif_class"]),code("archives",c["source_archive"]),code("licences",""),code("rights_holders",""),
+            code("url_prefixes","") if prefix is None else prefix,url if prefix is None else url[len(F["url_prefixes"][prefix]):],c["date_from_year"],c["date_to_year"],
+            code("media_types",c["media_type"]),c["geo_precision_m"],c["figure_id"],0,0])
+        thumbs.append(path_thumb(c["svg_figures_d"])[0])
+        w,h=c["width_px"],c["height_px"]
+        metrics.append([c["aspect_ratio"],c["solidity"],c["compactness"],c["hole_count"],c["component_count"],round(c["area_px2"]/(w*h),5) if w and h else 0,c["dual_trace_qa_status"]])
+        archived+=1
     def catalogue_context(sid):
         # A source with no archived figure on the site yet: its site context straight from the catalogue.
         r=db.execute("SELECT fc.lat,fc.lon,fc.period,fc.country,fc.site,fc.region,fc.source_archive,fc.date_from_year,fc.date_to_year,fc.media_type,fc.geo_precision_m,s.source_url FROM figure_catalog fc JOIN sources s USING(source_id) WHERE fc.source_id=? AND fc.lat IS NOT NULL ORDER BY fc.figure_id LIMIT 1",(sid,)).fetchone()
@@ -321,12 +342,16 @@ def export_candidates(db,atlas):
         if not context:
             unplaced.add(eid)
             continue
-        thumb,_,extent=candidate_thumb(native)
+        thumb,_,extent=path_thumb(native)
         row=list(context)
         row[6],row[7],row[17],row[18],row[19]=0,unclassified,eid,0,0
         row[13]=context[13] if start is None else start
         row[14]=context[14] if end is None else end
         rows.append(row);thumbs.append(thumb);metrics.append(candidate_metrics(thumb,extent))
+    # One decimal in the 0..100 thumbnail box is sharper than any drawn size; places share pages so the map loads by area.
+    thumbs=[re.sub(r"-?\d+(?:\.\d+)?",lambda m:thumb_number(m.group()),t) if t else t for t in thumbs]
+    order=sorted(range(len(rows)),key=lambda i:(math.floor(rows[i][0]*2),math.floor(rows[i][1]*2),rows[i][4] or "",rows[i][17]))
+    rows,thumbs,metrics=[rows[i] for i in order],[thumbs[i] for i in order],[metrics[i] for i in order]
     F["rows"],M["rows"]=rows,metrics
     dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(",",":"))
     (atlas/"figures.json").write_text(dump(F),encoding="utf8")
@@ -337,7 +362,7 @@ def export_candidates(db,atlas):
     for extra in atlas.glob("thumbs-*.json"):
         if int(extra.stem.split("-")[1])>=pages:
             extra.unlink()
-    return {"web_candidates":len(rows)-base,"web_candidates_without_coordinates":len(unplaced),"web_figures":len(rows),"thumb_pages":pages}
+    return {"web_archived_added":archived,"web_candidates":len(rows)-base-archived,"web_candidates_without_coordinates":len(unplaced),"web_figures":len(rows),"thumb_pages":pages}
 
 def normalized_transform(native,thumb):
     if COMMANDS.findall(native)!=COMMANDS.findall(thumb):
@@ -351,7 +376,7 @@ def normalized_transform(native,thumb):
     lo=n.min(axis=0);extent=n.max(axis=0)-lo
     scale=92/max(float(extent.max()),1e-9)
     offset=(100-extent*scale)/2
-    if np.max(np.abs((n-lo)*scale+offset-t))>.002:
+    if np.max(np.abs((n-lo)*scale+offset-t))>.5*10**-THUMB_DIGITS+.002:
         return None
     tx,ty=lo-offset/scale
     return [1/scale,float(tx),float(ty)]
@@ -391,7 +416,7 @@ FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USIN
     for eid,*_,native,_r,_a,_b,_c,_d,e,f,scene in eligible_candidates(db):
         if eid not in index:
             continue
-        _,(scale,tx,ty),_=candidate_thumb(native)
+        _,(scale,tx,ty),_=path_thumb(native)
         candidates[scene].append([index[eid],scale,e+tx,f+ty])
     for scene,members in sorted(candidates.items()):
         source,site,country,url,w,h=db.execute("SELECT s.source_id,s.site,s.country,s.source_url,f.width_px,f.height_px FROM scenes c JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE c.scene_id=?",(scene,)).fetchone()

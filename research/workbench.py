@@ -85,7 +85,7 @@ def export_workbench(db, atlas, index):
     f.trace_iou,f.motif_class,f.date_from_year,f.date_to_year,f.geo_level,
     f.geo_precision_m,f.source_id,f.rights_holder,f.licence,e.frame_id
     FROM figure_catalog f JOIN elements e USING(figure_id) WHERE f.figure_id=?"""
-    from .scenes import candidate_thumb
+    from .scenes import path_thumb
     for scene in index["scenes"]:
         candidate = scene.get("kind") == "candidate_composition"
         frame = "frame:"+scene["id"].split(":",1)[1]
@@ -98,7 +98,7 @@ def export_workbench(db, atlas, index):
             r = figures[i]
             if candidate:
                 path, rule, *matrix = db.execute("SELECT geometry_d,fill_rule,a,b,c,d,e,f FROM element_geometry WHERE element_id=? AND frame_id=?",(r[17],frame)).fetchone()
-                box = candidate_thumb(path)[2]
+                box = path_thumb(path)[2]
                 extents.append([box[0]+matrix[4],box[1]+matrix[5],box[0]+box[2]+matrix[4],box[1]+box[3]+matrix[5]])
                 elements.append({"id":r[17],"index":i,"family":0,"motif_class":"unclassified_motif","path":path,"view_box":None,"bounds":box,
                     "fill_rule":rule,"matrix":matrix,"svg_sha256":hashlib.sha256(path.encode("utf8")).hexdigest(),"qa_status":"not_dual_traced",

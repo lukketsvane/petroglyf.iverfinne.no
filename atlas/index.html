@@ -144,7 +144,7 @@ const go=href=>dispatchEvent(new CustomEvent('petroglyf:navigate',{detail:{href}
 let pendingScope=null,pendingFocus=null;
 const initial=session.get(SHARED,{fam:store.get('ha.fam',[0,1,1,1,1]),a:-9000,b:0});
 const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true,true,true];
-const S = {F:null, paths:[], fam:validFam(initial.fam), a:Number.isFinite(initial.a)?initial.a:-9000, b:Number.isFinite(initial.b)?initial.b:0, hit:null, sel:null,
+const S = {F:null, paths:[], pathGen:0, fam:validFam(initial.fam), a:Number.isFinite(initial.a)?initial.a:-9000, b:Number.isFinite(initial.b)?initial.b:0, hit:null, sel:null,
   locs:[], comps:[], order:[], ver:1, prepared:0, theme:0, ready:false, compSel:null, locSel:null};
 const shared=()=>({fam:S.fam.slice(),a:S.a,b:S.b});
 const frame=$('formsFrame');let frameReady=false,frameStarted=false,wanted=routeMode(),wantedScope=null;
@@ -203,7 +203,7 @@ function paintSites(ctx,m,sz,dpr,z,blocked){
 function pickSite(cp){let best=null,distance=15**2;for(const h of S.siteHit){const d=(h.x-cp.x)**2+(h.y-cp.y)**2;if(d<distance){distance=d;best=h.r}}return best}
 
 
-const drawn = i => !!S.paths[i] && S.F.rows[i][7] !== S.junk && !S.excluded.has(S.F.rows[i][17]);
+const drawn = i => S.F.rows[i][7] !== S.junk && !S.excluded.has(S.F.rows[i][17]);
 const visible = i => { const r = S.F.rows[i]; return drawn(i) && S.fam[r[6]] && r[14] >= S.a && r[13] <= S.b; };
 const glyphPx = z => Math.max(4, Math.min(84, 5 * 2 ** ((z - 5) * .9)));
 const glyphSize = z => z<9?Math.max(14,Math.min(18,glyphPx(z))):Math.min(44,glyphPx(z)*.55);
@@ -331,7 +331,7 @@ const TILE_CAP=12e6;
 function drawTile(ctx,c,x,y,T,dpr){
   const dev=T*dpr;
   if(dev>300){paintComp(ctx,c,x,y,T,dpr);return}
-  const gen=S.ver+'|'+S.theme+'|'+dpr;if(gen!==tileGen){tiles.clear();tilePx=0;tileGen=gen}
+  const gen=S.ver+'|'+S.pathGen+'|'+S.theme+'|'+dpr;if(gen!==tileGen){tiles.clear();tilePx=0;tileGen=gen}
   const b=Math.max(8,Math.ceil(2**(Math.ceil(Math.log2(dev)*4)/4))),key=c.k*512+b;
   let cv=tiles.get(key);
   if(cv){tiles.delete(key);tiles.set(key,cv)}
@@ -394,7 +394,7 @@ const Glyphs = L.Layer.extend({
         if(blocked(x,y,g/2+1))continue;
         const i=p.i;
         if(p.ids.length>1)paintCluster(ctx,p,x,y,g,dpr,rows);
-        else if(z>=9){ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));ctx.fillStyle=C.fam[rows[i][6]];ctx.fill(S.paths[i],'evenodd')}
+        else if(z>=9){ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));ctx.fillStyle=C.fam[rows[i][6]];if(S.paths[i])ctx.fill(S.paths[i],'evenodd')}
         else{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.fam[rows[i][6]];ctx.beginPath();ctx.arc(x,y,Math.max(1.6,g*.32),0,Math.PI*2);ctx.fill()}
       }
     }
@@ -427,6 +427,7 @@ const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
 const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');S.sel=null;S.siteSel=null;S.compSel=null;S.locSel=null};
 function openCard(i){
+  S.need?.([i],()=>S.sel===i&&openCard(i));
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
   S.sel = i;
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
@@ -453,6 +454,7 @@ function compSvg(c){
 }
 function openComp(c){
   if(!c)return closeCard();
+  S.need?.(c.ids,()=>S.compSel===c.k&&openComp(c));
   if(!c.scene)return openCard(c.ids.find(visible)??c.ids[0]);
   setCard('comp');S.compSel=c.k;
   const F=S.F,sc=c.scene,n=c.ids.length,arch=sc.archived_regions||n;
@@ -627,15 +629,21 @@ Promise.all([get('/outline.json'), get('/figures.json'), get('/excluded-figures.
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   buildPlaces(F, Array.isArray(scenes.scenes)?scenes.scenes:[]);
   layer.addTo(map); renderChips(); hist(); bootStep(0);
-  // One thumbnail page per 1,000 figures: the catalogue export decides how many there are.
-  const count = Math.ceil(F.rows.length / 1000); let left = count;
+  // Tracings load by area: each page holds 1,000 figures sorted by place, fetched once its area is in view
+  // at composition zoom, or when a card needs it. The overview needs no tracings at all.
+  const count=Math.ceil(F.rows.length/1000),boxes=[],pending=new Array(count);
+  for(let p=0;p<count;p++){let s=90,w=180,n=-90,e=-180;for(let i=p*1000;i<Math.min(F.rows.length,(p+1)*1000);i++){const r=F.rows[i];s=Math.min(s,r[0]);n=Math.max(n,r[0]);w=Math.min(w,r[1]);e=Math.max(e,r[1])}boxes.push([s,w,n,e])}
+  const page=p=>pending[p]||(pending[p]=get(`/thumbs-${p}.json`).then(list=>{
+    list.forEach((d,k)=>{const i=p*1000+k;if(d){F.thumbs[i]=d;try{S.paths[i]=new Path2D(d)}catch{}}});
+    if(!S.icon)S.icon={};
+    for(const f of ORDER)if(!S.icon[f]){const k=list.findIndex((d,k)=>d&&drawn(p*1000+k)&&F.rows[p*1000+k][6]===f&&d.length>200);if(k>=0)S.icon[f]=list[k]}
+    S.pathGen++;renderChips();layer.requestDraw();
+  }).catch(err=>console.error(err)));
+  S.need=(ids,then)=>{const ps=[...new Set(ids.filter(i=>!F.thumbs[i]).map(i=>Math.floor(i/1000)))].filter(p=>!pending[p]);if(ps.length)Promise.all(ps.map(page)).then(then)};
+  const inView=()=>{if(map.getZoom()<ZSTACK-.5)return;const v=map.getBounds().pad(.3);
+    boxes.forEach(([s,w,n,e],p)=>{if(n>=v.getSouth()&&s<=v.getNorth()&&e>=v.getWest()&&w<=v.getEast())page(p)})};
+  map.on('moveend zoomend',inView);inView();
   const pages=[];
-  for (let p = 0; p < count; p++) pages.push(get(`/thumbs-${p}.json`).then(list => {
-    list.forEach((d, k) => { const i = p * 1000 + k; if (d) { F.thumbs[i] = d; try { S.paths[i] = new Path2D(d); } catch {} } });
-    if (!S.icon) S.icon = {};
-    for (const f of ORDER) if (!S.icon[f]) { const i = list.findIndex((d, k) => d && drawn(p*1000+k) && F.rows[p * 1000 + k][6] === f && d.length > 400); if (i >= 0) S.icon[f] = list[i]; }
-    renderChips(); hist(); refresh(); bootStep((count - --left) * 8 / count);
-  }));
   Promise.all(pages).then(()=>registerReady).then(()=>{
     boot.hidden=true;S.ready=true;applyFocus();
     if('requestIdleCallback' in window)requestIdleCallback(loadForms,{timeout:2000});else setTimeout(loadForms,400);
