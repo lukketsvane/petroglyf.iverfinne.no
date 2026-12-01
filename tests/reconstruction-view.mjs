@@ -21,7 +21,14 @@ const relief=reliefPixels(mask,7,5);
 const depthAt=i=>relief[i*4]*256+relief[i*4+1];
 assert(depthAt(16)>depthAt(15));
 assert.equal(depthAt(18),0);
-assert.equal(depthAt(19),depthAt(15));
+assert(depthAt(19)>0&&depthAt(19)<depthAt(16));
+assert(depthAt(15)<depthAt(16));
+const broad=Uint8Array.from({length:81},(_,i)=>{const x=i%9,y=Math.floor(i/9);return x>=1&&x<=7&&y>=1&&y<=7?255:0});
+const shaped=reliefPixels(broad,9,9);
+const z=i=>shaped[i*4]*256+shaped[i*4+1];
+assert(z(36)===0&&z(37)<z(38)&&z(38)<z(39)&&z(39)<z(40));
+assert.equal(z(39),z(41));
+assert.equal(z(37),z(43));
 console.log('PASS recessed groove field: depth profile, intact gap, no grooves outside mask');
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -91,6 +98,9 @@ try {
     const canvasData=()=>ev("document.querySelector('.relief-stage canvas').toDataURL()");
     let previous=await canvasData();
     await setRange('Light direction',225);
+    await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
+    previous=await canvasData();
+    await setRange('Light elevation',18);
     await until("document.querySelector('.relief-stage canvas').toDataURL()!=="+JSON.stringify(previous));
     previous=await canvasData();
     await setRange('Viewing tilt',35);

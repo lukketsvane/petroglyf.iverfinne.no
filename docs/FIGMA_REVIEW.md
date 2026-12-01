@@ -67,6 +67,13 @@ The export script checks native dimensions, candidate layer counts, distinct IDs
 
 ## Interpretive relief viewer
 
-The reconstruction explorer defaults to a shaded recessed-groove height field derived from the published candidate SVG alpha mask. A distance-to-edge profile controls groove depth without joining disconnected marks or replacing the original paths. Surface normals, directional shadows, oblique viewing, source-relative procedural stone grain and adjustable depth are display-only. Depth and surface texture are not measured from the archival images. Neither the rendering nor the controls establish a metric 3D reconstruction. Use Tracing to inspect and export the unchanged source-frame vectors.
+The reconstruction explorer uses a source-mask-constrained, ray-intersected height field. Local groove width controls a rounded recess profile; disconnected marks stay disconnected. Stone displacement, photographic albedo, surface normals, light elevation, oblique viewing, cavity shadows and adjustable depth are display-only. The image-space surface filtering reduces aliasing of fine carvings without modifying the native vectors. The relief is not a photogrammetric or metrically measured model of an archaeological site. Use Tracing to inspect and export the unchanged source-frame vectors.
 
-The browser verification checks the height profile, intact gaps, zero groove depth outside the mask, lighting/tilt/depth/zoom changes, tracing mode, independent SVG export, source geometry checksums, and responsive layout. [Verified Ausevik preview](reconstruction-relief-preview.jpg).
+The generic stone material is [Rock 01](https://polyhaven.com/a/rock_01) by Rob Tuytel, distributed by Poly Haven under [CC0](https://polyhaven.com/license). The color image is derived from the 2K diffuse map; the packed surface image combines normal X/Y and low-pass displacement from the 2K normal and displacement maps. Both are generic appearance assets, not archaeological source images.
+
+Derived asset SHA-256:
+
+- rock-01-color.webp: ef6db0f6d2a6d301513a91ad91482889c5782a15356a874663f42a33b21b5cb4
+- rock-01-surface.webp: 146258612cc85bbec2b3959f3429d43262fc24d2a6cecf4cb7c382ee979a26ec
+
+The browser verification checks rounded depth profiles, independent gaps, zero groove depth outside the mask, lighting azimuth/elevation, tilt/depth/zoom changes, tracing mode, independent SVG export, source geometry checksums, and responsive layout. [Verified Ausevik preview](reconstruction-relief-preview.jpg).

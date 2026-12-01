@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {buildReliefModel,createReliefRenderer} from './relief-renderer';
 
-export default function ReliefSurface({markup,viewBox,sourceViewBox,active,angle,tilt,depth,zoom,onZoom,resetKey}){
+export default function ReliefSurface({markup,viewBox,sourceViewBox,active,angle,tilt,elevation,depth,zoom,onZoom,resetKey}){
   const canvas=useRef(null);
   const renderer=useRef(null);
   const dragging=useRef(null);
@@ -31,11 +31,11 @@ export default function ReliefSurface({markup,viewBox,sourceViewBox,active,angle
   },[active,model]);
   useEffect(()=>{
     if(!active||!model||!renderer.current)return;
-    const draw=()=>{if(renderer.current?.draw({angle,tilt,depth,zoom,pan}))setState('ready');};
+    const draw=()=>{if(renderer.current?.draw({angle,tilt,elevation,depth,zoom,pan}))setState('ready');};
     draw();
     const observer=new ResizeObserver(draw);observer.observe(canvas.current);
     return()=>observer.disconnect();
-  },[active,model,angle,tilt,depth,zoom,pan]);
+  },[active,model,angle,tilt,elevation,depth,zoom,pan]);
   useEffect(()=>{
     if(!active)return;
     const el=canvas.current;
@@ -47,6 +47,6 @@ export default function ReliefSurface({markup,viewBox,sourceViewBox,active,angle
   return <div className="relief-stage" data-state={state}>
     <canvas ref={canvas} aria-label="Interpretive recessed groove relief" onPointerDown={e=>{if(e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);dragging.current={x:e.clientX,y:e.clientY,pan};}} onPointerMove={e=>{if(!dragging.current||!model)return;const d=dragging.current;const rect=e.currentTarget.getBoundingClientRect();const unit=Math.max(model.frame[0]/rect.width,model.frame[1]*Math.cos(tilt*Math.PI/180)/rect.height)*1.12/zoom;setPan([d.pan[0]-(e.clientX-d.x)*unit,d.pan[1]-(e.clientY-d.y)*unit/Math.cos(tilt*Math.PI/180)]);}} onPointerUp={()=>dragging.current=null} onPointerCancel={()=>dragging.current=null} onLostPointerCapture={()=>dragging.current=null}/>
     {state!=='ready'&&<span className="relief-message">{state==='unavailable'?'Relief unavailable on this device. Switch to tracing.':'Building surface…'}</span>}
-    <span className="relief-caption">Interpretive relief · depth and stone texture are not measured</span>
+    <span className="relief-caption">Interpretive relief · generic stone material; groove depth is inferred, not measured</span>
   </div>;
 }
