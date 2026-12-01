@@ -145,6 +145,17 @@ def rasterize(d, width, height):
     ys = [p[1] for loop in loops for p in loop]
     x0, y0 = max(0, int(np.floor(min(xs)))), max(0, int(np.floor(min(ys))))
     x1, y1 = min(width, int(np.ceil(max(xs)))), min(height, int(np.ceil(max(ys))))
+    vertical = [(ax, ay, by) for loop in loops for (ax, ay), (bx, by) in zip(loop, loop[1:] + loop[:1]) if ax == bx and ay != by]
+    if all(ax == bx or ay == by for loop in loops for (ax, ay), (bx, by) in zip(loop, loop[1:] + loop[:1])):
+        crossings = np.zeros((max(0, y1 - y0) + 1, max(0, x1 - x0) + 1), dtype=bool)
+        if vertical:
+            edges = np.asarray(vertical, dtype=float)
+            starts = np.clip(np.ceil(np.minimum(edges[:, 1], edges[:, 2]) - .5).astype(np.int64), y0, y1) - y0
+            ends = np.clip(np.ceil(np.maximum(edges[:, 1], edges[:, 2]) - .5).astype(np.int64), y0, y1) - y0
+            columns = np.clip(np.ceil(edges[:, 0] - .5).astype(np.int64) - x0, 0, crossings.shape[1] - 1)
+            np.bitwise_xor.at(crossings, (starts, columns), True)
+            np.bitwise_xor.at(crossings, (ends, columns), True)
+        return np.bitwise_xor.accumulate(np.bitwise_xor.accumulate(crossings[:-1], axis=0), axis=1)[:, :-1], (x0, y0, x1, y1)
     crossings = np.zeros((max(0, y1 - y0), max(0, x1 - x0) + 1), dtype=np.int32)
     for loop in loops:
         for (ax, ay), (bx, by) in zip(loop, loop[1:] + loop[:1]):
@@ -318,18 +329,20 @@ def build(args):
     slug = re.sub(r"[^a-z0-9]+", "-", record["source_id"].lower()).strip("-")
     args.out.mkdir(parents=True, exist_ok=True)
     paths, elements, union = [], [], np.zeros((height, width), dtype=bool)
+    bounds = {c["id"]: c["bbox"] for c in components}
     for g in spec["groups"]:
-        target = np.isin(labels, g["components"])
-        rows, cols = np.nonzero(target)
-        x0, y0, x1, y1 = int(cols.min()), int(rows.min()), int(cols.max()) + 1, int(rows.max()) + 1
-        d = exact_path(target[y0:y1, x0:x1], x0, y0)
+        boxes = [bounds[i] for i in g["components"]]
+        x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+        x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        target = np.isin(labels[y0:y1, x0:x1], g["components"])
+        d = exact_path(target, x0, y0)
         drawn, (bx0, by0, bx1, by1) = rasterize(d, width, height)
-        if (bx0, by0, bx1, by1) != (x0, y0, x1, y1) or not np.array_equal(drawn, target[y0:y1, x0:x1]):
+        if (bx0, by0, bx1, by1) != (x0, y0, x1, y1) or not np.array_equal(drawn, target):
             raise SystemExit("Traced path does not reproduce its mask: " + g["name"])
         name = f"new-{slug}-{g['name']}"
         paths.append(f'<path id="{name}" d="{d}" fill-rule="evenodd" clip-rule="evenodd" fill="{INK}"/>')
         elements.append({"path_id": name, "components": g["components"], "pixels": int(target.sum()), "bounds": [x0, y0, x1, y1], "note": g.get("note", ""), "path_sha256": hashlib.sha256(d.encode()).hexdigest()})
-        union |= target
+        union[y0:y1, x0:x1] |= target
     svg = (f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg">\n'
            f'<g id="CANDIDATE | {record["source_id"]}">\n' + "\n".join(paths) + "\n</g>\n</svg>\n").encode("ascii")
     (args.out / "candidate.svg").write_bytes(svg)
@@ -363,12 +376,16 @@ def roundtrip(args):
     expected = {e["path_id"]: e for e in scene["elements"]}
     result = {"export_sha256": hashlib.sha256(Path(args.svg).read_bytes()).hexdigest(), "frame_matches": box == [0, 0, width, height],
               "missing_ids": sorted(set(expected) - set(exported)), "extra_ids": sorted(set(exported) - set(expected)), "paths": {}}
+    if labels.shape != (height, width):
+        raise SystemExit("Stored label dimensions do not match the native frame")
+    sizes = np.bincount(labels.ravel())
     total = 0
     for name in sorted(set(expected) & set(exported)):
         drawn, (x0, y0, x1, y1) = rasterize(exported[name]["d"], width, height)
-        full = np.zeros((height, width), dtype=bool)
-        full[y0:y1, x0:x1] = drawn
-        differing = int(np.count_nonzero(full != np.isin(labels, expected[name]["components"])))
+        ids = expected[name]["components"]
+        target = np.isin(labels[y0:y1, x0:x1], ids)
+        expected_pixels = sum(int(sizes[i]) for i in set(ids) if 0 <= i < len(sizes))
+        differing = int(np.count_nonzero(drawn != target)) + expected_pixels - int(target.sum())
         result["paths"][name] = differing
         total += differing
     result["roundtrip_differing_pixels"] = total
