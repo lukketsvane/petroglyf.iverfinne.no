@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T12:23:47.699874+00:00",
+  "main_commit": "99d69d55bcf052fc9d8309b0993fdcb2d18e7013",
+  "scope": "Read-only transport integrity checks on previously reviewed immutable drafts; no new source claim, archaeological review, or geometry modification. Release agent must obtain exact source claim and recheck live board ownership before importing. Initial validation incorrectly expected full-frame standalone SVG viewBoxes; corrected to the recorded native crop viewBoxes without altering geometry.",
+  "figma_metadata": {
+    "review_boards": 57,
+    "unique_board_names": 57,
+    "unresolved_comments": 0,
+    "both_draft_sources_absent": true,
+    "configuration_inventory_fresh": false,
+    "editing_blocker": "Installed skill discovery returned empty; required Figma use guidance unavailable."
+  },
+  "milestone": {
+    "registered_pairs": 319,
+    "live_vector_name_matches": 319,
+    "stored_export_checksum_and_live_name_matches": 319,
+    "submission_backed_with_stored_export_and_live_name_matches": 279,
+    "visible_source_hash_and_live_name_matches": 181,
+    "remaining_to_goal_on_submission_backed_scope": 9721,
+    "new_credited": 0,
+    "caution": "Stored exports and recorded submissions rechecked; live vector names, not live path bytes. Live configuration and full geometry verification not refreshed."
+  },
+  "queue": {
+    "fresh": false,
+    "dispatch_ready": false,
+    "legacy_claim_conflicts": 0,
+    "next_source_hint": "wikimedia_122019443 (Leirfall), subject to fresh queue and claim"
+  },
+  "records": [
+    {
+      "source_id": "shfa_109852",
+      "source_sha256": "74429a62cbce4fbaeb7c1f8f8e9eb2e9db0c5192c5ebd7545bb9a18f74e1881c",
+      "source_url": "https://shfa.dh.gu.se/image/109852",
+      "source_file": "helleristninger/sources/nordic_archives/raw/shfa_109852.jpg",
+      "native_dimensions": [
+        2589,
+        1562
+      ],
+      "local_path": "data/nordic-scenes/bro9-20261201T1024/revision-002",
+      "composition_sha256": "6757703335be0e1a41026b24a6175299aa3528b95912c5c03830cf4d934c72c8",
+      "selection_mask_sha256": "5fa937e042a10bc572360217054e9a57441cb37e5c55f1f18f7b12390b6fbb9f",
+      "overlay_sha256": "f8ddb5e44f7537010dc7af5abcb92adaa0a5c2eed05ccad9acf7581015931c9e",
+      "independent_groups": [
+        {
+          "id": "new-bro9-74429a62-01",
+          "file": "new-bro9-74429a62-01.svg",
+          "sha256": "a548864079d0b6dcae514c31157ab7c3f20b3be599c448acb01694c1b0eea864",
+          "native_crop_viewbox": [
+            1476,
+            96,
+            129,
+            287
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-02",
+          "file": "new-bro9-74429a62-02.svg",
+          "sha256": "9a773e5eba7e5418bc6d26d3a4b44e5cdb1e3a9dffe9db8bf543a3f241d28c1e",
+          "native_crop_viewbox": [
+            1655,
+            163,
+            96,
+            122
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-03",
+          "file": "new-bro9-74429a62-03.svg",
+          "sha256": "bffa22002f6015c6f7a24f2483f0a147180b2d030f650bdd074d6730bb48ecf6",
+          "native_crop_viewbox": [
+            1735,
+            315,
+            77,
+            153
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-04",
+          "file": "new-bro9-74429a62-04.svg",
+          "sha256": "26e87458287d83f97b83cf3e5c5e41bca14e34f137097101c0d9821cd884fb8f",
+          "native_crop_viewbox": [
+            1530,
+            396,
+            163,
+            289
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-05",
+          "file": "new-bro9-74429a62-05.svg",
+          "sha256": "62449a928b2da8162d2e8496f62dc94bf459325d363c6a48b19c3a80642b8356",
+          "native_crop_viewbox": [
+            1753,
+            584,
+            141,
+            259
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-06",
+          "file": "new-bro9-74429a62-06.svg",
+          "sha256": "39b748d62c7809cf877ff0b984403fd802ce9e75468cbba74e1ae30b1e138883",
+          "native_crop_viewbox": [
+            1972,
+            556,
+            153,
+            245
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-07",
+          "file": "new-bro9-74429a62-07.svg",
+          "sha256": "dd46438948087311e3ffc5f185ad6e988aac84d910dc0a8e3aa90cf45042ff8b",
+          "native_crop_viewbox": [
+            2183,
+            616,
+            173,
+            245
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-08",
+          "file": "new-bro9-74429a62-08.svg",
+          "sha256": "b3dd236b1156b8220288f1b6952289453663a3a490c24143370cb8b7258df194",
+          "native_crop_viewbox": [
+            313,
+            504,
+            125,
+            193
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-09",
+          "file": "new-bro9-74429a62-09.svg",
+          "sha256": "53dc20aa4cd456832a715cee367a9989e1384141cfa2942a9769c58c91412388",
+          "native_crop_viewbox": [
+            723,
+            576,
+            235,
+            135
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-10",
+          "file": "new-bro9-74429a62-10.svg",
+          "sha256": "85b063fb8a37486e21bf38602b6718e2c6d516de09aaccd29c01673880fcd81a",
+          "native_crop_viewbox": [
+            1143,
+            450,
+            199,
+            247
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-11",
+          "file": "new-bro9-74429a62-11.svg",
+          "sha256": "523f5227d8185ba149ebd4190a72b65869f857f74d9c32939144fee33a7297af",
+          "native_crop_viewbox": [
+            964,
+            847,
+            115,
+            221
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-12",
+          "file": "new-bro9-74429a62-12.svg",
+          "sha256": "7a580cc827e83478dff2106694c727ff4df47e7bc30333c939c3ac6b286d689a",
+          "native_crop_viewbox": [
+            1079,
+            821,
+            128,
+            293
+          ]
+        },
+        {
+          "id": "new-bro9-74429a62-13",
+          "file": "new-bro9-74429a62-13.svg",
+          "sha256": "b8f894ef5797f30f09be85b7d5b0829556cf7bafd93965ee7fd9ba2d775ec20f",
+          "native_crop_viewbox": [
+            1324,
+            717,
+            263,
+            184
+          ]
+        }
+      ],
+      "composition_mask_differing_pixels": 0,
+      "figma_board": null,
+      "status": "pending_figma_sync_not_submitted",
+      "source_attribution": "Andersson, Tommy och Toreld, Andreas / Stiftelsen för dokumentation av Bohusläns hällristningar (via SHFA / University of Gothenburg)",
+      "archive_terms": "CC BY 4.0",
+      "milestone_credited": 0
+    },
+    {
+      "source_id": "shfa_109854",
+      "source_sha256": "c01c4497fd696bb0d986a896379b52270758f9c4a9a8dc5ca17c35ffb54b8349",
+      "source_url": "https://shfa.dh.gu.se/image/109854",
+      "source_file": "helleristninger/sources/nordic_archives/raw/shfa_109854.jpg",
+      "native_dimensions": [
+        2343,
+        2255
+      ],
+      "local_path": "data/nordic-scenes/bro10-20261201T1119Z/revision-003",
+      "composition_sha256": "1d11fae749a14d25cf5c25486c102370a900bf537f5099b0ec7c8dbdeb44979b",
+      "selection_mask_sha256": "c2123a06c5e7567f01e8ca90030f6e64ee2347d786374e964184a37ee0ba01e9",
+      "overlay_sha256": "5b478a65eb9e15d497df5d045b4b898efccbb62a0602fc0e4fe0fe2abf86aca8",
+      "independent_groups": [
+        {
+          "id": "new-bro10-c01c4497-01",
+          "file": "new-bro10-c01c4497-01.svg",
+          "sha256": "15df4f721a05febaa2249803786e1019fd21e140f46307edd34a8b12698b3cf0",
+          "native_crop_viewbox": [
+            1329,
+            32,
+            171,
+            119
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-02",
+          "file": "new-bro10-c01c4497-02.svg",
+          "sha256": "94f422f44823eb5341590dad4720552106262866977d64825c42daf43759b98e",
+          "native_crop_viewbox": [
+            1885,
+            17,
+            279,
+            104
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-03",
+          "file": "new-bro10-c01c4497-03.svg",
+          "sha256": "0030f90246e5fdcab36c17eca30313c402958a9258b2162da8fdfb8ee24b2b94",
+          "native_crop_viewbox": [
+            880,
+            784,
+            728,
+            157
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-04",
+          "file": "new-bro10-c01c4497-04.svg",
+          "sha256": "cc7af8e376af2611daf3d10a1ab879f29896b3815c88570e087b198f99299767",
+          "native_crop_viewbox": [
+            1902,
+            696,
+            190,
+            143
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-05",
+          "file": "new-bro10-c01c4497-05.svg",
+          "sha256": "d823f088e86b75f3de82fcafd65454fb3f1f489cb8a8b87b456a464c31393138",
+          "native_crop_viewbox": [
+            1133,
+            1239,
+            313,
+            166
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-06",
+          "file": "new-bro10-c01c4497-06.svg",
+          "sha256": "f0092366f2244b997df9be1283bbf42fe5e9fbe7bfd7ece13555a2c97145aa0b",
+          "native_crop_viewbox": [
+            381,
+            1482,
+            117,
+            94
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-07",
+          "file": "new-bro10-c01c4497-07.svg",
+          "sha256": "c83b5fb4ff5c6edd28b148888fe4fc430c29ecf0e78442a8ec1224b0a3a5d155",
+          "native_crop_viewbox": [
+            616,
+            1533,
+            104,
+            96
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-08",
+          "file": "new-bro10-c01c4497-08.svg",
+          "sha256": "f88fc9c7d83098e293eaa363721ab757dbbd030c987303f072684f95f946268f",
+          "native_crop_viewbox": [
+            279,
+            1676,
+            111,
+            121
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-09",
+          "file": "new-bro10-c01c4497-09.svg",
+          "sha256": "d04a41f5708c9c915a389b351a7b2a2adfbb8536333ac6c57121ff73045e9146",
+          "native_crop_viewbox": [
+            626,
+            1782,
+            158,
+            145
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-10",
+          "file": "new-bro10-c01c4497-10.svg",
+          "sha256": "f59be3b12110d0ff0729b55b6b9a7739faf65d4d1ec82668de8b381c1bb26b9a",
+          "native_crop_viewbox": [
+            865,
+            1652,
+            155,
+            122
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-11",
+          "file": "new-bro10-c01c4497-11.svg",
+          "sha256": "6f26b9d89455f71bdde722dc183959aa9ab70de42bca0ee199c63d8060d05133",
+          "native_crop_viewbox": [
+            1214,
+            1606,
+            147,
+            89
+          ]
+        },
+        {
+          "id": "new-bro10-c01c4497-12",
+          "file": "new-bro10-c01c4497-12.svg",
+          "sha256": "89eceda5bcf767fe373f93bee1f904d3ac2d3e15b2ddeac2c0b82a692092444f",
+          "native_crop_viewbox": [
+            1523,
+            1616,
+            155,
+            132
+          ]
+        }
+      ],
+      "composition_mask_differing_pixels": 0,
+      "figma_board": null,
+      "status": "pending_figma_sync_not_submitted",
+      "source_attribution": "Andersson, Tommy och Toreld, Andreas / Stiftelsen för dokumentation av Bohusläns hällristningar (via SHFA / University of Gothenburg)",
+      "archive_terms": "CC BY 4.0",
+      "milestone_credited": 0
+    }
+  ]
+}
