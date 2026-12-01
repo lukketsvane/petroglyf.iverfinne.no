@@ -28,22 +28,24 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image032c.jpg",
       "site": "Ausevik",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 3,
-      "unresolved_strokes": 227,
+      "state": "figma_candidate_verified_touching_groups_pending",
+      "candidate_elements": 17,
+      "unresolved_strokes": 34,
       "catalogue_source_matches": [],
-      "next_action": "Restore Figma skill; inspect current candidate and contributor edits, synchronize and verify revision 003 without overwriting any later edits. Continue source-based separation of connected motif clusters.",
+      "next_action": "Review the nine alternate-draft comparisons without replacing either contribution. Separate touching groups 18–25, 28–30 and 37–38 only with source evidence; then continue Nämforsen G:1. Do not publish as authenticated motifs.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-110",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-114",
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-273",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=19-277",
       "pending_revision": {
-        "status": "pending_figma_sync",
+        "status": "local_alternative_preserved_for_comparison",
         "ledger": "ausevik-revision-003.md",
         "new_candidate_regions": 7,
         "corrected_existing_regions": 2,
-        "draft_manifest_sha256": "852552b074edf7ed7bbcfc44786a18d8a3e93d6ec182fea370a06d961cca2d3a"
-      }
+        "draft_manifest_sha256": "852552b074edf7ed7bbcfc44786a18d8a3e93d6ec182fea370a06d961cca2d3a",
+        "comparison_manifest": "ausevik-figma-numbered-001.json"
+      },
+      "latest_verified_revision": "ausevik-figma-numbered-001.json"
     },
     {
       "scene_id": "hs-20eec1b93018a9087f48cab6",
