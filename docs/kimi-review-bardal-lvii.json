@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-01T11:59:16.030809+00:00",
+  "source_id": "wikimedia_114711780",
+  "source_sha256": "4a136a3f5304e3041ab94548776a0edb85894e269f8d03bdfc23db992095fa36",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bardalfeltet_Gjessing_plansje_lvii_steinalderskiktet.jpg",
+  "site": "Bardal",
+  "native_dimensions": [
+    1502,
+    768
+  ],
+  "source_licence": "Public domain",
+  "source_rights_holder": "Public Domain / Gutorm Gjessing (1906\u20131979)",
+  "model": "moonshotai.kimi-k2.5",
+  "review_status": "rejected_proposal_incomplete_source_extraction",
+  "source_observations": [
+    "Original archive, source preview, numbered component overlay and proposed overlay visually compared.",
+    "Printed Pl. LVII title is included in two animal proposals; the printed 0-200 cm scale is included in another widely separated animal group.",
+    "Many faint source contours are absent from the proposal overlay, including substantial parts of numbered observations 13 and 19. Numerous touching and intersecting outlines cannot be separated reliably from this component extraction."
+  ],
+  "proposal_groups": 17,
+  "groups_with_confirmed_annotation_contamination": [
+    {
+      "group_index": 1,
+      "components": [
+        1
+      ],
+      "incorrect_annotation_components": [
+        1
+      ]
+    },
+    {
+      "group_index": 2,
+      "components": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "incorrect_annotation_components": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "group_index": 17,
+      "components": [
+        1328,
+        1346,
+        1357,
+        1366,
+        1374,
+        1393,
+        1404,
+        1415,
+        1418,
+        1424,
+        1454,
+        1462,
+        1467,
+        1469,
+        1470,
+        1474,
+        1475,
+        1491,
+        1503,
+        1506,
+        1519,
+        1520,
+        1521,
+        1523,
+        1527,
+        1530,
+        1535
+      ],
+      "incorrect_annotation_components": [
+        1467
+      ]
+    }
+  ],
+  "reviewed_groups_withheld": 17,
+  "approved_groups": 0,
+  "milestone_additions": 0,
+  "figma_board": null,
+  "figma_status": "No exact source board in current metadata inventory",
+  "immutable_evidence_sha256": {
+    "job.json": "52b019ecbb4872a86377a192b6368a6354ef68a3e2dfe9725297b365ce6904f3",
+    "proposal.json": "9aba192b311676e77731222ce0832b84bf8604c7c70950313c9712f078fa8095",
+    "result.json": "0d2ba8e83aba4f1a29c38ab7b9c34f61053a629ea777dca4b21c06674748d2ea",
+    "composition.svg": "deeede5840a1d983bbfd6c13318095e63af527eed5a0baca2209cad191cb41a2"
+  },
+  "next_action": "Manual source-numbered tracing from higher-contrast or higher-resolution archival evidence; do not rerun unchanged inference or publish this proposal.",
+  "paid_requests_this_review": 0
+}
