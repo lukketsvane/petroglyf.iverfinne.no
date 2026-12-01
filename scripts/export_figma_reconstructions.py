@@ -153,6 +153,7 @@ def main():
                 pending[path] = svg.encode("utf-8")
                 variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+path.name,"geometry_url":"/reconstruction-data/"+variant["id"]+".json","svg_sha256":svg_hash,"method":method})
                 pending[OUT / (variant["id"]+".json")] = (json.dumps({"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+                variant["geometry_sha256"] = hashlib.sha256(pending[OUT / (variant["id"]+".json")]).hexdigest()
             else:
                 variant.update({"public":False,"reason":hold or ("Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified" if not eligible else "Export configuration pending" if not f["configured"] else "Source-verified publication review pending")})
             row["variants"].append(variant)

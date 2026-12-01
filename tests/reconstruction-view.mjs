@@ -110,8 +110,9 @@ try {
   for(const v of published){
     const [sr,gr]=await Promise.all([fetch(new URL(v.svg_url,base)),fetch(new URL(v.geometry_url,base))]);
     assert(sr.ok&&gr.ok,v.id);
-    const svg=await sr.text(),g=await gr.json();
+    const svg=await sr.text(),bytes=Buffer.from(await gr.arrayBuffer()),g=JSON.parse(bytes.toString('utf8'));
     assert.equal(createHash('sha256').update(svg).digest('hex'),v.svg_sha256);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),v.geometry_sha256,v.id+' viewer geometry hash');
     assert.equal(g.viewBox,'0 0 '+v.width+' '+v.height);
     assert.equal(g.elements.length,v.element_count);
     assert.equal(new Set(g.elements.map(e=>e.id)).size,v.element_count);
@@ -247,6 +248,23 @@ try {
   assert(await ev("document.documentElement.scrollWidth<=390"));
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('PASS browser composition, element isolation/export control, restricted-source handling, mobile width');
+  const tamper=await send('Page.addScriptToEvaluateOnNewDocument',{source:`{
+    const original=window.fetch.bind(window);
+    window.fetch=async(...args)=>{
+      const response=await original(...args);
+      if(!String(args[0]).includes('reconstruction-data/')||!String(args[0]).endsWith('.json')||String(args[0]).endsWith('index.json'))return response;
+      const payload=await response.json();
+      payload.elements[0].svg=payload.elements[0].svg.replace(/d="/,'d="M0 0 ');
+      return new Response(JSON.stringify(payload),{status:200});
+    };
+  }`});
+  await send('Page.navigate',{url:new URL('reconstructions/',base).href});
+  await until("document.querySelector('.review-canvas')?.textContent.includes('Geometry integrity mismatch')");
+  assert.equal(await ev("document.querySelector('.review-canvas svg')===null"),true);
+  const integrityScreenshot=await send('Page.captureScreenshot',{format:'png'});
+  writeFileSync(join(tmpdir(),'petroglyf-integrity-hold.png'),Buffer.from(integrityScreenshot.data,'base64'));
+  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:tamper.identifier});
+  console.log('PASS changed viewer payload rejected before rendering, even with unchanged element count');
 } finally {
   ws?.close();chrome.kill();server?.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
 }

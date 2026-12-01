@@ -58,6 +58,7 @@ class PublicationGateTests(unittest.TestCase):
         self.approve()
         variant=self.run_export()[0]
         self.assertTrue(variant["public"])
+        self.assertEqual(hashlib.sha256((self.out/"1-2.json").read_bytes()).hexdigest(),variant["geometry_sha256"])
         self.previous={("source","1-2"):(self.sha,variant["svg_sha256"])}
         self.frame.pop("publication_review")
         self.assertTrue(self.run_export()[0]["public"])

@@ -58,10 +58,18 @@ export default function ReconstructionExplorer({manifest}) {
     setSelected('');setError('');
     if(!variant?.public)return;
     const controller=new AbortController();
-    fetch(variant.geometry_url,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Geometry unavailable');return r.json()}).then(p=>{
+    setPayload(null);
+    fetch(variant.geometry_url,{signal:controller.signal}).then(async r=>{
+      if(!r.ok)throw Error('Geometry unavailable');
+      const bytes=await r.arrayBuffer();
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(hash!==variant.geometry_sha256)throw Error('Geometry integrity mismatch');
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }).then(p=>{
+      if(controller.signal.aborted)return;
       if(p.id!==variant.id||p.elements.length!==variant.element_count)throw Error('Geometry membership mismatch');
       setPayload(p);setViewBox(p.viewBox);
-    }).catch(e=>{if(e.name!=='AbortError')setError(e.message)});
+    }).catch(e=>{if(!controller.signal.aborted&&e.name!=='AbortError')setError(e.message)});
     return()=>controller.abort();
   },[variant]);
   useEffect(()=>{
