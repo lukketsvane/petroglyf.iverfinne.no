@@ -47,5 +47,25 @@ class CoordinationTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 c.require_release(path,claim["token"])
 
+class InventoryTests(unittest.TestCase):
+    def test_alternative_revisions_are_not_added(self):
+        import project_inventory as inventory
+        from unittest.mock import patch
+        sha="a"*64
+        base={"source_sha256":sha,"source_id":"s","figma_board":"1:1","figma_candidate":"1:2","figma_export_sha256":"b"*64,"eligible_ids":["one"],"roundtrip_differing_pixels":0,"record_paths":[],"branches":[]}
+        other=dict(base,figma_candidate="1:3",eligible_ids=["two"])
+        checks=[{"source_sha256":sha,"board_id":"1:1","candidate_id":r["figma_candidate"],"source_confirmed":True,"inside_board":True,"confirmed_ids":r["eligible_ids"]} for r in (base,other)]
+        with patch.object(inventory,"evidence_file",return_value="verified.svg"):
+            counted,_=inventory.reconcile_milestones([base,other],checks)
+            self.assertEqual(counted,set())
+            counted,_=inventory.reconcile_milestones([base],checks)
+            self.assertEqual(counted,{(sha,"one")})
+
+    def test_canonical_hash_resolves_board_alias(self):
+        import project_inventory as inventory
+        sha="a"*64
+        self.assertEqual(inventory.board_sha({"source_id":"hs-"+sha[:24],"source_hashes":[sha]},{}),sha)
+        self.assertIsNone(inventory.board_sha({"source_id":"canonical","source_hashes":["b"*64]},{"canonical":sha}))
+
 if __name__=="__main__":
     unittest.main()
