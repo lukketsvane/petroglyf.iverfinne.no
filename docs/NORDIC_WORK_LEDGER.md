@@ -59,3 +59,13 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Figma candidate exports passed unique-ID, native-viewBox and repository submission validation. Rendering each Figma export against its compact local candidate yielded IoU 1.0 and zero differing mask pixels for both panels. These checks establish transfer fidelity, not archaeological authenticity. Neither candidate is approved or published.
 - Leirfall export SHA-256 `c5b6a13d0567a6211a096c0b14f443dc6bd784344caf3e706974ffafcd372bfb`, submission `3ca077b90da147d1a0dd9a20`; Kalnes export SHA-256 `901ffc3a2d77191ffb5ac0cce863993510a062435138ea5b0493dff7e15e9016`, submission `39ace31b78cdef3da748a9fa`. Local artifacts: `data/figma-review/NR-004/` and `data/figma-review/submissions/`.
 - Next: use the existing Leirfall candidate frame to review upper and central source labels 1–173, preserving existing contributor edits. Keep the 28 unresolved contacts and the missing 267 explicit. Advance to Ausevik and Evenhus source-guided reconstructions when ready. Always inspect current Figma edits and Git status before proceeding.
+
+
+## 2026-12-01 / NR-001 Figma pilot synchronization
+
+- Uploaded the unchanged local Alta and Holtaas pilot composition SVGs and SHA-256-matched source JPGs to the shared Figma review page. Placed them in separate source-specific review boards without modifying prior boards or contributors' layers.
+- Alta: [review board](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-2), candidate 7:196, locked source 7:792, 934 x 1042 px, 87 named editable groups and 93 vector layers.
+- Holtaas: [review board](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=8-11), candidate 7:377, locked source 7:793, 1870 x 1512 px, 204 named editable groups and 210 vector layers.
+- Verification after placement: every original SVG group ID present exactly once, zero missing or additional groups, each group contains editable vectors, native frame sizes match the source images, and source image frames are locked. Inspected rendered Figma board screenshots. This is structural and visual import verification, not a pixel-exact round-trip or archaeological approval.
+- Both boards are candidates. Holtaas retains source annotations and unresolved fragments; Alta retains uncertain contact boundaries. Rights for public release of the website-source images have not been verified. No production atlas geometry was changed.
+- Continue from the latest shared Figma review contributions; do not replace these boards with stale local files. The remaining bulk extraction inventory is not a verified reconstruction backlog.
