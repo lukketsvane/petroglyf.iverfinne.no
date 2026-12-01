@@ -1,0 +1,2070 @@
+{
+  "question": "How stable are enclosed spaces under small virtual changes in stroke thickness and resolution?",
+  "method": "Normalized longest dimension, 128 and 64 pixel binary masks; 4-connected background, 8-connected ink. Original enclosed voids tracked by maximum distance to ink; surviving a dilation of r means max clearance > r times longest dimension. One original mask per record. Site means weight sources equally. No inference of actual historical change.",
+  "radii": [
+    0,
+    0.01,
+    0.02,
+    0.04,
+    0.08
+  ],
+  "summary_field_order": [
+    "any_enclosed_void",
+    "survives_2pct",
+    "survives_4pct",
+    "survives_8pct",
+    "median_ink_clearance"
+  ],
+  "synthetic_controls": {
+    "filled_disc": 0,
+    "closed_ring": 1,
+    "open_ring": 0
+  },
+  "screen": {
+    "catalogue_records": 23672,
+    "atlas_records": 26442,
+    "available": 22417,
+    "missing_from_atlas": 1255,
+    "screened": 16296,
+    "excluded": {
+      "geometry_screen": 5007,
+      "review_or_label_warning": 1114
+    },
+    "provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a"
+  },
+  "summaries": {
+    "overall": {
+      "records": 16296,
+      "linked_units": 1599,
+      "record_rates": [
+        0.5397643593519882,
+        0.45489690721649484,
+        0.2259450171821306,
+        0.093826705940108,
+        0.02142475007603057
+      ],
+      "linked_unit_rates": [
+        0.48513725866224583,
+        0.39784121163888897,
+        0.1865818156131083,
+        0.07640666654753807,
+        0.020866691292710803
+      ],
+      "resolution_agreement": 0.8972140402552774
+    },
+    "by_family": {
+      "human": {
+        "records": 1486,
+        "linked_units": 412,
+        "record_rates": [
+          0.48654104979811574,
+          0.3943472409152086,
+          0.1500672947510094,
+          0.04508748317631225,
+          0.0215797154488803
+        ],
+        "linked_unit_rates": [
+          0.49577820006235956,
+          0.4253715087461878,
+          0.17546022711820838,
+          0.058670442286947136,
+          0.02072386144356296
+        ],
+        "resolution_agreement": 0.8755047106325706
+      },
+      "vessel": {
+        "records": 3906,
+        "linked_units": 876,
+        "record_rates": [
+          0.5212493599590374,
+          0.4011776753712238,
+          0.1525857654889913,
+          0.03123399897593446,
+          0.01748277959272858
+        ],
+        "linked_unit_rates": [
+          0.5221254850760187,
+          0.39218424056663304,
+          0.15641388423476824,
+          0.029281768542489206,
+          0.01656143209346073
+        ],
+        "resolution_agreement": 0.8701996927803379
+      },
+      "animal": {
+        "records": 1562,
+        "linked_units": 148,
+        "record_rates": [
+          0.45454545454545453,
+          0.3700384122919334,
+          0.16709346991037133,
+          0.06145966709346991,
+          0.02267968892278206
+        ],
+        "linked_unit_rates": [
+          0.4378672877753759,
+          0.37604307723793023,
+          0.15496684292640175,
+          0.06512647100882395,
+          0.023368178330503222
+        ],
+        "resolution_agreement": 0.9001280409731114
+      },
+      "symbol": {
+        "records": 659,
+        "linked_units": 67,
+        "record_rates": [
+          0.637329286798179,
+          0.5978755690440061,
+          0.456752655538695,
+          0.40212443095599393,
+          0.031325891055687206
+        ],
+        "linked_unit_rates": [
+          0.5156037650769871,
+          0.45202484083081096,
+          0.2870815848866771,
+          0.21784399874830074,
+          0.0342339073393766
+        ],
+        "resolution_agreement": 0.9317147192716236
+      }
+    },
+    "by_medium": {
+      "bw_tracing": {
+        "records": 12877,
+        "linked_units": 1485,
+        "record_rates": [
+          0.5196086044886231,
+          0.4446687893142813,
+          0.24982526986099246,
+          0.11306981439776345,
+          0.02186398821736929
+        ],
+        "linked_unit_rates": [
+          0.47250032811239806,
+          0.38889386236748413,
+          0.1960766420285606,
+          0.08358809715132288,
+          0.020898834628853183
+        ],
+        "resolution_agreement": 0.9059563562941679
+      },
+      "rti_3d": {
+        "records": 1062,
+        "linked_units": 67,
+        "record_rates": [
+          0.6563088512241054,
+          0.5348399246704332,
+          0.17231638418079095,
+          0.02824858757062147,
+          0.016212553881983595
+        ],
+        "linked_unit_rates": [
+          0.6408773436838997,
+          0.539231930666161,
+          0.18783152838643571,
+          0.022487340481194742,
+          0.018308687950681125
+        ],
+        "resolution_agreement": 0.8587570621468926
+      },
+      "rubbing_frottage": {
+        "records": 2354,
+        "linked_units": 189,
+        "record_rates": [
+          0.5977060322854716,
+          0.4749362786745964,
+          0.11937128292268478,
+          0.01826677994902294,
+          0.02135831917113967
+        ],
+        "linked_unit_rates": [
+          0.6409993892989357,
+          0.5237717057171666,
+          0.12324202838371223,
+          0.01293883974206103,
+          0.021549518189030094
+        ],
+        "resolution_agreement": 0.8666100254885302
+      },
+      "svg_vector": {
+        "records": 3,
+        "linked_units": 1,
+        "record_rates": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.0,
+          0.033311804135640465
+        ],
+        "linked_unit_rates": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.0,
+          0.033311804135640465
+        ],
+        "resolution_agreement": 1.0
+      }
+    }
+  },
+  "paired_black_white_sources": {
+    "sites": 75,
+    "source_units": 80,
+    "vessel_minus_human": [
+      0.09996248196248192,
+      0.05078210678210681,
+      -0.05726406926406926,
+      -0.05187301587301587
+    ],
+    "ci95": [
+      [
+        0.00015779220779221393,
+        -0.04257409812409812,
+        -0.13028874458874462,
+        -0.11200158730158728
+      ],
+      [
+        0.1957816017316017,
+        0.1446362193362193,
+        0.014479148629148612,
+        0.006677777777777717
+      ]
+    ],
+    "unit": "linked site, equal source means within site; same black-white source, >=2 figures of each class"
+  },
+  "chronology_note": "Separate pre-geometry support audit using catalogue family labels and linked site IDs: disjoint assigned intervals before/after 1700 BCE, matched country, region, archive, medium, family and dating method; minimum five unique site IDs per side after excluding shared IDs. No morphology-by-date comparison is claimed.",
+  "selection": [
+    {
+      "family": "human",
+      "items": [
+        {
+          "id": "hr_04c98a6f32b5_006",
+          "source": "shfa_127449",
+          "sha": "04c98a6f32b50509a0290889461dafb97a01eb45d0241abe6da4cac3fd84ac7e",
+          "panel": "L1967:6449 (Tossene 77:2)",
+          "site": "Lyckan Tossene / Tossene 77:2",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/127449",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1967:6449",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Tossene",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.19888117283950618,
+            "largest_component": 0.8991270611057226
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.22321428571428573,
+            "largest_component": 0.8933333333333333
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_0a3786c3c471_000",
+          "source": "shfa_130496",
+          "sha": "0a3786c3c471d17929e97e25edd7ef2ebcb2ea7962d569ba6ce38e5edf76737b",
+          "panel": "L1959:2975 (Tanum 2367)",
+          "site": "Arendal Tanum / Tanum 2367",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/130496",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1959:2975",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Tanum",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.22120949074074073,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.029166666169961292,
+            "fill": 0.25636574074074076,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_2186e991fece_000",
+          "source": "shfa_130084",
+          "sha": "2186e991fece31e9d022949ecca576a0e5ed041c65777e287346ff046a70d4c8",
+          "panel": "L1968:9618 (Svarteborg 17:2)",
+          "site": "Rom Svarteborg / Svarteborg 17:2",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/130084",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1968:9618",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Svarteborg",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.25158514492753625,
+            "largest_component": 0.8991899189918992
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.029166666169961292,
+            "fill": 0.2798913043478261,
+            "largest_component": 0.9093851132686084
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_55309e897dfb_002",
+          "source": "shfa_135086",
+          "sha": "55309e897dfb1857da4e2bc7d6c362aedf8f6d03f8e8b10b763036a7781a7213",
+          "panel": null,
+          "site": "Madsebakke2 Allinge Bornholm / Madsebakke2 Bornholm",
+          "country": "DK",
+          "url": "https://shfa.dh.gu.se/image/135086",
+          "from": -1500,
+          "to": -500,
+          "dating_method": "typological_stylistic",
+          "dating_citation": "Malmer 1981; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Denmark",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.029166666169961292,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.22723765432098766,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 2,
+            "clearance": 0.058333332339922585,
+            "survival": [
+              2,
+              2,
+              2,
+              1,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2648809523809524,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_297e7a8b0e83_005",
+          "source": "shfa_113978",
+          "sha": "297e7a8b0e837e9d6aeb5b36974bdf2ff5515491042e3e815773046c18dd9d34",
+          "panel": "L1968:7100 (Tanum 89:1)",
+          "site": "Finntorp Tanum / Tanum 89:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/113978",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1968:7100",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Tanum",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              3,
+              3,
+              2,
+              0,
+              0
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.11378205128205128,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.058333332339922585,
+            "survival": [
+              3,
+              3,
+              3,
+              1,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.16666666666666666,
+            "largest_component": 0.875
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_864fce8d754e_014",
+          "source": "shfa_114155",
+          "sha": "864fce8d754ebf37adc2b6cf1a4cce59c2cde8abbb9ff76c4755d23a51232ca2",
+          "panel": "L1967:2564 (Tanum 255:1)",
+          "site": "Fossum Tanum / Tanum 255:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/114155",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1967:2564",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän) — Tanum",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.03125,
+            "survival": [
+              3,
+              3,
+              3,
+              0,
+              0
+            ],
+            "stroke": 0.03125,
+            "fill": 0.4133421985815603,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              3,
+              3,
+              3,
+              0,
+              0
+            ],
+            "stroke": 0.041666666666666664,
+            "fill": 0.43,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_7b67621c180b_001",
+          "source": "shfa_130113",
+          "sha": "7b67621c180bd01d44091310cbea08759049e24834a8280fb36d188fe313931e",
+          "panel": "L1959:1998 (Svarteborg 720)",
+          "site": "Rom Svarteborg / Svarteborg 720",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/130113",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1959:1998",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Svarteborg",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.09375,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.21875,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.08333333333333333,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.25336021505376344,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_076dfbc595ab_000",
+          "source": "shfa_114576",
+          "sha": "076dfbc595abaf0c2b727b352b7c4e62013b4292e0f1980cff07495af36d53fb",
+          "panel": "L1967:1026 (Svenneby 17:1)",
+          "site": "Kyrkestigen Övre Tun Svenneby / Svenneby 17:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/114576",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1967:1026",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Svenneby",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.11868540445963542,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.14942528735632185,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.10826874772707622,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.25277777777777777,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_6215830d2bab_001",
+          "source": "shfa_130393",
+          "sha": "6215830d2bab1bb37f9cd7725c52bd3d0891a3a89526a217b29f6cf48b23fb95",
+          "panel": "L1967:2951 (Tanum 859:4)",
+          "site": "Kärra Tanum / Tanum 859:4",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/130393",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "human",
+          "class": "anthropomorph",
+          "site_uid": "raa:L1967:2951",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Tanum",
+          "atlas_class": "anthropomorph",
+          "atlas_family": "human",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.12705103556315103,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.2767454954954955,
+            "largest_component": 0.7934893184130214
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.125,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.32916666666666666,
+            "largest_component": 0.8037974683544303
+          },
+          "bin": "persistent voids"
+        }
+      ]
+    },
+    {
+      "family": "vessel",
+      "items": [
+        {
+          "id": "hr_78e6a9c62968_003",
+          "source": "unimus:KHM:14308919",
+          "sha": "78e6a9c62968741d12706f95616c03c87c12eaccf3e6e8160616e003db285a54",
+          "panel": "Askeladden:20288",
+          "site": "Kjenne Vestre, Fredrikstad",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/a37cf3ab-cbcb-447b-bbff-8f84fe382a2b",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.31530448717948717,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.029166666169961292,
+            "fill": 0.34935897435897434,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_7bab4368c055_002",
+          "source": "unimus:KHM:14307518",
+          "sha": "7bab4368c05550c5aa84b00687d4c3a721db52f1f62c7f3fe7209bac4683cc31",
+          "panel": "Askeladden:10290",
+          "site": "Årum Mellom, Fredrikstad",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/544371c4-6b3c-486d-b6db-f6db4e329c4a",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2760416666666667,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2916666666666667,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_7efbefcf536e_017",
+          "source": "shfa_109847",
+          "sha": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+          "panel": "L1970:8578 (Bro 7:1)",
+          "site": "Övre Störreberg Bro / Bro 7:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/109847",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": "raa:L1970:8578",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän) — Bro",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.12952044025157233,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.13839285714285715,
+            "largest_component": 0.7795698924731183
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_7f0199bd8260_000",
+          "source": "unimus:KHM:14310543",
+          "sha": "7f0199bd8260d14633cb84f7ea40b686ab42eb9022ba7617d8feaeebde2985ee",
+          "panel": "Askeladden:39196",
+          "site": "Hauge Vestre, Fredrikstad",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/0cccaf03-9b18-4452-9a37-5b92ee917c00",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 10,
+            "clearance": 0.03125,
+            "survival": [
+              10,
+              10,
+              3,
+              0,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.38613505747126436,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.4583333333333333,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_9b98b87dde14_001",
+          "source": "unimus:KHM:14311354",
+          "sha": "9b98b87dde14b47d5aaad82f9ef2d3879699991030eccaba13b1323070694cc1",
+          "panel": "Askeladden:10975",
+          "site": "Bakke, Sarpsborg",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/478318fd-f1c1-4dc0-ae90-580280e21021",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.014583333084980646,
+            "survival": [
+              3,
+              3,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.2796474358974359,
+            "largest_component": 0.9426934097421203
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.36378205128205127,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_0126334c9bf7_000",
+          "source": "shfa_111049",
+          "sha": "0126334c9bf79e90c5978cb10c6ff461360bbdc3c535496b3f643eb5e0b448be",
+          "panel": "L2009:5835 (Östra Eneby 23:1)",
+          "site": "Ekenberg Östra Eneby / Östra Eneby 23:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/111049",
+          "from": -1800,
+          "to": -500,
+          "dating_method": "typological_stylistic",
+          "dating_citation": "Malmer 1981; Kaul 1998; Ling 2008",
+          "qa": "not_dual_traced",
+          "family": "vessel",
+          "class": "bronze_age_ship",
+          "site_uid": "raa:L2009:5835",
+          "medium": "rubbing_frottage",
+          "region": "Östergötlands län — Östra Eneby",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 11,
+            "clearance": 0.023371275435102746,
+            "survival": [
+              11,
+              11,
+              6,
+              0,
+              0
+            ],
+            "stroke": 0.010638297872340425,
+            "fill": 0.2846901017576318,
+            "largest_component": 0.9983753046303818
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              3,
+              3,
+              3,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.37681159420289856,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_7725a36d92f9_001",
+          "source": "altarockart:20221213runo002_pdf",
+          "sha": "7725a36d92f99304e672ac531185f3df639d96d7da04e1ab1c866984ea965d35",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Ole Pedersen 10",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=20221213runo002.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "stone_age_boat",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.06660208106040955,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.2191932624113475,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.06660208106040955,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2633333333333333,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_7c662eb178b5_000",
+          "source": "unimus:KHM:14307320",
+          "sha": "7c662eb178b5d40169d3636809b9b32424dd4ded8c12399d3a48bf03550f5713",
+          "panel": "Askeladden:19645",
+          "site": "Begby, Fredrikstad",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/045cd798-fbb2-449a-91ac-51ff16b55c7e",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 2,
+            "clearance": 0.0625,
+            "survival": [
+              2,
+              2,
+              2,
+              2,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.4428418803418803,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 2,
+            "clearance": 0.0625,
+            "survival": [
+              2,
+              2,
+              2,
+              2,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.4739583333333333,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_b3b0202222c5_000",
+          "source": "unimus:KHM:14311381",
+          "sha": "b3b0202222c5f3ee5a6dd3644c8a1395b2c5bfe3202e5f9831805adba1b61323",
+          "panel": "Askeladden:143817",
+          "site": "Flatberg Øvre, Sarpsborg",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/b87e0cbb-b71d-4461-8e6e-e9688539faf3",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "bronze_age_ship",
+          "atlas_family": "vessel",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.0625,
+            "survival": [
+              3,
+              3,
+              3,
+              3,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.25833333333333336,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.0625,
+            "survival": [
+              3,
+              3,
+              3,
+              3,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.3004807692307692,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        }
+      ]
+    },
+    {
+      "family": "animal",
+      "items": [
+        {
+          "id": "hr_7efbefcf536e_014",
+          "source": "shfa_109847",
+          "sha": "7efbefcf536ee96a19fec8a38f0f164e2961e04149914ab1cbd3f051dbab4364",
+          "panel": "L1970:8578 (Bro 7:1)",
+          "site": "Övre Störreberg Bro / Bro 7:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/109847",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": "raa:L1970:8578",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän) — Bro",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.148478835978836,
+            "largest_component": 0.6403118040089086
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.19318181818181818,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_99dccc7addae_013",
+          "source": "altarockart:aaa20151204runo040_pdf",
+          "sha": "99dccc7addae55c8d0f98e8b0a0f25a7e84e9d73d8b2eab815c79cf26304a901",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Ole Pedersen 11A",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20151204runo040.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.25354166666666667,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.029166666169961292,
+            "fill": 0.30083333333333334,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_9ac438d8f484_008",
+          "source": "altarockart:aaa20151204runo046_pdf",
+          "sha": "9ac438d8f4847ac93bcd3a773b6a4fc45552aaa048eff6da6ff3cf6a297364f8",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Bergbukten 5",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20151204runo046.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "snake",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.14867424242424243,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.15550595238095238,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_d132ea5bb34b_010",
+          "source": "shfa_134078",
+          "sha": "d132ea5bb34b099b8bc7b29462c1fe8afc37bbf59c86e762b1d09a5f16edc30c",
+          "panel": "Askeladden:63126-1",
+          "site": "Rødøy I (Valen) / Askeladden 63126-1",
+          "country": "NO",
+          "url": "https://shfa.dh.gu.se/image/134078",
+          "from": -4500,
+          "to": -2500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Gjessing 1932; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "animal",
+          "class": "elk_moose",
+          "site_uid": "askeladden:63126-1",
+          "medium": "rubbing_frottage",
+          "region": "Nordland — Alstahaug",
+          "atlas_class": "elk_moose",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.023125262009470085,
+            "survival": [
+              3,
+              3,
+              2,
+              0,
+              0
+            ],
+            "stroke": 0.014736841854296233,
+            "fill": 0.18526315789473685,
+            "largest_component": 0.7102272727272727
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2157258064516129,
+            "largest_component": 0.6978193146417445
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_0d0b72bbf7b2_001",
+          "source": "shfa_134458",
+          "sha": "0d0b72bbf7b237d13fb99307cf142282a884891b37bb3eb79d6c04404a887a64",
+          "panel": "Askeladden:145526-6",
+          "site": "Leitet 8:6e / Leitet 8:6e (Vingen Leitet 6) / Askeladden 145526-6",
+          "country": "NO",
+          "url": "https://shfa.dh.gu.se/image/134458",
+          "from": -5000,
+          "to": -4000,
+          "dating_method": "radiocarbon_14c",
+          "dating_citation": "Lødøen 2010; Lødøen 2015; Lødøen & Mandt 2012",
+          "qa": "not_dual_traced",
+          "family": "animal",
+          "class": "quadruped_other",
+          "site_uid": "askeladden:145526-6",
+          "medium": "bw_tracing",
+          "region": "Vestland — Bremanger (Vingen)",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 10,
+            "clearance": 0.022884373863538105,
+            "survival": [
+              10,
+              10,
+              3,
+              0,
+              0
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.25170068027210885,
+            "largest_component": 0.8530405405405406
+          },
+          "low_resolution": {
+            "holes": 5,
+            "clearance": 0.0625,
+            "survival": [
+              5,
+              5,
+              5,
+              2,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.35583333333333333,
+            "largest_component": 0.8992974238875878
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_13c27b36ad16_002",
+          "source": "unimus:UM:13120539",
+          "sha": "13c27b36ad1617b88d92338002e8977881a62692d25b3d42a690f171b21e169b",
+          "panel": "Askeladden:117465",
+          "site": "Vingen, Bremanger",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/172bad49-72fa-48f5-a91a-ebd21ae6cc11",
+          "from": -5000,
+          "to": -4000,
+          "dating_method": "radiocarbon_14c",
+          "dating_citation": "Lødøen 2010; Lødøen 2015; Lødøen & Mandt 2012",
+          "qa": "not_dual_traced",
+          "family": "animal",
+          "class": "quadruped_other",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Sogn og Fjordane",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 2,
+            "clearance": 0.022884373863538105,
+            "survival": [
+              2,
+              2,
+              2,
+              0,
+              0
+            ],
+            "stroke": 0.03330104053020477,
+            "fill": 0.37653882575757575,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.041666666666666664,
+            "fill": 0.4041666666666667,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_b2388643b0e8_002",
+          "source": "altarockart:aaa20170815runo001_pdf",
+          "sha": "b2388643b0e8cbe716653e82fa32a92e73ba484212769643c65af36466fbe3a6",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Ole Pedersen 13",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20170815runo001.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.12070415417353313,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.18430555555555556,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.11237082878748576,
+            "survival": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.21655701754385964,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_3b7ecb8192f0_001",
+          "source": "altarockart:aaa20151204runo025_pdf",
+          "sha": "3b7ecb8192f0a3a0280bcf0fe466288ff95d9bfd0f0ee025a0f7abf853f6b6c7",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Bergbukten 3C",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20151204runo025.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "reindeer",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.12073645989100139,
+            "survival": [
+              3,
+              3,
+              1,
+              1,
+              1
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.09317765567765568,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.1286231884057971,
+            "largest_component": 0.6654929577464789
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_c9039c66cb9b_018",
+          "source": "altarockart:aaa20151204runo047_pdf",
+          "sha": "c9039c66cb9b2af13f684c8706ab5b1f2f71f5da30b6a93282449fa7fdf61bf8",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Bergbukten 4B",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20151204runo047.pdf",
+          "from": -5200,
+          "to": -4200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "quadruped_other",
+          "atlas_family": "animal",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.0625,
+            "survival": [
+              3,
+              3,
+              3,
+              2,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.22631048387096775,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.0625,
+            "survival": [
+              3,
+              3,
+              3,
+              2,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.24663978494623656,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        }
+      ]
+    },
+    {
+      "family": "symbol",
+      "items": [
+        {
+          "id": "hr_3c720167d12c_006",
+          "source": "unimus:KHM:14320442",
+          "sha": "3c720167d12cc57c2b4b46309422e6f3e62d8eecb617dad1df846b5507feef4b",
+          "panel": "Askeladden:266059",
+          "site": "Skjeberg Prestegård, Sarpsborg",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/6e7ffff1-deef-49d9-922f-bf7c0c2cdb19",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "sun_wheel",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.13773148148148148,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.15497967479674796,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_9c676a813627_002",
+          "source": "unimus:KHM:14319482",
+          "sha": "9c676a81362758cd5e9accbb74682716d873dc4605a9d10153f9667a60861358",
+          "panel": "Askeladden:143844",
+          "site": "Hauge Mellom, Sarpsborg",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/8a8ac238-acb6-4dfd-9b48-c956de84b855",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "footprint",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.06663437187671661,
+            "fill": 0.5639044943820225,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.07493541638056438,
+            "fill": 0.573822463768116,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_9dcaaffed039_005",
+          "source": "shfa_110111",
+          "sha": "9dcaaffed039ee67f8921ef27d74fb687f9a8240b23ed8cbce0268899fdfe9ba",
+          "panel": "L1967:2415 (Tanum 18:1)",
+          "site": "Aspeberget Tanum baksidan / Tanum 18:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/110111",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": "raa:L1967:2415",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän) — Tanum",
+          "atlas_class": "geometric_spiral",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.06663437187671661,
+            "fill": 0.5519578313253012,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 0,
+            "clearance": 0,
+            "survival": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "stroke": 0.07493541638056438,
+            "fill": 0.5792682926829268,
+            "largest_component": 1.0
+          },
+          "bin": "open / solid"
+        },
+        {
+          "id": "hr_183d23b8da72_018",
+          "source": "shfa_113305",
+          "sha": "183d23b8da72a410ab48ad92f0f57d575fdadd17f3cf9906abec0db735947c38",
+          "panel": "L2008:9430 (Botilsäter 5:1)",
+          "site": "Toresrud Botilsäter / Botilsäter 5:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/113305",
+          "from": -1800,
+          "to": -500,
+          "dating_method": "typological_stylistic",
+          "dating_citation": "Malmer 1981; Kaul 1998; Ling 2008",
+          "qa": "not_dual_traced",
+          "family": "symbol",
+          "class": "geometric_spiral",
+          "site_uid": "raa:L2008:9430",
+          "medium": "rubbing_frottage",
+          "region": "Värmlands län — Botilsäter",
+          "atlas_class": "geometric_spiral",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.023125262009470085,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.014736841854296233,
+            "fill": 0.18253079507278835,
+            "largest_component": 0.6319018404907976
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.2075,
+            "largest_component": 0.6265060240963856
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_02d9f2b9c08e_000",
+          "source": "shfa_112815",
+          "sha": "02d9f2b9c08e015729285ffe56837dc67c4c7905bd1f30e836b658a861d81a20",
+          "panel": "L1962:5485 (Husaby 70:1)",
+          "site": "Flyhov Husaby / Husaby 70:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/112815",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "symbol",
+          "class": "sun_wheel",
+          "site_uid": "raa:L1962:5485",
+          "medium": "bw_tracing",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Husaby",
+          "atlas_class": "sun_wheel",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 1,
+            "clearance": 0.022884373863538105,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.03125,
+            "fill": 0.4212121212121212,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 1,
+            "clearance": 0.029166666169961292,
+            "survival": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "stroke": 0.041666666666666664,
+            "fill": 0.43601190476190477,
+            "largest_component": 1.0
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_09ab6943b24e_001",
+          "source": "shfa_128326",
+          "sha": "09ab6943b24eb4b7ca1b3889986823e87786c0d887ab385f316867fca4786f31",
+          "panel": "L1970:4016 (Askum 69:1)",
+          "site": "Rished Askum / Askum 69:1",
+          "country": "SE",
+          "url": "https://shfa.dh.gu.se/image/128326",
+          "from": -1300,
+          "to": -1100,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "qa": "not_dual_traced",
+          "family": "symbol",
+          "class": "footprint",
+          "site_uid": "raa:L1970:4016",
+          "medium": "rubbing_frottage",
+          "region": "Västra Götalands län (Bohuslän/Dalsland/Västergötland) — Askum",
+          "atlas_class": "footprint",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 7,
+            "clearance": 0.022884373863538105,
+            "survival": [
+              7,
+              7,
+              4,
+              0,
+              0
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.24612713675213677,
+            "largest_component": 0.721106890938687
+          },
+          "low_resolution": {
+            "holes": 4,
+            "clearance": 0.020833333333333332,
+            "survival": [
+              4,
+              4,
+              4,
+              0,
+              0
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.34375,
+            "largest_component": 0.7712121212121212
+          },
+          "bin": "small voids"
+        },
+        {
+          "id": "hr_3b7ecb8192f0_002",
+          "source": "altarockart:aaa20151204runo025_pdf",
+          "sha": "3b7ecb8192f0a3a0280bcf0fe466288ff95d9bfd0f0ee025a0f7abf853f6b6c7",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Bergbukten 3C",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20151204runo025.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "geometric_spiral",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 3,
+            "clearance": 0.09781978527704875,
+            "survival": [
+              3,
+              3,
+              3,
+              2,
+              1
+            ],
+            "stroke": 0.022884373863538105,
+            "fill": 0.20687984496124032,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 3,
+            "clearance": 0.10410207509994507,
+            "survival": [
+              3,
+              3,
+              3,
+              2,
+              1
+            ],
+            "stroke": 0.029166666169961292,
+            "fill": 0.23934108527131784,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_c8229f75631d_002",
+          "source": "unimus:KHM:14311343",
+          "sha": "c8229f75631d7453b6732f8a9321603d0c957ffcd5ae4e71318de22b450e5aca",
+          "panel": "Askeladden:250265",
+          "site": "Haugen, Sarpsborg",
+          "country": "NO",
+          "url": "https://www.unimus.no/portal/#/photos/223bdac7-4d6a-49a1-a750-06c823043a4f",
+          "from": -1700,
+          "to": -500,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Østfold",
+          "atlas_class": "chariot_plough",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 9,
+            "clearance": 0.08333333333333333,
+            "survival": [
+              9,
+              9,
+              9,
+              9,
+              1
+            ],
+            "stroke": 0.014583333084980646,
+            "fill": 0.32007575757575757,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 9,
+            "clearance": 0.08333333333333333,
+            "survival": [
+              9,
+              9,
+              9,
+              9,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.375,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        },
+        {
+          "id": "hr_b2355796b25a_005",
+          "source": "altarockart:aaa20200310runo001_pdf",
+          "sha": "b2355796b25a0a55173168bb39e36566efddf7bf18ae512b4975d1f6038018e2",
+          "panel": "Askeladden:8631",
+          "site": "Hjemmeluft — Bergheim 4A",
+          "country": "NO",
+          "url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20200310runo001.pdf",
+          "from": -5200,
+          "to": -200,
+          "dating_method": "shoreline_displacement",
+          "dating_citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "qa": "not_dual_traced",
+          "family": "scene_or_unclassified",
+          "class": "unclassified_motif",
+          "site_uid": null,
+          "medium": "bw_tracing",
+          "region": "Finnmark",
+          "atlas_class": "geometric_spiral",
+          "atlas_family": "symbol",
+          "morphology": {
+            "holes": 8,
+            "clearance": 0.0812177062034607,
+            "survival": [
+              8,
+              8,
+              8,
+              6,
+              1
+            ],
+            "stroke": 0.010416666666666666,
+            "fill": 0.13255208333333332,
+            "largest_component": 1.0
+          },
+          "low_resolution": {
+            "holes": 9,
+            "clearance": 0.08333333333333333,
+            "survival": [
+              9,
+              9,
+              9,
+              7,
+              1
+            ],
+            "stroke": 0.020833333333333332,
+            "fill": 0.16717479674796748,
+            "largest_component": 1.0
+          },
+          "bin": "persistent voids"
+        }
+      ]
+    }
+  ],
+  "growth_examples": [
+    "hr_7b67621c180b_001",
+    "hr_076dfbc595ab_000",
+    "hr_55309e897dfb_002",
+    "hr_7f0199bd8260_000",
+    "hr_d132ea5bb34b_010",
+    "hr_183d23b8da72_018"
+  ],
+  "limitations": "Archival vector records, not unique carvings; tracing and classification errors, resolution and recording methods may alter voids. Screened silhouettes exclude sparse or fragmented masks but are not independently authenticated. Site links may contain aliases. The visual examples are curated and not representative.",
+  "chronology_support": []
+}
