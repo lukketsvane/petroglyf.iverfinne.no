@@ -15,15 +15,16 @@ for folder in (Path(p) for p in sys.argv[2:]):
     eligible = sum(d["decision"] == "eligible" for d in decisions.values())
     reviewed = folder / "review.json"
     sheet = json.loads(reviewed.read_text(encoding="utf8")) if reviewed.exists() else None
+    rule = sheet and sheet.get("method")  # set where scripts/accept_rule.py decided instead of contact sheets
     items.append({
-        "key": scene["source_sha256"][:12], "source_id": scene["source_id"], "review_mode": "sheet" if sheet else "tracer", "reviewer": sheet and sheet["model"], "verify": None,
+        "key": scene["source_sha256"][:12], "source_id": scene["source_id"], "review_mode": "sheet" if sheet else "tracer", "reviewer": sheet and sheet["model"], "rule": rule, "verify": None,
         "trace": {"build_ok": True, "build_dir": str(folder / "build").replace("\\", "/"), "components": len(json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))["components"]),
                   "method_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out."},
         "review": {"sheets_viewed": sheet["tiles"] if sheet else 0, "suspect_annotation": [],
                    "decisions": [{"path_id": p, **d} for p, d in sorted(decisions.items())],
-                   "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld." if sheet else "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
-                   "scope": f"{scene['site']} ({scene['source_id']}), {len(decisions)} traced paths, {eligible} " + ("kept eligible in one contact-sheet review." if sheet else "asserted eligible in one tracing pass."),
-                   "unresolved": note or "Eligibility rests on one pass without a second reviewer."},
+                   "eligibility_reason": f"A path is eligible only where an automatic rule accepted it as one complete figure or sign: {rule}. No person or contact sheet looked at it. Everything else is withheld." if rule else "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld." if sheet else "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+                   "scope": f"{scene['site']} ({scene['source_id']}), {len(decisions)} traced paths, {eligible} " + ("kept eligible by an automatic rule on AWS model answers." if rule else "kept eligible in one contact-sheet review." if sheet else "asserted eligible in one tracing pass."),
+                   "unresolved": note or (f"Eligibility rests on an automatic rule: {rule}." if rule else "Eligibility rests on one pass without a second reviewer.")},
     })
 Path(sys.argv[1]).write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
 print(json.dumps({"sources": len(items), "paths": sum(len(i["review"]["decisions"]) for i in items), "eligible": sum(d["decision"] == "eligible" for i in items for d in i["review"]["decisions"])}))

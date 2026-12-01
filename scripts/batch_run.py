@@ -245,7 +245,7 @@ def apply_review(plate):
     if not (folder / "review.json").exists():
         return "no review.json"
     review = read(folder / "review.json")
-    if not (isinstance(review.get("model"), str) and isinstance(review.get("tiles"), int) and review["tiles"] > 0 and isinstance(review.get("reject"), dict)):
+    if not (isinstance(review.get("model"), str) and isinstance(review.get("tiles"), int) and (review["tiles"] > 0 or review.get("method")) and isinstance(review.get("reject"), dict)):
         return "review.json needs model, tiles and reject"
     scene = read(folder / "build/scene.json")
     numbered = {min(e["components"]): e["components"] for e in scene["elements"]}
