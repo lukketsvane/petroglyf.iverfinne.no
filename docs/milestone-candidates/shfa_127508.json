@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Ellene Tossene / Tossene 114:1 (shfa_127508), 22 traced paths, 14 asserted eligible in one tracing pass.",
+  "records": [
+    {
+      "source_id": "shfa_127508",
+      "source_sha256": "cbc29b8972bef9d8da18e2c973a69c26011a25c3cc4dc304b1d4a1199f5312bd",
+      "source_url": "https://shfa.dh.gu.se/image/127508",
+      "figma_board": "139:83",
+      "figma_candidate": "138:319",
+      "figma_export_sha256": "7e8a9d76ba4576dc563b4d0efecfbaee0411c35d9d5e93992b3256248c2fc01e",
+      "submission_id": "904a37eba7047ab388fcff81",
+      "eligible_ids": [
+        "new-shfa-127508-c15",
+        "new-shfa-127508-c16",
+        "new-shfa-127508-c17",
+        "new-shfa-127508-c19",
+        "new-shfa-127508-c22",
+        "new-shfa-127508-c23",
+        "new-shfa-127508-c24",
+        "new-shfa-127508-c25",
+        "new-shfa-127508-c26",
+        "new-shfa-127508-c27",
+        "new-shfa-127508-c28",
+        "new-shfa-127508-c29",
+        "new-shfa-127508-c32",
+        "new-shfa-127508-c33"
+      ],
+      "excluded_from_count": [
+        "new-shfa-127508-c20",
+        "new-shfa-127508-c30",
+        "new-shfa-127508-dot-14",
+        "new-shfa-127508-dot-21",
+        "new-shfa-127508-dot-31",
+        "new-shfa-127508-dot-37",
+        "new-shfa-127508-dot-38",
+        "new-shfa-127508-dot-40"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/DB-AUTO-001/cbc29b8972bef9d8da18e2c973a69c26011a25c3cc4dc304b1d4a1199f5312bd/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 22 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 138:319 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/DB-AUTO-001/cbc29b8972bef9d8da18e2c973a69c26011a25c3cc4dc304b1d4a1199f5312bd/scene.json",
+      "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+      "unresolved": "Eligibility by rule (substantial separate ink component); the plate was accepted as a whole on a QA sheet, paths were not reviewed one by one.",
+      "traced_by": "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "7bf801e835cf084aaf7f08c3328273b890d811f219d3360b826c72a69ed33a57",
+        "ink_components": 80,
+        "groups": 22,
+        "excluded_components": 57,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-127508-c15": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c16": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c17": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c19": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c20": "not asserted as one complete, separate figure",
+        "new-shfa-127508-c22": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c23": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c24": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c25": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c26": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c27": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c28": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c29": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c30": "not asserted as one complete, separate figure",
+        "new-shfa-127508-c32": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-c33": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-127508-dot-14": "round mark",
+        "new-shfa-127508-dot-21": "round mark",
+        "new-shfa-127508-dot-31": "round mark",
+        "new-shfa-127508-dot-37": "round mark",
+        "new-shfa-127508-dot-38": "round mark",
+        "new-shfa-127508-dot-40": "round mark"
+      }
+    }
+  ]
+}

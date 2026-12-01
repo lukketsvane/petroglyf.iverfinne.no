@@ -84,7 +84,8 @@ for v in items:
         "tracing_note": trace["method_note"],
         "tracing": {"mask": scene["mask"], "inventory_sha256": scene["inventory_sha256"], "ink_components": trace["components"], "groups": verify_json["paths"],
                     "excluded_components": verify_json["excluded_components"], "unassigned_components": verify_json["unassigned_components"]},
-        "reviewed_by": ("one reviewer and one independent verifier per source" if verified else "one reviewer per source, independent of the tracer") + " (Claude Sonnet), source images inspected through review sheets",
+        "reviewed_by": ("eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script" if v.get("review_mode") == "tracer" else
+                        ("one reviewer and one independent verifier per source" if verified else "one reviewer per source, independent of the tracer") + " (Claude Sonnet), source images inspected through review sheets"),
         "decisions": reasons,
     }
     document = {"schema_version": 1, "goal": 10000, "unit": "source-identified primary motif-like candidate group", "scope": review["scope"], "records": [record]}

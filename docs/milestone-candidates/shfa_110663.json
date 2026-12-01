@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Valla Östergård Tossene / Tossene 19:6 (shfa_110663), 11 traced paths, 7 asserted eligible in one tracing pass.",
+  "records": [
+    {
+      "source_id": "shfa_110663",
+      "source_sha256": "7a30e51ff8b4fe78ae54842f348450aeeff0307e5c64d6e4b5d876b31810eb6f",
+      "source_url": "https://shfa.dh.gu.se/image/110663",
+      "figma_board": "139:74",
+      "figma_candidate": "138:305",
+      "figma_export_sha256": "48be713ba046afe18e0c7d4c20cbc62a63ab6f180f10948c30234ee912d7b085",
+      "submission_id": "d51ba9c62f02454ef605eb7e",
+      "eligible_ids": [
+        "new-shfa-110663-c12",
+        "new-shfa-110663-c13",
+        "new-shfa-110663-c16",
+        "new-shfa-110663-c17",
+        "new-shfa-110663-c18",
+        "new-shfa-110663-c19",
+        "new-shfa-110663-c21"
+      ],
+      "excluded_from_count": [
+        "new-shfa-110663-c11",
+        "new-shfa-110663-dot-14",
+        "new-shfa-110663-dot-15",
+        "new-shfa-110663-dot-20"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/DB-AUTO-001/7a30e51ff8b4fe78ae54842f348450aeeff0307e5c64d6e4b5d876b31810eb6f/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 11 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 138:305 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/DB-AUTO-001/7a30e51ff8b4fe78ae54842f348450aeeff0307e5c64d6e4b5d876b31810eb6f/scene.json",
+      "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+      "unresolved": "Eligibility by rule (substantial separate ink component); the plate was accepted as a whole on a QA sheet, paths were not reviewed one by one.",
+      "traced_by": "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "b75d8c5e6923ba2575b741bfdac7071eb78be5f6aab355840d55b18267018da6",
+        "ink_components": 61,
+        "groups": 11,
+        "excluded_components": 50,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-110663-c11": "not asserted as one complete, separate figure",
+        "new-shfa-110663-c12": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c13": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c16": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c17": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c18": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c19": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-c21": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-110663-dot-14": "round mark",
+        "new-shfa-110663-dot-15": "round mark",
+        "new-shfa-110663-dot-20": "round mark"
+      }
+    }
+  ]
+}

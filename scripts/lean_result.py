@@ -1,0 +1,27 @@
+"""Collect short-spec builds into the result file that scripts/assemble_new_evidence.py reads.
+
+Usage: python scripts/lean_result.py <out json> <source folder>...
+Each folder holds build/ from `trace_source.py build` with a schema_version 2 spec (decisions.json) and note.txt (the tracer's one-line note).
+"""
+import json
+import sys
+from pathlib import Path
+
+items = []
+for folder in (Path(p) for p in sys.argv[2:]):
+    scene = json.loads((folder / "build/scene.json").read_text(encoding="utf8"))
+    decisions = json.loads((folder / "build/decisions.json").read_text(encoding="utf8"))
+    note = (folder / "note.txt").read_text(encoding="utf8").strip() if (folder / "note.txt").exists() else ""
+    eligible = sum(d["decision"] == "eligible" for d in decisions.values())
+    items.append({
+        "key": scene["source_sha256"][:12], "source_id": scene["source_id"], "review_mode": "tracer", "verify": None,
+        "trace": {"build_ok": True, "build_dir": str(folder / "build").replace("\\", "/"), "components": len(json.loads((folder / "inspect/components.json").read_text(encoding="utf8"))["components"]),
+                  "method_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out."},
+        "review": {"sheets_viewed": 0, "suspect_annotation": [],
+                   "decisions": [{"path_id": p, **d} for p, d in sorted(decisions.items())],
+                   "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+                   "scope": f"{scene['site']} ({scene['source_id']}), {len(decisions)} traced paths, {eligible} asserted eligible in one tracing pass.",
+                   "unresolved": note or "Eligibility rests on one tracing pass without a second reviewer."},
+    })
+Path(sys.argv[1]).write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+print(json.dumps({"sources": len(items), "paths": sum(len(i["review"]["decisions"]) for i in items), "eligible": sum(d["decision"] == "eligible" for i in items for d in i["review"]["decisions"])}))

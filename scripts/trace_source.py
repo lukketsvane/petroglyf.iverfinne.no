@@ -177,7 +177,7 @@ def numbered_images(image, labels, components, out, excluded=()):
     overview.save(out / "numbered.jpg", quality=88)
     image.resize(overview.size, Image.LANCZOS).save(out / "source.jpg", quality=88)
     # Enlarged tiles: the tinted components over the source, each id on a white label, readable also on small plates.
-    columns, rows = min(5, max(1, -(-width // 600))), min(5, max(1, -(-height // 450)))
+    columns, rows = min(3, max(1, -(-width // 900))), min(3, max(1, -(-height // 700)))
     step_x, step_y, overlap = -(-width // columns), -(-height // rows), 30
     zoom = max(1.0, min(4.0, 1500 / (step_x + overlap)))
     font = ImageFont.load_default(size=15)
@@ -204,19 +204,77 @@ def numbered_images(image, labels, components, out, excluded=()):
     return {"overview_scale": scale, "tiles": tiles}
 
 
+def classify(components, width, height):
+    """A first guess per component, so a tracer only has to name the exceptions."""
+    for c in components:
+        x0, y0, x1, y1 = c["bbox"]
+        w, h = x1 - x0, y1 - y0
+        if x0 <= 2 or y0 <= 2 or x1 >= width - 2 or y1 >= height - 2 or (max(w, h) > 0.5 * max(width, height) and min(w, h) < 12):
+            c["guess"] = "edge"
+        elif c["pixels"] < 60 or max(w, h) < 14:
+            c["guess"] = "small"
+        elif c["pixels"] / (w * h) > 0.55 and max(w, h) < 0.04 * max(width, height) + 20 and max(w, h) / min(w, h) < 1.7:
+            c["guess"] = "dot"
+        else:
+            c["guess"] = "figure"
+    return components
+
+
+def expand(delta, components, width, height):
+    """A short decision file (schema_version 2) names only exceptions and what the tracer asserts; this makes the full spec."""
+    guess = {c["id"]: c["guess"] for c in classify(components, width, height)}
+    excluded = {i: e["reason"] for e in delta.get("exclude", []) for i in e["ids"]}
+    merged = {}
+    for group in delta.get("merge", []):
+        for i in group:
+            if i in merged or i in excluded or i not in guess:
+                raise SystemExit(f"Component {i} is unknown, joined twice or also excluded")
+            merged[i] = group[0]
+    asserted = set(delta.get("eligible", []))
+    groups, unassigned, decisions = [], [], {}
+    for first in sorted(set(merged.values())):
+        ids = sorted(i for i, f in merged.items() if f == first)
+        groups.append({"name": f"g{first}", "components": ids, "note": "kept or joined by the tracer as one figure"})
+        decisions[f"g{first}"] = bool(asserted & set(ids))
+    for i in sorted(guess):
+        if i in excluded or i in merged:
+            continue
+        if guess[i] == "figure":
+            groups.append({"name": f"c{i}", "components": [i], "note": ""})
+            decisions[f"c{i}"] = i in asserted
+        elif guess[i] == "dot":
+            groups.append({"name": f"dot-{i}", "components": [i], "note": "round mark"})
+            decisions[f"dot-{i}"] = False
+        else:
+            unassigned.append({"component": i, "reason": "touches the image edge or is a long thin line" if guess[i] == "edge" else "below the size threshold"})
+    bad = asserted - {i for g in groups if not g["name"].startswith("dot-") for i in g["components"]}
+    if bad:
+        raise SystemExit("Only figure components or joined groups can be eligible: " + str(sorted(bad)))
+    reasons = sorted(set(excluded.values()))
+    spec = {"schema_version": 1, **{k: delta[k] for k in ("source_id", "source_sha256", "frame", "mask", "inventory_sha256")},
+            "exclusions": [{"components": sorted(i for i, r in excluded.items() if r == reason), "reason": reason} for reason in reasons],
+            "groups": groups, "unassigned": unassigned}
+    return spec, decisions
+
+
 def inspect(args):
     root = shared_root()
     record, image, _ = source_record(args.source_id, root)
     mask = {"gray_lt": args.gray_lt, "spread_lt": args.spread_lt, "min_component_px": args.min_px}
     labels, components, inventory = ink_components(image, mask)
+    classify(components, *image.size)
     args.out.mkdir(parents=True, exist_ok=True)
     extra = numbered_images(image, labels, components, args.out)
+    (args.out / "figures.txt").write_text("id guess x0,y0 widthxheight pixels\n" + "\n".join(
+        f"{c['id']} {c['guess']} {c['bbox'][0]},{c['bbox'][1]} {c['bbox'][2] - c['bbox'][0]}x{c['bbox'][3] - c['bbox'][1]} {c['pixels']}" for c in components if c["guess"] != "small") + "\n", encoding="utf8")
     (args.out / "components.json").write_text(json.dumps({**record, "mask": mask, "inventory_sha256": inventory, "components": components, **extra}, indent=1) + "\n", encoding="utf8")
     print(json.dumps({**record, "mask": mask, "components": len(components), "inventory_sha256": inventory, "tiles": len(extra["tiles"]), "out": str(args.out)}, ensure_ascii=False))
 
 
 def load_spec(path, record, components, inventory):
-    spec = json.loads(Path(path).read_text(encoding="utf8"))
+    spec, decisions = json.loads(Path(path).read_text(encoding="utf8")), None
+    if spec.get("schema_version") == 2:
+        spec, decisions = expand(spec, components, *record["frame"])
     keys = {"schema_version", "source_id", "source_sha256", "frame", "mask", "inventory_sha256", "exclusions", "groups", "unassigned"}
     if set(spec) != keys or spec["schema_version"] != 1:
         raise SystemExit("Spec needs exactly these fields: " + ", ".join(sorted(keys)))
@@ -246,7 +304,7 @@ def load_spec(path, record, components, inventory):
     missing = set(by_id) - set(used) - set(excluded) - set(unassigned)
     if missing or set(unassigned) & (set(used) | set(excluded)) or not all(str(r).strip() for r in unassigned.values()):
         raise SystemExit("Every component must be grouped, excluded or listed as unassigned with a reason; unaccounted: " + str(sorted(missing)[:40]))
-    return spec, excluded, unassigned
+    return spec, excluded, unassigned, decisions
 
 
 def build(args):
@@ -255,7 +313,7 @@ def build(args):
     header = json.loads(spec_file.read_text(encoding="utf8"))
     record, image, _ = source_record(header["source_id"], root)
     labels, components, inventory = ink_components(image, header["mask"])
-    spec, excluded, unassigned = load_spec(spec_file, record, components, inventory)
+    spec, excluded, unassigned, decisions = load_spec(spec_file, record, components, inventory)
     width, height = record["frame"]
     slug = re.sub(r"[^a-z0-9]+", "-", record["source_id"].lower()).strip("-")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -290,6 +348,9 @@ def build(args):
              "unassigned": [{"component": i, "reason": r} for i, r in sorted(unassigned.items())], "verify": verify}
     (args.out / "scene.json").write_text(json.dumps(scene, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
     (args.out / "verify.json").write_text(json.dumps(verify, indent=1) + "\n", encoding="utf8")
+    if decisions is not None:
+        told = lambda name: ("eligible", "asserted by the tracer as one complete, separate figure") if decisions[name] else ("withheld", "round mark" if name.startswith("dot-") else "not asserted as one complete, separate figure")
+        (args.out / "decisions.json").write_text(json.dumps({f"new-{slug}-{g['name']}": dict(zip(("decision", "reason"), told(g["name"]))) for g in spec["groups"]}, indent=1) + "\n", encoding="utf8")
     sheets = subprocess.run([sys.executable, str(ROOT / "scripts/review_sheets.py"), "--source", str(root / "helleristninger" / record["raw_path"]), "--svg", str(args.out / "candidate.svg"), "--out", str(args.out / "review")], capture_output=True, text=True)
     print(json.dumps({"source_id": record["source_id"], **verify, "review_sheets": sheets.returncode == 0, "out": str(args.out)}))
 

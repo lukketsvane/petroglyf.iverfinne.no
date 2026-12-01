@@ -93,7 +93,7 @@ def preconditions(root, commit):
     require(ancestor(main, commit), "the commit does not continue from main; rebase the integration worktree")
     changed = git(root, "diff", "--name-only", origin, commit).splitlines()
     require(not [c for c in changed if c.split("/")[0] in WEB_PATHS], "the commit touches website inputs")
-    require(git(root, "status", "--porcelain", "--", *changed) == "", "the shared checkout has local changes in files this commit updates")
+    require(not changed or git(root, "status", "--porcelain", "--", *changed) == "","the shared checkout has local changes in files this commit updates")
     sources = {"source:" + Path(c).stem for c in changed if c.startswith("research/ingestions/")}
     with closing(sqlite3.connect((root / ".local/coordination.sqlite3").resolve().as_uri() + "?mode=ro", uri=True)) as claims:
         held = {r[0] for r in claims.execute("SELECT resource FROM claims")}

@@ -29,6 +29,12 @@ Success metric: Verified deliverables per token consumed.
 
 No Creative Commons licences and no credit or attribution lists. These are petroglyphs; nothing needs to be credited on the site, in exports or in docs. Keep source IDs and links only as internal provenance data.
 
+## Planning and priorities
+
+Use the [Notion hub](https://app.notion.com/p/4291c6815f7880d08820f728b8d50a68) for source acquisition, assignments, contributions, progress and planning. Figma is the reconstruction workspace; this repository is the authoritative catalogue.
+
+Optimize for new, unique, scientifically validated motifs added to production. Priority = expected unique, validated motifs ÷ total acquisition, tracing and verification effort, recalculated from actual ingestion results. Allocation: P0 existing structured motifs and clean tracings 60%, P1 large digitized drawing archives 25%, P2 photographic archives needing reconstruction 10%, P3 site registers and source discovery 5%.
+
 ## Project context
 
 Where docs/PROJECT_COORDINATION.md mentions roles, parallel agents or worktrees, the rules above take precedence. Read it, docs/NORDIC_WORK_LEDGER.md, docs/FIGMA_REVIEW.md and docs/DATA_POLICY.md only as far as the task needs. Preserve other contributors' work and existing cost safeguards.
