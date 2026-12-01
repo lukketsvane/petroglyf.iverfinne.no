@@ -93,6 +93,41 @@ def require_release(path, token):
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
+def geometry_checkpoint(root, rows):
+    path = root / "data/coordination/live-geometry-verification.json"
+    if not path.is_file():
+        return {"status": "no_live_geometry_checkpoint"}
+    report = read_json(path)
+    current = {(r["source_sha256"], r["candidate_id"], r["board_id"], r["recorded_export_sha256"]): r for r in rows}
+    accepted = {}
+    for r in report["records"]:
+        key = (r["source_sha256"], r["figma_candidate"], r["figma_board"], r["recorded_export_sha256"])
+        match = current.get(key)
+        if not match or r["status"] != "verified_current_candidate_geometry":
+            continue
+        if r["verification"] == "exact_live_export_sha256":
+            valid = r["live_export_sha256"] == key[3]
+        elif r["verification"] == "native_path_raster_equivalence":
+            c = r["comparison"]
+            valid = c["individual_differing_pixels"] == c["composition_differing_pixels"] == 0
+        else:
+            valid = False
+        if not valid:
+            continue
+        for ident in set(r["eligible_ids"]) & set(match["counted_ids"]):
+            accepted[(key[0], ident)] = bool(match.get("submission_id"))
+    return {
+        "status": "dated_live_geometry_checkpoint",
+        "checked_at": report["checked_at"],
+        "evidence": path.relative_to(root).as_posix(),
+        "verified_pairs": len(accepted),
+        "submission_backed_pairs": sum(accepted.values()),
+        "equivalent_independent_pairs": len(accepted)-sum(accepted.values()),
+        "remaining_geometry_pairs": max(0, 10000-len(accepted)),
+        "note": "Historical live SVG hash or native path-mask verification intersected with current reconciled evidence; refresh after edits."
+    }
+
+
 def audit(root):
     inventory = read_json(root / "data/figma-review/shared-live-inventory.json")
     boards = inventory["boards"]
@@ -180,6 +215,7 @@ def audit(root):
     result["source_register"]=combined["sources"]
     result["source_identity_conflicts"]=combined["identity_conflicts"]
     result["milestone_evidence"]=rows
+    result["milestone"]["live_geometry_checkpoint"] = geometry_checkpoint(root, rows)
     result["figma_inventory"]=combined["figma_snapshot"]
     return result
 

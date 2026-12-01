@@ -1,3 +1,4 @@
+import json
 import concurrent.futures
 import tempfile
 import unittest
@@ -6,6 +7,20 @@ from pathlib import Path
 import project_coordination as c
 
 class CoordinationTests(unittest.TestCase):
+    def test_geometry_checkpoint_only_counts_matching_current_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "data/coordination/live-geometry-verification.json"
+            path.parent.mkdir(parents=True)
+            proof = {"source_sha256":"a"*64,"figma_candidate":"1:2","figma_board":"1:1","recorded_export_sha256":"b"*64,
+                     "eligible_ids":["one","two"],"status":"verified_current_candidate_geometry","verification":"exact_live_export_sha256","live_export_sha256":"b"*64}
+            path.write_text(json.dumps({"checked_at":"2026-12-01","records":[proof,proof]}),encoding="utf8")
+            current = {"source_sha256":"a"*64,"candidate_id":"1:2","board_id":"1:1","recorded_export_sha256":"b"*64,"counted_ids":["one"],"submission_id":"submitted"}
+            result = c.geometry_checkpoint(root,[current])
+            self.assertEqual(result["verified_pairs"],1)
+            self.assertEqual(result["submission_backed_pairs"],1)
+            self.assertEqual(c.geometry_checkpoint(root,[dict(current,recorded_export_sha256="c"*64)])["verified_pairs"],0)
+
     def test_parallel_alias_claims(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"claims.sqlite3"
