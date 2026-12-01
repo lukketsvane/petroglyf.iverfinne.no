@@ -90,7 +90,7 @@ def main():
         sid = board["source"]
         source = records.get(sid)
         eligible = bool(source and source["licence"] in ("CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"))
-        notes = [s for s in board["text"] if re.search(r"candidate|unresolved|partial|pending|provisional|rights|excluded|reconstruction", s, re.I)]
+        notes = [s for s in board["text"] if re.search(r"candidate|unresolved|partial|pending|provisional|rights|excluded|reconstruction|alternate|partition|mounted|continuous rock panel", s, re.I)]
         url = next((m.group(0) for s in board["text"] if (m := re.search(r"https?://[^\s|]+", s))), "")
         sha = next((m.group(0) for s in board["text"] if (m := re.search(r"[a-f0-9]{64}", s))), "")
         row = {"source_id":sid,"site":board["site"],"figma_url":FIGMA+"?node-id="+board["board"].replace(":","-"),"source_url":source["source_url"] if source else url,"source_sha256":source["sha256"] if source else sha,"rights_holder":source["rights_holder"] if source else (board["text"][1] if len(board["text"])>1 else ""),"licence":source["licence"] if source else "Unverified reuse rights","licence_url":source["licence_url"] if source else "","notes":notes,"status":"candidate","handoff":"svg_configured","variants":[]}
@@ -100,6 +100,8 @@ def main():
                 group, defs, elements, method = native_svg(f)
                 viewbox = f"0 0 {int(f['w'])} {int(f['h'])}"
                 metadata = {"source_id":sid,"source_url":row["source_url"],"source_sha256":row["source_sha256"],"rights_holder":row["rights_holder"],"licence":row["licence"],"licence_url":row["licence_url"],"figma_url":variant["figma_url"],"review_status":"candidate_not_approved","adaptation":method}
+                if row["licence"] == "CC BY-SA 4.0":
+                    metadata.update({"adaptation_licence":"CC BY-SA 4.0","adaptation_licence_url":row["licence_url"]})
                 root = ET.Element(q("svg"), viewBox=viewbox, fill="none")
                 ET.SubElement(root, q("metadata")).text = json.dumps(metadata, ensure_ascii=False)
                 for d in defs:

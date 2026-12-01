@@ -4,7 +4,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 
 const number = new Intl.NumberFormat('en-GB');
 const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-const candidateLabel = v => v.status==='unresolved_ink'?'Unresolved ink':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
+const candidateLabel = v => v.status==='unresolved_ink'?'Unresolved ink':v.name.startsWith('ALTERNATE |')?'Alternate partition':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
 const attrs = values => Object.entries(values).map(([k,v])=>' '+k+'="'+escapeXml(v)+'"').join('');
 
 function saveElement(payload, element) {
