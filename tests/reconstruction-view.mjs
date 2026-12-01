@@ -294,16 +294,14 @@ try {
     if(!v?.reason?.startsWith('Superseded after source review:'))continue;
     assert.equal(v.public,false);
     for(const suffix of ['.svg','.json'])assert.equal((await fetch(new URL('reconstruction-data/'+id+suffix,base))).status,404);
-    await ev("(()=>{const e=[...document.querySelectorAll('.rx-sources button')].find(b=>b.dataset.source==="+JSON.stringify(sid)+");e.click();return true})()");
-    await until("document.querySelector('.rx-withheld')?.textContent.includes('Superseded after source review:')");
-    assert.equal(await ev("document.querySelector('.rx-actions a[download]')===null"),true);
+    if(!source.variants.some(x=>x.public))assert.equal(await ev("document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(sid)+")+']')"),null,'withdrawn source listed');
   }
   const multi=manifest.sources.find(s=>s.variants.filter(v=>v.public).length>1);
   if(multi){
     const [first,second]=multi.variants.filter(v=>v.public);
     await ev("(()=>{document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(multi.source_id)+")+']').click();return true})()");
     await until("document.querySelector('.rx').dataset.source==="+JSON.stringify(multi.source_id)+"&&document.querySelector('[aria-label=\"Isolate editable element\"]')?.options.length==="+(first.element_count+1));
-    assert.equal(await ev("document.querySelectorAll('.rx-variants button').length"),multi.variants.length);
+    assert.equal(await ev("document.querySelectorAll('.rx-variants button').length"),multi.variants.filter(v=>v.public).length);
     await ev("document.querySelector('.rx-variants button[data-variant=\""+second.id+"\"]').click()");
     await until("document.querySelector('[aria-label=\"Isolate editable element\"]')?.options.length==="+(second.element_count+1)+"&&new URLSearchParams(location.search).get('variant')==="+JSON.stringify(second.id)+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
     assert(await ev("document.querySelector('.rx-actions a[download]').href.endsWith("+JSON.stringify(second.svg_url)+")"));
@@ -311,9 +309,7 @@ try {
   }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){
-    await ev("(()=>{const e=document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(restricted.source_id)+")+']');e.click();return true})()");
-    await until("!!document.querySelector('.rx-withheld')");
-    assert.equal(await ev("document.querySelector('.rx-actions a[download]')===null"),true);
+    assert.equal(await ev("document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(restricted.source_id)+")+']')"),null,'source without published geometry listed');
   }
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   assert(await ev("document.documentElement.scrollWidth<=390"));

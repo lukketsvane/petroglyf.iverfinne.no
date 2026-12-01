@@ -19,8 +19,6 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
 .rx-sources button:hover{background:var(--hover);color:var(--ink)}
 .rx-sources button[aria-pressed=true]{background:var(--hover);color:var(--ink);font-weight:600}
 .rx-site{min-width:0;overflow-wrap:anywhere}
-.rx-dot{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
-.rx-dot[data-public=true]{background:currentColor}
 .rx-none{margin:8px;color:var(--muted)}
 
 /* Workspace */
@@ -42,7 +40,6 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
 
 /* Canvas */
 .rx-canvas{container:rxc/inline-size;position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
-.rx-canvas[data-mode=withheld]{grid-template-rows:minmax(0,1fr);place-items:center}
 .relief-toolbar{position:relative;z-index:2;display:flex;align-items:center;gap:6px;min-height:calc(var(--hit) + 8px);padding:4px;border-bottom:1px solid var(--line)}
 .relief-switch{display:flex;gap:2px;padding-right:6px;border-right:1px solid var(--line)}
 .relief-toolbar button[aria-pressed=true],.rx-tune[aria-expanded=true]{color:var(--ink);background:var(--hover)}
@@ -64,10 +61,6 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
 .rx .tracing-display{width:100%;height:100%;min-height:0;padding:12px}
 .rx .tracing-measure{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .rx-status{place-self:center;margin:0;padding:16px;color:var(--muted);font-size:12px;text-align:center}
-.rx-withheld{max-width:440px;padding:24px;color:var(--muted);font-size:13px}
-.rx-withheld h2{margin:0 0 8px;font-size:17px;font-weight:500;color:var(--ink)}
-.rx-withheld p{margin:0 0 12px}
-.rx-withheld a{color:var(--ink)}
 @media(prefers-color-scheme:dark){.rx .tracing-display{filter:invert(1) hue-rotate(180deg)}}
 
 /* Relief surface (rendered by relief-surface.jsx) */

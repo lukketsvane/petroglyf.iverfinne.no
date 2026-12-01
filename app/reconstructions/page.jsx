@@ -16,8 +16,11 @@ function scenesBySource() {
   return links;
 }
 
+// Only published geometry is shown: sources and variants without it stay in Figma.
+const published = {...manifest, sources: manifest.sources.map(s=>({...s, variants: s.variants.filter(v=>v.public)})).filter(s=>s.variants.length)};
+
 export default function Page() {
   return <Suspense fallback={<main className="rx" aria-busy="true"/>}>
-    <ReconstructionExplorer manifest={manifest} scenes={scenesBySource()}/>
+    <ReconstructionExplorer manifest={published} scenes={scenesBySource()}/>
   </Suspense>;
 }

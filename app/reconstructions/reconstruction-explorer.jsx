@@ -9,7 +9,6 @@ const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 const candidateLabel = v => v.status==='unresolved_ink'?'Unresolved ink':v.name.startsWith('ALTERNATE |')?'Alternate partition':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
 const attrs = values => Object.entries(values).map(([k,v])=>' '+k+'="'+escapeXml(v)+'"').join('');
 const defaultVariant = s => (s.variants.find(v=>v.public)||s.variants[0])?.id;
-const isPublic = s => s.variants.some(v=>v.public);
 // One line carries every caveat: candidate status, partial/uncertain coverage, no archaeological verification.
 const CAVEAT = 'Candidate · partial, uncertain tracing · not archaeologically verified';
 const CAVEAT_FULL = 'Derived tracing; incomplete or uncertain source coverage. Not a verified archaeological scene.';
@@ -61,7 +60,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
   const sources=manifest.sources;
   const params=useSearchParams();
   const wanted=params.get('source');
-  const fallback=sources.find(s=>s.source_id==='wikimedia_122019441'&&isPublic(s))||sources.find(isPublic)||sources[0];
+  const fallback=sources.find(s=>s.source_id==='wikimedia_122019441')||sources[0];
   const pick=id=>sources.find(s=>s.source_id===id);
   const initial=pick(wanted)||fallback;
   const [sourceId,setSourceId]=useState(initial.source_id);
@@ -143,9 +142,9 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
     <aside className="rx-list">
       <label className="rx-find"><Icon name="search"/><input type="search" aria-label="Search sources by site or source ID" placeholder="Search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
       <div className="rx-sources" ref={list}>
-        {filtered.map(s=>{const pub=isPublic(s);return <button key={s.source_id} data-source={s.source_id} aria-pressed={s.source_id===sourceId} title={s.source_id+(pub?' · public candidate':' · Figma review only')} onClick={()=>selectSource(s)}>
-          <span className="rx-dot" data-public={pub}/><span className="rx-site">{s.site}</span><span className="rx-sr">{pub?', public candidate':', Figma review only'}</span>
-        </button>;})}
+        {filtered.map(s=><button key={s.source_id} data-source={s.source_id} aria-pressed={s.source_id===sourceId} title={s.source_id} onClick={()=>selectSource(s)}>
+          <span className="rx-site">{s.site}</span>
+        </button>)}
         {!filtered.length&&<p className="rx-none">No match</p>}
       </div>
     </aside>
@@ -164,7 +163,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
           {variant?.public&&<select aria-label="Isolate editable element" value={selected} disabled={!current} onChange={e=>setSelected(e.target.value)}><option value="">Full composition</option>{current?.elements.map(e=><option key={e.id} value={e.id}>{e.id}</option>)}</select>}
         </div>}
       </header>
-      <div className="rx-canvas" data-mode={variant?.public?mode:'withheld'}>
+      <div className="rx-canvas" data-mode={mode}>
         {variant?.public?<>
           <div className="relief-toolbar">
             <div className="relief-switch" role="group" aria-label="Display">
@@ -187,11 +186,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
             <svg className={'rx-drawing '+(mode==='relief'?'tracing-measure':'tracing-display')} aria-label={element?'Isolated candidate element':'Candidate composition'} viewBox={viewBox||current.viewBox} xmlns="http://www.w3.org/2000/svg" role="img" fill="none"><g ref={group} dangerouslySetInnerHTML={{__html:inner}}/></svg>
             <ReliefSurface markup={inner} viewBox={reliefBox||current.viewBox} sourceViewBox={current.viewBox} active={mode==='relief'} angle={view.angle} tilt={view.tilt} yaw={view.yaw} elevation={view.elevation} depth={view.depth} zoom={zoom} onZoom={setZoom} resetKey={resetKey}/>
           </>:<p className="rx-status" role="status">{error||'Loading…'}</p>}</div>
-        </>:<div className="rx-withheld">
-          <h2>Figma review only</h2>
-          <p>{variant?.reason||'No candidate geometry available.'} Public geometry is withheld until reuse rights and source review permit export.</p>
-          <a href={figma} target="_blank" rel="noreferrer">Open editable Figma layers ↗</a>
-        </div>}
+        </>:null}
       </div>
       <footer className="rx-foot">
         <div className="rx-actions">
