@@ -1,5 +1,7 @@
 """Review traced paths on Amazon Bedrock's bedrock-mantle endpoint: one chat completion per path, on demand.
 
+MANTLE_REGION overrides eu-north-1; MANTLE_ROUTE=responses uses /v1/responses instead of chat completions.
+
     python mantle_review.py records <job dir> <model id> [workers]
     python mantle_review.py plates <out dir> <model id> <workers> <plate folder | @file with folders>...
     python mantle_review.py apply <out dir> <plate folder | @file with folders>...
@@ -45,8 +47,10 @@ from botocore.awsrequest import AWSRequest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bedrock_batch import BAND, OTHER, PROMPT, REGION, TARGET  # noqa: E402
 
+REGION = os.environ.get("MANTLE_REGION") or REGION  # models differ by region; the default stays eu-north-1
+RESPONSES = os.environ.get("MANTLE_ROUTE") == "responses"  # for models that refuse chat completions
 CREDENTIALS = boto3.Session(region_name=REGION).get_credentials()
-URL = f"https://bedrock-mantle.{REGION}.api.aws/v1/chat/completions"
+URL = f"https://bedrock-mantle.{REGION}.api.aws/v1/" + ("responses" if RESPONSES else "chat/completions")
 
 
 SHARP = (
@@ -88,6 +92,9 @@ def ask(model, jpeg, prompt=None):
         prompt = PROMPT + (SHARP if "sharp" in VARIANT else "") + (CONTEXT if len(images) > 1 else "")
     asked = {"model": model, "max_tokens": 200, "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}] + [
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image}} for image in images]}]}
+    if RESPONSES:
+        asked = {"model": model, "max_output_tokens": 300, "input": [{"role": "user", "content": [{"type": "input_text", "text": prompt}] + [
+            {"type": "input_image", "detail": "auto", "image_url": "data:image/jpeg;base64," + image} for image in images]}]}
     if os.environ.get("MANTLE_FLEX"):
         asked["service_tier"] = "flex"
     body = json.dumps(asked).encode()
@@ -98,18 +105,22 @@ def ask(model, jpeg, prompt=None):
         try:
             with urllib.request.urlopen(urllib.request.Request(URL, data=body, headers=dict(request.headers), method="POST"), timeout=120) as response:
                 out = json.loads(response.read())
-            text, usage = out["choices"][0]["message"].get("content") or "", out.get("usage") or {}
+            if RESPONSES:
+                text = "".join(part.get("text", "") for item in out.get("output", []) for part in item.get("content") or [] if isinstance(part, dict))
+                usage = {"prompt_tokens": (out.get("usage") or {}).get("input_tokens", 0), "completion_tokens": (out.get("usage") or {}).get("output_tokens", 0)}
+            else:
+                text, usage = out["choices"][0]["message"].get("content") or "", out.get("usage") or {}
             try:
                 answer = json.loads(text[text.index("{"):text.rindex("}") + 1])
             except ValueError:
                 answer = {"verdict": "unparsed", "note": text[:120]}
             return answer, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
         except urllib.error.HTTPError as error:
-            last = f"{error.code} {error.read().decode(errors='replace')[:160]}"
+            last = f"{error.code} {error.read().decode(errors='replace')[:500]}"
             if error.code not in (408, 429, 500, 502, 503, 504, 529):
                 break
         except Exception as error:
-            last = f"{type(error).__name__}: {error}"[:160]
+            last = f"{type(error).__name__}: {error}"[:500]
         time.sleep(3 * (attempt + 1))
     return {"verdict": "error", "note": last}, 0, 0
 
@@ -189,7 +200,7 @@ def plate(folder, make=None):
     try:
         return list((make or crops)(folder))
     except (Exception, SystemExit) as error:
-        print("skipped", folder.name, str(error)[:160])
+        print("skipped", folder.name, str(error)[:500])
         return []
 
 

@@ -1,14 +1,15 @@
 """Accept or reject candidate figures from AWS answers and shape features, in place of a contact-sheet review.
 
     python accept_rule.py candidates <ranked json> <work dir> [workers]
-    python accept_rule.py fit <work dir>
+    python accept_rule.py fit <work dir> [model id]...
     python accept_rule.py write <ranked json> <work dir> <out ranked json> [workers]
 
 candidates: lists every candidate of the sheet-labelled plates (review.json without "method"), of unreviewed solid
 plates (rule-eligible components, single.json) and of thin-line plates (groups.json), with shape features
 (<work dir>/features.json) and the lists mantle_review.py reads. Ask both models the group question twice
 (<work dir>/normal and <work dir>/strict, MANTLE_VARIANT=strict for the second).
-fit: logistic regression and boosted trees on the sheet labels, leave-one-plate-out; the operating point is the largest
+fit: with model ids, only those models' answers are used, on the candidates all of them answered (the default is
+Qwen3-VL and Kimi, which the writing step needs); the rule goes to rule-<n models>.json. Logistic regression and boosted trees on the sheet labels, leave-one-plate-out; the operating point is the largest
 recall with precision of at least 0.85. Writes <work dir>/rule.json and scores.json.
 write: review.json (with "method") for unreviewed plates, specs for kept groups, audit.txt and the ranking. Only where
 fit met the aim; a review.json without "method" is never touched. Needs numpy, scipy and Pillow.
@@ -243,10 +244,14 @@ def operating_point(scores, y):
     return float(scores[order][best]), float(precision[best]), float(recall[best]), pairs
 
 
-def fit(work):
+DEFAULT_MODELS = ["moonshotai.kimi-k2.5", "qwen.qwen3-vl-235b-a22b-instruct"]
+
+
+def fit(work, models=None):
     features = gs.read(work / "features.json")
     got, used = load_answers(work)
-    models = sorted(used)
+    models = sorted(models or DEFAULT_MODELS)
+    used = {m: used[m] for m in models}
     keys, X = matrix(features, got, models)
     train = np.array([features[k]["label"] is not None for k in keys])
     y = np.array([features[k]["label"] or 0 for k in keys], float)
@@ -272,7 +277,7 @@ def fit(work):
         recall, precision, name, threshold, held = best
         everything = MODELS[name](X[train], y[train], X)
         value = np.where(train, held, everything)
-        (work / "scores.json").write_text(json.dumps({k: float(s) for k, s in zip(keys, value)}), encoding="utf8")
+        (work / ("scores.json" if models == sorted(DEFAULT_MODELS) else f"scores-{'+'.join(m.split('.')[0] for m in models)}.json")).write_text(json.dumps({k: float(s) for k, s in zip(keys, value)}), encoding="utf8")
         own = work / "own-group-labels.json"
         if own.exists():
             mine = gs.read(own)
@@ -280,7 +285,7 @@ def fit(work):
             kept = [real for real, s in judged if s >= threshold]
             report["own group labels"] = {"judged": len(judged), "kept": len(kept), "precision": round(sum(kept) / max(len(kept), 1), 3), "recall": round(sum(kept) / max(sum(r for r, _ in judged), 1), 3)}
         report["chosen"] = {"model": name, "threshold": threshold, "precision": round(precision, 3), "recall": round(recall, 3), "met": recall >= RECALL}
-    (work / "rule.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
+    (work / ("rule.json" if models == sorted(DEFAULT_MODELS) else f"rule-{'+'.join(m.split('.')[0] for m in models)}.json")).write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
     print(json.dumps(report))
 
 
@@ -341,7 +346,7 @@ if __name__ == "__main__":
     if mode == "candidates":
         candidates(Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 6)
     elif mode == "fit":
-        fit(Path(sys.argv[2]))
+        fit(Path(sys.argv[2]), sys.argv[3:])
     elif mode == "write":
         write(Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else 4)
     else:
