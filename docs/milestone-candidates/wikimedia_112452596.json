@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Evenhus group 7 Petersen/Gjessing tracing plate (wikimedia_112452596, public domain), six traced paths; this record covers the visual eligibility decision for all six.",
+  "records": [
+    {
+      "source_id": "wikimedia_112452596",
+      "source_sha256": "47622b24f2270b4e90b23104570575cf7244fa78e3b9434213a9c5b3d47f6d57",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bergkunst_Evenhus_gruppe_7_kalkert_Petersen_Gjessing.jpg",
+      "figma_board": "48:2",
+      "figma_candidate": "48:8",
+      "figma_export_sha256": "b08350ccf70f3705a533936e600878a389e3c9ad7e60d3b6a72384a846714731",
+      "submission_id": "03ab1375bcad6a30e3916a6f",
+      "eligible_ids": [
+        "new-astra-47622b24f227-11",
+        "new-astra-47622b24f227-12",
+        "new-astra-47622b24f227-14-16-17-18-19-20-21-22",
+        "new-astra-47622b24f227-5"
+      ],
+      "excluded_from_count": [
+        "new-astra-47622b24f227-23-24",
+        "new-astra-47622b24f227-28-29-30-31-32-33-34-35-36-37"
+      ],
+      "minimum_element_iou": null,
+      "source_mask_iou": null,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "\"composition_different_pixels\": 0, \"composition_iou\": 1.0, \"individual_exact\": 6 (ledger: \"All six individual and full-frame round-trip checks passed, zero different pixels.\")",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/EVENHUS-GROUP-7/47622b24f2270b4e90b23104570575cf7244fa78e3b9434213a9c5b3d47f6d57/scene.json",
+      "eligibility_reason": "I opened the overview and the only contact sheet (all six paths), and applied the strict definition. Four paths are single, complete, isolated numbered plate entries traced on ink with no printed annotation inside the outline, so they are eligible. Entries b-2 (two separate strokes) and b-3 (a row of ten separate ticks plus a hook) are fragmentary or tick series, so they are withheld. The tracer's ledger says milestone credit is pending cross-source identity reconciliation.",
+      "unresolved": "I did not check cross-source duplicates; the tracer says deduplication is pending. I did not read bro-7-1.json. The Figma round-trip numbers come from the local roundtrip-check.json and the ledger, and I did not re-verify them against Figma. The dark blob at the top-left of b-1 was judged to be ink from a small crop. b-1 is a large group with many strokes, so its extent is slightly less certain than the others.",
+      "reviewed_by": "database review fleet: one reviewer and one independent verifier per source (Claude Sonnet), source images inspected through review sheets, 2026-12-01",
+      "decisions": {
+        "new-astra-47622b24f227-11": "Plate entry a-3: one coherent outlined figure (top and bottom lines, right edge, two bars). Red sits on ink, no printed number inside, not touching others.",
+        "new-astra-47622b24f227-12": "Plate entry a-2: one clear, isolated figure with several internal strokes. Outline follows ink, label '2' is outside it.",
+        "new-astra-47622b24f227-14-16-17-18-19-20-21-22": "Plate entry b-1: one large, complete numbered figure with internal divider, ticks and line bundle. Outline on ink, printed '1' excluded. The dark blob at top-left corner looks like ink, not an annotation.",
+        "new-astra-47622b24f227-23-24": "Plate entry b-2: two separate short curved strokes with no connecting structure. Fragments, not a coherent group.",
+        "new-astra-47622b24f227-28-29-30-31-32-33-34-35-36-37": "Plate entry b-3: row of ten short separate ticks plus a hooked stroke. Tick or stipple series, extent and coherence uncertain.",
+        "new-astra-47622b24f227-5": "Plate entry a-1: one closed, isolated figure with internal bars. Outline hugs the ink, printed '1' is outside it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Review of 17 traced paths of Vingen montage source unimus:UM:13120481 (CC BY-SA 4.0), viewed on overview and both contact sheets; 6 eligible, 11 withheld. Montage layout implies no spatial relationship.",
+  "records": [
+    {
+      "source_id": "unimus:UM:13120481",
+      "source_sha256": "3f4619ed9136e01526cb968cb97a94891c3cee786a3c3a1d2a4f01b83d923711",
+      "source_url": "https://www.unimus.no/portal/#/photos/f68e949b-fb8d-4ab0-b474-3dd1678de352",
+      "figma_board": "24:2",
+      "figma_candidate": "24:12",
+      "figma_export_sha256": "21ffdb8991e2f59d3c28c044b75b74c93b74244a8bda75c5ed1b53b18ab9aa2d",
+      "submission_id": "30e8f1e7479404eefe4662b1",
+      "eligible_ids": [
+        "new-vingen-um13120481-191",
+        "new-vingen-um13120481-200",
+        "new-vingen-um13120481-391",
+        "new-vingen-um13120481-396",
+        "new-vingen-um13120481-478",
+        "new-vingen-um13120481-538"
+      ],
+      "excluded_from_count": [
+        "new-vingen-um13120481-199",
+        "new-vingen-um13120481-371",
+        "new-vingen-um13120481-395",
+        "new-vingen-um13120481-397",
+        "new-vingen-um13120481-398-400",
+        "new-vingen-um13120481-403",
+        "new-vingen-um13120481-506",
+        "new-vingen-um13120481-539",
+        "new-vingen-um13120481-543",
+        "new-vingen-um13120481-725",
+        "new-vingen-um13120481-726"
+      ],
+      "minimum_element_iou": null,
+      "source_mask_iou": null,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "\"composition\": {\"pixels_local\": 342491, \"pixels_figma\": 342491, \"differing_pixels\": 0, \"iou\": 1.0}; ledger: \"individual and combined mask IoU 1.0, zero differing pixels, 342491 foreground pixels\"",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/VINGEN-UM-13120481/3f4619ed9136e01526cb968cb97a94891c3cee786a3c3a1d2a4f01b83d923711/scene.json",
+      "eligibility_reason": "Each path is one numbered plate entry on a montage of separate mounted tracings. I kept only entries that read as one complete, coherent figure-like group with outline on ink and no printed annotation traced: 191, 200, 391, 396, 478, 538. I withheld scattered fragments and bar sets (395, 397, 506, 539, 725, 726, 371), multi-figure entries (543), incompletely traced stipple (199, 403) and the unresolved 398-400 contact complex.",
+      "unresolved": "Path 200 (figure plus detached dashes and a large round dot) and path 199 (head hatch) are borderline; 200 included as one numbered entry, 199 withheld. Whether paths 191 and 538 are fully clear of the mount edge was judged from crops only. Read-only review at crop resolution; the original full-resolution image was not opened.",
+      "reviewed_by": "database review fleet: one reviewer and one independent verifier per source (Claude Sonnet), source images inspected through review sheets, 2026-12-01",
+      "decisions": {
+        "new-vingen-um13120481-191": "one coherent figure-like line group on its own mount, outline on ink, scale bar and label not included",
+        "new-vingen-um13120481-199": "main figure clear but dotted hatch at head and 7 unreviewed small components; traced extent not fully certain",
+        "new-vingen-um13120481-200": "one numbered entry: figure with trailing dashes and dot, all on ink, no annotation ink traced",
+        "new-vingen-um13120481-371": "several separate parallel strokes and bars, stray dots at lower left, paper-edge ink was corrected here; not one coherent group",
+        "new-vingen-um13120481-391": "one coherent animal-like outline with legs and short dashes, on ink, label and scale bar excluded",
+        "new-vingen-um13120481-395": "L-shaped stroke and two separate bars on dark paper; fragments, no coherent group",
+        "new-vingen-um13120481-396": "one coherent large figure with ribbed body and detached bottom-left stroke, on ink, label and scale excluded",
+        "new-vingen-um13120481-397": "three isolated bars plus small cluster; fragmentary, no single coherent group",
+        "new-vingen-um13120481-398-400": "three printed numbers merged in unresolved contact; tracer states 398-400 boundary unresolved; many fragments",
+        "new-vingen-um13120481-403": "figure with stipple dots, some traced and many untraced (22 unreviewed small components); incomplete tracing",
+        "new-vingen-um13120481-478": "one coherent gridded figure, outline on ink, label and scale excluded",
+        "new-vingen-um13120481-506": "scattered separate marks (two top dashes, comb shape, right crescent); extent uncertain",
+        "new-vingen-um13120481-538": "one coherent branching figure well inside the mount, outline on ink, label and scale excluded",
+        "new-vingen-um13120481-539": "dense parallel strokes and several fragments merging; extent uncertain, contact complex",
+        "new-vingen-um13120481-543": "two separate figures plus small bracket under one number; not one group",
+        "new-vingen-um13120481-725": "bracket, dotted curve and curved lines, scattered fragments; not one coherent group",
+        "new-vingen-um13120481-726": "scattered short strokes and bars; fragments with 1 unreviewed small component"
+      }
+    }
+  ]
+}

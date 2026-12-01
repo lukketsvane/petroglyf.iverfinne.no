@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Source shfa_135287 (Hjemmeluft Bergheim rubbing, 10 traced paths); decisions cover all 10 paths, from the overview and the one contact sheet.",
+  "records": [
+    {
+      "source_id": "shfa_135287",
+      "source_sha256": "1bc78b86b168f7042b4a0c92a95d7a850b0c5499b0f5756d3cf12a59c7ff72ee",
+      "source_url": "https://shfa.dh.gu.se/image/135287",
+      "figma_board": "25:13",
+      "figma_candidate": "25:19",
+      "figma_export_sha256": "91740929b64fa4281a4d7c290a7c5c4e618d064bc5044603499e61a5d84863c3",
+      "submission_id": "4f45295137ceccc7207f98d6",
+      "eligible_ids": [
+        "new-bergheim-135287-upper-cross-branch"
+      ],
+      "excluded_from_count": [
+        "new-bergheim-135287-bottom-edge-arc",
+        "new-bergheim-135287-lower-left-branch",
+        "new-bergheim-135287-lower-middle-overlapping",
+        "new-bergheim-135287-middle-left-cross",
+        "new-bergheim-135287-middle-right-arch-branch",
+        "new-bergheim-135287-right-edge-branch",
+        "new-bergheim-135287-upper-central-loop-branch",
+        "new-bergheim-135287-upper-left-vertical",
+        "new-bergheim-135287-upper-right-arc"
+      ],
+      "minimum_element_iou": null,
+      "source_mask_iou": null,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "{\"id\": \"composition\", \"pixels\": 1203548, \"difference\": 0, \"iou\": 1.0} ; ledger: \"Current Figma SVG round-trip: 10 unique stable IDs, exact native viewBox, individual and combined mask IoU 1.0, zero differing pixels, 1,203,548 combined foreground pixels.\"",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/BERGHEIM-135287/1bc78b86b168f7042b4a0c92a95d7a850b0c5499b0f5756d3cf12a59c7ff72ee/scene.json",
+      "eligibility_reason": "Source is a rubbing (frottage), so I applied the strict rule. I withheld every path that is cut by a plate edge (1, 6, 9), that has an unresolved contact recorded in the manifest and visible in the crop (2, 3, 4, 5, 7), or that merges several figures or has an uncertain extent (3, 5). Only 8 and 10 are isolated, complete and clear of the edge. No printed annotation ink is visible in the crops or overview.",
+      "unresolved": "Path 10 (thin curved band) could be read as a fragment of a longer groove, since its ends are ragged. Path 7's only contact is small (121 px) and I withheld it on the unresolved-contact rule. Path 8's top hook is ragged. I did not open the full-resolution original. The \"upper-central-loop-branch\" figure may well be a clean single figure if the contact is resolved.",
+      "reviewed_by": "database review fleet: one reviewer and one independent verifier per source (Claude Sonnet), source images inspected through review sheets, 2026-12-01",
+      "decisions": {
+        "new-bergheim-135287-bottom-edge-arc": "Arc cut off by the bottom plate edge (bounds reach y=2227); only partly shown",
+        "new-bergheim-135287-lower-left-branch": "Manifest records 17040 px unresolved selection contact with the lower-middle group; crop shows it abutting the neighbouring figure",
+        "new-bergheim-135287-lower-middle-overlapping": "Merged complex touching the lower-left and middle-left groups, with many texture holes and an uncertain extent",
+        "new-bergheim-135287-middle-left-cross": "Unresolved contacts: 5517 px with the middle-right group and 744 px with the lower-middle group; the long arm runs into a neighbour",
+        "new-bergheim-135287-middle-right-arch-branch": "Crop shows two or more figures joined (arch plus a separate cross-like form); 5517 px unresolved contact with the middle-left group",
+        "new-bergheim-135287-right-edge-branch": "Cut by the right edge of the plate (bounds reach x=3000); extent uncertain",
+        "new-bergheim-135287-upper-central-loop-branch": "Unresolved selection contact with the upper-left vertical group (121 px); ragged outline at the loop",
+        "new-bergheim-135287-upper-cross-branch": "Isolated, coherent star or cross-shaped form, red outline on the pale groove, clear of the edge and with no recorded contact; the top hook is a little ragged but part of the same form",
+        "new-bergheim-135287-upper-left-vertical": "Runs off the top edge of the plate (y=0), and the manifest records a contact with the upper-central group",
+        "new-bergheim-135287-upper-right-arc": "verifier: Thin curved band on a rubbing. It reads as a line or stroke, not a coherent figure-like group, and its groove extent is uncertain. It sits close to the arch of the neighbouring figure (#5), so I withhold it."
+      }
+    }
+  ]
+}
