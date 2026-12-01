@@ -2,7 +2,9 @@
 
 [Figma research workspace](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2)
 
-Figma is the editable review surface. The catalogue and Git history remain the authority for stable IDs, source attribution, geometry and acceptance. A Figma edit is a proposed revision, not a published or archaeologically verified tracing.
+Figma is the authoritative shared workspace for working geometry, tracing, scene assembly, corrections and contributions. Primary archival documentation remains the archaeological evidence; the catalogue and Git history preserve stable IDs, provenance, validated integration snapshots and acceptance decisions. A Figma edit is a proposed revision, not a published or archaeologically verified tracing.
+
+Every reconstruction batch must begin by inspecting the current Figma review page and relevant unresolved comments, reuse its source-specific board where one exists, and preserve concurrent contributor edits. Save independently editable motif geometry and full native-frame compositions in Figma before marking the batch complete. Export from the latest Figma candidate, not a stale local draft. Record board and candidate node URLs, source checksum, reviewer, review status and unresolved issues in the work ledger. If Figma access fails, retain local drafts as pending Figma sync and do not publish them.
 
 ## Prepare a batch
 
