@@ -77,21 +77,32 @@ def run(workers, jobs_per_batch=None):
             if "DataUnavailableException" not in str(e):
                 raise
         existing=a.claimed()
+        records=[(p,a.load(p)) for p in sorted((a.OUT/"jobs").glob("*/job.json"))]
+        existing.update(job["source_id"] for p,job in records if (p.parent/"attempt.json").exists())
+        hashes={job["sha256"] for p,job in records if job["source_id"] in existing}
         jobs=[]
-        for p in sorted((a.OUT/"jobs").glob("*/job.json")):
-            job=a.load(p)
-            if job["source_id"] in existing or (p.parent/"attempt.json").exists():
+        rejected=[]
+        for p,job in records:
+            if job["source_id"] in existing or job["sha256"] in hashes:
                 continue
-            verify_job(job)
+            try:
+                verify_job(job)
+            except (ValueError,OSError) as e:
+                rejected.append({"source_id":job["source_id"],"sha256":job["sha256"],"error":str(e)[:300]})
+                continue
             jobs.append((p.parent,job))
+            existing.add(job["source_id"])
+            hashes.add(job["sha256"])
             if len(jobs)==jobs_per_batch:
                 break
         if not jobs:
-            return {"status":"no_unclaimed_jobs"}
+            result={"status":"no_unclaimed_jobs","preflight_rejected":rejected}
+            print("SUMMARY "+json.dumps(result),flush=True)
+            return result
         history=a.load(LEDGER) if LEDGER.is_file() else []
         cost=reserve(available,posted,history,len(jobs),month)
         batch_id=uuid.uuid4().hex
-        record={"batch_id":batch_id,"month":month,"started_at":a.now(),"model":k.MODEL,"credit_usd":str(available),"posted_cost_usd":str(posted),"billing_status":billing,"reserved_usd":str(cost),"source_ids":[j["source_id"] for _,j in jobs],"status":"reserved"}
+        record={"batch_id":batch_id,"month":month,"started_at":a.now(),"model":k.MODEL,"credit_usd":str(available),"posted_cost_usd":str(posted),"billing_status":billing,"reserved_usd":str(cost),"source_ids":[j["source_id"] for _,j in jobs],"status":"reserved","preflight_rejected":rejected}
         history.append(record)
         a.save(LEDGER,history)
         print("START "+json.dumps(record),flush=True)
