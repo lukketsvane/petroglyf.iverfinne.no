@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Bak Vehammaren 2:10d; one source-depicted coherent central observation.",
+  "records": [
+    {
+      "source_id": "shfa_134308",
+      "source_sha256": "3d162e75272b0d9fc88521ffed23311126fe15730fd1d85190bbbd771f2dab24",
+      "source_url": "https://shfa.dh.gu.se/image/134308",
+      "figma_board": "78:4",
+      "figma_candidate": "78:2",
+      "figma_export_sha256": "c913ac128fcacf55905128da1b24e7cd06eb5465f9d445b3aea96cc5c0f95006",
+      "submission_id": "f6b511c5752a348d6cd724f6",
+      "eligible_ids": [
+        "new-shfa-134308-central-complex"
+      ],
+      "excluded_from_count": [],
+      "source_mask_iou": 1,
+      "minimum_element_iou": 1,
+      "roundtrip_differing_pixels": 0,
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/astra-fleet/jobs/3d162e75272b0d9fc88521ffed23311126fe15730fd1d85190bbbd771f2dab24/source-review-kimi-review-20261201T043440-85d386/scene.json",
+      "eligibility_reason": "Single coherent central carving-like observation, independently editable and verified against archival bytes and source mask. Preserve joined structure; exclude thin rock-boundary and crack lines and printed scale; do not infer motif class, archaeological identity or cross-source equivalence.",
+      "source_rights": "Archive: recorded CC BY 4.0, Lødøen, Trond / Universitetet i Bergen (via SHFA / University of Gothenburg); provenance separate from owner-authored drawings.",
+      "native_dimensions": [
+        2211,
+        2298
+      ]
+    }
+  ]
+}
