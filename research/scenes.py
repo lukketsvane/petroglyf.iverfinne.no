@@ -303,10 +303,24 @@ def export_candidates(db,atlas):
         first.setdefault(sid,[]).append(fid)
     by_id={r[17]:r for r in rows}
     unclassified=F["motif_classes"].index("unclassified_motif")
+    def code(key,value):
+        if value not in F[key]:
+            F[key].append(value)
+        return F[key].index(value)
+    def catalogue_context(sid):
+        # A source with no archived figure on the site yet: its site context straight from the catalogue.
+        r=db.execute("SELECT fc.lat,fc.lon,fc.period,fc.country,fc.site,fc.region,fc.source_archive,fc.date_from_year,fc.date_to_year,fc.media_type,fc.geo_precision_m,s.source_url FROM figure_catalog fc JOIN sources s USING(source_id) WHERE fc.source_id=? AND fc.lat IS NOT NULL ORDER BY fc.figure_id LIMIT 1",(sid,)).fetchone()
+        if not r:
+            return None
+        lat,lon,period,country,site,region,archive,start,end,media,precision,url=r
+        return [lat,lon,code("periods",period or "unknown"),code("countries",country),site,code("regions",region),0,unclassified,code("archives",archive),code("licences",""),code("rights_holders",""),code("url_prefixes",""),url or "",start,end,code("media_types",media),precision,None,0,0]
+    unplaced=set()
     for eid,sid,start,end,native,rule,a,b,c,d,e,f,scene in eligible_candidates(db):
         require((a,b,c,d)==(1,0,0,1) and rule in ("evenodd","nonzero"),"Unsupported candidate transform")
-        context=next((by_id[i] for i in first.get(sid,()) if i in by_id),None)
-        require(context,f"No archive site context for {sid}")
+        context=next((by_id[i] for i in first.get(sid,()) if i in by_id),None) or catalogue_context(sid)
+        if not context:
+            unplaced.add(eid)
+            continue
         thumb,_,extent=candidate_thumb(native)
         row=list(context)
         row[6],row[7],row[17],row[18],row[19]=0,unclassified,eid,0,0
@@ -323,7 +337,7 @@ def export_candidates(db,atlas):
     for extra in atlas.glob("thumbs-*.json"):
         if int(extra.stem.split("-")[1])>=pages:
             extra.unlink()
-    return {"web_candidates":len(rows)-base,"web_figures":len(rows),"thumb_pages":pages}
+    return {"web_candidates":len(rows)-base,"web_candidates_without_coordinates":len(unplaced),"web_figures":len(rows),"thumb_pages":pages}
 
 def normalized_transform(native,thumb):
     if COMMANDS.findall(native)!=COMMANDS.findall(thumb):
@@ -375,6 +389,8 @@ FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USIN
     index={r[17]:i for i,r in enumerate(F["rows"])}
     candidates=defaultdict(list)
     for eid,*_,native,_r,_a,_b,_c,_d,e,f,scene in eligible_candidates(db):
+        if eid not in index:
+            continue
         _,(scale,tx,ty),_=candidate_thumb(native)
         candidates[scene].append([index[eid],scale,e+tx,f+ty])
     for scene,members in sorted(candidates.items()):
