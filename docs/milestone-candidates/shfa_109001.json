@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Sotetorp Tanum / Tanum 357:1 (shfa_109001), 3 traced paths, 3 asserted eligible in one tracing pass.",
+  "records": [
+    {
+      "source_id": "shfa_109001",
+      "source_sha256": "eeb0ece6e399b4649d0ccc3a0a78b4cb094c5a97344e3c25d4f94a05e45ad342",
+      "source_url": "https://shfa.dh.gu.se/image/109001",
+      "figma_board": "144:74",
+      "figma_candidate": "143:74",
+      "figma_export_sha256": "8f5d25cea7c269828158d5ce6cb6a4db04fc91453120ef30bab5b0f5091e240e",
+      "submission_id": "073aa324399ecf0338af0844",
+      "eligible_ids": [
+        "new-shfa-109001-c1",
+        "new-shfa-109001-c2",
+        "new-shfa-109001-c5"
+      ],
+      "excluded_from_count": [],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/DB-AUTO-002/eeb0ece6e399b4649d0ccc3a0a78b4cb094c5a97344e3c25d4f94a05e45ad342/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 3 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 143:74 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/DB-AUTO-002/eeb0ece6e399b4649d0ccc3a0a78b4cb094c5a97344e3c25d4f94a05e45ad342/scene.json",
+      "eligibility_reason": "A path is eligible only where the tracer asserted one complete figure drawn on its own: not touching another figure, not cut by the plate edge, not a round mark, fragment or annotation. Everything else is withheld.",
+      "unresolved": "Eligibility by rule (substantial separate ink component); the plate was accepted as a whole on a QA sheet, paths were not reviewed one by one.",
+      "traced_by": "database tracing fleet: tracing spec by one agent (Claude Sonnet), geometry by scripts/trace_source.py as exact outlines of the selected ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "8c4c3549f04b4c8934ec723db4c38c6522423bf7d4062203a5132cecb656da52",
+        "ink_components": 16,
+        "groups": 3,
+        "excluded_components": 13,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "eligibility asserted by the tracing agent in one pass, no second reviewer; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-109001-c1": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-109001-c2": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-109001-c5": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}
