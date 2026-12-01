@@ -125,3 +125,12 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Reproduction: `python scripts/trace_leirfall_central.py`; all 89 individual renders and composition mask checks passed, Python compilation passed. Candidate SVG SHA-256 `529c60d29c52411cfdcf8bbec02852b2e94f4e2b5e74578892010a3cbffc2b5b`.
 - Current Figma export: 303 unique IDs, identical attributes for all 214 old paths, union mask IoU 1.0, zero different pixels. Export SHA-256 `114555067774945d77ff4b04147c994404b94b11df7e2c5f146c83ef25b7fca9`; validated submission `622c268ae740ea72d25c56ba`. Local work and QA: `data/nordic-scene-candidates/NR-006/`. Full panel remains pending source-contact and residual-mark review; no production geometry promoted.
 - Next: compare residual source ink and review the missing numbers and unresolved contacts. Check other agents' latest Ausevik contributions (commit `d40b640`) before selecting the next source; proceed to Evenhus or another unclaimed panel without duplicating work.
+
+
+## 2026-12-01 / Figma candidate app handoff
+
+- Inventoried 23 live source review boards and configured SVG export with named IDs on 41 nonempty candidate/review frames and 1,277 vector/group layers. Native devStatus writes were rejected by the Figma connector; the recorded export configuration is the handoff state.
+- Added a separate public /reconstructions/ view with a 23-source manifest and seven candidate variants containing 486 independently exportable groups from six sources with eligible recorded reuse terms. Remaining 34 review frames are indexed without public geometry, including unverified rights or unresolved ink. No raw source images are published; candidate status remains explicit.
+- Exported the latest available Figma snapshot, including the 303-layer Leirfall candidate, native-size Valla and all 46 Fossum vector groups (including tiny fragments omitted by the standard Figma renderer).
+- Local static build and browser checks passed for all seven exported SVG hashes, native dimensions, unique element IDs, element isolation, restricted-source behavior and mobile width. The public snapshot does not replace archived geometry or constitute archaeological approval.
+- Reproduction: scripts/export_figma_reconstructions.py; tests/reconstruction-view.mjs; docs/FIGMA_REVIEW.md. Refresh the inventory and current Figma exports before the next deployment.

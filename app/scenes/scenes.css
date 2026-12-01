@@ -51,3 +51,5 @@ html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Se
 .scene-inspector small{display:block;margin-top:5px;line-height:1.5;font-size:11px;color:var(--muted)}
 .scene-footer .svg-export{border:1px solid var(--line);border-radius:4px}
 @media(max-width:650px){.scene-layout{grid-template-rows:180px minmax(0,1fr)}.scene-list{gap:5px}.scene-list-scroll{min-height:55px}.scene-result-count{display:none}.scene-options{display:flex;align-items:center;justify-content:space-between;width:100%}.scene-context p{margin:2px 0}.scene-canvas{gap:0}.canvas-toolbar{gap:2px}.scene-footer{gap:6px}.scene-footer button{padding:6px 8px}}
+
+@media(max-width:650px){.scene-header nav{flex-wrap:wrap;gap:8px}}

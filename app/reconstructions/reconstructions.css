@@ -1,0 +1,21 @@
+.review-shell .scene-header nav{flex-wrap:wrap;gap:12px}
+.review-shell .scene-header>a{font-size:12px;white-space:nowrap;text-decoration:none}
+.review-workspace{min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:16px;padding:24px;overflow:auto}
+.review-context{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.review-context h1{font-size:21px;margin:5px 0;font-weight:600}
+.review-context p,.review-provenance p{font-size:12px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.review-context .review-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.review-selects{display:grid;gap:7px;min-width:0;width:260px}
+.review-selects select{border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--paper);padding:8px;max-width:100%;min-width:0;font:inherit;font-size:12px}
+.review-canvas{background:#fff;min-height:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.review-canvas>svg{width:100%;height:100%;padding:14px;max-height:100%;min-height:0}
+.review-canvas>p,.review-withheld{font-size:13px;color:var(--muted)}
+.review-withheld{max-width:440px;padding:24px;color:#333}
+.review-withheld h2{font-size:18px;font-weight:500}
+.review-footer{display:flex;align-items:flex-end;gap:20px;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.review-provenance{min-width:0;flex:1}
+.review-provenance details{font-size:11px;color:var(--muted)}
+.review-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:12px}
+.review-actions a,.review-actions button{white-space:nowrap;font:inherit;color:var(--ink);padding:8px;text-decoration:none}
+.review-actions button,.review-export{border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
+@media(max-width:650px){.review-shell .scene-header{gap:8px}.review-shell .scene-header nav{font-size:12px;gap:9px}.review-shell .scene-layout{grid-template-rows:135px minmax(0,1fr)}.review-workspace{padding:12px;gap:8px;grid-template-rows:auto minmax(180px,1fr) auto}.review-context{display:grid;gap:8px}.review-context h1{font-size:17px}.review-selects{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.review-footer{flex-direction:column;align-items:stretch;gap:6px}.review-actions{justify-content:flex-start}.review-canvas>svg{padding:6px}}

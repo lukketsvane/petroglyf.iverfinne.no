@@ -46,3 +46,20 @@ A reviewer must compare the proposed geometry against the actual source, decide 
 - Fossum Tanum 255:1: `shfa_108976`, modern museum logo and grid fragments excluded; an uncertain small fragment remains flagged. The Figma candidate re-extracts selected dark regions from the archived plate. Its 46 connected-region paths are not 46 authenticated motifs and it does not claim a complete reconstruction.
 
 The first candidate snapshot is available in `research/review-candidates/fossum-tanum-255-1/`. Raw source images remain in the local research archive. The legacy glyph library remains accessible on page 90; it is not an approval record.
+
+
+## Public candidate handoff
+
+The /reconstructions/ view is a versioned preview of the shared Figma review workspace, distinct from the scientific atlas. It lists every board in the recorded snapshot, with source IDs, attribution, Figma links and explicit candidate status. Only candidate geometry with eligible recorded reuse terms is included; unresolved ink and sources without verified reuse terms are indexed without public SVG files. No original photographs or raw plates are published.
+
+For each new batch, inspect existing Figma contributions, set SVG export with layer IDs on each native candidate frame and independent element, and capture the current board/frame inventory in data/figma-review/app-handoff/inventory.json (the local handoff manifest). Retrieve the current Figma candidate SVGs into that directory as NODE-ID.svg, where colons become hyphens. Use isolated native-size SVG export for large frames; preserve native relative transforms and all original vector paths if the standard renderer omits small layers. The current handoff includes a native Valla export and direct Fossum vector data as validated exceptions. Do not replace a newer Figma contribution with a stale export. The connector currently does not implement setting native Ready for dev status; SVG-configured is the recorded handoff state, not an archaeological approval.
+
+Run from the repository root:
+
+~~~powershell
+python scripts/export_figma_reconstructions.py
+npm run build
+node tests/reconstruction-view.mjs
+~~~
+
+The export script checks native dimensions, candidate layer counts, distinct IDs, recorded reuse terms and SVG structure; it outputs the public index and downloadable geometry in public/reconstruction-data/. Review the generated manifest and geometry, commit only the intended snapshot, and push main. After deployment, set RECONSTRUCTION_URL to https://petroglyf.iverfinne.no/ and rerun the browser test to verify the actual public assets. Preserve source attribution and candidate status in composition and independent-element SVG exports. A successful handoff does not establish archaeological completeness or authority.

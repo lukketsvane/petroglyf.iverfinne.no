@@ -161,7 +161,7 @@ export default function SceneExplorer() {
   if(!scene)return <main className="scene-loading">{error?'Scene data could not be loaded: '+error:'Loading source compositions...'}<a href="/">Return to map</a></main>;
   return <main className="scene-shell">
     <header className="scene-header">
-      <nav aria-label="Atlas views"><a href="/">map</a><a href="/view/">forms</a><span aria-current="page">scenes</span></nav>
+      <nav aria-label="Atlas views"><a href="/">map</a><a href="/view/">forms</a><span aria-current="page">scenes</span><a href="/reconstructions/">reconstructions</a></nav>
       <div className="scene-total">{number.format(index.scenes.length)} source compositions</div>
     </header>
     <div className="scene-layout">

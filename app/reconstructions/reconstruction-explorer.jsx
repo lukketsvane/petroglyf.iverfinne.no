@@ -1,0 +1,103 @@
+'use client';
+
+import {useEffect, useMemo, useRef, useState} from 'react';
+
+const number = new Intl.NumberFormat('en-GB');
+const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const candidateLabel = v => v.status==='unresolved_ink'?'Unresolved ink':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
+const attrs = values => Object.entries(values).map(([k,v])=>' '+k+'="'+escapeXml(v)+'"').join('');
+
+function saveElement(payload, element) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+payload.viewBox+'" fill="none"><metadata>'+escapeXml(JSON.stringify({...payload.metadata,element_id:element.id}))+'</metadata>'+payload.defs+'<g'+attrs(payload.group_attributes)+'>'+element.svg+'</g></svg>';
+  const url = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  const a = document.createElement('a');
+  a.href=url;a.download=element.id.replace(/[^a-z0-9_-]/gi,'-')+'.svg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+export default function ReconstructionExplorer({manifest}) {
+  const sources=manifest.sources;
+  const first=sources.find(s=>s.source_id==='wikimedia_122019441')||sources[0];
+  const [sourceId,setSourceId]=useState(first.source_id);
+  const [variantId,setVariantId]=useState((first.variants.find(v=>v.public)||first.variants[0])?.id);
+  const [query,setQuery]=useState('');
+  const [payload,setPayload]=useState(null);
+  const [selected,setSelected]=useState('');
+  const [error,setError]=useState('');
+  const [viewBox,setViewBox]=useState('');
+  const group=useRef(null);
+  const source=sources.find(s=>s.source_id===sourceId)||first;
+  const variant=source.variants.find(v=>v.id===variantId);
+  const current=payload?.id===variant?.id?payload:null;
+  const element=current?.elements.find(e=>e.id===selected);
+  const publicVariants=sources.flatMap(s=>s.variants.filter(v=>v.public));
+  const filtered=useMemo(()=>sources.filter(s=>[s.site,s.source_id].some(v=>v.toLowerCase().includes(query.toLowerCase().trim()))),[sources,query]);
+  const selectSource=s=>{
+    setSourceId(s.source_id);
+    setVariantId((s.variants.find(v=>v.public)||s.variants[0])?.id);
+    setSelected('');
+    setError('');
+    history.replaceState(null,'','?source='+encodeURIComponent(s.source_id));
+  };
+  useEffect(()=>{
+    const sid=new URLSearchParams(location.search).get('source');
+    const s=sources.find(s=>s.source_id===sid);
+    if(s){setSourceId(s.source_id);setVariantId((s.variants.find(v=>v.public)||s.variants[0])?.id);}
+  },[]);
+  useEffect(()=>{
+    setSelected('');setError('');
+    if(!variant?.public)return;
+    const controller=new AbortController();
+    fetch(variant.geometry_url,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Geometry unavailable');return r.json()}).then(p=>{
+      if(p.id!==variant.id||p.elements.length!==variant.element_count)throw Error('Geometry membership mismatch');
+      setPayload(p);setViewBox(p.viewBox);
+    }).catch(e=>{if(e.name!=='AbortError')setError(e.message)});
+    return()=>controller.abort();
+  },[variant]);
+  useEffect(()=>{
+    if(!current)return;
+    if(!element){setViewBox(current.viewBox);return;}
+    const b=group.current?.getBBox();
+    if(b&&b.width+b.height>0){const p=Math.max(b.width,b.height,1)*.1;setViewBox([b.x-p,b.y-p,Math.max(b.width,1)+2*p,Math.max(b.height,1)+2*p].join(' '));}
+    else setViewBox(current.viewBox);
+  },[current,element]);
+  const inner=current?current.defs+'<g'+attrs(current.group_attributes)+'>'+(element?element.svg:current.elements.map(e=>e.svg).join(''))+'</g>':'';
+  return <main className="scene-shell review-shell">
+    <header className="scene-header"><nav aria-label="Atlas views"><a href="/">map</a><a href="/view/">forms</a><a href="/scenes/">scenes</a><span aria-current="page">reconstructions</span></nav><a href={manifest.workspace} target="_blank" rel="noreferrer">Figma ↗</a></header>
+    <div className="scene-layout">
+      <aside className="scene-list">
+        <label htmlFor="reconstruction-search">Reconstruction workspace</label>
+        <input id="reconstruction-search" placeholder="Site or source ID" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <div className="scene-result-count">{number.format(sources.length)} source boards · {number.format(publicVariants.length)} public candidates</div>
+        <div className="scene-list-scroll">{filtered.map(s=><button key={s.source_id} aria-pressed={s.source_id===sourceId} onClick={()=>selectSource(s)}><span>{s.site}</span><small>{s.variants.some(v=>v.public)?s.variants.filter(v=>v.public).length+' candidate export(s)':'Figma review only'} · {s.source_id}</small></button>)}{!filtered.length&&<p>No matching sources</p>}</div>
+      </aside>
+      <section className="review-workspace">
+        <div className="review-context">
+          <div><p className="review-kicker">Candidate · not archaeologically approved</p><h1>{source.site}</h1><p>{source.source_id} · {source.licence}</p></div>
+          <div className="review-selects">
+            <select aria-label="Reconstruction variant" value={variantId||''} onChange={e=>{setVariantId(e.target.value);setSelected('');}}>{source.variants.map(v=><option key={v.id} value={v.id}>{candidateLabel(v)} · {v.public?v.element_count+' elements':v.vector_layers+' layers'}</option>)}</select>
+            {current&&<select aria-label="Isolate editable element" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Full composition</option>{current.elements.map(e=><option key={e.id} value={e.id}>{e.id}</option>)}</select>}
+          </div>
+        </div>
+        <div className="review-canvas">
+          {variant?.public?(current?<svg aria-label={element?'Isolated candidate element':'Candidate composition'} viewBox={viewBox||current.viewBox} xmlns="http://www.w3.org/2000/svg" role="img" fill="none"><g ref={group} dangerouslySetInnerHTML={{__html:inner}}/></svg>:<p>{error||'Loading reconstruction…'}</p>):<div className="review-withheld"><h2>Figma review only</h2><p>{variant?.reason||'No candidate geometry available.'} Public geometry is withheld until reuse rights and source review permit export.</p><a href={variant?.figma_url||source.figma_url} target="_blank" rel="noreferrer">Open editable Figma layers ↗</a></div>}
+        </div>
+        <footer className="review-footer">
+          <div className="review-provenance">
+            {variant&&<p>{variant.width} × {variant.height} source pixels{variant.public?' · '+variant.element_count+' editable groups':''}</p>}
+            <p>{source.rights_holder}</p>
+            <p>Derived tracing; incomplete or uncertain source coverage. Not a verified archaeological scene.</p>
+            {source.notes.length>0&&<details><summary>Review notes</summary>{source.notes.map((n,i)=><p key={i}>{n}</p>)}</details>}
+          </div>
+          <div className="review-actions">
+            {current&&element&&<button onClick={()=>saveElement(current,element)}>export element SVG</button>}
+            {variant?.public&&<a className="review-export" href={variant.svg_url} download={source.source_id+'-'+variant.id+'.svg'}>export composition SVG</a>}
+            <a href={variant?.figma_url||source.figma_url} target="_blank" rel="noreferrer">Figma layers ↗</a>
+            {source.source_url&&<a href={source.source_url} target="_blank" rel="noreferrer">source ↗</a>}
+            {source.licence_url&&<a href={source.licence_url} target="_blank" rel="noreferrer">licence ↗</a>}
+          </div>
+        </footer>
+      </section>
+    </div>
+  </main>;
+}
