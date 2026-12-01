@@ -204,15 +204,16 @@
       "source_image_url": "https://helleristninger.com/helleristninger.fld/image053.jpg",
       "site": "Leiknes",
       "country": "NO",
-      "state": "motif_separation_pending",
-      "candidate_elements": 0,
-      "unresolved_strokes": 23,
+      "state": "figma_candidate_geometry_verified",
+      "candidate_elements": 9,
+      "unresolved_strokes": 4,
       "catalogue_source_matches": [],
-      "next_action": "Open the existing Figma board, inspect current contributions, compare the source plate and separate additional motifs from unresolved review ink. Preserve native coordinates and other contributors. Verify and record the updated Figma revision before integration.",
+      "next_action": "Inspect original Gjessing documentation and distinguish the four overlapping animal complexes without inventing contours. Resolve source citation discrepancy.",
       "figma_sync_status": "verified",
       "figma_board_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
-      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-331",
-      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=9-335"
+      "figma_revision_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=43-2",
+      "figma_composition_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=43-6",
+      "revision_handoff": "research/scene_reconstruction/leiknes-regions-001-handoff.json"
     },
     {
       "scene_id": "hs-87bcec3679618f7c80789bed",
@@ -379,11 +380,10 @@
   "figma_sync_status": "verified",
   "milestone_reconciliation": {
     "goal": 10000,
-    "explicit_eligible_ids_confirmed_live": 155,
-    "added_this_batch": 2,
-    "remaining_from_conservative_baseline": 9845,
-    "ledger": "bardal-regions-001-handoff.json",
-    "main_reference": "b087f4ca7b38d7137bb1ad1905c2e9a1d958c2ba",
-    "scope": "Explicit records only; reconcile earlier batches separately."
+    "explicit_eligible_ids_confirmed_live": 188,
+    "added_this_batch": 1,
+    "remaining_from_conservative_baseline": 9812,
+    "ledger": "leiknes-regions-001-handoff.json",
+    "main_reference": "43d3e4be9af76782325d4eb06545411d1d1719f5"
   }
 }
