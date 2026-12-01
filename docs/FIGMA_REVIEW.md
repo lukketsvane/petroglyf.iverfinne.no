@@ -118,3 +118,6 @@ The viewer now restores the existing model, tile and camera parameters after Web
 ### Bak Vehammaren 2:10d handoff
 
 The configured native SVG for candidate 78:2 matches the stored submission byte for byte. A forced SVG-format export introduced presentation rectangles; retain only the verified configured native input. The one joined observation is a candidate, not archaeological approval. Manifest serialization uses explicit UTF-8 LF bytes so Windows checkout/export does not alter line endings. [Desktop](reconstruction-bak-vehammaren-desktop.jpg) and [mobile](reconstruction-bak-vehammaren-mobile.jpg) local browser checks.
+
+
+Bak Vehammaren production closeout: manifest and all 54 asset hashes verified, full production browser suite passed. A live metadata-only vector-name audit is not a configuration-aware or native SVG hash audit; do not replace the combined checkpoint when source-hash visibility is incomplete.
