@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Årum Søndre, Fredrikstad (unimus:KHM:14307515), 14 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14307515",
+      "source_sha256": "eb394628f05409d7b190a1ca39f02904c598ca980b36e281f2d91b7bfd2abbb3",
+      "source_url": "https://www.unimus.no/portal/#/photos/19a1c02b-5cae-459e-92cf-dbe7e3eacae0",
+      "figma_board": "153:37",
+      "figma_candidate": "153:20",
+      "figma_export_sha256": "6b28fffab7ca984bb54f3719955ae99707358771bfbc832c043a1cc73111f765",
+      "submission_id": "fc6dffd598c1c6fbd0c0ee06",
+      "eligible_ids": [
+        "new-unimus-khm-14307515-c1"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14307515-c10",
+        "new-unimus-khm-14307515-c11",
+        "new-unimus-khm-14307515-c12",
+        "new-unimus-khm-14307515-c13",
+        "new-unimus-khm-14307515-c14",
+        "new-unimus-khm-14307515-c2",
+        "new-unimus-khm-14307515-c3",
+        "new-unimus-khm-14307515-c5",
+        "new-unimus-khm-14307515-c6",
+        "new-unimus-khm-14307515-c7",
+        "new-unimus-khm-14307515-c9",
+        "new-unimus-khm-14307515-dot-4",
+        "new-unimus-khm-14307515-dot-8"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-t01/eb394628f05409d7b190a1ca39f02904c598ca980b36e281f2d91b7bfd2abbb3/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 14 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 153:20 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-t01/eb394628f05409d7b190a1ca39f02904c598ca980b36e281f2d91b7bfd2abbb3/scene.json",
+      "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "b11f4391ac82a028baebc8f2202c63f3ff2a0b403c92dd167c43d905bc4e14e5",
+        "ink_components": 14,
+        "groups": 14,
+        "excluded_components": 0,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "claude-sonnet-5-5: contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14307515-c1": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307515-c10": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c11": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c12": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c13": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c14": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c2": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c3": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c5": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c6": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c7": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-c9": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307515-dot-4": "round mark",
+        "new-unimus-khm-14307515-dot-8": "round mark"
+      }
+    }
+  ]
+}
