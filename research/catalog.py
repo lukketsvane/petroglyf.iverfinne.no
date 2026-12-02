@@ -12,14 +12,14 @@ from xml.etree import ElementTree as ET
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from . import ingest
+from . import ingest, source_observations
 from .scenes import ANNOTATIONS, build_scenes, validate_scenes, scene_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "helleristninger"
 DATABASE = ROOT / "data/catalog.sqlite3"
 ATLAS = ROOT / "atlas"
-VERSION = 3
+VERSION = 4
 TABLES = {"sources": "source_id", "sites": "site_uid", "figures": "figure_id", "dual_trace_qa": "figure_id"}
 SVG = "{http://www.w3.org/2000/svg}"
 BOUNDS = {"NO": (57.5, 71.6, 4, 32), "SE": (55, 69.5, 10, 25), "DK": (54.4, 58, 7.5, 16), "FI": (59.5, 70.2, 19, 32)}
@@ -153,6 +153,7 @@ def summarize(db):
         "schema_version": VERSION,
         "scenes": scene_summary(db),
         "ingestions": ingest.summary(db),
+        "source_observations": source_observations.summary(db),
         "counts": {t: db.execute(f"SELECT count(*) FROM {quote(t)}").fetchone()[0] for t in TABLES},
         "figures_by_country": tally("SELECT country,count(*) FROM figures GROUP BY country"),
         "sites_by_country": tally("SELECT country,count(*) FROM sites GROUP BY country"),
@@ -175,10 +176,15 @@ def inputs(archive, atlas):
     return files, decisions
 
 
-def fingerprint(archive, atlas, registry=ingest.REGISTRY, ingestion=True):
+def fingerprint(archive, atlas, registry=ingest.REGISTRY, ingestion=True, observations=None):
     files, decisions = inputs(archive, atlas)
     return {
-        **({"ingestion_sha256": ingest.fingerprint(registry)} if ingestion else {}),
+        **({
+            "ingestion_sha256": ingest.fingerprint(registry),
+            "source_observations_sha256": source_observations.fingerprint(
+                dict(source_observations.inputs(archive)) if observations is None else observations
+            ),
+        } if ingestion else {}),
         "scene_annotations_sha256": json_sha256(ANNOTATIONS),
         "source_manifest_sha256": {p.relative_to(archive).as_posix():sha256(p) for p in sorted((archive/"sources").glob("*/manifest.jsonl"))},
         "source_commit": read_json(archive / "MIGRATION_MANIFEST.json")["source_commit"],
@@ -189,14 +195,15 @@ def fingerprint(archive, atlas, registry=ingest.REGISTRY, ingestion=True):
 
 def verify_inputs(db, archive, atlas, registry=ingest.REGISTRY, ingestion=True):
     """Review packs depend only on the archive, so they pass ingestion=False and stay usable while the registry grows."""
-    stored = {k: json.loads(v) for k, v in db.execute("SELECT key,value FROM provenance") if ingestion or k != "ingestion_sha256"}
+    stored = {k: json.loads(v) for k, v in db.execute("SELECT key,value FROM provenance") if ingestion or k not in {"ingestion_sha256", "source_observations_sha256"}}
     require(stored == fingerprint(archive, atlas, registry, ingestion), "Catalogue is stale: rebuild it")
 
 
 def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS, registry=ingest.REGISTRY, submissions=ingest.SUBMISSIONS):
     archive, output, atlas = map(Path, (archive, output, atlas))
     files, decision_files = inputs(archive, atlas)
-    provenance = fingerprint(archive, atlas, registry)
+    observations = dict(source_observations.inputs(archive))
+    provenance = fingerprint(archive, atlas, registry, observations=observations)
     decisions = [(i, "exclude" if k == "excluded" else "review", reason) for k, p in decision_files.items() for i, reason in read_json(p).items()]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="catalog-", dir=output.parent) as temp:
@@ -257,6 +264,7 @@ def build(archive=ARCHIVE, output=DATABASE, atlas=ATLAS, registry=ingest.REGISTR
             print("Reconstructing source compositions and replaying validated Figma submissions", flush=True)
             build_scenes(db, archive, before_annotations=lambda: ingest.apply(db, registry, submissions))
             db.executescript(ingest.VIEWS)
+            source_observations.apply(db, observations)
             verify_connection(db)
             summary = summarize(db)
             db.commit()

@@ -188,6 +188,7 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
         verify_inputs(db, archive, atlas)
         db.row_factory = sqlite3.Row
         provenance = fingerprint(archive, atlas)
+        provenance.pop("source_observations_sha256", None)
         stage = Path(temp) / "candidate"
         stage.mkdir()
         counts = {}

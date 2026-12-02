@@ -39,7 +39,7 @@ reason = (f"{scene['site']}: new candidate traced from the original plate with s
           f"of the ink components that the tracing spec assigns to one figure ({scene['verify']['excluded_components']} components excluded as printed annotation, "
           f"{scene['verify']['unassigned_components']} left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame {candidate} equals this file by SHA-256. Candidate only.")
 out = run(str(venv), "-m", "research.figma_review", "submit", "--pack", str(pack / source_sha), "--svg", str(svg),
-          "--reviewer", "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)", "--reason", reason, "--figma-url", url)
+          "--reviewer", "Petroglyf database integration (geometry by scripts/trace_source.py)", "--reason", reason, "--figma-url", url)
 if out.returncode != 0:
     raise SystemExit("submit failed: " + (out.stderr or out.stdout).strip()[-600:])
 stored = Path(out.stdout.strip().splitlines()[-1])
