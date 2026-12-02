@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Kjenne Vestre, Fredrikstad (unimus:KHM:14308915), 18 traced paths, 6 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14308915",
+      "source_sha256": "d325214c46d44671f6937bedfb52e5f51967cb7600a14132d486e557df961ddd",
+      "source_url": "https://www.unimus.no/portal/#/photos/871f1df4-085c-4d80-bb16-812bd1249601",
+      "figma_board": "190:8276",
+      "figma_candidate": "190:4422",
+      "figma_export_sha256": "fb3de3f8758a0be2e0de0cf7ee72fa2a4cce7e49af78ad08c07acf68aa71d575",
+      "submission_id": "04413bbebf845d7ecd0011cc",
+      "eligible_ids": [
+        "new-unimus-khm-14308915-c1",
+        "new-unimus-khm-14308915-c10",
+        "new-unimus-khm-14308915-c15",
+        "new-unimus-khm-14308915-c16",
+        "new-unimus-khm-14308915-c2",
+        "new-unimus-khm-14308915-c4"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14308915-c11",
+        "new-unimus-khm-14308915-c12",
+        "new-unimus-khm-14308915-c13",
+        "new-unimus-khm-14308915-c14",
+        "new-unimus-khm-14308915-c5",
+        "new-unimus-khm-14308915-c6",
+        "new-unimus-khm-14308915-c7",
+        "new-unimus-khm-14308915-c8",
+        "new-unimus-khm-14308915-c9",
+        "new-unimus-khm-14308915-dot-17",
+        "new-unimus-khm-14308915-dot-18",
+        "new-unimus-khm-14308915-dot-3"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-agy-e/d325214c46d44671f6937bedfb52e5f51967cb7600a14132d486e557df961ddd/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 18 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 190:4422 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-agy-e/d325214c46d44671f6937bedfb52e5f51967cb7600a14132d486e557df961ddd/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "8af278e32150b420f3bb3e434e60214a11e0460019f41c71319baac1fe1a984e",
+        "ink_components": 19,
+        "groups": 18,
+        "excluded_components": 0,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14308915-c1": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c10": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c11": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c12": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c13": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c14": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c15": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c16": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c2": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c4": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14308915-c5": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c6": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c7": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c8": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-c9": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14308915-dot-17": "round mark",
+        "new-unimus-khm-14308915-dot-18": "round mark",
+        "new-unimus-khm-14308915-dot-3": "round mark"
+      }
+    }
+  ]
+}
