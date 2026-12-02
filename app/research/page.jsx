@@ -88,6 +88,7 @@ export default function Page() {
       <section className="pr-section" aria-labelledby="explore">
         <div className="pr-heading"><h2 id="explore">Explore the research</h2></div>
         <div className="pr-links">
+          <Link href="/levin/" lang="nn"><strong>Kan eit bergfelt hugse?</strong><span>Ei kognitiv lyskjegle og ein båt frå Kalnes</span></Link>
           <a href="/form-grammar.html"><strong>Form grammar</strong><span>Recurring geometric structures</span></a>
           <a href="/human-pathways.html"><strong>Human pathways</strong><span>Formal relationships among human-like figures</span></a>
           <a href="/topology-test.html"><strong>Topology</strong><span>Connectivity and enclosed regions</span></a>
