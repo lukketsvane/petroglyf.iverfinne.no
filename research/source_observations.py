@@ -37,6 +37,18 @@ SOURCES = {
         "https://www.hirada.org/about",
         ("rocks.jsonl",),
     ),
+    "hirada_sites": (
+        "rock_art_site",
+        "https://www.hirada.org/",
+        "https://www.hirada.org/about",
+        ("sites.jsonl",),
+    ),
+    "hirada_zones": (
+        "rock_art_zone",
+        "https://www.hirada.org/",
+        "https://www.hirada.org/about",
+        ("zones.jsonl",),
+    ),
     "era": (
         "panel_motif_count",
         "https://doi.org/10.5284/1138794",
@@ -103,12 +115,20 @@ SOURCES = {
         "https://creativecommons.org/licenses/by/4.0/",
         ("carved_rocks.csv",),
     ),
+    "lower_amur": (
+        "rock_art_surface",
+        "https://aurockart.ru/catalog/",
+        "https://aurockart.ru/project/",
+        ("surface-inventory.json",),
+    ),
 }
 
 SCHEMA = """
 CREATE TABLE external_sources (
     source_id TEXT PRIMARY KEY NOT NULL,
-    record_kind TEXT NOT NULL CHECK(record_kind IN ('individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock')),
+    record_kind TEXT NOT NULL CHECK(record_kind IN (
+        'individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock','rock_art_site','rock_art_zone'
+    )),
     source_url TEXT NOT NULL,
     terms_url TEXT NOT NULL,
     input_sha256 TEXT NOT NULL
@@ -135,6 +155,9 @@ def inputs(archive):
         drawings = base / source_id / "source-drawings.zip"
         if source_id == "wadi_al_ajal" and drawings.is_file():
             paths.append(drawings)
+        zone_links = base / source_id / "rock-zone-links.jsonl"
+        if source_id == "hirada_rocks" and zone_links.is_file():
+            paths.append(zone_links)
         if any(path.is_file() for path in paths):
             yield source_id, {path.name: path.read_bytes() for path in paths}
 
@@ -231,13 +254,69 @@ def hirada_scenes(files):
 
 
 def hirada_rocks(files):
+    links = {}
+    for line in files.get("rock-zone-links.jsonl", b"").splitlines():
+        row = json.loads(line)
+        prefix = row["observed_rock_code_prefix"]
+        if prefix in links:
+            raise ValueError(f"Repeated HiRADa rock-zone link: {prefix}")
+        links[prefix] = str(UUID(row["zone_id"]))
+    if "rock-zone-links.jsonl" in files and not links:
+        raise ValueError("Empty HiRADa rock-zone crosswalk")
     for line in files["rocks.jsonl"].splitlines():
         row = json.loads(line)
         code = row["observed_rock_code_prefix"]
         if row["source_id"] != "hirada" or row["record_kind"] != "rock_art_rock" or not isinstance(row["child_surface_ids"], list):
             raise ValueError(f"Invalid HiRADa rock identity: {code}")
         attributes = {"child_surface_ids": row["child_surface_ids"], "code_provenance": "observed_motif_code_prefix"}
-        yield code, code, "hirada", "unique", None, canonical(attributes)
+        yield code, code, links.pop(code, "hirada"), "unique", None, canonical(attributes)
+    if links:
+        raise ValueError("HiRADa rock-zone crosswalk includes unknown rock codes")
+
+
+def hirada_sites(files):
+    seen = set()
+    for line in files["sites.jsonl"].splitlines():
+        row = json.loads(line)
+        code, region = row["record_code"], row["region_code"]
+        if (not code.startswith(region + "-") or code in seen or row["record_kind"] != "rock_art_site"
+                or row["map_class"] not in (1, 2, 3) or row["source_url"] != f"https://www.hirada.org/sites/{code}"):
+            raise ValueError(f"Invalid or repeated HiRADa site: {code}")
+        seen.add(code)
+        yield code, code, region, "unique", None, canonical({
+            "site_name": row["site_name"], "map_class": row["map_class"], "source_url": row["source_url"],
+        })
+
+
+def hirada_zones(files):
+    identifiers, codes = set(), set()
+    for line in files["zones.jsonl"].splitlines():
+        row = json.loads(line)
+        record_id = str(UUID(row["record_id"]))
+        code, site = row["record_code"], row["site_code"]
+        if (not re.fullmatch(re.escape(site) + r"[-.]Zo[0-9]+", code)
+                or record_id in identifiers or code in codes or row["record_kind"] != "rock_art_zone"
+                or row["source_url"] != f"https://www.hirada.org/sites/{site}"):
+            raise ValueError(f"Invalid or repeated HiRADa zone: {code}")
+        identifiers.add(record_id)
+        codes.add(code)
+        yield record_id, code, site, "unique", None, canonical({
+            "zone_name": row["zone_name"], "source_url": row["source_url"],
+        })
+
+
+def verify_hirada_site_zone_links(db):
+    sites = {row[0] for row in db.execute("SELECT record_id FROM source_observations WHERE source_id='hirada_sites'")}
+    zones = {}
+    for record_id, code, site in db.execute(
+        "SELECT record_id,record_code,parent_id FROM source_observations WHERE source_id='hirada_zones'"
+    ):
+        if site not in sites:
+            raise ValueError(f"HiRADa zone has an unknown parent site: {code}")
+        zones[code] = record_id
+    rocks = db.execute("SELECT record_code,parent_id FROM source_observations WHERE source_id='hirada_rocks'").fetchall()
+    if not rocks or any(zones.get(re.split(r"[-.]Ro", rock)[0]) != zone for rock, zone in rocks):
+        raise ValueError("HiRADa rock-zone links differ from the publisher zone codes")
 
 
 def verify_hirada_hierarchy(db):
@@ -627,6 +706,28 @@ def rings_in_the_rock(files):
         yield entry
 
 
+def lower_amur(files):
+    seen = set()
+    for row in json.loads(files["surface-inventory.json"]):
+        record_id, site = row["record_id"], row["site_code"]
+        context = row["physical_context"]
+        if (record_id in seen or not re.fullmatch(r"PN-[A-Z][0-9]{2}-[0-9]{3}-[0-9]{3}", record_id)
+                or not re.fullmatch(r"PN-[A-Z][0-9]{2}-[0-9]{3}", site)
+                or row["record_type"] != "documented_object_or_surface"
+                or row["publisher_source_url"] != SOURCES["lower_amur"][1]
+                or context not in {"detached_or_displaced_block", "bedrock_outcrop", "unspecified"}
+                or (row["publisher_observation_status"] or "").strip().casefold() == "никогда не существовал"):
+            raise ValueError(f"Invalid or repeated Lower Amur inventory record: {record_id}")
+        seen.add(record_id)
+        fields = ("site_name", "publisher_rows", "aliases", "publisher_observation_status", "object_character",
+                  "publisher_image_references", "surface_model_url", "physical_context", "publisher_physical_type")
+        attributes = {key: row[key] for key in fields}
+        attributes["identifier_site_code"] = record_id.rsplit("-", 1)[0]
+        yield record_id, record_id, site, "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Lower Amur inventory")
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -636,10 +737,11 @@ def apply(db, sources):
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
             "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
+            "hirada_sites": hirada_sites, "hirada_zones": hirada_zones,
             "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
-            "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock,
+            "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock, "lower_amur": lower_amur,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
@@ -647,6 +749,8 @@ def apply(db, sources):
         verify_hirada_surface_links(db)
     if "hirada_scenes" in sources or "hirada_rocks" in sources:
         verify_hirada_hierarchy(db)
+    if "hirada_sites" in sources or "hirada_zones" in sources or "rock-zone-links.jsonl" in sources.get("hirada_rocks", {}):
+        verify_hirada_site_zone_links(db)
 
 
 def summary(db):

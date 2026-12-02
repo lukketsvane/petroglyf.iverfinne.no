@@ -52,9 +52,16 @@ class SourceObservationsTest(unittest.TestCase):
         scene = {"source_id": "hirada", "record_kind": "rock_art_scene", "record_id": rows[-1]["scene_id"],
                  "parent_surface_id": unique["surface_id"], "observed_rock_code_prefix": rock["observed_rock_code_prefix"],
                  "motif_link_count": 1}
+        site = {"record_kind": "rock_art_site", "record_code": "IND-LAD-SNR", "region_code": "IND-LAD",
+                "site_name": "Site", "map_class": 3, "source_url": "https://www.hirada.org/sites/IND-LAD-SNR"}
+        zone = {"record_kind": "rock_art_zone", "record_code": "IND-LAD-SNR-Zo01", "site_code": site["record_code"],
+                "record_id": "4ab08f78-65fe-4979-9a67-ec7a0954fe64", "zone_name": "Zone", "source_url": site["source_url"]}
+        link = {"observed_rock_code_prefix": rock["observed_rock_code_prefix"], "zone_id": zone["record_id"]}
         sources = {"hirada": files, "hirada_surfaces": {"surfaces.jsonl": json.dumps(surface).encode()},
-                   "hirada_rocks": {"rocks.jsonl": json.dumps(rock).encode()},
-                   "hirada_scenes": {"scenes.jsonl": json.dumps(scene).encode()}}
+                   "hirada_rocks": {"rocks.jsonl": json.dumps(rock).encode(), "rock-zone-links.jsonl": json.dumps(link).encode()},
+                   "hirada_scenes": {"scenes.jsonl": json.dumps(scene).encode()},
+                   "hirada_sites": {"sites.jsonl": json.dumps(site).encode()},
+                   "hirada_zones": {"zones.jsonl": json.dumps(zone).encode()}}
         with sqlite3.connect(":memory:") as db:
             db.execute("PRAGMA foreign_keys=ON")
             source_observations.apply(db, sources)
@@ -70,6 +77,13 @@ class SourceObservationsTest(unittest.TestCase):
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
             self.assertEqual(source_observations.summary(db)["hirada_rocks"]["unique_records"], 1)
             self.assertEqual(source_observations.summary(db)["hirada_scenes"]["unique_records"], 1)
+            self.assertEqual(db.execute("SELECT parent_id FROM source_observations WHERE source_id='hirada_rocks'").fetchone()[0], zone["record_id"])
+        link["zone_id"] = unique["surface_id"]
+        sources["hirada_rocks"]["rock-zone-links.jsonl"] = json.dumps(link).encode()
+        with sqlite3.connect(":memory:") as db, self.assertRaisesRegex(ValueError, "links differ"):
+            source_observations.apply(db, sources)
+        link["zone_id"] = zone["record_id"]
+        sources["hirada_rocks"]["rock-zone-links.jsonl"] = json.dumps(link).encode()
         scene["motif_link_count"] = 2
         sources["hirada_scenes"]["scenes.jsonl"] = json.dumps(scene).encode()
         with sqlite3.connect(":memory:") as db, self.assertRaisesRegex(ValueError, "rock snapshot differs"):
@@ -92,6 +106,21 @@ class SourceObservationsTest(unittest.TestCase):
         entries = {"TAG:165A": ("TAG", {})}
         source_observations.bind_wadi_drawings(entries, bundle.getvalue())
         self.assertEqual(entries["TAG:165A"][1], {"source_pdfs": [original]})
+
+    def test_lower_amur_preserves_object_context_and_refuses_duplicate_ids(self):
+        row = {"record_id": "PN-M53-011-001", "site_code": "PN-M53-012", "site_name": "Test site",
+               "record_type": "documented_object_or_surface", "physical_context": "detached_or_displaced_block",
+               "publisher_source_url": "https://aurockart.ru/catalog/", "publisher_rows": [1], "aliases": {},
+               "publisher_observation_status": None, "object_character": None, "publisher_image_references": [],
+               "surface_model_url": None, "publisher_physical_type": None}
+        files = {"surface-inventory.json": json.dumps([row]).encode()}
+        record_id, _, site, _, count, attributes = next(source_observations.lower_amur(files))
+        self.assertEqual((record_id, site, count), (row["record_id"], row["site_code"], None))
+        self.assertEqual(json.loads(attributes)["physical_context"], "detached_or_displaced_block")
+        self.assertEqual(json.loads(attributes)["identifier_site_code"], "PN-M53-011")
+        files["surface-inventory.json"] = json.dumps([row, row]).encode()
+        with self.assertRaisesRegex(ValueError, "repeated Lower Amur"):
+            list(source_observations.lower_amur(files))
 
     def test_era_preserves_the_reported_count_without_expanding_it(self):
         files = {
