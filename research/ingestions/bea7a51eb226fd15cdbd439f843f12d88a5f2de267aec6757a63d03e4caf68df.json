@@ -1,0 +1,32 @@
+{
+  "candidate_svg_sha256": "39fd6ca30e6cfc7e89e4f5c5579440493fd048df5c4e0d9e332eee9ca3defc7d",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-15998009.json",
+  "figma_candidate": "199:3",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=199-3",
+  "frame_id": "frame:bea7a51eb226fd15cdbd439f843f12d88a5f2de267aec6757a63d03e4caf68df",
+  "method": "Nørstebøen, Nordre Land: new candidate traced from the original plate with scripts/trace_source.py. Each of the 1 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 199:3 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-15998009-c1",
+      "path_sha256": "78c4233c0d33e9a1bd7b6ffb6bdaa80a2e00293b3d285b576fa6564e7d9d4d8f"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:15998009",
+  "source_mask_iou": 1.0,
+  "source_sha256": "bea7a51eb226fd15cdbd439f843f12d88a5f2de267aec6757a63d03e4caf68df",
+  "submission_id": "5c0ee0c1098a965428a1db66",
+  "view_box": [
+    0,
+    0,
+    640,
+    451
+  ]
+}
