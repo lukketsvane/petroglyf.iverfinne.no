@@ -25,6 +25,18 @@ SOURCES = {
         "https://www.hirada.org/about",
         ("surfaces.jsonl",),
     ),
+    "hirada_scenes": (
+        "rock_art_scene",
+        "https://www.hirada.org/api/apply-filters",
+        "https://www.hirada.org/about",
+        ("scenes.jsonl",),
+    ),
+    "hirada_rocks": (
+        "rock_art_rock",
+        "https://www.hirada.org/api/apply-filters",
+        "https://www.hirada.org/about",
+        ("rocks.jsonl",),
+    ),
     "era": (
         "panel_motif_count",
         "https://doi.org/10.5284/1138794",
@@ -96,7 +108,7 @@ SOURCES = {
 SCHEMA = """
 CREATE TABLE external_sources (
     source_id TEXT PRIMARY KEY NOT NULL,
-    record_kind TEXT NOT NULL CHECK(record_kind IN ('individual_motif','panel_motif_count','rock_art_surface')),
+    record_kind TEXT NOT NULL CHECK(record_kind IN ('individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock')),
     source_url TEXT NOT NULL,
     terms_url TEXT NOT NULL,
     input_sha256 TEXT NOT NULL
@@ -205,6 +217,60 @@ def verify_hirada_surface_links(db):
                 surface_links[identifier, prefix, status] = values[field]
     if motif_links != surface_links:
         raise ValueError("HiRADa surface snapshot differs from the motif parent links")
+
+
+def hirada_scenes(files):
+    for line in files["scenes.jsonl"].splitlines():
+        row = json.loads(line)
+        record_id = str(UUID(row["record_id"]))
+        surface = str(UUID(row["parent_surface_id"]))
+        if row["source_id"] != "hirada" or row["record_kind"] != "rock_art_scene" or type(row["motif_link_count"]) is not int:
+            raise ValueError(f"Invalid HiRADa scene identity: {record_id}")
+        attributes = {key: row[key] for key in ("observed_rock_code_prefix", "motif_link_count")}
+        yield record_id, record_id, surface, "unique", None, canonical(attributes)
+
+
+def hirada_rocks(files):
+    for line in files["rocks.jsonl"].splitlines():
+        row = json.loads(line)
+        code = row["observed_rock_code_prefix"]
+        if row["source_id"] != "hirada" or row["record_kind"] != "rock_art_rock" or not isinstance(row["child_surface_ids"], list):
+            raise ValueError(f"Invalid HiRADa rock identity: {code}")
+        attributes = {"child_surface_ids": row["child_surface_ids"], "code_provenance": "observed_motif_code_prefix"}
+        yield code, code, "hirada", "unique", None, canonical(attributes)
+
+
+def verify_hirada_hierarchy(db):
+    code_pattern = re.compile(r"([A-Z]{3}-.+?[-.]Ro[0-9]+)[-.]Su[0-9]+[-.]Mo[0-9]+.*")
+    surfaces, rocks, scenes = {}, {}, Counter()
+    for surface, code, attributes in db.execute(
+        "SELECT parent_id,record_code,attributes FROM source_observations WHERE source_id='hirada'"
+    ):
+        match = code_pattern.fullmatch(code)
+        if not match or surfaces.setdefault(surface, match[1]) != match[1]:
+            raise ValueError(f"HiRADa surface has conflicting or missing rock evidence: {surface}")
+        rock = match[1]
+        rocks.setdefault(rock, set()).add(surface)
+        scene = json.loads(attributes)["scene_id"]
+        if scene is not None:
+            scenes[scene, surface, rock] += 1
+    expected_scenes = {(scene, surface, rock, count) for (scene, surface, rock), count in scenes.items()}
+    expected_rocks = {(rock, tuple(sorted(children))) for rock, children in rocks.items()}
+    actual_scenes = []
+    for scene, surface, attributes in db.execute(
+        "SELECT record_id,parent_id,attributes FROM source_observations WHERE source_id='hirada_scenes'"
+    ):
+        values = json.loads(attributes)
+        actual_scenes.append((scene, surface, values["observed_rock_code_prefix"], values["motif_link_count"]))
+    actual_rocks = [(rock, tuple(json.loads(attributes)["child_surface_ids"]))
+                    for rock, attributes in db.execute(
+                        "SELECT record_id,attributes FROM source_observations WHERE source_id='hirada_rocks'")]
+    surface_ids = {row[0] for row in db.execute(
+        "SELECT record_id FROM source_observations WHERE source_id='hirada_surfaces'")}
+    if (not expected_scenes or surface_ids != surfaces.keys()
+            or len({row[0] for row in actual_scenes}) != len(actual_scenes)
+            or set(actual_scenes) != expected_scenes or set(actual_rocks) != expected_rocks):
+        raise ValueError("HiRADa scene or rock snapshot differs from the motif hierarchy")
 
 
 def csv_rows(data, delimiter=",", legacy_encoding="cp1252"):
@@ -379,14 +445,13 @@ def bind_wadi_drawings(entries, data):
     seen, checked_pdfs = set(), set()
     with ZipFile(io.BytesIO(data)) as drawings:
         for record in json.loads(drawings.read("manifest.json")):
-            digest, page = record["pdf_sha256"], record["page_number"]
-            name = f"drawings/{digest}-{page}.svg"
+            digest, page = record["pdf_sha256"], record.get("page_number")
+            scope = record["scope"]
             pdf_name = f"sources/{digest}.pdf"
             surfaces = record["surface_ids"]
-            if (not re.fullmatch(r"[0-9a-f]{64}", digest) or not isinstance(page, int) or page < 1
+            if (not re.fullmatch(r"[0-9a-f]{64}", digest)
                     or not surfaces or set(surfaces) - entries.keys() or len(set(surfaces)) != len(surfaces)
-                    or (digest, page) in seen or record["svg_file"] != name
-                    or record["source_pdf_file"] != pdf_name or record["scope"] != "native_vector_layer"):
+                    or (digest, page) in seen or record["source_pdf_file"] != pdf_name):
                 raise ValueError(f"Invalid or repeated Wadi drawing identity: {record['source_entry']}")
             seen.add((digest, page))
             if digest not in checked_pdfs:
@@ -394,6 +459,13 @@ def bind_wadi_drawings(entries, data):
                 if not pdf.startswith(b"%PDF") or hashlib.sha256(pdf).hexdigest() != digest:
                     raise ValueError(f"Invalid Wadi source PDF: {pdf_name}")
                 checked_pdfs.add(digest)
+            if scope in {"source_pdf_only", "overlapping_source_pdf_only"} and page is None and "svg_file" not in record:
+                for surface in surfaces:
+                    entries[surface][1].setdefault("source_pdfs", []).append(record)
+                continue
+            name = f"drawings/{digest}-{page}.svg"
+            if scope != "native_vector_layer" or type(page) is not int or page < 1 or record.get("svg_file") != name:
+                raise ValueError(f"Invalid Wadi drawing page identity: {record['source_entry']}")
             svg = drawings.read(name)
             if b"<!" in svg or hashlib.sha256(svg).hexdigest() != record["svg_sha256"]:
                 raise ValueError(f"Invalid Wadi drawing checksum or XML: {name}")
@@ -563,7 +635,8 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
-            "hirada": hirada, "hirada_surfaces": hirada_surfaces, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
+            "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
+            "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock,
@@ -572,6 +645,8 @@ def apply(db, sources):
                        ((source_id, *record) for record in load(files)))
     if "hirada_surfaces" in sources:
         verify_hirada_surface_links(db)
+    if "hirada_scenes" in sources or "hirada_rocks" in sources:
+        verify_hirada_hierarchy(db)
 
 
 def summary(db):

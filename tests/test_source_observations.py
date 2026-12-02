@@ -1,9 +1,11 @@
 import collections
 import hashlib
+import io
 import json
 from pathlib import Path
 import sqlite3
 import unittest
+from zipfile import ZipFile
 
 from research import source_observations
 
@@ -45,7 +47,14 @@ class SourceObservationsTest(unittest.TestCase):
         surface = {"record_id": unique["surface_id"], "source_id": "hirada", "record_kind": "rock_art_surface",
                    "observed_surface_code_prefix": "IND-LAD-SNR-Zo01-Ro0007-Su01",
                    "accepted_motif_links": 1, "conflicting_motif_links": 4}
-        sources = {"hirada": files, "hirada_surfaces": {"surfaces.jsonl": json.dumps(surface).encode()}}
+        rock = {"source_id": "hirada", "record_kind": "rock_art_rock", "observed_rock_code_prefix": "IND-LAD-SNR-Zo01-Ro0007",
+                "child_surface_ids": [unique["surface_id"]]}
+        scene = {"source_id": "hirada", "record_kind": "rock_art_scene", "record_id": rows[-1]["scene_id"],
+                 "parent_surface_id": unique["surface_id"], "observed_rock_code_prefix": rock["observed_rock_code_prefix"],
+                 "motif_link_count": 1}
+        sources = {"hirada": files, "hirada_surfaces": {"surfaces.jsonl": json.dumps(surface).encode()},
+                   "hirada_rocks": {"rocks.jsonl": json.dumps(rock).encode()},
+                   "hirada_scenes": {"scenes.jsonl": json.dumps(scene).encode()}}
         with sqlite3.connect(":memory:") as db:
             db.execute("PRAGMA foreign_keys=ON")
             source_observations.apply(db, sources)
@@ -59,10 +68,30 @@ class SourceObservationsTest(unittest.TestCase):
             self.assertIsNone(json.loads(attributes)["height"])
             self.assertNotIn("comments_motif", json.loads(attributes))
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(source_observations.summary(db)["hirada_rocks"]["unique_records"], 1)
+            self.assertEqual(source_observations.summary(db)["hirada_scenes"]["unique_records"], 1)
+        scene["motif_link_count"] = 2
+        sources["hirada_scenes"]["scenes.jsonl"] = json.dumps(scene).encode()
+        with sqlite3.connect(":memory:") as db, self.assertRaisesRegex(ValueError, "rock snapshot differs"):
+            source_observations.apply(db, sources)
         surface["accepted_motif_links"] = 2
         sources["hirada_surfaces"]["surfaces.jsonl"] = json.dumps(surface).encode()
         with sqlite3.connect(":memory:") as db, self.assertRaisesRegex(ValueError, "surface snapshot differs"):
             source_observations.apply(db, sources)
+
+    def test_wadi_links_original_pdf_without_inventing_an_svg(self):
+        pdf = b"%PDF-1.4\n"
+        digest = hashlib.sha256(pdf).hexdigest()
+        path = f"sources/{digest}.pdf"
+        original = {"pdf_sha256": digest, "source_pdf_file": path, "scope": "source_pdf_only",
+                    "surface_ids": ["TAG:165A"], "source_entry": "TAG_165A.pdf"}
+        bundle = io.BytesIO()
+        with ZipFile(bundle, "w") as archive:
+            archive.writestr(path, pdf)
+            archive.writestr("manifest.json", json.dumps([original]))
+        entries = {"TAG:165A": ("TAG", {})}
+        source_observations.bind_wadi_drawings(entries, bundle.getvalue())
+        self.assertEqual(entries["TAG:165A"][1], {"source_pdfs": [original]})
 
     def test_era_preserves_the_reported_count_without_expanding_it(self):
         files = {
