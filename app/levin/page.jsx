@@ -8,7 +8,7 @@ import './levin.css';
 
 export const metadata = {
   title: 'Helleristingar som sinn | Petroglyf',
-  description: 'Kan ei skipsform styre det neste hogget? Me samanliknar to avteikningar av same skip og spør kva som skjer når ein bøygd kjøl vert kopiert.',
+  description: 'Kjem ein bøygd kjøl attende når skipet blir kopiert? Ei planlagd prøve av skipsforma som agent, med utgangspunkt i Michael Levins kognitive lyskjegle.',
 };
 export const viewport = { themeColor: '#000000' };
 
@@ -25,20 +25,33 @@ export default function Page() {
         <div>
           <Link className="lv-back" href="/research/">← Forsking</Link>
           <h1>Helleristingar som sinn</h1>
-          <p className="lv-lead">Kvar legg ristaren det neste hogget om ei sprekk kjem i vegen for kjølen? Streken kan ta ein omveg og skipet likevel få dei same proporsjonane. Med Michael Levin prøver me skipsforma som agent. Kvar risting er ein kropp forma har fått.</p>
+          <p className="lv-lead">Hos Michael Levin viser den kognitive lyskjegla kor langt måla til ein agent rekk i rom og tid. Me spør om skipsforma sjølv kan styre neste kopi. Vil ein bøygd kjøl finne att krumminga si?</p>
         </div>
-        <ReportFigure number={33}/>
+        <figure className="lv-figure lv-protocol-figure">
+          <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="Fotavtrykket er målt frå midtpunktet til skipsspora. Rekkjevidda til ei retting står open."/>
+          <figcaption>90 % av dei 6 306 skipsspora ligg innanfor 341 km frå midtpunktet. Kor langt ei retting rekk mellom hender, stader eller tider, står ope.</figcaption>
+        </figure>
       </header>
       <section className="lv-method" id="resultat" aria-labelledby="metode">
-        <h2 id="metode">Korleis kan me sjå ei retting?</h2>
-        <p>Først legg me to ark med same skip oppå kvarandre. Merke utanfor båten viser korleis arka skal liggje. Då kan me måle kor mykje kjølen flyttar seg på papiret medan ristinga på berget er den same.</p>
-        <p>Så vil me bøye kjølen i ein kopi og la menneske og KI teikne skipet vidare, éin kopi om gongen. Held knekken seg gjennom kopiane, eller nærmar kjølen seg forma han hadde før? Me gjer det same med ein uendra kjøl for å sjå kor mykje streken driv av seg sjølv.</p>
-        <p>Forma som kopiane eventuelt vender attende til, kallar me eit <strong>setpunkt</strong>. Skal det forklare helleristingane, må det spå forma på nye skip betre enn drift, berg og reiskap eller måten skipa vart teikna av på. Kor langt ei slik retting rekk i rom og tid, er det me meiner med ei <strong>kognitiv lyskjegle</strong>.</p>
-        <p><a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
-        <details className="lv-round-details"><summary>Sjå forma, setpunktet og dei tre rivalane</summary>
+        <h2 id="metode">Kjem kjølen attende?</h2>
+        <div className="lv-protocol">
+          <div>
+            <p>Me bøyer kjølen opp eller ned og lèt éin variant vere uendra. Menneske og KI kopierer i kvar sine kjeder. Kvar kopist ser berre førre kopi.</p>
+            <p><strong>Spådom.</strong> Dersom skipsforma gir kopistane eit setpunkt, bør begge bøyane nærme seg den opphavlege lina meir i eit heilt skip enn når strekane kring kjølen er stokka. Den uendra kjølen bør halde seg stabil.</p>
+            <p><a href="#kopiprove">Prøv bøyen på Engelstrup-kjølen</a> · <a href="/levin/kopiprove.md">Forsøksplan</a></p>
+          </div>
+          <figure className="lv-figure lv-protocol-figure">
+            <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Den avlesne Engelstrup-kjølen, bøygd opp, uendra og bøygd ned. For kvar startform står tredje kopi open."/>
+            <figcaption>Tre startformer med dei same endepunkta. Prøva er planlagd. Ingen kopikjeder er samla inn.</figcaption>
+          </figure>
+        </div>
+        <details className="lv-round-details"><summary>Kva kan elles forklare forma?</summary>
+          <p>Den uendra kjølen viser vanleg kopidrift. Kontrollen med stokka strekar viser kor mykje reiskap og kopist glattar ut. To lesarar måler kjølen kvar for seg. På berget kan både underlaget og registratoren ha forma spora me ser.</p>
+          <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin om lyskjegla, figur 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
           <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Tre lesemåtar av ristinga, ei mogleg løkke for retting og rivalane drift, avgrensing og registrering." loading="lazy"/></a>
             <figcaption>Figur 1 i manuskriptet, figur 22 i prosjektet. Pilene viser korleis ei retting kan gå føre seg dersom forma har eit setpunkt.</figcaption>
           </figure>
+          <ReportFigure number={33}/>
         </details>
       </section>
       <Skipskant/>

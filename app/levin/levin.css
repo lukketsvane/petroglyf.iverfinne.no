@@ -105,3 +105,10 @@ body:has(.lv-page) ::selection { color: #000; background: #fff; }
   .lv-lead, .lv-copy p { max-width: 53ch; }
   .lv-figure { width: 100%; max-width: 560px; margin-inline: auto; }
 }
+
+.lv-protocol { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 6vw, 88px); }
+.lv-protocol p:first-child { margin-top: 0; }
+.lv-protocol-figure img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .lv-protocol { grid-template-columns: 1fr; gap: 16px; }
+}
