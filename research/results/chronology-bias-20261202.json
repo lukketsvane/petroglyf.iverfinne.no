@@ -1,0 +1,1047 @@
+{
+  "scope": "Archived figure records, not independent physical motifs. Retained excludes both exclude and review flags in the SQLite snapshot.",
+  "unit": "Exact figure_audit link to site_uid; a registry unit may be a site or panel, not proof of a unique carving.",
+  "weighting": {
+    "figure": "equal figure records",
+    "source": "equal source-hash/registry-unit combinations",
+    "site": "equal linked registry units",
+    "site_source": "equal registry units and equal source hashes within each unit"
+  },
+  "window": [
+    -1300,
+    -1100
+  ],
+  "window_note": "Conditional interval bounds only, not estimated event frequencies: forced = date interval entirely within window; possible = interval intersects window. Denominator is dated linked records under each weighting.",
+  "reference_template": [
+    -1300,
+    -1100,
+    "shoreline_displacement",
+    "Ling 2008; Ling 2014; Kaul 1998"
+  ],
+  "archived": {
+    "figures": 26260,
+    "dated_figures": 26137,
+    "linked_figures": 20496,
+    "linked_registry_units": 2080,
+    "source_hashes": 3937,
+    "date_templates": 28,
+    "date_intervals": 21,
+    "citation_strings": 22,
+    "top_date_templates": [
+      {
+        "interval": [
+          -1300,
+          -1100
+        ],
+        "method": "shoreline_displacement",
+        "citation": "Ling 2008; Ling 2014; Kaul 1998",
+        "figures": 14920
+      },
+      {
+        "interval": [
+          -5000,
+          -4000
+        ],
+        "method": "radiocarbon_14c",
+        "citation": "Lødøen 2010; Lødøen 2015; Lødøen & Mandt 2012",
+        "figures": 1938
+      },
+      {
+        "interval": [
+          -1700,
+          -500
+        ],
+        "method": "typological_stylistic",
+        "citation": "Malmer 1981; Kaul 1998; Ling 2014",
+        "figures": 1863
+      },
+      {
+        "interval": [
+          -1800,
+          -500
+        ],
+        "method": "typological_stylistic",
+        "citation": "Malmer 1981; Kaul 1998; Ling 2008",
+        "figures": 1325
+      },
+      {
+        "interval": [
+          -5200,
+          -200
+        ],
+        "method": "shoreline_displacement",
+        "citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+        "figures": 1188
+      }
+    ],
+    "coordinate_levels": {
+      "site_centroid": 25077,
+      "unverified": 1182,
+      "panel_exact": 1
+    },
+    "motif_classes": {
+      "unclassified_motif": 14057,
+      "anthropomorph": 2067,
+      "bronze_age_ship": 6791,
+      "quadruped_other": 1961,
+      "elk_moose": 265,
+      "reindeer": 7,
+      "fish": 29,
+      "sun_wheel": 123,
+      "footprint": 272,
+      "stone_age_boat": 135,
+      "lur_blower": 73,
+      "chariot_plough": 37,
+      "hunter_warrior": 37,
+      "geometric_spiral": 137,
+      "acrobat_dancer": 30,
+      "horse": 91,
+      "axe_weapon": 80,
+      "handprint": 5,
+      "tree": 49,
+      "whale_cetacean": 7,
+      "rider": 3,
+      "bird": 4
+    }
+  },
+  "retained": {
+    "figures": 22235,
+    "dated_figures": 22127,
+    "linked_figures": 16733,
+    "linked_registry_units": 1824,
+    "source_hashes": 3622,
+    "date_templates": 28,
+    "date_intervals": 21,
+    "citation_strings": 22,
+    "top_date_templates": [
+      {
+        "interval": [
+          -1300,
+          -1100
+        ],
+        "method": "shoreline_displacement",
+        "citation": "Ling 2008; Ling 2014; Kaul 1998",
+        "figures": 11627
+      },
+      {
+        "interval": [
+          -1700,
+          -500
+        ],
+        "method": "typological_stylistic",
+        "citation": "Malmer 1981; Kaul 1998; Ling 2014",
+        "figures": 1798
+      },
+      {
+        "interval": [
+          -5000,
+          -4000
+        ],
+        "method": "radiocarbon_14c",
+        "citation": "Lødøen 2010; Lødøen 2015; Lødøen & Mandt 2012",
+        "figures": 1633
+      },
+      {
+        "interval": [
+          -1800,
+          -500
+        ],
+        "method": "typological_stylistic",
+        "citation": "Malmer 1981; Kaul 1998; Ling 2008",
+        "figures": 1237
+      },
+      {
+        "interval": [
+          -1700,
+          -500
+        ],
+        "method": "shoreline_displacement",
+        "citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+        "figures": 1128
+      }
+    ],
+    "coordinate_levels": {
+      "site_centroid": 21053,
+      "unverified": 1182
+    },
+    "motif_classes": {
+      "unclassified_motif": 12082,
+      "anthropomorph": 1909,
+      "bronze_age_ship": 5424,
+      "quadruped_other": 1619,
+      "elk_moose": 264,
+      "reindeer": 6,
+      "fish": 27,
+      "sun_wheel": 89,
+      "footprint": 239,
+      "stone_age_boat": 132,
+      "lur_blower": 9,
+      "chariot_plough": 32,
+      "hunter_warrior": 37,
+      "geometric_spiral": 115,
+      "acrobat_dancer": 25,
+      "horse": 85,
+      "axe_weapon": 80,
+      "handprint": 2,
+      "tree": 49,
+      "whale_cetacean": 6,
+      "rider": 2,
+      "bird": 2
+    }
+  },
+  "archived_linked_sensitivity": {
+    "linked_figures": 20496,
+    "dated_linked_figures": 20420,
+    "registry_units": 2080,
+    "source_site_units": 3117,
+    "units_with_multiple_source_hashes": 406,
+    "largest_unit_figures": 644,
+    "weighting": {
+      "figure": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.1171,
+          "anthropomorph": 9.2555,
+          "axe_weapon": 0.3903,
+          "bird": 0.0195,
+          "bronze_age_ship": 30.2742,
+          "chariot_plough": 0.1805,
+          "elk_moose": 1.1417,
+          "fish": 0.0878,
+          "footprint": 1.2002,
+          "geometric_spiral": 0.6684,
+          "handprint": 0.0244,
+          "horse": 0.444,
+          "hunter_warrior": 0.1805,
+          "lur_blower": 0.3562,
+          "quadruped_other": 5.5718,
+          "reindeer": 0.0098,
+          "stone_age_boat": 0.5952,
+          "sun_wheel": 0.5952,
+          "tree": 0.2342,
+          "unclassified_motif": 48.6534
+        },
+        "top_date_template_pct_of_dated": 72.7963,
+        "window_forced_pct_of_dated": 72.7963,
+        "window_possible_pct_of_dated": 89.3928
+      },
+      "source": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.1464,
+          "anthropomorph": 7.2723,
+          "axe_weapon": 0.1925,
+          "bird": 0.0321,
+          "bronze_age_ship": 29.8187,
+          "chariot_plough": 0.2246,
+          "elk_moose": 1.2512,
+          "fish": 0.0642,
+          "footprint": 1.051,
+          "geometric_spiral": 0.5454,
+          "handprint": 0.0642,
+          "horse": 0.6096,
+          "hunter_warrior": 0.1575,
+          "lur_blower": 0.6155,
+          "quadruped_other": 6.6731,
+          "reindeer": 0.0642,
+          "stone_age_boat": 0.5364,
+          "sun_wheel": 0.5247,
+          "tree": 0.0642,
+          "unclassified_motif": 50.0923
+        },
+        "top_date_template_pct_of_dated": 75.6592,
+        "window_forced_pct_of_dated": 75.6592,
+        "window_possible_pct_of_dated": 89.4212
+      },
+      "site": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.043,
+          "anthropomorph": 6.1297,
+          "axe_weapon": 0.0733,
+          "bird": 0.0214,
+          "bronze_age_ship": 30.1248,
+          "chariot_plough": 0.1288,
+          "elk_moose": 0.3029,
+          "fish": 0.0013,
+          "footprint": 1.0284,
+          "geometric_spiral": 0.4932,
+          "handprint": 0.0501,
+          "horse": 0.0237,
+          "hunter_warrior": 0.0664,
+          "lur_blower": 0.884,
+          "quadruped_other": 6.0997,
+          "reindeer": 0.0491,
+          "stone_age_boat": 0.0954,
+          "sun_wheel": 0.4002,
+          "tree": 0.021,
+          "unclassified_motif": 53.9638
+        },
+        "top_date_template_pct_of_dated": 83.8554,
+        "window_forced_pct_of_dated": 83.8554,
+        "window_possible_pct_of_dated": 93.0915
+      },
+      "site_source": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.0746,
+          "anthropomorph": 6.0711,
+          "axe_weapon": 0.0786,
+          "bird": 0.024,
+          "bronze_age_ship": 30.1757,
+          "chariot_plough": 0.1498,
+          "elk_moose": 0.36,
+          "fish": 0.001,
+          "footprint": 1.0159,
+          "geometric_spiral": 0.5197,
+          "handprint": 0.0721,
+          "horse": 0.0445,
+          "hunter_warrior": 0.0834,
+          "lur_blower": 0.8909,
+          "quadruped_other": 6.1368,
+          "reindeer": 0.0601,
+          "stone_age_boat": 0.0956,
+          "sun_wheel": 0.4083,
+          "tree": 0.0096,
+          "unclassified_motif": 53.7282
+        },
+        "top_date_template_pct_of_dated": 83.8554,
+        "window_forced_pct_of_dated": 83.8554,
+        "window_possible_pct_of_dated": 93.0749
+      }
+    }
+  },
+  "retained_linked_sensitivity": {
+    "linked_figures": 16733,
+    "dated_linked_figures": 16668,
+    "registry_units": 1824,
+    "source_site_units": 2806,
+    "units_with_multiple_source_hashes": 386,
+    "largest_unit_figures": 642,
+    "weighting": {
+      "figure": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.1135,
+          "anthropomorph": 10.4106,
+          "axe_weapon": 0.4781,
+          "bird": 0.012,
+          "bronze_age_ship": 28.9129,
+          "chariot_plough": 0.1912,
+          "elk_moose": 1.3925,
+          "fish": 0.1076,
+          "footprint": 1.2729,
+          "geometric_spiral": 0.6873,
+          "handprint": 0.012,
+          "horse": 0.508,
+          "hunter_warrior": 0.2211,
+          "lur_blower": 0.0538,
+          "quadruped_other": 5.0499,
+          "reindeer": 0.012,
+          "stone_age_boat": 0.7171,
+          "sun_wheel": 0.5259,
+          "tree": 0.2869,
+          "unclassified_motif": 49.0348
+        },
+        "top_date_template_pct_of_dated": 69.4264,
+        "window_forced_pct_of_dated": 69.4264,
+        "window_possible_pct_of_dated": 88.5589
+      },
+      "source": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.1574,
+          "anthropomorph": 8.18,
+          "axe_weapon": 0.2138,
+          "bird": 0.0356,
+          "bronze_age_ship": 30.9011,
+          "chariot_plough": 0.2138,
+          "elk_moose": 1.3899,
+          "fish": 0.0713,
+          "footprint": 1.1298,
+          "geometric_spiral": 0.6058,
+          "handprint": 0.0713,
+          "horse": 0.6415,
+          "hunter_warrior": 0.1763,
+          "lur_blower": 0.1228,
+          "quadruped_other": 6.9494,
+          "reindeer": 0.0713,
+          "stone_age_boat": 0.5908,
+          "sun_wheel": 0.583,
+          "tree": 0.0713,
+          "unclassified_motif": 47.8239
+        },
+        "top_date_template_pct_of_dated": 73.6692,
+        "window_forced_pct_of_dated": 73.6692,
+        "window_possible_pct_of_dated": 88.5673
+      },
+      "site": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.0359,
+          "anthropomorph": 7.1099,
+          "axe_weapon": 0.0836,
+          "bird": 0.0219,
+          "bronze_age_ship": 32.3441,
+          "chariot_plough": 0.1468,
+          "elk_moose": 0.346,
+          "fish": 0.0015,
+          "footprint": 1.1236,
+          "geometric_spiral": 0.5392,
+          "handprint": 0.0571,
+          "horse": 0.0263,
+          "hunter_warrior": 0.0773,
+          "lur_blower": 0.1392,
+          "quadruped_other": 6.5759,
+          "reindeer": 0.0559,
+          "stone_age_boat": 0.1066,
+          "sun_wheel": 0.4592,
+          "tree": 0.0253,
+          "unclassified_motif": 50.7244
+        },
+        "top_date_template_pct_of_dated": 82.188,
+        "window_forced_pct_of_dated": 82.188,
+        "window_possible_pct_of_dated": 92.3812
+      },
+      "site_source": {
+        "motif_class_pct": {
+          "acrobat_dancer": 0.0817,
+          "anthropomorph": 7.0821,
+          "axe_weapon": 0.0896,
+          "bird": 0.0274,
+          "bronze_age_ship": 32.4771,
+          "chariot_plough": 0.166,
+          "elk_moose": 0.4106,
+          "fish": 0.0011,
+          "footprint": 1.1052,
+          "geometric_spiral": 0.5926,
+          "handprint": 0.0822,
+          "horse": 0.0498,
+          "hunter_warrior": 0.0952,
+          "lur_blower": 0.1492,
+          "quadruped_other": 6.6107,
+          "reindeer": 0.0685,
+          "stone_age_boat": 0.1064,
+          "sun_wheel": 0.4658,
+          "tree": 0.011,
+          "unclassified_motif": 50.3277
+        },
+        "top_date_template_pct_of_dated": 82.188,
+        "window_forced_pct_of_dated": 82.188,
+        "window_possible_pct_of_dated": 92.3847
+      }
+    }
+  },
+  "retained_by_country": {
+    "DK": {
+      "figures": 172,
+      "dated_figures": 172,
+      "linked_figures": 0,
+      "linked_registry_units": 0,
+      "source_hashes": 22,
+      "date_templates": 3,
+      "date_intervals": 2,
+      "citation_strings": 3,
+      "top_date_templates": [
+        {
+          "interval": [
+            -1500,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Malmer 1981; Kaul 1998",
+          "figures": 119
+        },
+        {
+          "interval": [
+            -1500,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Kaul 1998; Malmer 1981",
+          "figures": 45
+        },
+        {
+          "interval": [
+            -1800,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Malmer 1981; Kaul 1998; Ling 2008",
+          "figures": 8
+        }
+      ],
+      "coordinate_levels": {
+        "unverified": 159,
+        "site_centroid": 13
+      },
+      "motif_classes": {
+        "unclassified_motif": 30,
+        "bronze_age_ship": 136,
+        "tree": 1,
+        "anthropomorph": 4,
+        "sun_wheel": 1
+      }
+    },
+    "FI": {
+      "figures": 15,
+      "dated_figures": 15,
+      "linked_figures": 0,
+      "linked_registry_units": 0,
+      "source_hashes": 4,
+      "date_templates": 1,
+      "date_intervals": 1,
+      "citation_strings": 1,
+      "top_date_templates": [
+        {
+          "interval": [
+            -7000,
+            -1800
+          ],
+          "method": "typological_stylistic",
+          "citation": "Gjessing 1932; Hallström 1960; Gjerde 2010",
+          "figures": 15
+        }
+      ],
+      "coordinate_levels": {
+        "site_centroid": 2,
+        "unverified": 13
+      },
+      "motif_classes": {
+        "unclassified_motif": 15
+      }
+    },
+    "NO": {
+      "figures": 6339,
+      "dated_figures": 6231,
+      "linked_figures": 1552,
+      "linked_registry_units": 157,
+      "source_hashes": 912,
+      "date_templates": 20,
+      "date_intervals": 17,
+      "citation_strings": 15,
+      "top_date_templates": [
+        {
+          "interval": [
+            -5000,
+            -4000
+          ],
+          "method": "radiocarbon_14c",
+          "citation": "Lødøen 2010; Lødøen 2015; Lødøen & Mandt 2012",
+          "figures": 1633
+        },
+        {
+          "interval": [
+            -1700,
+            -500
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Vogt 2012; Marstrander 1963; Gjessing 1939",
+          "figures": 1128
+        },
+        {
+          "interval": [
+            -5200,
+            -200
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Helskog 1988; Helskog 2014; Gjerde 2010",
+          "figures": 1071
+        },
+        {
+          "interval": [
+            -3000,
+            -2000
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Helskog 1988; Helskog 2014",
+          "figures": 432
+        },
+        {
+          "interval": [
+            -5200,
+            -4200
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Helskog 1988; Helskog 2014",
+          "figures": 418
+        }
+      ],
+      "coordinate_levels": {
+        "site_centroid": 5855,
+        "unverified": 484
+      },
+      "motif_classes": {
+        "unclassified_motif": 4180,
+        "anthropomorph": 278,
+        "quadruped_other": 1481,
+        "reindeer": 6,
+        "fish": 9,
+        "stone_age_boat": 62,
+        "bronze_age_ship": 123,
+        "geometric_spiral": 54,
+        "footprint": 21,
+        "whale_cetacean": 6,
+        "elk_moose": 111,
+        "rider": 2,
+        "acrobat_dancer": 6
+      }
+    },
+    "NORDIC": {
+      "figures": 5,
+      "dated_figures": 5,
+      "linked_figures": 0,
+      "linked_registry_units": 0,
+      "source_hashes": 1,
+      "date_templates": 1,
+      "date_intervals": 1,
+      "citation_strings": 1,
+      "top_date_templates": [
+        {
+          "interval": [
+            -7000,
+            -1800
+          ],
+          "method": "typological_stylistic",
+          "citation": "Gjessing 1932; Hallström 1960; Gjerde 2010",
+          "figures": 5
+        }
+      ],
+      "coordinate_levels": {
+        "unverified": 5
+      },
+      "motif_classes": {
+        "unclassified_motif": 5
+      }
+    },
+    "SE": {
+      "figures": 15704,
+      "dated_figures": 15704,
+      "linked_figures": 15181,
+      "linked_registry_units": 1667,
+      "source_hashes": 2683,
+      "date_templates": 7,
+      "date_intervals": 6,
+      "citation_strings": 7,
+      "top_date_templates": [
+        {
+          "interval": [
+            -1300,
+            -1100
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Ling 2008; Ling 2014; Kaul 1998",
+          "figures": 11627
+        },
+        {
+          "interval": [
+            -1700,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Malmer 1981; Kaul 1998; Ling 2014",
+          "figures": 1798
+        },
+        {
+          "interval": [
+            -1800,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Malmer 1981; Kaul 1998; Ling 2008",
+          "figures": 1123
+        },
+        {
+          "interval": [
+            -4200,
+            -2000
+          ],
+          "method": "shoreline_displacement",
+          "citation": "Hallström 1960; Forsberg 1993; Gjerde 2010",
+          "figures": 642
+        },
+        {
+          "interval": [
+            -1700,
+            -500
+          ],
+          "method": "typological_stylistic",
+          "citation": "Malmer 1981; Kaul 1998",
+          "figures": 314
+        }
+      ],
+      "coordinate_levels": {
+        "site_centroid": 15183,
+        "unverified": 521
+      },
+      "motif_classes": {
+        "bronze_age_ship": 5165,
+        "unclassified_motif": 7852,
+        "anthropomorph": 1627,
+        "elk_moose": 153,
+        "sun_wheel": 88,
+        "footprint": 218,
+        "stone_age_boat": 70,
+        "lur_blower": 9,
+        "chariot_plough": 32,
+        "quadruped_other": 138,
+        "hunter_warrior": 37,
+        "geometric_spiral": 61,
+        "acrobat_dancer": 19,
+        "horse": 85,
+        "fish": 18,
+        "axe_weapon": 80,
+        "handprint": 2,
+        "tree": 48,
+        "bird": 2
+      }
+    }
+  },
+  "retained_linked_sensitivity_by_country": {
+    "DK": {
+      "linked_figures": 0,
+      "dated_linked_figures": 0,
+      "registry_units": 0,
+      "source_site_units": 0,
+      "units_with_multiple_source_hashes": 0,
+      "largest_unit_figures": 0,
+      "weighting": {}
+    },
+    "FI": {
+      "linked_figures": 0,
+      "dated_linked_figures": 0,
+      "registry_units": 0,
+      "source_site_units": 0,
+      "units_with_multiple_source_hashes": 0,
+      "largest_unit_figures": 0,
+      "weighting": {}
+    },
+    "NO": {
+      "linked_figures": 1552,
+      "dated_linked_figures": 1487,
+      "registry_units": 157,
+      "source_site_units": 260,
+      "units_with_multiple_source_hashes": 46,
+      "largest_unit_figures": 73,
+      "weighting": {
+        "figure": {
+          "motif_class_pct": {
+            "anthropomorph": 9.1495,
+            "bronze_age_ship": 3.5438,
+            "elk_moose": 5.3479,
+            "footprint": 0.0644,
+            "geometric_spiral": 3.4794,
+            "quadruped_other": 45.5541,
+            "reindeer": 0.1289,
+            "stone_age_boat": 3.2216,
+            "unclassified_motif": 29.5103
+          },
+          "top_date_template_pct_of_dated": 0.0,
+          "window_forced_pct_of_dated": 0.0,
+          "window_possible_pct_of_dated": 24.2098
+        },
+        "source": {
+          "motif_class_pct": {
+            "anthropomorph": 6.3772,
+            "bronze_age_ship": 2.1518,
+            "elk_moose": 1.5385,
+            "footprint": 0.0385,
+            "geometric_spiral": 1.9231,
+            "quadruped_other": 63.4615,
+            "reindeer": 0.7692,
+            "stone_age_boat": 1.7651,
+            "unclassified_motif": 21.9752
+          },
+          "top_date_template_pct_of_dated": 0.0,
+          "window_forced_pct_of_dated": 0.0,
+          "window_possible_pct_of_dated": 18.5771
+        },
+        "site": {
+          "motif_class_pct": {
+            "anthropomorph": 5.6316,
+            "bronze_age_ship": 1.0006,
+            "elk_moose": 1.8123,
+            "footprint": 0.0375,
+            "geometric_spiral": 1.5325,
+            "quadruped_other": 64.6466,
+            "reindeer": 0.6499,
+            "stone_age_boat": 1.1694,
+            "unclassified_motif": 23.5197
+          },
+          "top_date_template_pct_of_dated": 0.0,
+          "window_forced_pct_of_dated": 0.0,
+          "window_possible_pct_of_dated": 12.7719
+        },
+        "site_source": {
+          "motif_class_pct": {
+            "anthropomorph": 5.6526,
+            "bronze_age_ship": 0.9096,
+            "elk_moose": 1.8047,
+            "footprint": 0.0318,
+            "geometric_spiral": 1.7895,
+            "quadruped_other": 65.0657,
+            "reindeer": 0.7962,
+            "stone_age_boat": 1.1581,
+            "unclassified_motif": 22.7918
+          },
+          "top_date_template_pct_of_dated": 0.0,
+          "window_forced_pct_of_dated": 0.0,
+          "window_possible_pct_of_dated": 12.8143
+        }
+      }
+    },
+    "NORDIC": {
+      "linked_figures": 0,
+      "dated_linked_figures": 0,
+      "registry_units": 0,
+      "source_site_units": 0,
+      "units_with_multiple_source_hashes": 0,
+      "largest_unit_figures": 0,
+      "weighting": {}
+    },
+    "SE": {
+      "linked_figures": 15181,
+      "dated_linked_figures": 15181,
+      "registry_units": 1667,
+      "source_site_units": 2546,
+      "units_with_multiple_source_hashes": 340,
+      "largest_unit_figures": 642,
+      "weighting": {
+        "figure": {
+          "motif_class_pct": {
+            "acrobat_dancer": 0.1252,
+            "anthropomorph": 10.5395,
+            "axe_weapon": 0.527,
+            "bird": 0.0132,
+            "bronze_age_ship": 31.5065,
+            "chariot_plough": 0.2108,
+            "elk_moose": 0.9881,
+            "fish": 0.1186,
+            "footprint": 1.3965,
+            "geometric_spiral": 0.4018,
+            "handprint": 0.0132,
+            "horse": 0.5599,
+            "hunter_warrior": 0.2437,
+            "lur_blower": 0.0593,
+            "quadruped_other": 0.909,
+            "stone_age_boat": 0.4611,
+            "sun_wheel": 0.5797,
+            "tree": 0.3162,
+            "unclassified_motif": 51.0309
+          },
+          "top_date_template_pct_of_dated": 76.2269,
+          "window_forced_pct_of_dated": 76.2269,
+          "window_possible_pct_of_dated": 94.862
+        },
+        "source": {
+          "motif_class_pct": {
+            "acrobat_dancer": 0.1735,
+            "anthropomorph": 8.3642,
+            "axe_weapon": 0.2357,
+            "bird": 0.0393,
+            "bronze_age_ship": 33.837,
+            "chariot_plough": 0.2357,
+            "elk_moose": 1.3747,
+            "fish": 0.0786,
+            "footprint": 1.2412,
+            "geometric_spiral": 0.4713,
+            "handprint": 0.0786,
+            "horse": 0.707,
+            "hunter_warrior": 0.1943,
+            "lur_blower": 0.1353,
+            "quadruped_other": 1.1783,
+            "stone_age_boat": 0.4709,
+            "sun_wheel": 0.6425,
+            "tree": 0.0786,
+            "unclassified_motif": 50.4636
+          },
+          "top_date_template_pct_of_dated": 80.9898,
+          "window_forced_pct_of_dated": 80.9898,
+          "window_possible_pct_of_dated": 95.5224
+        },
+        "site": {
+          "motif_class_pct": {
+            "acrobat_dancer": 0.0393,
+            "anthropomorph": 7.2492,
+            "axe_weapon": 0.0914,
+            "bird": 0.024,
+            "bronze_age_ship": 35.2961,
+            "chariot_plough": 0.1606,
+            "elk_moose": 0.2079,
+            "fish": 0.0017,
+            "footprint": 1.2259,
+            "geometric_spiral": 0.4457,
+            "handprint": 0.0625,
+            "horse": 0.0288,
+            "hunter_warrior": 0.0846,
+            "lur_blower": 0.1524,
+            "quadruped_other": 1.1067,
+            "stone_age_boat": 0.0065,
+            "sun_wheel": 0.5025,
+            "tree": 0.0277,
+            "unclassified_motif": 53.2866
+          },
+          "top_date_template_pct_of_dated": 89.6821,
+          "window_forced_pct_of_dated": 89.6821,
+          "window_possible_pct_of_dated": 99.6401
+        },
+        "site_source": {
+          "motif_class_pct": {
+            "acrobat_dancer": 0.0894,
+            "anthropomorph": 7.2167,
+            "axe_weapon": 0.098,
+            "bird": 0.03,
+            "bronze_age_ship": 35.4502,
+            "chariot_plough": 0.1816,
+            "elk_moose": 0.2793,
+            "fish": 0.0012,
+            "footprint": 1.2063,
+            "geometric_spiral": 0.4799,
+            "handprint": 0.09,
+            "horse": 0.0545,
+            "hunter_warrior": 0.1042,
+            "lur_blower": 0.1633,
+            "quadruped_other": 1.1053,
+            "stone_age_boat": 0.0073,
+            "sun_wheel": 0.5097,
+            "tree": 0.012,
+            "unclassified_motif": 52.9211
+          },
+          "top_date_template_pct_of_dated": 89.6821,
+          "window_forced_pct_of_dated": 89.6821,
+          "window_possible_pct_of_dated": 99.6401
+        }
+      }
+    }
+  },
+  "archived_site_date_agreement": {
+    "comparable_figures": 20420,
+    "counts": {
+      "overlapping_different": 16142,
+      "identical": 4229,
+      "disjoint": 49
+    },
+    "disjoint_registry_units": 1,
+    "disjoint_source_hashes": 4,
+    "disjoint_by_country": {
+      "NO": 49
+    },
+    "disjoint_figure_ids": [
+      "hr_1186ddddf3fc_000",
+      "hr_1186ddddf3fc_001",
+      "hr_1186ddddf3fc_002",
+      "hr_1186ddddf3fc_003",
+      "hr_1186ddddf3fc_004",
+      "hr_1186ddddf3fc_005",
+      "hr_1186ddddf3fc_006",
+      "hr_1186ddddf3fc_007",
+      "hr_1186ddddf3fc_008",
+      "hr_1186ddddf3fc_009",
+      "hr_1186ddddf3fc_010",
+      "hr_1186ddddf3fc_011",
+      "hr_1186ddddf3fc_012",
+      "hr_1186ddddf3fc_013",
+      "hr_1186ddddf3fc_014",
+      "hr_1186ddddf3fc_015",
+      "hr_1186ddddf3fc_016",
+      "hr_1186ddddf3fc_017",
+      "hr_1186ddddf3fc_018",
+      "hr_1186ddddf3fc_019",
+      "hr_550552525f08_000",
+      "hr_550552525f08_001",
+      "hr_550552525f08_002",
+      "hr_550552525f08_003",
+      "hr_550552525f08_004",
+      "hr_550552525f08_005",
+      "hr_550552525f08_006",
+      "hr_550552525f08_007",
+      "hr_8817f31c08c9_000",
+      "hr_da192409c1ee_000",
+      "hr_da192409c1ee_001",
+      "hr_da192409c1ee_002",
+      "hr_da192409c1ee_003",
+      "hr_da192409c1ee_004",
+      "hr_da192409c1ee_005",
+      "hr_da192409c1ee_006",
+      "hr_da192409c1ee_007",
+      "hr_da192409c1ee_008",
+      "hr_da192409c1ee_009",
+      "hr_da192409c1ee_010",
+      "hr_da192409c1ee_011",
+      "hr_da192409c1ee_012",
+      "hr_da192409c1ee_013",
+      "hr_da192409c1ee_014",
+      "hr_da192409c1ee_015",
+      "hr_da192409c1ee_016",
+      "hr_da192409c1ee_017",
+      "hr_da192409c1ee_018",
+      "hr_da192409c1ee_019"
+    ]
+  },
+  "retained_site_date_agreement": {
+    "comparable_figures": 16668,
+    "counts": {
+      "identical": 3881,
+      "overlapping_different": 12738,
+      "disjoint": 49
+    },
+    "disjoint_registry_units": 1,
+    "disjoint_source_hashes": 4,
+    "disjoint_by_country": {
+      "NO": 49
+    },
+    "disjoint_figure_ids": [
+      "hr_1186ddddf3fc_000",
+      "hr_1186ddddf3fc_001",
+      "hr_1186ddddf3fc_002",
+      "hr_1186ddddf3fc_003",
+      "hr_1186ddddf3fc_004",
+      "hr_1186ddddf3fc_005",
+      "hr_1186ddddf3fc_006",
+      "hr_1186ddddf3fc_007",
+      "hr_1186ddddf3fc_008",
+      "hr_1186ddddf3fc_009",
+      "hr_1186ddddf3fc_010",
+      "hr_1186ddddf3fc_011",
+      "hr_1186ddddf3fc_012",
+      "hr_1186ddddf3fc_013",
+      "hr_1186ddddf3fc_014",
+      "hr_1186ddddf3fc_015",
+      "hr_1186ddddf3fc_016",
+      "hr_1186ddddf3fc_017",
+      "hr_1186ddddf3fc_018",
+      "hr_1186ddddf3fc_019",
+      "hr_550552525f08_000",
+      "hr_550552525f08_001",
+      "hr_550552525f08_002",
+      "hr_550552525f08_003",
+      "hr_550552525f08_004",
+      "hr_550552525f08_005",
+      "hr_550552525f08_006",
+      "hr_550552525f08_007",
+      "hr_8817f31c08c9_000",
+      "hr_da192409c1ee_000",
+      "hr_da192409c1ee_001",
+      "hr_da192409c1ee_002",
+      "hr_da192409c1ee_003",
+      "hr_da192409c1ee_004",
+      "hr_da192409c1ee_005",
+      "hr_da192409c1ee_006",
+      "hr_da192409c1ee_007",
+      "hr_da192409c1ee_008",
+      "hr_da192409c1ee_009",
+      "hr_da192409c1ee_010",
+      "hr_da192409c1ee_011",
+      "hr_da192409c1ee_012",
+      "hr_da192409c1ee_013",
+      "hr_da192409c1ee_014",
+      "hr_da192409c1ee_015",
+      "hr_da192409c1ee_016",
+      "hr_da192409c1ee_017",
+      "hr_da192409c1ee_018",
+      "hr_da192409c1ee_019"
+    ]
+  },
+  "limitations": [
+    "No claim of archaeological authentication, independent dating, physical motif uniqueness or random sampling.",
+    "The exact-link subset is not representative of every Nordic country; compare coverage before interpretation.",
+    "Equal-site and equal-source weighting are sensitivity analyses, not a correction for unknown sampling probabilities.",
+    "Disjoint date intervals indicate catalogue discrepancies to investigate, not proof of erroneous site or figure dating.",
+    "The snapshot may differ from current atlas or source manifests. Input-row hash identifies the data analyzed."
+  ],
+  "input_rows_sha256": "f38c84c1a1c15e157c4f9ccebca8c37b29ca8edd605824d7db8b836bf3a55d55",
+  "catalogue_provenance_sha256": "8f073e3de443f2fdbac99582d6b72e967464d337a85d254a8ac15ac5e677e91a"
+}
