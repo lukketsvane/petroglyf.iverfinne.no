@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import kalnes from '../../public/reconstruction-data/6-19.json';
 import Findings from './findings';
-import { Engelstrup, ReportFigure, RoundTwo } from './runde-to';
+import { Engelstrup, ReportFigure, ReportNotes } from './runde-to';
 import './levin.css';
 
 export const metadata = {
   title: 'Helleristingar som sinn | Petroglyf',
-  description: 'Kor langt held ei skipsform på særdraga sine? Sju prøver av forma som agent og to avlesingar av same skrog på Engelstrup.',
+  description: 'Kan ei skipsform styre det neste hogget? Me samanliknar to avteikningar av same skip og spør kva som skjer når ein bøygd kjøl vert kopiert.',
 };
+export const viewport = { themeColor: '#000000' };
 
 const hull = 'new-boat-hull';
 const crew = kalnes.elements.filter(e => /^new-occupant-\d+$/.test(e.id));
@@ -22,22 +23,19 @@ export default function Page() {
         <div>
           <Link className="lv-back" href="/research/">← Forsking</Link>
           <h1>Helleristingar som sinn</h1>
-          <p className="lv-lead">Kor mykje kan eit skip endre seg og likevel finne att forma si? Me prøver forma som agent. Ristinga er kroppen hennar. Ristaren, reiskapen og berget gjev henne materiale. Arkivet viser oss spora.</p>
-          <nav className="lv-local" aria-label="På denne sida">
-            <a className="lv-results-link" href="#resultat">Sju prøver</a>
-            <a href="#engelstrup">Same båt i to medium</a>
-          </nav>
+          <p className="lv-lead">Kvar legg ristaren det neste hogget om ei sprekk kjem i vegen for kjølen? Streken kan ta ein omveg og skipet likevel få dei same proporsjonane. Med Michael Levin prøver me skipsforma som agent. Kvar risting er ein kropp forma har fått.</p>
         </div>
         <ReportFigure number={33}/>
       </header>
-      <section className="lv-method" aria-labelledby="veddemal">
-        <h2 id="veddemal">Kva ville telje som eit sinn?</h2>
-        <p>Eit <strong>setpunkt</strong> er forma eit spor vender attende til. Avstanden frå denne forma kallar me stress. Med Michael Levin spør me om ei forstyrra form kan bli retta, slik ein termostat rettar eit temperaturavvik.</p>
-        <p>Me prøver setpunktet på ristingar som er haldne utanfor modellen. Om drift (R1), avgrensingar i berg og reiskap (R2) eller måten figuren vart registrert på (R3) spår like godt, fell grunnlaget for å kalle forma eit sinn.</p>
+      <section className="lv-method" id="resultat" aria-labelledby="metode">
+        <h2 id="metode">Korleis kan me sjå ei retting?</h2>
+        <p>Først legg me to ark med same skip oppå kvarandre. Merke utanfor båten viser korleis arka skal liggje. Då kan me måle kor mykje kjølen flyttar seg på papiret medan ristinga på berget er den same.</p>
+        <p>Så vil me bøye kjølen i ein kopi og la menneske og KI teikne skipet vidare, éin kopi om gongen. Held knekken seg gjennom kopiane, eller nærmar kjølen seg forma han hadde før? Me gjer det same med ein uendra kjøl for å sjå kor mykje streken driv av seg sjølv.</p>
+        <p>Forma som kopiane eventuelt vender attende til, kallar me eit <strong>setpunkt</strong>. Skal det forklare helleristingane, må det spå forma på nye skip betre enn drift, berg og reiskap eller måten skipa vart teikna av på. Kor langt ei slik retting rekk i rom og tid, er det me meiner med ei <strong>kognitiv lyskjegle</strong>.</p>
         <p><a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
       </section>
-      <RoundTwo/>
       <Engelstrup/>
+      <ReportNotes/>
       <header className="lv-supplement"><h2>Andre undersøkingar</h2>
         <p>På Kalnes og i Bohuslän undersøkte me hoggfølgje, overhogging og plassering av mannskap. Desse målingane høyrer til eigne studiar.</p>
       </header>

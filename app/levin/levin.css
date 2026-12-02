@@ -1,9 +1,16 @@
+body:has(.lv-page) {
+  color-scheme: dark;
+  background: #000;
+  --pg-glass: #000;
+  --pg-muted: #b1c2ba;
+  --pg-ink: #e8eee5;
+}
 .lv-page {
-  --paper: light-dark(#faf9f3, #18201f);
-  --ink: light-dark(#1f2c28, #e8eee5);
-  --secondary: light-dark(#495b54, #b1c2ba);
-  --rule: light-dark(#cdd4ca, #404f48);
-  --green: light-dark(#216957, #90d2bb);
+  --paper: #000;
+  --ink: #e8eee5;
+  --secondary: #b1c2ba;
+  --rule: #404f48;
+  --green: #90d2bb;
   height: 100%;
   overflow: auto;
   color: var(--ink);
@@ -50,7 +57,6 @@
 .lv-toggle:focus-visible + label { outline: 2px solid var(--green); outline-offset: 3px; }
 .lv-hull { fill: var(--ink); }
 .lv-toggle:not(:checked) ~ svg .lv-crew { display: none; }
-.lv-page .lv-results-link { display: inline-block; margin-top: 18px; font-size: 15px; }
 .lv-page a:not(.lv-back) { color: var(--green); text-underline-offset: 3px; }
 .lv-findings { margin-top: clamp(40px, 7vw, 92px); }
 .lv-findings header { padding-top: 22px; border-top: 2px solid var(--ink); }
@@ -77,14 +83,9 @@
 .lv-followup p { max-width: 68ch; line-height: 1.55; }
 .lv-original img { display: block; width: 100%; height: auto; background: #000; }
 .lv-original figcaption, .lv-overlay figcaption { margin-top: 7px; border: 0; }
-.lv-local { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 20px; font-size: 15px; }
-.lv-local .lv-results-link { margin: 0; }
 .lv-method, .lv-round, .lv-supplement { border-top: 1px solid var(--rule); padding-block: clamp(28px, 4vw, 56px); }
 .lv-method h2, .lv-round h2, .lv-supplement h2 { max-width: 22em; }
 .lv-method p, .lv-round p, .lv-supplement p { max-width: 71ch; margin: 10px 0; line-height: 1.55; }
-.lv-tests { width: 100%; margin: 20px 0; border-collapse: collapse; text-align: left; line-height: 1.5; }
-.lv-tests td, .lv-tests th { padding: 10px 14px 10px 0; border-block-end: 1px solid var(--rule); vertical-align: top; }
-.lv-tests th[scope="row"] { min-width: 8em; }
 .lv-round-details { margin: 18px 0; }
 .lv-round-details summary { cursor: pointer; color: var(--green); min-height: 32px; }
 .lv-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px; margin-block: 22px; }

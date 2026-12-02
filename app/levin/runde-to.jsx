@@ -19,33 +19,14 @@ export function ReportFigure({number}) {
   </figure>;
 }
 
-const tests = [
-  ['Rom', 'Bestått', 'I formrommet er avstanden til femte nabo 0,876 av nullverdien når naboane må kome frå andre lokalitetar.'],
-  ['Setpunkt på flata', 'Ikkje stadfest', 'Nærleik og formlikskap heng svakt saman. Frottasje og 3D gav ρ = 0,034 på 89 ark (p = 0,052). Kalkering gav 0,063.'],
-  ['Middel', 'Bestått', 'Etter at duplikata var tekne ut, var stigningstalet 0,080 for proporsjon og 0,186 for strekbreidd.'],
-  ['Reparasjon', 'Ope', 'Modellen finst. Me manglar kopikjeder der eit menneske eller ein KI får ei forstyrra form og kan rette henne.'],
-  ['Økonomi', 'Bestått', 'På tilbakehaldne lokalitetar var fordelen i overlapp 0,212 mot same blekk stokka.'],
-  ['Binding', 'Felles ramme', 'Skip ligg parallelt. Andre avlange merke følgjer mykje av same aksen. Me fann ingen sams retning for den tunge enden.'],
-  ['Opphav', 'Ope', 'Ei prøve av uavhengig opphav krev samanliknbare spor utanfor Norden.'],
-];
-
-export function RoundTwo() {
-  return <section className="lv-round" id="resultat" aria-labelledby="runde-to">
-    <h2 id="runde-to">Sju prøver av skipsforma</h2>
-    <p>Ein kognitiv lyskjegle når så langt i rom og tid som ei form kan få eit avvik retta. Me kjenner utbreiinga til skipet. Rekkjevidda til ei retting står open.</p>
-    <table className="lv-tests">
-      <thead><tr><th scope="col">Prøve</th><th scope="col">Stode etter runde 2</th></tr></thead>
-      <tbody>{tests.map(([name, status, result], i) => <tr key={name}>
-        <th scope="row">{i+1}. {name}</th><td><strong>{status}.</strong> {result}</td>
-      </tr>)}</tbody>
-    </table>
-    <p>Fotavtrykket omfattar 17 einingar ved 100 km, 59 ved 10 km, 264 ved 1 km og 654 ved 0,1 km. Me held tid utanfor fordi 54,5 % av spora deler éin dateringsmal.</p>
+export function ReportNotes() {
+  return <aside className="lv-round" aria-label="Rapport og figurar">
     <details className="lv-round-details"><summary>Figur 29 til 32 og rettingane til fyrste runde</summary>
       <p>I fyrste runde vart figurane stokka mellom ark. Den kontrollen fanga opp korleis arket låg. Frottasje og 3D gav dessutan opptil 24 teksturflak per ark. I kontrollen med reine figurar kravde me høgst fire bitar og minst 85 % av blekket i den største.</p>
       <div className="lv-plates">{[29, 30, 31, 32].map(n => <ReportFigure key={n} number={n}/>)}</div>
     </details>
     <a href="/levin/RAPPORT.md">Les rapporten frå begge rundane</a>
-  </section>;
+  </aside>;
 }
 
 const number = value => value.toFixed(2).replace('.', ',');
