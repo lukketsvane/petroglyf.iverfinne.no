@@ -43,12 +43,24 @@ SOURCES = {
         "https://datarepositorium.uminho.pt/dataset.xhtml?persistentId=doi%3A10.34622%2Fdatarepositorium%2FCGN80B",
         ("motifs.csv",),
     ),
+    "kuuku_iyu": (
+        "individual_motif",
+        "https://doi.org/10.5281/zenodo.15694058",
+        "https://zenodo.org/records/12730323",
+        ("Marshall2018v03.csv",),
+    ),
+    "wadi_al_ajal": (
+        "rock_art_surface",
+        "https://doi.org/10.7488/ds/2609",
+        "https://datashare.ed.ac.uk/items/c975d85d-ed74-4567-a4e0-7f7ac03a2098",
+        ("7_DATABASE_FINAL_2019.xlsx",),
+    ),
 }
 
 SCHEMA = """
 CREATE TABLE external_sources (
     source_id TEXT PRIMARY KEY NOT NULL,
-    record_kind TEXT NOT NULL CHECK(record_kind IN ('individual_motif','panel_motif_count')),
+    record_kind TEXT NOT NULL CHECK(record_kind IN ('individual_motif','panel_motif_count','rock_art_surface')),
     source_url TEXT NOT NULL,
     terms_url TEXT NOT NULL,
     input_sha256 TEXT NOT NULL
@@ -214,6 +226,68 @@ def raraa(files):
         raise ValueError("Empty RARAA motif inventory")
 
 
+def kuuku_iyu(files):
+    seen, source_ids = set(), set()
+    for row in csv_rows(files["Marshall2018v03.csv"]):
+        record_id, site, panel, source_id = (row[k].strip() for k in ("MotifID", "Site", "Panel", "ID"))
+        parent_id = f"{site}-{panel}"
+        if (not site or not panel or not source_id.isdigit()
+                or not record_id.casefold().startswith(parent_id.casefold() + "-")
+                or record_id in seen or source_id in source_ids):
+            raise ValueError(f"Invalid or repeated Kuuku I'yu motif ID: {record_id!r}")
+        seen.add(record_id)
+        source_ids.add(source_id)
+        attributes = {key: row[key].strip() or None for key in (
+            "GeneralTechnique", "Specific_technique", "Colour primary", "Category", "General Type",
+            "Specific Type", "Contrast state", "Superimposition/Reiterative practice",
+        )}
+        attributes["source_row_id"] = source_id
+        yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Kuuku I'yu motif inventory")
+
+
+def wadi_al_ajal(files):
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    fields = {
+        "E": "Topographic Context", "G": "Orientation", "H": "Vertical Location",
+        "I": "Inclination (degrees)", "J": "Stylistic Group",
+    }
+    with ZipFile(io.BytesIO(files["7_DATABASE_FINAL_2019.xlsx"])) as book:
+        strings = ["".join(node.text or "" for node in entry.iter(ns + "t"))
+                   for entry in ET.fromstring(book.read("xl/sharedStrings.xml"))]
+        rows = ET.fromstring(book.read("xl/worksheets/sheet1.xml")).iter(ns + "row")
+        entries = {}
+        alias_found = False
+        for row in rows:
+            values = {}
+            for cell in row:
+                value = cell.findtext(ns + "v")
+                if value is not None:
+                    column = re.match(r"[A-Z]+", cell.attrib["r"]).group()
+                    values[column] = (strings[int(value)] if cell.get("t") == "s" else value).strip()
+            area, panel = values.get("A", ""), values.get("B", "")
+            if (area, panel) == ("Area Code", "Panel No"):
+                if any(values.get(k) != label for k, label in fields.items()):
+                    raise ValueError("Unexpected Wadi al-Ajal workbook headers")
+                continue
+            if not panel and not values.get("C") and not values.get("D"):
+                continue
+            record_id = f"{area}:{panel}"
+            if not re.fullmatch(r"[A-Z]+", area) or not re.match(r"\d", panel) or record_id in entries:
+                raise ValueError(f"Invalid or repeated Wadi al-Ajal panel ID: {record_id!r}")
+            if record_id == "ZIN:902.57" and "902.64" in values.get("F", "") and not values.get("C") and not values.get("D"):
+                alias_found = True
+                continue
+            entries[record_id] = (area, {label: values.get(k) or None for k, label in fields.items()})
+        if not entries:
+            raise ValueError("Empty Wadi al-Ajal surface inventory")
+        if alias_found:
+            entries["ZIN:902.64"][1]["alternate_record_id"] = "ZIN:902.57"
+        for record_id, (area, attributes) in entries.items():
+            yield record_id, record_id, area, "unique", None, canonical(attributes)
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -221,7 +295,10 @@ def apply(db, sources):
         record_kind, source_url, terms_url, _ = SOURCES[source_id]
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
-        load = {"hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa, "raraa_meijapao": raraa}[source_id]
+        load = {
+            "hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
+            "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
+        }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
 
