@@ -5,8 +5,11 @@ import io
 import json
 import math
 import re
+import sqlite3
+import struct
 from uuid import UUID
 from xml.etree import ElementTree as ET
+import zipfile
 from zipfile import ZipFile
 
 from .ingest import path_geometry
@@ -150,6 +153,72 @@ SOURCES = {
         "https://aurockart.ru/catalog/",
         "https://aurockart.ru/project/",
         ("surface-inventory.json",),
+    ),
+    "seradina_r12": (
+        "panel_motif_count",
+        "https://doi.org/10.6084/m9.figshare.7195055",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("CatalogoSintetico_ver_online.xlsx",),
+    ),
+    "unesco_iberian_sites": (
+        "rock_art_site",
+        "https://doi.org/10.5281/zenodo.10641626 ; https://doi.org/10.5281/zenodo.10641663",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("Rock_Art_of_the_Mediterranean_Basin_on_the_Iberian_Peninsula.gpkg", "Prehistoric_Rock_Art_Sites_in_the_Coa_Valley_and_Siega_Verde.gpkg"),
+    ),
+    "sicg_iphan_rupestre": (
+        "rock_art_site",
+        "https://geoserver.iphan.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=SICG:sitios",
+        "https://www.gov.br/iphan/pt-br/acesso-a-informacao/dados-abertos",
+        ("sitios_rupestre.json",),
+    ),
+    "lindosa": (
+        "rock_art_surface",
+        "https://doi.org/10.5281/zenodo.22279475",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("Tables.zip",),
+    ),
+    "askeladden_bergkunst": (
+        "rock_art_site",
+        "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/enkeltminner",
+        "https://data.norge.no/nlod",
+        ("page1.json", "page2.json", "page3.json", "page4.json", "page5.json", "kodeliste_enkeltminneart.json", "kodeliste_kulturminnekategori.json"),
+    ),
+    "museovirasto_kalliotaide": (
+        "rock_art_site",
+        "https://mverkkodatashare.blob.core.windows.net/share/tutkija.zip",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("tutkija.zip",),
+    ),
+    "kmr_rock_art_se": (
+        "rock_art_site",
+        "https://inspire-raa.metria.se/geoserver/Kulturhistoriska_lamningar/wfs",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("kmr_rockart_part1.json", "kmr_rockart_part2.json", "kmr_rockart_part3.json", "kmr_rockart_part4.json", "kmr_rockart_part5.json"),
+    ),
+    "ff_rock_art_dk": (
+        "rock_art_site",
+        "https://www.kulturarv.dk/ffgeoserver/public/wfs",
+        "https://slks.dk/omraader/kulturarv/databaserne/rettigheder-til-data/",
+        ("ff_punkt_fredet_rockart.json", "ff_punkt_ikkefredet_rockart.json", "ff_punkt_marin_rockart.json", "ff_areal_alle_rockart.json"),
+    ),
+    "raraa_vermelhosa_sites": (
+        "rock_art_site",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        ("siteV1_1.rdf",),
+    ),
+    "raraa_vermelhosa_outcrops": (
+        "rock_art_rock",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        ("outcropV2_1.rdf", "siteV1_1.rdf", "sceneV2_1.rdf", "motifV2_1.rdf"),
+    ),
+    "raraa_vermelhosa_scenes": (
+        "rock_art_scene",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        "https://doi.org/10.34622/datarepositorium/CQ42YJ",
+        ("sceneV2_1.rdf", "outcropV2_1.rdf", "motifV2_1.rdf"),
     ),
 }
 
@@ -852,6 +921,693 @@ def lower_amur(files):
         raise ValueError("Empty Lower Amur inventory")
 
 
+def seradina_r12(files):
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    panel = "Seradina I R. 12"
+    with ZipFile(io.BytesIO(files["CatalogoSintetico_ver_online.xlsx"])) as book:
+        strings = ["".join(node.text or "" for node in entry.iter(ns + "t"))
+                   for entry in ET.fromstring(book.read("xl/sharedStrings.xml"))]
+        sheet = ET.fromstring(book.read("xl/worksheets/sheet1.xml"))
+        rows = {}
+        for row in sheet.iter(ns + "row"):
+            cells = {}
+            for cell in row:
+                value = cell.findtext(ns + "v")
+                if value is not None:
+                    column = re.match(r"[A-Z]+", cell.attrib["r"]).group()
+                    cells[column] = (strings[int(value)] if cell.get("t") == "s" else value).strip()
+            rows[int(row.attrib["r"])] = cells
+    categories, subs, totals = rows.get(1, {}), rows.get(2, {}), rows.get(3, {})
+    if (categories.get("A") != "Categoria" or subs.get("A") != "Sotto-categoria"
+            or totals.get("A") != "Totale" or set(rows) - {1, 2, 3}):
+        raise ValueError("Unexpected Seradina R. 12 catalogue layout")
+    columns = [c for c in subs if c != "A"]
+    if columns != [chr(ord("B") + i) for i in range(len(columns))]:
+        raise ValueError("Non-contiguous Seradina R. 12 columns")
+    category, seen, total = None, set(), 0
+    for column in columns:
+        category = categories.get(column, category)
+        name = subs[column]
+        if not category or not name or name in seen:
+            raise ValueError(f"Invalid or repeated Seradina R. 12 sub-category: {name!r}")
+        if not re.fullmatch(r"[1-9]\d*", totals.get(column, "")):
+            raise ValueError(f"Invalid Seradina R. 12 count: {name!r}")
+        seen.add(name)
+        count = int(totals[column])
+        total += count
+        yield f"SERADINA-I-R12:{name}", name, panel, "unique", count, canonical({
+            "categoria": category, "sotto_categoria": name, "roccia": panel,
+            "valle": "Valcamonica (BS)",
+        })
+    if not seen:
+        raise ValueError("Empty Seradina R. 12 catalogue")
+    if str(total) != totals.get(chr(ord("B") + len(columns)), ""):
+        raise ValueError("Seradina R. 12 counts do not match the published total")
+
+
+_UNESCO_FILES = {
+    "Rock_Art_of_the_Mediterranean_Basin_on_the_Iberian_Peninsula.gpkg": (
+        "874", "Rock Art of the Mediterranean Basin on the Iberian Peninsula", {"Spain"}, 758),
+    "Prehistoric_Rock_Art_Sites_in_the_Coa_Valley_and_Siega_Verde.gpkg": (
+        "866", "Prehistoric Rock Art Sites in the Côa Valley and Siega Verde", {"Portugal", "Spain"}, 17),
+}
+
+
+def _dms(text, positive, negative):
+    match = re.fullmatch(rf"([{positive}{negative}])(\d{{1,3}}) (\d{{1,2}}) (\d{{1,2}}(?:\.\d+)?)", text)
+    if not match:
+        raise ValueError(f"Invalid UNESCO coordinate: {text!r}")
+    hemi, deg, minute, second = match.groups()
+    value = int(deg) + int(minute) / 60 + float(second) / 3600
+    return -value if hemi == negative else value
+
+
+def unesco_iberian_sites(files):
+    seen = set()
+    for name, (prop, title, states, expected) in _UNESCO_FILES.items():
+        data = bytearray(files[name])
+        if data[:16] != b"SQLite format 3\x00":
+            raise ValueError(f"Not a GeoPackage: {name}")
+        data[18] = data[19] = 1
+        conn = sqlite3.connect(":memory:")
+        conn.deserialize(bytes(data))
+        tables = [r[0] for r in conn.execute(
+            "select table_name from gpkg_contents where data_type='features'")]
+        if len(tables) != 1:
+            raise ValueError(f"Unexpected UNESCO GeoPackage layers: {tables}")
+        table = tables[0]
+        if not table.startswith("UNESCO World Heritage - "):
+            raise ValueError(f"Unexpected UNESCO layer: {table!r}")
+        cur = conn.execute(f'select * from "{table}"')
+        cols = [d[0] for d in cur.description]
+        lat_key, lon_key = ("lat y", "lon x")
+        for key in ("ID", "Name & Location", "State Party", "Coordinates", lat_key, lon_key):
+            if key not in cols:
+                raise ValueError(f"Missing UNESCO column: {key}")
+        count = 0
+        for values in cur:
+            row = dict(zip(cols, values))
+            record_id = (row["ID"] or "").strip()
+            if not re.fullmatch(rf"{prop}(?:bis)?-\d{{3}}", record_id) or record_id in seen:
+                raise ValueError(f"Invalid or repeated UNESCO record: {record_id!r}")
+            seen.add(record_id)
+            site = (row["Name & Location"] or "").strip()
+            state = (row["State Party"] or "").strip()
+            if not site or state not in states:
+                raise ValueError(f"Invalid UNESCO site or State Party: {record_id!r}")
+            lat_dms = (row["Coordinates"] or "").strip()
+            lon_dms = (row[[c for c in cols if c in ("Coordinates_1", "field_5")][0]] or "").strip()
+            lat, lon = row[lat_key], row[lon_key]
+            if not isinstance(lat, float) or not isinstance(lon, float):
+                raise ValueError(f"Missing UNESCO decimal coordinates: {record_id!r}")
+            want_lat, want_lon = _dms(lat_dms, "N", "S"), _dms(lon_dms, "E", "W")
+            if abs(lon - want_lat) < 1e-5:
+                lat, lon = lon, lat
+            hemisphere_differs = False
+            if abs(lat - want_lat) > 1e-5:
+                raise ValueError(f"Inconsistent UNESCO coordinates: {record_id!r}")
+            if abs(lon - want_lon) > 1e-5:
+                if abs(lon + want_lon) > 1e-5:
+                    raise ValueError(f"Inconsistent UNESCO coordinates: {record_id!r}")
+                hemisphere_differs = True
+            attributes = {
+                "whc_property_id": prop,
+                "whc_property": title,
+                "name_and_location": site,
+                "state_party": state,
+                "latitude_dms": lat_dms,
+                "longitude_dms": lon_dms,
+                "latitude": lat,
+                "longitude": lon,
+                "record_url": f"https://whc.unesco.org/en/list/{prop}/",
+            }
+            if hemisphere_differs:
+                attributes["coordinate_note"] = "longitude hemisphere letter and decimal sign differ in source"
+            if "Property" in cols and (row["Property"] or "").strip():
+                attributes["property_area"] = row["Property"].strip()
+            if "Buffer Zone" in cols and (row["Buffer Zone"] or "").strip():
+                attributes["buffer_zone_area"] = row["Buffer Zone"].strip()
+            count += 1
+            yield record_id, record_id, prop, "unique", None, canonical(attributes)
+        if count != expected:
+            raise ValueError(f"Unexpected UNESCO record count for {name}: {count}")
+    if not seen:
+        raise ValueError("Empty UNESCO Iberian inventory")
+
+
+SICG_NEGATED = frozenset({
+    "PI2210003BAST00001", "PE2602803BAST00003", "PE2616001BAST00009", "PR4127502BAST00009",
+    "PR4128534BAST00004", "PB2501302BAST00003", "PE2606507BAST00002", "BA2926905BAST00003",
+    "BA2921609BAST00003", "MG3146503BAST00053", "PI2208304BAST00069", "RR1400704BAST00011",
+})
+
+
+SICG_CLASSES = frozenset({
+    "Pré-colonial", "Pré-colonial e Histórico", "Sem classificação", "Histórico", "Pré-contato", "De contato",
+})
+
+
+def sicg_iphan_rupestre(files):
+    data = json.loads(files["sitios_rupestre.json"])
+    if data.get("type") != "FeatureCollection" or data["crs"]["properties"]["name"] != "urn:ogc:def:crs:EPSG::4674":
+        raise ValueError("Unexpected SICG IPHAN response")
+    seen, ids, dropped = set(), set(), set()
+    for feature in data["features"]:
+        row = feature["properties"]
+        record_id = (row["co_iphan"] or "").strip()
+        if not re.fullmatch(r"[A-Z]{2}\d{7}BAST\d{5}", record_id) or record_id in seen:
+            raise ValueError(f"Invalid or repeated SICG IPHAN record: {record_id!r}")
+        if row["ds_natureza"] != "Bem Arqueológico" or row["ds_tipo_bem"] != "Sítio" or row["ds_classificacao"] not in SICG_CLASSES:
+            raise ValueError(f"Unexpected SICG IPHAN classification: {record_id}")
+        name, synthesis = (row["identificacao_bem"] or "").strip(), row["sintese_bem"] or ""
+        in_name = "rupestre" in name.lower()
+        if not in_name and "rupestre" not in synthesis.lower():
+            raise ValueError(f"SICG IPHAN record without rupestre term: {record_id}")
+        seen.add(record_id)
+        if not isinstance(row["id_bem"], int) or row["id_bem"] in ids:
+            raise ValueError(f"Invalid or repeated SICG IPHAN id_bem: {row['id_bem']!r}")
+        ids.add(row["id_bem"])
+        if record_id in SICG_NEGATED:
+            dropped.add(record_id)
+            continue
+        geometry = feature["geometry"]
+        if geometry is None or geometry["type"] != "Point":
+            raise ValueError(f"Missing SICG IPHAN point: {record_id}")
+        lon, lat = geometry["coordinates"]
+        if not (math.isfinite(lon) and math.isfinite(lat) and -75 < lon < -30 and -35 < lat < 6):
+            raise ValueError(f"SICG IPHAN coordinates outside Brazil: {record_id}")
+        attributes = {
+            "id_bem": row["id_bem"], "identificacao_bem": name or None,
+            "no_logradouro": (row["no_logradouro"] or "").strip() or None,
+            "ds_natureza": row["ds_natureza"], "ds_classificacao": row["ds_classificacao"],
+            "ds_tipo_bem": row["ds_tipo_bem"], "dt_cadastro": row["dt_cadastro"],
+            "rupestre_term_in": "identificacao_bem" if in_name else "sintese_bem",
+            "lon": lon, "lat": lat, "crs": "EPSG:4674",
+        }
+        yield record_id, record_id, record_id[:9], "unique", None, canonical(attributes)
+    if not seen or dropped != SICG_NEGATED:
+        raise ValueError("Empty or unexpected SICG IPHAN rock-art inventory")
+
+
+def lindosa(files):
+    with ZipFile(io.BytesIO(files["Tables.zip"])) as tables:
+        rows = list(csv_rows(tables.read("lindosa_summary.csv")))
+    seen, group = set(), None
+    for row in rows:
+        record_id, panel = row["ID"].strip(), row["Panel"].strip()
+        group = row["Group"].strip() or group
+        captures = row["Captures"].strip()
+        if (not record_id.isdecimal() or record_id in seen or not group or not panel
+                or not captures.isdecimal() or int(captures) <= 0):
+            raise ValueError(f"Invalid or repeated La Lindosa panel: {record_id!r}")
+        lat, lon = float(row["Lat"]), float(row["Lon"])
+        if not (math.isfinite(lat) and math.isfinite(lon) and 1 < lat < 4 and -74 < lon < -71):
+            raise ValueError(f"La Lindosa coordinates outside Guaviare: {record_id}")
+        seen.add(record_id)
+        attributes = {
+            "group": group, "panel": panel, "alt_name": row["Alt"].strip() or None,
+            "photo_captures": int(captures), "lat": row["Lat"].strip(), "lon": row["Lon"].strip(),
+        }
+        yield record_id, f"{group} {panel}", group, "unique", None, canonical(attributes)
+    if seen != {str(i) for i in range(1, 17)}:
+        raise ValueError("La Lindosa panel inventory is incomplete")
+
+
+ASKELADDEN_ROCK_ART_CATEGORY = "E-BER"
+
+
+ASKELADDEN_ROCK_ART_ART = {"1101", "1102", "1103", "1104", "1105", "1106", "1107"}
+
+
+def askeladden_bergkunst(files):
+    arts = {i["codevalue"]: i["label"] for i in json.loads(files["kodeliste_enkeltminneart.json"])["containeditems"]}
+    cats = {i["codevalue"]: i["label"] for i in json.loads(files["kodeliste_kulturminnekategori.json"])["containeditems"]}
+    seen = set()
+    for name in ("page1.json", "page2.json", "page3.json", "page4.json", "page5.json"):
+        page = json.loads(files[name])
+        if page.get("type") != "FeatureCollection" or page["numberReturned"] != len(page["features"]):
+            raise ValueError(f"Invalid Askeladden page: {name}")
+        for feature in page["features"]:
+            props = feature["properties"]
+            record_id = (props["kulturminneId"] or "").strip()
+            if (not re.fullmatch(r"\d+-\d+", record_id) or record_id in seen or feature.get("id") != record_id
+                    or props["lokalId"] != record_id):
+                raise ValueError(f"Invalid or repeated Askeladden record: {record_id!r}")
+            category, art = props["enkeltminnekategori"], props["enkeltminneart"]
+            if category not in cats or art not in arts:
+                raise ValueError(f"Unknown Askeladden vocabulary: {record_id}: {category!r} {art!r}")
+            if category != ASKELADDEN_ROCK_ART_CATEGORY and art not in ASKELADDEN_ROCK_ART_ART:
+                raise ValueError(f"Not an Askeladden rock-art record: {record_id}")
+            if not isinstance(props["lokalitetId"], int) or props["lokalitetId"] <= 0:
+                raise ValueError(f"Invalid Askeladden lokalitet-ID: {record_id}")
+            seen.add(record_id)
+            geometry = feature["geometry"]
+            if geometry is not None and (geometry["type"] != "MultiPolygon" or not geometry["coordinates"]):
+                raise ValueError(f"Unexpected Askeladden geometry: {record_id}")
+            attributes = {
+                "kulturminne_id": record_id,
+                "lokalitet_id": props["lokalitetId"],
+                "navn": props["navn"],
+                "enkeltminnekategori": category,
+                "enkeltminnekategori_label": cats[category],
+                "enkeltminneart": art,
+                "enkeltminneart_label": arts[art],
+                "kommune_nummer": props["kommune"],
+                "datering_code": props["datering"],
+                "dateringskvalitet": props["dateringskvalitet"],
+                "dateringsmetode": props["dateringsmetode"],
+                "opphav": props["opphav"],
+                "vernetype": props["vernetype"],
+                "vernelov": props["vernelov"],
+                "verneparagraf": props["verneparagraf"],
+                "vernedato": props["vernedato"],
+                "malemetode_code": props["målemetode"],
+                "noyaktighet": props["nøyaktighet"],
+                "oppdateringsdato": props["oppdateringsdato"],
+                "link_askeladden": props["linkAskeladden"],
+                "link_kulturminnesok": props["linkKulturminnesøk"],
+                "geometry_type": geometry["type"] if geometry else None,
+                "coordinates": geometry["coordinates"] if geometry else None,
+                "coordinate_reference_system": "OGC:CRS84 (longitude, latitude, degrees; content-crs header of api.ra.no)",
+            }
+            yield record_id, record_id, str(props["lokalitetId"]), "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Askeladden rock-art inventory")
+
+
+MJ_ROCK_ART_SUBTYPES = ("kalliomaalaukset", "kalliopiirrokset", "kuppikivet", "kuppikalliot")
+
+
+MJ_LAJI = {
+    "kiinteä muinaisjäännös", "muu kulttuuriperintökohde", "mahdollinen muinaisjäännös", "löytöpaikka",
+    "luonnonmuodostuma", "muu kohde", "poistettu kiinteä muinaisjäännös (ei rauhoitettu)", "havaintokohde",
+}
+
+
+def gpkg_point(blob):
+    if blob is None or blob[:2] != b"GP":
+        raise ValueError("Invalid GeoPackage geometry header")
+    envelope = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[(blob[3] >> 1) & 7]
+    wkb = blob[8 + envelope:]
+    order = "<" if wkb[0] == 1 else ">"
+    if struct.unpack(order + "I", wkb[1:5])[0] != 1:
+        raise ValueError("Expected a point geometry")
+    x, y = struct.unpack(order + "dd", wkb[5:21])
+    if not (math.isfinite(x) and math.isfinite(y)):
+        raise ValueError("Non-finite point coordinates")
+    return x, y
+
+
+def museovirasto_kalliotaide(files):
+    with zipfile.ZipFile(io.BytesIO(files["tutkija.zip"])) as archive:
+        data = archive.read("arkeologiset_kohteet_piste_t.gpkg")
+    db = sqlite3.connect(":memory:")
+    db.deserialize(data)
+    table = "arkeologiset_kohteet_piste_t"
+    srs = db.execute("select srs_id, geometry_type_name from gpkg_geometry_columns where table_name=?", (table,)).fetchall()
+    if srs != [(3067, "POINT")]:
+        raise ValueError(f"Unexpected Museovirasto geometry column: {srs!r}")
+    seen = set()
+    query = ("select mjtunnus, inspireID, kohdenimi, kunta, Laji, tyyppi, alatyyppi, ajoitus, vedenalainen, "
+             "paikannustapa, paikannustarkkuus, url, x, y, geom, luontipvm, muutospvm from " + table + " order by mjtunnus")
+    for (mj, inspire, name, kunta, laji, tyyppi, alatyyppi, ajoitus, water, how, accuracy, url, x, y, geom,
+         created, changed) in db.execute(query):
+        subtypes = [part.strip() for part in (alatyyppi or "").split(",")]
+        matched = [part for part in subtypes if part in MJ_ROCK_ART_SUBTYPES]
+        if not matched:
+            continue
+        record_id = str(mj)
+        if not isinstance(mj, int) or mj <= 0 or record_id in seen:
+            raise ValueError(f"Invalid or repeated Museovirasto mjtunnus: {record_id!r}")
+        if laji not in MJ_LAJI:
+            raise ValueError(f"Unknown Museovirasto laji: {record_id}: {laji!r}")
+        if not url or not url.startswith("https://www.kyppi.fi/"):
+            raise ValueError(f"Missing Museovirasto record URL: {record_id}")
+        if not (kunta or "").strip():
+            raise ValueError(f"Missing Museovirasto municipality: {record_id}")
+        seen.add(record_id)
+        if laji == "luonnonmuodostuma":
+            continue
+        gx, gy = gpkg_point(geom)
+        attributes = {
+            "mjtunnus": mj,
+            "inspire_id": inspire,
+            "kohdenimi": name,
+            "kunta": kunta,
+            "laji": laji,
+            "tyyppi": tyyppi,
+            "alatyyppi": alatyyppi,
+            "matched_alatyyppi": matched,
+            "ajoitus": ajoitus or None,
+            "vedenalainen": water or None,
+            "paikannustapa": how,
+            "paikannustarkkuus": accuracy,
+            "luontipvm": created,
+            "muutospvm": changed,
+            "url": url,
+            "geom_x": gx,
+            "geom_y": gy,
+            "x": x,
+            "y": y,
+            "coordinate_reference_system": "EPSG:3067 (ETRS89 / TM35FIN(E,N), metres; GeoPackage srs_id 3067)",
+        }
+        yield record_id, record_id, kunta.strip(), "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Museovirasto rock-art inventory")
+
+
+KMR_ROCK_ART_TYPES = {"Hällristning", "Hällmålning", "Bildristning"}
+
+
+KMR_RETIRED = {"Utgår på grund av felregistrering", "Överförd till annan lämning"}
+KMR_STATUS = {"Bekräftad i fält", "Uppgift om lämning, ej bekräftad i fält"} | KMR_RETIRED
+
+
+KMR_ASSESSMENT = {
+    "Fornlämning", "Övrig kulturhistorisk lämning", "Ingen antikvarisk bedömning", "Möjlig fornlämning",
+}
+
+
+KMR_URL = re.compile(
+    r"^https://pub\.raa\.se/visa/objekt/lamning/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$")
+
+
+KMR_CRS = "urn:ogc:def:crs:EPSG::4326"
+
+
+KMR_SHARED = ("lamningstyp", "raa_nummer", "lamningsnummer", "lamningsnamn", "lan", "kommun",
+              "antikvariskbedomning", "aktualitetstatus")
+
+
+DK_TYPES = {"Helleristning/billedsten", "Skåltegn"}
+
+
+DK_CRS = "urn:ogc:def:crs:EPSG::25832"
+
+
+DK_URL = "http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/"
+
+
+DK_SHARED = ("anlaegstype", "stednr", "loknr", "sbext", "frednr", "datering", "url")
+
+
+def _finite(values):
+    return all(isinstance(v, (int, float)) and math.isfinite(v) for v in values)
+
+
+def _features(data, crs, label):
+    collection = json.loads(data.decode("utf-8"))
+    if collection.get("type") != "FeatureCollection" or collection["numberReturned"] != len(collection["features"]):
+        raise ValueError(f"Invalid {label} FeatureCollection")
+    if collection["features"] and collection["crs"]["properties"]["name"] != crs:
+        raise ValueError(f"Unexpected {label} coordinate reference system")
+    return collection["features"]
+
+
+def _walk(coordinates):
+    if coordinates and isinstance(coordinates[0], (int, float)):
+        yield coordinates
+    else:
+        for part in coordinates:
+            yield from _walk(part)
+
+
+def _bbox(geometry):
+    points = list(_walk(geometry["coordinates"]))
+    if not points or any(len(p) != 2 or not _finite(p) for p in points):
+        raise ValueError("Invalid geometry coordinates")
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    return [min(xs), min(ys), max(xs), max(ys)]
+
+
+def kmr_rock_art_se(files):
+    parts, pk_seen = {}, set()
+    for name in SOURCES["kmr_rock_art_se"][3]:
+        for feature in _features(files[name], KMR_CRS, "KMR"):
+            p, geometry = feature["properties"], feature["geometry"]
+            match = KMR_URL.match(p["url"] or "")
+            pk_id = p["pk_id"]
+            if (not match or not pk_id or pk_id in pk_seen or p["lamningstyp"] not in KMR_ROCK_ART_TYPES
+                    or p["aktualitetstatus"] not in KMR_STATUS or p["antikvariskbedomning"] not in KMR_ASSESSMENT
+                    or not p["lan"] or not p["kommun"] or not p["lamningsnummer"]
+                    or geometry["type"] not in ("Point", "LineString", "Polygon")):
+                raise ValueError(f"Invalid or repeated KMR rock-art feature: {pk_id!r}")
+            pk_seen.add(pk_id)
+            if geometry["type"] == "Point":
+                coordinates = geometry["coordinates"]
+                if len(coordinates) != 2 or not _finite(coordinates):
+                    raise ValueError(f"Invalid KMR point: {pk_id}")
+                part = {"pk_id": pk_id, "geometry_type": "Point", "coordinates": coordinates}
+            else:
+                part = {"pk_id": pk_id, "geometry_type": geometry["type"], "bbox": _bbox(geometry)}
+                if [round(v, 8) for v in part["bbox"]] != [round(v, 8) for v in feature["bbox"]]:
+                    raise ValueError(f"KMR bbox mismatch: {pk_id}")
+            parts.setdefault(match.group(1), []).append((p, part))
+    for record_id, group in parts.items():
+        first = group[0][0]
+        if any(any(p[k] != first[k] for k in KMR_SHARED) for p, _ in group):
+            raise ValueError(f"Inconsistent KMR parts for lamning {record_id}")
+        if first["aktualitetstatus"] in KMR_RETIRED:
+            continue
+        geometries = sorted((part for _, part in group), key=lambda part: part["pk_id"])
+        raa_nummer = first["raa_nummer"] or None
+        yield record_id, raa_nummer or first["lamningsnummer"], first["kommun"], "unique", None, canonical({
+            "lamnings_id": record_id,
+            "raa_nummer": raa_nummer,
+            "lamningsnummer": first["lamningsnummer"],
+            "lamningstyp": first["lamningstyp"],
+            "lamningsnamn": first["lamningsnamn"] or None,
+            "lan": first["lan"],
+            "kommun": first["kommun"],
+            "antikvarisk_bedomning": first["antikvariskbedomning"],
+            "aktualitetsstatus": first["aktualitetstatus"],
+            "record_url": first["url"],
+            "crs": "EPSG:4326 (WGS 84, lon/lat in decimal degrees, as served by the WFS with srsName=EPSG:4326)",
+            "geometry_parts": len(geometries),
+            "geometries": geometries,
+        })
+    if not parts:
+        raise ValueError("Empty KMR rock-art inventory")
+
+
+def ff_rock_art_dk(files):
+    records = {}
+    for name, layer in (("ff_punkt_fredet_rockart.json", "punkt_fredet"),
+                        ("ff_punkt_ikkefredet_rockart.json", "punkt_ikkefredet")):
+        for feature in _features(files[name], DK_CRS, "FF"):
+            p, geometry = feature["properties"], feature["geometry"]
+            key = p["systemnr"]
+            if (not isinstance(key, int) or key <= 0 or key in records or p["anlaegstype"] not in DK_TYPES
+                    or geometry["type"] != "Point" or len(geometry["coordinates"]) != 2
+                    or not _finite(geometry["coordinates"]) or p["url"] != f"{DK_URL}{key}"
+                    or not p["stednr"] or not isinstance(p["loknr"], int)
+                    or (layer == "punkt_fredet" and not p["frednr"])):
+                raise ValueError(f"Invalid or repeated FF rock-art point: {key!r}")
+            records[key] = {"p": p, "layer": layer, "coordinates": geometry["coordinates"],
+                            "marin": False, "areal": []}
+    if not records:
+        raise ValueError("Empty FF rock-art inventory")
+    for feature in _features(files["ff_punkt_marin_rockart.json"], DK_CRS, "FF marin"):
+        p = feature["properties"]
+        record = records.get(p["systemnr"])
+        if (record is None or any(record["p"][k] != p[k] for k in DK_SHARED)
+                or record["coordinates"] != feature["geometry"]["coordinates"]):
+            raise ValueError(f"FF marin point without matching land point: {p['systemnr']!r}")
+        record["marin"] = True
+    for feature in _features(files["ff_areal_alle_rockart.json"], DK_CRS, "FF areal"):
+        p, geometry = feature["properties"], feature["geometry"]
+        record = records.get(p["systemnr"])
+        if (record is None or geometry["type"] != "Polygon" or any(record["p"][k] != p[k] for k in DK_SHARED)
+                or p["lokalitet_areal_lbnr"] is None):
+            raise ValueError(f"FF areal feature without matching point: {p['systemnr']!r}")
+        record["areal"].append({"lokalitet_areal_lbnr": p["lokalitet_areal_lbnr"], "bbox": _bbox(geometry)})
+    for key in sorted(records):
+        record = records[key]
+        p = record["p"]
+        areal = sorted(record["areal"], key=lambda a: a["lokalitet_areal_lbnr"])
+        if len({a["lokalitet_areal_lbnr"] for a in areal}) != len(areal):
+            raise ValueError(f"Repeated FF areal part: {key}")
+        yield str(key), f"{p['stednr']}-{p['loknr']}", p["stednr"], "unique", None, canonical({
+            "systemnummer": key,
+            "stednr": p["stednr"],
+            "loknr": p["loknr"],
+            "sbext": p["sbext"] or None,
+            "fredningsnummer": p["frednr"] or None,
+            "anlaegstype": p["anlaegstype"],
+            "datering": p["datering"],
+            "layer": record["layer"],
+            "also_in_punkt_marin": record["marin"],
+            "record_url": p["url"],
+            "lokalitet_punkt_lbnr": p["lokalitet_punkt_lbnr"],
+            "crs": "EPSG:25832 (ETRS89 / UTM zone 32N, easting/northing in metres, as served by the WFS)",
+            "point": record["coordinates"],
+            "areal_parts": areal,
+        })
+
+
+_DOI = "https://doi.org/10.34622/datarepositorium/CQ42YJ"
+
+
+_NS = {
+    "rdf": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}",
+    "ao": "{https://ariadne-infrastructure.eu/aocat/}",
+    "raraa": "{https://doi.org/10.34622/datarepositorium/VVCF9M#}",
+    "cidoc": "{http://www.cidoc-crm.org/cidoc-crm/}",
+    "dbo": "{http://dbpedia.org/ontology/}",
+}
+
+
+_VOCAB = "https://doi.org/10.34622/datarepositorium/2SGCAG#"
+
+
+_TYPES = {
+    "site": "http://cidoc-crm.org/cidoc-crm/7.1.1/E27_Site",
+    "outcrop": "http://cidoc-crm.org/cidoc-crm/7.1.1/E26_Physical_Feature",
+    "scene": "https://doi.org/10.34622/datarepositorium/VVCF9M#Scene",
+    "motif": "https://doi.org/10.34622/datarepositorium/VVCF9M#Motif",
+}
+
+
+def _raraa_rdf_nodes(data, kind):
+    root = ET.fromstring(data)
+    rdf = _NS["rdf"]
+    if root.tag != rdf + "RDF":
+        raise ValueError("Not RARAA RDF/XML")
+    nodes, head = {}, 0
+    for node in root:
+        about = node.get(rdf + "about", "")
+        if about == _DOI:
+            head += 1
+            continue
+        types = [t.get(rdf + "resource") for t in node.findall(rdf + "type")]
+        if types != [_TYPES[kind]] or not about or about in nodes:
+            raise ValueError(f"Invalid or repeated RARAA RDF node: {about!r}")
+        props = {}
+        for child in node:
+            if child.tag == rdf + "type":
+                continue
+            local = child.tag.split("}")[1]
+            value = child.get(rdf + "resource")
+            if value is None:
+                value = (child.text or "").strip()
+            elif value.startswith(_VOCAB):
+                value = value[len(_VOCAB):]
+            elif "datarepositorium/2SGCAG#" in value:
+                raise ValueError(f"Unknown RARAA vocabulary: {value}")
+            props.setdefault(local, []).append(value)
+        nodes[about] = props
+    if head != 1 or not nodes:
+        raise ValueError("Empty or malformed RARAA RDF file")
+    return nodes
+
+
+def _raraa_rdf_model(files, need):
+    motifs, by_doi = {}, {}
+    for about, props in _raraa_rdf_nodes(files["motifV2_1.rdf"], "motif").items():
+        ids = props.get("has_original_id", [])
+        if len(ids) != 1 or not re.fullmatch(r"(?:VRM003|MJ001)-\d+", ids[0]) or ids[0] in motifs:
+            raise ValueError(f"Invalid or repeated RARAA motif ID: {ids!r}")
+        motifs[ids[0]] = about
+        by_doi[about] = ids[0]
+    scenes = _raraa_rdf_nodes(files["sceneV2_1.rdf"], "scene") if "sceneV2_1.rdf" in need else {}
+    outcrops = _raraa_rdf_nodes(files["outcropV2_1.rdf"], "outcrop") if "outcropV2_1.rdf" in need else {}
+    return motifs, by_doi, scenes, outcrops
+
+
+def _raraa_rdf_links(parts, by_doi):
+    scene_refs = [p for p in parts if p.startswith("#")]
+    motif_ids = []
+    for p in parts:
+        if not p.startswith("#"):
+            if p not in by_doi:
+                raise ValueError(f"RARAA part is not a known motif: {p}")
+            motif_ids.append(by_doi[p])
+    return scene_refs, motif_ids
+
+
+def raraa_vermelhosa_sites(files):
+    nodes = _raraa_rdf_nodes(files["siteV1_1.rdf"], "site")
+    for about, props in nodes.items():
+        ids = props.get("has_original_id", [])
+        if len(ids) != 1 or not ids[0] or len(props.get("siteName", [])) != 1:
+            raise ValueError(f"Invalid RARAA site: {about!r}")
+        yield ids[0], ids[0], (props.get("municipality") or [None])[0], "unique", None, canonical({
+            "site_name": props["siteName"][0],
+            "municipality": (props.get("municipality") or [None])[0],
+            "condition": (props.get("P44_has_condition") or [None])[0],
+            "outcrop_refs": sorted(props.get("has_part", [])),
+        })
+
+
+def raraa_vermelhosa_outcrops(files):
+    sites = _raraa_rdf_nodes(files["siteV1_1.rdf"], "site")
+    motifs, by_doi, scenes, outcrops = _raraa_rdf_model(files, {"outcropV2_1.rdf", "sceneV2_1.rdf"})
+    site_of = {}
+    for about, props in sites.items():
+        for ref in props.get("has_part", []):
+            if ref in site_of:
+                raise ValueError(f"RARAA outcrop in two sites: {ref}")
+            site_of[ref] = props["has_original_id"][0]
+    scene_ids = {about: props["has_original_id"][0] for about, props in scenes.items()}
+    seen = set()
+    for about, props in outcrops.items():
+        ids = props.get("has_original_id", [])
+        alias = [i for i in ids if re.fullmatch(r"Af\d+", i)]
+        codes = [i for i in ids if i not in alias]
+        if len(codes) != 1 or len(alias) != 1 or about != "#" + alias[0]:
+            raise ValueError(f"Invalid RARAA outcrop: {about!r}")
+        record_id = codes[0]
+        if record_id in seen:
+            raise ValueError(f"Invalid or repeated RARAA outcrop: {record_id!r}")
+        seen.add(record_id)
+        scene_refs, motif_ids = _raraa_rdf_links(props.get("has_part", []), by_doi)
+        if any(ref not in scene_ids for ref in scene_refs) or len(set(motif_ids)) != len(motif_ids):
+            raise ValueError(f"Invalid RARAA outcrop parts: {record_id!r}")
+        keys = ("geologicalSupportType", "lithology", "lithologyFormation", "P44_has_condition",
+                "surfaceMorphology", "surfaceAppearance", "modificationTerm", "inclinaion",
+                "inclinaionStratigraphy", "color")
+        attributes = {key: (props.get(key) or [None])[0] for key in keys}
+        attributes.update(afloramento_id=alias[0], site_id=site_of.get(about),
+                          scene_ids=sorted(scene_ids[r] for r in scene_refs),
+                          linked_motif_count=len(motif_ids),
+                          linked_motif_id_first=min(motif_ids) if motif_ids else None,
+                          linked_motif_id_last=max(motif_ids) if motif_ids else None)
+        yield record_id, alias[0], site_of.get(about, ""), "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty RARAA outcrop inventory")
+
+
+def raraa_vermelhosa_scenes(files):
+    motifs, by_doi, scenes, outcrops = _raraa_rdf_model(files, {"outcropV2_1.rdf", "sceneV2_1.rdf"})
+    parent_of = {}
+    for about, props in outcrops.items():
+        code = [i for i in props["has_original_id"] if not re.fullmatch(r"Af\d+", i)][0]
+        for ref in props.get("has_part", []):
+            if ref.startswith("#"):
+                if ref in parent_of:
+                    raise ValueError(f"RARAA scene in two outcrops: {ref}")
+                parent_of[ref] = code
+    seen = set()
+    for about, props in scenes.items():
+        ids = props.get("has_original_id", [])
+        if len(ids) != 1 or not re.fullmatch(r"(?:VRM003|MJ001)_[A-Z]", ids[0]) or ids[0] in seen \
+                or about not in parent_of or len(props.get("sceneName", [])) != 1:
+            raise ValueError(f"Invalid or repeated RARAA scene: {ids!r}")
+        seen.add(ids[0])
+        scene_refs, motif_ids = _raraa_rdf_links(props.get("has_part", []), by_doi)
+        if scene_refs or not motif_ids or len(set(motif_ids)) != len(motif_ids):
+            raise ValueError(f"Invalid RARAA scene parts: {ids[0]!r}")
+        yield ids[0], ids[0], parent_of[about], "unique", None, canonical({
+            "scene_name": props["sceneName"][0],
+            "scene_label": props["has_description"][0] if props.get("has_description") else None,
+            "motif_ids": sorted(motif_ids),
+            "motif_count": len(motif_ids),
+            "outcrop_id": parent_of[about],
+        })
+    if not seen:
+        raise ValueError("Empty RARAA scene inventory")
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -870,6 +1626,12 @@ def apply(db, sources):
             "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock, "lower_amur": lower_amur,
+            "seradina_r12": seradina_r12, "unesco_iberian_sites": unesco_iberian_sites,
+            "sicg_iphan_rupestre": sicg_iphan_rupestre, "lindosa": lindosa,
+            "askeladden_bergkunst": askeladden_bergkunst, "museovirasto_kalliotaide": museovirasto_kalliotaide,
+            "kmr_rock_art_se": kmr_rock_art_se, "ff_rock_art_dk": ff_rock_art_dk,
+            "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
+            "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))

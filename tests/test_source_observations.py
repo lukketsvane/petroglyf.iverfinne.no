@@ -327,6 +327,26 @@ class SourceObservationsTest(unittest.TestCase):
             })
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_canonical_archive_registers_and_inventories_counts(self):
+        expected = {
+            "askeladden_bergkunst": 4211, "ff_rock_art_dk": 1204, "kmr_rock_art_se": 21614, "lindosa": 16,
+            "museovirasto_kalliotaide": 847, "raraa_vermelhosa_outcrops": 6, "raraa_vermelhosa_scenes": 7,
+            "raraa_vermelhosa_sites": 1, "seradina_r12": 23, "sicg_iphan_rupestre": 2091, "unesco_iberian_sites": 775,
+        }
+        selected = {sid: files for sid, files in source_observations.inputs(ARCHIVE) if sid in expected}
+        if set(selected) != set(expected):
+            self.skipTest("Canonical register and inventory inputs not staged in archive")
+        fingerprint = source_observations.canonical(source_observations.fingerprint(selected))
+        self.assertEqual(hashlib.sha256(fingerprint.encode()).hexdigest(),
+                         "27e1721c6b5e926b0a3f5f5e352de90d101d1ac9efe538af849e66004d11640c")
+        with sqlite3.connect(":memory:") as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            source_observations.apply(db, selected)
+            summary = source_observations.summary(db)
+            self.assertEqual({sid: s["unique_records"] for sid, s in summary.items()}, expected)
+            self.assertEqual(sum(s["conflicted_rows"] for s in summary.values()), 0)
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
