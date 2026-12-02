@@ -1,0 +1,98 @@
+{
+  "candidate_svg_sha256": "00e3d6fe20d94799fb8174654ff6283586a5a2d9c468e41b4e4a2aae65afa0a2",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+  "evidence_record": "docs/milestone-candidates/wikimedia_115231081.json",
+  "figma_candidate": "195:2407",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=195-2407",
+  "frame_id": "frame:df6c0c01d9ca52fce266ec87ee90ae8f6c2c3a2dfb8d41f1b216c0c8da4b0ad0",
+  "method": "Strand: new candidate traced from the original plate with scripts/trace_source.py. Each of the 12 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 5 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 195:2407 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c1",
+      "path_sha256": "34459ce2ba406740a2786923d9401b1b11b8c489118ebd8bf22be3864ad9614d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c10",
+      "path_sha256": "591d9e90998d13710c07d07bb85d9b7760ed80ed8d4a7be96018bdf187e5ff9d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c11",
+      "path_sha256": "3c67c630a2daddcad73da193c9317285cf2e8734004e910ce2cf375c707fa2e1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c12",
+      "path_sha256": "a9694ba22f174e0c3492936a990bc5447da8ae7c6104c1628b59f42bafc9a84b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c13",
+      "path_sha256": "418512f664827b8c3a880c5200408e14d9843a3d88fc5a3d8af834cb85758613"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c17",
+      "path_sha256": "0f98f355f15228980e9c4c69f84fd017cc2073c9774f09ca6b633dd0d58adf91"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c2",
+      "path_sha256": "8ba5c4e318ce2a1f73fc529e644a84b185ad80e9c1468c77676351b0f78c2256"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c3",
+      "path_sha256": "76d8b198cdfda5ed0fc4993dc7dfe3a7ad80ae109542f3dd90e254af53fd1ec6"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c5",
+      "path_sha256": "967a719e05d1bdd5b8769fa0512d3234f7d92a3cfd46a423df7fbc2109c70421"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c7",
+      "path_sha256": "eb8417f42e9640df15bb8de504c1a325777e07bb98611fddc79cc644f87defc2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c8",
+      "path_sha256": "520ab194fab54106f1c6f18d765c157156b5122ba024d8ce83cf1a5c218e8c51"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115231081-c9",
+      "path_sha256": "42165f782baa6abd294e71c9a8484fae65d8f21fecce0f3e48ce81018a092ab5"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "wikimedia_115231081",
+  "source_mask_iou": 1.0,
+  "source_sha256": "df6c0c01d9ca52fce266ec87ee90ae8f6c2c3a2dfb8d41f1b216c0c8da4b0ad0",
+  "submission_id": "0385253bb10423299b850b18",
+  "view_box": [
+    0,
+    0,
+    617,
+    359
+  ]
+}

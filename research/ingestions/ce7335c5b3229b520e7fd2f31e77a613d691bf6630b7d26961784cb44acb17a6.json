@@ -1,0 +1,164 @@
+{
+  "candidate_svg_sha256": "dc43980ce6e35b9f2705a7b3d57c480fcb3cb89bc7c1ab2ea2befe676f5c00d8",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+  "evidence_record": "docs/milestone-candidates/wikimedia_34964609.json",
+  "figma_candidate": "195:4632",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=195-4632",
+  "frame_id": "frame:ce7335c5b3229b520e7fd2f31e77a613d691bf6630b7d26961784cb44acb17a6",
+  "method": "Sweden: new candidate traced from the original plate with scripts/trace_source.py. Each of the 23 paths is the exact outline of the ink components that the tracing spec assigns to one figure (1 components excluded as printed annotation, 23 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 195:4632 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c10",
+      "path_sha256": "1488c5847fe7ab4b22ba838f5af4e375df193ee380b5831dd1813701448aa96f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c11",
+      "path_sha256": "6a5dbae59829cec2cc81763a0b8f1f9e00c85e81b95c7f9f9ce00b95dc7bcad7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c12",
+      "path_sha256": "79b80c3fa23cc2bbfcba026648c074fd23dff1ac0f9a91f0e40586b86d741ea1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c13",
+      "path_sha256": "6147de3c1794c0af64982b5b8d72453b325cfa61860bf7313d62a367c132396c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c15",
+      "path_sha256": "baae7631f3cd41b241de97a8af01368f76abb7a04586dd06a5cea1838f0edb80"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c16",
+      "path_sha256": "e7f4bc7a454fde84025fb8ad56d51699a91af592514d324d8c6599793f8d1a1c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c20",
+      "path_sha256": "b0039f63f217c4483473dcd0f8f483e6a3346212d700f2a7dc577e837d93d135"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c25",
+      "path_sha256": "13188de8882e581c5da907ecf44e99e78ab0cb876a5ede0edf483078c01ae176"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c26",
+      "path_sha256": "21b5d7ee9721642846712d98443bb82fe7006920e089d906949b99d26b8e9636"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c27",
+      "path_sha256": "77de7be523c77b7ae1d136d5d41b83f8b9f337365efb118dc91e73e246cc8cb0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c29",
+      "path_sha256": "12e3c22f56716fbaad3e5e7cfaa11692889e67bbc03e1127b486f157a5780ae3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c3",
+      "path_sha256": "7f2b8b5d15aca75a97698987337722b8b7be793078bf826730207650df6ab543"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c30",
+      "path_sha256": "4d429c52737466712dea7a1fa1b5b5e7dc0cc4366e1d7710489dd6f1f6e0ee3a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c31",
+      "path_sha256": "0faf15cb8608000626c70683fb33b44776f5116d3b7348cd6e66375a3805a3a6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c36",
+      "path_sha256": "d96596061d183d015313ab7ada6b29fff5b2c39bcf2f0070b6d4f9ab1d391aba"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c37",
+      "path_sha256": "d1961ecb6e2ba0e1bcbee5499fa9b9618e40816d6de9018b2ea40c4beed0d834"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c38",
+      "path_sha256": "dd513dc6d3809b642d509dc51e5be2b3963c0ffb141fb0a839d775343430e5e4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c4",
+      "path_sha256": "e2d83ca3530d86483938b14fe0bb29f07435be0cf0c84ac87ca187bd8ac68b34"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c40",
+      "path_sha256": "0d1a1782c2b315ce51b04578e90cfa6cc82ac15b9e2237d55fda0857eac9d784"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c42",
+      "path_sha256": "a63ca058bb3284be3671c8ae2b7a5da1ec164930b27851dc1f00c84d1d487908"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c43",
+      "path_sha256": "f27b49764f95be299705dd9a387a367a83f4181f8e9ca656f4795991be288a42"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c5",
+      "path_sha256": "4da175336457d601d4f33cec9d26c2e80c7bbc0a04febcd71f33988b85338e9f"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-34964609-c9",
+      "path_sha256": "c6733f736ca4a8e9d0bf8381ef03ac918c015079a81f0ccf99d7a77e55b11e15"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "wikimedia_34964609",
+  "source_mask_iou": 1.0,
+  "source_sha256": "ce7335c5b3229b520e7fd2f31e77a613d691bf6630b7d26961784cb44acb17a6",
+  "submission_id": "94316823c4fa413b087f8d6f",
+  "view_box": [
+    0,
+    0,
+    532,
+    449
+  ]
+}
