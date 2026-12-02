@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Norway (unimus:VM:14244348), 13 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:VM:14244348",
+      "source_sha256": "90e97df07561a666681828491ef62e9d2af3e13577cec14baf9cef13a291633c",
+      "source_url": "https://www.unimus.no/portal/#/photos/f5bc36e8-4688-4eaa-b207-e362140f0939",
+      "figma_board": "183:86",
+      "figma_candidate": "182:5746",
+      "figma_export_sha256": "02ddf815b42a45ccb581a5d264240b57b0f582049b25205437ce69fff2f36acf",
+      "submission_id": "c7efd5918af1586e8acbb19d",
+      "eligible_ids": [
+        "new-unimus-vm-14244348-c14"
+      ],
+      "excluded_from_count": [
+        "new-unimus-vm-14244348-c10",
+        "new-unimus-vm-14244348-c11",
+        "new-unimus-vm-14244348-c16",
+        "new-unimus-vm-14244348-c18",
+        "new-unimus-vm-14244348-c22",
+        "new-unimus-vm-14244348-c26",
+        "new-unimus-vm-14244348-c29",
+        "new-unimus-vm-14244348-c31",
+        "new-unimus-vm-14244348-c33",
+        "new-unimus-vm-14244348-c5",
+        "new-unimus-vm-14244348-c6",
+        "new-unimus-vm-14244348-c9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-f/90e97df07561a666681828491ef62e9d2af3e13577cec14baf9cef13a291633c/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 13 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 182:5746 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-f/90e97df07561a666681828491ef62e9d2af3e13577cec14baf9cef13a291633c/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "d5bda10df53448a9960630f4103d09f3685fdf6a7489ece1ed8d5c6044940a08",
+        "ink_components": 34,
+        "groups": 13,
+        "excluded_components": 0,
+        "unassigned_components": 21
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-vm-14244348-c10": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c11": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c14": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-vm-14244348-c16": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c18": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c22": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c26": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c29": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c31": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c33": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c5": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c6": "not asserted as one complete, separate figure",
+        "new-unimus-vm-14244348-c9": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

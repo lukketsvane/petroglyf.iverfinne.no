@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Leitet 8:4a / Leitet 8:4a (Vingen Leitet 4) / Askeladden 145526-4 (shfa_134452), 9 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "shfa_134452",
+      "source_sha256": "9a7c0d2f52666feba96249b202ede03b3dfa58570ab275ff5dd45d4de5081f39",
+      "source_url": "https://shfa.dh.gu.se/image/134452",
+      "figma_board": "183:37",
+      "figma_candidate": "182:4484",
+      "figma_export_sha256": "c6f63bcde7c5ad018ee1aa714618beaea583c73b7616a4daf4b6356d100edd5c",
+      "submission_id": "3a558f89c5dacacd6978d195",
+      "eligible_ids": [
+        "new-shfa-134452-c4"
+      ],
+      "excluded_from_count": [
+        "new-shfa-134452-c1",
+        "new-shfa-134452-c17",
+        "new-shfa-134452-c18",
+        "new-shfa-134452-c19",
+        "new-shfa-134452-c2",
+        "new-shfa-134452-c20",
+        "new-shfa-134452-c21",
+        "new-shfa-134452-c3"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-f/9a7c0d2f52666feba96249b202ede03b3dfa58570ab275ff5dd45d4de5081f39/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 9 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 182:4484 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-f/9a7c0d2f52666feba96249b202ede03b3dfa58570ab275ff5dd45d4de5081f39/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "8ca3f928d7dff4d5f37c769fa21f3237ffad07796ab78827e0605b508dc3c842",
+        "ink_components": 22,
+        "groups": 9,
+        "excluded_components": 13,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-134452-c1": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c17": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c18": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c19": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c2": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c20": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c21": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c3": "not asserted as one complete, separate figure",
+        "new-shfa-134452-c4": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

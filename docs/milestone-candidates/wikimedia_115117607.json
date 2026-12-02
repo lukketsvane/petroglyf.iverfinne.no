@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Ydstines (wikimedia_115117607), 8 traced paths, 3 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_115117607",
+      "source_sha256": "03c606f442c0b53eaf1771d7cb41ba3498cb71216b8b8532d974cf7e63660861",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ydstines_helleristninger_Petersen_1929_E.png",
+      "figma_board": "182:6042",
+      "figma_candidate": "182:76",
+      "figma_export_sha256": "8d9a793fbeb70d42298d76331141dad5e3311437c020f39f0a645115e0bff42b",
+      "submission_id": "47f25742a8ad126d132ae3d5",
+      "eligible_ids": [
+        "new-wikimedia-115117607-c5",
+        "new-wikimedia-115117607-g7",
+        "new-wikimedia-115117607-g9"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-115117607-c10",
+        "new-wikimedia-115117607-c11",
+        "new-wikimedia-115117607-c20",
+        "new-wikimedia-115117607-c21",
+        "new-wikimedia-115117607-c6"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-f/03c606f442c0b53eaf1771d7cb41ba3498cb71216b8b8532d974cf7e63660861/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 8 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 182:76 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-f/03c606f442c0b53eaf1771d7cb41ba3498cb71216b8b8532d974cf7e63660861/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "ca90578acfbfc1c162839c1467e3fba74fe40a73e1b40bc59977e10a7d88cbdb",
+        "ink_components": 23,
+        "groups": 8,
+        "excluded_components": 3,
+        "unassigned_components": 12
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-115117607-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117607-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117607-c20": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117607-c21": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117607-c5": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117607-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117607-g7": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117607-g9": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Lyngrabben 4:1b / Lyngrabben 4:1b (Vingen Lyngrabben 1) / Askeladden 145525-1 (shfa_134421), 6 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "shfa_134421",
+      "source_sha256": "9ff1a333ab5d8fa39791bd93f8628aaa9306a1dfd2afbd78075b619a7a3e7424",
+      "source_url": "https://shfa.dh.gu.se/image/134421",
+      "figma_board": "183:30",
+      "figma_candidate": "182:4475",
+      "figma_export_sha256": "6fdfbb1401b55ff2c02ad40d7d8229484aa220228422f441b0c5c8dc9e792060",
+      "submission_id": "c4434034be94210e56fd462f",
+      "eligible_ids": [
+        "new-shfa-134421-c1"
+      ],
+      "excluded_from_count": [
+        "new-shfa-134421-c2",
+        "new-shfa-134421-c3",
+        "new-shfa-134421-c4",
+        "new-shfa-134421-c5",
+        "new-shfa-134421-c6"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-f/9ff1a333ab5d8fa39791bd93f8628aaa9306a1dfd2afbd78075b619a7a3e7424/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 6 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 182:4475 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-f/9ff1a333ab5d8fa39791bd93f8628aaa9306a1dfd2afbd78075b619a7a3e7424/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "cb31502207f9b0d83e0806c45b58d8bea08aeac6cb51a1782844590354b68138",
+        "ink_components": 7,
+        "groups": 6,
+        "excluded_components": 1,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-134421-c1": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-134421-c2": "not asserted as one complete, separate figure",
+        "new-shfa-134421-c3": "not asserted as one complete, separate figure",
+        "new-shfa-134421-c4": "not asserted as one complete, separate figure",
+        "new-shfa-134421-c5": "not asserted as one complete, separate figure",
+        "new-shfa-134421-c6": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}
