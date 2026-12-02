@@ -178,7 +178,7 @@ def read_dbf(path: Path, encoding: str | None = None) -> list[dict[str, Any]]:
     return rows
 
 
-def read_polygonz_shapefile(shp_path: Path) -> dict[str, Any]:
+def read_polygonz_shapefile(shp_path: Path, *, record_numbers: set[int] | None = None) -> dict[str, Any]:
     """Read an ESRI ShapeType 15 (PolygonZ) .shp file using pure Python struct."""
     with shp_path.open("rb") as f:
         header = f.read(100)
@@ -200,6 +200,9 @@ def read_polygonz_shapefile(shp_path: Path) -> dict[str, Any]:
             if len(rec_hdr) < 8:
                 raise ValueError(f"Truncated record header in {shp_path}")
             rec_num, content_words = struct.unpack(">II", rec_hdr)
+            if record_numbers is not None and rec_num not in record_numbers:
+                f.seek(content_words * 2, 1)
+                continue
             content = f.read(content_words * 2)
             if len(content) != content_words * 2:
                 raise ValueError(f"Truncated record {rec_num} in {shp_path}")

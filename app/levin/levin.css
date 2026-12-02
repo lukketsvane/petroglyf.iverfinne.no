@@ -56,6 +56,8 @@
 .lv-zero { stroke: var(--secondary); stroke-width: 1.4; }
 .lv-range { stroke: var(--green); stroke-width: 2; }
 .lv-mark { fill: var(--green); stroke: var(--paper); stroke-width: 1.2; }
+.lv-hollow { fill: var(--paper); stroke: var(--green); stroke-width: 2; }
+.lv-band { fill: var(--green); opacity: .1; }
 .lv-matrix { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
 .lv-matrix caption { text-align: left; font-weight: 600; margin-bottom: 12px; }
 .lv-matrix td, .lv-matrix th { padding: 9px 5px; border-top: 1px solid var(--rule); }

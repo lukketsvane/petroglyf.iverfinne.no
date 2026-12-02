@@ -1,5 +1,6 @@
 import geometry from '../../research/results/levin-kalnes.json';
 import study from '../../research/results/levin-panel-memory.json';
+import RevisionResults from './revision-results';
 
 const f = study.crew_forecast;
 const pairs = study.overlaps;
@@ -80,6 +81,7 @@ export default function Findings() {
   return <div className="lv-findings" id="resultat">
     <header><h2>Kva viser målingane?</h2>
       <p className="lv-lead">Eit hogg kan vise at nokon kom attende. Om det eldre hogget styrte det neste, er eit anna spørsmål.</p></header>
+    <RevisionResults/>
     <section className="lv-study"><div className="lv-copy">
       <h3>Nærleik på Kalnes</h3>
       <p>På avteikning A ligg den rette lina nærast med ein medianfordel på {num(-geometry.traces[0].primary.pairedGain,2)} biletpunkt. På B har relinga ein fordel på {num(geometry.traces[1].primary.pairedGain,2)}. Begge utslaga er mindre enn eitt biletpunkt, og strekane er mykje breiare.</p>
@@ -105,7 +107,7 @@ export default function Findings() {
       <table className="lv-matrix"><caption>{revisions.longest.panel} · éin båt gjennom tre fasar</caption>
         <thead><tr><th scope="col">Fase</th><th scope="col">År f.Kr.</th><th scope="col">Rista flate</th></tr></thead>
         <tbody>{revisions.longest.stages.map(s=><tr key={s.id}><th scope="row">{s.phase}</th><td>{s.older_bce}–{s.younger_bce}</td><td>{num(s.area,3)} m²</td></tr>)}</tbody>
-      </table><figcaption><strong>Registrert flate i plan.</strong> Fasane ordnar hendingane. Dei daterer ikkje kvart hogg til eit bestemt år.</figcaption>
+      </table><figcaption><strong>Areal slik det står i kjeldetabellen.</strong> Dei horisontale omrissa er målte separat. Fasane ordnar hendingane og gir romslege tidsintervall.</figcaption>
     </figure></section>
     <section className="lv-study"><div className="lv-copy">
       <h3>Kven hogg over båten?</h3>
@@ -128,7 +130,7 @@ export default function Findings() {
       </details>
       <details><summary>Data og etterprøving</summary>
         <p>Båttabellen omfattar {f.ships} ulike ID-ar frå {f.panels} felt. Vi las fase, skrogtype og mannskap frå den versjonsfesta tabellen. Overhoggingane kjem frå ein eigen tabell i same utgjeving. Analysane er utforskande.</p>
-        <p><a href="/levin/maalingar.json">Alle målingane (JSON)</a> · <a href="https://doi.org/10.5281/zenodo.22644490">Datasett v1.0.0</a> · <a href={repo+'levin_panel_memory.py'}>Feltanalyse</a> · <a href={repo+'levin-kalnes.mjs'}>Kalnes-måling</a></p>
+        <p><a href="/levin/maalingar.json">Alle målingane (JSON)</a> · <a href="https://doi.org/10.5281/zenodo.22644490">Datasett v1.0.0</a> · <a href={repo+'levin_revision_geometry.py'}>Omarbeiding og fotspor</a> · <a href={repo+'levin_panel_memory.py'}>Feltanalyse</a> · <a href={repo+'levin-kalnes.mjs'}>Kalnes-måling</a></p>
       </details>
     </section>
   </div>;
