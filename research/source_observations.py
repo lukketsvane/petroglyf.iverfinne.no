@@ -19,6 +19,12 @@ SOURCES = {
         "https://www.hirada.org/about",
         ("motifs.json",),
     ),
+    "hirada_surfaces": (
+        "rock_art_surface",
+        "https://www.hirada.org/api/apply-filters",
+        "https://www.hirada.org/about",
+        ("surfaces.jsonl",),
+    ),
     "era": (
         "panel_motif_count",
         "https://doi.org/10.5284/1138794",
@@ -156,6 +162,49 @@ def hirada(files):
     codes = Counter(row[1] for row in entries)
     for record_id, code, parent_id, attributes in sorted(entries):
         yield record_id, code, parent_id, "unique" if ids[record_id] == codes[code] == 1 else "conflict", None, attributes
+
+
+def hirada_surfaces(files):
+    seen_ids, seen_codes = set(), set()
+    for line in files["surfaces.jsonl"].splitlines():
+        row = json.loads(line)
+        record_id = str(UUID(row["record_id"]))
+        code = row["observed_surface_code_prefix"]
+        accepted, conflicts = row["accepted_motif_links"], row["conflicting_motif_links"]
+        if (record_id in seen_ids or code in seen_codes or not re.fullmatch(r"[A-Z]{3}-.+[-.]Su[0-9]+", code)
+                or row["source_id"] != "hirada" or row["record_kind"] != "rock_art_surface"
+                or type(accepted) is not int or type(conflicts) is not int
+                or accepted < 0 or conflicts < 0 or accepted + conflicts == 0):
+            raise ValueError(f"Invalid or repeated HiRADa surface identity: {record_id!r}")
+        seen_ids.add(record_id)
+        seen_codes.add(code)
+        attributes = {"motif_source_id": "hirada", "code_provenance": "observed_motif_code_prefix",
+                      "accepted_motif_links": accepted, "conflicting_motif_links": conflicts}
+        yield record_id, code, "hirada", "unique", None, canonical(attributes)
+    if not seen_ids:
+        raise ValueError("Empty HiRADa surface inventory")
+
+
+def verify_hirada_surface_links(db):
+    pattern = re.compile(r"([A-Z]{3}-.+[-.]Su[0-9]+)[-.]Mo[0-9]+.*")
+    motif_links = Counter()
+    for identifier, code, status in db.execute(
+        "SELECT parent_id,record_code,identity_status FROM source_observations WHERE source_id='hirada'"
+    ):
+        prefix = pattern.fullmatch(code)
+        if not prefix:
+            raise ValueError(f"HiRADa motif code has no surface prefix: {code!r}")
+        motif_links[identifier, prefix[1], status] += 1
+    surface_links = {}
+    for identifier, prefix, attributes in db.execute(
+        "SELECT record_id,record_code,attributes FROM source_observations WHERE source_id='hirada_surfaces'"
+    ):
+        values = json.loads(attributes)
+        for status, field in (("unique", "accepted_motif_links"), ("conflict", "conflicting_motif_links")):
+            if values[field]:
+                surface_links[identifier, prefix, status] = values[field]
+    if motif_links != surface_links:
+        raise ValueError("HiRADa surface snapshot differs from the motif parent links")
 
 
 def csv_rows(data, delimiter=",", legacy_encoding="cp1252"):
@@ -514,13 +563,15 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
-            "hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
+            "hirada": hirada, "hirada_surfaces": hirada_surfaces, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
+    if "hirada_surfaces" in sources:
+        verify_hirada_surface_links(db)
 
 
 def summary(db):

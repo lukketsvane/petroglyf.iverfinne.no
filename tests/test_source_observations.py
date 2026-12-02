@@ -42,19 +42,27 @@ class SourceObservationsTest(unittest.TestCase):
         rows = [unique, unique, motif(2, "-Mo002"), motif(3, "-Mo002"), motif(4, "-Mo003"),
                 motif(4, "-Mo003", "da6aecef-c246-4f40-926d-9402dd1cf0a1")]
         files = {"motifs.json": json.dumps(rows).encode()}
+        surface = {"record_id": unique["surface_id"], "source_id": "hirada", "record_kind": "rock_art_surface",
+                   "observed_surface_code_prefix": "IND-LAD-SNR-Zo01-Ro0007-Su01",
+                   "accepted_motif_links": 1, "conflicting_motif_links": 4}
+        sources = {"hirada": files, "hirada_surfaces": {"surfaces.jsonl": json.dumps(surface).encode()}}
         with sqlite3.connect(":memory:") as db:
             db.execute("PRAGMA foreign_keys=ON")
-            source_observations.apply(db, {"hirada": files})
+            source_observations.apply(db, sources)
             self.assertEqual(source_observations.summary(db)["hirada"], {
                 "record_kind": "individual_motif", "unique_records": 1, "conflicted_rows": 4,
             })
             attributes, count = db.execute(
-                "SELECT attributes,reported_count FROM source_observations WHERE identity_status='unique'"
+                "SELECT attributes,reported_count FROM source_observations WHERE source_id='hirada' AND identity_status='unique'"
             ).fetchone()
             self.assertIsNone(count)
             self.assertIsNone(json.loads(attributes)["height"])
             self.assertNotIn("comments_motif", json.loads(attributes))
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        surface["accepted_motif_links"] = 2
+        sources["hirada_surfaces"]["surfaces.jsonl"] = json.dumps(surface).encode()
+        with sqlite3.connect(":memory:") as db, self.assertRaisesRegex(ValueError, "surface snapshot differs"):
+            source_observations.apply(db, sources)
 
     def test_era_preserves_the_reported_count_without_expanding_it(self):
         files = {
