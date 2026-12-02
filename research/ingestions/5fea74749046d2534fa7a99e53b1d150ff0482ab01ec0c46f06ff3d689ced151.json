@@ -1,0 +1,122 @@
+{
+  "candidate_svg_sha256": "1303b26e3b50c29e38987e4045d45c49b0d1f776488e47af5437e3069aae240b",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+  "evidence_record": "docs/milestone-candidates/unimus-VM-14244693.json",
+  "figma_candidate": "182:2928",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=182-2928",
+  "frame_id": "frame:5fea74749046d2534fa7a99e53b1d150ff0482ab01ec0c46f06ff3d689ced151",
+  "method": "Norway: new candidate traced from the original plate with scripts/trace_source.py. Each of the 16 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 5 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 182:2928 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c10",
+      "path_sha256": "2fd1ddc44beb12db32311d5c983a36769c0ab90efccc5417b437332a8a43240b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c11",
+      "path_sha256": "312369bb56c3f083e1194c12288ddad49a9ab634fbbd2d29a1031c7d5ecea68b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c12",
+      "path_sha256": "f113f2cb63057529f4c76258a2f11f5109def66685d5090857e0982d346ed8d7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c14",
+      "path_sha256": "9b461134657c6e7827a8bca12c19c14e98dec7519e6742c011e4acce9da6ac48"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c16",
+      "path_sha256": "3f6ce3863211486af99edb0756e654d7130cfc3089076458f765aefb52b0d478"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c21",
+      "path_sha256": "aa67e2208b9f363702f67042d434d60581292e236b90a70e0bde385fd3b94237"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c3",
+      "path_sha256": "a503d97ebfc466cc40360d1282f61fa0aff089aa2105a23ae51e34ece42c18b9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c4",
+      "path_sha256": "b172ab60a4fa8e449a04212e86fdcf70b55f7ef9a30ed990282c4c8431737eaf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c5",
+      "path_sha256": "a2b4734a3212f6d5db2f47f55aa2935c3f2c80a65fc5987f1ecaea0af1768b5c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c6",
+      "path_sha256": "efae65c299f4e0c43b33c33cb6d177d5d35029c2a4bf3bd4cd265e06d15d9fad"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c7",
+      "path_sha256": "6852b22e7b7d7c0657f1831ec1c5e1a0aa9a85d9474e10ca758cfd848fe6b67f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c8",
+      "path_sha256": "6999957da3950150e10326d8c05e7bfb631af73702588aa8e35e84f550561b33"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-c9",
+      "path_sha256": "3b52db96a346267b351c3bf49beac550e5eeae3b2a06a54fdbfe54bb13a8a250"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-dot-13",
+      "path_sha256": "2747839c1a3b095a987a551fc9cd26e77bc28cc4198e161751dc3b8bacccc283"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-dot-15",
+      "path_sha256": "c242a2fc8ea5cb0c63db1f9d7837d24126ae71609ebcf237473471901c0b3bcd"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-vm-14244693-dot-18",
+      "path_sha256": "7a31cdfc20858c35e3a1514695ee560bb401ba6e63ed21b350ba30e774e13e36"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:VM:14244693",
+  "source_mask_iou": 1.0,
+  "source_sha256": "5fea74749046d2534fa7a99e53b1d150ff0482ab01ec0c46f06ff3d689ced151",
+  "submission_id": "809e14a0e9efce85b1741c74",
+  "view_box": [
+    0,
+    0,
+    640,
+    457
+  ]
+}

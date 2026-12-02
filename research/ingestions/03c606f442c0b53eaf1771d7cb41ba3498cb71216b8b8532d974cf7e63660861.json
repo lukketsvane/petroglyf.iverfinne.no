@@ -1,0 +1,74 @@
+{
+  "candidate_svg_sha256": "8d9a793fbeb70d42298d76331141dad5e3311437c020f39f0a645115e0bff42b",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups",
+  "evidence_record": "docs/milestone-candidates/wikimedia_115117607.json",
+  "figma_candidate": "182:76",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=182-76",
+  "frame_id": "frame:03c606f442c0b53eaf1771d7cb41ba3498cb71216b8b8532d974cf7e63660861",
+  "method": "Ydstines: new candidate traced from the original plate with scripts/trace_source.py. Each of the 8 paths is the exact outline of the ink components that the tracing spec assigns to one figure (3 components excluded as printed annotation, 12 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 182:76 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c10",
+      "path_sha256": "701f217459aab90eae642ca4d8efdd11b84283e7cec8b5da66975e49a0355f50"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c11",
+      "path_sha256": "b9d27c3e4fbe4aa9baaebe2f5ab6fae4b57bd36a5a0da7e9381459877d32db44"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c20",
+      "path_sha256": "06cbc50d254030f84545f50539a1d441aa90d67f83ec81f6d4f88bbc58aa5e1f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c21",
+      "path_sha256": "3b82bf91a33ad0bba29981a1aafa0b33e4c727864007734e5e303691455fdade"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c5",
+      "path_sha256": "f56695e8929eb30e2fbca2021807a1efc57eb8d7dea769aeb932ecec45879408"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-c6",
+      "path_sha256": "ff47f2f5e7d96167c5a30cd40d676274d95fc28a17b7c8716513be200f947add"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-g7",
+      "path_sha256": "8c7805e4dd73152f00e65f01ceba304825da91be42f1cc68070e961692a13d58"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-115117607-g9",
+      "path_sha256": "9fa4dbd00cd4bba28f51e11ea6821670542cf7a4b9ad18a664e4174fd3d13251"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "wikimedia_115117607",
+  "source_mask_iou": 1.0,
+  "source_sha256": "03c606f442c0b53eaf1771d7cb41ba3498cb71216b8b8532d974cf7e63660861",
+  "submission_id": "47f25742a8ad126d132ae3d5",
+  "view_box": [
+    0,
+    0,
+    617,
+    428
+  ]
+}
