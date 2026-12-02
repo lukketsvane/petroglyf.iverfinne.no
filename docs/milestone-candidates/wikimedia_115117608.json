@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Ydstines (wikimedia_115117608), 6 traced paths, 4 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_115117608",
+      "source_sha256": "fae65f72308316895ea8d23a7c308b2f2dcefed0c42d9ba3a267d70fa6ffde7c",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ydstines_helleristninger_Petersen_1929_F.png",
+      "figma_board": "196:9",
+      "figma_candidate": "195:2398",
+      "figma_export_sha256": "9597969c2d7927e98299c394ecdd4e29e36febf1bedda3e4b8f0aac88f411342",
+      "submission_id": "cfc2c4ed8bc8380a8f8c6d14",
+      "eligible_ids": [
+        "new-wikimedia-115117608-c14",
+        "new-wikimedia-115117608-c16",
+        "new-wikimedia-115117608-g11",
+        "new-wikimedia-115117608-g7"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-115117608-c24",
+        "new-wikimedia-115117608-c6"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-a/fae65f72308316895ea8d23a7c308b2f2dcefed0c42d9ba3a267d70fa6ffde7c/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 6 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 195:2398 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-a/fae65f72308316895ea8d23a7c308b2f2dcefed0c42d9ba3a267d70fa6ffde7c/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "8a257ebd3d4f107ab576b27a8878d62d4e70a7a08afdc8882f21e7f376f77ba9",
+        "ink_components": 26,
+        "groups": 6,
+        "excluded_components": 4,
+        "unassigned_components": 15
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-115117608-c14": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117608-c16": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117608-c24": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117608-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117608-g11": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117608-g7": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

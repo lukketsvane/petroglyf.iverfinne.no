@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Sweden (wikimedia_34964609), 23 traced paths, 2 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_34964609",
+      "source_sha256": "ce7335c5b3229b520e7fd2f31e77a613d691bf6630b7d26961784cb44acb17a6",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Scandinavian_Civilization_-_rock_carvings.jpg",
+      "figma_board": "196:37",
+      "figma_candidate": "195:4632",
+      "figma_export_sha256": "dc43980ce6e35b9f2705a7b3d57c480fcb3cb89bc7c1ab2ea2befe676f5c00d8",
+      "submission_id": "94316823c4fa413b087f8d6f",
+      "eligible_ids": [
+        "new-wikimedia-34964609-c26",
+        "new-wikimedia-34964609-c9"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-34964609-c10",
+        "new-wikimedia-34964609-c11",
+        "new-wikimedia-34964609-c12",
+        "new-wikimedia-34964609-c13",
+        "new-wikimedia-34964609-c15",
+        "new-wikimedia-34964609-c16",
+        "new-wikimedia-34964609-c20",
+        "new-wikimedia-34964609-c25",
+        "new-wikimedia-34964609-c27",
+        "new-wikimedia-34964609-c29",
+        "new-wikimedia-34964609-c3",
+        "new-wikimedia-34964609-c30",
+        "new-wikimedia-34964609-c31",
+        "new-wikimedia-34964609-c36",
+        "new-wikimedia-34964609-c37",
+        "new-wikimedia-34964609-c38",
+        "new-wikimedia-34964609-c4",
+        "new-wikimedia-34964609-c40",
+        "new-wikimedia-34964609-c42",
+        "new-wikimedia-34964609-c43",
+        "new-wikimedia-34964609-c5"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-a/ce7335c5b3229b520e7fd2f31e77a613d691bf6630b7d26961784cb44acb17a6/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 23 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 195:4632 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-a/ce7335c5b3229b520e7fd2f31e77a613d691bf6630b7d26961784cb44acb17a6/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "7f8aa76fcf384a015c2482b1f678021bd30fb7883a5d554103f8cfebcfd0001b",
+        "ink_components": 47,
+        "groups": 23,
+        "excluded_components": 1,
+        "unassigned_components": 23
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-34964609-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c13": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c15": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c16": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c20": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c25": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c26": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-34964609-c27": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c29": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c3": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c30": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c31": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c36": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c37": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c38": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c4": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c40": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c42": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c43": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c5": "not asserted as one complete, separate figure",
+        "new-wikimedia-34964609-c9": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

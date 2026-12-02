@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Selbustrand (wikimedia_116518314), 11 traced paths, 2 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_116518314",
+      "source_sha256": "c729ccba1154cc31015f705d2348e58c24fc67649387203e364a1c23c4fd0327",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Selbustrand_rock_art_Solem_II.jpg",
+      "figma_board": "198:163",
+      "figma_candidate": "195:4618",
+      "figma_export_sha256": "65e270dd18973b407749c2ad5e8ec745ae19d846db7902b76d8b7849f99ae762",
+      "submission_id": "c50b7e79f0aad5fc9fa835cd",
+      "eligible_ids": [
+        "new-wikimedia-116518314-c3",
+        "new-wikimedia-116518314-c5"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-116518314-c1",
+        "new-wikimedia-116518314-c10",
+        "new-wikimedia-116518314-c12",
+        "new-wikimedia-116518314-c2",
+        "new-wikimedia-116518314-c4",
+        "new-wikimedia-116518314-c6",
+        "new-wikimedia-116518314-c9",
+        "new-wikimedia-116518314-dot-11",
+        "new-wikimedia-116518314-dot-8"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-a/c729ccba1154cc31015f705d2348e58c24fc67649387203e364a1c23c4fd0327/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 11 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 195:4618 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-a/c729ccba1154cc31015f705d2348e58c24fc67649387203e364a1c23c4fd0327/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "cfb980e25b8c39931c938fd74230dca7178bac91cbecbe981c9eace473a0e7d0",
+        "ink_components": 12,
+        "groups": 11,
+        "excluded_components": 0,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-116518314-c1": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c2": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c3": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518314-c4": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c5": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518314-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-c9": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518314-dot-11": "round mark",
+        "new-wikimedia-116518314-dot-8": "round mark"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Skogerveien, Drammen (unimus:KHM:14488917), 9 traced paths, 4 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14488917",
+      "source_sha256": "c18d5481f320be993cdd9b791dc7347a4fdb23d1ae39255a9faf5154bc7edb02",
+      "source_url": "https://www.unimus.no/portal/#/photos/af7395b2-c293-44cd-a726-66312b97e8d5",
+      "figma_board": "198:135",
+      "figma_candidate": "195:2386",
+      "figma_export_sha256": "d04ed11213ae77e6d2a1f468a9a0de9e3d9198b40a1538ec703fc80f40fae6a1",
+      "submission_id": "194abd90464e1e14bf3d8fce",
+      "eligible_ids": [
+        "new-unimus-khm-14488917-c34",
+        "new-unimus-khm-14488917-c36",
+        "new-unimus-khm-14488917-c37",
+        "new-unimus-khm-14488917-c40"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14488917-c32",
+        "new-unimus-khm-14488917-c39",
+        "new-unimus-khm-14488917-c41",
+        "new-unimus-khm-14488917-c43",
+        "new-unimus-khm-14488917-c44"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-a/c18d5481f320be993cdd9b791dc7347a4fdb23d1ae39255a9faf5154bc7edb02/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 9 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 195:2386 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-a/c18d5481f320be993cdd9b791dc7347a4fdb23d1ae39255a9faf5154bc7edb02/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "642e9204a3e8a436225869986e24053abd680c4dbc1255e7380762cfbe0bccf3",
+        "ink_components": 44,
+        "groups": 9,
+        "excluded_components": 3,
+        "unassigned_components": 32
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14488917-c32": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488917-c34": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488917-c36": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488917-c37": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488917-c39": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488917-c40": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488917-c41": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488917-c43": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488917-c44": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

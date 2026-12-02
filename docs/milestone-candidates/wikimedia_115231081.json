@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Strand (wikimedia_115231081), 12 traced paths, 4 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_115231081",
+      "source_sha256": "df6c0c01d9ca52fce266ec87ee90ae8f6c2c3a2dfb8d41f1b216c0c8da4b0ad0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Helleristninger_Strand_Gjessing_1936.png",
+      "figma_board": "198:16",
+      "figma_candidate": "195:2407",
+      "figma_export_sha256": "00e3d6fe20d94799fb8174654ff6283586a5a2d9c468e41b4e4a2aae65afa0a2",
+      "submission_id": "0385253bb10423299b850b18",
+      "eligible_ids": [
+        "new-wikimedia-115231081-c3",
+        "new-wikimedia-115231081-c5",
+        "new-wikimedia-115231081-c7",
+        "new-wikimedia-115231081-c9"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-115231081-c1",
+        "new-wikimedia-115231081-c10",
+        "new-wikimedia-115231081-c11",
+        "new-wikimedia-115231081-c12",
+        "new-wikimedia-115231081-c13",
+        "new-wikimedia-115231081-c17",
+        "new-wikimedia-115231081-c2",
+        "new-wikimedia-115231081-c8"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-a/df6c0c01d9ca52fce266ec87ee90ae8f6c2c3a2dfb8d41f1b216c0c8da4b0ad0/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 12 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 195:2407 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-a/df6c0c01d9ca52fce266ec87ee90ae8f6c2c3a2dfb8d41f1b216c0c8da4b0ad0/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "d48e60a3613345dc742009e354f70614d013d50a3cf760f99234f3fa352f4931",
+        "ink_components": 17,
+        "groups": 12,
+        "excluded_components": 0,
+        "unassigned_components": 5
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-115231081-c1": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c13": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c17": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c2": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c3": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115231081-c5": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115231081-c7": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115231081-c8": "not asserted as one complete, separate figure",
+        "new-wikimedia-115231081-c9": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}
