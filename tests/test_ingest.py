@@ -4,9 +4,10 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from research import ingest
-from research.figma_review import frame_record, svg_bytes
+from research.figma_review import export_frame, frame_record, submit, svg_bytes
 from research.workbench import queue_rows
 from research.scenes import allowed_elements, build_scenes, validate_scenes
 
@@ -44,12 +45,12 @@ class Fixture:
     def element(self, path_id, source="source_a"):
         return f"fg_{self.sha[source][:12]}_{path_id}"
 
-    def catalogue(self, annotations=None, hook=None):
+    def catalogue(self, annotations=None, hook=None, blank_source=None):
         db = sqlite3.connect(":memory:")
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript("""
             CREATE TABLE sources(source_id TEXT PRIMARY KEY,sha256 TEXT,raw_path TEXT,source_url TEXT,rights_holder TEXT,licence TEXT,
-                source_archive TEXT,site TEXT,region TEXT,country TEXT,licence_url TEXT,commercial_ok INTEGER);
+                source_archive TEXT,site TEXT,region TEXT,country TEXT,licence_url TEXT,commercial_ok INTEGER,quarantined INTEGER DEFAULT 0);
             CREATE TABLE source_audit(source_id TEXT PRIMARY KEY REFERENCES sources(source_id),raw_status TEXT);
             CREATE TABLE figures(figure_id TEXT PRIMARY KEY,source_id TEXT,sha256 TEXT,crop_x INTEGER,crop_y INTEGER,crop_w INTEGER,crop_h INTEGER,
                 scale_calibrated INTEGER,motif_class TEXT,svg_figures_d TEXT,svg_path TEXT,dual_trace_qa_status TEXT,site_panel_id TEXT,lat REAL,lon REAL,
@@ -60,7 +61,7 @@ class Fixture:
             CREATE VIEW figure_catalog AS SELECT figure_id,view_box,svg_sha256 FROM figure_audit;
         """)
         for name in self.BOXES:
-            db.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (name, self.sha[name], f"raw/{name}.jpg", "https://example.org/" + name,
+            db.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?,?,0)", (name, self.sha[name], f"raw/{name}.jpg", "https://example.org/" + name,
                        "Fixture archive", "CC BY 4.0", "fixture", "Site of " + name, "Region", "NO", "https://creativecommons.org/licenses/by/4.0/", 1))
             db.execute("INSERT INTO source_audit VALUES (?,'matched')", (name,))
         place = ("panel-1", 60.5, 10.5, "site_centroid", 100.0, "gazetteer")
@@ -73,6 +74,8 @@ class Fixture:
             ("hr_boat", "0 0 100 50", "a", "site-1", "exact", "reported"), ("hr_scale", "0 0 20 10", "b", "site-1", "exact", "reported"),
             ("hr_other", "0 0 40 40", "c", None, "unlinked", "missing")])
         db.execute("INSERT INTO atlas_decisions VALUES ('hr_scale','exclude')")
+        if blank_source:
+            db.execute("DELETE FROM figures WHERE source_id=?", (blank_source,))
         file = self.root / "annotations.json"
         file.write_text(json.dumps(annotations or {"schema_version": 1}), encoding="utf8")
         build_scenes(db, self.archive, file, hook and (lambda: hook(db)))
@@ -175,6 +178,41 @@ class IngestTests(unittest.TestCase):
             db.execute("INSERT INTO ingested_elements VALUES (?,?,'new-a-boat',?,'eligible')", ("fg_other", f.frame, "0" * 64))
         with self.assertRaises(sqlite3.IntegrityError):
             db.execute("INSERT INTO ingestions SELECT * FROM ingestions")
+
+    def test_source_only_frame_can_submit_and_replay_without_archived_geometry(self):
+        f = self.f
+        source = "source_b"
+        record = {"source_id": source, "sha256": f.sha[source], "width_px": 40, "height_px": 40}
+        annotations = {"schema_version": 1, "source_only_frames": [record]}
+        db = f.catalogue(annotations, blank_source=source)
+        frame = "frame:" + f.sha[source]
+        self.assertEqual(queue_rows(db, [source])[0]["archived_regions"], 0)
+        manifest = export_frame(db, f.root / "pack", frame)
+        self.assertEqual(manifest["elements"], [])
+        self.assertFalse(db.execute("SELECT 1 FROM scenes WHERE frame_id=?", (frame,)).fetchone())
+        svg = f.root / "new.svg"
+        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path id="new-b" d="M1 1H3V3Z" fill="#171717" fill-rule="evenodd"/></svg>', encoding="utf8")
+        with patch("research.figma_review.ARCHIVE", f.archive):
+            folder = submit(db, f.root / "pack", svg, "Reviewer", "Native tracing", "https://www.figma.com/design/fixture?node-id=1-2", f.submissions)
+        evidence = f.write_evidence(folder.name, ["new-b"], [], source=source, name="blank.json")
+        self.assertEqual(self.add(db, evidence)[0]["eligible"], 1)
+        rebuilt = f.catalogue(annotations, self.apply, blank_source=source)
+        self.assertEqual(ingest.summary(rebuilt)["archived_regions_beside_candidates"], 0)
+        self.assertEqual(ingest.check(rebuilt, f.root, f.registry, f.submissions)["eligible_candidate_groups"], 1)
+        self.assertEqual(rebuilt.execute("SELECT kind FROM scenes WHERE frame_id=?", (frame,)).fetchall(), [("candidate_composition",)])
+        record["width_px"] = 41
+        with self.assertRaisesRegex(ValueError, "unique native dimensions"):
+            f.catalogue(annotations, blank_source=source)
+        record["width_px"] = 40
+        record["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "verified original"):
+            f.catalogue(annotations, blank_source=source)
+
+    def test_frame_with_catalogued_figures_still_rejects_missing_geometry(self):
+        db = self.f.catalogue()
+        db.execute("UPDATE figures SET svg_figures_d=NULL WHERE source_id='source_b'")
+        with self.assertRaisesRegex(ValueError, "no vector geometry"):
+            frame_record(db, "frame:" + self.f.sha["source_b"])
 
     def test_existing_outputs_do_not_contain_candidates(self):
         db = self.ingested()

@@ -165,9 +165,26 @@ def scene_summary(db):
     }
 
 
+def register_source_only_frames(db, records, dimensions):
+    for record in records:
+        source_id, sha = record["source_id"], record["sha256"]
+        width, height = record["width_px"], record["height_px"]
+        source = db.execute("SELECT s.sha256,sa.raw_status FROM sources s JOIN source_audit sa USING(source_id) "
+                            "WHERE s.source_id=? AND s.quarantined=0", (source_id,)).fetchone()
+        require(source and tuple(source) == (sha,"matched"), f"Source-only frame requires a verified original: {source_id}")
+        require(type(width) is int and type(height) is int and dimensions.get(sha) == {(width,height)},
+                f"Source-only frame requires unique native dimensions: {source_id}")
+        require(not db.execute("SELECT 1 FROM source_frames WHERE source_id=? OR frame_id=?",
+                               (source_id,"frame:"+sha)).fetchone(), f"Source-only frame already registered: {source_id}")
+        db.execute("INSERT INTO source_frames VALUES (?,?,?,?,?,?,?)", ("frame:"+sha,source_id,width,height,"reported_dimensions",
+                   "source_image_px_x_right_y_down","partial_or_unknown"))
+
+
 def build_scenes(db,archive,annotations=ANNOTATIONS,before_annotations=None):
     db.executescript(SCHEMA)
     dims=source_dimensions(Path(archive))
+    authored=json.loads(Path(annotations).read_text(encoding="utf-8"))
+    require(authored["schema_version"]==1,"Unsupported scene annotation version")
     frames={}
     for source_id,sha,w,h in db.execute("SELECT source_id,sha256,max(crop_x+crop_w),max(crop_y+crop_h) FROM figures GROUP BY source_id,sha256 ORDER BY source_id"):
         require(w>0 and h>0,"Invalid source extent")
@@ -177,6 +194,7 @@ def build_scenes(db,archive,annotations=ANNOTATIONS,before_annotations=None):
         db.execute("INSERT INTO source_frames VALUES (?,?,?,?,?,?,?)",(frame,source_id,fw,fh,status,"source_image_px_x_right_y_down","partial_or_unknown"))
         db.execute("INSERT INTO scenes VALUES (?,?,?,?,?,?,?)",(root,frame,None,"source_composition","unreviewed","Reassembly of existing traced regions","Shared source SHA-256 and native crop coordinates; no archaeological scene membership inferred."))
         frames[source_id]=(frame,root)
+    register_source_only_frames(db, authored.get("source_only_frames", []), dims)
     for fid,source_id,x,y,w,h,vb,scale,motif in db.execute("SELECT f.figure_id,f.source_id,crop_x,crop_y,crop_w,crop_h,view_box,scale_calibrated,motif_class FROM figures f JOIN figure_audit USING(figure_id) ORDER BY f.figure_id"):
         require(not scale and vb and tuple(map(float,vb.split()))==(0,0,w,h),f"Unverified native crop transform: {fid}")
         frame,root=frames[source_id]
@@ -184,8 +202,6 @@ def build_scenes(db,archive,annotations=ANNOTATIONS,before_annotations=None):
         db.execute("INSERT INTO scene_members VALUES (?,?,?)",(root,fid,"Recorded source-frame placement"))
     if before_annotations:
         before_annotations()
-    authored=json.loads(Path(annotations).read_text(encoding="utf-8"))
-    require(authored["schema_version"]==1,"Unsupported scene annotation version")
     for table in ("scenes","elements","scene_members","element_relations","scene_relations"):
         for r in authored.get(table,[]):
             require(r.get("evidence","").strip(),f"Missing annotation evidence in {table}")

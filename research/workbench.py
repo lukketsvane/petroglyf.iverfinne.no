@@ -47,7 +47,8 @@ def queue_rows(db, source_ids=None):
         sum(CASE WHEN f.dual_trace_qa_status='verified_pass' THEN 1 ELSE 0 END) AS trace_agreements,
         sum(CASE WHEN f.dual_trace_qa_status='not_dual_traced' THEN 1 ELSE 0 END) AS not_dual_traced
     FROM source_frames sf JOIN sources s USING(source_id) JOIN source_audit sa USING(source_id)
-    JOIN elements e USING(frame_id) JOIN figures f USING(figure_id)
+    LEFT JOIN elements e ON e.frame_id=sf.frame_id AND e.kind='archive_trace'
+    LEFT JOIN figures f USING(figure_id)
     LEFT JOIN atlas_decisions ad USING(figure_id)
     """
     params = ()

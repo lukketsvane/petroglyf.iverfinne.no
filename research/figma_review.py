@@ -61,7 +61,8 @@ def frame_record(db, frame_id):
                  qa=r[10], view_box=r[11], archive_sha256=r[12], review_status=r[13], motif_class=r[14])
         e["excluded"] = e["decision"] == "exclude" or e["review_status"] == "rejected" or e["motif_class"] == "non_motif_artifact"
         elements.append(e)
-    if not elements:
+    if not elements and (meta["raw_status"] != "matched" or meta["dimensions_status"] != "reported_dimensions"
+                         or db.execute("SELECT 1 FROM figures WHERE source_id=? LIMIT 1", (meta["source_id"],)).fetchone()):
         raise ValueError("Frame has no vector geometry: " + frame_id)
     return meta, elements
 
