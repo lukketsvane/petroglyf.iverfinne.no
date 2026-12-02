@@ -1,0 +1,38 @@
+{
+  "candidate_svg_sha256": "6e08d43a185acac9f868607d6cbecf369650070311006ab5e2e9c95b740dc054",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14310426.json",
+  "figma_candidate": "190:10684",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=190-10684",
+  "frame_id": "frame:6fb618468d6e97e689d081eeb5a1c7487226049a78d39677585211ddbe31b4fb",
+  "method": "Evje, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 2 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 190:10684 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14310426-c1",
+      "path_sha256": "ee15e00ef3fa02dfb8db32d908bcc6d8f440e41c3d09474ea4ca9e879ea67d14"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14310426-c2",
+      "path_sha256": "80e5aa6c1e2944aa0d6c6891e8d121c0cb824bdd3df8fbb88d21cbd70d5e6e3e"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14310426",
+  "source_mask_iou": 1.0,
+  "source_sha256": "6fb618468d6e97e689d081eeb5a1c7487226049a78d39677585211ddbe31b4fb",
+  "submission_id": "1bb8b771c6ed23fe3a9b26e7",
+  "view_box": [
+    0,
+    0,
+    515,
+    480
+  ]
+}

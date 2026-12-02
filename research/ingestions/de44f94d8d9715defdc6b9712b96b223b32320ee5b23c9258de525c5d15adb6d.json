@@ -1,0 +1,44 @@
+{
+  "candidate_svg_sha256": "bff364fce6bf61587a2ecd158a076db0e479e886a9978b27531a08845634229a",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14310557.json",
+  "figma_candidate": "190:7212",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=190-7212",
+  "frame_id": "frame:de44f94d8d9715defdc6b9712b96b223b32320ee5b23c9258de525c5d15adb6d",
+  "method": "Hauge Østre II, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 3 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 190:7212 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14310557-c1",
+      "path_sha256": "530f457690b0f4ea282c2c80311a64acaf778a4a988cebcb12de73e89ef90da9"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14310557-c2",
+      "path_sha256": "b5e6b54a46bb89764916a5c591e62e5d9e74218f15077f094a580935742d8c4c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14310557-c3",
+      "path_sha256": "7bd3a5a1489abbaf2ddd5500f7a10cdee4bd5ae82b98f4f109eaaff3036cf859"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14310557",
+  "source_mask_iou": 1.0,
+  "source_sha256": "de44f94d8d9715defdc6b9712b96b223b32320ee5b23c9258de525c5d15adb6d",
+  "submission_id": "615c93c28309b13a6bd45741",
+  "view_box": [
+    0,
+    0,
+    640,
+    344
+  ]
+}

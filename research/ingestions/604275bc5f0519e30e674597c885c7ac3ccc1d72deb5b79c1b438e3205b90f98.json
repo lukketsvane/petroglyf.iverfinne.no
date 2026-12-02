@@ -1,0 +1,98 @@
+{
+  "candidate_svg_sha256": "ce997843fd4068a3a4c0b0ab3a3a0c79e89bb2a781e1e021990492aa94bd2b9f",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_115236.json",
+  "figma_candidate": "190:7750",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=190-7750",
+  "frame_id": "frame:604275bc5f0519e30e674597c885c7ac3ccc1d72deb5b79c1b438e3205b90f98",
+  "method": "Gamleby Kasimirsborg / Gamleby 469: new candidate traced from the original plate with scripts/trace_source.py. Each of the 12 paths is the exact outline of the ink components that the tracing spec assigns to one figure (13 components excluded as printed annotation, 2 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 190:7750 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c1",
+      "path_sha256": "2f73035c7ea00f9e19e7db0724bd13059bbaf66a729efcb3ad6cd7e1826af54d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c14",
+      "path_sha256": "48ee80fa7c084e390b651e7b5338516dd5dea577a4f00a64fa847e619c7057fd"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c16",
+      "path_sha256": "0922584882fdce624c4f318bd376fee4bf309f1adea70e7937ebd9ff660c5e98"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c17",
+      "path_sha256": "989aa12b24f59e688bce9731a010f561a399de4643f3d27e9a7c05b11f530d55"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c18",
+      "path_sha256": "080dc4e70fbb8d896ebf79334ad255b8f996e1045250bd87139f69d5ea457789"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c2",
+      "path_sha256": "ed889f771007fd7818298f9350cd95b923e938374dbc40361d2a410ff9854535"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c20",
+      "path_sha256": "28d75eefb9295d3b198b0dfa33b8cb0ca5f93fc7f08c5390e5d4ed8dcbb37cbb"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c26",
+      "path_sha256": "99c17366d9ffe7af114779120b36105615f8324803bab94ee41165143c748a70"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c27",
+      "path_sha256": "8a591376eebcf8316c81054806631f1e0184f4cb064b5833dd2757ffb914300d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c3",
+      "path_sha256": "1b59320e98292584841dc42d737c327c51d6d978130bce7a521fe34a8de8a3a3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c4",
+      "path_sha256": "ec0f29fa786693cc1c9038051d9f5e892059c8f550e349d04434e8e22cb50f9f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-115236-c7",
+      "path_sha256": "96df58de1eb87f124f0c02efbd99e9e9414ffeb6fb144b3e359bdbd4c86633f7"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_115236",
+  "source_mask_iou": 1.0,
+  "source_sha256": "604275bc5f0519e30e674597c885c7ac3ccc1d72deb5b79c1b438e3205b90f98",
+  "submission_id": "d81fd7160b465d3f1cb1c42a",
+  "view_box": [
+    0,
+    0,
+    3543,
+    2351
+  ]
+}

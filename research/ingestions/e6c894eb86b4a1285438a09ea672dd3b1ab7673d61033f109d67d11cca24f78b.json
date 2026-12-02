@@ -1,0 +1,56 @@
+{
+  "candidate_svg_sha256": "8ef6d904d2564cc73cd072673b90ef5436587632b5256a6b97706107f6b94e51",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14308920.json",
+  "figma_candidate": "190:10676",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=190-10676",
+  "frame_id": "frame:e6c894eb86b4a1285438a09ea672dd3b1ab7673d61033f109d67d11cca24f78b",
+  "method": "Kjenne Vestre, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 5 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 6 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 190:10676 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14308920-c1",
+      "path_sha256": "4014ca9180dc46115d733f21c7b4ab0cf6458bec3c8eb82c0ef0fd80da03fedf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14308920-c10",
+      "path_sha256": "37625e23cafe2bab75e67853630aeaa458e990775e5300f5cbb5386956989c99"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14308920-c11",
+      "path_sha256": "b19d8144cb5b834111e35cd350f7a81fa8afbe80b94cb05cf7ae0025c48b1653"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14308920-c4",
+      "path_sha256": "ff4e38fa4c7c8124beb62b6e1d9af8a278cb23e570bbff95190ba6e34fd43bc8"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14308920-c6",
+      "path_sha256": "8186123f123a19b89ccd5c8008c6c2022f87c44401a5a40fbeb4ab0ae6421354"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14308920",
+  "source_mask_iou": 1.0,
+  "source_sha256": "e6c894eb86b4a1285438a09ea672dd3b1ab7673d61033f109d67d11cca24f78b",
+  "submission_id": "7978f5c18299f8bc1d02da04",
+  "view_box": [
+    0,
+    0,
+    484,
+    480
+  ]
+}
