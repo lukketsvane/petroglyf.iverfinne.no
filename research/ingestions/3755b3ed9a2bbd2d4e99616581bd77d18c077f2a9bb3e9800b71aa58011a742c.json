@@ -1,0 +1,794 @@
+{
+  "candidate_svg_sha256": "c2f6c4f24892903bd0f0b0141f27dc9a0ee3dd82c09734b5681426ac774f5fa5",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_133279.json",
+  "figma_candidate": "176:1388",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=176-1388",
+  "frame_id": "frame:3755b3ed9a2bbd2d4e99616581bd77d18c077f2a9bb3e9800b71aa58011a742c",
+  "method": "Fåglum / Fåglum 5:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 128 paths is the exact outline of the ink components that the tracing spec assigns to one figure (31 components excluded as printed annotation, 20 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 176:1388 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c100",
+      "path_sha256": "983578b4e650b96a6f3c548e0a3dfc9a1b0d200fffcbbf44f22a3bad4bed380f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c104",
+      "path_sha256": "2620b1b56b0ad6161d6010c094a26bfd70801f1ddbc75821abcddfef5d951766"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c105",
+      "path_sha256": "78cca5dc92907170bf98a1cccbf6fa92bcbde0796f167ddc355f25a10f37dd23"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c106",
+      "path_sha256": "ca01c58116d9faec7f0f983abaf78705895b59cf23c27b34f8f139468946bd8b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c108",
+      "path_sha256": "9e132cd7075850b4173fdce50c2c6f0775ff95ca3665ec55f157c4f68d628a71"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c109",
+      "path_sha256": "b2567bb2a3b94fd6092a8703298f10591fc11ba0dc0d8f6b00553c754f0e1ab7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c112",
+      "path_sha256": "e3ff47b8555a9c5f10aea1470c1b5c9ed5182c8658d710f7f5e640f9d4b21c5a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c116",
+      "path_sha256": "e0fa08dc18a76d85aa6e7d01d3025edc013e45b06393864cbf19296ac999d38c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c118",
+      "path_sha256": "fbd491d60f8b1e99fd6c34b5ba5efd93cc9b3c087fc60430a4dbbee4e48aaff4"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c119",
+      "path_sha256": "8a99d43fdd1659b1510de59abcf11486f8efb747a3c70ded05da1914a64c5937"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c121",
+      "path_sha256": "1d9e1eb0986b72fbb0a4e6feac157da10745b3ed6621ec3d5a5b0cc205dd92b1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c124",
+      "path_sha256": "03b027a225cf47007283c6a56e9145404122c72bc003129f804f320dab6f7ca9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c125",
+      "path_sha256": "4078fa0317514e6721fc17f4095f680d63cf9ea79f92f6767a6d2f0c38ab4450"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c129",
+      "path_sha256": "2797e343c73b84a8cecf44f92e5dad46fcfc0fcf60f16742b8a8a4cb013a0abf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c130",
+      "path_sha256": "94942224ff45fa136d2d5979b7dd9d1c3e44784da5c5b03973fbe847a857b9c6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c131",
+      "path_sha256": "a9c0a945b6255d968bd5dfc61ad1c75d5e03ccd79a6b82e0d92d9390d185ff28"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c132",
+      "path_sha256": "f133bbad53190f560c718e49ce2f87e884ac9abd966a38f6fac36da4bf95109a"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c136",
+      "path_sha256": "14a352cfcd083b5fe3bf88a44739ee45eb584f1d8e70a21c0a65dc07e9c6c31c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c138",
+      "path_sha256": "ba22316fceb6a634300299b67a01a8dc76710de610f7cc4f811cc2d167f1fd62"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c140",
+      "path_sha256": "81572c8cb56db57f1f5f54ba9ef25b4d3d8f26414f3dacde6a825243347cd599"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c141",
+      "path_sha256": "31fe0ec898650a895bb3e126e9fb2b6485ea9565c4355b50e81e4955961b4c16"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c143",
+      "path_sha256": "90e67dea0f3dff5706cd1b2c17682a5685bd69f19efbb3a014b5a6f412ef4511"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c145",
+      "path_sha256": "d701d78083a221159f017e52267e0a3567dd3d8b55cb5a79eaaadd5c5126ed7b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c146",
+      "path_sha256": "f076527e49fdc8918019f7faa0d0eebbfdf10866adf5cecd354091be61bc7221"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c150",
+      "path_sha256": "c648624df8c142e8328c93004322d963c01ca203bb99e69f1acdcf1b296f9b4c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c151",
+      "path_sha256": "b6d3fc08130fe1817163871934ea9383932e56f134b60e81931b4319f335daa2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c152",
+      "path_sha256": "3ea89edd8e537c174d44949521088ced345cf5c1fe11ce30da8c48c59a71aca0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c153",
+      "path_sha256": "6283213bb0241ae2c6375ba86960ce6a15723f5a10e99633cac141fd562c8ab2"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c156",
+      "path_sha256": "d19dfc52fd46068f13beebd398bb036ff44c8d1aa33633728a4b4a995d0d0955"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c158",
+      "path_sha256": "ecb504b89679c4b6540ecc6f540b7e152a1294ba2c49e8d817b6526236f294cd"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c159",
+      "path_sha256": "5f3d3e8f65ab9939507d963c3661fda3174f763e58102caae6badeb9db1ba7e7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c160",
+      "path_sha256": "d98fef60c020509b02bd98e7fdb3bf3d93c016445cdd611aaf98bc8824190844"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c161",
+      "path_sha256": "47ffe1f680025511515763eb140bfb9676d4121aedf835be4aa037b4d6766a5c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c162",
+      "path_sha256": "502fdfc6000d3b28405eae964f80edabeb5d8404b927ae33fc03c48f97af4cec"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c163",
+      "path_sha256": "b8ddf3cc9ff80dff1c2324f9e72ebe40059d1e9183a501c3c9029455a4f33cd4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c165",
+      "path_sha256": "fab2f83c90f9fdfe58a88af917eded54216f92afe24288a498b3e3e15783c26a"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c166",
+      "path_sha256": "e6f9536558a9a1c68f626fbc82ac972d5cde6fdd771b033d0028202d340577df"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c17",
+      "path_sha256": "0eb794026d9699d11ace6cc70a29027210c9d18a02045e434ed0d9ff5b13adb8"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c173",
+      "path_sha256": "e2cb99a7e94075ceb6d0bc24d3844eabd84db3f5ec614d212c185dadc4403e15"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c175",
+      "path_sha256": "6e3ece3c1765122ce85c6e7ad085a252faf3ffb9149922828977b06c3077cabb"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c177",
+      "path_sha256": "3610ecf703e3a11c27c9041c1a7891f4dd2fff2a9a900547732834aca115ccc3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c2",
+      "path_sha256": "2969da82c8cd8afcab607c860fe7d55be126e292f9d7aab5df43659cf19dfbfa"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c26",
+      "path_sha256": "5babbd03d613750a632ab92f58cf4070ef7afd8c8de7ed617d4f84370be8888f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c29",
+      "path_sha256": "06fe15b65b99eebe1eb0be593638a06e7a920275e6d59fd85d249931ecf58b7d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c3",
+      "path_sha256": "778aafa08d041d228f71cdb54dc7215bea2672c3b28b0a1c846524de21346d21"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c38",
+      "path_sha256": "b58d7ad017de8f319a2764e4a6b6ee0b5dce921a1a10c348eb90e20cd9a51eca"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c39",
+      "path_sha256": "2e76811eae6ac7fb2f7f60ef8fd1e4b4bd26ebb5779605e2ad3dbfd03f2a75f7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c4",
+      "path_sha256": "4c7b95e637943cbebd7fa45e1763772669a57f02f3b4789450d07f92f9b09be6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c40",
+      "path_sha256": "dcd301871e69b90b0b65295dd913e523e1c82cf095137e4f2d99b7009a82eab1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c55",
+      "path_sha256": "94725392f5d71b6add537b8945d6620b6bfa80acde4a50729a6492bd3871eceb"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c59",
+      "path_sha256": "7bdbd43b18dabbe8f66831d33cf6044d9439141c2f5f3a0478ee1f73d39951fd"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c62",
+      "path_sha256": "096e1b0fd43eec70452df3dec188ef833a7eeaa5cee2b888767e5f3378e7ee68"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c63",
+      "path_sha256": "291d43d68f572a846714cbd82046122e7c24f752b21a953202a3244251bd98a3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c64",
+      "path_sha256": "a415ddfe7a3fe8bdc8d5dcbf6c91fe7a4e353b7c71e8a1080f22b0c7f7aff649"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c65",
+      "path_sha256": "17245877efedee46f434de0f88c7c611613577dc0f4fb06f522797d3484a1b51"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c66",
+      "path_sha256": "3afdda128ff4ff7758c32dde5fa5b5046ee49b73afa3f6479b4192dd5084cc34"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c67",
+      "path_sha256": "62e04a1110ca0ffd66953eab821d179953b27d967542215f7b2a796808e0e39c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c70",
+      "path_sha256": "40b0a29c13e0eab9a1af6e38db6b8482d39eb0d7018ea8df41cda1ee03b5db3c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c71",
+      "path_sha256": "e3be25884ce99d0497c3defb93bf1146ad8bd25290328cc3d1a04478a1e09c86"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c72",
+      "path_sha256": "394c9d1354b4ef1cc817b250e0d8edf40c9b605617af18e3429d5d48beb632e3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c73",
+      "path_sha256": "46bf7b02fd0efa28569e938467a50827baf78fe91b75a7e8059cf8fc104b3a4b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c74",
+      "path_sha256": "5cb4a30532b98e728e01b95ec093b46725f4a26a8863dc0efd002c5546ea5680"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c78",
+      "path_sha256": "124dd7e3e10674459a61f3326e60286edf182b587c0bfc4da4088c8e364db748"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c80",
+      "path_sha256": "9b279996250cd6d5dd3448fd7258d93f065df43f76707029cbe05bd97149a752"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c81",
+      "path_sha256": "6238e8eaaa196e36e20e46fe0cfbf7f6bff9e1a9a1359d7262d82fe180fa8b04"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c87",
+      "path_sha256": "29040cb1de8c8fede6a70feb53fc430c3800c494b03d89391cd0b248cd70ce28"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c88",
+      "path_sha256": "4e859a9c45723cc077f8f1870a75193b9b6ca5e90518890652201b1191674f94"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c89",
+      "path_sha256": "386842cd75a768ba96c91c7ffa1a15aa8382c745aebe23a424c7dfd4ed3db69e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c90",
+      "path_sha256": "956a0ef4e3d74d8b0f694aed90f31b0c9e32221f2157a618c022eedd2cafb14f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c91",
+      "path_sha256": "cc7b214a9dfa8ac820ec5c7a04693d24e17522da838160e3ae65b6b8aa925806"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c92",
+      "path_sha256": "cc47e6acdc67c3b9083aede522b6c6508d435be0d6ae8037097458c9ded43e26"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c93",
+      "path_sha256": "5165485e0ad071afbe747888a76fea795ba053c0bf4d6e03869c54007adcad22"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c94",
+      "path_sha256": "b6068f7ac50c2fc8241006d72a61c7d0c21235a519ad43bb2d69b592b7b600da"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c96",
+      "path_sha256": "ca76bbb6e614c5a0c5638ec11eccdabc9dcc2ebcce80e7727e540e8e41608920"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c98",
+      "path_sha256": "84c3a50dbb269cf23ae894eb51debc607b1052d54fb1d6cffe883944daf5934b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-c99",
+      "path_sha256": "04e7ec29dfd9fa69f8a6f91da2ab97b4d1d48db02022438c8185c57281828dd3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-10",
+      "path_sha256": "123b20af588b8ebf8ba5f87027a9698e59e0f27c4ddbd80d857de4ffaef20f47"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-101",
+      "path_sha256": "b5b43ba9e2978a3b95f8ac36510a56e998d30db884c7b044526eeb3701c37b13"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-102",
+      "path_sha256": "3d41ab72fe4e3651fc577f107f11c4fc40585422137486fbad912c95d0b7bc15"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-103",
+      "path_sha256": "23216fcb9adff0659cc63404ccbdc8887333cdefa3ca7037b2b396765eacd560"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-107",
+      "path_sha256": "15831033446cccec0fd35cbf2237884c3e29cee45d211b84b4908f29074f18e1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-110",
+      "path_sha256": "db71d2edd0fde0aa34bb9b122e9140622387a9592051200cc92f75a88a6a0ee5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-111",
+      "path_sha256": "ae1eebc7012944716b1bf07f603ce4b65fde151ec18bdd71eb5ddad83aecfa45"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-113",
+      "path_sha256": "ddd6e834f26a5c3218c14d9cdb395afadc8fdc6efe5c8a860b4e48328cd0a1cc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-114",
+      "path_sha256": "128ba2ebc180a9c17d271584693e6a566ef8672ff7502dca3671e6601e413a58"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-115",
+      "path_sha256": "60aa3b4731fe4bc36de5ba1e9f99edb8f39b776daba949cf746c462a2b0da2b0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-117",
+      "path_sha256": "6d37737a051d3aa05a5fc3a9a6a56e78a08c0b0ae942c4dfadb26ee6ff34c036"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-120",
+      "path_sha256": "f4f27a95666cdb05bd2fe6e73513b9d537279d82504f855b25f13ba0cf242826"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-122",
+      "path_sha256": "b50307c09b239f4bd1f70b456dbd661fab25a68f8bd0b4f4e8350fcb151b07bf"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-123",
+      "path_sha256": "0f03ecf51fc343d2135bdf0ef6e8d1e9876b95ed9a659e711d0295eb41a5fc3d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-126",
+      "path_sha256": "1e80a55009bb5ce8123551bce968ac7fab7cca2c731d0ef89dd090ea1c27600c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-128",
+      "path_sha256": "d17a1c91c36547b571394d9df1531ddc64586f33a8cd5ea318b90782f1bf0b54"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-134",
+      "path_sha256": "071b4e6270fcb11b776af1a94c7dcad23dcaa682b1622bed4d7fa52b6debd732"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-137",
+      "path_sha256": "6c0a73cf01480015301a69fc20930432f4490921dcac1d9e81880fa9a727c016"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-144",
+      "path_sha256": "3944432e3e19285d2461f539fbf535bb41b1b906d0d3a16777aaf6cb32b21639"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-148",
+      "path_sha256": "7198fde9c12dbb512830aa4173919049d950be9ed48fe94a5b4f933bb13353cc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-149",
+      "path_sha256": "bd28c30a1cb41d92a0221f19fa8503ab5ecffe40b706adaa29e0b34d63fab6eb"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-154",
+      "path_sha256": "cce6fc0def0d5b123fdc98993e0be401667ff2b0dd1c6fe24b9cea5eda2fe44e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-157",
+      "path_sha256": "1f28f903564c900ad9bfa863fe4da3cb64df9f0baff1bf0ac4a3f71c9b70bdb7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-164",
+      "path_sha256": "1b22fd4c31af9048c51c8bf5269c08d68c2cb4225f677baa8b29944e7fc6fe59"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-167",
+      "path_sha256": "5d5305d66bfcc9814746dc07e4805fb666c0dcaadba6fbcdbf3a2d1b264f8127"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-169",
+      "path_sha256": "5652af348403ebd11befd6860ec07201063e22cd28a76479eb7997293035bbdc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-170",
+      "path_sha256": "01a355281d00cd9b8f58b02b87e834147cff8e39905436572837d35c74816d75"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-171",
+      "path_sha256": "8707e1fa368193abc9f70909998a7fa79c3c1a3bd0b1a325e3a26cfb75c9d272"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-172",
+      "path_sha256": "ead8099cdf2f389138b030076dce62692db7e1f627d3cc2c94d2d5eb5bc30e7d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-178",
+      "path_sha256": "145b9755c77b9909347e752a6cf209f221b00b272789b7ba77d2b0eed7015057"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-28",
+      "path_sha256": "a66896f4e7ae0ce329b8fe04be6807bca52728a2b9f2e88b0994102b69fcece4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-42",
+      "path_sha256": "b20a60238e5b1d9a3ff0cbcb8cc6493711e34e5b7f5b487b3c6853225618eb3c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-44",
+      "path_sha256": "405147f7d22494e261a9a9814e324552335f77cf0be478de659fc54c65b37885"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-5",
+      "path_sha256": "6aa4595de2ba1600175271d8e67cdba24f1ccebb1f7ffd4b243e452c31f75ec3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-54",
+      "path_sha256": "54595c7ee75f8cd3aa7de57d60377d93b79b7a6f2c8711edc3b9c7fbbe5baf72"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-56",
+      "path_sha256": "d27aa30cb8b08963af12c96a40a42eb9ea5151ee5d5348873c7e5034cb50578d"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-57",
+      "path_sha256": "f32630f959462ec89623d2872b5f07e11172019cd40bf3cdfa88da6cd9d3a82b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-58",
+      "path_sha256": "8b10335c237ab3c739bc795e2a7e0b55a5a2b64dacb7c655cb4a7bfb1eede933"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-60",
+      "path_sha256": "a5b20dd7a614317be5a5ed46ce93b1daf89ca959ba6d114bac3253bd223bc25f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-61",
+      "path_sha256": "fbea80c0e6afa1c07bc76c435b732fc1ed32b8e6580c007afddfc95df75eb440"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-69",
+      "path_sha256": "a9866494531bad93ed8a21a0365077cab467c944239b4848a978e851b1ce02b4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-75",
+      "path_sha256": "69fbd2efc780e870183e2ad4aac29eb0ff85234926928262dd7695c555d22b67"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-76",
+      "path_sha256": "ca1d56a106cc02a108406741ee3204d151cb3fc217d38fe323f0f39f09b34861"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-77",
+      "path_sha256": "4e4cb53f47fd8359f5b8dbd1b4d4636c7337a622da3eda3d2557c5c9e5addcfd"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-79",
+      "path_sha256": "a2bd841085e1942260a704fc0ee5cacea4f095c3dae6febb1f8a06574e1681a4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-82",
+      "path_sha256": "70dd7879b4c35d1733fcee37ee547c1b1b6ee5f161592bedb8af36170e9bbb25"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-83",
+      "path_sha256": "905637a354a714c17c837498c05b779e96349c9b4b57591868eeed0177e07e0b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-84",
+      "path_sha256": "1a3eb1a18e421a015578f2e56240e29e75a02233b3f21f6e4490385506736cc9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-85",
+      "path_sha256": "3a5111b00e9523e305a09d2b814cbd73b17c22dacfc3df060adf299baba26d87"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-86",
+      "path_sha256": "852b909020c0bf34377f284576aae4b510c89f98752cfec509f095d33b0561c3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-95",
+      "path_sha256": "688ee400a3e2078c91207909fade04b8679ea5a76f6fe87754c8c5ee0130e04c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-133279-dot-97",
+      "path_sha256": "a2e89389b2d79a0c338a0c6015fbd75bd64d76e0d665d2f502c5e0be59eff87d"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_133279",
+  "source_mask_iou": 1.0,
+  "source_sha256": "3755b3ed9a2bbd2d4e99616581bd77d18c077f2a9bb3e9800b71aa58011a742c",
+  "submission_id": "3050de8a14d4e6e9c2da8be4",
+  "view_box": [
+    0,
+    0,
+    8887,
+    3529
+  ]
+}

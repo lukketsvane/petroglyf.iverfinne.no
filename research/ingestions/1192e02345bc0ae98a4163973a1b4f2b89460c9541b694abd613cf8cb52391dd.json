@@ -1,0 +1,338 @@
+{
+  "candidate_svg_sha256": "7d6ef4f9376167b271d3947aa4a865cac1647e0d71d6803344191958ac0ac1a6",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/altarockart-aaa20160823runo002_pdf.json",
+  "figma_candidate": "176:9202",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=176-9202",
+  "frame_id": "frame:1192e02345bc0ae98a4163973a1b4f2b89460c9541b694abd613cf8cb52391dd",
+  "method": "Hjemmeluft — Ole Pedersen 1 (del 2): new candidate traced from the original plate with scripts/trace_source.py. Each of the 52 paths is the exact outline of the ink components that the tracing spec assigns to one figure (38 components excluded as printed annotation, 4 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 176:9202 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c2",
+      "path_sha256": "85ccfead9121d13703609983e0f0dca4ac6ecc88db9025d7883192a6e57c8361"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c20",
+      "path_sha256": "72f984003dcc4c795a59e81d7f2a150e71e0fb5917c87b0dfc7d57eff72c2e44"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c22",
+      "path_sha256": "63459213dbd7ed03f205b134ae041d87e21cdca6b9624d2679207c008d87a8f2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c30",
+      "path_sha256": "23eb903ce3b0e565cbfa065198065fc2f3365e79239b34550af0bc2adb1be0e2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c31",
+      "path_sha256": "a6513a123dff9f82f38dee413f9e67e84688665ed5a72d3bf4b86f171a19dd72"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c32",
+      "path_sha256": "3779b40339f6fc47ae1ff60ac313f4ab36b65eb4feba6f1e289c5048808bf677"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c36",
+      "path_sha256": "cab1c56621c4d17c623f691134b38b1ba1d4606ccc3412e27a7175ad0eff8ee9"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c39",
+      "path_sha256": "4f3d3fd3d9486ab11b68d388ad4db6d2d5deaee7e6f4589e996e2a940307b3e5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c44",
+      "path_sha256": "cbe378cdb716c4310fb5c5877125856169e1862cece78b96b8fbc8bc663ca9d4"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c5",
+      "path_sha256": "211b2b359dcb99fd9b22401b75b76633d9b3ab369e5c7f1a1ee06d024624d10b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c52",
+      "path_sha256": "dfb35534d6fc38cf46f72ad863c4a1da1ea1cafba476d202a4ff8bceb3f4173b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c60",
+      "path_sha256": "26e11a05b4554b83e73e166df00038a2df04ccca988275e31830ac0ab6d6a177"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c65",
+      "path_sha256": "83a1ee295a3426b5f7539aa813dbf56fe0f99e289920b882bccbedad110ef57c"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c67",
+      "path_sha256": "db08b3b91e9543a756e99d67b4496ad02ec310b9778ada53abeb46faa504f8e2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c69",
+      "path_sha256": "3d5517a6eb0c5e585745f3e36cf6ef5687b81df40efed1a34bd499d359717838"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c8",
+      "path_sha256": "9415c28249a34ba3e9551fc19f47ed4598bebab43aa85dd3fb9cf671c7e1ec48"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c80",
+      "path_sha256": "6cb5692532ebd86a43052b098f9c5d5230b3dc8b6db4ed3a31af1b20714fa541"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c85",
+      "path_sha256": "ef9491074a49d9ca8c7b04998c5101c4bfabb56d2a1b6002ad7ce1d32058f966"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c86",
+      "path_sha256": "6d13ade25628f4f1d3e691eefbe2c97104781e2d007a75caef03902463897f57"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c87",
+      "path_sha256": "0fcb003234ec7c54f1c9599b3d16153f849d3b14e0ba6691699ac1753394568e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c90",
+      "path_sha256": "1cb7a1376d93a5d098b2a70701e770e4096ecda1ad27cc914ac35f954a14ad0f"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c91",
+      "path_sha256": "a451bcd10d144a8a77a97b2c912c32bf3a2bef8c91451ad0feb6cb53336b7456"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c92",
+      "path_sha256": "dcff02181f930841e270e6cd4d45a5a50140337fedb87de6285dd002fef94dd5"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c93",
+      "path_sha256": "6cff6083e1002a3053475c3786fc020d82e06ba3f6f9d3151f3230f2fb4f0bf1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c94",
+      "path_sha256": "94174d5b1423b0515e32547e0a63f69a7ad5be7b0c1d91455c9105295e6bb0ae"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c96",
+      "path_sha256": "5de4246cbc112ccf38329983f327608ddf4beecc55fd40c7e6ff8cece2bd1665"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c97",
+      "path_sha256": "cd985d21451e018bee506fe079b79554542ae442527af60937a8769a1800f742"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c98",
+      "path_sha256": "87c6642a981bcf4c0f52db0023be2c63d32b455d5da8b0f29e71cf78883f88f2"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-c99",
+      "path_sha256": "4be31c6f7787be427e5b384c52aadadb41a80e9622434a23bdc1963623c0ad90"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-1",
+      "path_sha256": "b048e75e19c77e597f729a5b455c42f9994b6d53db07ca9cb8c2ae387ad758f2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-10",
+      "path_sha256": "23e2ca5a4c6cf789ab3e280b36ffb4f3393bd37375d707554373e452729f2d10"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-11",
+      "path_sha256": "078b6fad82727a913c74101107fd9ff49a6bfd30b20c1f9ee81461e723738b78"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-12",
+      "path_sha256": "2a77652cacce932e87115fea625e8e6cdb28199bac6de5b0a443a5b10a1e28c5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-13",
+      "path_sha256": "25db101d09ce7016188f7ca5f998e9fad6b5a852683bb67a535208d922a3889a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-14",
+      "path_sha256": "28406a43e173ec1fc05e20f59b2a66b2268652023d61cb5d3b4490c44cf494d2"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-15",
+      "path_sha256": "d7fa1d4c53cb7790201b2fbd813a56f5f7503da8a34a0485bd1ed9d9e0dbdc83"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-16",
+      "path_sha256": "44a7ebf2955627de5a36720184ad5386d1c1b3d7b44e319b2c1e5a8740624e52"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-17",
+      "path_sha256": "30b8114bef5aca23b54f4dea659ef80f2d2b6042d96a56c7e5f14348c243123a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-3",
+      "path_sha256": "d36980846c57f4a386419f300274e67ac56086cb98dc8a3c73384468b8430af0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-4",
+      "path_sha256": "b351a230d09366dcac34d01ab656efbc4a56f7eef7473fd10aa4d6ecde6fb71b"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-53",
+      "path_sha256": "eab82eb2747673812324e6489569b19f210d6866a308f2b9dbb895398e89e77e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-6",
+      "path_sha256": "088e7f9547563e18bd53d93868657020fabe9b7b5bfff55ec7c1e77f8b223af0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-68",
+      "path_sha256": "258fd8a50159ebbc3dd3b891d669759c6cc5e34404b26e89f2de4d30fb43fecb"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-7",
+      "path_sha256": "1eb674decc9cd29949a1c79aa0f2f17c586605366afb9a53cf361baeac215fbc"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-73",
+      "path_sha256": "360b0d4332e2271a1d5068300688ea3d1dda83c751a747b59fea09a79a5d75be"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-75",
+      "path_sha256": "0a4c104c418bc138b373ffc5cc20d54c2d05e312c180d4f0f12d47a2f7eb5325"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-76",
+      "path_sha256": "aaa6eed9309cba070db68d62ecf2763ca0a48caac0f366d9ed8d1f4d0f5aa209"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-9",
+      "path_sha256": "2ec61e6562f8c2e1686a0ec7cf327b5011b62e61a6c233031247d1b34d2a26d8"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-dot-95",
+      "path_sha256": "3d6f3aa8fc0da328caa188b0ab997f80212f591b629b9456776f0768fa4993e0"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-g78",
+      "path_sha256": "658265bd09322079a1f6acbb5efec693e3b61fad3dda72ab0baf19662f9dc4a5"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-g81",
+      "path_sha256": "ed5697162336c749a395b4a6b5164507cc7458c6ff9636ef74c09733af6cb35b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-altarockart-aaa20160823runo002-pdf-g88",
+      "path_sha256": "8ff2aa949730e1e25a608c4e78edacfe4d551b0f00e77fef5aa3bd2f225ee890"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "altarockart:aaa20160823runo002_pdf",
+  "source_mask_iou": 1.0,
+  "source_sha256": "1192e02345bc0ae98a4163973a1b4f2b89460c9541b694abd613cf8cb52391dd",
+  "submission_id": "1c6c1611f5bd74ebeea04653",
+  "view_box": [
+    0,
+    0,
+    2400,
+    1988
+  ]
+}
