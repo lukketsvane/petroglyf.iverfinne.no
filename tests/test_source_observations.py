@@ -14,6 +14,34 @@ ARCHIVE = Path(__file__).resolve().parents[1] / "helleristninger"
 
 
 class SourceObservationsTest(unittest.TestCase):
+    def test_raraa_rock_19_retains_each_sheet_with_a_conflicting_printed_id(self):
+        manifest = Path(source_observations.__file__).parent / "source-inventories/raraa-jose-esteves-rocha-19.json"
+        records = json.loads(manifest.read_bytes())["records"]
+        files = {row["filename"]: row["filename"].encode() for row in records}
+        for row in records:
+            row["sha256"] = hashlib.sha256(files[row["filename"]]).hexdigest()
+        files["sheets.json"] = json.dumps({"records": records}).encode()
+        with sqlite3.connect(":memory:") as db:
+            source_observations.apply(db, {"raraa_jose_esteves_19": files})
+            summary = source_observations.summary(db)["raraa_jose_esteves_19"]
+            self.assertEqual((summary["unique_records"], summary["conflicted_rows"]), (58, 5))
+            rows = db.execute("SELECT record_id,attributes FROM source_observations WHERE identity_status='conflict'").fetchall()
+            self.assertEqual(sorted((r[0], json.loads(r[1])["dataverse_file_id"]) for r in rows),
+                             [("VZE019-023", 4021), ("VZE019-023", 4030), ("VZE019-023", 4045),
+                              ("VZE019-030", 4028), ("VZE019-030", 4046)])
+
+    def test_bohuslan_retains_panel_counts_and_printed_pages(self):
+        source = Path(source_observations.__file__).parent / "source-inventories/bohuslan-report-16.csv"
+        files = {"panels.csv": source.read_bytes()}
+        with sqlite3.connect(":memory:") as db:
+            source_observations.apply(db, {"bohuslan_report_16": files})
+            self.assertEqual(db.execute("SELECT count(*),sum(reported_count) FROM source_observations").fetchone(), (18, 106))
+            parent, count, attrs = db.execute("SELECT parent_id,reported_count,attributes FROM source_observations WHERE record_code='L1959:4196'").fetchone()
+            self.assertEqual((parent, count, json.loads(attrs)["report_printed_page"]), ("raa:L1959:4196", 17, 40))
+        files["measurements.csv"] = b"unverified"
+        with self.assertRaisesRegex(ValueError, "reviewed transcription"):
+            list(source_observations.bohuslan_report_16(files))
+
     def test_raraa_sheets_use_printed_ids_and_check_source_bytes(self):
         manifest = Path(source_observations.__file__).parent / "source-inventories/raraa-jose-esteves-rocha-8.json"
         records = json.loads(manifest.read_bytes())["records"]

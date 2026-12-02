@@ -13,6 +13,12 @@ from .ingest import path_geometry
 
 
 SOURCES = {
+    "bohuslan_report_16": (
+        "panel_motif_count",
+        "https://hallristning.se/filer/Tanum.pdf",
+        "https://hallristning.se/filer/Tanum.pdf",
+        ("panels.csv",),
+    ),
     "hirada": (
         "individual_motif",
         "https://www.hirada.org/api/apply-filters",
@@ -79,11 +85,23 @@ SOURCES = {
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("motivo.xml", "afloramento.xml"),
     ),
+    "raraa_jose_esteves_3": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/XCHSEP",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("sheets.json",) + tuple(f"output_{i}.jpeg" for i in range(1, 11)),
+    ),
     "raraa_jose_esteves_8": (
         "individual_motif",
         "https://doi.org/10.34622/datarepositorium/PONZKO",
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("sheets.json",) + tuple(f"VZE-rocha08_{i}.jpeg" for i in range(1, 22)),
+    ),
+    "raraa_jose_esteves_19": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/XQGWV8",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("sheets.json",) + tuple(f"VZE-Rocha19_{i}.jpeg" for i in range(1, 64)),
     ),
     "kuuku_iyu": (
         "individual_motif",
@@ -164,6 +182,9 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
         paths = [base / source_id / name for name in names]
+        measured = base / source_id / "measurements.csv"
+        if source_id == "bohuslan_report_16" and measured.is_file():
+            paths.append(measured)
         drawings = base / source_id / "source-drawings.zip"
         if source_id == "wadi_al_ajal" and drawings.is_file():
             paths.append(drawings)
@@ -372,6 +393,39 @@ def csv_rows(data, delimiter=",", legacy_encoding="cp1252"):
     return csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
 
 
+def bohuslan_report_16(files):
+    measurements = {}
+    if "measurements.csv" in files:
+        if hashlib.sha256(files["measurements.csv"]).hexdigest() != "51f2dd06815fb820185fea0d6c9e877409c87f35f42486d5d0acbb686386b17f":
+            raise ValueError("Bohuslän measurements differ from the reviewed transcription")
+        measurements = {row["kmr_lamning_id"]: row for row in csv_rows(files["measurements.csv"])}
+    seen = set()
+    for row in csv_rows(files["panels.csv"]):
+        kmr = row["kmr_lamning_id"]
+        count, page = int(row["cup_marks_reported"]), int(row["report_printed_page"])
+        if (not re.fullmatch(r"L[0-9]{4}:[0-9]+", kmr) or kmr in seen or count <= 0 or page <= 0
+                or row["report_url"] != SOURCES["bohuslan_report_16"][1]):
+            raise ValueError(f"Invalid Bohuslän cupmark observation: {kmr}")
+        seen.add(kmr)
+        parent = f"raa:{kmr}"
+        attributes = {"motif_type": "cupmark", "report_printed_page": page, "report_url": row["report_url"],
+                      "report_sha256": "185d0d8a59b8340b2fa71e532e48d10300af5a194bc037fe5d63089f2a774e7b"}
+        if "measurements.csv" in files:
+            measured = measurements.pop(kmr)
+            if any(measured[key] != row[key] for key in row) or measured["catalogue_site_uid"] != parent:
+                raise ValueError(f"Bohuslän source tables disagree for {kmr}")
+            for key in ("carved_area_length_m", "carved_area_width_m", "cup_diameter_min_cm", "cup_diameter_max_cm",
+                        "cup_depth_min_cm", "cup_depth_max_cm"):
+                attributes[key] = float(measured[key])
+            for key in ("sweref_99_tm_northing_m", "sweref_99_tm_easting_m"):
+                attributes[key] = int(measured[key])
+            for key in ("raa_id", "locality", "national_registry_url", "other_reported_figures", "observation_note"):
+                attributes[key] = measured[key] or None
+        yield f"{kmr}:cupmarks", kmr, parent, "unique", count, canonical(attributes)
+    if not seen or measurements:
+        raise ValueError("Incomplete Bohuslän panel transcription")
+
+
 def era(files):
     panels = {row["PANEL_ID"]: row for row in csv_rows(files["ERA_PANELS.csv"])}
     types = {row["MOTIF_TYPE_ID"]: row["NAME"] for row in csv_rows(files["ERA_MOTIF_TYPES.csv"])}
@@ -493,23 +547,34 @@ def raraa_meijapao_xml(files):
 
 
 def raraa_jose_esteves_8(files):
+    return raraa_rock_sheets(files, "VZE008", range(1, 22))
+
+
+def raraa_jose_esteves_19(files):
+    numbers = [i for i in range(1, 65) if i not in (22, 38, 56, 58)]
+    return raraa_rock_sheets(files, "VZE019", numbers, ("VZE019-023", "VZE019-023", "VZE019-030"))
+
+
+def raraa_rock_sheets(files, outcrop, numbers, repeated=()):
     available = set(files) - {"sheets.json"}
-    seen, accessions = set(), set()
+    expected = Counter(f"{outcrop}-{n:03d}" for n in numbers)
+    expected.update(repeated)
+    accessions = set()
     for row in json.loads(files["sheets.json"])["records"]:
         record_id, name, file_id = row["inventory_id"], row["filename"], row["dataverse_file_id"]
-        if (not re.fullmatch(r"VZE008-(?:00[1-9]|01[0-9]|02[01])", record_id) or record_id in seen
-                or row["outcrop_id"] != "VZE008" or name not in available or file_id in accessions
+        if (expected[record_id] <= 0 or row["outcrop_id"] != outcrop or name not in available or file_id in accessions
                 or row["download_url"] != f"https://datarepositorium.uminho.pt/api/access/datafile/{file_id}"
                 or hashlib.sha256(files[name]).hexdigest() != row["sha256"]):
             raise ValueError(f"Invalid RARAA inventory sheet: {record_id}")
-        seen.add(record_id)
+        expected[record_id] -= 1
         accessions.add(file_id)
         available.remove(name)
         attributes = {key: row[key] for key in ("dataverse_file_id", "filename", "sha256", "download_url")}
         attributes.update(grupo=row["group"], tipo=row["type"], sub_tipo=row["subtype"], descricao=row["description"])
-        yield record_id, record_id, row["outcrop_id"], "unique", None, canonical(attributes)
-    if available or len(seen) != 21:
-        raise ValueError("Incomplete RARAA inventory for Rocha 8")
+        status = "conflict" if record_id in repeated else "unique"
+        yield record_id, record_id, row["outcrop_id"], status, None, canonical(attributes)
+    if available or any(expected.values()):
+        raise ValueError(f"Incomplete RARAA inventory for {outcrop}")
 
 
 def kuuku_iyu(files):
@@ -797,9 +862,11 @@ def apply(db, sources):
         load = {
             "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
             "hirada_sites": hirada_sites, "hirada_zones": hirada_zones,
-            "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
+            "bohuslan_report_16": bohuslan_report_16, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "raraa_meijapao_xml": raraa_meijapao_xml,
+            "raraa_jose_esteves_3": lambda f: raraa_rock_sheets(f, "VZE003", (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
+            "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock, "lower_amur": lower_amur,

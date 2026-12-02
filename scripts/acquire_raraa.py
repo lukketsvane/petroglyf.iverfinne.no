@@ -41,7 +41,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Retrieve the pinned Portuguese inventories into the source archive.")
     parser.add_argument("--archive", type=Path, default=ROOT / "helleristninger")
     directory = parser.parse_args().archive / "metadata/source-observations"
-    manifest = (ROOT / "research/source-inventories/raraa-jose-esteves-rocha-8.json").read_bytes()
-    sheets = {r["filename"]: (r["dataverse_file_id"], r["sha256"]) for r in json.loads(manifest)["records"]}
     print(acquire(directory / "raraa_meijapao_xml", XML_FILES))
-    print(acquire(directory / "raraa_jose_esteves_8", sheets, manifest))
+    for rock in (3, 8, 19):
+        manifest = (ROOT / f"research/source-inventories/raraa-jose-esteves-rocha-{rock}.json").read_bytes()
+        sheets = {r["filename"]: (r["dataverse_file_id"], r["sha256"]) for r in json.loads(manifest)["records"]}
+        print(acquire(directory / f"raraa_jose_esteves_{rock}", sheets, manifest))
