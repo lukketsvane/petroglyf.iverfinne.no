@@ -3,9 +3,10 @@
 Usage: python group_review.py <sheets dir> <answers dir> <out ranked json> [dry]
 <sheets dir> holds <plate>.ids.json from group_sheets.py plates; <answers dir> holds <plate>.json with "kept" and
 "reject" by sheet id. Plates that are reviewed, uploaded, ingested or claimed are left alone. With "dry" nothing is
-written; the counts are printed only. The method line records the blind test of 2026-12-02 (.local/antigravity/group-cal).
+written; the counts are printed only. REVIEW_METHOD replaces the recorded method line, whose default records the blind test of 2026-12-02 (.local/antigravity/group-cal).
 """
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import group_specs as gs  # noqa: E402
 
-METHOD = ("contact-sheet review of grouped strokes by Claude Opus 5.5 (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; "
+METHOD = os.environ.get("REVIEW_METHOD") or ("contact-sheet review of grouped strokes by Claude Opus 5.5 (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; "
           "precision 0.91, recall 0.58 against 144 hand-labelled groups")
 
 sheets, answers, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
