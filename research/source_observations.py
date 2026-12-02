@@ -55,6 +55,24 @@ SOURCES = {
         "https://datashare.ed.ac.uk/items/c975d85d-ed74-4567-a4e0-7f7ac03a2098",
         ("7_DATABASE_FINAL_2019.xlsx",),
     ),
+    "scrap": (
+        "panel_motif_count",
+        "https://doi.org/10.1186/s40494-024-01183-8",
+        "https://www.nature.com/articles/s40494-024-01183-8",
+        ("MCA_Motifs_Data.csv",),
+    ),
+    "awunbarna": (
+        "individual_motif",
+        "https://doi.org/10.1080/03122417.2024.2397899",
+        "https://digital.library.adelaide.edu.au/items/004c9970-12db-4579-a7f5-21752a773e81",
+        ("table1.csv",),
+    ),
+    "rupe_magna": (
+        "individual_motif",
+        "https://doi.org/10.5281/zenodo.21300390",
+        "https://zenodo.org/records/21300390",
+        ("record.json",),
+    ),
 }
 
 SCHEMA = """
@@ -288,6 +306,71 @@ def wadi_al_ajal(files):
             yield record_id, record_id, area, "unique", None, canonical(attributes)
 
 
+def scrap(files):
+    rows = csv_rows(files["MCA_Motifs_Data.csv"])
+    headings = rows.fieldnames
+    types = headings[headings.index("CUP"):headings.index("Motif behaviour - LINEAR ROW OF CUPS (3+)")]
+    excluded = {
+        "PRESENCE OF MODERN GRAFFITI", "INCISED DAMAGE / PLOUGH MARKS",
+        "ERASED FEATURES", "OTHER VARIANTS (SEE NOTES)",
+    }
+    if len(types) != 190 or len(set(types)) != len(types) or not excluded.issubset(types):
+        raise ValueError("Unexpected ScRAP motif classification columns")
+    seen = set()
+    for row in rows:
+        panel = row["SCRAP ID"].strip()
+        if not panel.isdecimal() or panel in seen or None in row:
+            raise ValueError(f"Invalid or repeated ScRAP panel ID: {panel!r}")
+        seen.add(panel)
+        for motif_type in types:
+            if motif_type in excluded:
+                continue
+            count = row[motif_type].strip()
+            if not count:
+                continue
+            if not count.isdecimal():
+                raise ValueError(f"Unexpected ScRAP motif count for panel {panel}: {count!r}")
+            if int(count) == 0:
+                continue
+            record_id = f"{panel}:{motif_type}"
+            attributes = {"motif_type": motif_type, "canmore_id": row["CANMORE"].strip() or None}
+            yield record_id, record_id, panel, "unique", int(count), canonical(attributes)
+    if not seen:
+        raise ValueError("Empty ScRAP motif count inventory")
+
+
+def awunbarna(files):
+    seen = set()
+    for row in csv_rows(files["table1.csv"]):
+        record_id, site, category = (row[k].strip() for k in ("No", "Site No", "Category"))
+        if not record_id.isdecimal() or not site.isdecimal() or not category or record_id in seen:
+            raise ValueError(f"Invalid or repeated Awunbarna Table 1 ID: {record_id!r}")
+        seen.add(record_id)
+        attributes = {"source_table": 1, "category": category, "documented_pigment": "blue"}
+        yield record_id, record_id, f"AW{site}", "unique", None, canonical(attributes)
+    if seen != {str(i) for i in range(1, 27)}:
+        raise ValueError("Awunbarna Table 1 is incomplete")
+
+
+def rupe_magna(files):
+    record = json.loads(files["record.json"])
+    if record["doi"] != "10.5281/zenodo.21300390":
+        raise ValueError("Unexpected Rupe Magna deposit")
+    captures = {}
+    for file in record["files"]:
+        match = re.fullmatch(r"(F\d{2})_(RTI-\d{2})\.zip", file["key"])
+        if match:
+            figure, session = match.groups()
+            if any(item["session"] == session for item in captures.get(figure, [])):
+                raise ValueError(f"Repeated Rupe Magna session: {figure}/{session}")
+            captures.setdefault(figure, []).append({"session": session, "checksum": file["checksum"]})
+    if set(captures) != {f"F{i:02d}" for i in range(1, 12)} or sum(map(len, captures.values())) != 24:
+        raise ValueError("Rupe Magna figure or session inventory is incomplete")
+    for figure, sessions in sorted(captures.items()):
+        attributes = {"technique": "engraving", "rti_captures": sorted(sessions, key=lambda item: item["session"])}
+        yield figure, figure, "Rupe Magna", "unique", None, canonical(attributes)
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -298,6 +381,7 @@ def apply(db, sources):
         load = {
             "hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
+            "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
