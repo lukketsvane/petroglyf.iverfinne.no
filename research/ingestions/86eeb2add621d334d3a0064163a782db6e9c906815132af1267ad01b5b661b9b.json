@@ -1,0 +1,146 @@
+{
+  "candidate_svg_sha256": "b2cc2f68055bc0cd349c8a799fe8e739ddc480fc7dc9252069d48e81a2ddbae3",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14307583.json",
+  "figma_candidate": "179:7720",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=179-7720",
+  "frame_id": "frame:86eeb2add621d334d3a0064163a782db6e9c906815132af1267ad01b5b661b9b",
+  "method": "Årum Vestre, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 20 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 1 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 179:7720 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c1",
+      "path_sha256": "62828aa0337dc8daa9578c38674e1c88cc9799512cb9164c6a82fcc10b775e58"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c10",
+      "path_sha256": "b7c72209d21e781f310e17ba0ebc4756ccece02dcbffa1d5d959bd433f5a6db9"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c11",
+      "path_sha256": "8eb451c6bafdbca05febf4efa105226097c75551bccda2115a167d2717d3f221"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c12",
+      "path_sha256": "a57130949f48af22039d68227162aa54c203128eee68abdb7ae26afffa6476c7"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c13",
+      "path_sha256": "2307be4233b6285ed70b6ca3a1a96220cfbb60dfa071209d3d654e433878e3c1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c14",
+      "path_sha256": "afb2b031b507d8be1006328faf9663b003567e065ff01ede1757648a4edc1af5"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c15",
+      "path_sha256": "227774d24cd45e7642c3e621c87abfdeb17719b4a1d410c0aa405361f31a8ce7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c16",
+      "path_sha256": "86df4e444b1fc73d831d2a356fe76a211cb8c21dce987e62c780e5cbd254eb55"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c17",
+      "path_sha256": "d9e403339e9e78f1916033d4e1946fd3016dee5de0aa68f891cffe3b1a855d93"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c18",
+      "path_sha256": "f538b7e70721342b801fe3e5b7248a84f9845042451660b0eaa63e9ce12053c0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c19",
+      "path_sha256": "f4bc90f552d3ff08e5fc652ac47ec60eff54b92ba1bef309a9735186f9fab062"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c2",
+      "path_sha256": "c957984098c13f845a15ca1d131843780e624437217472ce7084d0402bfddce8"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c20",
+      "path_sha256": "519cb0d0606424445849948619855969f0cf86eab67ed6027729d8dd766797f9"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c21",
+      "path_sha256": "bc167c5a5377e0a7b0b871495fda5faabff1190edae57beb2fb89dfd3412f935"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c3",
+      "path_sha256": "b82eeaee89a4b98a0bb825bae00f4512bb1671061f85e79c05dde2874921ed24"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c5",
+      "path_sha256": "e7aa25a2375bd1ad01521c097f35e71417066f47afc4a06d19ff29eabf37fbf3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c6",
+      "path_sha256": "020b07766554117c7b296b579a673da392c85a01055aa3aaec0328cfd6d9241e"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c7",
+      "path_sha256": "20180b5c2a255c3c3e70ab7b924715570863718a2b1912b8ad5e2d07fa965d4e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-c9",
+      "path_sha256": "157b1e73b40cd24d7029e35e7e7e903d7dd63ad9d3770295d4c42e7951b37c33"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307583-g4",
+      "path_sha256": "595946ada4497fb63a91efeffc89cbaa0601eb2f90fa8e18674c601628501383"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14307583",
+  "source_mask_iou": 1.0,
+  "source_sha256": "86eeb2add621d334d3a0064163a782db6e9c906815132af1267ad01b5b661b9b",
+  "submission_id": "6baec84a02ad5f10813ba468",
+  "view_box": [
+    0,
+    0,
+    407,
+    480
+  ]
+}

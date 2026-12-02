@@ -1,0 +1,86 @@
+{
+  "candidate_svg_sha256": "638cca2965cf09316239705d02b51c169a841305ff95e7340bc4d0663c6edeb2",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14307612.json",
+  "figma_candidate": "179:15822",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=179-15822",
+  "frame_id": "frame:87ecafadfde64d913714cf9b840b3b24db068c753c418497e3376ac3f77c90f5",
+  "method": "Årum Nedre, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 10 paths is the exact outline of the ink components that the tracing spec assigns to one figure (1 components excluded as printed annotation, 8 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 179:15822 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c1",
+      "path_sha256": "353e0b25570830d63af444cba4aeb5c3958c176d837c6c06b8c9fa9bb863658e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c11",
+      "path_sha256": "64eb7789db3fe33a1c19b9d50c33eb37ef7894dc60e356fdaca719d302254df1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c12",
+      "path_sha256": "1e68f25f16a4abbd9b407162f596a6317fcfca67da59783eef2582e3352f0558"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c14",
+      "path_sha256": "a4fa5ea1a551db20ae2ff2c21b042b292c135f28e2f7f23d1c03824350fa98f0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c15",
+      "path_sha256": "0781cb6c66a0c55798fcc448ee7fe673f075b07a7bd6f7aca956d2e506df63e7"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c3",
+      "path_sha256": "5774c636a81a94838919668ac29a2ee13734eac8862fc23298bae76260a881d8"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c4",
+      "path_sha256": "40bd0f0c52a0800d9d22c37c62ec1cfedaf7d6733132dab1027ff5b77ce7fe3c"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c5",
+      "path_sha256": "87bb998d1cc6d708808c36ce191ad13f800af39285765327724c5cc36457557b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c6",
+      "path_sha256": "89e9868fc41c3918f292f1e1916daad1083c69ad2f6e9390ae5198c43ddf3042"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307612-c9",
+      "path_sha256": "dd3a27caf9c3e25d33b7c538c745fdb4f14b12d38310f803808a39afb272b878"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database fleet (tracing spec by Claude Sonnet, geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14307612",
+  "source_mask_iou": 1.0,
+  "source_sha256": "87ecafadfde64d913714cf9b840b3b24db068c753c418497e3376ac3f77c90f5",
+  "submission_id": "7dce7d999de8208513bd1492",
+  "view_box": [
+    0,
+    0,
+    577,
+    480
+  ]
+}
