@@ -220,6 +220,18 @@ SOURCES = {
         "https://doi.org/10.34622/datarepositorium/CQ42YJ",
         ("sceneV2_1.rdf", "outcropV2_1.rdf", "motifV2_1.rdf"),
     ),
+    "pleistocene_rock_art": (
+        "rock_art_site",
+        "https://doi.org/10.5281/zenodo.18912270",
+        "https://zenodo.org/records/18912270",
+        ("Rock_Art.gpkg", "Possible_Rock_Art.gpkg"),
+    ),
+    "khatm_al_melaha": (
+        "rock_art_surface",
+        "https://zenodo.org/api/records?q=(%22Khatm+Al+Melaha%22+OR+%22Khatm+al+Melaha%22)+AND+%22Petroglyph%22&type=dataset",
+        "https://zenodo.org/",
+        ("records.json",),
+    ),
 }
 
 SCHEMA = """
@@ -1608,6 +1620,109 @@ def raraa_vermelhosa_scenes(files):
         raise ValueError("Empty RARAA scene inventory")
 
 
+def _gpkg_point(blob):
+    if not isinstance(blob, (bytes, bytearray)) or len(blob) < 29:
+        raise ValueError("Invalid GeoPackage point blob")
+    magic, _, flags, srs_id = struct.unpack("<2sBBi", blob[:8])
+    if magic != b"GP" or srs_id != 4326 or (flags & 0x10):
+        raise ValueError(f"Unsupported GeoPackage header or SRS: srs_id={srs_id}")
+    env_sizes = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}
+    env_ind = (flags >> 1) & 0x07
+    if env_ind not in env_sizes:
+        raise ValueError(f"Invalid GeoPackage envelope indicator: {env_ind}")
+    wkb = blob[8 + env_sizes[env_ind]:]
+    if len(wkb) < 21 or wkb[0] not in (0, 1):
+        raise ValueError("Invalid GeoPackage WKB geometry")
+    bo = "<" if wkb[0] == 1 else ">"
+    wkb_type = struct.unpack(bo + "I", wkb[1:5])[0]
+    if wkb_type != 1:
+        raise ValueError(f"Expected WKB Point (1), got {wkb_type}")
+    lon, lat = struct.unpack(bo + "dd", wkb[5:21])
+    if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError(f"Invalid WGS84 coordinates: ({lat}, {lon})")
+    return lat, lon, srs_id
+
+
+def pleistocene_rock_art(files):
+    layers = (
+        ("Rock_Art.gpkg", "Rock_Art", "Name", False),
+        ("Possible_Rock_Art.gpkg", "Possible_Rock_Art", "Site", True),
+    )
+    seen = set()
+    entries = []
+    for filename, table, name_col, possible in layers:
+        if filename not in files:
+            raise ValueError(f"Missing Pleistocene rock art GeoPackage: {filename}")
+        db = sqlite3.connect(":memory:")
+        try:
+            db.deserialize(files[filename])
+            layer_count = 0
+            for fid, geom, raw_name in db.execute(f'SELECT fid, geom, "{name_col}" FROM "{table}" ORDER BY fid'):
+                site_name = (raw_name or "").strip()
+                if type(fid) is not int or fid <= 0 or not site_name:
+                    raise ValueError(f"Invalid Pleistocene rock art record in {table}: fid={fid!r}")
+                record_id = f"{table}:{fid}"
+                if record_id in seen:
+                    raise ValueError(f"Repeated Pleistocene rock art record: {record_id!r}")
+                lat, lon, srs_id = _gpkg_point(geom)
+                seen.add(record_id)
+                layer_count += 1
+                attributes = {
+                    "layer": table,
+                    "fid": fid,
+                    "site_name": site_name,
+                    "possible": possible,
+                    "latitude": lat,
+                    "longitude": lon,
+                    "srs_id": srs_id,
+                }
+                entries.append((record_id, site_name, table, "unique", None, canonical(attributes)))
+            if not layer_count:
+                raise ValueError(f"Empty Pleistocene rock art layer: {table}")
+        finally:
+            db.close()
+    for entry in sorted(entries):
+        yield entry
+
+
+def khatm_al_melaha(files):
+    seen_ids, seen_dois = set(), set()
+    entries = []
+    for row in json.loads(files["records.json"]):
+        concept_id = str(row["conceptrecid"]).strip()
+        zenodo_id = row["id"]
+        doi = row["doi"].strip()
+        title = row["title"].strip()
+        record_url = row["record_url"].strip()
+        file_count = row["file_count"]
+        mesh_checksum = row.get("mesh_checksum")
+        if (not concept_id.isdecimal() or type(zenodo_id) is not int or zenodo_id <= 0
+                or not re.fullmatch(r"10\.5281/zenodo\.\d+", doi) or not title
+                or record_url != f"https://zenodo.org/records/{zenodo_id}"
+                or type(file_count) is not int or file_count <= 0
+                or (mesh_checksum is not None and not re.fullmatch(r"md5:[0-9a-f]{32}", mesh_checksum))
+                or concept_id in seen_ids or doi in seen_dois):
+            raise ValueError(f"Invalid or repeated Khatm Al Melaha record: {concept_id!r}")
+        seen_ids.add(concept_id)
+        seen_dois.add(doi)
+        attributes = {
+            "zenodo_id": zenodo_id,
+            "concept_doi": row.get("conceptdoi"),
+            "title": title,
+            "publication_date": row.get("publication_date"),
+            "record_url": record_url,
+            "mesh_file": row.get("mesh_file"),
+            "mesh_checksum": mesh_checksum,
+            "mesh_size": row.get("mesh_size"),
+            "file_count": file_count,
+        }
+        entries.append((concept_id, doi, "Khatm Al Melaha", "unique", None, canonical(attributes)))
+    if not entries:
+        raise ValueError("Empty Khatm Al Melaha inventory")
+    for entry in sorted(entries):
+        yield entry
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -1632,6 +1747,7 @@ def apply(db, sources):
             "kmr_rock_art_se": kmr_rock_art_se, "ff_rock_art_dk": ff_rock_art_dk,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
+            "pleistocene_rock_art": pleistocene_rock_art, "khatm_al_melaha": khatm_al_melaha,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
