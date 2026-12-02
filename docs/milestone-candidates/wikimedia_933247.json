@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Kivik (wikimedia_933247), 23 traced paths, 9 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "wikimedia_933247",
+      "source_sha256": "1a0daf8e2a4d21a400b97201f0cdd9d657d76bef714794166d96163b873a6955",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kiviksgraven,_en_av_h%C3%A4llarna,_Nordisk_familjebok.png",
+      "figma_board": "180:345",
+      "figma_candidate": "179:8648",
+      "figma_export_sha256": "6b7a84ae253f3e951c2a00bb9a39e2d6bd340d7384961f543fa1514e6b064803",
+      "submission_id": "29f0105f4a11f942a698371e",
+      "eligible_ids": [
+        "new-wikimedia-933247-c13",
+        "new-wikimedia-933247-c20",
+        "new-wikimedia-933247-c21",
+        "new-wikimedia-933247-c22",
+        "new-wikimedia-933247-c30",
+        "new-wikimedia-933247-c31",
+        "new-wikimedia-933247-c36",
+        "new-wikimedia-933247-c38",
+        "new-wikimedia-933247-c39"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-933247-c1",
+        "new-wikimedia-933247-c10",
+        "new-wikimedia-933247-c11",
+        "new-wikimedia-933247-c12",
+        "new-wikimedia-933247-c14",
+        "new-wikimedia-933247-c17",
+        "new-wikimedia-933247-c26",
+        "new-wikimedia-933247-c28",
+        "new-wikimedia-933247-c29",
+        "new-wikimedia-933247-c32",
+        "new-wikimedia-933247-c34",
+        "new-wikimedia-933247-c35",
+        "new-wikimedia-933247-c41",
+        "new-wikimedia-933247-c9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-e/1a0daf8e2a4d21a400b97201f0cdd9d657d76bef714794166d96163b873a6955/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 23 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 179:8648 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-e/1a0daf8e2a4d21a400b97201f0cdd9d657d76bef714794166d96163b873a6955/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "67cda43fb2b2e23f90363972d4320b61ba342760223ed3dc2d956fd30357251b",
+        "ink_components": 43,
+        "groups": 23,
+        "excluded_components": 2,
+        "unassigned_components": 18
+      },
+      "reviewed_by": "gemini-4-neon-high (Amazon Bedrock): contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-933247-c1": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c13": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c14": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c17": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c20": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c21": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c22": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c26": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c28": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c29": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c30": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c31": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c32": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c34": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c35": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c36": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c38": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c39": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-933247-c41": "not asserted as one complete, separate figure",
+        "new-wikimedia-933247-c9": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

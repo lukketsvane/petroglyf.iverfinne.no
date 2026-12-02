@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Norway (unimus:KHM:14307638), 18 traced paths, 6 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14307638",
+      "source_sha256": "3879b3aec3b8d9cf17150b969ec1cafe190c1689028046256046ed2c6eb0b10f",
+      "source_url": "https://www.unimus.no/portal/#/photos/1ce6f0c9-ce05-4b13-9b90-7e26768bcaab",
+      "figma_board": "180:65",
+      "figma_candidate": "179:13053",
+      "figma_export_sha256": "d37e3968d561cbbb7a8f11d7ff1018a167fc3564c635d20698e16e5b22b81bfc",
+      "submission_id": "02a3f0a4880160b09b68980a",
+      "eligible_ids": [
+        "new-unimus-khm-14307638-c16",
+        "new-unimus-khm-14307638-c17",
+        "new-unimus-khm-14307638-c21",
+        "new-unimus-khm-14307638-c3",
+        "new-unimus-khm-14307638-c4",
+        "new-unimus-khm-14307638-c8"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14307638-c11",
+        "new-unimus-khm-14307638-c12",
+        "new-unimus-khm-14307638-c15",
+        "new-unimus-khm-14307638-c19",
+        "new-unimus-khm-14307638-c2",
+        "new-unimus-khm-14307638-c20",
+        "new-unimus-khm-14307638-c23",
+        "new-unimus-khm-14307638-c24",
+        "new-unimus-khm-14307638-c27",
+        "new-unimus-khm-14307638-c30",
+        "new-unimus-khm-14307638-c7",
+        "new-unimus-khm-14307638-c9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-e/3879b3aec3b8d9cf17150b969ec1cafe190c1689028046256046ed2c6eb0b10f/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 18 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 179:13053 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-e/3879b3aec3b8d9cf17150b969ec1cafe190c1689028046256046ed2c6eb0b10f/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "9c0f56c6ec73d061247b24a88074087554363c10ba604a937a3fa34553f6ce6d",
+        "ink_components": 30,
+        "groups": 18,
+        "excluded_components": 0,
+        "unassigned_components": 12
+      },
+      "reviewed_by": "gemini-4-neon-high (Amazon Bedrock): contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14307638-c11": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c12": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c15": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c16": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c17": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c19": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c2": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c20": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c21": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c23": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c24": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c27": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c3": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c30": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c4": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c7": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307638-c8": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307638-c9": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

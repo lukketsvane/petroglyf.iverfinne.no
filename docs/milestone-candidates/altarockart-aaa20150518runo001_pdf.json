@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Hjemmeluft — Apana Gård 2B (altarockart:aaa20150518runo001_pdf), 22 traced paths, 4 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "altarockart:aaa20150518runo001_pdf",
+      "source_sha256": "33dd29d128fcd173db831534f297513474f3c986742a11b100588d1ea4b4bd5d",
+      "source_url": "https://altamuseum.fotoware.cloud/fotoweb/archives/5009-Kalkeringer/?q=aaa20150518runo001.pdf",
+      "figma_board": "180:198",
+      "figma_candidate": "179:16245",
+      "figma_export_sha256": "b0a8698f56a64868ca0b8c61f949b3cc409344febc8337a2f3016cf6c0047371",
+      "submission_id": "00c5c7e270941b8b52455943",
+      "eligible_ids": [
+        "new-altarockart-aaa20150518runo001-pdf-c63",
+        "new-altarockart-aaa20150518runo001-pdf-c74",
+        "new-altarockart-aaa20150518runo001-pdf-c76",
+        "new-altarockart-aaa20150518runo001-pdf-g77"
+      ],
+      "excluded_from_count": [
+        "new-altarockart-aaa20150518runo001-pdf-c13",
+        "new-altarockart-aaa20150518runo001-pdf-c14",
+        "new-altarockart-aaa20150518runo001-pdf-c16",
+        "new-altarockart-aaa20150518runo001-pdf-c26",
+        "new-altarockart-aaa20150518runo001-pdf-c27",
+        "new-altarockart-aaa20150518runo001-pdf-c31",
+        "new-altarockart-aaa20150518runo001-pdf-c32",
+        "new-altarockart-aaa20150518runo001-pdf-c36",
+        "new-altarockart-aaa20150518runo001-pdf-c40",
+        "new-altarockart-aaa20150518runo001-pdf-c47",
+        "new-altarockart-aaa20150518runo001-pdf-c61",
+        "new-altarockart-aaa20150518runo001-pdf-c68",
+        "new-altarockart-aaa20150518runo001-pdf-c69",
+        "new-altarockart-aaa20150518runo001-pdf-c71",
+        "new-altarockart-aaa20150518runo001-pdf-c73",
+        "new-altarockart-aaa20150518runo001-pdf-dot-11",
+        "new-altarockart-aaa20150518runo001-pdf-dot-55",
+        "new-altarockart-aaa20150518runo001-pdf-dot-56"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-e/33dd29d128fcd173db831534f297513474f3c986742a11b100588d1ea4b4bd5d/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 22 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 179:16245 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-e/33dd29d128fcd173db831534f297513474f3c986742a11b100588d1ea4b4bd5d/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "27ea686c4a4539ffe21f2e162071a06e3c520a90ee0045009aafebb252f00ece",
+        "ink_components": 80,
+        "groups": 22,
+        "excluded_components": 39,
+        "unassigned_components": 17
+      },
+      "reviewed_by": "gemini-4-neon-high (Amazon Bedrock): contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-altarockart-aaa20150518runo001-pdf-c13": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c14": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c16": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c26": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c27": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c31": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c32": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c36": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c40": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c47": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c61": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c63": "asserted by the tracer as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c68": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c69": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c71": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c73": "not asserted as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c74": "asserted by the tracer as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-c76": "asserted by the tracer as one complete, separate figure",
+        "new-altarockart-aaa20150518runo001-pdf-dot-11": "round mark",
+        "new-altarockart-aaa20150518runo001-pdf-dot-55": "round mark",
+        "new-altarockart-aaa20150518runo001-pdf-dot-56": "round mark",
+        "new-altarockart-aaa20150518runo001-pdf-g77": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

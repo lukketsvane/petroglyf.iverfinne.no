@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Ydstines (wikimedia_115117606), 15 traced paths, 7 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "wikimedia_115117606",
+      "source_sha256": "663b5cfa48e55d2f50b722a5c16c334de3483bf666d043c20afd9162fbe1855f",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ydstines_helleristninger_Petersen_1929_C.png",
+      "figma_board": "180:394",
+      "figma_candidate": "179:12976",
+      "figma_export_sha256": "b66730a5303bc4d2fccf647f7e19d2e4561a97a51e69c544dc17e3efd11d02ed",
+      "submission_id": "08b6c9e67bc0d856a6e24628",
+      "eligible_ids": [
+        "new-wikimedia-115117606-c10",
+        "new-wikimedia-115117606-c11",
+        "new-wikimedia-115117606-c12",
+        "new-wikimedia-115117606-c13",
+        "new-wikimedia-115117606-c7",
+        "new-wikimedia-115117606-c8",
+        "new-wikimedia-115117606-c9"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-115117606-c16",
+        "new-wikimedia-115117606-c17",
+        "new-wikimedia-115117606-c18",
+        "new-wikimedia-115117606-c19",
+        "new-wikimedia-115117606-c2",
+        "new-wikimedia-115117606-c20",
+        "new-wikimedia-115117606-c4",
+        "new-wikimedia-115117606-c6"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-e/663b5cfa48e55d2f50b722a5c16c334de3483bf666d043c20afd9162fbe1855f/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 15 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 179:12976 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-e/663b5cfa48e55d2f50b722a5c16c334de3483bf666d043c20afd9162fbe1855f/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "4c4432b4bf1c4d23d98c9df3c737d24fc14d6ea16018f796f7185a8cbe884dfc",
+        "ink_components": 22,
+        "groups": 15,
+        "excluded_components": 0,
+        "unassigned_components": 7
+      },
+      "reviewed_by": "gemini-4-neon-high (Amazon Bedrock): contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; precision 0.875, recall 0.56 against 144 hand-labelled groups; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-115117606-c10": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c11": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c12": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c13": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c16": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c17": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c18": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c19": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c2": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c20": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c4": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-115117606-c7": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c8": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-115117606-c9": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}
