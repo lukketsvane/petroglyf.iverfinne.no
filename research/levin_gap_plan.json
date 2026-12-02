@@ -1,0 +1,16 @@
+{
+  "title": "Kan eit anna felt spå den skjulte skipskanten?",
+  "written_utc": "2026-12-02T20:48:49+00:00",
+  "status": "Lokal analyseplan skriven før utrekning av desse utfalla. Eksisterande arkiv og tidlegare analysar var kjende. Ingen ekstern førehandsregistrering.",
+  "source": "10.5281/zenodo.22644490, AspebergetFigures.shp/.dbf, planomriss med registrert Orient.",
+  "population": "Type Ship, Depiction Complete, Update No. Bruk eitt omriss per DIGARVID og fjern identiske kartomriss. Krev gyldig positiv flate og at kvart av dei fastsette snitta treffer figuren. Tel alle utelatingar. Ingen siling på feil eller finleik.",
+  "frame": "Aust/nord i kartet. Positiv lokal y peikar mot den katalogførte tenkte sjåaren ved azimut Orient. Positiv lokal x ligg 90 gradar med klokka frå y. x og y er skalerte med heile det vassrette spennet. Orient og spennet er oppgjevne også på prøvefiguren. Kanten er største y ved kvart snitt, ikkje ein handteikna kjøl.",
+  "mask": "Skjul dei 19 snitta ved x=0,275 til 0,725 i steg på 0,025. Synlege grensepunkt 0,25 og 0,75. Synlege y ved 0,20 og 0,80 gir ytre stiging. Ingen skjulte y på prøvefeltet kan styre modellen.",
+  "predictions": {
+    "chord": "Rett line mellom dei to synlege grensepunkta.",
+    "other_panels": "Legg typisk boge til lina. Frå kvar treningsfigur: kant minus eiga korde ved kvart av dei 19 snitta. Ta gjennomsnitt per felt, så gjennomsnitt over dei andre felta. Ingen parametrar tilpassa på prøvefeltet.",
+    "smooth": "Kubisk Hermite-kurve gjennom grensepunkta med dei lokale stigingane estimerte frå 0,20 til 0,25 og 0,75 til 0,80."
+  },
+  "scoring": "RMS av dei 19 loddrette feila per figur, i prosent av heile det vassrette spennet. Snitt per felt, så lik vekt per felt. Primært: feil for korde minus feil for boge frå andre felt. Sekundært: feil for Hermite minus feil for boge. Oppgje alle felt, retningstal og variasjon med eitt evalueringsfelt fjerna, utan å refitte dei opphavlege føreseiingane. Ingen p-verdi. Minst 3 felt og 5 figurar totalt, elles berre utvalsrekneskap.",
+  "limit": "Rekonstruksjon av ein skjult arkivkontur, gitt orientering og synlege endar. Same kartleggingsprosjekt på Aspeberget. Ingen prøve av historisk reparasjon, kjegleradius eller registratoruavhengig generell evne."
+}

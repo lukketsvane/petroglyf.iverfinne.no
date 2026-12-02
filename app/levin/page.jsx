@@ -2,6 +2,8 @@ import Link from 'next/link';
 import kalnes from '../../public/reconstruction-data/6-19.json';
 import Findings from './findings';
 import { Engelstrup, ReportFigure, ReportNotes } from './runde-to';
+import { Skipskant, Registratorpar } from './prover';
+import Kopiprove from './kopiprove';
 import './levin.css';
 
 export const metadata = {
@@ -33,8 +35,16 @@ export default function Page() {
         <p>Så vil me bøye kjølen i ein kopi og la menneske og KI teikne skipet vidare, éin kopi om gongen. Held knekken seg gjennom kopiane, eller nærmar kjølen seg forma han hadde før? Me gjer det same med ein uendra kjøl for å sjå kor mykje streken driv av seg sjølv.</p>
         <p>Forma som kopiane eventuelt vender attende til, kallar me eit <strong>setpunkt</strong>. Skal det forklare helleristingane, må det spå forma på nye skip betre enn drift, berg og reiskap eller måten skipa vart teikna av på. Kor langt ei slik retting rekk i rom og tid, er det me meiner med ei <strong>kognitiv lyskjegle</strong>.</p>
         <p><a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
+        <details className="lv-round-details"><summary>Sjå forma, setpunktet og dei tre rivalane</summary>
+          <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Tre lesemåtar av ristinga, ei mogleg løkke for retting og rivalane drift, avgrensing og registrering." loading="lazy"/></a>
+            <figcaption>Figur 1 i manuskriptet, figur 22 i prosjektet. Pilene viser korleis ei retting kan gå føre seg dersom forma har eit setpunkt.</figcaption>
+          </figure>
+        </details>
       </section>
+      <Skipskant/>
       <Engelstrup/>
+      <Registratorpar/>
+      <Kopiprove/>
       <ReportNotes/>
       <header className="lv-supplement"><h2>Andre undersøkingar</h2>
         <p>På Kalnes og i Bohuslän undersøkte me hoggfølgje, overhogging og plassering av mannskap. Desse målingane høyrer til eigne studiar.</p>

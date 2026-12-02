@@ -55,12 +55,12 @@ function OverlapFigure() {
     <svg viewBox="0 0 520 186" role="img" aria-labelledby="overlap-title overlap-desc">
       <title id="overlap-title">Menneske over båt ved omstokking</title>
       <desc id="overlap-desc">13 observerte overhoggingar. Dei midtre 95 prosentane av omstokkingane gav 8 til 16.</desc>
-      {bars.map(([key,count]) => <rect key={key} x={x(+key)-step*.39} y={140-count/max*90} width={step*.78} height={count/max*90} fill={+key===result.observed?'var(--green)':'var(--rule)'}/>)}
+      {bars.map(([key,count]) => <rect key={key} x={x(+key)-step*.39} y={140-count/max*90} width={step*.78} height={count/max*90} fill={+key===result.observed?'var(--accent)':'var(--rule)'}/>)}
       <text x={x(result.observed)} y="24" textAnchor="middle">Observert · {result.observed}</text>
       <line x1={x(result.observed)} x2={x(result.observed)} y1="31" y2="46" className="lv-zero"/>
       {bars.filter(([key])=>+key%2===0).map(([key])=><text key={key} x={x(+key)} y="165" textAnchor="middle">{key}</text>)}
     </svg>
-    <figcaption><strong>9 999 omstokkingar på dei same felta.</strong> Høgda viser kor ofte kvart tal på overhoggingar oppstod i kontrollen. Den grøne søyla viser talet i materialet.</figcaption>
+    <figcaption><strong>9 999 omstokkingar på dei same felta.</strong> Høgda viser kor ofte kvart tal på overhoggingar oppstod i kontrollen. Den lyse søyla viser talet i materialet.</figcaption>
   </figure>;
 }
 

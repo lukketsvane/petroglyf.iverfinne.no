@@ -314,5 +314,78 @@
     0.8082571441782284,
     0.7054982044118212,
     0.5769499206850237
-  ]
+  ],
+  "chord_control": {
+    "target": "graphic",
+    "predictor": "registered rubbing",
+    "status": "post_hoc",
+    "primary_omitted_landmark": 3,
+    "gain_definition": "chord RMS minus trace RMS, percentage points of full horizontal graphic span",
+    "fits": [
+      {
+        "omitted_landmark": 0,
+        "trace_rms_pct": 0.4764936653457041,
+        "chord_rms_pct": 0.6946293847265768,
+        "gain_pp": 0.21813571938087267,
+        "chord_endpoints": [
+          [
+            413.0,
+            397.8051752337364
+          ],
+          [
+            739.0,
+            391.9130842948193
+          ]
+        ]
+      },
+      {
+        "omitted_landmark": 1,
+        "trace_rms_pct": 0.8082571441782284,
+        "chord_rms_pct": 0.6977527340075458,
+        "gain_pp": -0.11050441017068258,
+        "chord_endpoints": [
+          [
+            413.0,
+            398.2928150216003
+          ],
+          [
+            739.0,
+            400.72497480893776
+          ]
+        ]
+      },
+      {
+        "omitted_landmark": 2,
+        "trace_rms_pct": 0.7054982044118212,
+        "chord_rms_pct": 0.9756040236262861,
+        "gain_pp": 0.27010581921446486,
+        "chord_endpoints": [
+          [
+            413.0,
+            395.4190055243048
+          ],
+          [
+            739.0,
+            390.5277839057546
+          ]
+        ]
+      },
+      {
+        "omitted_landmark": 3,
+        "trace_rms_pct": 0.5769499206850237,
+        "chord_rms_pct": 0.6585381531384477,
+        "gain_pp": 0.08158823245342395,
+        "chord_endpoints": [
+          [
+            413.0,
+            396.9451965196961
+          ],
+          [
+            739.0,
+            395.4982386489713
+          ]
+        ]
+      }
+    ]
+  }
 }

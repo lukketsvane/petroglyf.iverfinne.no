@@ -53,16 +53,21 @@ def height(line, x):
     return y0 + (x-x0) * (y1-y0) / (x1-x0)
 
 
-def measure(rows):
-    transform = fit(rows)
-    line = [project(p, transform) for p in RUBBING]
-    width = GRAPHIC[-1][0] - GRAPHIC[0][0]
-    sections = []
-    for step in range(101):
-        x = GRAPHIC[0][0] + width * (0.25 + 0.005*step)
-        sections.append([x, height(GRAPHIC, x), height(line, x)])
-    rms = math.sqrt(statistics.mean((a-b)**2 for _, a, b in sections))
-    return transform, line, 100*rms/width
+def compare_midsections(reference, registered):
+    """Score two predictions of the reference on the same 101 image columns."""
+    width = reference[-1][0] - reference[0][0]
+    xs = [reference[0][0] + width * (0.25 + 0.005*step) for step in range(101)]
+    # Both ends come from the rubbing. No height on the graphic defines the chord.
+    chord = [[x, height(registered, x)] for x in (xs[0], xs[-1])]
+    observed = [height(reference, x) for x in xs]
+
+    def rms_pct(prediction):
+        squared = [(height(prediction, x) - y)**2 for x, y in zip(xs, observed)]
+        return 100 * math.sqrt(statistics.mean(squared)) / width
+
+    trace_rms, chord_rms = rms_pct(registered), rms_pct(chord)
+    return dict(trace_rms_pct=trace_rms, chord_rms_pct=chord_rms,
+                gain_pp=chord_rms-trace_rms, chord_endpoints=chord)
 
 
 def analyse():
@@ -74,11 +79,18 @@ def analyse():
                 raise ValueError(f"Source file changed: {path}")
         sources[medium] = dict(id="shfa_"+identifier, url="https://shfa.dh.gu.se/image/"+identifier,
                                sha256=expected, path=path.as_posix(), original_px=full, preview_px=preview)
-    transform, aligned, rms = measure(LANDMARKS[:3])
+    comparisons = []
+    for omitted in range(len(LANDMARKS)):
+        transform = fit([row for j, row in enumerate(LANDMARKS) if j != omitted])
+        aligned = [project(p, transform) for p in RUBBING]
+        comparison = compare_midsections(GRAPHIC, aligned)
+        comparisons.append(dict(omitted_landmark=omitted, **comparison))
+    primary = comparisons[3]
+    transform = fit(LANDMARKS[:3])
+    aligned = [project(p, transform) for p in RUBBING]
     width = GRAPHIC[-1][0] - GRAPHIC[0][0]
     held_out = LANDMARKS[3]
     check = math.dist(held_out[1], project(held_out[2], transform))
-    sensitivity = [measure([row for j, row in enumerate(LANDMARKS) if j != i])[2] for i in range(4)]
     return dict(site="Engelstrup", year=2002, listed_recorders=1, readers=1,
                 acquisition_independence="unknown", status="exploratory",
                 sources=sources, landmarks=LANDMARKS, fit_landmarks=[0, 1, 2], check_landmark=3,
@@ -86,8 +98,12 @@ def analyse():
                 fit=dict(scale=abs(transform[0]), angle_deg=math.degrees(math.atan2(transform[0].imag, transform[0].real)),
                          offset=[transform[1].real, transform[1].imag]),
                 span_px=width, measured_fraction=[0.25, 0.75], sections=101,
-                hull_rms_pct=rms, check_landmark_error_pct=100*check/width,
-                rms_pct_by_omitted_landmark=sensitivity)
+                hull_rms_pct=primary["trace_rms_pct"], check_landmark_error_pct=100*check/width,
+                rms_pct_by_omitted_landmark=[c["trace_rms_pct"] for c in comparisons],
+                chord_control=dict(target="graphic", predictor="registered rubbing",
+                                   status="post_hoc", primary_omitted_landmark=3,
+                                   gain_definition="chord RMS minus trace RMS, percentage points of full horizontal graphic span",
+                                   fits=comparisons))
 
 
 def render_overlay(data, destination):

@@ -1,0 +1,11 @@
+.lv-kopiprove .lv-figure { max-width: 760px; margin: 18px 0; }
+.lv-kopiprove fieldset { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0; margin: 0; border: 0; color: #eee; }
+.lv-kopiprove legend { font-size: 14px; padding: 0; }
+.lv-kopiprove label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.lv-kopiprove input { margin: 0; accent-color: #fff; }
+.lv-kopiprove input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lv-kopiprove .lv-bend { display: none; }
+.lv-kopiprove figure:has(input[value="up"]:checked) .lv-bend-up,
+.lv-kopiprove figure:has(input[value="unchanged"]:checked) .lv-bend-unchanged,
+.lv-kopiprove figure:has(input[value="down"]:checked) .lv-bend-down { display: inline; }
+.lv-page .lv-kopiprove a:not(.lv-back) { color: #ddd; }

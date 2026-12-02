@@ -2,7 +2,9 @@
 
 ## Stoda etter runde 2, 2. desember 2026
 
-To rundar er køyrde. Null og krav vart skrivne før kvar runde i `preregistrering.json` og `preregistrering-2.json`. Tala står i `helleristingar-som-sinn-resultat.json` og `helleristingar-som-sinn-resultat-runde2.json`. Denne nettutgåva byggjer på rapportteksten og originalfigurane 29 til 33. Dei fire JSON-filene følgde ikkje med biletmappa. Engelstrup-piloten på nettsida er gjord etterpå.
+To rundar er køyrde. Manuskriptet oppgjev at null og krav vart skrivne før kvar runde i `preregistrering.json` og `preregistrering-2.json`, av same forfattar på analysedagen. Tala er attgjevne frå rapporten. Dei to resultatfilene, `helleristingar-som-sinn-resultat.json` og `helleristingar-som-sinn-resultat-runde2.json`, og registreringane ligg ikkje som vedlegg i PDF-en. [Les det opphavlege manuskriptet med ni figurar](helleristingar-som-sinn.pdf).
+
+I seinare, utforskande analysar har me prøvd føreseiing på [174 skipsomriss](https://petroglyf.iverfinne.no/levin/#skipskant), samanlikna [to medium på Engelstrup](https://petroglyf.iverfinne.no/levin/#engelstrup) og følgt [dei same skipspara gjennom to registreringar](https://petroglyf.iverfinne.no/levin/#registratorpar). Kopiar etter ei påført forstyrring står att å samle inn. [Forsøksplan](kopiprove.md).
 
 ![Figur 33. Kjegla til skipsforma](figurar/33-kjegla-til-skipsforma.png)
 
