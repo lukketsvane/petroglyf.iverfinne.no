@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Tanum 353:1 (shfa_114230), 5 traced paths, 2 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "shfa_114230",
+      "source_sha256": "013cd7f17195d53926965a55acb40a49c072713605cf5a56d6cbb6b5ae884c1a",
+      "source_url": "https://shfa.dh.gu.se/image/114230",
+      "figma_board": "185:5383",
+      "figma_candidate": "185:4840",
+      "figma_export_sha256": "4007277d84caac54708fcbaceb250816d4fbbe16d0071b8b0390c5945ec3cc77",
+      "submission_id": "0ce55e1f38cb91ef4eb4b526",
+      "eligible_ids": [
+        "new-shfa-114230-c4",
+        "new-shfa-114230-c5"
+      ],
+      "excluded_from_count": [
+        "new-shfa-114230-c1",
+        "new-shfa-114230-c2",
+        "new-shfa-114230-c3"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-g/013cd7f17195d53926965a55acb40a49c072713605cf5a56d6cbb6b5ae884c1a/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 5 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 185:4840 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-g/013cd7f17195d53926965a55acb40a49c072713605cf5a56d6cbb6b5ae884c1a/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "d5cf0ac807e40978d859c9ef562c9d6f86691b4ce2b9083425ae62d8988400a3",
+        "ink_components": 35,
+        "groups": 5,
+        "excluded_components": 25,
+        "unassigned_components": 5
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-114230-c1": "not asserted as one complete, separate figure",
+        "new-shfa-114230-c2": "not asserted as one complete, separate figure",
+        "new-shfa-114230-c3": "not asserted as one complete, separate figure",
+        "new-shfa-114230-c4": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-114230-c5": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

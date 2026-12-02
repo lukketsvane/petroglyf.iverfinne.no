@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Torp Tossene / Tossene 49:1 (shfa_133002), 10 traced paths, 5 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "shfa_133002",
+      "source_sha256": "a795f8bae20b6ab0e989078c199ee4438d731db62cae5d02f6b5702fc61d3af1",
+      "source_url": "https://shfa.dh.gu.se/image/133002",
+      "figma_board": "185:5124",
+      "figma_candidate": "185:1716",
+      "figma_export_sha256": "fef31afad8701cd0a0f21d24bcf236c581173f60cc86f40a9e93afb3e62494ef",
+      "submission_id": "5cf456fe021c7358b7e5a827",
+      "eligible_ids": [
+        "new-shfa-133002-c10",
+        "new-shfa-133002-c2",
+        "new-shfa-133002-c4",
+        "new-shfa-133002-c6",
+        "new-shfa-133002-c7"
+      ],
+      "excluded_from_count": [
+        "new-shfa-133002-c13",
+        "new-shfa-133002-c5",
+        "new-shfa-133002-c8",
+        "new-shfa-133002-dot-3",
+        "new-shfa-133002-dot-9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-g/a795f8bae20b6ab0e989078c199ee4438d731db62cae5d02f6b5702fc61d3af1/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 10 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 185:1716 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-g/a795f8bae20b6ab0e989078c199ee4438d731db62cae5d02f6b5702fc61d3af1/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "61031c8891ac7465bf556b6db02190bd4af49915489f001f6c7aa9d7c9d9a695",
+        "ink_components": 16,
+        "groups": 10,
+        "excluded_components": 0,
+        "unassigned_components": 6
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-133002-c10": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-133002-c13": "not asserted as one complete, separate figure",
+        "new-shfa-133002-c2": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-133002-c4": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-133002-c5": "not asserted as one complete, separate figure",
+        "new-shfa-133002-c6": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-133002-c7": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-133002-c8": "not asserted as one complete, separate figure",
+        "new-shfa-133002-dot-3": "round mark",
+        "new-shfa-133002-dot-9": "round mark"
+      }
+    }
+  ]
+}

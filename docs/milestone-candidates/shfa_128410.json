@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Hemsta Boglösa / Boglösa 133:1 (shfa_128410), 22 traced paths, 4 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "shfa_128410",
+      "source_sha256": "b77c3a5ce19a577e5046925e80263fc7d3163be54c10652e2039e7e3488ab740",
+      "source_url": "https://shfa.dh.gu.se/image/128410",
+      "figma_board": "185:5208",
+      "figma_candidate": "185:2504",
+      "figma_export_sha256": "a85976b820a4f49669741f7573611628710335cad55876d8a946c5fafc6feac3",
+      "submission_id": "0da5c0de21edaee42def3eed",
+      "eligible_ids": [
+        "new-shfa-128410-c10",
+        "new-shfa-128410-c11",
+        "new-shfa-128410-c21",
+        "new-shfa-128410-c3"
+      ],
+      "excluded_from_count": [
+        "new-shfa-128410-c1",
+        "new-shfa-128410-c20",
+        "new-shfa-128410-c22",
+        "new-shfa-128410-c4",
+        "new-shfa-128410-c6",
+        "new-shfa-128410-c7",
+        "new-shfa-128410-c8",
+        "new-shfa-128410-dot-12",
+        "new-shfa-128410-dot-13",
+        "new-shfa-128410-dot-14",
+        "new-shfa-128410-dot-15",
+        "new-shfa-128410-dot-16",
+        "new-shfa-128410-dot-17",
+        "new-shfa-128410-dot-18",
+        "new-shfa-128410-dot-19",
+        "new-shfa-128410-dot-2",
+        "new-shfa-128410-dot-5",
+        "new-shfa-128410-dot-9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-g/b77c3a5ce19a577e5046925e80263fc7d3163be54c10652e2039e7e3488ab740/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 22 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 185:2504 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-g/b77c3a5ce19a577e5046925e80263fc7d3163be54c10652e2039e7e3488ab740/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "a894a7f988e5f41da933ff2c8bd95afd38d1e6571684fcb47b58f2e9932bfe85",
+        "ink_components": 29,
+        "groups": 22,
+        "excluded_components": 5,
+        "unassigned_components": 2
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-128410-c1": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c10": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-128410-c11": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-128410-c20": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c21": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-128410-c22": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c3": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-128410-c4": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c6": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c7": "not asserted as one complete, separate figure",
+        "new-shfa-128410-c8": "not asserted as one complete, separate figure",
+        "new-shfa-128410-dot-12": "round mark",
+        "new-shfa-128410-dot-13": "round mark",
+        "new-shfa-128410-dot-14": "round mark",
+        "new-shfa-128410-dot-15": "round mark",
+        "new-shfa-128410-dot-16": "round mark",
+        "new-shfa-128410-dot-17": "round mark",
+        "new-shfa-128410-dot-18": "round mark",
+        "new-shfa-128410-dot-19": "round mark",
+        "new-shfa-128410-dot-2": "round mark",
+        "new-shfa-128410-dot-5": "round mark",
+        "new-shfa-128410-dot-9": "round mark"
+      }
+    }
+  ]
+}
