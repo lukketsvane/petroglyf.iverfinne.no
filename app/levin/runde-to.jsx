@@ -1,4 +1,5 @@
 import pilot from '../../research/results/levin-engelstrup.json';
+import Arklesar from './arklesar';
 
 const figures = {
   29: ['29-same-teikning-to-gonger.png', 937, 'Same teikning to gonger', '335 arkpar viser same teikning. Me tok ut 280 av 3 849 ark. Rom, middel og økonomi heldt.'],
@@ -23,7 +24,8 @@ export function ReportNotes() {
   return <aside className="lv-round" aria-label="Rapport og figurar">
     <p><a href="/levin/helleristingar-som-sinn.pdf">Les manuskriptet frå 2. desember 2026 (PDF, 11 sider)</a></p>
     <p>Manuskriptet tolkar den stabile proporsjonen som eit teikn på regulering. Ei faktisk retting etter ei forstyrring er framleis ei uprøvd føreseiing. Dei to registreringane av analysekrava vart ifølgje manuskriptet skrivne av same forfattar på analysedagen. Resultatfilene og registreringane er omtalte, men følgjer ikkje med PDF-en.</p>
-    <details className="lv-round-details"><summary>Figur 29 til 32 og rettingane til fyrste runde</summary>
+    <details className="lv-round-details"><summary>Figur 33 og kontrollane frå runde 2</summary>
+      <ReportFigure number={33}/>
       <p>I fyrste runde vart figurane stokka mellom ark. Den kontrollen fanga opp korleis arket låg. Frottasje og 3D gav dessutan opptil 24 teksturflak per ark. I kontrollen med reine figurar kravde me høgst fire bitar og minst 85 % av blekket i den største.</p>
       <div className="lv-plates">{[29, 30, 31, 32].map(n => <ReportFigure key={n} number={n}/>)}</div>
     </details>
@@ -40,6 +42,8 @@ export function Engelstrup() {
   return <section className="lv-round lv-pilot" id="engelstrup" aria-labelledby="pilot-title">
     <h2 id="pilot-title">Same båt i to medium</h2>
     <p>Det automatiske søket fann ingen sikre treff i 522 arkpar. På originalarka frå Engelstrup kunne me kjenne att den øvste båten ved hjelp av to runde merke over skroget og ein ring under det.</p>
+    <Arklesar/>
+    <details className="lv-round-details"><summary>Sjå dei tre merka og dei to avlesne kjøllinene</summary>
     <figure className="lv-figure lv-overlay">
       <svg viewBox="0 0 690 405" role="img" aria-labelledby="overlay-title overlay-desc">
         <title id="overlay-title">To avlesingar av skroget på Engelstrup</title>
@@ -66,6 +70,8 @@ export function Engelstrup() {
       </svg>
       <figcaption><strong>Engelstrup, Sjælland.</strong> Me teikna midtlina i skroget på kvart ark for seg. Avviket på midtpartiet var {number(pilot.hull_rms_pct)} % av det vassrette spennet mellom kjølendane. Båten var halden utanfor tilpassinga.</figcaption>
     </figure>
+    </details>
+    <p>Me la arka på plass med tre merke utanfor båten. På midtre halvdel av kjølen var avviket mellom dei to midtlinene {number(pilot.hull_rms_pct)} % av det vassrette spennet mellom kjølendane.</p>
     <p>Eit fjerde merke, hovudet på figuren til venstre for ringen, bomma med {number(pilot.check_landmark_error_pct)} % etter tilpassinga. Begge arka står på same registrator i 2002. Eitt slikt par kan vise korleis eitt skrog er attgjeve i to medium. Det kan enno ikkje gje oss variasjonen mellom registratorar.</p>
     <figure className="lv-figure lv-result-plate">
       <a href="/levin/figurar/engelstrup-rett-line.svg"><img src="/levin/figurar/engelstrup-rett-line.svg" width="720" height="300" loading="lazy" alt="Fordelen ved å følgje kjølen skiftar frå minus 0,11 til pluss 0,27 prosentpoeng når me byter kontrollmerke."/></a>

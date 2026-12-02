@@ -86,6 +86,8 @@ Fem testar vart køyrde på skipskalkeringar med opptil 1 894 skipsliknande spor
 
 ## Opne prøver etter runde 2
 
+Etter manuskriptet prøvde me også om Aspeberget-bogen kunne overførast til resten av Bohuslän. Regionkartet mangla den registrerte synsretninga. Av 37 kjende skip vart berre 15 orienterte innanfor 45° av fasiten. På den kanten me kunne velje geometrisk, gav bogen 1,30 % feil mot 1,23 % for ei rett line, målt på 257 skip frå 94 andre felt. Då me i etterkant valde treningskantane etter same geometriske regel, auka feilen til 1,58 %. Ei direkte prøve av den sjåarvende kanten står open. [Geografisk prøve og analysefiler](https://petroglyf.iverfinne.no/levin/#andre-felt).
+
 1. Legg arkbilete oppå kvarandre og teikn same figur i to medium. Samanlikn uavhengige registratorar.
 2. Merk sprekkene og stripene i berget som eige lag og prøv om skipa følgjer dei.
 3. Merk framstamnen for hand på 100 skip og samanlikn med den tunge enden.

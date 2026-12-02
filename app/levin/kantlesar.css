@@ -1,0 +1,18 @@
+.lv-kantlesar { max-width: 760px; margin: 32px 0; }
+.lv-kantlesar h3 { margin: 0; font: 400 clamp(24px, 3vw, 36px)/1.15 Georgia, serif; }
+.lv-kantval, .lv-kantnøkkel { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.lv-kantval { margin: 12px 0; }
+.lv-kantval label { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.lv-kantval select { background: #111; color: #fff; font: inherit; border: 1px solid #888; padding: 6px; border-radius: 3px; }
+.lv-kantval input { margin: 0; accent-color: white; }
+.lv-kantval :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.lv-kantnøkkel { color: #ddd; font-size: 14px; margin-bottom: 10px; }
+.lv-kantnøkkel span { display: inline-flex; align-items: center; gap: 6px; line-height: 1.8; }
+.lv-kantnøkkel span::before { content: ''; width: 24px; border-top: 2px solid currentColor; }
+.lv-kantnøkkel .lv-lærd::before { border-top-style: dashed; }
+.lv-kantnøkkel .lv-korde::before { border-top-style: dotted; }
+.lv-kantlesar svg text { fill: #ddd; font: 16px system-ui, sans-serif; }
+.lv-kantsvar { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; padding-top: 8px; }
+.lv-kantsvar img { width: min(230px, 100%); max-height: 140px; object-fit: contain; }
+.lv-kantsvar p { flex: 1 1 230px; }
+@media (max-width: 520px) { .lv-kantlesar svg text { font-size: 19px; } }

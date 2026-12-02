@@ -1,10 +1,11 @@
 {
   "source": "10.5281/zenodo.22644490",
   "plan": "levin_gap_plan.json",
+  "sha256_method": "SHA-256 of file bytes. For JSON only, convert CRLF and lone CR to LF before hashing.",
   "sha256": {
     "AspebergetFigures.shp": "8e71806b1324ad44a556248632a8ee7808e60a37ca162f6746dace8828761d16",
     "AspebergetFigures.dbf": "55725b9873d331cbde25700eb1742f6a5cb38102123107f303204b0a1b0fece5",
-    "levin_gap_plan.json": "7cf2d43a959044cdd47bd601f0e8610f97657e879292677154df29a9e1bdc659"
+    "levin_gap_plan.json": "467456614cac246752b237d887626bab7a85df73a99ad5aa28da779fe02584a3"
   },
   "flow": {
     "ships": 352,

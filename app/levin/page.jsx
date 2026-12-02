@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import kalnes from '../../public/reconstruction-data/6-19.json';
 import Findings from './findings';
-import { Engelstrup, ReportFigure, ReportNotes } from './runde-to';
-import { Skipskant, Registratorpar } from './prover';
+import { Engelstrup, ReportNotes } from './runde-to';
+import { Skipskant, YtreProve, Registratorpar } from './prover';
 import Kopiprove from './kopiprove';
 import './levin.css';
 
 export const metadata = {
   title: 'Helleristingar som sinn | Petroglyf',
-  description: 'Kjem ein bøygd kjøl attende når skipet blir kopiert? Ei planlagd prøve av skipsforma som agent, med utgangspunkt i Michael Levins kognitive lyskjegle.',
+  description: 'Kan ei skipsform styre det neste hogget? Me samanliknar to avteikningar av same skip og spør kva som skjer når ein bøygd kjøl vert kopiert.',
 };
 export const viewport = { themeColor: '#000000' };
 
@@ -25,36 +25,42 @@ export default function Page() {
         <div>
           <Link className="lv-back" href="/research/">← Forsking</Link>
           <h1>Helleristingar som sinn</h1>
-          <p className="lv-lead">Hos Michael Levin viser den kognitive lyskjegla kor langt måla til ein agent rekk i rom og tid. Me spør om skipsforma sjølv kan styre neste kopi. Vil ein bøygd kjøl finne att krumminga si?</p>
+          <p className="lv-lead">Kvar legg ristaren det neste hogget om ei sprekk kjem i vegen for kjølen? Streken kan ta ein omveg og skipet likevel få dei same proporsjonane. Med Michael Levin spør me om skipsforma kan halde på eit mål gjennom hendene som ristar henne.</p>
         </div>
-        <figure className="lv-figure lv-protocol-figure">
-          <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="Fotavtrykket er målt frå midtpunktet til skipsspora. Rekkjevidda til ei retting står open."/>
-          <figcaption>90 % av dei 6 306 skipsspora ligg innanfor 341 km frå midtpunktet. Kor langt ei retting rekk mellom hender, stader eller tider, står ope.</figcaption>
+        <figure className="lv-figure lv-engel-hero">
+          <a href="#engelstrup" aria-label="Samanlikn dei to arka frå Engelstrup"><img src="/levin/figurar/engelstrup-grafikk.webp" alt="To skip med mannskapsstrekar. Under det største skroget står to menneskefigurar med ein ring mellom seg." width="880" height="690" fetchPriority="high"/></a>
+          <figcaption><strong>Engelstrup, Sjælland.</strong> På den øvste båten kan me følgje same kjøl frå ei avteikning til eit avtrykk av berget.</figcaption>
         </figure>
       </header>
       <section className="lv-method" id="resultat" aria-labelledby="metode">
-        <h2 id="metode">Kjem kjølen attende?</h2>
+        <h2 id="metode">Korleis kan me sjå ei retting?</h2>
+        <p>Fyrst skjuler me ein bit av eit skipsomriss. Kan forma på andre skip fortelje oss kvar den manglande streken ligg? Så legg me ulike ark av same risting oppå kvarandre for å sjå kor mykje av streken som kjem frå avteikninga.</p>
         <div className="lv-protocol">
           <div>
-            <p>Me bøyer kjølen opp eller ned og lèt éin variant vere uendra. Menneske og KI kopierer i kvar sine kjeder. Kvar kopist ser berre førre kopi.</p>
-            <p><strong>Spådom.</strong> Dersom skipsforma gir kopistane eit setpunkt, bør begge bøyane nærme seg den opphavlege lina meir i eit heilt skip enn når strekane kring kjølen er stokka. Den uendra kjølen bør halde seg stabil.</p>
+            <p>Den avgjerande prøva står att. Me vil bøye den same kjølen opp og ned og la ein tredje variant vere uendra. Menneske og KI får kvar sine kopikjeder. Kvar kopist ser berre førre teikning.</p>
+            <p>Er den opphavlege krumminga eit <strong>setpunkt</strong>, bør begge bøyane nærme seg henne meir i eit heilt skip enn når strekane kring kjølen er stokka. Den uendra kjølen bør halde seg stabil.</p>
             <p><a href="#kopiprove">Prøv bøyen på Engelstrup-kjølen</a> · <a href="/levin/kopiprove.md">Forsøksplan</a></p>
           </div>
           <figure className="lv-figure lv-protocol-figure">
-            <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Den avlesne Engelstrup-kjølen, bøygd opp, uendra og bøygd ned. For kvar startform står tredje kopi open."/>
-            <figcaption>Tre startformer med dei same endepunkta. Prøva er planlagd. Ingen kopikjeder er samla inn.</figcaption>
+            <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Tre utgåver av Engelstrup-kjølen med same endepunkt. Han er bøygd opp, uendra eller bøygd ned." loading="lazy"/>
+            <figcaption>Tredje kopi står open i alle tre kjedene. Ingen kopiar er samla inn.</figcaption>
           </figure>
         </div>
-        <details className="lv-round-details"><summary>Kva kan elles forklare forma?</summary>
-          <p>Den uendra kjølen viser vanleg kopidrift. Kontrollen med stokka strekar viser kor mykje reiskap og kopist glattar ut. To lesarar måler kjølen kvar for seg. På berget kan både underlaget og registratoren ha forma spora me ser.</p>
-          <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin om lyskjegla, figur 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
+        <p>Hos Levin viser ei <strong>kognitiv lyskjegle</strong> kor langt måla til ein agent rekk i rom og tid. På berg treng me både eit avvik og eit seinare svar før me kan setje kilometer eller år på ei retting. <a href="/levin/lyskjegle.md">Les om målet, beraren og rekkjevidda</a>.</p>
+        <details className="lv-round-details"><summary>Sjå forma, setpunktet og dei tre rivalane</summary>
+          <p>Den uendra kjølen viser kor mykje kopiane driv av seg sjølve. Stokka strekar rundt den same kjølen viser kor mykje kopisten glattar ut når skipsforma er broten opp. To lesarar måler kvar kopi kvar for seg. På berget kan både underlaget og registratoren ha forma streken me ser.</p>
+          <figure className="lv-figure lv-protocol-figure">
+            <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="Fotavtrykket er målt frå midtpunktet til skipsspora. Rekkjevidda til ei retting står open." loading="lazy"/>
+            <figcaption>90 % av dei 6 306 skipsspora ligg innanfor 341 km frå midtpunktet. Kor langt ei retting rekk mellom hender, stader eller tider, står ope.</figcaption>
+          </figure>
           <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Tre lesemåtar av ristinga, ei mogleg løkke for retting og rivalane drift, avgrensing og registrering." loading="lazy"/></a>
             <figcaption>Figur 1 i manuskriptet, figur 22 i prosjektet. Pilene viser korleis ei retting kan gå føre seg dersom forma har eit setpunkt.</figcaption>
           </figure>
-          <ReportFigure number={33}/>
+          <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin om lyskjegla, figur 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
         </details>
       </section>
       <Skipskant/>
+      <YtreProve/>
       <Engelstrup/>
       <Registratorpar/>
       <Kopiprove/>

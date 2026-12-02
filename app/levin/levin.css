@@ -25,6 +25,7 @@ body:has(.lv-page) ::selection { color: #000; background: #fff; }
 .lv-sheet { max-width: 1200px; margin: auto; padding: 0 clamp(20px, 5vw, 72px) 48px; }
 .lv-hero, .lv-study { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
 .lv-hero { padding: clamp(28px, 5vw, 70px) 0 clamp(32px, 4vw, 56px); }
+.lv-engel-hero img { display: block; width: 100%; height: auto; filter: grayscale(1) invert(1); }
 .lv-study { border-top: 1px solid var(--rule); padding-top: clamp(26px, 3.3vw, 46px); }
 .lv-back, .lv-boat label { font-size: 14px; color: var(--accent); }
 .lv-back { text-decoration: none; }

@@ -18,8 +18,17 @@ from scripts.import_moyano_pilot import DEFAULT_EXTRACTED_DIR, read_dbf, read_po
 
 PLAN = Path(__file__).with_name("levin_gap_plan.json")
 OUTPUT = PLAN.parent / "results/levin-gap.json"
+SHA256_METHOD = "SHA-256 of file bytes. For JSON only, convert CRLF and lone CR to LF before hashing."
 INTERIOR = np.arange(11, 30) / 40
 X = np.r_[.20, .25, INTERIOR, .75, .80]
+
+
+def digest(path):
+    if path.suffix.lower() == ".json":
+        data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return hashlib.sha256(data).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def profile(shape, azimuth):
@@ -102,7 +111,7 @@ def load_profiles(folder):
         flow["included"] += 1
     if sum(n for k,n in flow.items() if k != "ships") != flow["ships"]:
         raise AssertionError("Ship flow does not balance")
-    hashes = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (shp, dbf, PLAN)}
+    hashes = {p.name:digest(p) for p in (shp, dbf, PLAN)}
     return sites, dict(flow), excluded, hashes
 
 
@@ -138,7 +147,7 @@ def main():
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     sites, flow, excluded, hashes = load_profiles(args.extracted_dir)
-    result = dict(source="10.5281/zenodo.22644490", plan=PLAN.name, sha256=hashes, flow=flow,
+    result = dict(source="10.5281/zenodo.22644490", plan=PLAN.name, sha256_method=SHA256_METHOD, sha256=hashes, flow=flow,
                   geometry_exclusions=excluded, n_panels=len(sites), x=X.tolist(),
                   unit="percent of projected width", inference="exploratory; equal panel weights")
     if len(sites) >= 3 and flow["included"] >= 5:
