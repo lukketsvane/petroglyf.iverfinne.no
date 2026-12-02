@@ -43,6 +43,29 @@
 .lv-toggle:focus-visible + label { outline: 2px solid var(--green); outline-offset: 3px; }
 .lv-hull { fill: var(--ink); }
 .lv-toggle:not(:checked) ~ svg .lv-crew { display: none; }
+.lv-page .lv-results-link { display: inline-block; margin-top: 18px; font-size: 15px; }
+.lv-page a:not(.lv-back) { color: var(--green); text-underline-offset: 3px; }
+.lv-findings { margin-top: clamp(40px, 7vw, 92px); }
+.lv-findings header { padding-top: 22px; border-top: 2px solid var(--ink); }
+.lv-findings header h2 { max-width: none; font-size: clamp(38px, 5vw, 67px); }
+.lv-findings header .lv-lead { max-width: 57ch; }
+.lv-findings h3 { margin: 0; font: 400 clamp(26px, 3vw, 39px)/1.1 Georgia,serif; letter-spacing: -.04em; }
+.lv-findings .lv-study, .lv-followup { margin-top: clamp(30px, 4vw, 56px); }
+.lv-findings svg text { font: 15px system-ui, sans-serif; fill: var(--ink); }
+.lv-guide { stroke: var(--rule); stroke-width: 1; }
+.lv-zero { stroke: var(--secondary); stroke-width: 1.4; }
+.lv-range { stroke: var(--green); stroke-width: 2; }
+.lv-mark { fill: var(--green); stroke: var(--paper); stroke-width: 1.2; }
+.lv-matrix { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.lv-matrix caption { text-align: left; font-weight: 600; margin-bottom: 12px; }
+.lv-matrix td, .lv-matrix th { padding: 9px 5px; border-top: 1px solid var(--rule); }
+.lv-matrix th { font-size: 14px; font-weight: 550; }
+.lv-matrix td { font-size: clamp(17px, 2vw, 25px); }
+.lv-matrix small { display: block; color: var(--secondary); font-size: 12px; }
+.lv-findings details { margin: 12px 0; font-size: 15px; line-height: 1.5; }
+.lv-findings summary { color: var(--green); cursor: pointer; padding: 6px 0; }
+.lv-followup { border-top: 1px solid var(--rule); padding-top: 24px; }
+.lv-followup p { max-width: 68ch; line-height: 1.55; }
 @media (max-width: 720px) {
   .lv-hero, .lv-study { grid-template-columns: 1fr; gap: 18px; }
   .lv-page h1 { max-width: none; margin-top: 15px; }

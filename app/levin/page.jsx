@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import kalnes from '../../public/reconstruction-data/6-19.json';
+import Findings from './findings';
 import './levin.css';
 
 export const metadata = {
@@ -58,6 +59,7 @@ export default function Page() {
           <Link className="lv-back" href="/research/">← Forsking</Link>
           <h1>Kan eit bergfelt hugse?</h1>
           <p className="lv-lead">Kan eit eldre båtskrog vise neste hand kvar ho skal hogge? Vi undersøkjer om menneska og ristninga saman kan halde fast ved eit mål over tid.</p>
+          <a className="lv-results-link" href="#resultat">Sjå målingane ↓</a>
         </div>
         <figure className="lv-figure">
           <LightCone/>
@@ -82,6 +84,7 @@ export default function Page() {
           <figcaption><strong>Kalnes 1, Østfold.</strong> Skrog og mannskap frå same avteikning. Hoggfølgja er uviss.</figcaption>
         </figure>
       </section>
+      <Findings/>
     </article>
   </main>;
 }
