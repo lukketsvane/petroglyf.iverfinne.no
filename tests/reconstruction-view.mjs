@@ -144,8 +144,9 @@ try {
   const sceneOf=Object.fromEntries(scenes.map(s=>[s.source_id,s.id]).reverse());
   const indexed=new Set(manifest.sources.map(s=>s.source_id));
   const extra=scenes.filter(s=>s.kind==='candidate_composition'&&!indexed.has(s.source_id));
+  const unmapped=await(await fetch(new URL('scene-data/unmapped/index.json',base))).json();
   const sourceIds=await(await fetch(new URL('reconstructions/sources.json',base))).json();
-  const expected=[...manifest.sources.filter(s=>s.variants.some(v=>v.public)),...extra].map(s=>s.source_id);
+  const expected=[...manifest.sources.filter(s=>s.variants.some(v=>v.public)),...extra,...unmapped].map(s=>s.source_id);
   assert.deepEqual([...sourceIds].sort(),expected.sort());
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
@@ -321,6 +322,12 @@ try {
     assert.equal(await ev("document.querySelector('.rx-nav a').getAttribute('href')"),'/?scene='+encodeURIComponent(sample.id));
     assert(await ev("!!document.querySelector('button[aria-label=\"Download composition SVG\"]')"));
     console.log('PASS catalogue source list, native paths, relief, download control and map link');
+  }
+  if(unmapped.length){
+    const scene=unmapped[0];
+    await send('Page.navigate',{url:new URL('reconstructions/?source='+encodeURIComponent(scene.source_id),base).href});
+    await until("document.querySelector('main.rx')?.dataset.source==="+JSON.stringify(scene.source_id)+" && document.querySelectorAll('.rx-drawing path').length==="+scene.figure_ids.length);
+    assert.equal(await ev("!!document.querySelector('[aria-label=\"Show on map\"]')"),false);
   }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){

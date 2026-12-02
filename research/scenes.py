@@ -444,6 +444,45 @@ def normalized_transform(native,thumb):
     return [1/scale,float(tx),float(ty)]
 
 
+def export_unmapped_candidates(db, atlas, candidates):
+    from .workbench import encode
+    root = Path(atlas).parent / "public"
+    target = root / "scene-data/unmapped"
+    target.mkdir(parents=True, exist_ok=True)
+    curated = json.loads((root / "reconstruction-data/index.json").read_text(encoding="utf8"))
+    reserved = {s["source_id"] for s in curated["sources"]}
+    index = []
+    expected = set()
+    for scene, rows in sorted(candidates.items()):
+        source, site, url, sha, width, height = db.execute(
+            "SELECT s.source_id,s.site,s.source_url,s.sha256,f.width_px,f.height_px "
+            "FROM scenes c JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE c.scene_id=?",
+            (scene,),
+        ).fetchone()
+        if source in reserved:
+            continue
+        require(scene == "candidate:" + sha and re.fullmatch(r"[0-9a-f]{64}", sha), "Invalid candidate frame")
+        elements = []
+        for eid, sid, _, _, path, rule, *matrix, _scene in rows:
+            require(sid == source and _scene == scene, "Candidate source mismatch")
+            elements.append({"id":eid,"path":path,"fill_rule":rule,"matrix":matrix,
+                             "svg_sha256":hashlib.sha256(path.encode("utf8")).hexdigest()})
+        payload = {"id":scene,"source_id":source,"source_url":url,"source_sha256":sha,
+                   "frame":[0,0,width,height],"coverage":"partial_or_unknown","elements":elements}
+        blob = encode(payload)
+        filename = sha + ".json"
+        (target / filename).write_bytes(blob)
+        expected.add(filename)
+        index.append({"id":scene,"kind":"candidate_composition","source_id":source,"source_url":url,
+                      "site":site or "Unnamed site","width":width,"height":height,
+                      "figure_ids":[e["id"] for e in elements],"geometry_url":"/scene-data/unmapped/"+filename,
+                      "geometry_sha256":hashlib.sha256(blob).hexdigest()})
+    (target / "index.json").write_bytes(encode(index))
+    for file in target.glob("*.json"):
+        if re.fullmatch(r"[0-9a-f]{64}\.json", file.name) and file.name not in expected:
+            file.unlink()
+
+
 def export_web(db,atlas):
     atlas=Path(atlas)
     read=lambda f:json.loads((atlas/f).read_text(encoding="utf8"))
@@ -475,11 +514,16 @@ FROM element_geometry e JOIN source_frames f USING(frame_id) JOIN sources s USIN
     rows=sorted(frames.values(),key=lambda v:(-len(v["members"]),v["id"]))
     index={r[17]:i for i,r in enumerate(F["rows"])}
     candidates=defaultdict(list)
-    for eid,*_,native,_r,_a,_b,_c,_d,e,f,scene in eligible_candidates(db):
+    unmapped=defaultdict(list)
+    for candidate in eligible_candidates(db):
+        eid,*_,native,_r,_a,_b,_c,_d,e,f,scene=candidate
         if eid not in index:
+            unmapped[scene].append(candidate)
             continue
         _,(scale,tx,ty),_=path_thumb(native)
         candidates[scene].append([index[eid],scale,e+tx,f+ty])
+    require(not candidates.keys() & unmapped.keys(), "Partial map membership for a candidate composition")
+    export_unmapped_candidates(db,atlas,unmapped)
     for scene,members in sorted(candidates.items()):
         source,site,country,url,w,h=db.execute("SELECT s.source_id,s.site,s.country,s.source_url,f.width_px,f.height_px FROM scenes c JOIN source_frames f USING(frame_id) JOIN sources s USING(source_id) WHERE c.scene_id=?",(scene,)).fetchone()
         rows.append({"id":scene,"kind":"candidate_composition","source_id":source,"site":site or "Unnamed site","country":country,"source_url":url,"width":w,"height":h,"members":members})
