@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Skogerveien, Drammen (unimus:KHM:14488916), 16 traced paths, 12 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14488916",
+      "source_sha256": "7fbec8cc26bc5fca06ad9c30aecf3fc112bdb7a37b2afa44d51e67e500b33b2a",
+      "source_url": "https://www.unimus.no/portal/#/photos/7840bf15-5872-4125-bb53-362e853e7797",
+      "figma_board": "176:12107",
+      "figma_candidate": "176:9257",
+      "figma_export_sha256": "7a5340a618ec4e1e6d4ac1cd0f988c0b1825cee0efa0d251574eba3e64fcfc6a",
+      "submission_id": "877d492f6a913b9610eaf53c",
+      "eligible_ids": [
+        "new-unimus-khm-14488916-c46",
+        "new-unimus-khm-14488916-c47",
+        "new-unimus-khm-14488916-c54",
+        "new-unimus-khm-14488916-c55",
+        "new-unimus-khm-14488916-c57",
+        "new-unimus-khm-14488916-c58",
+        "new-unimus-khm-14488916-c60",
+        "new-unimus-khm-14488916-c61",
+        "new-unimus-khm-14488916-c62",
+        "new-unimus-khm-14488916-c64",
+        "new-unimus-khm-14488916-c65",
+        "new-unimus-khm-14488916-g50"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14488916-c42",
+        "new-unimus-khm-14488916-c44",
+        "new-unimus-khm-14488916-c56",
+        "new-unimus-khm-14488916-c63"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-d/7fbec8cc26bc5fca06ad9c30aecf3fc112bdb7a37b2afa44d51e67e500b33b2a/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 16 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 176:9257 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-d/7fbec8cc26bc5fca06ad9c30aecf3fc112bdb7a37b2afa44d51e67e500b33b2a/scene.json",
+      "eligibility_reason": "A path is eligible only where the rule of scripts/auto_trace.py proposed it and a one-pass contact-sheet review kept it as one complete figure, sign or cup mark standing on its own. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "scripts/batch_trace.py without a model: geometry by scripts/trace_source.py as exact outlines of the ink components, 2026-12-01",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "7964d4fd712400b6d94dee612d9de93be864dfb115087047a650d37fa53a90ea",
+        "ink_components": 66,
+        "groups": 16,
+        "excluded_components": 9,
+        "unassigned_components": 40
+      },
+      "reviewed_by": "Gemini 4 Hydrogen (XHigh): contact sheets, one pass, rule-eligible components only; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14488916-c42": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488916-c44": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488916-c46": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c47": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c54": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c55": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c56": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488916-c57": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c58": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c60": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c61": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c62": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c63": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14488916-c64": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-c65": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14488916-g50": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}
