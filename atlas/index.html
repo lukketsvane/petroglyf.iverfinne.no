@@ -609,7 +609,7 @@ const bootStep=k=>{boot.style.setProperty('--p',(6+k*11.75)+'%');boot.setAttribu
 const bootFail=msg=>{boot.className='boot err';boot.setAttribute('role','alert');boot.removeAttribute('aria-valuenow');boot.textContent=msg};
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); });
 // Registered sites are context, not needed to draw the tracings: they load alongside without holding the map back.
-get('/reconstruction-data/index.json').then(m=>{S.relief=new Set(m.sources.filter(s=>s.variants.some(v=>v.public)).map(s=>s.source_id))}).catch(()=>{});
+get('/reconstructions/sources.json').then(ids=>{S.relief=new Set(ids);if(S.compSel!=null)openComp(S.comps[S.compSel])}).catch(()=>{});
 const registerReady=get('/register.json').then(register=>{S.register=register.rows.map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});registerCount();layer.requestDraw()}).catch(err=>{console.error(err)});
 Promise.all([get('/outline.json'), get('/figures.json'), get('/excluded-figures.json'),get('/review-figures.json'),get('/scenes.json').catch(err=>{console.error(err);return {scenes:[]}})]).then(([outline, F, excluded, review, scenes]) => {
   for(const r of F.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=F.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}

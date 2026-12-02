@@ -6,7 +6,7 @@ import {useSearchParams} from 'next/navigation';
 import ReliefSurface from './relief-surface';
 
 const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-const candidateLabel = v => v.status==='unresolved_ink'?'Unresolved ink':v.name.startsWith('ALTERNATE |')?'Alternate partition':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
+const candidateLabel = v => v.kind==='candidate_composition'?'Catalogue tracing':v.status==='unresolved_ink'?'Unresolved ink':v.name.startsWith('ALTERNATE |')?'Alternate partition':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
 const attrs = values => Object.entries(values).map(([k,v])=>' '+k+'="'+escapeXml(v)+'"').join('');
 const defaultVariant = s => (s.variants.find(v=>v.public)||s.variants[0])?.id;
 // One line carries every caveat: candidate status, partial/uncertain coverage, no archaeological verification.
@@ -16,11 +16,22 @@ const CAVEAT_FULL = 'Derived tracing; incomplete or uncertain source coverage. N
 // Exports keep provenance (source ID, link, checksum, review status), not credits or licences.
 const provenance = ({rights_holder, licence, licence_url, adaptation_licence, adaptation_licence_url, ...rest}) => rest;
 
-function saveElement(payload, element) {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+payload.viewBox+'" fill="none"><metadata>'+escapeXml(JSON.stringify({...provenance(payload.metadata),element_id:element.id}))+'</metadata>'+payload.defs+'<g'+attrs(payload.group_attributes)+'>'+element.svg+'</g></svg>';
+function catalogueGeometry(p,source,variant) {
+  if(p.source_id!==source.source_id||p.id!=='candidate:'+p.source_sha256||p.frame.join(' ')!=='0 0 '+variant.width+' '+variant.height)throw Error('Catalogue frame mismatch');
+  const metadata={source_id:p.source_id,source_url:p.source_url,source_sha256:p.source_sha256,figma_url:source.figma_url,review_status:'candidate',coverage:p.coverage};
+  return {id:p.id,viewBox:p.frame.join(' '),defs:'',group_attributes:{fill:'#171a1b'},metadata,elements:p.elements.map(e=>({
+    id:e.id,svg:'<path'+attrs({id:e.id,d:e.path,'fill-rule':e.fill_rule,transform:'matrix('+e.matrix.join(' ')+')'})+'/>'
+  }))};
+}
+
+function saveDrawing(payload, element) {
+  const metadata=provenance(payload.metadata);
+  const content=element?element.svg:payload.elements.map(e=>e.svg).join('');
+  if(element)metadata.element_id=element.id;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+payload.viewBox+'" fill="none"><metadata>'+escapeXml(JSON.stringify(metadata))+'</metadata>'+payload.defs+'<g'+attrs(payload.group_attributes)+'>'+content+'</g></svg>';
   const url = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   const a = document.createElement('a');
-  a.href=url;a.download=element.id.replace(/[^a-z0-9_-]/gi,'-')+'.svg';a.click();
+  a.href=url;a.download=(element?element.id:metadata.source_id+'-candidate').replace(/[^a-z0-9_-]/gi,'-')+'.svg';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
@@ -56,8 +67,7 @@ const SLIDERS = [
   ['depth','Interpretive depth',.3,2,.1,'depth']
 ];
 
-export default function ReconstructionExplorer({manifest,scenes={}}) {
-  const sources=manifest.sources;
+export default function ReconstructionExplorer({sources}) {
   const params=useSearchParams();
   const wanted=params.get('source');
   const fallback=sources.find(s=>s.source_id==='wikimedia_122019441')||sources[0];
@@ -83,7 +93,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
   const variant=source.variants.find(v=>v.id===variantId);
   const current=payload?.id===variant?.id?payload:null;
   const element=current?.elements.find(e=>e.id===selected);
-  const scene=scenes[source.source_id];
+  const scene=source.scene;
   const figma=variant?.figma_url||source.figma_url;
   const filtered=useMemo(()=>{const q=query.toLowerCase().trim();return sources.filter(s=>[s.site,s.source_id].some(v=>v.toLowerCase().includes(q)));},[sources,query]);
 
@@ -124,7 +134,8 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
     }).then(p=>{
       if(controller.signal.aborted)return;
       if(p.id!==variant.id||p.elements.length!==variant.element_count)throw Error('Geometry membership mismatch');
-      setPayload(p);setViewBox(p.viewBox);
+      const drawing=variant.kind==='candidate_composition'?catalogueGeometry(p,source,variant):p;
+      setPayload(drawing);setViewBox(drawing.viewBox);
     }).catch(e=>{if(!controller.signal.aborted&&e.name!=='AbortError')setError(e.message)});
     return()=>controller.abort();
   },[variant]);
@@ -141,6 +152,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
   return <main className="rx" data-source={source.source_id}>
     <aside className="rx-list">
       <label className="rx-find"><Icon name="search"/><input type="search" aria-label="Search sources by site or source ID" placeholder="Search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <span className="rx-count" role="status">{query.trim()?filtered.length+' / '+sources.length:sources.length} sources</span>
       <div className="rx-sources" ref={list}>
         {filtered.map(s=><button key={s.source_id} data-source={s.source_id} aria-pressed={s.source_id===sourceId} title={s.source_id} onClick={()=>selectSource(s)}>
           <span className="rx-site">{s.site}</span>
@@ -151,7 +163,7 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
     <section className="rx-work">
       <header className="rx-head">
         <div className="rx-title">
-          <p className="rx-kicker" title={CAVEAT_FULL}>{CAVEAT}</p>
+          <p className="rx-kicker" title={CAVEAT_FULL}>{variant?.kind==='candidate_composition'?'Catalogue candidate · partial tracing · not archaeologically verified':CAVEAT}</p>
           <h1 data-source={source.source_id}>{source.site}</h1>
         </div>
         {scene&&<nav className="rx-nav" aria-label="Same composition elsewhere">
@@ -189,8 +201,9 @@ export default function ReconstructionExplorer({manifest,scenes={}}) {
       </div>
       <footer className="rx-foot">
         <div className="rx-actions">
-          {current&&element&&<button aria-label="Download element SVG" title={'Download '+element.id+' (SVG)'} onClick={()=>saveElement(current,element)}><Icon name="element"/></button>}
-          {variant?.public&&<a href={variant.svg_url} download={source.source_id+'-'+variant.id+'.svg'} aria-label="Download composition SVG" title="Download candidate composition (SVG)"><Icon name="download"/></a>}
+          {current&&element&&<button aria-label="Download element SVG" title={'Download '+element.id+' (SVG)'} onClick={()=>saveDrawing(current,element)}><Icon name="element"/></button>}
+          {variant?.svg_url&&<a href={variant.svg_url} download={source.source_id+'-'+variant.id+'.svg'} aria-label="Download composition SVG" title="Download candidate composition (SVG)"><Icon name="download"/></a>}
+          {variant?.kind==='candidate_composition'&&current&&<button aria-label="Download composition SVG" title="Download catalogue tracing (SVG)" onClick={()=>saveDrawing(current)}><Icon name="download"/></button>}
           <a href={figma} target="_blank" rel="noreferrer" aria-label="Editable Figma layers" title="Editable layers in Figma"><Icon name="layers"/></a>
           {source.source_url&&<a href={source.source_url} target="_blank" rel="noreferrer" aria-label="Source record" title={'Source record · '+source.source_id}><Icon name="record"/></a>}
           <details className="rx-info" ref={info}>

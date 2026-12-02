@@ -140,7 +140,13 @@ try {
   const fits="(()=>{const s=document.scrollingElement,page=document.querySelector('.pg-page'),p=page?page.getBoundingClientRect():{top:0,left:0,right:innerWidth,bottom:innerHeight},r=document.querySelector('.rx').getBoundingClientRect(),w=document.querySelector('.rx-work');return s.scrollHeight<=innerHeight&&s.scrollWidth<=innerWidth&&r.top>=p.top-.5&&r.bottom<=p.bottom+.5&&r.left>=p.left-.5&&r.right<=p.right+.5&&w.scrollHeight<=w.clientHeight+1&&w.scrollWidth<=w.clientWidth+1})()";
   // Integrity statements stay on screen: candidate status, partial/uncertain coverage, no verification, inferred depth (no credits).
   const caveats="(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth};const k=document.querySelector('.rx-kicker');return vis(k)&&/^Candidate/.test(k.textContent)&&/partial/.test(k.textContent)&&/uncertain/.test(k.textContent)&&/not archaeologically verified/.test(k.textContent)})()";
-  const sceneOf=Object.fromEntries((await(await fetch(new URL('scenes.json',base))).json()).scenes.map(s=>[s.source_id,s.id]).reverse());
+  const {scenes}=await(await fetch(new URL('scenes.json',base))).json();
+  const sceneOf=Object.fromEntries(scenes.map(s=>[s.source_id,s.id]).reverse());
+  const indexed=new Set(manifest.sources.map(s=>s.source_id));
+  const extra=scenes.filter(s=>s.kind==='candidate_composition'&&!indexed.has(s.source_id));
+  const sourceIds=await(await fetch(new URL('reconstructions/sources.json',base))).json();
+  const expected=[...manifest.sources.filter(s=>s.variants.some(v=>v.public)),...extra].map(s=>s.source_id);
+  assert.deepEqual([...sourceIds].sort(),expected.sort());
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:new URL('reconstructions/',base).href});
@@ -305,6 +311,16 @@ try {
     await until("document.querySelector('[aria-label=\"Isolate editable element\"]')?.options.length==="+(second.element_count+1)+"&&new URLSearchParams(location.search).get('variant')==="+JSON.stringify(second.id)+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
     assert(await ev("document.querySelector('.rx-actions a[download]').href.endsWith("+JSON.stringify(second.svg_url)+")"));
     console.log('PASS variant switch keeps its own geometry, download and URL');
+  }
+  if(extra.length){
+    const sample=extra[0];
+    await ev("document.querySelector('.rx-sources button[data-source='+JSON.stringify("+JSON.stringify(sample.source_id)+")+']').click()");
+    await until("document.querySelector('.rx-drawing')?.querySelectorAll('path').length==="+sample.figure_ids.length+"&&document.querySelector('.rx').dataset.source==="+JSON.stringify(sample.source_id)+"&&document.querySelector('.relief-stage')?.dataset.state==='ready'");
+    assert.deepEqual(await ev("Array.from(document.querySelectorAll('.rx-drawing path'),p=>p.id)"),sample.figure_ids);
+    assert.equal(await ev("document.querySelector('.rx-count').textContent"),expected.length+' sources');
+    assert.equal(await ev("document.querySelector('.rx-nav a').getAttribute('href')"),'/?scene='+encodeURIComponent(sample.id));
+    assert(await ev("!!document.querySelector('button[aria-label=\"Download composition SVG\"]')"));
+    console.log('PASS catalogue source list, native paths, relief, download control and map link');
   }
   const restricted=manifest.sources.find(s=>!s.variants.some(v=>v.public));
   if(restricted){
