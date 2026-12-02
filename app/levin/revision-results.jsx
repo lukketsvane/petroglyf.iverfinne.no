@@ -57,7 +57,7 @@ function ContactChart() {
       })}
       <text x={x(0)} y="233" textAnchor="middle">Øvst</text><text x={x(.5)} y="233" textAnchor="middle">Midt på</text><text x={x(1)} y="233" textAnchor="middle">Nedst</text>
     </svg>
-    <figcaption><strong>Éin strek per menneske–båt-par.</strong> Streken viser spennet frå høgaste til lågaste punkt der figurane overlappar. På ein ufullstendig figur kan underkanten til dømes vere ved livet.</figcaption>
+    <figcaption><strong>Éin strek per par med menneske og båt.</strong> Streken viser spennet frå høgaste til lågaste punkt der figurane overlappar. På ein ufullstendig figur kan underkanten til dømes vere ved livet.</figcaption>
   </figure>;
 }
 
@@ -65,21 +65,21 @@ export default function RevisionResults() {
   return <>
     <section id="omarbeiding" className="lv-study"><div className="lv-copy">
       <h3>Kvar kom dei nye hogga?</h3>
-      <p>Vi la {data.unique_versions} faseomriss frå Aspeberget oppå kvarandre i dei opphavlege kartkoordinatane. I {signs} av {data.pairs.length} omarbeidingar fekk båtendane ein større del av tillegget enn deira del av den gamle konturen.</p>
+      <p>Me la {data.unique_versions} faseomriss frå Aspeberget oppå kvarandre i dei opphavlege kartkoordinatane. I {signs} av {data.pairs.length} omarbeidingar fekk båtendane ein større del av tillegget enn deira del av den gamle konturen.</p>
       <p>På alle fire felt var tillegga meir samla ved endane enn om nokon berre hadde gjort streken breiare. Ein proporsjonalt større båt kom nærare, særleg på Tanum 18:1 og 28:1.</p>
-      <details><summary>Korleis vi samanlikna omrissa</summary>
-        <p>Endane er den ytre femdelen på kvar side langs lengdeaksen til den eldre båten. Vi målte ny flate utanfor ein tomillimeters sone kring den gamle. Med lik vekt per omarbeidingskjede innanfor kvart felt og lik vekt per felt var skilnaden mot konturlengda {pct(data.primary.mean_difference)} prosentpoeng. Med endesoner på 15–25 % og toleranse på 0–5 mm var skilnaden {pct(Math.min(...sensitivity))}–{pct(Math.max(...sensitivity))} prosentpoeng.</p>
-        <p>I figurkontrollen brukte vi heile tillegget i både data og modellar. Vi utvida den gamle streken like langt i alle retningar eller skalerte heile båten om flatesentrum. I snitt låg {pct(drawing.widened.mean_difference)} og {pct(drawing.scaled.mean_difference)} prosentpoeng meir av tillegget ved endane enn i dei to modellane.</p>
+      <details><summary>Korleis me samanlikna omrissa</summary>
+        <p>Endane er den ytre femdelen på kvar side langs lengdeaksen til den eldre båten. Me målte ny flate utanfor ein tomillimeters sone kring den gamle. Med lik vekt per omarbeidingskjede innanfor kvart felt og lik vekt per felt var skilnaden mot konturlengda {pct(data.primary.mean_difference)} prosentpoeng. Med endesoner på 15 til 25 % og toleranse på 0 til 5 mm var skilnaden {pct(Math.min(...sensitivity))} til {pct(Math.max(...sensitivity))} prosentpoeng.</p>
+        <p>I figurkontrollen brukte me heile tillegget i både data og modellar. Me utvida den gamle streken like langt i alle retningar eller skalerte heile båten om flatesentrum. I snitt låg {pct(drawing.widened.mean_difference)} og {pct(drawing.scaled.mean_difference)} prosentpoeng meir av tillegget ved endane enn i dei to modellane.</p>
         <p>Minst {fmt(data.minimum_retained*100,2)} % av den gamle flata finst att i kvart seinare omriss. Tala gjeld arkeologiske rekonstruksjonar. Kor lett det er å tidfeste ein endra stamn, kan òg påverke kva båtar som vart registrerte som omarbeidde.</p>
       </details>
     </div><EndChart/></section>
     <section id="fotspor" className="lv-study"><div className="lv-copy">
       <h3>Var det føtene som trefte båten?</h3>
-      <p>Vi følgde alle {contacts.length} kryssingane der eit menneske er registrert over ein eldre båt. I {candidates.length} møtest den nedste femdelen av menneskefiguren og midtpartiet av båten. Alle fire menneskefigurane er ufullstendige.</p>
-      <p>Ingen av dei {complete.length} para med ein heil menneskefigur gav eit slikt treff. Vi kan difor ikkje bruke desse kryssingane til å avgjere om seinare føter følgde ein knekk i ei eldre reling.</p>
-      <details><summary>Kva vi rekna som eit treff</summary>
-        <p>Vi brukte retninga på menneskefiguren i feltregisteret. Minst 1 mm² av den nedste femdelen måtte overlappe dei midtre 60 % av den eldre båten. Eit treff kan vere på ein mannskapsstrek eller ein kjøl.</p>
-        <p>Med den nedste 15–25 % av figuren og retninga vridd inntil 10° kvar veg fann vi tre eller fire kandidatar. Alle var delvise. Utvalet omfattar berre dokumenterte overhoggingar. Føter som stansar like over båten fell utanfor denne prøva.</p>
+      <p>Me følgde alle {contacts.length} kryssingane der eit menneske er registrert over ein eldre båt. I {candidates.length} møtest den nedste femdelen av menneskefiguren og midtpartiet av båten. Alle fire menneskefigurane er ufullstendige.</p>
+      <p>Ingen av dei {complete.length} para med ein heil menneskefigur gav eit slikt treff. Me kan difor ikkje bruke desse kryssingane til å avgjere om seinare føter følgde ein knekk i ei eldre reling.</p>
+      <details><summary>Kva me rekna som eit treff</summary>
+        <p>Me brukte retninga på menneskefiguren i feltregisteret. Minst 1 mm² av den nedste femdelen måtte overlappe dei midtre 60 % av den eldre båten. Eit treff kan vere på ein mannskapsstrek eller ein kjøl.</p>
+        <p>Med den nedste 15 til 25 % av figuren og retninga vridd inntil 10° kvar veg fann me tre eller fire kandidatar. Alle var delvise. Utvalet omfattar berre dokumenterte overhoggingar. Føter som stansar like over båten fell utanfor denne prøva.</p>
       </details>
     </div><ContactChart/></section>
   </>;

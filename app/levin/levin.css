@@ -25,7 +25,14 @@
 .lv-copy p { max-width: 48ch; line-height: 1.55; margin: 12px 0 0; }
 .lv-page strong { font-weight: 620; }
 .lv-figure { margin: 0; min-width: 0; }
-.lv-figure svg { display: block; width: 100%; height: auto; }
+.lv-figure svg {
+  --paper: #000;
+  --ink: #edf1ee;
+  --secondary: #bdc7c3;
+  --rule: #434b47;
+  --green: #88ceba;
+  display: block; width: 100%; height: auto; background: #000;
+}
 .lv-figure figcaption { font-size: 14px; line-height: 1.48; color: var(--secondary); border-top: 1px solid var(--rule); padding-top: 10px; }
 .lv-figure figcaption strong { color: var(--ink); }
 .lv-grid { stroke: var(--rule); stroke-width: 1.25; }
@@ -68,6 +75,21 @@
 .lv-findings summary { color: var(--green); cursor: pointer; padding: 6px 0; }
 .lv-followup { border-top: 1px solid var(--rule); padding-top: 24px; }
 .lv-followup p { max-width: 68ch; line-height: 1.55; }
+.lv-original img { display: block; width: 100%; height: auto; background: #000; }
+.lv-original figcaption, .lv-overlay figcaption { margin-top: 7px; border: 0; }
+.lv-local { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 20px; font-size: 15px; }
+.lv-local .lv-results-link { margin: 0; }
+.lv-method, .lv-round, .lv-supplement { border-top: 1px solid var(--rule); padding-block: clamp(28px, 4vw, 56px); }
+.lv-method h2, .lv-round h2, .lv-supplement h2 { max-width: 22em; }
+.lv-method p, .lv-round p, .lv-supplement p { max-width: 71ch; margin: 10px 0; line-height: 1.55; }
+.lv-tests { width: 100%; margin: 20px 0; border-collapse: collapse; text-align: left; line-height: 1.5; }
+.lv-tests td, .lv-tests th { padding: 10px 14px 10px 0; border-block-end: 1px solid var(--rule); vertical-align: top; }
+.lv-tests th[scope="row"] { min-width: 8em; }
+.lv-round-details { margin: 18px 0; }
+.lv-round-details summary { cursor: pointer; color: var(--green); min-height: 32px; }
+.lv-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px; margin-block: 22px; }
+.lv-overlay { max-width: 760px; margin: 20px 0; }
+@media (max-width: 720px) { .lv-plates { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   .lv-hero, .lv-study { grid-template-columns: 1fr; gap: 18px; }
   .lv-page h1 { max-width: none; margin-top: 15px; }
