@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Evje, Fredrikstad (unimus:KHM:14310426), 2 traced paths, 2 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14310426",
+      "source_sha256": "6fb618468d6e97e689d081eeb5a1c7487226049a78d39677585211ddbe31b4fb",
+      "source_url": "https://www.unimus.no/portal/#/photos/d7dd3ce9-260c-4708-843a-bf587e5e99cd",
+      "figma_board": "192:345",
+      "figma_candidate": "190:10684",
+      "figma_export_sha256": "6e08d43a185acac9f868607d6cbecf369650070311006ab5e2e9c95b740dc054",
+      "submission_id": "1bb8b771c6ed23fe3a9b26e7",
+      "eligible_ids": [
+        "new-unimus-khm-14310426-c1",
+        "new-unimus-khm-14310426-c2"
+      ],
+      "excluded_from_count": [],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-h/6fb618468d6e97e689d081eeb5a1c7487226049a78d39677585211ddbe31b4fb/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 2 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 190:10684 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-h/6fb618468d6e97e689d081eeb5a1c7487226049a78d39677585211ddbe31b4fb/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "e2f8ece5e9b8767684e36008b5adf95974ae902a73980107217e790396329125",
+        "ink_components": 2,
+        "groups": 2,
+        "excluded_components": 0,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14310426-c1": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14310426-c2": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

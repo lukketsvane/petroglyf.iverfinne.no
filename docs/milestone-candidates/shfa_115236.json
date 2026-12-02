@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Gamleby Kasimirsborg / Gamleby 469 (shfa_115236), 12 traced paths, 2 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "shfa_115236",
+      "source_sha256": "604275bc5f0519e30e674597c885c7ac3ccc1d72deb5b79c1b438e3205b90f98",
+      "source_url": "https://shfa.dh.gu.se/image/115236",
+      "figma_board": "192:317",
+      "figma_candidate": "190:7750",
+      "figma_export_sha256": "ce997843fd4068a3a4c0b0ab3a3a0c79e89bb2a781e1e021990492aa94bd2b9f",
+      "submission_id": "d81fd7160b465d3f1cb1c42a",
+      "eligible_ids": [
+        "new-shfa-115236-c2",
+        "new-shfa-115236-c3"
+      ],
+      "excluded_from_count": [
+        "new-shfa-115236-c1",
+        "new-shfa-115236-c14",
+        "new-shfa-115236-c16",
+        "new-shfa-115236-c17",
+        "new-shfa-115236-c18",
+        "new-shfa-115236-c20",
+        "new-shfa-115236-c26",
+        "new-shfa-115236-c27",
+        "new-shfa-115236-c4",
+        "new-shfa-115236-c7"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-h/604275bc5f0519e30e674597c885c7ac3ccc1d72deb5b79c1b438e3205b90f98/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 12 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 190:7750 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-h/604275bc5f0519e30e674597c885c7ac3ccc1d72deb5b79c1b438e3205b90f98/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "deed94034bf6454f960a37547f7e5c9ac62d3cf0c28a354973e67c90ecfbfcee",
+        "ink_components": 27,
+        "groups": 12,
+        "excluded_components": 13,
+        "unassigned_components": 2
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-shfa-115236-c1": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c14": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c16": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c17": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c18": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c2": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-115236-c20": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c26": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c27": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c3": "asserted by the tracer as one complete, separate figure",
+        "new-shfa-115236-c4": "not asserted as one complete, separate figure",
+        "new-shfa-115236-c7": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

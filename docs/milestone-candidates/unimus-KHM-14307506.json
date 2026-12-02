@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Skjelin Østre, Fredrikstad (unimus:KHM:14307506), 8 traced paths, 3 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:14307506",
+      "source_sha256": "01baad581d6521306f15134c4315ebf8ca78abec396b61506f3ae31879b60301",
+      "source_url": "https://www.unimus.no/portal/#/photos/78b74d23-df24-440d-a12e-a8c763f0cf57",
+      "figma_board": "192:107",
+      "figma_candidate": "190:7201",
+      "figma_export_sha256": "9b21f542bf4ad582bf6899bdd900a426fd8003197db7bf4a892ab7b122aef88e",
+      "submission_id": "0396551bf3cd301ea565b26e",
+      "eligible_ids": [
+        "new-unimus-khm-14307506-c1",
+        "new-unimus-khm-14307506-c2",
+        "new-unimus-khm-14307506-c6"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-14307506-c7",
+        "new-unimus-khm-14307506-c8",
+        "new-unimus-khm-14307506-dot-3",
+        "new-unimus-khm-14307506-dot-4",
+        "new-unimus-khm-14307506-dot-5"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-h/01baad581d6521306f15134c4315ebf8ca78abec396b61506f3ae31879b60301/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 8 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 190:7201 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-h/01baad581d6521306f15134c4315ebf8ca78abec396b61506f3ae31879b60301/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "3b12bff9cf822dc59d6746bd411851e8b1bc86315e0be7f858fa33599089db2d",
+        "ink_components": 20,
+        "groups": 8,
+        "excluded_components": 1,
+        "unassigned_components": 11
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-14307506-c1": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307506-c2": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307506-c6": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-14307506-c7": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307506-c8": "not asserted as one complete, separate figure",
+        "new-unimus-khm-14307506-dot-3": "round mark",
+        "new-unimus-khm-14307506-dot-4": "round mark",
+        "new-unimus-khm-14307506-dot-5": "round mark"
+      }
+    }
+  ]
+}
