@@ -1,0 +1,747 @@
+{
+  "source_commit": "dfbda5bb37ce82a9f33b8ef5bc5b0f8c8b9ec0dc",
+  "provenance_sha256": "6ee02f13e873103e610c151077e7a784c53cb2d99b7f425e2923446f22d403cf",
+  "method": "Analyze dominant connected ink component (>=80% of ink), minimum area 45px, minimum side 5px, max aspect 12; omit explicit atlas decisions, warnings and major/moderate trace disagreements. Normalize original orientation. Skeletonize by Zhang-Suen thinning, trim endpoints four times at 128px and three times at 96px, suppress corner diagonals already linked orthogonally, group adjacent junction pixels. Enclosures >=0.5% of ink area or 4px. Compare categorical structure at 128px, downsampled 96px and 128px dilated one pixel. Sensitivity measures algorithmic representation, not ancient morphology. Fallback local vectors analyzed but not displayed in public index.",
+  "catalogue": 23930,
+  "old": 22235,
+  "new": 1695,
+  "missing_atlas": 1266,
+  "geometry_rejected": 8667,
+  "warning_excluded": 1167,
+  "failures": [],
+  "overall": {
+    "records": 14096,
+    "stable": 11120,
+    "stable_groups": {
+      "enclosed network": 5539,
+      "branching": 3524,
+      "fork": 611,
+      "axial": 1165,
+      "loop": 280,
+      "compact or other": 1
+    }
+  },
+  "by_family": {
+    "scene_or_unclassified": {
+      "records": 7621,
+      "stable": 6232,
+      "stable_groups": {
+        "enclosed network": 3261,
+        "branching": 1994,
+        "fork": 285,
+        "axial": 530,
+        "loop": 162
+      }
+    },
+    "human": {
+      "records": 1203,
+      "stable": 901,
+      "stable_groups": {
+        "enclosed network": 401,
+        "branching": 336,
+        "axial": 95,
+        "fork": 59,
+        "loop": 10
+      }
+    },
+    "vessel": {
+      "records": 3450,
+      "stable": 2537,
+      "stable_groups": {
+        "enclosed network": 1219,
+        "branching": 849,
+        "fork": 140,
+        "axial": 299,
+        "loop": 29,
+        "compact or other": 1
+      }
+    },
+    "animal": {
+      "records": 1266,
+      "stable": 1003,
+      "stable_groups": {
+        "enclosed network": 419,
+        "branching": 271,
+        "fork": 108,
+        "axial": 195,
+        "loop": 10
+      }
+    },
+    "symbol": {
+      "records": 556,
+      "stable": 447,
+      "stable_groups": {
+        "branching": 74,
+        "fork": 19,
+        "enclosed network": 239,
+        "axial": 46,
+        "loop": 69
+      }
+    }
+  },
+  "published_screened": 13399,
+  "published_stable": 10570,
+  "synthetic_controls": {
+    "line": [
+      "axial",
+      2,
+      0,
+      0,
+      0.9451,
+      41
+    ],
+    "fork": [
+      "fork",
+      3,
+      1,
+      0,
+      0.2204,
+      64
+    ],
+    "ring": [
+      "loop",
+      0,
+      0,
+      1,
+      0.3386,
+      141
+    ]
+  },
+  "modern_scale_control": {
+    "sources": 15,
+    "vessel_records": 58,
+    "scale_records": 16,
+    "vessel_stable_branching_rate": 0.5361111111111111,
+    "scale_stable_branching_rate": 0.5
+  },
+  "examples": {
+    "axial": [
+      {
+        "id": "hr_9ddc6a305f85_011",
+        "source": "shfa_114702",
+        "site": "Ulvekärr 1 Svenneby / Svenneby 45:1",
+        "label": "human",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.1363
+      },
+      {
+        "id": "hr_c76ce3b238cb_010",
+        "source": "shfa_113310",
+        "site": "Jörlov Skee / Skee 636:1",
+        "label": "human",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.296
+      },
+      {
+        "id": "hr_8a518556bccb_006",
+        "source": "shfa_109809",
+        "site": "Lyse / Lyse 614:1",
+        "label": "human",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.5652
+      },
+      {
+        "id": "hr_9ac438d8f484_008",
+        "source": "altarockart:aaa20151204runo046_pdf",
+        "site": "Hjemmeluft — Bergbukten 5",
+        "label": "animal",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.1402
+      },
+      {
+        "id": "hr_4cebc2389cef_006",
+        "source": "shfa_134403",
+        "site": "Bakkane 11:33 / Bakkane 11:33 (Vingen Bakkane 33) / Askeladden 145557-33",
+        "label": "animal",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.2493
+      },
+      {
+        "id": "hr_abe2dcb49054_006",
+        "source": "shfa_134282",
+        "site": "Bak Vehammaren 2:2e nr150-153",
+        "label": "animal",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.4247
+      },
+      {
+        "id": "hr_8f544ae952fd_001",
+        "source": "shfa_127500",
+        "site": "Skälle Tossene / Tossene 104:5",
+        "label": "vessel",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.1171
+      },
+      {
+        "id": "hr_ade43daa81e2_007",
+        "source": "shfa_128404",
+        "site": "Hemsta Boglösa / Boglösa 131:1",
+        "label": "vessel",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.2173
+      },
+      {
+        "id": "hr_143c7a4606e7_003",
+        "source": "shfa_137038",
+        "site": "Lommeland / Lommeland 56:1",
+        "label": "vessel",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.3967
+      },
+      {
+        "id": "hr_b9d7eb0b8623_016",
+        "source": "wikimedia_122466342",
+        "site": "Leirfall",
+        "label": "symbol",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.1766
+      },
+      {
+        "id": "hr_3755b3ed9a2b_013",
+        "source": "shfa_133279",
+        "site": "Fåglum / Fåglum 5:1",
+        "label": "symbol",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.5151
+      },
+      {
+        "id": "hr_edcb41bedd23_007",
+        "source": "shfa_127541",
+        "site": "Prästgärde Tossene / Tossene 374:2",
+        "label": "symbol",
+        "endpoints": 2,
+        "junctions": 0,
+        "holes": 0,
+        "fill": 0.6337
+      }
+    ],
+    "fork": [
+      {
+        "id": "hr_31d6abb9f408_002",
+        "source": "shfa_114981",
+        "site": "Bottna Bottna / Bottna 45:2",
+        "label": "human",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.1654
+      },
+      {
+        "id": "hr_6b42c03bedb2_006",
+        "source": "shfa_110649",
+        "site": "Torp Tossene / Tossene 13:1",
+        "label": "human",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.2965
+      },
+      {
+        "id": "hr_d0d0dfe2575e_003",
+        "source": "shfa_134488",
+        "site": "Urane 12:2a / Urane 12:2a (Vingen Urane 2) / Askeladden 146534-2",
+        "label": "human",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.485
+      },
+      {
+        "id": "hr_3006b5d49621_000",
+        "source": "shfa_134482",
+        "site": "Vindbakken 10:28 / Vindbakken 10:28 (Vingen Vindbakken 28) / Askeladden 145556-28",
+        "label": "animal",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.1401
+      },
+      {
+        "id": "hr_12b80005f9c0_002",
+        "source": "unimus:UM:13120485",
+        "site": "Vingen, Bremanger",
+        "label": "animal",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.2391
+      },
+      {
+        "id": "hr_f5c8c9171ef6_012",
+        "source": "shfa_134289",
+        "site": "Bak Vehammaren 2:4d nr164-165",
+        "label": "animal",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.4898
+      },
+      {
+        "id": "hr_16f70ce3b898_004",
+        "source": "shfa_128749",
+        "site": "Holländaröd Brastad / Brastad 611",
+        "label": "vessel",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.1299
+      },
+      {
+        "id": "hr_2e8fa04062ea_010",
+        "source": "shfa_110106",
+        "site": "Aspeberget Tanum / Tanum 13:1",
+        "label": "vessel",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.2124
+      },
+      {
+        "id": "hr_b77c3a5ce19a_004",
+        "source": "shfa_128410",
+        "site": "Hemsta Boglösa / Boglösa 133:1",
+        "label": "vessel",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.3841
+      },
+      {
+        "id": "hr_afa09d45349d_019",
+        "source": "shfa_129034",
+        "site": "Foss Lökeberg / Foss 6:1",
+        "label": "symbol",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.1608
+      },
+      {
+        "id": "hr_3755b3ed9a2b_016",
+        "source": "shfa_133279",
+        "site": "Fåglum / Fåglum 5:1",
+        "label": "symbol",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.6075
+      },
+      {
+        "id": "fg_7efbefcf536e_new-bro-7-1-upper-mid-round-mark-a",
+        "source": "shfa_109847",
+        "site": "Övre Störreberg Bro / Bro 7:1",
+        "label": "symbol",
+        "endpoints": 3,
+        "junctions": 1,
+        "holes": 0,
+        "fill": 0.7698
+      }
+    ],
+    "branching": [
+      {
+        "id": "hr_3650f2e8b2ef_006",
+        "source": "shfa_127285",
+        "site": "Mellby Bro / Bro 22:1",
+        "label": "human",
+        "endpoints": 8,
+        "junctions": 6,
+        "holes": 0,
+        "fill": 0.1908
+      },
+      {
+        "id": "hr_9483234d508b_006",
+        "source": "shfa_130225",
+        "site": "Lilla Arendal Tanum / Tanum 446:1",
+        "label": "human",
+        "endpoints": 8,
+        "junctions": 6,
+        "holes": 0,
+        "fill": 0.2941
+      },
+      {
+        "id": "hr_2e666dac9a2b_003",
+        "source": "altarockart:20210127runo005_jpg",
+        "site": "Amtmannsnes — Amtmannsnes 2B",
+        "label": "human",
+        "endpoints": 9,
+        "junctions": 7,
+        "holes": 0,
+        "fill": 0.4064
+      },
+      {
+        "id": "hr_b230a6dfcd91_001",
+        "source": "shfa_134427",
+        "site": "Lyngrabben 4:5a / Lyngrabben 4:5a (Vingen Lyngrabben 5) / Askeladden 145525-5",
+        "label": "animal",
+        "endpoints": 11,
+        "junctions": 9,
+        "holes": 0,
+        "fill": 0.1614
+      },
+      {
+        "id": "fg_8b26b1ca889f_new-leirfall-iii-a-16",
+        "source": "wikimedia_122019442",
+        "site": "Leirfall",
+        "label": "animal",
+        "endpoints": 5,
+        "junctions": 3,
+        "holes": 0,
+        "fill": 0.2651
+      },
+      {
+        "id": "fg_cbc29b8972be_new-shfa-127508-c32",
+        "source": "shfa_127508",
+        "site": "Ellene Tossene / Tossene 114:1",
+        "label": "animal",
+        "endpoints": 4,
+        "junctions": 2,
+        "holes": 0,
+        "fill": 0.4018
+      },
+      {
+        "id": "hr_9fbb9fc4a2db_001",
+        "source": "shfa_128934",
+        "site": "Bönneröd Bokenäs / Bokenäs 31:1",
+        "label": "vessel",
+        "endpoints": 4,
+        "junctions": 17,
+        "holes": 0,
+        "fill": 0.1694
+      },
+      {
+        "id": "hr_7b1498de6133_001",
+        "source": "shfa_128662",
+        "site": "Rixö Brastad / Brastad 123:1",
+        "label": "vessel",
+        "endpoints": 11,
+        "junctions": 10,
+        "holes": 0,
+        "fill": 0.2693
+      },
+      {
+        "id": "fg_f84758e514d4_new-shfa-127415-c26",
+        "source": "shfa_127415",
+        "site": "Prästgärde Tossene / Tossene 54:1",
+        "label": "vessel",
+        "endpoints": 7,
+        "junctions": 5,
+        "holes": 0,
+        "fill": 0.4007
+      },
+      {
+        "id": "hr_ebb61626ae95_021",
+        "source": "shfa_131688",
+        "site": "Hästholmen Västra Tollstad / Västra Tollstad 21:1",
+        "label": "symbol",
+        "endpoints": 7,
+        "junctions": 5,
+        "holes": 0,
+        "fill": 0.2051
+      },
+      {
+        "id": "fg_a6d66848ef42_new-leirfall-iii-c-47",
+        "source": "wikimedia_122019441",
+        "site": "Leirfall",
+        "label": "symbol",
+        "endpoints": 5,
+        "junctions": 3,
+        "holes": 0,
+        "fill": 0.2917
+      },
+      {
+        "id": "hr_3755b3ed9a2b_002",
+        "source": "shfa_133279",
+        "site": "Fåglum / Fåglum 5:1",
+        "label": "symbol",
+        "endpoints": 5,
+        "junctions": 5,
+        "holes": 0,
+        "fill": 0.5246
+      }
+    ],
+    "loop": [
+      {
+        "id": "hr_c7b8af257aa9_009",
+        "source": "shfa_117495",
+        "site": "Aspeberget Tanum / Tanum 120:1",
+        "label": "human",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.1433
+      },
+      {
+        "id": "hr_4210fe3533d8_003",
+        "source": "shfa_114756",
+        "site": "Torsbo Kville / Kville 157:1",
+        "label": "human",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.1831
+      },
+      {
+        "id": "hr_5ae4bbd26241_015",
+        "source": "shfa_114207",
+        "site": "Ryk Kasen Tanum / Tanum 326:1",
+        "label": "human",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.2739
+      },
+      {
+        "id": "hr_fbe708686f13_002",
+        "source": "shfa_134367",
+        "site": "Ved Vatnet 3:3d / Ved Vatnet 3:3d (Vingen ved Vatnet 3)",
+        "label": "animal",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.1218
+      },
+      {
+        "id": "hr_aee14fa7bec8_008",
+        "source": "wikimedia_1778709",
+        "site": "Himmelstalund / Norrköping",
+        "label": "animal",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.2493
+      },
+      {
+        "id": "hr_47967cc8bc27_000",
+        "source": "shfa_134284",
+        "site": "Bak Vehammaren 2:2k nr 147-149",
+        "label": "animal",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.3617
+      },
+      {
+        "id": "hr_0df25c19f277_006",
+        "source": "shfa_114603",
+        "site": "Skärperöd Svenneby / Svenneby 23:1",
+        "label": "vessel",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.1495
+      },
+      {
+        "id": "hr_01e7aeb6bed1_003",
+        "source": "shfa_115110",
+        "site": "Hede Kville / Kville 129:1",
+        "label": "vessel",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.2257
+      },
+      {
+        "id": "hr_cd432db3b8e2_009",
+        "source": "shfa_114597",
+        "site": "Askekärr Svenneby / Svenneby 22:1",
+        "label": "vessel",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.3154
+      },
+      {
+        "id": "fg_8b26b1ca889f_new-leirfall-iii-a-44",
+        "source": "wikimedia_122019442",
+        "site": "Leirfall",
+        "label": "symbol",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.1847
+      },
+      {
+        "id": "fg_63bb454a5b3c_new-wikimedia-115117602-n132",
+        "source": "wikimedia_115117602",
+        "site": "Ydstines",
+        "label": "symbol",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.2452
+      },
+      {
+        "id": "fg_c5df20702a25_new-leirfall-iii-d-109",
+        "source": "wikimedia_122019451",
+        "site": "Leirfall",
+        "label": "symbol",
+        "endpoints": 0,
+        "junctions": 0,
+        "holes": 1,
+        "fill": 0.332
+      }
+    ],
+    "enclosed network": [
+      {
+        "id": "hr_59c1774b7b72_015",
+        "source": "shfa_128415",
+        "site": "Rickeby Boglösa / Boglösa 73:1",
+        "label": "human",
+        "endpoints": 5,
+        "junctions": 5,
+        "holes": 1,
+        "fill": 0.1892
+      },
+      {
+        "id": "hr_5f21221f4b27_022",
+        "source": "altarockart:aaa20200224runo001_pdf",
+        "site": "Amtmannsnes — Amtmannsnes 2A",
+        "label": "human",
+        "endpoints": 2,
+        "junctions": 2,
+        "holes": 1,
+        "fill": 0.2767
+      },
+      {
+        "id": "hr_60a2d4135d54_002",
+        "source": "shfa_122819",
+        "site": "Grillby Villberga / Villberga 69:1",
+        "label": "human",
+        "endpoints": 2,
+        "junctions": 6,
+        "holes": 3,
+        "fill": 0.4065
+      },
+      {
+        "id": "hr_2e6346ef17ec_000",
+        "source": "shfa_134392",
+        "site": "Bakkane 11:7 / Bakkane 11:7 (Vingen Bakkane 7) / Askeladden 145557-7",
+        "label": "animal",
+        "endpoints": 4,
+        "junctions": 20,
+        "holes": 7,
+        "fill": 0.157
+      },
+      {
+        "id": "hr_a54634307f05_006",
+        "source": "unimus:UM:13120540",
+        "site": "Vingen, Bremanger",
+        "label": "animal",
+        "endpoints": 5,
+        "junctions": 5,
+        "holes": 1,
+        "fill": 0.2363
+      },
+      {
+        "id": "hr_c42314970f1a_003",
+        "source": "shfa_120157",
+        "site": "Nämforsen Laxön D16c / Ådals-Liden 193:1",
+        "label": "animal",
+        "endpoints": 1,
+        "junctions": 2,
+        "holes": 2,
+        "fill": 0.3443
+      },
+      {
+        "id": "hr_688f897cf4ba_010",
+        "source": "shfa_109942",
+        "site": "Klättene Lyse / Lyse 69:1",
+        "label": "vessel",
+        "endpoints": 10,
+        "junctions": 30,
+        "holes": 4,
+        "fill": 0.1792
+      },
+      {
+        "id": "hr_57ce92dc8dd3_001",
+        "source": "shfa_109773",
+        "site": "Klättene Lyse / Lyse 69:1",
+        "label": "vessel",
+        "endpoints": 14,
+        "junctions": 22,
+        "holes": 6,
+        "fill": 0.27
+      },
+      {
+        "id": "hr_43b969c54670_001",
+        "source": "shfa_127085",
+        "site": "Torp Skredsvik / Skredsvik 101:3",
+        "label": "vessel",
+        "endpoints": 8,
+        "junctions": 65,
+        "holes": 5,
+        "fill": 0.3967
+      },
+      {
+        "id": "hr_ebb61626ae95_014",
+        "source": "shfa_131688",
+        "site": "Hästholmen Västra Tollstad / Västra Tollstad 21:1",
+        "label": "symbol",
+        "endpoints": 5,
+        "junctions": 7,
+        "holes": 2,
+        "fill": 0.2189
+      },
+      {
+        "id": "fg_8b26b1ca889f_new-leirfall-iii-a-19",
+        "source": "wikimedia_122019442",
+        "site": "Leirfall",
+        "label": "symbol",
+        "endpoints": 0,
+        "junctions": 2,
+        "holes": 2,
+        "fill": 0.3082
+      },
+      {
+        "id": "hr_183d23b8da72_000",
+        "source": "shfa_113305",
+        "site": "Toresrud Botilsäter / Botilsäter 5:1",
+        "label": "symbol",
+        "endpoints": 27,
+        "junctions": 230,
+        "holes": 7,
+        "fill": 0.4136
+      }
+    ],
+    "compact or other": [
+      {
+        "id": "hr_b30ff1fa2c65_001",
+        "source": "shfa_122496",
+        "site": "Skindelsröd Askum / Askum 727:1",
+        "label": "vessel",
+        "endpoints": 2,
+        "junctions": 6,
+        "holes": 0,
+        "fill": 0.3285
+      }
+    ]
+  },
+  "artifacts": {
+    "structural-atlas.png": "80cfff04934bbef531e3360104de5bb8cc9e6487c0f0f55e19025f33ef784cbf",
+    "structural-atlas.html": "fa856d63d386ebfd7cc46299d8f55355850fbae7e6d727e91112a62c8fae0d8f",
+    "structural-atlas-index.json": "b59d62785e63c3567942f7eaabb3aab0319c92e7a19ec2fa2cdddaa78f8a4ca0"
+  },
+  "visual_review_note": "The algorithmic diversity sample contains possible residual modern annotations, fragments and noisy traces. Persistent structural classes are not authenticated archaeological motif classes."
+}
