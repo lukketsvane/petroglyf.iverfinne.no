@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Kivik (wikimedia_6995932), 23 traced paths, 3 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "wikimedia_6995932",
+      "source_sha256": "6ce38a51add99ce333c871ee18f204b1aa24dc09e88048a9e346b57a972af361",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kivik2.PNG",
+      "figma_board": "188:79",
+      "figma_candidate": "187:8782",
+      "figma_export_sha256": "fa8462d853420766fef143d9142574a1fccd4188f0719f6ef1a5ea3ed3b11119",
+      "submission_id": "14ce3f2286d5892cd919ffbf",
+      "eligible_ids": [
+        "new-wikimedia-6995932-c13",
+        "new-wikimedia-6995932-c20",
+        "new-wikimedia-6995932-c32"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-6995932-c1",
+        "new-wikimedia-6995932-c10",
+        "new-wikimedia-6995932-c11",
+        "new-wikimedia-6995932-c12",
+        "new-wikimedia-6995932-c14",
+        "new-wikimedia-6995932-c17",
+        "new-wikimedia-6995932-c21",
+        "new-wikimedia-6995932-c22",
+        "new-wikimedia-6995932-c26",
+        "new-wikimedia-6995932-c28",
+        "new-wikimedia-6995932-c29",
+        "new-wikimedia-6995932-c30",
+        "new-wikimedia-6995932-c31",
+        "new-wikimedia-6995932-c34",
+        "new-wikimedia-6995932-c35",
+        "new-wikimedia-6995932-c36",
+        "new-wikimedia-6995932-c38",
+        "new-wikimedia-6995932-c39",
+        "new-wikimedia-6995932-c41",
+        "new-wikimedia-6995932-c9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-agy-d/6ce38a51add99ce333c871ee18f204b1aa24dc09e88048a9e346b57a972af361/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 23 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 187:8782 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-agy-d/6ce38a51add99ce333c871ee18f204b1aa24dc09e88048a9e346b57a972af361/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "fc5fd78a2fcc57a12be39eadfbda23008e2ae6323bfc6ddecec70ad9dea8b15e",
+        "ink_components": 60,
+        "groups": 23,
+        "excluded_components": 8,
+        "unassigned_components": 29
+      },
+      "reviewed_by": "Gemini 4 Hydrogen (XHigh): one-pass contact-sheet review; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-6995932-c1": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c10": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c13": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-6995932-c14": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c17": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c20": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-6995932-c21": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c22": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c26": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c28": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c29": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c30": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c31": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c32": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-6995932-c34": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c35": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c36": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c38": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c39": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c41": "not asserted as one complete, separate figure",
+        "new-wikimedia-6995932-c9": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}

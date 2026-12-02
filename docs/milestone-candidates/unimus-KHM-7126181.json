@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Nordre Land (unimus:KHM:7126181), 6 traced paths, 3 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:7126181",
+      "source_sha256": "af56d627bafea1d2245453e3c2f3b163f3340ddf37cbb1033f2eb36d26c1485e",
+      "source_url": "https://www.unimus.no/portal/#/photos/06f984f3-9a18-42c0-a8a7-7964bb73bd3e",
+      "figma_board": "189:212",
+      "figma_candidate": "187:8773",
+      "figma_export_sha256": "912e411c18f0b92f165ef4d38bccdfed1d9a72e927f74829d1959b8f80b78dc0",
+      "submission_id": "85c00cfb52d34ee22c95a570",
+      "eligible_ids": [
+        "new-unimus-khm-7126181-c1",
+        "new-unimus-khm-7126181-c2",
+        "new-unimus-khm-7126181-c3"
+      ],
+      "excluded_from_count": [
+        "new-unimus-khm-7126181-c6",
+        "new-unimus-khm-7126181-c8",
+        "new-unimus-khm-7126181-dot-9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-agy-d/af56d627bafea1d2245453e3c2f3b163f3340ddf37cbb1033f2eb36d26c1485e/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 6 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 187:8773 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-agy-d/af56d627bafea1d2245453e3c2f3b163f3340ddf37cbb1033f2eb36d26c1485e/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "2d98d8a1773a4b1bfb77fb93804b56476600a62a9e9479776ce22651dd1b7c5f",
+        "ink_components": 13,
+        "groups": 6,
+        "excluded_components": 3,
+        "unassigned_components": 4
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-7126181-c1": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-7126181-c2": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-7126181-c3": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-khm-7126181-c6": "not asserted as one complete, separate figure",
+        "new-unimus-khm-7126181-c8": "not asserted as one complete, separate figure",
+        "new-unimus-khm-7126181-dot-9": "round mark"
+      }
+    }
+  ]
+}

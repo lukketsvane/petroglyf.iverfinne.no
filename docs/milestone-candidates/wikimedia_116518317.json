@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Selbustrand (wikimedia_116518317), 16 traced paths, 4 kept eligible by an automatic rule on AWS model answers.",
+  "records": [
+    {
+      "source_id": "wikimedia_116518317",
+      "source_sha256": "99d455d78748b66ab72bb19183c870ae5d836b6627adc713e32884efb73a6aa3",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Selbustrand_rock_art_Solem_VI.jpg",
+      "figma_board": "188:58",
+      "figma_candidate": "187:8602",
+      "figma_export_sha256": "6f0d2442ddc77d0ed3f394789322641f17f2dc204b3737cd91079bdf80342b9b",
+      "submission_id": "30fb4f2ff7c7bb62dd40de9b",
+      "eligible_ids": [
+        "new-wikimedia-116518317-c1",
+        "new-wikimedia-116518317-c10",
+        "new-wikimedia-116518317-c5",
+        "new-wikimedia-116518317-c8"
+      ],
+      "excluded_from_count": [
+        "new-wikimedia-116518317-c11",
+        "new-wikimedia-116518317-c12",
+        "new-wikimedia-116518317-c13",
+        "new-wikimedia-116518317-c14",
+        "new-wikimedia-116518317-c15",
+        "new-wikimedia-116518317-c16",
+        "new-wikimedia-116518317-c2",
+        "new-wikimedia-116518317-c4",
+        "new-wikimedia-116518317-c6",
+        "new-wikimedia-116518317-c7",
+        "new-wikimedia-116518317-c9",
+        "new-wikimedia-116518317-dot-17"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/batch-batch-agy-d/99d455d78748b66ab72bb19183c870ae5d836b6627adc713e32884efb73a6aa3/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 16 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 187:8602 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/batch-batch-agy-d/99d455d78748b66ab72bb19183c870ae5d836b6627adc713e32884efb73a6aa3/scene.json",
+      "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "611f8c9a641287c0daaefcde4e549ab9e517c62989aae8712f1c094c6b2affc1",
+        "ink_components": 18,
+        "groups": 16,
+        "excluded_components": 1,
+        "unassigned_components": 1
+      },
+      "reviewed_by": "moonshotai.kimi-k2.5 + qwen.qwen3-vl-235b-a22b-instruct (Amazon Bedrock): boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out; no contact sheets; geometry and Figma export verified by script",
+      "decisions": {
+        "new-wikimedia-116518317-c1": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518317-c10": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518317-c11": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c12": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c13": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c14": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c15": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c16": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c2": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c4": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c5": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518317-c6": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c7": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-c8": "asserted by the tracer as one complete, separate figure",
+        "new-wikimedia-116518317-c9": "not asserted as one complete, separate figure",
+        "new-wikimedia-116518317-dot-17": "round mark"
+      }
+    }
+  ]
+}
