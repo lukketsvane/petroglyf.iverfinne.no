@@ -51,6 +51,10 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 }
 @media(max-width:350px){#filters .family{padding:0 3px;font-size:9px}#filters .family small{font-size:8px}}
 #pick{flex-wrap:nowrap;justify-content:space-between;gap:10px}#pick[hidden],.row[hidden]{display:none}#pickText{margin:0;min-width:0;display:grid;font-size:12px;color:var(--muted)}#pickText b{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#formSearch{flex:1 1 120px;min-width:0;width:180px;height:44px;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;padding:0 10px}
+#formSearch:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#formSearch[hidden]{display:none}
+#status{background:var(--glass);padding:4px 7px}
 </style></head><body>
 <canvas id="grid" aria-label="Pannable atlas of rock art forms"></canvas>
 <div id="status" role="status">Loading forms …</div>
@@ -58,6 +62,7 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 <div class="row" id="filters" aria-label="Motif filters"></div><div class="row" id="pick" hidden><p id="pickText"></p><button class="icon" id="pickMap" aria-label="Show on map" title="Show on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button></div>
 <button id="dateFilter" hidden aria-label="Reset date filter"></button>
 <div class="row">
+<input id="formSearch" type="search" aria-label="Search by place, motif or figure ID" placeholder="Search place or motif" autocomplete="off">
 <select id="arrange" aria-label="Arrange forms" title="Arrange forms"></select>
 <button class="icon" id="fit" aria-label="Fit all forms" title="Fit all forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8"/></svg></button>
 </div></div>
@@ -93,7 +98,17 @@ const validFam=f=>Array.isArray(f)&&f.length===5?f.map(Boolean):[false,true,true
 let F,all=[],items=[],active=validFam(init.fam),from=Number.isFinite(init.a)?init.a:-9000,to=Number.isFinite(init.b)?init.b:0,columns=1,rows=1,W=0,H=0,D=1,cam={x:0,y:0,z:1},dirty=false,loaded=false,scope=null;
 const share=()=>{const state={fam:active.slice(),a:from,b:to};session.set(SHARED,state);if(embedded)parent.postMessage({type:'ha:state',state},location.origin)};
 const inTime=a=>a.r[14]>=from&&a.r[13]<=to;
-const inScope=a=>!scope||scope.has(a.r[17]);
+const search=$('formSearch');
+const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+let terms=[];
+const inScope=a=>(!scope||scope.has(a.r[17]))&&terms.every(t=>a.search.includes(t));
+function setSearch(value){
+ search.value=value;terms=normalize(value).split(' ').filter(Boolean);
+}
+function writeLink(){
+ if(!embedded||scope)return;
+ parent.postMessage({type:'ha:formLink',query:search.value.trim(),sort:$('arrange').value,state:{fam:active,a:from,b:to}},location.origin);
+}
 const cell=104,span=84,assets=new Map(),pointers=new Map();
 // Arrangements: columns follow the first measure, each column is ordered by the second.
 const sim=k=>a=>a.m[k]??0;
@@ -102,7 +117,7 @@ $('arrange').innerHTML=Object.entries(ARRANGE).map(([k,d])=>'<option value="'+k+
 const kept=session.get(AXES,'similarity');$('arrange').value=Object.hasOwn(ARRANGE,kept)?kept:'similarity';
 const usableH=()=>Math.max(80,H-$('panel').offsetHeight-22);
 const center=()=>({x:W/2,y:usableH()/2});
-function saveCamera(){if(scope||!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
+function saveCamera(){if(scope||terms.length||!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
 function constrain(){if(!items.length)return;const h=usableH(),bw=columns*cell*cam.z,bh=rows*cell*cam.z;
  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));cam.x=bw<=W?(W-bw)/2:clamp(cam.x,W-bw-W*.25,W*.25);cam.y=bh<=h?(h-bh)/2:clamp(cam.y,h-bh-h*.25,h*.25)}
 function anchor(){if(!items.length)return null;const c=center(),u=(c.x-cam.x)/cam.z,v=(c.y-cam.y)/cam.z,j=Math.max(0,Math.min(columns-1,Math.floor(u/cell))),k=Math.max(0,Math.min(rows-1,Math.floor(v/cell))),a=items[j]?.[Math.min(k,(items[j]?.length||1)-1)];return {id:a?.i,u:u/(columns*cell),v:v/(rows*cell),dx:u-(j+.5)*cell,dy:v-(k+.5)*cell}}
@@ -117,7 +132,7 @@ function arrange(first=false){
  rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,usableH()))))));
  columns=Math.max(1,Math.ceil(a.length/rows));items=[];
  for(let j=0;j<columns;j++)items.push(a.slice(j*rows,(j+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
- $('status').textContent=a.length?(scope?nf.format(a.length)+' forms in group':''):'no forms';stopMomentum();
+ $('status').textContent=terms.length?(a.length?nf.format(a.length)+(a.length===1?' form':' forms'):'No matching forms'):(a.length?(scope?nf.format(a.length)+' forms in group':''):'no forms');stopMomentum();
  let z=cam.z,u=columns*cell/2,v=rows*cell/2;
  if(saved&&[saved.z,saved.u,saved.v].every(Number.isFinite)){z=Math.max(.015,Math.min(12,saved.z));u=saved.u;v=saved.v}
  else if(prev){u=prev.u*columns*cell;v=prev.v*rows*cell;for(let j=0;j<items.length;j++){const k=items[j].findIndex(a=>a.i===prev.id);if(k>=0){u=(j+.5)*cell+prev.dx;v=(k+.5)*cell+prev.dy;break}}}
@@ -233,14 +248,24 @@ cv.addEventListener('gesturechange',e=>{
  e.preventDefault();if(!pointers.size&&e.scale>0){zoom(e.clientX??W/2,e.clientY??H/2,e.scale/safariScale);safariScale=e.scale}
 },{passive:false});
 cv.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];share();filters();arrange()});
-$('arrange').addEventListener('change',()=>{session.set(AXES,$('arrange').value);arrange()});$('fit').addEventListener('click',fit);
-$('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange()});
+let searchTimer;
+search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{
+ if(!terms.length)saveCamera();setSearch(search.value);filters();arrange(!terms.length);if(terms.length)fit();writeLink();
+},120)});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];share();filters();arrange();writeLink()});
+$('arrange').addEventListener('change',()=>{session.set(AXES,$('arrange').value);arrange();writeLink()});$('fit').addEventListener('click',fit);
+$('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange();writeLink()});
 addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent||!e.data)return;
  if(e.data.type==='ha:scope'){
   const ids=Array.isArray(e.data.ids)?new Set(e.data.ids):null;
   const changed=Boolean(ids)!==Boolean(scope)||ids&&(ids.size!==scope?.size||[...ids].some(id=>!scope.has(id)));
-  if(changed){if(!scope)saveCamera();scope=ids;if(loaded){items=[];cam={x:0,y:0,z:1};filters();arrange(!scope)}}
+  const query=ids?'':e.data.query||'',sort=e.data.sort;
+  const sortChanged=Object.hasOwn(ARRANGE,sort)&&$('arrange').value!==sort;
+  if(changed||query!==search.value||sortChanged){
+   clearTimeout(searchTimer);if(!scope)saveCamera();scope=ids;search.hidden=!!scope;setSearch(query);
+   if(sortChanged){$('arrange').value=sort;session.set(AXES,sort)}
+   if(loaded){if(sel)pick(null);items=[];cam={x:0,y:0,z:1};filters();arrange(!scope&&!query);if(query)fit()}
+  }
  }
  if(e.data.type==='ha:activate'){if(e.data.theme==='dark'||e.data.theme==='light')document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme;resize();render()}
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state,n=validFam(v.fam),a=Number.isFinite(v.a)?v.a:-9000,b=Number.isFinite(v.b)?v.b:0;
@@ -249,11 +274,11 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
 addEventListener('pagehide',saveCamera);
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-get('figures.json').then(f=>Promise.all([f,get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[])])).then(([f,m,excluded,review,lite])=>{
+Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[])]).then(([f,m,excluded,review,lite])=>{
  F=f;const junk=f.motif_classes.indexOf('non_motif_artifact');
  if(m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
  for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
- all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||''}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
+ all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||'',search:normalize([r[4],f.regions[r[5]],FAM[r[6]],f.families[r[6]],f.motif_classes[r[7]],r[17]].join(' '))}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
  filters();arrange(true);loaded=true;saveCamera();if(embedded)parent.postMessage({type:'ha:ready'},location.origin);
 }).catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
 })();

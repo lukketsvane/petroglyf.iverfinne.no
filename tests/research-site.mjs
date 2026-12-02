@@ -9,6 +9,17 @@ for(const [key,value] of Object.entries(counts)){
   assert(value>0,key);
   assert(html.includes('data-count="'+key+'">'+number(value)+'</strong>'),'stale count: '+key);
 }
+const catalogue=read('atlas/figures.json'),excluded=read('atlas/excluded-figures.json'),review=read('atlas/review-figures.json');
+const familyCounts=[0,0,0,0,0];
+for(const r of catalogue.rows){
+  if(Object.hasOwn(excluded,r[17])||r[14]<-9000||r[13]>0)continue;
+  if(Object.hasOwn(review,r[17]))familyCounts[0]++;
+  else if(catalogue.motif_classes[r[7]]!=='non_motif_artifact')familyCounts[r[6]]++;
+}
+for(const [i,key] of ['fragment','human','boat','animal','symbol'].entries()){
+  const link=html.split('href="/view/?motif='+key+'"')[1]?.split('</a>')[0];
+  assert(link?.includes('<small>'+number(familyCounts[i])+'</small>'),'motif link or count: '+key);
+}
 const persistence=read('research/results/form-persistence-20261202.json').summaries.overall;
 const structural=read('research/results/structural-atlas-20261202.json').overall;
 const human=read('research/results/human-morphospace-20261202.json');

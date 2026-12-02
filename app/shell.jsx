@@ -57,14 +57,16 @@ export default function Shell({ atlas, children }) {
   // Remember where each tab was left, so returning to it resumes there.
   const leave = (e, name) => {
     if (name === section) { e.preventDefault(); return; }
-    if (!section || section === 'map' || section === 'forms') return;
-    const next = { ...remembered(), [section]: location.pathname + location.search };
+    if (!section || section === 'map') return;
+    const hasQuery = new URLSearchParams(location.search).has('q');
+    const search = section === 'forms' && !hasQuery ? '' : location.search;
+    const next = { ...remembered(), [section]: location.pathname + search };
     try { sessionStorage.setItem(MEMORY, JSON.stringify(next)); } catch {}
     setHrefs(next);
   };
   return <>
     <nav className="pg-bar" aria-label="Atlas views">
-      {TABS.map(([name, href]) => <Link key={name} href={hrefs[name] || href} onClick={e => leave(e, name)}
+      {TABS.map(([name, href]) => <Link key={name} href={hrefs[name] || href} prefetch={name === 'forms' ? false : undefined} onClick={e => leave(e, name)}
         aria-current={section === name ? 'page' : undefined}>{name}</Link>)}
     </nav>
     <div className="pg-atlas" data-active={onAtlas}>{booted && atlas}</div>
