@@ -105,7 +105,7 @@ configs:
 
 # Petroglyf: Nordic Rock Art
 
-![Tree of forms: 50 archived traces in 25 shape clusters](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/tree-of-forms.png)
+![Corpus-scale overview of rock-art forms](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/corpus-overview.png)
 
 Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries.
 
@@ -114,6 +114,12 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 *Shape similarity, not evolutionary ancestry. The figures below show selected archived vectors in original orientation, normalized for display.*
 
 ## Visual research
+
+![Corpus detail: 256 numbered display positions](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/corpus-detail.png)
+
+*Exploratory archive overview and detail, not counts of authenticated carvings.*
+
+![Tree of forms: 50 archived traces in 25 shape clusters](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/tree-of-forms.png)
 
 ![Vessel morphology](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/docs/images/morphology-20261202/vessel-morphology.png)
 

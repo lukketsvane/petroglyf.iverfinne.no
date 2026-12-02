@@ -1,6 +1,6 @@
 # Petroglyf
 
-![Tree of forms: 50 archived traces in 25 shape clusters](docs/images/morphology-20261202/tree-of-forms.png)
+![Corpus-scale overview of rock-art forms](docs/images/morphology-20261202/corpus-overview.png)
 
 Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries. The aim is a comprehensive global scientific resource.
 
@@ -9,6 +9,12 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 A similarity tree of 50 selected archived traces, grouped by silhouette distance. Not an evolutionary lineage.
 
 ## Visual research
+
+![Corpus detail: 256 numbered display positions](docs/images/morphology-20261202/corpus-detail.png)
+
+*Exploratory archive overview and detail, not counts of authenticated carvings.*
+
+![Tree of forms: 50 archived traces in 25 shape clusters](docs/images/morphology-20261202/tree-of-forms.png)
 
 ![Vessel morphology](docs/images/morphology-20261202/vessel-morphology.png)
 

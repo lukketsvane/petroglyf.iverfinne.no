@@ -445,8 +445,20 @@
     }
   ],
   "assets": {
-    "human-morphology.png": "13e7a1b6f7699870871bffaa459ba9fa0a6a26da1b057f6e97316ba6b347f900",
-    "tree-of-forms.png": "c165c9ab222c0c4ffce6e8591c835c88965e9228ebb84a447add787d15e562b0",
-    "vessel-morphology.png": "3b1378541ea08e5c7544500e361c7ec136ad5f70b737b55caa9f5ae79da5e29f"
+    "corpus-detail.png": "446092da019d3a38602ea118e293346e71e6cef2bcbfb4e64913ec9474051300",
+    "corpus-overview.png": "d7bd570e1cfcfdd8b55a7456eb928e4dd11d8c8fe767573615a436715254dd0a",
+    "human-morphology.png": "2c11553cf42290ed38915736f6d9d774f5523ea1759705a8511732836e30d92e",
+    "tree-of-forms.png": "9a35824a0c0bd424f97fa0d697b6a55c1ec1a07535e2733bc86ab4ae4024e79b",
+    "vessel-morphology.png": "b45da6342b23e6a580dfad7976cd5f5c4e29d9e48269769bbacfd29e4c81e7e5"
+  },
+  "supplementary_images": {
+    "corpus-overview.png": {
+      "provided_image_sha256": "fc4cf4d732236e055db5d035c5d9ac53623cc529746b571936016e02ab1c2937",
+      "background": "Changed from #141414 to #000000; all other pixels preserved."
+    },
+    "corpus-detail.png": {
+      "provided_image_sha256": "446092da019d3a38602ea118e293346e71e6cef2bcbfb4e64913ec9474051300",
+      "background": "Original pure black image, byte-identical."
+    }
   }
 }
