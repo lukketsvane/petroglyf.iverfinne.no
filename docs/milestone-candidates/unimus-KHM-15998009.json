@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Nørstebøen, Nordre Land (unimus:KHM:15998009), 1 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:KHM:15998009",
+      "source_sha256": "bea7a51eb226fd15cdbd439f843f12d88a5f2de267aec6757a63d03e4caf68df",
+      "source_url": "https://www.unimus.no/portal/#/photos/6d8b85b5-a527-4e26-a566-35cc470de672",
+      "figma_board": "200:23",
+      "figma_candidate": "199:3",
+      "figma_export_sha256": "39fd6ca30e6cfc7e89e4f5c5579440493fd048df5c4e0d9e332eee9ca3defc7d",
+      "submission_id": "5c0ee0c1098a965428a1db66",
+      "eligible_ids": [
+        "new-unimus-khm-15998009-c1"
+      ],
+      "excluded_from_count": [],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-b/bea7a51eb226fd15cdbd439f843f12d88a5f2de267aec6757a63d03e4caf68df/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 1 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 199:3 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-b/bea7a51eb226fd15cdbd439f843f12d88a5f2de267aec6757a63d03e4caf68df/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "0bbbde476cb7bd550225f0b33fe271508086b0ed0c82ed6c59ecb665c0ead43e",
+        "ink_components": 1,
+        "groups": 1,
+        "excluded_components": 0,
+        "unassigned_components": 0
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-khm-15998009-c1": "asserted by the tracer as one complete, separate figure"
+      }
+    }
+  ]
+}

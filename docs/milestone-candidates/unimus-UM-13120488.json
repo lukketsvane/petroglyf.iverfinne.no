@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "goal": 10000,
+  "unit": "source-identified primary motif-like candidate group",
+  "scope": "Vingen, Bremanger (unimus:UM:13120488), 22 traced paths, 1 kept eligible in one contact-sheet review.",
+  "records": [
+    {
+      "source_id": "unimus:UM:13120488",
+      "source_sha256": "ce53a59d4a98c65bfd7b010e9bdfe1379bc501f3d19722ad639fc346882b3ba5",
+      "source_url": "https://www.unimus.no/portal/#/photos/deea5aa8-b919-4fd0-bd9e-c28bbe821ea4",
+      "figma_board": "200:44",
+      "figma_candidate": "199:291",
+      "figma_export_sha256": "7037dd209a7f1514f3a5c12a7f2ae5a469e3604d863997758de868e87ec0a68a",
+      "submission_id": "5e5de7114baf090265cad586",
+      "eligible_ids": [
+        "new-unimus-um-13120488-c35"
+      ],
+      "excluded_from_count": [
+        "new-unimus-um-13120488-c1",
+        "new-unimus-um-13120488-c10",
+        "new-unimus-um-13120488-c11",
+        "new-unimus-um-13120488-c14",
+        "new-unimus-um-13120488-c16",
+        "new-unimus-um-13120488-c17",
+        "new-unimus-um-13120488-c2",
+        "new-unimus-um-13120488-c26",
+        "new-unimus-um-13120488-c3",
+        "new-unimus-um-13120488-c30",
+        "new-unimus-um-13120488-c31",
+        "new-unimus-um-13120488-c32",
+        "new-unimus-um-13120488-c33",
+        "new-unimus-um-13120488-c36",
+        "new-unimus-um-13120488-c39",
+        "new-unimus-um-13120488-c45",
+        "new-unimus-um-13120488-c46",
+        "new-unimus-um-13120488-c51",
+        "new-unimus-um-13120488-c54",
+        "new-unimus-um-13120488-c8",
+        "new-unimus-um-13120488-c9"
+      ],
+      "minimum_element_iou": 1.0,
+      "source_mask_iou": 1.0,
+      "roundtrip_differing_pixels": 0,
+      "roundtrip_evidence": "data/nordic-scene-candidates/fleet-dec2-b/ce53a59d4a98c65bfd7b010e9bdfe1379bc501f3d19722ad639fc346882b3ba5/figma-roundtrip.json: \"roundtrip_differing_pixels\": 0, \"verified\": true for 22 paths, stored submission against the traced component masks; every path reproduces its mask pixel for pixel (\"path_mask_differing_pixels\": 0). The configured SVG export of Figma frame 199:291 equalled this submission by SHA-256 when the board was built.",
+      "review_status": "candidate_not_approved",
+      "local_manifest": "data/nordic-scene-candidates/fleet-dec2-b/ce53a59d4a98c65bfd7b010e9bdfe1379bc501f3d19722ad639fc346882b3ba5/scene.json",
+      "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld. contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35",
+      "unresolved": "Provisional eligibility by rule. Verify annotations, complete motifs and grouping against the actual plate before acceptance.",
+      "traced_by": "Geometry by scripts/trace_source.py as exact outlines of the ink components selected by the tracing spec.",
+      "tracing_note": "Every figure-like ink component is its own path unless the tracer joined or excluded it; round marks are separate paths; components at the image edge and tiny components are left out.",
+      "tracing": {
+        "mask": {
+          "gray_lt": 145,
+          "spread_lt": 60,
+          "min_component_px": 20
+        },
+        "inventory_sha256": "a0df58707c2397229c900a151d926a20a45ff882366b7ec08af530cc415196d0",
+        "ink_components": 54,
+        "groups": 22,
+        "excluded_components": 0,
+        "unassigned_components": 32
+      },
+      "reviewed_by": "gemini-4-neon-high: contact-sheet review of grouped strokes by Gemini 4 Neon (High) in Antigravity, on candidates with an AWS rule score of at least 0.35; geometry and Figma export verified by script",
+      "decisions": {
+        "new-unimus-um-13120488-c1": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c10": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c11": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c14": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c16": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c17": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c2": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c26": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c3": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c30": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c31": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c32": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c33": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c35": "asserted by the tracer as one complete, separate figure",
+        "new-unimus-um-13120488-c36": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c39": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c45": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c46": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c51": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c54": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c8": "not asserted as one complete, separate figure",
+        "new-unimus-um-13120488-c9": "not asserted as one complete, separate figure"
+      }
+    }
+  ]
+}
