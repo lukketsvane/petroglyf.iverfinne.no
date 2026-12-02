@@ -3,8 +3,13 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 from uuid import UUID
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+from .ingest import path_geometry
 
 
 SOURCES = {
@@ -19,6 +24,24 @@ SOURCES = {
         "https://doi.org/10.5284/1138794",
         "https://archaeologydataservice.ac.uk/about/policies/use-access-to-data/ads-terms-of-use-and-access/",
         ("ERA_PANELS.csv", "ERA_MOTIFS.csv", "ERA_MOTIF_TYPES.csv"),
+    ),
+    "moyano": (
+        "individual_motif",
+        "https://doi.org/10.5281/zenodo.22644490",
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        ("vector-snapshot.zip",),
+    ),
+    "raraa_vermelhosa": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/QROJWY",
+        "https://datarepositorium.uminho.pt/dataset.xhtml?persistentId=doi%3A10.34622%2Fdatarepositorium%2FQROJWY",
+        ("motifs.csv",),
+    ),
+    "raraa_meijapao": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/CGN80B",
+        "https://datarepositorium.uminho.pt/dataset.xhtml?persistentId=doi%3A10.34622%2Fdatarepositorium%2FCGN80B",
+        ("motifs.csv",),
     ),
 }
 
@@ -90,12 +113,12 @@ def hirada(files):
         yield record_id, code, parent_id, "unique" if ids[record_id] == codes[code] == 1 else "conflict", None, attributes
 
 
-def csv_rows(data):
+def csv_rows(data, delimiter=",", legacy_encoding="cp1252"):
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
-        text = data.decode("cp1252")
-    return csv.DictReader(io.StringIO(text, newline=""))
+        text = data.decode(legacy_encoding)
+    return csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
 
 
 def era(files):
@@ -128,6 +151,69 @@ def era(files):
         raise ValueError("No public positive ERA motif counts")
 
 
+def moyano(files):
+    ns = "{http://www.w3.org/2000/svg}"
+    panels, seen = {}, set()
+    with ZipFile(io.BytesIO(files["vector-snapshot.zip"])) as snapshot:
+        manifest = json.loads(snapshot.read("manifest.json"))
+        if manifest["doi"] != "10.5281/zenodo.22644490" or manifest["commercial_ok"] != 0:
+            raise ValueError("Unexpected Moyano source or reuse terms")
+        source_digests = manifest["source_file_sha256"]
+        if not source_digests or any(not re.fullmatch("[0-9a-f]{64}", v) for v in source_digests.values()):
+            raise ValueError("Missing Moyano source file checksums")
+        for panel in manifest["panels"]:
+            key = panel["panel_id"]
+            data = snapshot.read(panel["svg_path"])
+            root = ET.fromstring(data)
+            box = [float(value) for value in panel["view_box"].split()]
+            paths = list(root.iter(ns + "path"))
+            by_id = {path.attrib["id"]: path for path in paths}
+            if (key in panels or hashlib.sha256(data).hexdigest() != panel["svg_sha256"]
+                    or root.tag != ns + "svg" or root.get("data-panel-id") != key
+                    or root.get("viewBox") != panel["view_box"] or panel["orientation"] != "north-up"
+                    or len(box) != 4 or not all(math.isfinite(value) for value in box)
+                    or min(box[2:]) <= 0 or any(node.get("transform") for node in root.iter())
+                    or len(by_id) != len(paths) or len(paths) != panel["figure_count"]):
+                raise ValueError(f"Invalid Moyano vector panel: {key}")
+            panels[key] = (panel, box, by_id)
+        for row in manifest["figures"]:
+            record_id, parent_id = row["digarvid"], row["lamningsnr"]
+            panel, (x, y, width, height), paths = panels[parent_id]
+            path = paths.pop(row["panel_path_id"])
+            geometry = path.attrib["d"]
+            digest = hashlib.sha256(geometry.encode()).hexdigest()
+            x0, y0, x1, y1 = path_geometry(geometry)["bounds"]
+            if (record_id in seen or path.get("data-digarvid") != record_id or digest != row["panel_path_sha256"]
+                    or path.get("fill-rule") != row["fill_rule"] or row["panel_svg_path"] != panel["svg_path"]
+                    or not (x - .001 <= x0 < x1 <= x + width + .001 and y - .001 <= y0 < y1 <= y + height + .001)):
+                raise ValueError(f"Invalid Moyano motif geometry: {record_id}")
+            seen.add(record_id)
+            attributes = {key: row[key] for key in (
+                "source_dataset", "geometry_origin", "motif_family", "motif_class", "moyano_type",
+                "moyano_subtype", "phase", "date_from_year", "date_to_year", "fill_rule", "site_uid",
+            )}
+            attributes.update(geometry_d=geometry, geometry_sha256=digest, panel_svg_sha256=panel["svg_sha256"],
+                              view_box_mm=panel["view_box"], orientation=panel["orientation"],
+                              archived_figures_on_panel=panel["existing_catalog_figure_count"])
+            yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+        if not seen or any(paths for _, _, paths in panels.values()):
+            raise ValueError("Moyano motif manifest does not cover every panel path")
+
+
+def raraa(files):
+    seen = set()
+    for row in csv_rows(files["motifs.csv"], delimiter=";", legacy_encoding="cp850"):
+        record_id = row["n_inventario_mot"].strip()
+        if not re.fullmatch(r"(?:VRM003|MJ001)-\d+", record_id) or record_id in seen:
+            raise ValueError(f"Invalid or repeated RARAA inventory ID: {record_id!r}")
+        seen.add(record_id)
+        keys = ("estilo", "tecnica", "patine", "grupo", "tipo", "sub_tipo", "motivo_figura")
+        attributes = {key: row[key].strip() or None for key in keys}
+        yield record_id, record_id, record_id.split("-")[0], "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty RARAA motif inventory")
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -135,7 +221,7 @@ def apply(db, sources):
         record_kind, source_url, terms_url, _ = SOURCES[source_id]
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
-        load = {"hirada": hirada, "era": era}[source_id]
+        load = {"hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa, "raraa_meijapao": raraa}[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
 
