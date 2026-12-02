@@ -1,8 +1,13 @@
+import collections
+import hashlib
 import json
+from pathlib import Path
 import sqlite3
 import unittest
 
 from research import source_observations
+
+ARCHIVE = Path(__file__).resolve().parents[1] / "helleristninger"
 
 
 class SourceObservationsTest(unittest.TestCase):
@@ -62,6 +67,131 @@ class SourceObservationsTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT record_id,parent_id,reported_count FROM source_observations").fetchall(),
                              [("1:3", "31", 7)])
             self.assertEqual(source_observations.summary(db)["era"]["record_kind"], "panel_motif_count")
+
+    def test_irish_nms_parses_coordinates_omits_notes_and_rejects_duplicates(self):
+        csv_body = (
+            "OBJECTID,ENTITY_ID,CLASS_CODE,SMRS,COUNTY,TOWNLAND,COUNTY_ID,ZONE_ID,ITM_E,ITM_N,"
+            "LATITUDE,LONGITUDE,MONUMENT_T,FIRST_EDIT,LATEST_EDI,WEBSITE_LI,WebNotes\n"
+            "2,CL07971,ROCA,CL005-133002-,CLARE,GLENINSHEEN,4,R126542,522943,702190,"
+            "53.064776421,-9.149703118,Rock art,,,https://maps.archaeology.ie/?SMRS=CL005-133002-,Narrative note\n"
+            "1,KE04028,CUMS,KE045-013005-,KERRY,MAUMNAHALTORA,12,R184767,468063,606666,"
+            "52.195976811,-9.929970191,Cupmarked stone,,,https://maps.archaeology.ie/?SMRS=KE045-013005-,Another note\n"
+        ).encode("utf-8")
+        with sqlite3.connect(":memory:") as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            source_observations.apply(db, {"irish_nms": {"irish_nms_prehistoric_rock_art.csv": csv_body}})
+            self.assertEqual(source_observations.summary(db)["irish_nms"], {
+                "record_kind": "rock_art_surface", "unique_records": 2, "conflicted_rows": 0,
+            })
+            rows = db.execute(
+                "SELECT record_id,record_code,parent_id,reported_count,attributes "
+                "FROM source_observations ORDER BY record_id"
+            ).fetchall()
+            self.assertEqual([(r[0], r[1], r[2], r[3]) for r in rows], [
+                ("CL07971", "CL005-133002-", "CLARE", None),
+                ("KE04028", "KE045-013005-", "KERRY", None),
+            ])
+            attrs = json.loads(rows[1][4])
+            self.assertEqual(attrs["objectid"], 1)
+            self.assertEqual(attrs["itm_e"], 468063)
+            self.assertAlmostEqual(attrs["latitude"], 52.195976811)
+            self.assertNotIn("WebNotes", attrs)
+            self.assertNotIn("web_notes", attrs)
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+        dup_body = csv_body + (
+            b"3,KE04028,ROCA,KE045-999999-,KERRY,TEST,12,,468063,606666,52.1,-9.9,Rock art,,,,\n"
+        )
+        with self.assertRaises(ValueError):
+            list(source_observations.irish_nms({"irish_nms_prehistoric_rock_art.csv": dup_body}))
+
+    def test_rings_in_the_rock_filters_atlantic_europe_and_omits_page_coords(self):
+        csv_body = (
+            "region,record_type,source,record_id,record_url,name,area,possible,page_x,page_y\n"
+            "Ireland,cup,National Monuments Service,KE04028,,Maumnahaltora,Kerry,False,38.9,563.5\n"
+            "Scotland,rock,ScRAP,1001,,Test Scot,Argyll,False,10.0,20.0\n"
+            "England,rock,ERA,500,,Test Eng,Northumberland,False,11.0,21.0\n"
+            "Galicia,rock,Wikidata,Q20021884,https://www.wikidata.org/wiki/Q20021884,Caeira,,False,12.3,45.6\n"
+            "Northern Portugal,cup,OpenStreetMap,node/42,https://osm.org/node/42,Valenca,Minho,True,14.0,55.0\n"
+            "Wales,ring,OpenStreetMap,way/7,,Cader,Gwynedd,False,15.0,56.0\n"
+            "Brittany,rock,Wikidata,Q999,,Morbihan,,False,16.0,57.0\n"
+        ).encode("utf-8")
+        with sqlite3.connect(":memory:") as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            source_observations.apply(db, {"rings_in_the_rock": {"carved_rocks.csv": csv_body}})
+            self.assertEqual(source_observations.summary(db)["rings_in_the_rock"], {
+                "record_kind": "rock_art_surface", "unique_records": 4, "conflicted_rows": 0,
+            })
+            rows = db.execute(
+                "SELECT record_id,record_code,parent_id,reported_count,attributes "
+                "FROM source_observations ORDER BY record_id"
+            ).fetchall()
+            self.assertEqual([(r[0], r[1], r[2], r[3]) for r in rows], [
+                ("OpenStreetMap:node/42", "node/42", "Northern Portugal:Minho", None),
+                ("OpenStreetMap:way/7", "way/7", "Wales:Gwynedd", None),
+                ("Wikidata:Q20021884", "Q20021884", "Galicia", None),
+                ("Wikidata:Q999", "Q999", "Brittany", None),
+            ])
+            attrs = json.loads(rows[0][4])
+            self.assertTrue(attrs["possible"])
+            self.assertNotIn("page_x", attrs)
+            self.assertNotIn("page_y", attrs)
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+        bad_region = csv_body + b"UnknownLand,rock,Wikidata,Q1,,,,False,1,2\n"
+        with self.assertRaises(ValueError):
+            list(source_observations.rings_in_the_rock({"carved_rocks.csv": bad_region}))
+
+    def test_canonical_archive_irish_nms_and_rings_in_the_rock_counts_and_determinism(self):
+        irish_file = ARCHIVE / "metadata/source-observations/irish_nms/irish_nms_prehistoric_rock_art.csv"
+        rings_file = ARCHIVE / "metadata/source-observations/rings_in_the_rock/carved_rocks.csv"
+        if not irish_file.is_file() or not rings_file.is_file():
+            self.skipTest("Canonical irish_nms or rings_in_the_rock CSV not staged in archive")
+
+        self.assertEqual(
+            hashlib.sha256(irish_file.read_bytes()).hexdigest(),
+            "7e33b8358ecb43701bb863b8e9664128be702abbb8dac12d9e474696d8256116",
+        )
+        self.assertEqual(
+            hashlib.sha256(rings_file.read_bytes()).hexdigest(),
+            "f49a775dbe62f185768777964c57ade680e0bf56209214f8a4f9b7486097b7f6",
+        )
+
+        selected = {
+            sid: files
+            for sid, files in source_observations.inputs(ARCHIVE)
+            if sid in ("irish_nms", "rings_in_the_rock")
+        }
+        self.assertEqual(set(selected), {"irish_nms", "rings_in_the_rock"})
+
+        first_irish = list(source_observations.irish_nms(selected["irish_nms"]))
+        second_irish = list(source_observations.irish_nms(selected["irish_nms"]))
+        self.assertEqual(first_irish, second_irish)
+
+        first_rings = list(source_observations.rings_in_the_rock(selected["rings_in_the_rock"]))
+        second_rings = list(source_observations.rings_in_the_rock(selected["rings_in_the_rock"]))
+        self.assertEqual(first_rings, second_rings)
+
+        with sqlite3.connect(":memory:") as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            source_observations.apply(db, selected)
+            self.assertEqual(source_observations.summary(db), {
+                "irish_nms": {"record_kind": "rock_art_surface", "unique_records": 950, "conflicted_rows": 0},
+                "rings_in_the_rock": {"record_kind": "rock_art_surface", "unique_records": 578, "conflicted_rows": 0},
+            })
+            regions = collections.Counter(
+                json.loads(attr)["region"]
+                for (attr,) in db.execute(
+                    "SELECT attributes FROM source_observations WHERE source_id='rings_in_the_rock'"
+                )
+            )
+            self.assertEqual(dict(regions), {
+                "Galicia": 464,
+                "Northern Portugal": 95,
+                "Wales": 13,
+                "Brittany": 6,
+            })
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
 
 if __name__ == "__main__":

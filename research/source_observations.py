@@ -73,6 +73,18 @@ SOURCES = {
         "https://zenodo.org/records/21300390",
         ("record.json",),
     ),
+    "irish_nms": (
+        "rock_art_surface",
+        "https://heritagedata.maps.arcgis.com/sharing/rest/content/items/c1723d27615347f5aae767c65489de62/data",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("irish_nms_prehistoric_rock_art.csv",),
+    ),
+    "rings_in_the_rock": (
+        "rock_art_surface",
+        "https://doi.org/10.5281/zenodo.24136769",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("carved_rocks.csv",),
+    ),
 }
 
 SCHEMA = """
@@ -421,6 +433,79 @@ def rupe_magna(files):
         yield figure, figure, "Rupe Magna", "unique", None, canonical(attributes)
 
 
+def irish_nms(files):
+    seen_ids, seen_codes = set(), set()
+    entries = []
+    for row in csv_rows(files["irish_nms_prehistoric_rock_art.csv"]):
+        record_id = row["ENTITY_ID"].strip()
+        code = row["SMRS"].strip()
+        county = row["COUNTY"].strip()
+        obj_id, itm_e, itm_n = (row[k].strip() for k in ("OBJECTID", "ITM_E", "ITM_N"))
+        lat, lon = float(row["LATITUDE"]), float(row["LONGITUDE"])
+        if (not record_id or not code or not county or record_id in seen_ids or code in seen_codes
+                or not (obj_id.isdecimal() and itm_e.isdecimal() and itm_n.isdecimal())
+                or not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180)):
+            raise ValueError(f"Invalid or repeated Irish NMS rock art record: {record_id!r}")
+        seen_ids.add(record_id)
+        seen_codes.add(code)
+        attributes = {
+            "objectid": int(obj_id),
+            "class_code": row["CLASS_CODE"].strip() or None,
+            "monument_type": row["MONUMENT_T"].strip() or None,
+            "county": county,
+            "townland": row["TOWNLAND"].strip() or None,
+            "zone_id": row["ZONE_ID"].strip() or None,
+            "website_link": row["WEBSITE_LI"].strip() or None,
+            "latitude": lat,
+            "longitude": lon,
+            "itm_e": int(itm_e),
+            "itm_n": int(itm_n),
+        }
+        entries.append((record_id, code, county, "unique", None, canonical(attributes)))
+    if not entries:
+        raise ValueError("Empty Irish NMS rock art inventory")
+    for entry in sorted(entries):
+        yield entry
+
+
+def rings_in_the_rock(files):
+    atlantic_regions = {"Galicia", "Northern Portugal", "Wales", "Brittany"}
+    expected_regions = atlantic_regions | {"Scotland", "Ireland", "England"}
+    seen = set()
+    entries = []
+    for row in csv_rows(files["carved_rocks.csv"]):
+        region = row["region"].strip()
+        if region not in expected_regions:
+            raise ValueError(f"Unexpected Rings in the Rock region: {region!r}")
+        if region not in atlantic_regions:
+            continue
+        upstream = row["source"].strip()
+        code = row["record_id"].strip()
+        possible_raw = row["possible"].strip()
+        if not upstream or not code or possible_raw not in ("True", "False"):
+            raise ValueError(f"Invalid Rings in the Rock record: {upstream!r}:{code!r}")
+        record_id = f"{upstream}:{code}"
+        if record_id in seen:
+            raise ValueError(f"Repeated Rings in the Rock record: {record_id!r}")
+        seen.add(record_id)
+        area = row["area"].strip() or None
+        parent_id = f"{region}:{area}" if area else region
+        attributes = {
+            "region": region,
+            "area": area,
+            "name": row["name"].strip() or None,
+            "record_type": row["record_type"].strip() or None,
+            "upstream_source": upstream,
+            "record_url": row["record_url"].strip() or None,
+            "possible": possible_raw == "True",
+        }
+        entries.append((record_id, code, parent_id, "unique", None, canonical(attributes)))
+    if not entries:
+        raise ValueError("Empty Rings in the Rock Atlantic Europe inventory")
+    for entry in sorted(entries):
+        yield entry
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -432,6 +517,7 @@ def apply(db, sources):
             "hirada": hirada, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
+            "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock,
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
