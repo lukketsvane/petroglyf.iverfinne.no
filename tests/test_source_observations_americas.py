@@ -10,7 +10,7 @@ def feature(code, name="Sítio Rupestre X", synth="pinturas rupestres", **over):
              "ds_natureza": "Bem Arqueológico", "ds_classificacao": "Pré-colonial", "ds_tipo_bem": "Sítio",
              "sintese_bem": synth, "dt_cadastro": "2015-01-28Z"}
     props.update(over)
-    return {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-44.3171, -2.562]}, "properties": props}
+    return {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-45.0, -3.0]}, "properties": props}
 
 
 def sicg(features):
@@ -34,17 +34,17 @@ class Sicg(unittest.TestCase):
         importer.SICG_NEGATED = self.negated
 
     def test_valid(self):
-        out = list(sicg_iphan_rupestre(sicg([feature("BA2921708BAST00041")])))
-        self.assertEqual(out[0][:5], ("BA2921708BAST00041", "BA2921708BAST00041", "BA2921708", "unique", None))
+        out = list(sicg_iphan_rupestre(sicg([feature("BA9999999BAST00041")])))
+        self.assertEqual(out[0][:5], ("BA9999999BAST00041", "BA9999999BAST00041", "BA9999999", "unique", None))
 
     def test_repeated(self):
-        f = feature("BA2921708BAST00041")
+        f = feature("BA9999999BAST00041")
         with self.assertRaises(ValueError):
-            list(sicg_iphan_rupestre(sicg([f, feature("BA2921708BAST00041", id_bem=2)])))
+            list(sicg_iphan_rupestre(sicg([f, feature("BA9999999BAST00041", id_bem=2)])))
 
     def test_no_term(self):
         with self.assertRaises(ValueError):
-            list(sicg_iphan_rupestre(sicg([feature("BA2921708BAST00041", name="Sítio", synth="cerâmica")])))
+            list(sicg_iphan_rupestre(sicg([feature("BA9999999BAST00041", name="Sítio", synth="cerâmica")])))
 
 
 class Lindosa(unittest.TestCase):

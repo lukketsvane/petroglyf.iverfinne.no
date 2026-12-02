@@ -26,11 +26,11 @@ def kmr_files(features):
 
 
 def ff_feature(system, **over):
-    p = {"lokalitet_punkt_lbnr": 1000 + system, "systemnr": system, "stednr": "060302", "loknr": 94, "sbext": "",
+    p = {"lokalitet_punkt_lbnr": 1000 + system, "systemnr": system, "stednr": "999999", "loknr": 94, "sbext": "",
          "frednr": None, "anlaegstype": "Skåltegn", "datering": "Bronzealder",
          "url": f"{importer.DK_URL}{system}"}
     p.update(over)
-    return {"type": "Feature", "properties": p, "geometry": {"type": "Point", "coordinates": [867536.0, 6125503.0]}}
+    return {"type": "Feature", "properties": p, "geometry": {"type": "Point", "coordinates": [500000.0, 6100000.0]}}
 
 
 def ff_files(land, marin=(), areal=()):
@@ -74,7 +74,7 @@ class FfTests(unittest.TestCase):
         rows = list(importer.ff_rock_art_dk(ff_files([ff_feature(1), ff_feature(2, anlaegstype="Helleristning/billedsten")],
                                                      marin=[ff_feature(1)], areal=[areal])))
         self.assertEqual([r[0] for r in rows], ["1", "2"])
-        self.assertEqual(rows[0][1:5], ("060302-94", "060302", "unique", None))
+        self.assertEqual(rows[0][1:5], ("999999-94", "999999", "unique", None))
         attrs = json.loads(rows[0][5])
         self.assertTrue(attrs["also_in_punkt_marin"])
         self.assertEqual(attrs["areal_parts"][0]["bbox"], [0, 0, 2, 3])
