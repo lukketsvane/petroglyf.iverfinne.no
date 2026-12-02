@@ -73,6 +73,18 @@ SOURCES = {
         "https://datarepositorium.uminho.pt/dataset.xhtml?persistentId=doi%3A10.34622%2Fdatarepositorium%2FCGN80B",
         ("motifs.csv",),
     ),
+    "raraa_meijapao_xml": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/KZEINV",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("motivo.xml", "afloramento.xml"),
+    ),
+    "raraa_jose_esteves_8": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/PONZKO",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("sheets.json",) + tuple(f"VZE-rocha08_{i}.jpeg" for i in range(1, 22)),
+    ),
     "kuuku_iyu": (
         "individual_motif",
         "https://doi.org/10.5281/zenodo.15694058",
@@ -453,6 +465,53 @@ def raraa(files):
         raise ValueError("Empty RARAA motif inventory")
 
 
+def raraa_meijapao_xml(files):
+    selected = {"MJ001-018", "MJ002-001", "MJ002-002", "MJ003-001", "MJ003-002", "MJ003-003"}
+    parents = {}
+    parent_keys = ("id_mon", "id_ed", "id_material")
+    for rock in ET.fromstring(files["afloramento.xml"]).findall("RECORD"):
+        key = tuple(rock.attrib[field] for field in parent_keys)
+        if key in parents:
+            raise ValueError(f"Repeated RARAA outcrop key: {key}")
+        parents[key] = rock.attrib["n_inventario"].strip()
+    seen = set()
+    for motif in ET.fromstring(files["motivo.xml"]).findall("RECORD"):
+        row = motif.attrib
+        record_id = row["n_inventario_mot"].strip()
+        if record_id not in selected:
+            continue
+        parent = parents[tuple(row[field] for field in parent_keys)]
+        if record_id in seen or parent != record_id.split("-")[0]:
+            raise ValueError(f"Repeated or mislinked RARAA motif: {record_id}")
+        seen.add(record_id)
+        fields = ("id_motivo", "descricao", "cronologia", "estilo", "tecnica", "patine",
+                  "grupo", "tipo", "sub_tipo", "motivo_figura")
+        attributes = {field: None if row[field].strip() in ("", "NULL") else row[field].strip() for field in fields}
+        yield record_id, record_id, parent, "unique", None, canonical(attributes)
+    if seen != selected:
+        raise ValueError(f"Missing RARAA inventory IDs: {sorted(selected - seen)}")
+
+
+def raraa_jose_esteves_8(files):
+    available = set(files) - {"sheets.json"}
+    seen, accessions = set(), set()
+    for row in json.loads(files["sheets.json"])["records"]:
+        record_id, name, file_id = row["inventory_id"], row["filename"], row["dataverse_file_id"]
+        if (not re.fullmatch(r"VZE008-(?:00[1-9]|01[0-9]|02[01])", record_id) or record_id in seen
+                or row["outcrop_id"] != "VZE008" or name not in available or file_id in accessions
+                or row["download_url"] != f"https://datarepositorium.uminho.pt/api/access/datafile/{file_id}"
+                or hashlib.sha256(files[name]).hexdigest() != row["sha256"]):
+            raise ValueError(f"Invalid RARAA inventory sheet: {record_id}")
+        seen.add(record_id)
+        accessions.add(file_id)
+        available.remove(name)
+        attributes = {key: row[key] for key in ("dataverse_file_id", "filename", "sha256", "download_url")}
+        attributes.update(grupo=row["group"], tipo=row["type"], sub_tipo=row["subtype"], descricao=row["description"])
+        yield record_id, record_id, row["outcrop_id"], "unique", None, canonical(attributes)
+    if available or len(seen) != 21:
+        raise ValueError("Incomplete RARAA inventory for Rocha 8")
+
+
 def kuuku_iyu(files):
     seen, source_ids = set(), set()
     for row in csv_rows(files["Marshall2018v03.csv"]):
@@ -739,7 +798,9 @@ def apply(db, sources):
             "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
             "hirada_sites": hirada_sites, "hirada_zones": hirada_zones,
             "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
-            "raraa_meijapao": raraa, "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
+            "raraa_meijapao": raraa, "raraa_meijapao_xml": raraa_meijapao_xml,
+            "raraa_jose_esteves_8": raraa_jose_esteves_8,
+            "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock, "lower_amur": lower_amur,
         }[source_id]

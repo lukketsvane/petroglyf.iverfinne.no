@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 import unittest
 from zipfile import ZipFile
+from xml.etree import ElementTree as ET
 
 from research import source_observations
 
@@ -13,6 +14,45 @@ ARCHIVE = Path(__file__).resolve().parents[1] / "helleristninger"
 
 
 class SourceObservationsTest(unittest.TestCase):
+    def test_raraa_sheets_use_printed_ids_and_check_source_bytes(self):
+        manifest = Path(source_observations.__file__).parent / "source-inventories/raraa-jose-esteves-rocha-8.json"
+        records = json.loads(manifest.read_bytes())["records"]
+        files = {row["filename"]: row["filename"].encode() for row in records}
+        for row in records:
+            row["sha256"] = hashlib.sha256(files[row["filename"]]).hexdigest()
+        files["sheets.json"] = json.dumps({"records": records}).encode()
+        with sqlite3.connect(":memory:") as db:
+            source_observations.apply(db, {"raraa_jose_esteves_8": files})
+            self.assertEqual(source_observations.summary(db)["raraa_jose_esteves_8"]["unique_records"], 21)
+            result = db.execute("SELECT attributes FROM source_observations WHERE record_id='VZE008-002'").fetchone()
+            self.assertEqual(json.loads(result[0])["filename"], "VZE-rocha08_11.jpeg")
+        files[records[0]["filename"]] += b"changed"
+        with self.assertRaisesRegex(ValueError, "Invalid RARAA inventory sheet"):
+            list(source_observations.raraa_jose_esteves_8(files))
+
+    def test_raraa_xml_adds_only_verified_ids_and_checks_the_outcrop(self):
+        ids = ("MJ001-017", "MJ001-018", "MJ002-001", "MJ002-002", "MJ003-001", "MJ003-002", "MJ003-003")
+        rocks, motifs = ET.Element("RECORDS"), ET.Element("RECORDS")
+        for code in ("MJ001", "MJ002", "MJ003"):
+            ET.SubElement(rocks, "RECORD", id_mon="1", id_ed="2", id_material=code[-1], n_inventario=code)
+        fields = dict.fromkeys(("descricao", "cronologia", "estilo", "tecnica", "patine",
+                                "grupo", "tipo", "sub_tipo", "motivo_figura"), "NULL")
+        for i, code in enumerate(ids):
+            ET.SubElement(motifs, "RECORD", id_mon="1", id_ed="2", id_material=code[4],
+                          n_inventario_mot=code, id_motivo=str(i), **fields)
+        files = {"motivo.xml": ET.tostring(motifs), "afloramento.xml": ET.tostring(rocks)}
+        with sqlite3.connect(":memory:") as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            source_observations.apply(db, {"raraa_meijapao_xml": files})
+            rows = db.execute("SELECT record_id, parent_id, attributes FROM source_observations ORDER BY record_id").fetchall()
+            self.assertEqual([(row[0], row[1]) for row in rows], [(i, i.split("-")[0]) for i in ids[1:]])
+            self.assertIsNone(json.loads(rows[0][2])["sub_tipo"])
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        rocks[0].set("n_inventario", "MJ003")
+        files["afloramento.xml"] = ET.tostring(rocks)
+        with self.assertRaisesRegex(ValueError, "mislinked"):
+            list(source_observations.raraa_meijapao_xml(files))
+
     def test_hirada_keeps_conflicting_links_and_flags_code_collisions(self):
         def motif(number, code, scene=None):
             return {
