@@ -102,6 +102,9 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
         paths = [base / source_id / name for name in names]
+        drawings = base / source_id / "source-drawings.zip"
+        if source_id == "wadi_al_ajal" and drawings.is_file():
+            paths.append(drawings)
         if any(path.is_file() for path in paths):
             yield source_id, {path.name: path.read_bytes() for path in paths}
 
@@ -302,8 +305,55 @@ def wadi_al_ajal(files):
             raise ValueError("Empty Wadi al-Ajal surface inventory")
         if alias_found:
             entries["ZIN:902.64"][1]["alternate_record_id"] = "ZIN:902.57"
+        if "source-drawings.zip" in files:
+            bind_wadi_drawings(entries, files["source-drawings.zip"])
         for record_id, (area, attributes) in entries.items():
             yield record_id, record_id, area, "unique", None, canonical(attributes)
+
+
+def bind_wadi_drawings(entries, data):
+    ns = "{http://www.w3.org/2000/svg}"
+    allowed = {"svg", "path", "g", "defs", "clipPath", "use", "pattern", "rect", "mask",
+               "linearGradient", "radialGradient", "stop"}
+    seen, checked_pdfs = set(), set()
+    with ZipFile(io.BytesIO(data)) as drawings:
+        for record in json.loads(drawings.read("manifest.json")):
+            digest, page = record["pdf_sha256"], record["page_number"]
+            name = f"drawings/{digest}-{page}.svg"
+            pdf_name = f"sources/{digest}.pdf"
+            surfaces = record["surface_ids"]
+            if (not re.fullmatch(r"[0-9a-f]{64}", digest) or not isinstance(page, int) or page < 1
+                    or not surfaces or set(surfaces) - entries.keys() or len(set(surfaces)) != len(surfaces)
+                    or (digest, page) in seen or record["svg_file"] != name
+                    or record["source_pdf_file"] != pdf_name or record["scope"] != "native_vector_layer"):
+                raise ValueError(f"Invalid or repeated Wadi drawing identity: {record['source_entry']}")
+            seen.add((digest, page))
+            if digest not in checked_pdfs:
+                pdf = drawings.read(pdf_name)
+                if not pdf.startswith(b"%PDF") or hashlib.sha256(pdf).hexdigest() != digest:
+                    raise ValueError(f"Invalid Wadi source PDF: {pdf_name}")
+                checked_pdfs.add(digest)
+            svg = drawings.read(name)
+            if b"<!" in svg or hashlib.sha256(svg).hexdigest() != record["svg_sha256"]:
+                raise ValueError(f"Invalid Wadi drawing checksum or XML: {name}")
+            root = ET.fromstring(svg)
+            box = [float(v) for v in root.get("viewBox", "").split()]
+            if (root.tag != ns + "svg" or len(box) != 4 or not all(math.isfinite(v) for v in box)
+                    or min(box[2:]) <= 0 or root.get("viewBox") != record["view_box_pt"]
+                    or not record["native_paths"] or len(list(root.iter(ns + "path"))) != record["native_paths"]):
+                raise ValueError(f"Invalid Wadi drawing page frame: {name}")
+            for node in root.iter():
+                if not node.tag.startswith(ns) or node.tag.removeprefix(ns) not in allowed:
+                    raise ValueError(f"Unsupported Wadi drawing content: {name}")
+                for key, value in node.attrib.items():
+                    if (key.lower().startswith("on") or key.rsplit("}", 1)[-1] == "href" and not value.startswith("#")
+                            or any(not url.startswith("#") for url in re.findall(r"url\(\s*([^)]*)\)", value))):
+                        raise ValueError(f"External or active SVG content in Wadi drawing: {name}")
+            attachment = {**record, "svg": svg.decode("utf8")}
+            for surface in surfaces:
+                entries[surface][1].setdefault("source_drawings", []).append(attachment)
+    if not seen:
+        raise ValueError("Empty Wadi al-Ajal drawing bundle")
 
 
 def scrap(files):
