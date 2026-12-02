@@ -1,0 +1,74 @@
+{
+  "candidate_svg_sha256": "5a325e23a30b48f8b9a273afa94606b12cbbee2fe5c34768fbef884969356ae2",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/shfa_114310.json",
+  "figma_candidate": "187:8634",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=187-8634",
+  "frame_id": "frame:c43c05fe3b5b54da81a2304f8ad81253ed9c0a5aad816ce46246a14d240ddd51",
+  "method": "Kalleby Långemyr Tanum / Tanum 405:1: new candidate traced from the original plate with scripts/trace_source.py. Each of the 8 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 0 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 187:8634 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-c1",
+      "path_sha256": "e05baf934ac4abd505bcf42d3ebddcf63071c42e5d58f44447977a29d68ae868"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-c2",
+      "path_sha256": "e756d47c116f20ff8e593156ee00a8061f74a1bae8af435c7210ddb2d8983030"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-c5",
+      "path_sha256": "0f72e840447023d3277958ed36a7e5e43b204cec44fd850f731198df3f4143aa"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-c6",
+      "path_sha256": "b20d3ee4356be0047657a103d0ba75e5417f6f2b493a9557ed85dd1d40b30a7e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-dot-3",
+      "path_sha256": "c00269151b9523760d498aee838c2fcc59d889925167f5068b715a2751856999"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-dot-4",
+      "path_sha256": "3b6009d9bff78c6b490d4839319ad8f8e7e7ca5b9267f4b24fab596dde909a97"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-dot-7",
+      "path_sha256": "eee747ea042b1591463f56bc0879f8a85a1e23bee55535fbba3418bb9634b1d0"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-shfa-114310-dot-8",
+      "path_sha256": "cab7687a9155130fe1e26e2fc5a70264a22f691177e4dc6988df2d4f489d0a5c"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "shfa_114310",
+  "source_mask_iou": 1.0,
+  "source_sha256": "c43c05fe3b5b54da81a2304f8ad81253ed9c0a5aad816ce46246a14d240ddd51",
+  "submission_id": "7c37554e9adbdd4b6354261b",
+  "view_box": [
+    0,
+    0,
+    879,
+    795
+  ]
+}

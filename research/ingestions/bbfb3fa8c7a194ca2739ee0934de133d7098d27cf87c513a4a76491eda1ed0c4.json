@@ -1,0 +1,98 @@
+{
+  "candidate_svg_sha256": "04924dfc77ae161b8d80d7b21fd9ab1b2e4e35b7b5369d52b3e3eb71cddf94f6",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where a one-pass contact-sheet review kept it as one complete figure, sign or cup mark. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/unimus-KHM-14307540.json",
+  "figma_candidate": "187:7867",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=187-7867",
+  "frame_id": "frame:bbfb3fa8c7a194ca2739ee0934de133d7098d27cf87c513a4a76491eda1ed0c4",
+  "method": "Årum Mellom, Fredrikstad: new candidate traced from the original plate with scripts/trace_source.py. Each of the 12 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 1 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 187:7867 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c1",
+      "path_sha256": "0729ec8c2cdd11f951b80968b28e83ac8f8b1932e26a1348b1bdddef6748ec9e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c10",
+      "path_sha256": "6856664ce221bbd11b013c2a0b165a2746d7b4372628e6a8abb1340f90c59fff"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c11",
+      "path_sha256": "73e42540b2c602059827e60f9b6c0b5e1673a9e66b30e8c00ebe2b65453ef11b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c13",
+      "path_sha256": "2aae6381a3026287d337cce0730fbe7dcb5e0d544449f002d3a7b55d6eb6c4a9"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c2",
+      "path_sha256": "9c1ec3d593f520376daae22b345b9a99244aee2ea957226f2d6d3ed4d49c1345"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c3",
+      "path_sha256": "a3aede3ca1433c761d96dd32661c94a925dc15696df287c036dc027fbfbbe82d"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c4",
+      "path_sha256": "d01cea302f4e03d6fc3a3cce4708bfb3e111623625c332963ecfcdaa60a53f1b"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c5",
+      "path_sha256": "a61c54a38008b62693a6fa9867dd28dd569bb01acf73f897024ccb3e4fef52f1"
+    },
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c6",
+      "path_sha256": "dd64b0d5f75630cae393e405be5cfca92469503805324b5026dd2c20bc6b1ba3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c7",
+      "path_sha256": "63f577eb5a63a92ad588f85bf323f05a0d1142b4af5f69c4fe5439c548a19866"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c8",
+      "path_sha256": "8343cae16371dd2295b3160861448b5785dcde7651f9b8d413bd0f45be383a81"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-unimus-khm-14307540-c9",
+      "path_sha256": "5162a97f9c2fe9cb5d3dac3ef720820a047b6928d68fba72ec91b202ba1a400c"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "unimus:KHM:14307540",
+  "source_mask_iou": 1.0,
+  "source_sha256": "bbfb3fa8c7a194ca2739ee0934de133d7098d27cf87c513a4a76491eda1ed0c4",
+  "submission_id": "76d8c89f7d6a9c8509e4f4f4",
+  "view_box": [
+    0,
+    0,
+    640,
+    435
+  ]
+}

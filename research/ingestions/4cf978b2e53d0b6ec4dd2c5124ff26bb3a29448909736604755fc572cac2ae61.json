@@ -1,0 +1,86 @@
+{
+  "candidate_svg_sha256": "88a388d50e24e02223f0bc3ca61a90787c0b2f008f60696e094ac66480b70776",
+  "count_unit": "source-identified primary motif-like candidate group",
+  "eligibility_reason": "A path is eligible only where an automatic rule accepted it as one complete figure or sign: boosted trees on the answers of both AWS models (group question, normal and strict) and shape features, threshold 0.695; precision 0.85, recall 0.62 against contact-sheet labels, leave-one-plate-out. No person or contact sheet looked at it. Everything else is withheld.",
+  "evidence_record": "docs/milestone-candidates/wikimedia_2615928.json",
+  "figma_candidate": "187:8621",
+  "figma_url": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=187-8621",
+  "frame_id": "frame:4cf978b2e53d0b6ec4dd2c5124ff26bb3a29448909736604755fc572cac2ae61",
+  "method": "Bardal: new candidate traced from the original plate with scripts/trace_source.py. Each of the 10 paths is the exact outline of the ink components that the tracing spec assigns to one figure (0 components excluded as printed annotation, 2 left unassigned). Uploaded to Figma as editable vectors; the configured SVG export of frame 187:8621 equals this file by SHA-256. Candidate only.",
+  "minimum_element_iou": 1.0,
+  "paths": [
+    {
+      "count_status": "eligible",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c1",
+      "path_sha256": "869625d71a26180031beff7a9ee5b119976a7cabafb6b1cae45c3ef8e7ee959a"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c10",
+      "path_sha256": "39b27bb5cb1fc50e74fe4e73b90ba256201bfa6e3442593989924e2341b9a16e"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c12",
+      "path_sha256": "f8dbd3fff2fa762a31ce1b4b33679454d4ce2a55bbba62b7e37e21a7ab3275a3"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c2",
+      "path_sha256": "8673b512e15c103cc4bae535d3c46fd6200e8c8889bdd63ad30837f35f929af6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c3",
+      "path_sha256": "ea5f03e8f7cc3dcb4a880036003c15151e68b738aadbdd8f4a8207385003de10"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c4",
+      "path_sha256": "f0dbfa13ab06d350210afc4c2fcc2fc15081ef811fd82b64e50247c08d9b993f"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c5",
+      "path_sha256": "65b2c660b78c9fa4e1f6d1a1cf2825cf32d8cf18e77218034ddf037ae8e63ce6"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c8",
+      "path_sha256": "252eed9e47002c000d3b385d8469b3a0effbc95630c5897fb2c35fb478954ea1"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-c9",
+      "path_sha256": "cd76f4aa6252b78279c341e94dca6e5a3d75c6673ef358d8c194d0e2223e3d12"
+    },
+    {
+      "count_status": "withheld",
+      "fill_rule": "evenodd",
+      "path_id": "new-wikimedia-2615928-dot-6",
+      "path_sha256": "668de4718faa04ffdad830e5b425e55cd7a0f0ac807c6d879640ad9d0697b74a"
+    }
+  ],
+  "review_status": "candidate",
+  "reviewer": "Petroglyf database integration (geometry by scripts/trace_source.py)",
+  "schema_version": 1,
+  "source_id": "wikimedia_2615928",
+  "source_mask_iou": 1.0,
+  "source_sha256": "4cf978b2e53d0b6ec4dd2c5124ff26bb3a29448909736604755fc572cac2ae61",
+  "submission_id": "feba510c318d4c7d2002d2d6",
+  "view_box": [
+    0,
+    0,
+    3054,
+    3336
+  ]
+}
