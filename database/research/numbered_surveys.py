@@ -351,7 +351,7 @@ DATASETS = {
     "brandberg-naib5-pager.csv": (
         "brandberg_naib5_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "a988f67dbca2417cd0fcfe48533994d2df9c29b558345d58edc4363adf273d81",
+        "4fa3ae2d1648aa6ab0e804f3894af2cbca09eb14100120b2e5a4c979d8d07846",
         "painting",
     ),
     "namforsen-laxon-noton-2011.csv": (
@@ -369,7 +369,7 @@ DATASETS = {
     "brandberg-naib10-pager.csv": (
         "brandberg_naib10_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "700c8a661856ea458cb7466e8bfdc07eb0adf1a5465f76bccd6ff251d61882a7",
+        "12174c4ba012ea0168ae5b1a3d8bb41802bad6b99f8bf19169b26d1684a75347",
         "painting",
     ),
     "brandberg-naib24-pager.csv": (
@@ -520,6 +520,42 @@ DATASETS = {
         "brandberg_naib20_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "29eba6334f299e2114b6b42cc4c2935d67c70597424c94cd4f653a761734dbde",
+        "painting",
+    ),
+    "brandberg-naib2-pager.csv": (
+        "brandberg_naib2_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "57de82c03fbbfc5ce0358e4890b44adb1d9a960d9d2dfa45d64c443607047581",
+        "painting",
+    ),
+    "brandberg-naib3-pager.csv": (
+        "brandberg_naib3_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "215ebecac354c715bde74e336b8461ba647aa9b0c57ae2904cd013e0432266af",
+        "painting",
+    ),
+    "brandberg-naib12-pager.csv": (
+        "brandberg_naib12_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "16b383edff3c70f4bd920c575b2df1c49a799292922258339fe03cb06fa6e68d",
+        "painting",
+    ),
+    "brandberg-naib14-pager.csv": (
+        "brandberg_naib14_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "efd85f27b7e6ad017f19364e572968e5d9444602216fd37e69837bab71f5fa47",
+        "painting",
+    ),
+    "brandberg-naib16-pager.csv": (
+        "brandberg_naib16_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "cc8775256881f47f29bcbb6f1392f74d9bdad66634646d58cdf85cbf4dfc39e9",
+        "painting",
+    ),
+    "brandberg-maerchen1-pager.csv": (
+        "brandberg_maerchen1_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "45f2e5d51152d4b8a33bcf279de8dd58db5a6598f66c59fc8bf6595d2124a793",
         "painting",
     ),
     "brandberg-naib58-pager.csv": (
