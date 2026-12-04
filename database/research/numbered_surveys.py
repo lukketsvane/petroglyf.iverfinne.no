@@ -228,6 +228,12 @@ DATASETS = {
         "3f2d197d7344e754b9479837ee216bc39900c3ba4552d3b9ded61aa64949e5a9",
         "painting",
     ),
+    "brandberg-naib13-pager.csv": (
+        "brandberg_naib13_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "ecf06c41f08be1a819ab7c2c7dbfd1d85b4dcf1961de2d49ae8b661f60d6fdf8",
+        "painting",
+    ),
     "brandberg-raiders1-pager.csv": (
         "brandberg_raiders1_pager",
         "https://doi.org/10.18716/hbi/ap12",
