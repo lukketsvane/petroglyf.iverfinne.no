@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "las-monedas-wisher-2024.csv": (
+        "las_monedas_wisher_2024",
+        "https://doi.org/10.1017/S0959774323000288",
+        "027e22b48316b4e4f0a00053935d3182f09f3b3db7acd5e2b0e31a1ff8d4bcf1",
+        "charcoal_drawing",
+    ),
+    "cova-dels-cavalls-villaverde-2002.csv": (
+        "cova_dels_cavalls_villaverde_2002",
+        "https://www.academia.edu/61517446/La_Cova_dels_Cavalls_en_el_Barranc_de_la_Valltorta",
+        "046e46eef457dcff6979602b1ad49d81409aea817a532ea08fc9ef1f905c487b",
+        "painting",
+    ),
     "covaron-pedroses-martinez-2020.csv": (
         "covaron_pedroses_martinez_2020",
         "https://oai.e-spacio.uned.es/server/api/core/bitstreams/930dd056-ef32-4dff-a2da-3c268800b793/content",
