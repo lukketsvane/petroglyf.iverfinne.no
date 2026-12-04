@@ -28,7 +28,7 @@ MOTIFS = {
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'caprid': 'Caprid', 'chariot_plough': 'Chariot or plough',
     'circle': 'Circle', 'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
-    'deer': 'Deer', 'dot_grouping': 'Dot grouping',
+    'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping',
     'equid': 'Equid', 'fish': 'Fish', 'foot': 'Footprint', 'footprint': 'Footprint',
     'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'geometric_star': 'Star',
     'hand': 'Hand', 'hand_stencil': 'Hand stencil',
