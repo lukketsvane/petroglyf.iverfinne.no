@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "kybra-gunn-2011.csv": (
+        "kybra_gunn_2011",
+        "https://www.rswa.org.au/wp-content/uploads/2023/10/ROY20SOC2094.420GUNN20557-58120LOW.pdf",
+        "c6b638d75c65366da3edbe51e8552833894e7217bed37c7a7d9693c834d755fc",
+        "engraving",
+    ),
     "namoradas-gomes-2025.csv": (
         "namoradas_gomes_2025",
         "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/Estudos%20Sobre%20Arte%20Rupestre/EstArteRupestre_artigo7_MVG.pdf",
@@ -97,10 +103,15 @@ def observations(files):
     if hashlib.sha256(data).hexdigest() != checksum:
         raise ValueError(f"Unexpected numbered survey inventory: {filename}")
     for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
-        attributes = json.dumps({
+        attributes = {
             "motif_class": row["motif_class"] or None,
             "reported_motif_class": row["reported_motif_class"],
             "source_locator": row["source_locator"],
             "technique": row.get("technique", technique),
-        }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        yield row["record_id"], row["source_code"], row["parent_id"], "unique", 1, attributes
+        }
+        if row.get("reported_form"):
+            attributes["reported_form"] = row["reported_form"]
+        if row.get("reported_length_cm"):
+            attributes["reported_length_cm"] = int(row["reported_length_cm"])
+        yield (row["record_id"], row["source_code"], row["parent_id"], "unique", 1,
+               json.dumps(attributes, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
