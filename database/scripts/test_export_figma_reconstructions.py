@@ -30,19 +30,29 @@ class PublicationGateTests(unittest.TestCase):
         self.proof = self.root / "proof.json"
         self.proof.write_text("{}", encoding="utf8")
         self.previous = {}
+        self.board = {"source":"source","board":"1:1","site":"Site","text":[],"frames":[self.frame]}
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
-        for name,value in (("ROOT",self.root),("WORK",self.work),("OUT",self.out),("committed_public",lambda:self.previous)):
+        for name,value in (("ROOT",self.root),("committed_manifest",self.baseline)):
             self.stack.enter_context(patch.object(exporter,name,value))
         self.stack.enter_context(patch.object(exporter.coordination,"registry",return_value=self.root/"claims.sqlite3"))
         self.stack.enter_context(patch.object(exporter.coordination,"require_release"))
         self.stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
 
-    def run_export(self, frames=None):
-        data={"results":[{"source":"source","board":"1:1","site":"Site","text":[],"frames":[self.frame] if frames is None else frames}]}
+    def baseline(self):
+        return {"sources":[{"source_id":source,"source_sha256":source_sha,
+                            "variants":[{"id":frame,"public":True,"svg_sha256":svg_sha}]}
+                           for (source,frame),(source_sha,svg_sha) in self.previous.items()]}
+
+    def export_inventory(self, boards, **fields):
+        data={"results":boards, **fields}
         (self.work/"inventory.json").write_text(json.dumps(data),encoding="utf8")
-        exporter.main()
-        return json.loads((self.out/"index.json").read_text(encoding="utf8"))["sources"][0]["variants"]
+        exporter.main(["--handoff",str(self.work),"--output",str(self.out)])
+        return json.loads((self.out/"index.json").read_text(encoding="utf8"))
+
+    def run_export(self, frames=None):
+        board=self.board if frames is None else dict(self.board, frames=frames)
+        return self.export_inventory([board])["sources"][0]["variants"]
 
     def approve(self):
         self.frame["publication_review"]={"source_sha256":self.sha,"native_sha256":hashlib.sha256(self.native.read_bytes()).hexdigest(),"evidence":"proof.json"}
@@ -108,6 +118,46 @@ class PublicationGateTests(unittest.TestCase):
         self.approve()
         self.frame["publication_review"]["native_sha256"]="b"*64
         self.assertFalse(self.run_export()[0]["public"])
+
+    def test_moving_boards_between_pages_preserves_replay_bytes(self):
+        self.approve()
+        other={"source":"other","board":"2:1","site":"Other","text":[],"frames":[]}
+        self.export_inventory([self.board,other], file_key=exporter.FILE_KEY)
+        before={p.name:p.read_bytes() for p in self.out.iterdir()}
+        moved=dict(self.board, board="1-1", page_id="9:1", section_id="9:2",
+                   source_sha256=self.sha,frames=[dict(self.frame,id="1-2")])
+        self.export_inventory([other,moved], file_key=exporter.FILE_KEY)
+        self.assertEqual({p.name:p.read_bytes() for p in self.out.iterdir()},before)
+
+    def test_ambiguous_stable_ids_and_source_mismatch_fail_before_writing(self):
+        self.approve()
+        variant=self.run_export()[0]
+        self.previous={('source','1-2'):(self.sha,variant["svg_sha256"])}
+        before={p.name:p.read_bytes() for p in self.out.iterdir()}
+        invalid=[([self.board,dict(self.board,board="3:1")],{},"duplicate Figma source board"),
+                 ([self.board,dict(self.board,source="other",board="1-1")],{},"Duplicate Figma node ID"),
+                 ([self.board,dict(self.board,source="other",board="3:1",frames=[dict(self.frame,id="1-2")])],{},"Duplicate Figma node ID"),
+                 ([dict(self.board,source="other")],{},"belongs to source"),
+                 ([dict(self.board,source_sha256="b"*64)],{},"mismatched Figma source checksum"),
+                 ([dict(self.board,board="../1-1")],{},"Invalid Figma node ID"),
+                 ([self.board],{"file_key":"different"},"different Figma file")]
+        for boards,fields,error in invalid:
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError,error):
+                self.export_inventory(boards, **fields)
+            self.assertEqual({p.name:p.read_bytes() for p in self.out.iterdir()},before)
+
+    def test_publication_review_and_parser_use_the_same_bytes(self):
+        self.approve()
+        reviewed_svg=exporter.reviewed_native
+        def replace_input(frame, source_sha, payload):
+            approved=reviewed_svg(frame, source_sha, payload)
+            self.native.write_bytes(payload.replace(b"H4", b"H5"))
+            return approved
+        with patch.object(exporter,"reviewed_native",side_effect=replace_input):
+            variant=self.run_export()[0]
+        self.assertTrue(variant["public"])
+        self.assertIn(b"H4",(self.out/"1-2.svg").read_bytes())
+        self.assertIn(b"H5",self.native.read_bytes())
 
 
 if __name__=="__main__":
