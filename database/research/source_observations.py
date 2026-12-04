@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import math
+from pathlib import Path
 import re
 import sqlite3
 import struct
@@ -20,6 +21,10 @@ from . import nordbornholm
 from . import rock_island
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
+COVA_DONES_PAPERS = {
+    "2023": "https://doi.org/10.15184/aqy.2023.133",
+    "2025": "https://doi.org/10.1007/s10816-025-09718-4",
+}
 BEAST_TECHNIQUES = {
     "Rock art": "unspecified",
     "Rock art (painting)": "painting",
@@ -29,6 +34,12 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    "cova_dones": (
+        "individual_motif",
+        COVA_DONES_PAPERS["2023"],
+        "https://www.cambridge.org/core/journals/antiquity/information/about-this-journal/open-access",
+        ("cova-dones-2023.csv",),
+    ),
     ardales.SOURCE: ("individual_motif", ardales.PUBLISHER, ardales.PUBLISHER, (ardales.SNAPSHOT,)),
     kmr_motif_counts.SOURCE: ("panel_motif_count", kmr_motif_counts.DATASET, kmr_motif_counts.TERMS, (kmr_motif_counts.SNAPSHOT,)),
     toro_muerto.SOURCE: ("rock_art_rock", toro_muerto.INDEX, toro_muerto.PROJECT, (toro_muerto.SNAPSHOT,)),
@@ -461,6 +472,10 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
+        if source_id == "cova_dones":
+            path = Path(__file__).with_name("source-inventories") / names[0]
+            yield source_id, {path.name: path.read_bytes()}
+            continue
         if source_id == rock_island.SOURCE:
             yield source_id, {rock_island.SNAPSHOT: rock_island.inventory()}
             continue
@@ -999,6 +1014,31 @@ def doro_nawas_ras8_o(files):
             "site_name": "Doro! nawas", "panel_id": "RAS 8-O", "publication_figure": 7,
             "technique": "engraving", "label_pixel": [int(row["label_x"]), int(row["label_y"])],
         })
+
+
+def cova_dones(files):
+    reader = csv.DictReader(io.StringIO(files["cova-dones-2023.csv"].decode("utf-8")))
+    if reader.fieldnames != ["record_id", "parent_id", "motif_class", "source_url", "evidence"]:
+        raise ValueError("Unexpected Cova Dones inventory fields")
+    ids, locators = set(), set()
+    for row in reader:
+        if None in row:
+            raise ValueError("Unexpected Cova Dones inventory fields")
+        record, parent, classification, source_url, evidence = row.values()
+        locator = (source_url, evidence)
+        identity = re.fullmatch(r"cova-dones:(2023|2025):fig\d+(?:[a-z]|-\d+)", record or "")
+        if (not identity or record in ids or parent != "cova-dones"
+                or classification not in {"bovid", "horse", "deer", "meander"}
+                or source_url != COVA_DONES_PAPERS[identity[1]] or not evidence or locator in locators):
+            raise ValueError(f"Invalid or repeated Cova Dones motif: {record!r}")
+        ids.add(record)
+        locators.add(locator)
+        yield record, record, parent, "unique", 1, canonical({
+            "site_name": "Cova Dones", "motif_class": classification,
+            "source_url": source_url, "evidence": evidence,
+        })
+    if not ids:
+        raise ValueError("Empty Cova Dones inventory")
 
 
 def rivero_2024_parietal(files):
@@ -2543,6 +2583,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            "cova_dones": cova_dones,
             toro_muerto.SOURCE: toro_muerto.outcrops,
             nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
             nordbornholm.H37_SOURCE: lambda f: nordbornholm.observations(f[nordbornholm.SNAPSHOT], nordbornholm.H37_SOURCE),
