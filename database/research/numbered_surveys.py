@@ -6,6 +6,30 @@ from pathlib import Path
 
 
 DATASETS = {
+    "macusani-corani-hostnig-2012.csv": (
+        "macusani_corani_hostnig_2012",
+        "https://sc4d781a1876a2547.jimcontent.com/download/version/1469480587/module/10801703760/name/Rainer%20Hostnig.pdf",
+        "9dd6b3d9acc2c5ff69c5e51878057491fdcce24c5dff7441cd7a265659a739ae",
+        "painting",
+    ),
+    "tarapaca-berenguer-2013.csv": (
+        "tarapaca_berenguer_2013",
+        "https://www.academia.edu/8284464/",
+        "c19686181260370988b683e632dfa27b104bf0aae094d6b6547f4006990ab81e",
+        "painting",
+    ),
+    "chilma-bajo-argoti-2025.csv": (
+        "chilma_bajo_argoti_2025",
+        "https://revistas.patrimoniocultural.gob.ec/ojs/index.php/Strata/article/download/110/244/1311",
+        "99ee67eaae214c93c6505396e5af9c27dfb6a48575debbc4e114206d63e7cda7",
+        "engraving",
+    ),
+    "macashca-tamara-2017.csv": (
+        "macashca_tamara_2017",
+        "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/f9f8a626-b7c1-469c-8227-e856a7744673/content",
+        "4683ed2461edd9ca6cd8cc03f04500f5929696afd77aa9f05a3842f2af7ec2b2",
+        "painting",
+    ),
     "las-monedas-wisher-2024.csv": (
         "las_monedas_wisher_2024",
         "https://doi.org/10.1017/S0959774323000288",
