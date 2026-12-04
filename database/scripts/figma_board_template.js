@@ -221,7 +221,11 @@ async function build(config) {
     frame.y = TOP;
     if (config.combined && current.wrapper !== orig) current.wrapper.remove();
     prepareCandidate(frame, current.group);
-    if (target.type === 'SECTION') target.resize(Math.max(target.width, board.x + board.width + 32), Math.max(target.height, board.y + board.height + 32));
+    if (target.type === 'SECTION') {
+      const width = Math.max(target.width, board.x + board.width + 32);
+      const height = Math.max(target.height, board.y + board.height + 32);
+      if (width > target.width || height > target.height) target.resizeWithoutConstraints(width, height);
+    }
     return await receipt(board, config, created, orig);
   } catch (error) {
     if (!startedMoving) board.remove();

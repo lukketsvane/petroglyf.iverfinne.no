@@ -23,7 +23,7 @@ function model() {
       this.parent = null;
       this.fills = [];
       this.data = new Map();
-      this.resize(100, 100);
+      this.width = this.height = 100;
       this.x = this.y = 0;
       nodes.set(id, this);
     }
@@ -62,6 +62,13 @@ function model() {
   const legacy = add(doc, 'PAGE', 'Review batch legacy');
   const unrelated = add(doc, 'PAGE', 'Review batch newest');
   const section = add(canonical, 'SECTION', 'Review 01');
+  section.resize = undefined;
+  section.resizeCalls = [];
+  section.resizeWithoutConstraints = (width, height) => {
+    section.resizeCalls.push([width, height]);
+    section.width = width;
+    section.height = height;
+  };
   const figma = {
     root: doc, currentPage: canonical,
     async loadAllPagesAsync() {},
@@ -147,4 +154,26 @@ test('failed verification preserves staged nodes and permits reusing the upload'
   frame.bytes = candidateBytes;
   assert.equal((await figma.run(input)).batchRows[0][4], true);
   assert.equal((await figma.run(input)).createdNodeIds.length, 0);
+});
+
+test('expands only the necessary section dimensions without resizing existing children', async () => {
+  const figma = model();
+  const prior = figma.add(figma.section, 'FRAME', 'Prior work');
+  prior.x = 40;
+  prior.y = 25;
+  prior.resize(123, 456);
+  figma.section.width = 1800;
+  const placement = figma.created(figma.canonical, true);
+  const input = { ...config, combined: true, index: 0, candidateUpload: placement.frame.id };
+  const result = await figma.run(input, figma.section.id);
+  assert.equal(result.batchRows[0][4], true, result.results[0].error);
+  assert.deepEqual(figma.section.resizeCalls, [[1800, result.results[0].board.y + result.results[0].board.h + 32]]);
+  assert.deepEqual([prior.x, prior.y, prior.width, prior.height], [40, 25, 123, 456]);
+
+  const roomy = model();
+  roomy.section.width = roomy.section.height = 5000;
+  const other = roomy.created(roomy.canonical, true);
+  const next = await roomy.run({ ...input, candidateUpload: other.frame.id }, roomy.section.id);
+  assert.equal(next.batchRows[0][4], true, next.results[0].error);
+  assert.deepEqual(roomy.section.resizeCalls, []);
 });
