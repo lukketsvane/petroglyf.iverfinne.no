@@ -39,7 +39,6 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
-    **numbered_surveys.SOURCES,
     "twyfelfontein_kinahan_2005": (
         "rock_art_surface",
         "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
@@ -480,6 +479,9 @@ SOURCES = {
         ("records.json",),
     ),
 }
+if repeated_sources := numbered_surveys.SOURCES.keys() & SOURCES.keys():
+    raise ValueError(f"Duplicate source observation IDs: {', '.join(sorted(repeated_sources))}")
+SOURCES = {**numbered_surveys.SOURCES, **SOURCES}
 
 SCHEMA = """
 CREATE TABLE external_sources (
@@ -556,11 +558,16 @@ def inputs(archive):
             yield source_id, {path.name: path.read_bytes() for path in paths}
 
 
-def fingerprint(sources):
-    return {
+def fingerprint(sources, *, include_registrations=False):
+    checksums = {
         source: {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
         for source, files in sources.items()
     }
+    if include_registrations:
+        for source in sources.keys() & numbered_surveys.REGISTRATION_CHECKSUMS.keys():
+            name, checksum = numbered_surveys.REGISTRATION_CHECKSUMS[source]
+            checksums[source][name] = checksum
+    return checksums
 
 
 def canonical(attributes):

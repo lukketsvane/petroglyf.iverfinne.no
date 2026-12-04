@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import sqlite3
+from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
@@ -14,6 +15,39 @@ ARCHIVE = Path(__file__).resolve().parents[1] / "helleristninger"
 
 
 class SourceObservationsTest(unittest.TestCase):
+    def test_numbered_survey_registration_loads_and_preserves_csv_checksum(self):
+        source_id = "onega_poikalainen_ernits_2019"
+        with TemporaryDirectory() as temporary:
+            source_files = dict(source_observations.inputs(Path(temporary)))[source_id]
+        csv_name, = source_files
+        registration_name = csv_name.removesuffix(".csv") + ".survey.json"
+        fingerprints = source_observations.fingerprint({source_id: source_files})
+        self.assertEqual(fingerprints[source_id], {csv_name: hashlib.sha256(source_files[csv_name]).hexdigest()})
+        self.assertEqual(source_observations.fingerprint({source_id: source_files}, include_registrations=True)[source_id].keys(),
+                         {csv_name, registration_name})
+        rows = list(numbered_surveys.observations(source_files))
+        self.assertEqual(len(rows), 61)
+        self.assertEqual({json.loads(row[-1])["technique"] for row in rows}, {"engraving"})
+        with self.assertRaisesRegex(ValueError, "Unexpected numbered survey inventory"):
+            list(numbered_surveys.observations({csv_name: source_files[csv_name] + b"\n"}))
+
+    def test_numbered_survey_registration_rejects_duplicates_and_invalid_fields(self):
+        fields = {"source_id": "new_survey", "url": "https://example.com", "sha256": "0" * 64, "technique": "painting"}
+        entry = tuple(fields.values())
+        with TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            sidecar = directory / "new.survey.json"
+            (directory / "new.csv").touch()
+            sidecar.write_text(json.dumps(fields), encoding="utf-8")
+            for legacy in ({"New.csv": ("different_source", *entry[1:])}, {"other.csv": entry}):
+                with self.subTest(legacy=legacy), self.assertRaisesRegex(ValueError, "Duplicate numbered survey"):
+                    numbered_surveys.load_registrations(directory, legacy)
+            for key, value in (("source_id", "bad/id"), ("url", "example.com"),
+                               ("sha256", "invalid"), ("technique", "invalid")):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, f"invalid {key}"):
+                    sidecar.write_text(json.dumps(dict(fields, **{key: value})), encoding="utf-8")
+                    numbered_surveys.load_registrations(directory, {})
+
     def test_numbered_survey_classes_have_public_labels(self):
         for source in numbered_surveys.SOURCES:
             with self.subTest(source=source):

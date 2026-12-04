@@ -182,7 +182,8 @@ def fingerprint(archive, atlas, registry=ingest.REGISTRY, ingestion=True, observ
         **({
             "ingestion_sha256": ingest.fingerprint(registry),
             "source_observations_sha256": source_observations.fingerprint(
-                dict(source_observations.inputs(archive)) if observations is None else observations
+                dict(source_observations.inputs(archive)) if observations is None else observations,
+                include_registrations=True,
             ),
         } if ingestion else {}),
         "scene_annotations_sha256": json_sha256(ANNOTATIONS),

@@ -3,6 +3,12 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+
+INVENTORIES = Path(__file__).with_name("source-inventories")
+REGISTRATION_SUFFIX = ".survey.json"
 
 
 DATASETS = {
@@ -29,12 +35,6 @@ DATASETS = {
         "https://www.chungara.cl/Vols/1987/Vol18/Arte_rupestre_de_Ariquilda.pdf",
         "a995248dacab830d86836a238c7923556e73ac602b4addf3398141cc8b88df4b",
         "geoglyph",
-    ),
-    "onega-poikalainen-ernits-2019.csv": (
-        "onega_poikalainen_ernits_2019",
-        "https://teadusjategu.ee/wp-content/uploads/2019/07/Description-Rock-Carvings-of-Lake-Onega-II.pdf",
-        "ca20e387af8069ef67bfc7695cc13445ac813f2709f79a66a8b210b37c4a4712",
-        "engraving",
     ),
     "armintxe-gonzalez-sainz-2020.csv": (
         "armintxe_gonzalez_sainz_2020",
@@ -721,6 +721,51 @@ DATASETS = {
         "painting",
     ),
 }
+
+
+def load_registrations(directory, legacy):
+    datasets = dict(legacy)
+    filenames = {filename.casefold() for filename in datasets}
+    source_ids = {source_id for source_id, *_ in datasets.values()}
+    if len(source_ids) != len(datasets) or len(filenames) != len(datasets):
+        raise ValueError("Duplicate numbered survey registration in legacy registry")
+    checksums = {}
+    for path in sorted(directory.glob(f"*{REGISTRATION_SUFFIX}")):
+        name = path.name.removesuffix(REGISTRATION_SUFFIX)
+        filename = f"{name}.csv"
+        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name):
+            raise ValueError(f"Invalid numbered survey registration filename: {path.name}")
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        try:
+            fields = json.loads(data)
+            if not isinstance(fields, dict) or fields.keys() != {"source_id", "url", "sha256", "technique"}:
+                raise ValueError("expected source_id, url, sha256 and technique")
+            source_id, url, checksum, technique = (fields[key] for key in ("source_id", "url", "sha256", "technique"))
+            if not all(isinstance(value, str) for value in fields.values()):
+                raise ValueError("registration fields must be strings")
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", source_id):
+                raise ValueError("invalid source_id")
+            parsed_url = urlsplit(url)
+            if parsed_url.scheme not in {"http", "https"} or not parsed_url.hostname or re.search(r"\s", url):
+                raise ValueError("invalid url")
+            if not re.fullmatch(r"[0-9a-f]{64}", checksum):
+                raise ValueError("invalid sha256")
+            if technique not in {"painting", "engraving", "charcoal_drawing", "engraving_and_painting", "geoglyph"}:
+                raise ValueError("invalid technique")
+        except ValueError as exc:
+            raise ValueError(f"Invalid numbered survey registration {path.name}: {exc}") from exc
+        if filename.casefold() in filenames or source_id in source_ids:
+            raise ValueError(f"Duplicate numbered survey filename or source ID: {path.name} ({source_id})")
+        if not (directory / filename).is_file():
+            raise ValueError(f"Missing numbered survey inventory for {path.name}: {filename}")
+        datasets[filename] = (source_id, url, checksum, technique)
+        filenames.add(filename.casefold())
+        source_ids.add(source_id)
+        checksums[source_id] = (path.name, hashlib.sha256(data).hexdigest())
+    return datasets, checksums
+
+
+DATASETS, REGISTRATION_CHECKSUMS = load_registrations(INVENTORIES, DATASETS)
 SOURCES = {
     source: ("individual_motif", url, url, (filename,))
     for filename, (source, url, _, _) in DATASETS.items()
@@ -729,7 +774,7 @@ SOURCES = {
 
 def inventory(source_id):
     filename, = SOURCES[source_id][3]
-    data = (Path(__file__).with_name("source-inventories") / filename).read_bytes()
+    data = (INVENTORIES / filename).read_bytes()
     return {filename: data.replace(b"\r\n", b"\n")}
 
 
