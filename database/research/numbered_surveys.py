@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "coves-civil-domingo-2005.csv": (
+        "coves_civil_domingo_2005",
+        "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
+        "da91b3dc9051aad3d5b9a87b6a27a932c39f63ad5a2240c06a014c4946b08f5e",
+        "painting",
+    ),
     "saltadora-domingo-2007.csv": (
         "saltadora_domingo_2007",
         "https://www.academia.edu/5638949/Los_Abrigos_VII_VIII_y_IX_de_les_Coves_de_la_Saltadora",
