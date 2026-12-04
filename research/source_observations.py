@@ -13,6 +13,8 @@ import zipfile
 from zipfile import ZipFile
 
 from .ingest import path_geometry
+from . import ardales
+from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
 
@@ -27,6 +29,8 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    ardales.SOURCE: ("individual_motif", ardales.PUBLISHER, ardales.PUBLISHER, (ardales.SNAPSHOT,)),
+    kmr_motif_counts.SOURCE: ("panel_motif_count", kmr_motif_counts.DATASET, kmr_motif_counts.TERMS, (kmr_motif_counts.SNAPSHOT,)),
     toro_muerto.SOURCE: ("rock_art_rock", toro_muerto.INDEX, toro_muerto.PROJECT, (toro_muerto.SNAPSHOT,)),
     "pictish_class_i_sproat": (
         "individual_motif",
@@ -1168,6 +1172,11 @@ def kokentau_shelters(files):
         yield f"kokentau:{shelter}", shelter, f"kokentau:outcrop:{outcrop}", "unique", figures, canonical(attributes)
     if features or (total_shelters, len(outcrops), total_figures) != (75, 34, 702):
         raise ValueError("Incomplete Kokentau shelter map or attributes")
+
+
+def ardales_2006_reviewed(files):
+    for identifier, (panel, classification) in sorted(ardales.reviewed_motifs(files).items()):
+        yield identifier, identifier, panel, "unique", None, canonical({"country": "ES", "motif_class": classification})
 
 
 def magdalenian_gus(files):
@@ -2543,6 +2552,8 @@ def apply(db, sources):
             "finch_kimberley_motifs": finch_kimberley_motifs, "chufin_graphic_motifs": chufin_graphic_motifs,
             "doro_nawas_ras8_o": doro_nawas_ras8_o, "rivero_2024_parietal": rivero_2024_parietal,
             "amakhee_4": amakhee_4, "cantabrique_1911": cantabrique_1911,
+            ardales.SOURCE: ardales_2006_reviewed,
+            kmr_motif_counts.SOURCE: kmr_motif_counts.observations,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
@@ -2573,7 +2584,7 @@ def apply(db, sources):
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
     if {"kmr_sweden_motifs", "kmr_sweden_non_cup_motifs", "kmr_sweden_written_cup_motifs",
-        "kmr_sweden_specialist_motifs"} & sources.keys():
+        "kmr_sweden_specialist_motifs", kmr_motif_counts.SOURCE} & sources.keys():
         invalid = db.execute("""
             SELECT motif.record_id FROM source_observations AS motif
             LEFT JOIN source_observations AS site ON site.source_id='kmr_rock_art_se' AND site.record_id=motif.parent_id
@@ -2581,14 +2592,14 @@ def apply(db, sources):
             LEFT JOIN source_observations AS prior ON prior.source_id GLOB 'kmr_*_motifs'
                 AND prior.source_id!=motif.source_id AND prior.record_id=motif.record_id
             WHERE motif.source_id IN ('kmr_sweden_motifs', 'kmr_sweden_non_cup_motifs',
-                'kmr_sweden_written_cup_motifs', 'kmr_sweden_specialist_motifs') AND (
+                'kmr_sweden_written_cup_motifs', 'kmr_sweden_specialist_motifs', ?) AND (
                 site.record_id IS NULL OR prior.record_id IS NOT NULL
                 OR json_extract(site.attributes,'$.lamningsnummer') IS NOT motif.record_code
                 OR json_extract(site.attributes,'$.lamningstyp') IS NOT 'Hällristning'
                 OR json_extract(site.attributes,'$.aktualitetsstatus') IS NOT 'Bekräftad i fält'
                 OR json_extract(site.attributes,'$.antikvarisk_bedomning') IS NOT 'Fornlämning')
             LIMIT 1
-        """).fetchone()
+        """, (kmr_motif_counts.SOURCE,)).fetchone()
         if invalid:
             raise ValueError(f"Unlinked or repeated KMR motif: {invalid[0]}")
     if "hirada_surfaces" in sources:

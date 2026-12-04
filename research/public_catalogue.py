@@ -55,7 +55,8 @@ def catalogue_key(path):
 def export(db, key, output=None, parquet=None):
     rows = db.execute('''
         SELECT source_id, record_id, record_kind, identity_status, reported_count,
-               CASE WHEN record_kind = 'individual_motif' THEN json_extract(attributes, '$.motif_class') END
+               CASE WHEN record_kind = 'individual_motif' OR source_id = 'kmr_cup_mark_counts'
+                    THEN json_extract(attributes, '$.motif_class') END
         FROM source_observations JOIN external_sources USING (source_id)
     ''')
     groups = defaultdict(list)
