@@ -232,6 +232,12 @@ SOURCES = {
         "https://data.norge.no/nlod",
         ("motifs.jsonl",),
     ),
+    "askeladden_figure_motifs": (
+        "individual_motif",
+        "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/enkeltminner",
+        "https://data.norge.no/nlod",
+        ("motifs.jsonl",),
+    ),
     "museovirasto_kalliotaide": (
         "rock_art_site",
         "https://mverkkodatashare.blob.core.windows.net/share/tutkija.zip",
@@ -348,7 +354,7 @@ def inputs(archive):
             paths = [paths[0], *(path for path in paths[1:] if path.name in listed)]
         if source_id == "wadi_al_ajal_motifs" and paths[0].is_file():
             paths.append(base / "wadi_al_ajal" / "7_DATABASE_FINAL_2019.xlsx")
-        if source_id == "askeladden_cup_motifs" and paths[0].is_file():
+        if source_id in {"askeladden_cup_motifs", "askeladden_figure_motifs"} and paths[0].is_file():
             paths.extend(base / "askeladden_bergkunst" / name for name in ASKELADDEN_PAGES)
         measured = base / source_id / "measurements.csv"
         if source_id == "bohuslan_report_16" and measured.is_file():
@@ -1353,14 +1359,15 @@ ASKELADDEN_ROCK_ART_ART = {"1101", "1102", "1103", "1104", "1105", "1106", "1107
 
 
 ASKELADDEN_PAGES = tuple(f"page{i}.json" for i in range(1, 6))
-ASKELADDEN_ONE_CUP = re.compile(
+ASKELADDEN_SINGLE = (
     r"(?im)(?:\A|(?<=[.!:\n]))\s*(?:\d{4}:\s*)?(?:"
     r"det (?:er|ble|vart) (?:registrert|funnet|funne|påvist|observert|dokumentert)\s+"
     r"|det (?:finnes|finst|ligger)\s+|(?:registrert|funnet|funne|påvist|observert)\s+)?"
     r"(?P<number>1|én|éin|eitt|en|ei|ein)\s+"
     r"(?:(?:enkeltliggende|enkeltståande|enkeltstående|eneste|einaste|tydelig|tydeleg|sikker|liten|stor|godt markert)\s+){0,2}"
-    r"skålgrop\b(?!\s*(?:\?|eller|som kan være|som kan vere))"
 )
+ASKELADDEN_ASSERTED = r"\b(?!\s*(?:\?|eller|som kan være|som kan vere))"
+ASKELADDEN_ONE_CUP = re.compile(ASKELADDEN_SINGLE + "skålgrop" + ASKELADDEN_ASSERTED)
 ASKELADDEN_CUP_CONFLICT = re.compile(
     r"(?i)\b(?:[2-9][0-9]*|1[0-9]+|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|flere|fleire|mange|nokre|noen)\s+"
     r"(?:(?:mulige|moglege|sikre|tydelige)\s+)?(?:skålgroper|groper)\b"
@@ -1369,6 +1376,17 @@ ASKELADDEN_CUP_CONFLICT = re.compile(
     r"|\b(?:usikker|tvilsom|uviss|mogleg|mulig|antatt|truleg|trolig)\s+(?:skålgrop|bergkunst|helleristning)"
     r"|\b(?:ytterligere|ytterlegare|andre)\s+(?:(?:mulige|moglege)\s+)?skålgrop(?:er)?\b"
 )
+ASKELADDEN_FIGURE_TERMS = {
+    "boat": (r"skipsfigur|båtfigur|skipsristning|båtristning|skip|båt", r"skipsfigurer|båtfigurer|skip|båter"),
+    "human": (r"menneskefigur", r"menneskefigurer"),
+    "animal": (r"dyrefigur", r"dyrefigurer"),
+    "footprint": (r"fotsåle", r"fotsåler"),
+    "wheel_cross": (r"hjulkors", r"hjulkors"),
+}
+ASKELADDEN_FIGURE_UNCERTAIN = re.compile(
+    r"(?i)\b(?:mulig(?:ens)?|mogleg(?:vis)?|sannsynlig(?:vis)?|truleg|trolig|usikker|antatt|kan være|kan vere)\b"
+)
+ASKELADDEN_LOST = re.compile(r"(?i)\b(?:ikke|ikkje)\s+(?:gjenfunnet|gjenfunne|attfunne|påvist)")
 
 
 def askeladden_bergkunst(files):
@@ -1446,7 +1464,22 @@ def askeladden_cup_span(properties):
         return [match.start("number"), match.end()]
 
 
-def askeladden_cup_motifs(files):
+def askeladden_figure_span(properties, motif_class):
+    if properties.get("enkeltminneart") != "1102" or properties.get("vernetype") != "AUT":
+        return None
+    singular, plural = ASKELADDEN_FIGURE_TERMS[motif_class]
+    description = properties.get("informasjon") or ""
+    matches = list(re.finditer(ASKELADDEN_SINGLE + f"(?:{singular})" + ASKELADDEN_ASSERTED, description))
+    competing = rf"(?i)\b(?:[2-9][0-9]*|1[0-9]+|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|flere|fleire|mange|ytterligere|ytterlegare)\s+(?:(?:sikre|mulige|tydelige|små|store)\s+)?(?:{plural})\b"
+    if len(matches) != 1 or ASKELADDEN_LOST.search(description) or re.search(competing, description):
+        return None
+    match = matches[0]
+    continuation = re.split(r"[,.;:]|\b(?:og|samt)\b", description[match.end():], maxsplit=1)[0]
+    if not ASKELADDEN_FIGURE_UNCERTAIN.search(continuation):
+        return [match.start("number"), match.end()]
+
+
+def askeladden_motifs(files, cup_marks):
     originals = {
         (name, feature["id"]): feature["properties"]
         for name in ASKELADDEN_PAGES
@@ -1456,20 +1489,25 @@ def askeladden_cup_motifs(files):
     for line in files["motifs.jsonl"].splitlines():
         row = json.loads(line)
         parent = row["register_id"]
-        record = f"askeladden:{parent}:cup_mark"
+        motif_class = "cup_mark" if cup_marks else row["motif_class"]
+        record = f"askeladden:{parent}:{motif_class}"
         original = originals.get((row["page"], parent), {})
-        span = askeladden_cup_span(original)
+        span = askeladden_cup_span(original) if cup_marks else askeladden_figure_span(original, motif_class)
         if (record in seen or row["record_id"] != record or not re.fullmatch(r"\d+-\d+", parent)
                 or original.get("kulturminneId") != parent or original.get("lokalitetId") != row["locality_id"]
                 or span is None or span != row["source_span"]):
             raise ValueError(f"Invalid Askeladden cup-mark evidence: {record}")
         seen.add(record)
         yield record, record, parent, "unique", None, canonical({
-            "motif_class": "cup_mark", "locality_id": row["locality_id"],
+            "motif_class": motif_class, "locality_id": row["locality_id"],
             "page": row["page"], "source_span": span,
         })
     if not seen:
-        raise ValueError("Empty Askeladden cup-mark evidence")
+        raise ValueError("Empty Askeladden motif evidence")
+
+
+def askeladden_cup_motifs(files):
+    return askeladden_motifs(files, cup_marks=True)
 
 
 def gpkg_point(blob):
@@ -2047,6 +2085,7 @@ def apply(db, sources):
             "sicg_iphan_rupestre": sicg_iphan_rupestre, "lindosa": lindosa,
             "askeladden_bergkunst": askeladden_bergkunst, "museovirasto_kalliotaide": museovirasto_kalliotaide,
             "askeladden_cup_motifs": askeladden_cup_motifs,
+            "askeladden_figure_motifs": lambda f: askeladden_motifs(f, cup_marks=False),
             "kmr_rock_art_se": kmr_rock_art_se, "kmr_ostergotland_motifs": kmr_ostergotland_motifs,
             "kmr_uppsala_motifs": kmr_ostergotland_motifs, "kmr_sodermanland_motifs": kmr_ostergotland_motifs,
             "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
