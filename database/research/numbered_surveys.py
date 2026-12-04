@@ -138,6 +138,12 @@ DATASETS = {
         "216f6d7ca8033419e4d24122f5de879a296f9bed96aa4612c23c2f426d9e18c3",
         "engraving",
     ),
+    "las-labradas-medina-2026.csv": (
+        "las_labradas_medina_2026",
+        "https://www.academia.edu/181232832/El_palimpsesto_en_Las_Labradas_registro_iconogr%C3%A1fico_de_arte_rupestre",
+        "7aba38be23d5e6df9743e965a7762d6f2071a8cebb47814feb77027bee61a3d0",
+        "engraving",
+    ),
     "brandberg-porters1-pager.csv": (
         "brandberg_porters1_pager",
         "https://doi.org/10.18716/hbi/ap12",
