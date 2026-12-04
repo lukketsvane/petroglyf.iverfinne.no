@@ -30,6 +30,12 @@ DATASETS = {
         "6d0541f88e439bd61d8b0d04cea5777ba2e1eecab76a75a973c92794a76b83a2",
         "engraving",
     ),
+    "catazho-granja-2014.csv": (
+        "catazho_granja_2014",
+        "https://repositorio.puce.edu.ec/bitstreams/dd4a4b54-f344-42c6-a29c-3cdd6054cfd3/download",
+        "f89040f0e7cefec96031ea0e51b457b890da9c1edce42de66b064edb65476500",
+        "engraving",
+    ),
     "catazho-mosquera-2014.csv": (
         "catazho_mosquera_2014",
         "https://repositorio.puce.edu.ec/handle/123456789/21264",
