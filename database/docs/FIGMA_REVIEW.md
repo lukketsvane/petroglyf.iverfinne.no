@@ -2,6 +2,8 @@
 
 [Figma research workspace](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2)
 
+New uploads and review instructions live on **01 | Tracing review**. Pages **02–05** hold source boards from the Swedish Rock Art Archives, University Museums (Unimus), Alta Rock Art and Wikimedia. Boards are grouped by collection or locality. **06 | Reconstructions & reference plates** holds scene studies, comparisons and plate sets. **90 | Legacy glyph library** holds the historical glyph sheets and components. Open an existing board by its catalogue link or source ID. When a source has multiple reviewed revisions, use the recorded board ID.
+
 Figma is the authoritative shared workspace for working geometry, tracing, scene assembly, corrections and contributions. Primary archival documentation remains the archaeological evidence; the catalogue and Git history preserve stable IDs, provenance, validated integration snapshots and acceptance decisions. A Figma edit is a proposed revision, not a published or archaeologically verified tracing.
 
 Every reconstruction batch must begin by inspecting the current Figma review page and relevant unresolved comments, reuse its source-specific board where one exists, and preserve concurrent contributor edits. Save independently editable motif geometry and full native-frame compositions in Figma before marking the batch complete. Export from the latest Figma candidate, not a stale local draft. Record board and candidate node URLs, source checksum, reviewer, review status and unresolved issues in the work ledger. If Figma access fails, retain local drafts as pending Figma sync and do not publish them.
@@ -32,7 +34,7 @@ Use repeatable `--source-id` options to select named sources, or use `--offset` 
 
 ### Import traced sources with existing placements
 
-For an automated batch, use `database/scripts/batch_run.py prepare <batch.json>`. Request one `upload_assets` URL per pending plate with `currentPageId` set to `3:2`, then run `database/scripts/batch_run.py upload <batch.json> <marker>` through the same session. Run `database/scripts/batch_run.py boards <batch.json> [section-node-id]`, then run the generated `<name>-run/boards.js` through `use_figma`. The optional ID must refer to an existing section directly on page `3:2`. New boards go on page `3:2` when no section ID is supplied.
+For an automated batch, use `database/scripts/batch_run.py prepare <batch.json>`. Request one `upload_assets` URL per pending plate with `currentPageId` set to `3:2`, then run `database/scripts/batch_run.py upload <batch.json> <marker>` through the same session. Run `database/scripts/batch_run.py boards <batch.json> [section-node-id]`, then run the generated `<name>-run/boards.js` through `use_figma`. New boards default to the intake section `247:4` on page `3:2`, with the page itself used in older copies that lack the section. An explicit destination ID must refer to a native section directly on intake or a recognized source page (SHFA `156:2`, Unimus `172:2`, Alta `184:2`, Wikimedia `186:2`, or reconstructions `153:2`). Where expansion would overlap another section, the import leaves the uploads in place and reports the conflict. Retry using the intake section or a destination with more room.
 
 For separate candidate and original uploads, request both URLs on page `3:2` and use `database/scripts/figma_upload.py`. Retry with fresh URLs for missing uploads and JSON `null` for completed uploads. Generate the board script using `database/scripts/figma_board_code.py <out.js> <source-folder>`, optionally with `--section-id ID`. For one existing board, `--board-id ID` reads that board without another upload and verifies the board belongs to the source.
 
@@ -67,10 +69,14 @@ For each new batch, inspect existing Figma contributions, set SVG export with la
 Run from the repository root:
 
 ~~~powershell
-python scripts/export_figma_reconstructions.py
+python database/scripts/export_figma_reconstructions.py
+Push-Location website
 npm run build
 node tests/reconstruction-view.mjs
+Pop-Location
 ~~~
+
+The exporter also accepts `--handoff <directory>` and `--output <directory>` for a local preview using the normal release claim. Handoff rows identify boards and native candidates by their Figma node IDs. The exporter checks those identities and the reviewed SVG bytes before updating output files. Moving a board to another page or section preserves its public asset path.
 
 The export script checks native dimensions, candidate layer counts, distinct IDs, recorded reuse terms and SVG structure; it outputs the public index and downloadable geometry in public/reconstruction-data/. Review the generated manifest and geometry, commit only the intended snapshot, and push main. After deployment, set RECONSTRUCTION_URL to https://petroglyf.iverfinne.no/ and rerun the browser test to verify the actual public assets. Preserve source attribution and candidate status in composition and independent-element SVG exports. A successful handoff does not establish archaeological completeness or authority.
 
