@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "hurtado-ballereau-niemeyer-1999.csv": (
+        "hurtado_ballereau_niemeyer_1999",
+        "https://www.chungara.cl/Vols/1999/Vol31-2/Los_sitios_rupestres_del_valle_del_rio_Hurtado.pdf",
+        "96b3e0a763f61b26b53aac7400f8724909e841ede3bc91a7c52ce0d3f7132d26",
+        "engraving",
+    ),
     "pangal2-vera-1982.csv": (
         "pangal2_vera_1982",
         "https://www.mhnv.gob.cl/sites/www.mhnv.gob.cl/files/2021-11/1982%20%28Vol.%2015%29.pdf#page=11",
@@ -172,6 +178,12 @@ DATASETS = {
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "3f2d197d7344e754b9479837ee216bc39900c3ba4552d3b9ded61aa64949e5a9",
+        "painting",
+    ),
+    "brandberg-raiders1-pager.csv": (
+        "brandberg_raiders1_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "7edc7c5e4c98eb8aa64dfcd0273ce882576541cd593a32a75cb2ef3faaf8e22d",
         "painting",
     ),
     "dampier-skew-valley-lorblanchet-2018.csv": (
