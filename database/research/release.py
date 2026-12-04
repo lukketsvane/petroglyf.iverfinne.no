@@ -48,23 +48,6 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_meijapao", "raraa_meijapao_xml", "raraa_vermelhosa", "raraa_vermelhosa_1",
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
-REGISTRY_CARD = (
-    "The Brazilian records represent documented rock-art sites. "
-    "Toro Muerto records are engraved boulders. "
-    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, Portuguese engravings, and early medieval Pictish stone symbols. "
-    "Each motif links to its register entry, rock outcrop, or symbol stone by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
-    "This configuration contains catalogue identifiers, record types, countries and classifications."
-)
-OUTLINES_CARD = (
-    "`registry_outlines` contains vector outlines extracted from the published Côa Valley motif drawings. "
-    "Join on `record_id` in `registry_records`. Each path uses the documented sheet's pixel coordinates and even-odd fill. "
-    "The vector reproduces the extracted drawing at its original raster size."
-)
-DEPICTIONS_CARD = (
-    "`depiction_observations` contains published wildlife depiction observations from rock-art contexts in Egypt and Nubia. "
-    "Rows identify literature records at documented contexts. Individual records may describe several depicted animals. "
-    "Counts appear where the source gives an exact number, and technique or species certainty may vary by observation."
-)
 
 
 def schema_for(archive, name):
@@ -317,14 +300,15 @@ def validate_export(output):
     return manifest
 
 
-def build_card(counts, stats, provenance):
+def build_card(counts, catalogue):
+    motifs = next((row['count'] for row in catalogue['kinds'] if row['kind'] == 'individual_motif'), 0)
     images = (
         "https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/"
         "47aa59a06947614772984c55a04f75552d031678/database/docs/images/morphology-20261202"
     )
     configs = "\n".join(f"  - config_name: {name}\n    data_files:\n      - split: train\n        path: {name}.parquet" for name in KEYS)
     return f"""---
-pretty_name: Petroglyf Nordic Rock Art
+pretty_name: Petroglyf Rock Art
 language:
   - en
 license: other
@@ -341,91 +325,30 @@ configs:
 {configs}
 ---
 
-# Petroglyf: Nordic Rock Art
+# Petroglyf rock art dataset
 
-![Corpus-scale overview of rock-art forms]({images}/corpus-overview.png)
+Petroglyf is a dataset of rock carvings and paintings with **{motifs:,} individual motifs** among **{counts['catalogue_observations']:,} catalogue observations**.
 
-Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries.
+The `figures` table contains **{counts['figures']:,} vector tracings**. The `sites` table contains **{counts['sites']:,} site records**. These tables overlap. To count motifs, filter `catalogue_observations` to `record_kind = individual_motif`.
 
-[Atlas](https://petroglyf.iverfinne.no/) · [Form explorer](https://petroglyf.iverfinne.no/view/) · [Figma](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) · [GitHub](https://github.com/lukketsvane/petroglyf.iverfinne.no)
+[Browse the catalogue](https://petroglyf.iverfinne.no/catalogue/) · [Explore the shapes](https://petroglyf.iverfinne.no/view/) · [File counts and checksums](./MANIFEST.json)
 
-*Shape similarity, not evolutionary ancestry. The figures below show selected archived vectors in original orientation, normalized for display.*
+<details>
+<summary>View five illustrations of the traced shapes</summary>
 
-## Visual research
+![Overview of traced rock-art shapes]({images}/corpus-overview.png)
 
-![Corpus detail: 256 numbered display positions]({images}/corpus-detail.png)
+![Detail of 256 traced shapes]({images}/corpus-detail.png)
 
-*Exploratory archive overview and detail, not counts of authenticated carvings.*
+![Fifty tracings grouped by shape]({images}/tree-of-forms.png)
 
-![Tree of forms: 50 archived traces in 25 shape clusters]({images}/tree-of-forms.png)
+![Vessel shapes]({images}/vessel-morphology.png)
 
-![Vessel morphology]({images}/vessel-morphology.png)
+![Human figures]({images}/human-morphology.png)
 
-![Human morphology]({images}/human-morphology.png)
+[Image selection and methods]({images}/selection.json)
 
-[Full morphology atlas](https://petroglyf.iverfinne.no/morphology.html) · [Selection, method and image hashes]({images}/selection.json)
-
-## Dataset contents
-
-**Research release candidate (v0.2.0), not fully archaeologically validated.** The tables contain derived vector paths, associated metadata and register records.
-
-| Configuration | Records |
-|---|---:|
-| figures | {counts['figures']:,} |
-| sites | {counts['sites']:,} |
-| sources | {counts['sources']:,} |
-| dual_trace_qa | {counts['dual_trace_qa']:,} |
-| source_frames | {counts['source_frames']:,} |
-| scenes | {counts['scenes']:,} |
-| elements | {counts['elements']:,} |
-| scene_members | {counts['scene_members']:,} |
-| element_relations | {counts['element_relations']:,} |
-| scene_relations | {counts['scene_relations']:,} |
-| registry_records | {counts['registry_records']:,} |
-| registry_outlines | {counts['registry_outlines']:,} |
-| depiction_observations | {counts['depiction_observations']:,} |
-| catalogue_observations | {counts['catalogue_observations']:,} |
-
-`catalogue_observations` indexes the uniquely identified observations in the SQLite catalogue using public IDs, record kinds, broad classifications and reported counts. The same snapshot format is browsable in the [catalogue](https://petroglyf.iverfinne.no/catalogue/).
-
-{REGISTRY_CARD}
-
-{OUTLINES_CARD}
-
-{DEPICTIONS_CARD}
-
-## Scenes and elements
-
-Each source composition reassembles existing traces using their original crop offsets. It is a partial reconstruction of a source image, not a verified archaeological scene. Source-frame dimensions and their evidence status are retained. Elements have independent identities, affine transforms and many-to-many scene memberships; manually authored component and cross-source scene relationships are distinct from automatic placement. Archived elements reference the original figure path; manual elements carry their own path. Elements of kind `figma_trace`, grouped in `candidate_composition` scenes, are retraced in Figma from the source and passed independent source review (`review_status` candidate); they are not archaeologically approved. They can depict the same ink as archive regions of the same frame, so never add the two representations together. Render elements independently with their recorded transforms and fill rules, not as one concatenated even-odd path. The archive's original extraction limit was 24 regions per source, so completeness must never be inferred. Multiple source observations may depict the same physical panel; they are not automatically merged.
-
-The figures configuration preserves the archived vector path, original viewBox and even-odd fill rule. Known atlas exclusions and unmatched geometry are omitted. Review records and automated trace disagreements remain explicitly flagged. Independent trace agreement is not archaeological authentication. The source catalogue includes metadata for quarantined images; image content is not included.
-
-## Quality and coverage
-
-- Independent trace-agreement passes included: {stats['trace_agreement_passes']:,}.
-- Figures without an independent second trace: {stats['not_dual_traced']:,}.
-- Coordinates are reported source locations, often site centroids, not measured positions of individual carvings. Country bounding-box checks are only a plausibility screen. Coordinates failing that screen are null in this export.
-- No absolute physical scale is inferred where none is documented.
-- Nordic coverage is incomplete. Missing records are not evidence that no carvings exist.
-
-## Geometry and provenance
-
-Ancient motifs are distinct from modern source representations. The vector catalogue keeps source IDs, links and checksums as provenance.
-
-## Usage
-
-~~~python
-from datasets import load_dataset
-figures = load_dataset("parquet", data_files="figures.parquet", split="train")
-~~~
-
-The Hub train split is a storage convention, not an evaluation partition. Group by source SHA-256 and archaeological site when designing machine-learning train/test splits. Never randomly split sibling crops from the same source.
-
-## Reproducibility
-
-Source snapshot: {provenance['source_commit']}.
-
-MANIFEST.json contains file checksums, row counts and input fingerprints. Preparation and validation code is available at [Petroglyf](https://github.com/lukketsvane/petroglyf.iverfinne.no). Cite the source institutions and the exact release revision alongside the project.
+</details>
 """
 
 
@@ -489,7 +412,7 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
         )
         counts['catalogue_observations'] = catalogue['total']
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
-        (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
+        (stage / "README.md").write_text(build_card(counts, catalogue), encoding="utf-8", newline="\n")
         manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
         (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         validate_export(stage)
