@@ -138,6 +138,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "mont-bego-masson-mourey-2015.csv": (
+        "mont_bego_masson_mourey_2015",
+        "https://www.academia.edu/32072081",
+        "3021309714638088f628af8cd28ec56b8bb00aae7a86fa51cd5a50a512dc1be9",
+        "engraving",
+    ),
     "nawarla-gabarnmang-e1-2017.csv": (
         "nawarla_gabarnmang_e1_2017",
         "https://doi.org/10.22459/TA47.11.2017.11",
