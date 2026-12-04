@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "escoural-gdh-numbered.csv": (
+        "escoural_gdh_numbered",
+        "https://gdh.org/search/?_site=gruta-do-escoural",
+        "5f5d15bb5663aed89ac94d4561bc149112690fe265a678c0e0377924cb8c1686",
+        "painting",
+    ),
     "karnatukul-mcdonald-2018.csv": (
         "karnatukul_mcdonald_2018",
         "https://doi.org/10.1371/journal.pone.0202511",
