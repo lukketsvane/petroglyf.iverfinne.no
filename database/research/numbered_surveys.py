@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "remigia-mas-josep-domingo-2005.csv": (
+        "remigia_mas_josep_domingo_2005",
+        "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
+        "a3eb5ea8b342deebe9388e24b79085f49285920cd120c136d0308215d21e4d5f",
+        "painting",
+    ),
     "jaqkechia-hancco-cusiatau-2024.csv": (
         "jaqkechia_hancco_cusiatau_2024",
         "https://hdl.handle.net/20.500.12918/9506",
