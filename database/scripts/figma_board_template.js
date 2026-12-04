@@ -40,29 +40,67 @@ if (page?.type !== 'PAGE') throw new Error('Tracing review page 3:2 is unavailab
 const target = sectionId ? await figma.getNodeByIdAsync(sectionId) : page;
 if (!target || (target !== page && (target.type !== 'SECTION' || target.parent?.id !== page.id)))
   throw new Error('Expected a section directly on tracing review page 3:2');
-await figma.loadAllPagesAsync();
 
 const svg = { format: 'SVG', suffix: '', contentsOnly: true, svgIdAttribute: true, svgOutlineText: false, svgSimplifyStroke: false, colorProfile: 'DOCUMENT' };
-const sourceKey = 'petroglyfSourceId';
 const candidateName = id => 'CANDIDATE | ' + id;
 const originalName = id => 'ORIGINAL | ' + id;
 const boardName = id => 'Review / ' + id;
 const matchesSource = (node, id) => node.type === 'FRAME' && (
-  node.getPluginData(sourceKey) === id || node.name === boardName(id) ||
+  node.name === boardName(id) ||
   (node.children.some(child => child.type === 'FRAME' && child.name === candidateName(id)) &&
    node.children.some(child => child.name === originalName(id)))
 );
 function containedFrames(container) {
   return container.children.flatMap(node => node.type === 'SECTION' ? containedFrames(node) : node.type === 'FRAME' ? [node] : []);
 }
+const sourceIds = new Set(configs.map(config => config.sourceId));
+const indexed = new Map(Array.from(sourceIds, id => [id, new Map()]));
+function indexBoard(node) {
+  const identities = [
+    node.name.startsWith('Review / ') ? node.name.slice('Review / '.length) : '',
+    ...node.children.filter(child => child.type === 'FRAME' && child.name.startsWith('CANDIDATE | '))
+      .map(child => child.name.slice('CANDIDATE | '.length)),
+  ];
+  for (const id of new Set(identities)) {
+    if (sourceIds.has(id) && matchesSource(node, id)) indexed.get(id).set(node.id, node);
+  }
+}
+const explicit = new Map();
+const pages = new Map();
+for (const config of configs.filter(item => item.boardId)) {
+  const board = await figma.getNodeByIdAsync(config.boardId);
+  let owner = board?.parent;
+  while (owner?.type === 'SECTION') owner = owner.parent;
+  if (board?.type === 'FRAME' && owner?.type === 'PAGE') {
+    explicit.set(config.boardId, board);
+    pages.set(owner.id, owner);
+  }
+}
+pages.set(page.id, page);
+const searchBySource = configs.some(config => !config.boardId);
+if (searchBySource) for (const owner of figma.root.children) pages.set(owner.id, owner);
+for (const owner of pages.values()) {
+  await owner.loadAsync();
+  if (searchBySource) for (const node of containedFrames(owner)) indexBoard(node);
+}
 function findBoard(config) {
   const { sourceId, boardId } = config;
-  const known = figma.root.children.flatMap(containedFrames).filter(node => matchesSource(node, sourceId));
-  if (boardId && !known.some(node => node.id === boardId))
-    throw new Error('Explicit board ID is missing or belongs to a different source');
-  if (known.length > 1)
-    throw new Error('Multiple boards for source: ' + known.map(node => node.id).join(', '));
-  return known[0];
+  if (boardId) {
+    const board = explicit.get(boardId);
+    if (!board || !matchesSource(board, sourceId))
+      throw new Error('Explicit board ID is missing or belongs to a different source');
+    return board;
+  }
+  const known = indexed.get(sourceId);
+  if (known.size > 1)
+    throw new Error('Multiple boards for source: ' + [...known.keys()].join(', '));
+  return known.values().next().value;
+}
+function verifyPlate(board, config) {
+  const digests = board.children.filter(node => node.type === 'TEXT' && /^SHA-256:/i.test(node.characters))
+    .map(node => /^SHA-256:\s*([0-9a-f]{64})\s*$/i.exec(node.characters)?.[1]?.toLowerCase());
+  if (digests.some(digest => digest !== config.sha.toLowerCase()))
+    throw new Error('Board source plate SHA-256 does not match the prepared source: ' + board.id);
 }
 function inspectCandidate(node, config) {
   if (node?.type !== 'FRAME' || Math.abs(node.width - config.width) > 0.01 || Math.abs(node.height - config.height) > 0.01)
@@ -72,6 +110,7 @@ function inspectCandidate(node, config) {
     throw new Error('Candidate must contain independently named vectors only');
 }
 async function receipt(board, config, created, original) {
+  verifyPlate(board, config);
   const candidates = board.children.filter(child => child.type === 'FRAME' && child.name === candidateName(config.sourceId));
   if (candidates.length !== 1) throw new Error('Existing board has no unique candidate frame: ' + board.id);
   const candidate = candidates[0];
@@ -91,11 +130,13 @@ async function receipt(board, config, created, original) {
 }
 
 const image = node => Array.isArray(node.fills) && node.fills.some(fill => fill.type === 'IMAGE');
-function stagingPage(node) {
-  return node?.parent?.type === 'PAGE' && (node.parent.id === page.id || node.parent.name.startsWith('Review batch '));
+function uploadAllowed(node) {
+  const parent = node?.parent;
+  return (parent?.type === 'PAGE' && (parent.id === page.id || parent.name.startsWith('Review batch '))) ||
+    (parent?.type === 'SECTION' && parent.parent?.id === page.id);
 }
 function unpack(config, frame) {
-  if (!stagingPage(frame) || frame.type !== 'FRAME') throw new Error('Expected an explicit pending candidate upload on the canonical or legacy review page');
+  if (!uploadAllowed(frame) || frame.type !== 'FRAME') throw new Error('Expected an explicit pending candidate upload on the canonical or legacy review page');
   const prefix = 'CANDIDATE | ';
   const groups = frame.children.filter(node => node.type === 'GROUP' && node.name.startsWith(prefix));
   if (groups.length !== 1) throw new Error('Expected one candidate group in the upload');
@@ -164,6 +205,10 @@ async function build(config) {
   }
   await figma.loadFontAsync({ family: 'Inter', style: 'Bold' });
   await figma.loadFontAsync({ family: 'Inter', style: 'Medium' });
+  // Check the destination for a board added while the preview was exporting.
+  for (const node of target.children) {
+    if (matchesSource(node, config.sourceId)) indexed.get(config.sourceId).set(node.id, node);
+  }
   board = findBoard(config);
   if (board) return receipt(board, config, null, board.children.find(child => child.name === originalName(config.sourceId)));
   // A parallel import can consume the pending nodes while the preview is exporting.
@@ -180,7 +225,6 @@ async function build(config) {
   const created = [board.id];
   try {
     target.appendChild(board);
-    board.setPluginData(sourceKey, config.sourceId);
     board.name = boardName(config.sourceId);
     board.resize(boardW, notesTop + 2 * 24 + 22);
     board.x = target.type === 'SECTION' ? 32 : 0;
@@ -226,6 +270,7 @@ async function build(config) {
       const height = Math.max(target.height, board.y + board.height + 32);
       if (width > target.width || height > target.height) target.resizeWithoutConstraints(width, height);
     }
+    indexBoard(board);
     return await receipt(board, config, created, orig);
   } catch (error) {
     if (!startedMoving) board.remove();

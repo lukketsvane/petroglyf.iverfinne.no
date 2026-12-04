@@ -7,13 +7,14 @@ const template = readFileSync(new URL('../scripts/figma_board_template.js', impo
 const candidateBytes = Buffer.from('<svg><path id="motif"/></svg>');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const config = {
-  sourceId: 'legacy:1', title: 'Source 1', url: 'https://example.test/a', sha: 'original-sha',
+  sourceId: 'legacy:1', title: 'Source 1', url: 'https://example.test/a', sha: sha(Buffer.from('original plate')),
   width: 100, height: 100, paths: 1, expectedBytes: candidateBytes.length, expectedSha: sha(candidateBytes),
 };
 
 function model() {
   let seq = 0;
   const nodes = new Map();
+  const pageLoads = [];
   class Node {
     constructor(type, name, id = 'node-' + ++seq) {
       this.type = type;
@@ -22,7 +23,6 @@ function model() {
       this.children = [];
       this.parent = null;
       this.fills = [];
-      this.data = new Map();
       this.width = this.height = 100;
       this.x = this.y = 0;
       nodes.set(id, this);
@@ -43,13 +43,12 @@ function model() {
       copy.fills = this.fills;
       copy.bytes = this.bytes;
       for (const child of this.children) copy.appendChild(child.clone());
-      if (this.parent?.type === "PAGE") figma.currentPage.appendChild(copy);
+      figma.currentPage.appendChild(copy);
       return copy;
     }
     resize(w, h) { this.width = w; this.height = h; }
     findAll(predicate) { return this.children.flatMap(n => [...(predicate(n) ? [n] : []), ...n.findAll(predicate)]); }
-    setPluginData(key, value) { this.data.set(key, value); }
-    getPluginData(key) { return this.data.get(key) || ''; }
+    async loadAsync() { assert.equal(this.type, 'PAGE'); pageLoads.push(this.id); }
     async exportAsync() { return this.bytes || candidateBytes; }
   }
   const add = (parent, type, name, id) => {
@@ -71,7 +70,6 @@ function model() {
   };
   const figma = {
     root: doc, currentPage: canonical,
-    async loadAllPagesAsync() {},
     async setCurrentPageAsync(page) { this.currentPage = page; },
     async loadFontAsync() {},
     async getNodeByIdAsync(id) { return nodes.get(id) || null; },
@@ -97,7 +95,7 @@ function model() {
     const sandbox = Object.getPrototypeOf(async function () {}).constructor;
     return new sandbox('figma', template.replace('__CFGS__', JSON.stringify({ boards: [cfg], sectionId })))(figma);
   }
-  return { add, doc, canonical, legacy, unrelated, section, run, created };
+  return { add, doc, canonical, legacy, unrelated, section, run, created, pageLoads };
 }
 
 test('moves only specified legacy upload, preserves IDs and reuses the same board after edits', async () => {
@@ -126,7 +124,7 @@ test('moves only specified legacy upload, preserves IDs and reuses the same boar
   assert.equal(figma.section.children.length, 1);
 });
 
-test('legacy board on a different page is read in place; duplicate or invalid explicit IDs stop', async () => {
+test('legacy revisions require explicit disambiguation and verify the source plate hash', async () => {
   const figma = model();
   const a = figma.add(figma.legacy, 'FRAME', 'Review / ' + config.sourceId);
   const candidate = figma.add(a, 'FRAME', 'CANDIDATE | ' + config.sourceId);
@@ -136,9 +134,20 @@ test('legacy board on a different page is read in place; duplicate or invalid ex
   assert.equal(result.batchRows[0][4], true);
   assert.equal(a.parent.id, figma.legacy.id);
   assert.match((await figma.run({ ...config, boardId: candidate.id })).results[0].error, /different source/);
-  figma.add(figma.canonical, 'FRAME', 'Review / ' + config.sourceId);
-  const duplicate = await figma.run({ ...config, boardId: a.id });
-  assert.match(duplicate.results[0].error, /Multiple boards/);
+  const other = figma.add(figma.canonical, 'FRAME', 'Review / ' + config.sourceId);
+  const otherCandidate = figma.add(other, 'FRAME', 'CANDIDATE | ' + config.sourceId);
+  figma.add(otherCandidate, 'VECTOR', 'motif');
+  const digest = figma.add(other, 'TEXT', 'Original SHA');
+  digest.characters = 'SHA-256: ' + config.sha;
+  assert.match((await figma.run(config)).results[0].error, /Multiple boards/);
+
+  figma.pageLoads.length = 0;
+  const exact = await figma.run({ ...config, boardId: other.id });
+  assert.deepEqual(exact.batchRows[0], [config.sourceId, other.id, otherCandidate.id, 1, true, config.expectedSha]);
+  assert.deepEqual(figma.pageLoads, [figma.canonical.id]);
+  assert.deepEqual(exact.createdNodeIds, []);
+  digest.characters = 'SHA-256: ' + '1'.repeat(64);
+  assert.match((await figma.run({ ...config, boardId: other.id })).results[0].error, /plate SHA-256/);
 });
 
 test('failed verification preserves staged nodes and permits reusing the upload', async () => {
@@ -176,4 +185,19 @@ test('expands only the necessary section dimensions without resizing existing ch
   const next = await roomy.run({ ...input, candidateUpload: other.frame.id }, roomy.section.id);
   assert.equal(next.batchRows[0][4], true, next.results[0].error);
   assert.deepEqual(roomy.section.resizeCalls, []);
+});
+
+test('accepts explicit placements in a direct intake section and rejects deeper artwork wrappers', async () => {
+  const figma = model();
+  const incoming = figma.add(figma.canonical, 'SECTION', 'Incoming plate uploads');
+  const artwork = figma.add(incoming, 'FRAME', 'Existing artwork');
+  const nested = figma.created(artwork, true);
+  const input = { ...config, combined: true, index: 0 };
+  const rejected = await figma.run({ ...input, candidateUpload: nested.frame.id });
+  assert.match(rejected.results[0].error, /pending candidate upload/);
+  const placement = figma.created(incoming, true);
+  const accepted = await figma.run({ ...input, candidateUpload: placement.frame.id }, figma.section.id);
+  assert.equal(accepted.batchRows[0][4], true, accepted.results[0].error);
+  assert.equal(nested.frame.parent, artwork);
+  assert.equal(placement.frame.parent.parent, figma.section);
 });

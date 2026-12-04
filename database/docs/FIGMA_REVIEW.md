@@ -36,7 +36,7 @@ For an automated batch, use `database/scripts/batch_run.py prepare <batch.json>`
 
 For separate candidate and original uploads, request both URLs on page `3:2` and use `database/scripts/figma_upload.py`. Retry with fresh URLs for missing uploads and JSON `null` for completed uploads. Generate the board script using `database/scripts/figma_board_code.py <out.js> <source-folder>`, optionally with `--section-id ID`. For one existing board, `--board-id ID` reads that board without another upload and verifies the board belongs to the source.
 
-The generated scripts use explicit upload IDs, including placements left on legacy batch pages. They reuse one existing board per source in place and report duplicates or an export mismatch for review. Each successful import preserves the original and candidate node IDs. Read `batchRows` or `results` before proceeding. An edited candidate can be reused with a false `matchesLocalCandidate` result. Review and export the current Figma candidate before using it as evidence.
+The generated scripts use explicit upload IDs, including placements in a section directly on page `3:2` and placements left on legacy batch pages. They reuse an unambiguous source board in place. If several revisions exist, use an explicit board ID to verify the intended revision without editing it. The script checks the board’s source plate SHA-256 when recorded and reports an export mismatch for review. Each successful import preserves the original and candidate node IDs. Read `batchRows` or `results` before proceeding. An edited candidate can be reused with a false `matchesLocalCandidate` result. Review and export the current Figma candidate before using it as evidence.
 
 ## Submit a candidate
 
