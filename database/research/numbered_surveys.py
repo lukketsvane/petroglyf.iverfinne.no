@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "nepena-miranda-vidal-2022.csv": (
+        "nepena_miranda_vidal_2022",
+        "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/437f49d6-3b16-45f9-9c95-8be7a4961a48/content",
+        "18c0f088350547979f124814dd83580458dc66d410ef1ba337f081b88630c520",
+        "engraving",
+    ),
+    "iglesiamachay-hostnig-2012.csv": (
+        "iglesiamachay_hostnig_2012",
+        "https://www.rupestreweb.info/pamparaqay1.html",
+        "39d270ed4dbf56e05a05e624ec4a416a03844dbc5f5f6d50cffd13a9767eb870",
+        "painting",
+    ),
     "tito-bustillo-balbin-moure-1981.csv": (
         "tito_bustillo_balbin_moure_1981",
         "https://uvadoc.uva.es/handle/10324/12634",
