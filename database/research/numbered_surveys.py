@@ -663,7 +663,7 @@ DATASETS = {
     "brandberg-dome-gwasira-2011.csv": (
         "brandberg_dome_gwasira_2011",
         "https://kups.ub.uni-koeln.de/7976/",
-        "ac44024ec506d119466e3b2d5bfc80b0a5882a7a793b0bb324ddfadd2deea9b7",
+        "88f90fa533938d399472ad5b1a732e05a0b5d5468593a92528c575986dfd6400",
         "engraving",
     ),
     "erongo-mauran-2019.csv": (
@@ -675,37 +675,37 @@ DATASETS = {
     "brandberg-hungorob1-pager.csv": (
         "brandberg_hungorob1_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=56",
-        "435f64775a00356f5cb52f5c9ea70203a4db304d437af16186912b9c8da1fb33",
+        "3c4c4ae0cdf4020193baa99a1db1c965def72ff11ab6e611265e288ad0b06bcb",
         "painting",
     ),
     "brandberg-hungorob2-pager.csv": (
         "brandberg_hungorob2_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=59",
-        "69c03ae947b0c46d902134da9fc4db397319490517e733a6da86f936c56c6211",
+        "64f9deb578f7d1e4b72f8bcf885b3e0e2280af07c90ab375f351e1a5f0153195",
         "painting",
     ),
     "brandberg-hungorob3-pager.csv": (
         "brandberg_hungorob3_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=62",
-        "f215f60236c47ab73b54d4f311dae8e4393042ad1b321893eea4eaa027488cb9",
+        "e17dda529da0ebedb36924e24a073a9d11a2954030bca69fbd021f7b16bbb7ad",
         "painting",
     ),
     "brandberg-hungorob4-pager.csv": (
         "brandberg_hungorob4_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=79",
-        "6748421a9268afce9e79a40d8f83b05de8f34e58ee9b8468d21e90c65a691b89",
+        "36ff6da051780cf92c39fbca653b3bb26fb120b8dd8acf10f23cd6bc16f86068",
         "painting",
     ),
     "brandberg-hungorob5-pager.csv": (
         "brandberg_hungorob5_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=81",
-        "8345139ddce813291d39a625eae6982681b32b70db9c64bcd3f97b13d60e48d5",
+        "29bab417a5cbaba5bfbcc9df654cff5e1fd0ac90dc58226a676e2a038e03b6aa",
         "painting",
     ),
     "brandberg-hungorob6-pager.csv": (
         "brandberg_hungorob6_pager",
         "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=83",
-        "2c9fd268124e4eb5d45bf181b56a62b35a2ae30a644b1de02c2d61b607bd7dde",
+        "c1c958f17a50fca1fe10d093b89a7c5b89f1af156dc67119bad58f97803136a3",
         "painting",
     ),
     "brandberg-hungorob7-pager.csv": (
