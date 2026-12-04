@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "saltadora-domingo-2007.csv": (
+        "saltadora_domingo_2007",
+        "https://www.academia.edu/5638949/Los_Abrigos_VII_VIII_y_IX_de_les_Coves_de_la_Saltadora",
+        "215a163c49d447fec3cf181b02d726d242b9d8630062d07a36e47dbc5704db19",
+        "painting",
+    ),
     "orozas-fauconnier-2024.csv": (
         "orozas_fauconnier_2024",
         "https://siarb-bolivia.org/wp-content/uploads/2024/11/bol38.pdf#page=44",
