@@ -30,6 +30,12 @@ SOURCES = {
         "rock_art_surface", nordbornholm.INDEX,
         "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt", (nordbornholm.SNAPSHOT,),
     ),
+    "shfa_archive_documents": (
+        "rock_art_document",
+        "https://shfa.dh.gu.se/api/gallery/",
+        "https://www.gu.se/en/shfa/about-us",
+        ("documents.jsonl", "gallery-pages.json"),
+    ),
     "nordbornholm_motifs": (
         "individual_motif",
         "https://helleristninger-nordbornholm.dk/norre-herred/allinge-sandvig-sogn/h72",
@@ -143,6 +149,12 @@ SOURCES = {
         "https://doi.org/10.1038/s41562-020-01041-0",
         "https://www.nature.com/articles/s41562-020-01041-0",
         ("motifs.json",),
+    ),
+    "chufin_graphic_motifs": (
+        "individual_motif",
+        "https://doi.org/10.1515/opar-2025-0072",
+        "https://www.degruyterbrill.com/document/doi/10.1515/opar-2025-0072/html",
+        ("table3.json",),
     ),
     "cantabrique_1911": (
         "individual_motif",
@@ -336,6 +348,18 @@ SOURCES = {
         "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
         ("motifs.jsonl", "register-excerpts.jsonl"),
     ),
+    "kmr_sweden_written_cup_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
+    "kmr_sweden_specialist_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
     "ff_rock_art_dk": (
         "rock_art_site",
         "https://www.kulturarv.dk/ffgeoserver/public/wfs",
@@ -378,7 +402,7 @@ SCHEMA = """
 CREATE TABLE external_sources (
     source_id TEXT PRIMARY KEY NOT NULL,
     record_kind TEXT NOT NULL CHECK(record_kind IN (
-        'individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock','rock_art_site','rock_art_zone'
+        'individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock','rock_art_site','rock_art_zone','rock_art_document'
     )),
     source_url TEXT NOT NULL,
     terms_url TEXT NOT NULL,
@@ -907,6 +931,23 @@ PASIEGA_MOTIF_TERMS = {
     "tectiform": r"tectiforme",
     "ramified_sign": r"signe rouge très ramifié",
 }
+
+
+def chufin_graphic_motifs(files):
+    data = files["table3.json"]
+    if hashlib.sha256(data).hexdigest() != "b9f4aeb1d0688fe07c856badd49710bc15c650f3e686c9131524abad5028edb2":
+        raise ValueError("Unexpected Chufín graphic-unit inventory checksum")
+    inventory = json.loads(data)
+    records = [row for row in inventory["records"] if row["record_kind"] == "individual_motif"]
+    if len(records) != 14 or len({row["record_id"] for row in records}) != 14:
+        raise ValueError("Incomplete Chufín motif inventory")
+    for row in records:
+        record_id, parent_id = row["record_id"], row["parent_id"]
+        if parent_id != "CHU.D.I" or not re.fullmatch(r"CHU\.D\.I\.\d{2}", record_id):
+            raise ValueError(f"Invalid Chufín motif identity: {record_id}")
+        attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
+        attributes["source_table"] = inventory["source_table"]
+        yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
 
 
 def cantabrique_1911(files):
@@ -1956,7 +1997,11 @@ def kmr_rock_art_se(files):
 KMR_NON_CUP_TERMS = {"ship": "skepp", "foot": "fotsula", "ring": "ringfigur", "human": "människofigur"}
 
 
-def kmr_ostergotland_motifs(files, *, non_cup=False):
+KMR_SPECIALIST_TERMS = {"animal": "djurfigur", "wheel_cross": "hjulkors", "ring_cross": "ringkors",
+                        "weapon_figure": "yxfigur", "cross": "korsfigur"}
+
+
+def kmr_ostergotland_motifs(files, *, non_cup=False, quantity="1", non_cup_terms=KMR_NON_CUP_TERMS):
     excerpts = {}
     for line in files["register-excerpts.jsonl"].splitlines():
         row = json.loads(line)
@@ -1973,7 +2018,7 @@ def kmr_ostergotland_motifs(files, *, non_cup=False):
         description = original.get("beskrivning", "")
         start, end = row["source_field_char_start"], row["source_field_char_end"]
         motif_class = row["motif_class"]
-        term = KMR_NON_CUP_TERMS.get(motif_class) if non_cup else r"(?:skålgrop|älvkvarn)"
+        term = non_cup_terms.get(motif_class) if non_cup else r"(?:skålgrop|älvkvarn)"
         if (record_id != f"raa_kmr:{parent}:{motif_class}" or record_id in seen
                 or not term or (not non_cup and motif_class != "cup_mark")
                 or (non_cup and (row.get("reported_motif_word") != term or original.get("skadestatus") == "Förstörd"))
@@ -1988,7 +2033,7 @@ def kmr_ostergotland_motifs(files, *, non_cup=False):
                 or original.get("source_gpkg_sha256") != row["source_gpkg_sha256"]
                 or not re.fullmatch(r"[0-9a-f]{64}", row["source_gpkg_sha256"])
                 or type(start) is not int or type(end) is not int or not 0 <= start < end <= len(description)
-                or not re.fullmatch(rf"1\s+{term}", description[start:end], re.IGNORECASE)):
+                or not re.fullmatch(rf"{quantity}\s+{term}", description[start:end], re.IGNORECASE)):
             raise ValueError(f"Invalid KMR motif evidence: {record_id}")
         seen.add(record_id)
         yield record_id, row["register_lamningsnummer"], parent, "unique", None, canonical({
@@ -2337,6 +2382,34 @@ def nordbornholm_motifs(files):
             yield record, record, panel, "unique", 1, canonical(row)
 
 
+def shfa_archive_documents(files, archived):
+    manifest = json.loads(files["gallery-pages.json"])
+    lines = files["documents.jsonl"].splitlines()
+    if manifest["endpoint"] != SOURCES["shfa_archive_documents"][1] or manifest["count"] != len(lines) or not lines:
+        raise ValueError("Incomplete SHFA gallery inventory")
+    pages = {page["page"]: page["rows"] for page in manifest["pages"]}
+    if (set(pages) != set(range(1, len(pages) + 1))
+            or any(not re.fullmatch(r"[a-f0-9]{64}", page["sha256"]) for page in manifest["pages"])):
+        raise ValueError("Invalid SHFA gallery page manifest")
+    ids, uuids, counts = set(), set(), Counter()
+    for line in lines:
+        row = json.loads(line)
+        item, site, kind = row["id"], row["site_id"], row["type_id"]
+        uid = UUID(row["uuid"])
+        if (type(item) is not int or item < 1 or item in ids or uid in uuids
+                or any(value is not None and (type(value) is not int or value < 1) for value in (site, kind))):
+            raise ValueError(f"Invalid SHFA gallery document identity: {item}")
+        ids.add(item)
+        uuids.add(uid)
+        counts[row["gallery_page"]] += 1
+        record = f"shfa_{item}"
+        if record not in archived:
+            attributes = row | {"source_url": f"https://shfa.dh.gu.se/image/{item}"}
+            yield record, str(item), f"shfa:site:{site}" if site else "", "unique", None, canonical(attributes)
+    if counts != pages:
+        raise ValueError("SHFA gallery document counts do not match the page manifest")
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -2346,6 +2419,9 @@ def apply(db, sources):
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
             nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
+            "shfa_archive_documents": lambda f: shfa_archive_documents(f, {
+                row[0] for row in db.execute("SELECT source_id FROM sources WHERE source_archive='shfa'")
+            }),
             "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
             "hirada_sites": hirada_sites, "hirada_zones": hirada_zones,
             "bohuslan_report_16": bohuslan_report_16, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
@@ -2355,9 +2431,7 @@ def apply(db, sources):
             "raraa_vermelhosa_1": lambda f: raraa_rock_sheets(f, "VRM001"),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
-            "finch_kimberley_motifs": finch_kimberley_motifs,
-            "beast_rock_art": beast_rock_art,
-            "kokentau_shelters": kokentau_shelters,
+            "finch_kimberley_motifs": finch_kimberley_motifs, "chufin_graphic_motifs": chufin_graphic_motifs,
             "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
@@ -2376,6 +2450,9 @@ def apply(db, sources):
             "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
             "kmr_sweden_motifs": kmr_ostergotland_motifs,
             "kmr_sweden_non_cup_motifs": lambda files: kmr_ostergotland_motifs(files, non_cup=True),
+            "kmr_sweden_written_cup_motifs": lambda files: kmr_ostergotland_motifs(files, quantity="en"),
+            "kmr_sweden_specialist_motifs": lambda files: kmr_ostergotland_motifs(
+                files, non_cup=True, non_cup_terms=KMR_SPECIALIST_TERMS),
             "ff_rock_art_dk": ff_rock_art_dk,
             "nordbornholm_motifs": nordbornholm_motifs,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
@@ -2384,14 +2461,16 @@ def apply(db, sources):
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
-    if {"kmr_sweden_motifs", "kmr_sweden_non_cup_motifs"} & sources.keys():
+    if {"kmr_sweden_motifs", "kmr_sweden_non_cup_motifs", "kmr_sweden_written_cup_motifs",
+        "kmr_sweden_specialist_motifs"} & sources.keys():
         invalid = db.execute("""
             SELECT motif.record_id FROM source_observations AS motif
             LEFT JOIN source_observations AS site ON site.source_id='kmr_rock_art_se' AND site.record_id=motif.parent_id
                 AND site.identity_status='unique'
             LEFT JOIN source_observations AS prior ON prior.source_id GLOB 'kmr_*_motifs'
                 AND prior.source_id!=motif.source_id AND prior.record_id=motif.record_id
-            WHERE motif.source_id IN ('kmr_sweden_motifs', 'kmr_sweden_non_cup_motifs') AND (
+            WHERE motif.source_id IN ('kmr_sweden_motifs', 'kmr_sweden_non_cup_motifs',
+                'kmr_sweden_written_cup_motifs', 'kmr_sweden_specialist_motifs') AND (
                 site.record_id IS NULL OR prior.record_id IS NOT NULL
                 OR json_extract(site.attributes,'$.lamningsnummer') IS NOT motif.record_code
                 OR json_extract(site.attributes,'$.lamningstyp') IS NOT 'Hällristning'

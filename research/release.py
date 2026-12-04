@@ -84,7 +84,8 @@ def write_registry_records(db, path):
         return hash_bytes(f"{source}:{record}".encode()).hexdigest()
 
     motif_sources = ("kmr_ostergotland_motifs", "kmr_uppsala_motifs", "kmr_sodermanland_motifs", "kmr_vastmanland_motifs",
-                     "kmr_sweden_motifs", "kmr_sweden_non_cup_motifs")
+                     "kmr_sweden_motifs", "kmr_sweden_non_cup_motifs", "kmr_sweden_written_cup_motifs",
+                     "kmr_sweden_specialist_motifs")
     sources = ("kmr_rock_art_se", "ff_rock_art_dk", *motif_sources)
     entries = []
     rows = db.execute(f"""
@@ -166,7 +167,8 @@ def validate_registry_records(table):
                     "Invalid or unlinked Danish motif")
         else:
             require(kind == "individual_motif" and country == "SE" and sites.get(parent) == country
-                    and classification in {"cup_mark", "ship", "foot", "ring", "human"},
+                    and classification in {"cup_mark", "ship", "foot", "ring", "human", "animal",
+                                           "wheel_cross", "ring_cross", "weapon_figure", "cross"},
                     "Invalid or unlinked register motif")
 
 
