@@ -14,6 +14,7 @@ import pyarrow.parquet as pq
 
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
 from .ingest import path_geometry
+from .toro_muerto import SOURCE as TORO_MUERTO_SOURCE
 from .nordbornholm import PANEL_SOURCE
 from .source_observations import BEAST_TECHNIQUES, RARAA_OUTLINE_SOURCES
 
@@ -35,6 +36,7 @@ PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
 EXTRA["trace_iou"] = pa.float64()
 REGISTRY_CLASSES = {
+    "PE": {"rock_engraving": "rock_engraving"},
     "SE": {"Hällristning": "rock_carving", "Bildristning": "image_carving", "Hällmålning": "rock_painting"},
     "DK": {"Skåltegn": "cup_mark_site", "Helleristning/billedsten": "rock_carving_or_picture_stone"},
 }
@@ -43,6 +45,7 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
 REGISTRY_CARD = (
+    "Toro Muerto records are engraved boulders. "
     "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, Portuguese engravings, and early medieval Pictish stone symbols. "
     "Each motif links to its register entry, rock outcrop, or symbol stone by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
     "This configuration contains catalogue identifiers, record types, countries and classifications."
@@ -150,6 +153,16 @@ def write_registry_records(db, path):
                             (key("pictish_class_i_motif", record), key("pictish_class_i_stone", parent),
                              "individual_motif", "GB", "incised_symbol")))
                    for record, parent in pictish)
+    peruvian_outcrops = db.execute("""
+        SELECT record_id FROM source_observations WHERE source_id=? AND identity_status='unique' ORDER BY record_id
+    """, (TORO_MUERTO_SOURCE,)).fetchall()
+    if peruvian_outcrops:
+        parent = key("toro_muerto_site", "toro-muerto")
+        entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                            (parent, None, "rock_art_site", "PE", "rock_engraving"))))
+        entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                            (key(TORO_MUERTO_SOURCE, record), parent, "rock_art_outcrop", "PE", "rock_engraving")))
+                       for (record,) in peruvian_outcrops)
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
@@ -159,7 +172,7 @@ def write_registry_records(db, path):
 def validate_registry_records(table):
     rows = table.to_pylist()
     sites = {r["record_id"]: r["country"] for r in rows if r["record_kind"] == "rock_art_site"}
-    outcrops = {r["record_id"] for r in rows if r["record_kind"] == "rock_art_outcrop"}
+    outcrops = {r["record_id"]: r["country"] for r in rows if r["record_kind"] == "rock_art_outcrop"}
     stones = {r["record_id"] for r in rows if r["record_kind"] == "rock_art_stone"}
     ids = [r["record_id"] for r in rows]
     require(len(set(ids)) == len(ids) and all(r and len(r) == 64 for r in ids), "Duplicate or missing register record ID")
@@ -174,9 +187,10 @@ def validate_registry_records(table):
             require(kind == "individual_motif" and country == "GB" and parent in stones,
                     "Invalid or unlinked Pictish motif")
         elif kind == "rock_art_outcrop":
-            require(parent is None and country == "PT" and classification == "rock_engraving", "Invalid Portuguese outcrop")
+            require(classification == "rock_engraving" and ((country == "PT" and parent is None)
+                    or (country == "PE" and sites.get(parent) == "PE")), "Invalid or unlinked rock-art outcrop")
         elif country == "PT":
-            require(kind == "individual_motif" and classification == "rock_engraving" and parent in outcrops,
+            require(kind == "individual_motif" and classification == "rock_engraving" and outcrops.get(parent) == country,
                     "Invalid or unlinked Portuguese motif")
         elif kind == "rock_art_surface":
             require(country == "DK" and sites.get(parent) == country and classification == "rock_engraving",

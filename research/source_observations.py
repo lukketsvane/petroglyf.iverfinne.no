@@ -13,6 +13,7 @@ import zipfile
 from zipfile import ZipFile
 
 from .ingest import path_geometry
+from . import toro_muerto
 from . import nordbornholm
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
@@ -26,6 +27,7 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    toro_muerto.SOURCE: ("rock_art_rock", toro_muerto.INDEX, toro_muerto.PROJECT, (toro_muerto.SNAPSHOT,)),
     "pictish_class_i_sproat": (
         "individual_motif",
         "https://richardsproat.com/data/non-linguistic-symbols/",
@@ -2454,6 +2456,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            toro_muerto.SOURCE: toro_muerto.outcrops,
             nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
             "shfa_archive_documents": lambda f: shfa_archive_documents(f, {
                 row[0] for row in db.execute("SELECT source_id FROM sources WHERE source_archive='shfa'")
