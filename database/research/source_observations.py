@@ -43,7 +43,8 @@ SOURCES = {
     "simanya_gran_2024": ("individual_motif", SIMANYA_GRAN_PAPER, SIMANYA_GRAN_PAPER, ("simanya-gran-2024.csv",)),
     "orinoco_riris_2024": ("individual_motif", ORINOCO_PAPER, ORINOCO_PAPER, ("orinoco-riris-2024.csv",)),
     "lower_pecos_steelman_2025": (
-        "individual_motif", LOWER_PECOS_PAPER, LOWER_PECOS_PAPER, ("lower-pecos-steelman-2025.csv",),
+        "individual_motif", LOWER_PECOS_PAPER, LOWER_PECOS_PAPER,
+        ("lower-pecos-steelman-2025.csv", "lower-pecos-steelman-2025-s1.csv"),
     ),
     sulawesi.SOURCE: ("individual_motif", sulawesi.PAPER, sulawesi.PAPER, (sulawesi.SNAPSHOT,)),
     "kvennavika_mantere_2026": (
@@ -500,8 +501,8 @@ def inputs(archive):
             yield source_id, numbered_surveys.inventory(source_id)
             continue
         if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024", "lower_pecos_steelman_2025"}:
-            path = Path(__file__).with_name("source-inventories") / names[0]
-            yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
+            directory = Path(__file__).with_name("source-inventories")
+            yield source_id, {name: (directory / name).read_bytes().replace(b"\r\n", b"\n") for name in names}
             continue
         if source_id == rock_island.SOURCE:
             yield source_id, {rock_island.SNAPSHOT: rock_island.inventory()}
@@ -1104,12 +1105,17 @@ def orinoco_riris_2024(files):
 
 def lower_pecos_steelman_2025(files):
     data = files["lower-pecos-steelman-2025.csv"]
-    if hashlib.sha256(data).hexdigest() != "66956b5c20e854cf2504f4696eba612a77ef71a16045ccc94ee40ca40f78039b":
+    dated = files["lower-pecos-steelman-2025-s1.csv"]
+    if (hashlib.sha256(data).hexdigest() != "66956b5c20e854cf2504f4696eba612a77ef71a16045ccc94ee40ca40f78039b"
+            or hashlib.sha256(dated).hexdigest() != "02363ef13e0f086584423e99e45e1edf8ec69a7a6a6283abd67575ef3ee52551"):
         raise ValueError("Unexpected reviewed Lower Pecos inventory")
     for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
         attributes = {key: row[key] for key in ("source_locator", "analysis_id", "technique", "source_url")}
         if row["main_figure"]:
             attributes.update(main_figure=int(row["main_figure"]), main_figure_item=row["main_figure_item"])
+        yield row["motif_id"], row["source_figure_id"], row["site_id"], "unique", 1, canonical(attributes)
+    for row in csv.DictReader(io.StringIO(dated.decode("utf-8"))):
+        attributes = {key: value for key, value in row.items() if key not in {"motif_id", "site_id", "source_figure_id"}}
         yield row["motif_id"], row["source_figure_id"], row["site_id"], "unique", 1, canonical(attributes)
 
 
