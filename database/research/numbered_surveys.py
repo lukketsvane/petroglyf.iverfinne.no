@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "cantabrian-red-animals-garate-2010.csv": (
+        "cantabrian_red_animals_garate_2010",
+        "https://www.aranzadi.eus/fileadmin/docs/Munibe/2010001454.pdf",
+        "15b6e5ee5826d64bd04f2da680b9ce987f43e651ce38008700a482b622d5d834",
+        "painting",
+    ),
+    "buen-aire-mateo-saura-2005.csv": (
+        "buen_aire_mateo_saura_2005",
+        "https://www.cervantesvirtual.com/descargaPdf/verdolay-revista-del-museo-arqueologico-de-murcia--0/024301_0001.pdf#page=47",
+        "48efe496922ef61b4a32a15d000c47ee8a6cb4cc48ae23d964c36c4ab833f25a",
+        "painting",
+    ),
     "nepena-miranda-vidal-2022.csv": (
         "nepena_miranda_vidal_2022",
         "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/437f49d6-3b16-45f9-9c95-8be7a4961a48/content",
