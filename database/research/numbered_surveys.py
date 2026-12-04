@@ -210,6 +210,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "adrar-metgourine-searight-2001.csv": (
+        "adrar_metgourine_searight_2001",
+        "https://eprints.bournemouth.ac.uk/381/1/Searight%2CSusan_Ph.D._2001.pdf#page=290",
+        "45152503fdaf2508de56189fc8808547134a6fa0c055d8a7179c5d6cbbbd934a",
+        "engraving",
+    ),
     "oum-aleg-searight-2001.csv": (
         "oum_aleg_searight_2001",
         "https://eprints.bournemouth.ac.uk/381/",
