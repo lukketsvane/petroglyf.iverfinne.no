@@ -6,6 +6,30 @@ from pathlib import Path
 
 
 DATASETS = {
+    "infiernillo-mosna-2018.csv": (
+        "infiernillo_mosna_2018",
+        "https://www.academia.edu/39350834/ANTI_NUEVA_ERA",
+        "3130c3f454ef3832d0937604d8e0b69ccd0b6cfcdb6f194464990945b26d9d06",
+        "painting",
+    ),
+    "qurini-arenas-2015.csv": (
+        "qurini_arenas_2015",
+        "https://www.academia.edu/13005137/Boletin_SIARB_29_Julio_2015",
+        "34c0ee8a3fac20243036db3d4137b523f7307d2c0b015f8262462cd18a71cbcf",
+        "painting",
+    ),
+    "rinconada-boman-ruiz-2007.csv": (
+        "rinconada_boman_ruiz_2007",
+        "https://elaboremos.com.ar/H-puna-00-completo.pdf#page=70",
+        "aa9170d10d14e8d068a5a3e6e07c747f2c2a0ebe3de9a5dc75c41465502d9fde",
+        "painting",
+    ),
+    "ariquilda-briones-chacama-1987.csv": (
+        "ariquilda_briones_chacama_1987",
+        "https://www.chungara.cl/Vols/1987/Vol18/Arte_rupestre_de_Ariquilda.pdf",
+        "a995248dacab830d86836a238c7923556e73ac602b4addf3398141cc8b88df4b",
+        "geoglyph",
+    ),
     "onega-poikalainen-ernits-2019.csv": (
         "onega_poikalainen_ernits_2019",
         "https://teadusjategu.ee/wp-content/uploads/2019/07/Description-Rock-Carvings-of-Lake-Onega-II.pdf",
