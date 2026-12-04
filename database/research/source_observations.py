@@ -20,12 +20,15 @@ from . import toro_muerto
 from . import nordbornholm
 from . import rock_island
 from . import sulawesi
+from . import numbered_surveys
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 COVA_DONES_PAPERS = {
     "2023": "https://doi.org/10.15184/aqy.2023.133",
     "2025": "https://doi.org/10.1007/s10816-025-09718-4",
 }
+SIMANYA_GRAN_PAPER = "https://doi.org/10.1016/j.jasrep.2024.104626"
+ORINOCO_PAPER = "https://doi.org/10.15184/aqy.2024.55"
 BEAST_TECHNIQUES = {
     "Rock art": "unspecified",
     "Rock art (painting)": "painting",
@@ -35,6 +38,9 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    **numbered_surveys.SOURCES,
+    "simanya_gran_2024": ("individual_motif", SIMANYA_GRAN_PAPER, SIMANYA_GRAN_PAPER, ("simanya-gran-2024.csv",)),
+    "orinoco_riris_2024": ("individual_motif", ORINOCO_PAPER, ORINOCO_PAPER, ("orinoco-riris-2024.csv",)),
     sulawesi.SOURCE: ("individual_motif", sulawesi.PAPER, sulawesi.PAPER, (sulawesi.SNAPSHOT,)),
     "kvennavika_mantere_2026": (
         "individual_motif",
@@ -52,6 +58,12 @@ SOURCES = {
     kmr_motif_counts.SOURCE: ("panel_motif_count", kmr_motif_counts.DATASET, kmr_motif_counts.TERMS, (kmr_motif_counts.SNAPSHOT,)),
     toro_muerto.SOURCE: ("rock_art_rock", toro_muerto.INDEX, toro_muerto.PROJECT, (toro_muerto.SNAPSHOT,)),
     "pictish_class_i_sproat": (
+        "individual_motif",
+        "https://richardsproat.com/data/non-linguistic-symbols/",
+        "https://www.apache.org/licenses/LICENSE-2.0",
+        ("Pictish.xml",),
+    ),
+    "pictish_class_ii_sproat": (
         "individual_motif",
         "https://richardsproat.com/data/non-linguistic-symbols/",
         "https://www.apache.org/licenses/LICENSE-2.0",
@@ -480,7 +492,10 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
-        if source_id == "cova_dones":
+        if source_id in numbered_surveys.SOURCES:
+            yield source_id, numbered_surveys.inventory(source_id)
+            continue
+        if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024"}:
             path = Path(__file__).with_name("source-inventories") / names[0]
             yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
             continue
@@ -495,6 +510,8 @@ def inputs(archive):
             yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
             continue
         directory = nordbornholm.SOURCE_ID if source_id in {nordbornholm.PANEL_SOURCE, nordbornholm.H37_SOURCE} else source_id
+        if source_id == "pictish_class_ii_sproat":
+            directory = "pictish_class_i_sproat"
         paths = [base / directory / name for name in names]
         if source_id in RARAA_OUTLINE_SOURCES and paths[0].is_file():
             listed = {row["filename"] for row in json.loads(paths[0].read_bytes())["records"]}
@@ -1054,6 +1071,31 @@ def cova_dones(files):
         })
     if not ids:
         raise ValueError("Empty Cova Dones inventory")
+
+
+def simanya_gran_2024(files):
+    data = files["simanya-gran-2024.csv"]
+    if hashlib.sha256(data).hexdigest() != "81514bd4f10107cd354353b899a539e855ce9b4a00c83fdf1e7bba75ea7ad805":
+        raise ValueError("Unexpected reviewed Simanya Gran inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        record = row["record_id"]
+        yield record, record.split(":")[1], row["parent_id"], "unique", 1, canonical({
+            "site_name": "Simanya Gran", "motif_class": row["motif_class"].replace(" ", "_"),
+            "source_url": row["source_url"], "evidence": row["evidence"],
+        })
+
+
+def orinoco_riris_2024(files):
+    data = files["orinoco-riris-2024.csv"]
+    if hashlib.sha256(data).hexdigest() != "f2c5277b2babc224efa238f685dd87dba5894a86a5b473e966198723a5d2ad18":
+        raise ValueError("Unexpected reviewed Orinoco inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        record = row["motif_id"]
+        yield record, row["figure_item"], record.rsplit(":", 1)[0], "unique", 1, canonical({
+            "site_name": row["site_name"], "motif_class": row["motif_type"], "technique": row["technique"],
+            "publication_figure": int(row["publication_figure"]), "figure_item": row["figure_item"],
+            "approximate_length_m": int(row["approximate_length_m"]), "source_url": row["source_url"],
+        })
 
 
 def kvennavika_mantere_2026(files):
@@ -2574,7 +2616,7 @@ def shfa_archive_documents(files, archived):
         raise ValueError("SHFA gallery document counts do not match the page manifest")
 
 
-def pictish_class_i(files):
+def pictish_symbols(files, stone_class="I"):
     def listed_units(container, prefix=()):
         for index, node in enumerate(container, 1):
             position = (*prefix, index)
@@ -2583,23 +2625,28 @@ def pictish_class_i(files):
             elif node.tag in {"symbol", "symbolUnit"}:
                 yield position, node
 
+    data = files["Pictish.xml"]
+    if (stone_class == "II" and hashlib.sha256(data).hexdigest()
+            != "98b7b63f8e49bcf1aeee5c0fb53f3c0626e11a02b36e98218a0ed21dfff106f5"):
+        raise ValueError("Unexpected reviewed Pictish Class II corpus")
     stones = set()
-    for stone in ET.fromstring(files["Pictish.xml"]).findall("./entry/document[@class='I']"):
+    for stone in ET.fromstring(data).findall(f"./entry/document[@class='{stone_class}']"):
         region = stone.attrib["region"].strip()
         name = stone.findtext("description", "").strip()
         parent = canonical([region, name])
         if not region or not name or parent in stones:
-            raise ValueError("Missing or repeated Class I stone: " + parent)
+            raise ValueError(f"Missing or repeated Class {stone_class} stone: {parent}")
         stones.add(parent)
         for position, unit in listed_units(stone.find("docText")):
             if any(item.get("reliability") or item.tag == "alternative" for item in unit.iter()):
                 continue
             components = [title.text.strip() for title in unit.iter("title") if title.text and title.text.strip()]
             if not components:
-                raise ValueError("Missing Class I symbol title: " + parent)
+                raise ValueError(f"Missing Class {stone_class} symbol title: {parent}")
             record = canonical([region, name, *position])
             yield record, record, parent, "unique", 1, canonical({
-                "motif_class": "incised_symbol", "period": "early_medieval", "stone_class": "I",
+                "motif_class": "incised_symbol" if stone_class == "I" else "relief_symbol",
+                "period": "early_medieval", "stone_class": stone_class,
                 "region": region, "stone": name, "position": position, "components": components,
             })
 
@@ -2612,6 +2659,9 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
+            "simanya_gran_2024": simanya_gran_2024,
+            "orinoco_riris_2024": orinoco_riris_2024,
             "kvennavika_mantere_2026": kvennavika_mantere_2026,
             "cova_dones": cova_dones,
             toro_muerto.SOURCE: toro_muerto.outcrops,
@@ -2659,7 +2709,8 @@ def apply(db, sources):
                 files, non_cup=True, non_cup_terms=KMR_SPECIALIST_TERMS),
             "ff_rock_art_dk": ff_rock_art_dk,
             "nordbornholm_motifs": nordbornholm_motifs,
-            "pictish_class_i_sproat": pictish_class_i,
+            "pictish_class_i_sproat": pictish_symbols,
+            "pictish_class_ii_sproat": lambda files: pictish_symbols(files, "II"),
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
             "pleistocene_rock_art": pleistocene_rock_art, "khatm_al_melaha": khatm_al_melaha,
