@@ -1,0 +1,197 @@
+{
+ "preregistrering": [
+  "preregistrering-8.json",
+  "preregistrering-9.json"
+ ],
+ "R8 trinnet i andre motiv": {
+  "menneske": {
+   "0–0.5 m": {
+    "par": 111,
+    "felt": 7,
+    "R": 0.8011,
+    "ki95": [
+     0.6513,
+     0.9689
+    ],
+    "p": 0.0005
+   },
+   "0.5–2 m": {
+    "par": 450,
+    "felt": 8,
+    "R": 0.9645,
+    "ki95": [
+     0.9003,
+     1.0024
+    ],
+    "p": 0.003
+   },
+   "2–10 m": {
+    "par": 1192,
+    "felt": 6,
+    "R": 0.9838,
+    "ki95": [
+     0.9346,
+     1.0209
+    ],
+    "p": 0.063
+   },
+   "10–50 m": {
+    "par": 1502,
+    "felt": 10,
+    "R": 1.016,
+    "ki95": [
+     0.942,
+     1.1021
+    ],
+    "p": 0.9165
+   },
+   "n": 144
+  },
+  "dyr_skildrande": {
+   "0–0.5 m": {
+    "par": 37,
+    "felt": 4,
+    "R": 0.9664,
+    "ki95": [
+     0.932,
+     1.0106
+    ],
+    "p": 0.1
+   },
+   "0.5–2 m": {
+    "par": 190,
+    "felt": 6,
+    "R": 0.9685,
+    "ki95": [
+     0.9235,
+     1.0409
+    ],
+    "p": 0.08
+   },
+   "2–10 m": {
+    "par": 502,
+    "felt": 4,
+    "R": 0.9696,
+    "ki95": [
+     0.9127,
+     1.0195
+    ],
+    "p": 0.0185
+   },
+   "10–50 m": {
+    "par": 249,
+    "felt": 7,
+    "R": 0.9999,
+    "ki95": [
+     0.9478,
+     1.1799
+    ],
+    "p": 0.486
+   },
+   "n": 76
+  },
+  "dom": "trinn"
+ },
+ "R9 målføre i hjula": {
+  "same stad": {
+   "par": 825,
+   "felt": 50,
+   "R": 1.4889,
+   "ki95": [
+    1.3086,
+    1.8561
+   ],
+   "p": 0.0005
+  },
+  "0–5 km": {
+   "par": 2256,
+   "felt": 101,
+   "R": 1.5275,
+   "ki95": [
+    0.9467,
+    2.2305
+   ],
+   "p": 0.0005,
+   "p_holm": 0.001
+  },
+  "5–50 km": {
+   "par": 10144,
+   "felt": 112,
+   "R": 1.4005,
+   "ki95": [
+    0.9186,
+    1.9485
+   ],
+   "p": 0.0005,
+   "p_holm": 0.001
+  },
+  "50–100 km": {
+   "par": 3338,
+   "felt": 109,
+   "R": 1.2497,
+   "ki95": [
+    0.6899,
+    1.8836
+   ],
+   "p": 0.0015
+  },
+  "bakgrunn_del_same_type": 0.3598,
+  "n_hjul": 267,
+  "stader": 123,
+  "typar": {
+   "4": 88,
+   "1": 149,
+   "anna": 22,
+   "8": 8
+  },
+  "dom": "uavgjort"
+ },
+ "R7 sirkularitet (etterpå, ikkje førehandsfastsett)": {
+  "umerkte_gyldige": 288,
+  "umerkte_med_reiste_endar": 244,
+  "del_i_dei_ni_blant_dei": 0.582,
+  "rett_kjøl_blant_dei": 0.59,
+  "båtar_i_dei_ni": "22 av 22",
+  "binomisk_p": 6.7261631439569455e-06,
+  "regel": "vending med høgast stamnreising; reiste endar = stamnreising 0,03 til 0,43"
+ },
+ "registrator (etterpå, skildrande)": {
+  "figurar": 2436,
+  "kjend_registrator": 221,
+  "arkiv": {
+   "digitaltmuseum": {
+    "n": 8,
+    "del_i_ni": 0.875
+   },
+   "shfa": {
+    "n": 2395,
+    "del_i_ni": 0.823
+   },
+   "unimus": {
+    "n": 33,
+    "del_i_ni": 0.758
+   }
+  },
+  "registratorar_minst_25": {
+   "Broström, Sven-Gunnar och Ihrestam, Kenneth": {
+    "n": 74,
+    "stader": 26,
+    "del_i_ni": 0.824
+   },
+   "Tanums Hällristningsmuseum": {
+    "n": 56,
+    "stader": 20,
+    "del_i_ni": 0.679
+   },
+   "Andersson, Tommy och Toreld, Andreas": {
+    "n": 35,
+    "stader": 15,
+    "del_i_ni": 0.8
+   }
+  },
+  "felt_med_to_registratorar": [
+   "NO|Begby, Fredrikstad",
+   "SE|Tanum 66:1"
+  ]
+ }
+}

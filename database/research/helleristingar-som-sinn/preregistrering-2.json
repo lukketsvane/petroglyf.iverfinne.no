@@ -1,0 +1,107 @@
+{
+ "tittel": "Helleristingar som sinn, runde 2: preregistrering",
+ "skrive": "2026-12-02T19:54:55+00:00",
+ "frø": 20261203,
+ "sett_før_registrering": [
+  "resultata frå runde 1 (helleristingar-som-sinn-resultat.json)",
+  "korpusstruktur: klasse, medium, arkiv, land per spor og ark",
+  "duplikatsøk: 335 arkpar er same teikning to gonger (null 0), 280 ark droppa; ingen uavhengige gjentak på tvers av medium funne",
+  "unimus-ark frå Vingen er publikasjonsplansjar, ikkje bergflater (sett på seks ark)",
+  "skipsliknande v2: 3608 figurar; klassesnitt og kontrollark for opp/ned og tung ende",
+  "delen z > 0 på den antisymmetriske hovudkomponenten (0,49); dette er ikkje kiraliteten",
+  "ingen av utfallsmåla under er rekna"
+ ],
+ "felles": {
+  "ark": "romlege testar brukar SHFA-ark utan duplikatark; unimus-ark er plansjekontroll",
+  "skipsliknande_v2": "halde spor merkt bronze_age_ship, blekk 3-50 %, næraste av dei 40 klyngesentra frå runde 1 over fire spegl/snu-variantar er eitt av dei 17 skipssentra; alle medium",
+  "akse": "hovudakse frå andremoment; lengd L = største utstrekning langs aksen i arkpikslar",
+  "opp_ned": "beste samsvar mot seks klassesnitt, lært på kalkeringar",
+  "tung_ende": "forteikn på fyrste antisymmetriske hovudkomponent z etter opp/ned-retting; kiralitet chi = forteikn(z) * (-1 om snudd opp-ned); chi endrar seg ikkje når arket vert dreidd",
+  "inferens": "klyngebootstrap og permutasjon med lokalitet eller ark som eining, 2000 trekk",
+  "primære": [
+   "T6b steinalderbåt",
+   "T6b fotsole",
+   "T6b firbeinte",
+   "T6c",
+   "D2",
+   "D3",
+   "T2b"
+  ],
+  "fleire_testar": "p < 0,05 per test; Holm-justert p over dei sju primære vert rapportert"
+ },
+ "testar": {
+  "D0_duplikat_og_måleprøve": {
+   "kva": "same teikning digitalisert to gonger: kor stabile er akse, storleik, strek, proporsjon, detalj, opp/ned og chi",
+   "krav_for_chi": "chi må vere lik i minst 80 % av duplikatpara i den tydelege halvdelen (|z| normert over medianen); elles tel ikkje D1-D4",
+   "merk": "måler digitaliseringsstøy, ikkje skilnad mellom registratorar"
+  },
+  "T1r_rom_utan_same_lokalitet": {
+   "kva": "som T1, men naboar berre frå andre lokalitetar, i ekte og stokka",
+   "null": "aksane stokka kvar for seg, 200 gonger",
+   "krav": "forholdstal under 1 og under alle 200 stokkingar"
+  },
+  "T5r_økonomi_lokalitetsvis": {
+   "kva": "som T5, men fem foldar delt på lokalitet",
+   "krav": "margin ekte minus stokka blekk ved k=32 over 0,10 og 95 % KI over 0"
+  },
+  "T3r_middel_utan_duplikat": {
+   "kva": "som T3 utan duplikatark",
+   "krav": "b proporsjon innanfor +-0,2 og b strek under 0,5 (95 % KI)"
+  },
+  "T6r_binding_utan_duplikat": {
+   "kva": "binding frå runde 1 (akseretta, same 17 sentra) utan duplikatark; robustheit av eit sett resultat, ikkje ny stadfesting"
+  },
+  "T6b_binding_nye_former": {
+   "former": {
+    "steinalderbåt": [
+     "stone_age_boat"
+    ],
+    "fotsole": [
+     "footprint"
+    ],
+    "firbeinte": [
+     "quadruped_other",
+     "elk_moose",
+     "horse",
+     "reindeer"
+    ],
+    "menneske (sett i runde 1)": [
+     "anthropomorph"
+    ]
+   },
+   "utval": "halde, blekk 3-50 %, elongasjon minst 1,3; ark med minst 3; minst 20 ark, elles 'for få ark'",
+   "mål": "median over ark av R = |snitt exp(2i theta)|; og snitt cos 2 delta-theta for par med senteravstand over snittlengda",
+   "null": "theta stokka mellom ark innan same medium",
+   "krav": "begge mål over null, p < 0,05 einsidig",
+   "negativ_kontroll": "runde motiv (sun_wheel, geometric_spiral) utan elongasjonskrav: venta p > 0,05",
+   "plansjekontroll": "firbeinte på unimus-plansjar: venta sterk innretting laga av forfattaren"
+  },
+  "T6c_rekkjevidd_på_flata": {
+   "kva": "fell innrettinga med avstand på arket?",
+   "utval": "skipsliknande v2, par på same ark med avstand minst ei snittlengd",
+   "mål": "helling b i cos 2 delta-theta mot log2(avstand i lengder), faste effektar per ark",
+   "primær": "direkte avtrykk (frottasje, 3D)",
+   "sekundær": "kalkeringar",
+   "rivalar": "ei felles ramme for heile arket (berg eller registrator) gjev b = 0; lokal binding gjev b < 0",
+   "krav": "b < 0 med 95 % KI under 0 i direkte avtrykk; elles 'ramme, ikkje lokal'",
+   "kontroll": "posisjonar stokka innan ark; unimus-plansjar venta b = 0"
+  },
+  "D_retning": {
+   "utval": "skipsliknande v2 med tydeleg tung ende (|z| normert over medianen); alle v2 som sensitivitet",
+   "D1": "del chi = +1, 95 % KI, tosidig mot 0,5",
+   "D2": "del like chi blant par på same ark mot chi stokka mellom ark innan medium; krav p < 0,05 einsidig",
+   "D3": "felles ned: median over ark av |snitt exp(i psi)| for kjøl-ned-retninga mot tilfeldig 180-graders vending; krav p < 0,05",
+   "D4": "overskot av like chi per avstandsklasse: same ark, anna ark same lokalitet, annan lokalitet under 1 km, 1-10, 10-100, over 100 km; rekkjevidd = største klasse med 95 % KI over 0",
+   "kvifor": "registratoren kan dreie arket, men ikkje spegle det; chi er difor registratorfri"
+  },
+  "T2b_setpunkt_i_direkte_avtrykk": {
+   "kva": "liknar naboar meir enn fjerne figurar på same flate?",
+   "utval": "skipsliknande v2 i frottasje og 3D, ark med minst 4; ikkje brukt i runde 1",
+   "mål": "median over ark av partiell Spearman-rho mellom formavstand (kanoniserte trekk) og senteravstand, kontrollert for storleiksskilnad",
+   "null": "posisjonar stokka innan ark",
+   "krav": "median rho > 0, p < 0,05",
+   "sekundær": "kalkeringar v2"
+  }
+ },
+ "ikkje_med": "T2c (rom mot pålitelegheit) er droppa: korpuset har ingen uavhengige gjentak av same figur, så registratorvarians kan ikkje målast"
+}

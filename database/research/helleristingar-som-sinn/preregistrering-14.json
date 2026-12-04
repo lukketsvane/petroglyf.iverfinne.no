@@ -1,0 +1,16 @@
+{
+ "skrive": "2026-12-03T12:02:45+00:00",
+ "merknad": "Runde 18. Skrive før denne utrekninga, men etter at dei andre utfalla var kjende; skildrande oppfølging av ei fagfellevurdering.",
+ "T46 registratoren mot 3D-opptak": {
+  "spørsmål": "Er skip på same dokumentasjonsark likare enn skip langt frå kvarandre også når ingen hand har teikna dei av (3D-opptak og frottasje), slik dei er på kalkeringane?",
+  "materiale": "figurar i atlaset klassa som bronsealderskip og haldne (keep), etter dokumentasjon: kalkering, frottasje, 3D-opptak; ark = felles bilet-id i figur-id-en",
+  "mål": "silhuett: hi_atlas utan snuing (lengdeakse vassrett, lengd 240 px), Gauss-glatting 2 px, minka til 32 x 32, sentrert og normert til lengd 1; ulikskap = euklidsk avstand, minste over figuren, 180 grader, spegling venstre-høgre og opp-ned",
+  "storleik": "R_ark = snitt ulikskap i par på same ark / snitt ulikskap i par av same dokumentasjon frå stader meir enn 10 km frå kvarandre (inntil 60 000 tilfeldige par); òg R_stad = par på same stad, ulike ark",
+  "intervall": "95 % ved omtrekking av heile stader, 2000 gonger, frø 20261203",
+  "dom": {
+   "handa ber ikkje likskapen på arket": "R_ark for 3D-opptak under 0,90 og øvre grense under 1",
+   "handa kan bere likskapen": "R_ark for 3D-opptak med intervall som rommar 1, medan R_ark for kalkeringar er under 0,90 med øvre grense under 1",
+   "uavgjort": "elles"
+  }
+ }
+}

@@ -40,4 +40,4 @@ Optimize for new, unique, scientifically validated motifs added to production. P
 
 ## Project context
 
-Where docs/PROJECT_COORDINATION.md mentions roles, parallel agents or worktrees, the rules above take precedence. Read it, docs/NORDIC_WORK_LEDGER.md, docs/FIGMA_REVIEW.md and docs/DATA_POLICY.md only as far as the task needs. Preserve other contributors' work and existing cost safeguards.
+Where database/docs/PROJECT_COORDINATION.md mentions roles, parallel agents or worktrees, the rules above take precedence. Read it, database/docs/NORDIC_WORK_LEDGER.md, database/docs/FIGMA_REVIEW.md and database/docs/DATA_POLICY.md only as far as the task needs. Preserve other contributors' work and existing cost safeguards.

@@ -1,0 +1,79 @@
+{
+ "skrive": "2026-12-03T04:36:08+00:00",
+ "merknad": "Runde 7. Skrive etter at kandidatane er sette som småbilete (72 og 132 px) og merkte for hand av KI-assistenten, og før noko formtal er rekna for dei. Spørsmål: fell fangstbåtar frå den nordlege tradisjonen, hogne før skipstradisjonen i Bohuslän tok til, i dei same ni cellene i formrommet som skipa i Bohuslän?",
+ "kandidatar": {
+  "utval": "haldne kalkeringar med date_to <= -1800, ikkje merkte som dyr, menneske, fisk, fotsole, spiral, fragment eller trykk i atlaset, strekning (ext1/ext2) minst 1,8, blekkdel 2 til 50 %, ikkje Vingen",
+  "tal": 381
+ },
+ "merking": {
+  "kriterium": "båt = ei kjøllinje eller eit skrog med oppståande mannskapsstrekar, eller eit ope skrogomriss med reiste endar; uvisse figurar er haldne utanfor det strenge settet",
+  "streng": [
+   "hr_63ff5c3a8754_004",
+   "hr_d92f802604fa_001",
+   "hr_80314a9a7ea0_008",
+   "hr_50d9c135bdd8_004",
+   "hr_01071d8febdc_004",
+   "hr_63ff5c3a8754_000",
+   "hr_63ff5c3a8754_003",
+   "hr_63ff5c3a8754_012",
+   "hr_128edf497b0e_001",
+   "hr_15eaab81ae52_013",
+   "hr_63ff5c3a8754_010",
+   "hr_01071d8febdc_001",
+   "hr_80314a9a7ea0_010",
+   "hr_50d9c135bdd8_003",
+   "fg_63ff5c3a8754_new-altarockart-aaa20240527runo002-pdf-c123",
+   "hr_22d714ad703d_009",
+   "hr_579d02128fd7_003",
+   "fg_63ff5c3a8754_new-altarockart-aaa20240527runo002-pdf-g118",
+   "hr_01071d8febdc_003",
+   "hr_80314a9a7ea0_011",
+   "hr_128edf497b0e_002",
+   "fg_128edf497b0e_new-altarockart-aaa20210610runo003-pdf-g28",
+   "hr_b8602e343689_001",
+   "hr_22d714ad703d_004",
+   "hr_80314a9a7ea0_003",
+   "hr_22d714ad703d_005",
+   "fg_530ba98b37d3_new-shfa-117543-d5a-boat",
+   "fg_530ba98b37d3_new-shfa-117543-lower-left-boat-47"
+  ],
+  "brei_tillegg": [
+   "hr_63ff5c3a8754_009",
+   "hr_63ff5c3a8754_001",
+   "hr_80314a9a7ea0_001",
+   "hr_15eaab81ae52_007",
+   "fg_63ff5c3a8754_new-altarockart-aaa20240527runo002-pdf-g113",
+   "fg_46c9cf4629cb_new-altarockart-20260202runo001-pdf-g77",
+   "hr_003fc5147475_002",
+   "hr_63ff5c3a8754_005",
+   "hr_bde9c17c9470_001"
+  ],
+  "dublettar_utelatne": {
+   "hr_80314a9a7ea0_000": "hr_63ff5c3a8754_000",
+   "hr_50d9c135bdd8_001": "hr_01071d8febdc_001",
+   "hr_ff36630ce784_001": "hr_bde9c17c9470_001",
+   "hr_530ba98b37d3_012": "fg_530ba98b37d3_new-shfa-117543-d5a-boat",
+   "hr_530ba98b37d3_009": "fg_530ba98b37d3_new-shfa-117543-lower-left-boat-47"
+  },
+  "snudde_opp_ned": [
+   "hr_01071d8febdc_001",
+   "hr_63ff5c3a8754_005",
+   "hr_bde9c17c9470_001"
+  ],
+  "stadkrav": "minst 300 km frå Aspeberget (58,70 N, 11,34 A); Valle Nordre i Fredrikstad fell ut, og dateringa der (9000 til 6000 f.Kr.) er truleg feil"
+ },
+ "instrument": "rasteret og dei tre formtala frå runde 3 og 5, uendra; rutenettet på 7 x 7 celler og dei ni cellene frå runde 3",
+ "mål": "delen av dei strenge båtane med gyldige formtal som fell i dei ni cellene; 95 % intervall ved omtrekking av stader, 2000 gonger",
+ "brukande": "minst 20 båtar med gyldige formtal",
+ "dom": {
+  "same hjørne": "delen er minst 0,70 og minst 0,15 over dyra lenger enn 300 km unna i runde 5 (0,231)",
+  "eige hjørne": "delen er høgst 0,50",
+  "uavgjort": "elles"
+ },
+ "tolking_fastsett_på_førehand": "Same hjørne stadfester ikkje innstiging: førebiletet (båten), handa og berget er framleis med, og uavhengig konvergens kan vere eit spor av den verda dei deler (formlære 5.026). Eige hjørne talar mot ei form som er felles utan overføring.",
+ "skildrande_utan_dom": [
+  "det breie settet (streng pluss brei_tillegg)",
+  "medianar for kjølboge, stamnreising og skrogdjupn mot dei 706 skipa i Bohuslän",
+  "plansje med alle merkte båtar"
+ ]
+}

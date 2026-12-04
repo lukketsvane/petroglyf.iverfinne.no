@@ -1,0 +1,62 @@
+{
+ "skrive": "2026-12-02T19:13:14+00:00",
+ "korpus": "atlas/ i lukketsvane/petroglyf.iverfinne.no, commit ce89eac; utelukkingslistene er brukte; berre svart-kvitt-kalkeringar med 3-50 % blekk ved 64 px",
+ "former": {
+  "skip": "bronze_age_ship, 3665 spor; hovudutval 1894 skipsliknande (17 av 40 formklynger, valde med auget frå medoidane)",
+  "menneske": "anthropomorph, 1219 spor"
+ },
+ "frø": 20261202,
+ "test1_rom": {
+  "spørsmål": "Har formrommet haugar, eller er det éin sky?",
+  "mål": "middelavstand til 5. næraste nabo i dei 20 fyrste PCA-aksane (64 px silhuettar)",
+  "null": "200 stokkingar der kvar akse blir permutert for seg: same fordeling langs kvar akse, ingen samanheng mellom dei",
+  "krav": "observert/null < 0,90 og observert lågare enn alle 200 stokkingar"
+ },
+ "test2_setpunkt_bergflata": {
+  "spørsmål": "Liknar naboar på same ark meir enn fjerne figurar på same ark?",
+  "mål": "Spearman-rho per ark mellom formavstand (akseretta, speglingsfri, 32 px) og avstand på arket; formavstanden er justert for storleiksskilnad; median over ark med minst 4 figurar",
+  "null": "1000 permutasjonar av posisjonane innanfor kvart ark",
+  "krav": "lokal likskap: median rho >= 0,05 og p < 0,01. ingen lokal likskap: 95 % bootstrap-intervall heilt innanfor +-0,05. elles uavgjort",
+  "tolking": "lokal likskap passar med kopiering av naboen eller same hand; ingen lokal likskap passar med eitt felles setpunkt. registratoren er den same innanfor arket"
+ },
+ "test3_middel": {
+  "spørsmål": "Er forma den same når storleiken endrar seg?",
+  "modell": "faste effektar per ark: y - arkmiddel = b (ln lengd - arkmiddel); ark med minst 2 figurar",
+  "utfall": {
+   "strek": "ln absolutt strekbreidd (b = 0: reiskapen er fast; b = 1: teikninga er skalert)",
+   "proporsjon": "ln elongasjon (hovudakse/tverrakse)",
+   "detalj": "ln omkrins per lengd"
+  },
+  "uvisse": "2000 klyngebootstrap over ark; null: 2000 permutasjonar av lengd innanfor ark",
+  "krav": {
+   "reiskapen skalerer ikkje": "øvre grense for b_strek < 0,5",
+   "proporsjonen held": "intervallet for b_proporsjon heilt innanfor +-0,15",
+   "detaljen veks": "b_detalj > 0 og p < 0,01"
+  },
+  "dom": "bestått (same mål, ulike middel) om proporsjonen held og reiskapen ikkje skalerer"
+ },
+ "test5_økonomi": {
+  "spørsmål": "Gjev eit lite minne meir att for ekte skip enn for same blekk utan forma?",
+  "mål": "overlapp (Jaccard) mellom spor og rekonstruksjon frå k PCA-aksar, k = 1..128, 5-falda kryssvalidering",
+  "null": {
+   "stokka blekk": "same spor med dei åtte loddrette stripene permuterte",
+   "anna form": "like mange menneskespor gjennom skipsminnet"
+  },
+  "krav": "ekte > stokka for kvar k >= 8 (para forteiknstest, p < 0,01) og margin ved k = 32 >= 0,10"
+ },
+ "test6_binding": {
+  "spørsmål": "Rettar figurane på same ark seg etter kvarandre?",
+  "mål": "R = |middel av exp(2i theta)| per ark for figurar med elongasjon >= 2; median over ark med minst 4 slike",
+  "null": "2000 stokkingar av retningane på tvers av alle ark, same tal figurar per ark",
+  "krav": "observert median - null-median >= 0,10 og p < 0,01"
+ },
+ "test6_fotavtrykk": {
+  "skildring": "einingar ikkje breiare enn 100, 10, 1 og 0,1 km (complete linkage) for alle 6306 skipsspor; ingen krav"
+ },
+ "atterhald": [
+  "motivklassane er sette per ark og er ikkje stadfesta figur for figur",
+  "dateringane er malar per felt; tid er halden utanfor",
+  "99 % av skipa kjem frå eitt arkiv (SHFA)",
+  "miniatyrane er forenkla vektorspor; tynne strekar i store figurar kan vere fortjukka"
+ ]
+}

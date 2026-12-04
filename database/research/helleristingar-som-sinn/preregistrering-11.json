@@ -1,0 +1,27 @@
+{
+ "skrive": "2026-12-03T08:10:01+00:00",
+ "merknad": "Runde 11. Skrive før utfalla under er rekna. Kjent frå før: runde 10 (T10 uavgjort, T21 trinn i storleiken på skålgropene, T11 trinnet sit i skrogdjupna og stamnreisinga), runde 9 (hjula).",
+ "T28 lengda og handa": {
+  "spørsmål": "Er skip innan ein halv meter (same fase) likare i lengd enn skip langt unna? Er trinnet økta eller handa si, skal storleiken følgje med, slik han gjer for skålgropene.",
+  "materiale": "dei 706 skipa, lengd L frå kartomrisset",
+  "mål": "R = middel av absolutt skilnad i log lengd i klassen delt på middelet for par med same fase minst 10 km frå kvarandre",
+  "uvisse": "omtrekking av heile felt, 1999 gonger; null: lengdene stokka, 1999 gonger",
+  "dom": {
+   "trinn": "R under 0,90, øvre intervallgrense under 1,00 og p under 0,05",
+   "ikkje trinn": "heile intervallet innanfor 0,90 til 1,10",
+   "uavgjort": "elles"
+  }
+ },
+ "T37 ringar i kvarandre": {
+  "spørsmål": "Veks ringfigurane ved å leggje til ein ring om gongen, eller ved dobling? Tillegg gjev færre figurar for kvar ring til; dobling gjev fleire med fire ringar enn med tre.",
+  "materiale": "dei 149 runde figurane utan eiker i runde 9",
+  "mål": "talet på blekkband frå midten og ut, median over 16 strålar i rasteret på 96 px; P(k) = delen figurar med k band",
+  "uvisse": "omtrekking av heile stader, 1999 gonger, for P(4) minus P(3)",
+  "dom": {
+   "dobling": "P(4) over P(3) og nedre intervallgrense for skilnaden over 0",
+   "tillegg": "P(3) over P(4) og øvre intervallgrense for skilnaden under 0",
+   "uavgjort": "elles"
+  }
+ },
+ "frø": 20261203
+}

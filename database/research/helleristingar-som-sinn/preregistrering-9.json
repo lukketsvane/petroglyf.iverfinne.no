@@ -1,0 +1,28 @@
+{
+ "skrive": "2026-12-03T07:52:50+00:00",
+ "merknad": "Runde 9. Skrive etter at parteljinga per avstandsklasse er sett (berre stader og koordinatar), og før typane er jamførte mellom par. Spørsmål: deler hjul type oftare di nærare dei ligg? Overføring av hjul frå hjul spår eit målføre mellom stader; handa og enkelheita spår inga.",
+ "kjent_frå_før": "typefordelinga (149 utan eiker, 88 kross, 8 åtte eiker, 22 andre), triskelen på Aspeberget, parteljinga: same stad 825 par frå 50 stader, 0–5 km 2 256, 5–50 km 10 144, 50–100 km 3 338, over 100 km 18 948",
+ "materiale": "dei 267 hjula med rundt omriss i atlaset (rundleik minst 0,8, sideforhold høgst 1,25, rom ordna kring midten), 123 stader, SE 223 og NO 44",
+ "type": "talet på rom: 1, 4, 8 eller anna",
+ "klassar": [
+  "same stad",
+  "0–5 km",
+  "5–50 km",
+  "50–100 km"
+ ],
+ "bakgrunn": "par meir enn 100 km frå kvarandre",
+ "mål": "S = delen par med same type i klassen delt på delen i bakgrunnen",
+ "uvisse": "95 % intervall ved omtrekking av heile stader, 1999 gonger",
+ "null": "typane stokka mellom hjul, 1999 gonger; einsidig p for at S er så høg; Holm over dei to klassane 0–5 og 5–50 km",
+ "dom": {
+  "målføre": "i minst éin av klassane 0–5 og 5–50 km: S over 1,10, nedre intervallgrense over 1,00 og Holm-justert p under 0,05",
+  "ikkje målføre": "i båe klassane ligg heile intervallet innanfor 0,90 til 1,10",
+  "uavgjort": "elles"
+ },
+ "skildrande_utan_dom": [
+  "same stad, som kan vere same hand",
+  "50–100 km"
+ ],
+ "tolking_fastsett_på_førehand": "Målføre stør overføring som betalar for halveringa. Ikkje målføre talar mot overføring og lèt handa og enkelheita stå; dei to skil ikkje denne prøva.",
+ "frø": 20261203
+}

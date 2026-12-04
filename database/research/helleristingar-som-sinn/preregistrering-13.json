@@ -1,0 +1,36 @@
+{
+ "skrive": "2026-12-03T08:37:20+00:00",
+ "merknad": "Runde 13. Strukturerte oppfølgingar, skrivne før utfalla under er rekna. Kjent frå før: alle utfall til og med runde 12 og robustheitskontrollane, mellom dei R-verdiane for silhuetten i runde 6 (alle par: 0,84, 0,93, 0,92, 0,94 i klassane 0–0,5, 0,5–2, 2–10 og 10–100 m).",
+ "T44 grammatikken føreseier": {
+  "spørsmål": "Føreseier regelen R3 (strekar sette med fast takt til kjølen er full) talet på mannskapsstrekar på skip frå felt som ikkje var med då regelen vart tilpassa?",
+  "materiale": "skip med CrewN minst 1 og lengd frå kartomrisset; felta delte tilfeldig i to halvdelar (frø 20261203)",
+  "modellar": {
+   "grammatikk": "strekar = d gonger lengda, d = median strekar per meter i treningshalvdelen",
+   "null": "strekar = median i treningshalvdelen, uavhengig av lengda"
+  },
+  "mål": "median absolutt feil i testhalvdelen; Spearman mellom føreseie og målt",
+  "dom": {
+   "føreseier": "feilen minst 30 % lågare enn nullmodellen og Spearman minst 0,6, i båe retningar av delinga",
+   "føreseier ikkje": "feilen ikkje lågare enn nullmodellen",
+   "uavgjort": "elles"
+  }
+ },
+ "T45 tre generative modellar for trinnet": {
+  "spørsmål": "Kva modell for korleis skipa vart til, gjev den forma kurva for likskap mot avstand har: eit bratt trinn og så flatt?",
+  "modellar": {
+   "økt": "felteffekt + økteffekt for skip som heng saman innan 0,5 m + støy",
+   "nabokopi": "felteffekt for det fyrste skipet; kvart nytt skip, i tilfeldig rekkjefylgje innan feltet, kopierer næraste skip som alt står der, med støy",
+   "mal": "berre støy rundt ein felles mal"
+  },
+  "materiale": "posisjonane og felta til dei 706 skipa; eitt formtal simulert per skip; R som i runde 6 med bakgrunn over 10 km",
+  "tilpassing": "for kvar modell vel ein rutenettsøk parametrane som best gjev R i 0–0,5 m og snittet av R i 0,5–2, 2–10 og 10–100 m",
+  "mål": "stigtalet G = R(10–100 m) minus R(0,5–2 m); observert G for silhuetten, alle par",
+  "dom": {
+   "økt": "observert G innanfor 95 % prediksjonsintervall for økt og utanfor for nabokopi",
+   "nabokopi": "omvendt",
+   "uavgjort": "elles"
+  },
+  "replikat": 300
+ },
+ "frø": 20261203
+}

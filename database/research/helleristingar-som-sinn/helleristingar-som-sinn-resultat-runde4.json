@@ -1,0 +1,85 @@
+{
+ "R4-1 normalisering": {
+  "norm_n": 301,
+  "norm_median": [
+   0.0077,
+   0.1043,
+   0.1381
+  ],
+  "norm_rsd": [
+   0.0122,
+   0.0724,
+   0.0744
+  ],
+  "alle_tre": {
+   "par": 21,
+   "median_gamal": 0.978,
+   "median_ny": 0.926,
+   "median_skilnad": -0.036,
+   "p_einsidig": 0.32,
+   "p_tosidig": 0.6411,
+   "del_naerare": 0.524
+  },
+  "utan_stamnreising": {
+   "par": 21,
+   "median_gamal": 0.69,
+   "median_ny": 0.764,
+   "median_skilnad": 0.056,
+   "p_einsidig": 0.9698,
+   "p_tosidig": 0.1268,
+   "del_naerare": 0.238
+  },
+  "gruppeavstand_eldre": {
+   "avstand": 0.503,
+   "p": 0.3363
+  },
+  "gruppeavstand_nyare": {
+   "avstand": 0.274,
+   "p": 0.7885
+  },
+  "median_endring_per_formtal_i_rsd": [
+   0.111,
+   0.143,
+   -0.014
+  ],
+  "dom": "uavgjort"
+ },
+ "R4-2 morfotypar": {
+  "n": 706,
+  "silhuett": {
+   "2": 0.304,
+   "3": 0.313,
+   "4": 0.289
+  },
+  "null_median": {
+   "2": 0.27,
+   "3": 0.231,
+   "4": 0.222
+  },
+  "null_maks": {
+   "2": 0.44,
+   "3": 0.362,
+   "4": 0.339
+  },
+  "del_null_over": {
+   "2": 0.285,
+   "3": 0.054,
+   "4": 0.094
+  },
+  "dom": "eitt felt"
+ },
+ "R4-3 delt stress": {
+  "skip": 567,
+  "felt": 54,
+  "r": 0.128,
+  "null_snitt": 0.061,
+  "p": 0.079,
+  "ki95": [
+   0.004,
+   0.24
+  ],
+  "median_naboavstand_m": 0.51,
+  "dom": "uavgjort"
+ },
+ "preregistrering": "preregistrering-4.json"
+}

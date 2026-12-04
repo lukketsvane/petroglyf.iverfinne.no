@@ -1,0 +1,77 @@
+{
+ "skrive": "3. desember 2026, runde 18",
+ "preregistrering": "preregistrering-14.json",
+ "T46": {
+  "merknad": "silhuett utan fast opp og ned (minste av fire variantar); ark er grovare enn ei armlengd",
+  "kalkering": {
+   "skip": 3627,
+   "ark": 1148,
+   "stader": 898,
+   "par_ark": 7623,
+   "par_stad": 5260,
+   "par_bakgrunn": 60000,
+   "R_ark": 0.972,
+   "ki_ark": [
+    0.963,
+    0.981
+   ],
+   "R_stad": 0.963,
+   "ki_stad": [
+    0.938,
+    0.984
+   ],
+   "bakgrunn_snitt": 1.126
+  },
+  "frottasje": {
+   "skip": 751,
+   "ark": 148,
+   "stader": 120,
+   "par_ark": 3452,
+   "par_stad": 2050,
+   "par_bakgrunn": 60000,
+   "R_ark": 1.016,
+   "ki_ark": [
+    1.007,
+    1.027
+   ],
+   "R_stad": 1.006,
+   "ki_stad": [
+    0.944,
+    1.023
+   ],
+   "bakgrunn_snitt": 1.101
+  },
+  "3D": {
+   "skip": 299,
+   "ark": 68,
+   "stader": 51,
+   "par_ark": 1260,
+   "par_stad": 347,
+   "par_bakgrunn": 60000,
+   "R_ark": 1.006,
+   "ki_ark": [
+    0.989,
+    1.023
+   ],
+   "R_stad": 0.998,
+   "ki_stad": [
+    0.971,
+    1.022
+   ],
+   "bakgrunn_snitt": 1.152
+  },
+  "skilnad": {
+   "kalkering_minus_3D": -0.034,
+   "ki": [
+    -0.054,
+    -0.015
+   ],
+   "kalkering_minus_frottasje": -0.044,
+   "ki_f": [
+    -0.057,
+    -0.032
+   ]
+  },
+  "dom": "uavgjort"
+ }
+}

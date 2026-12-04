@@ -1,0 +1,1999 @@
+{
+ "r2-d0-duplikat": {
+  "duplikat_arkpar": 335,
+  "duplikat_arkpar_null": 0,
+  "duplikatark_droppa": 280,
+  "ark": 3849,
+  "figurpar": 2236,
+  "uavhengige_gjentak_kryss_medium": 0,
+  "kryss_medium_arkpar_provd": 522,
+  "redigitalisert (mc<=0,97)": {
+   "n_figurpar": 707,
+   "akse_avvik_grader_median": 1.91,
+   "akse_avvik_grader_p90": 7.87,
+   "akse_cos2_snitt": 0.983,
+   "storleik_log_sd": 0.089,
+   "proporsjon_icc": 0.938,
+   "strek_icc": 0.678,
+   "detalj_icc": 0.673,
+   "n_skipspar": 25,
+   "opp_ned_likt": 0.96,
+   "chi_likt_alle": 0.6,
+   "n_skipspar_tydeleg": 7,
+   "chi_likt_tydeleg": 0.857
+  },
+  "kopi (mc>0,97)": {
+   "n_figurpar": 1529,
+   "akse_avvik_grader_median": 0.29,
+   "akse_avvik_grader_p90": 1.83,
+   "akse_cos2_snitt": 0.995,
+   "storleik_log_sd": 0.04,
+   "proporsjon_icc": 0.983,
+   "strek_icc": 0.826,
+   "detalj_icc": 0.661,
+   "n_skipspar": 31,
+   "opp_ned_likt": 1.0,
+   "chi_likt_alle": 0.839,
+   "n_skipspar_tydeleg": 10,
+   "chi_likt_tydeleg": 1.0
+  },
+  "krav_chi": 0.8,
+  "chi_godkjend": true,
+  "chi_under_dreiing": {
+   "merk": "lagt til etter registrering: kvart skip dreidd ein tilfeldig vinkel 0-360 grader, punkta flytta med støy 0,4 einingar av 100, heile målinga køyrd på nytt",
+   "tydeleg halvdel": {
+    "n": 600,
+    "chi_lik_etter_dreiing_og_støy": 0.967,
+    "chi_lik_etter_berre_dreiing": 0.985
+   },
+   "utydeleg halvdel": {
+    "n": 600,
+    "chi_lik_etter_dreiing_og_støy": 0.862,
+    "chi_lik_etter_berre_dreiing": 0.932
+   }
+  }
+ },
+ "r2-robustheit": {
+  "T1r": {
+   "n": 1894,
+   "lokalitetar": 713,
+   "runde1": {
+    "ekte": 7.63,
+    "stokka": 8.729,
+    "forhold": 0.874
+   },
+   "andre_lokalitetar": {
+    "ekte": 7.648,
+    "stokka": 8.728,
+    "forhold": 0.876,
+    "under_alle_200": true,
+    "stokka_min": 8.701
+   },
+   "andre_lokalitetar_utan_duplikatark": {
+    "n": 1693,
+    "ekte": 7.703,
+    "stokka": 8.797,
+    "forhold": 0.876,
+    "under_alle_200": true
+   },
+   "dom": "bestått"
+  },
+  "T5r": {
+   "k": 32,
+   "runde1": {
+    "ekte": 0.612,
+    "stokka": 0.399,
+    "margin": 0.213
+   },
+   "lokalitetsvis": {
+    "ekte": 0.611,
+    "stokka": 0.399,
+    "margin": 0.212,
+    "ki95": [
+     0.208,
+     0.217
+    ]
+   },
+   "lokalitetsvis_utan_duplikatark": {
+    "n": 1693,
+    "ekte": 0.605,
+    "stokka": 0.391,
+    "margin": 0.214,
+    "ki95": [
+     0.208,
+     0.219
+    ]
+   },
+   "dom": "bestått"
+  },
+  "T3r": {
+   "runde1_gjenskapt": {
+    "ark": 474,
+    "figurar": 1487,
+    "strek": {
+     "b": 0.181,
+     "ki95": [
+      0.146,
+      0.218
+     ]
+    },
+    "proporsjon": {
+     "b": 0.082,
+     "ki95": [
+      0.03,
+      0.131
+     ]
+    },
+    "detalj": {
+     "b": 0.42,
+     "ki95": [
+      0.385,
+      0.458
+     ]
+    }
+   },
+   "utan_duplikatark": {
+    "ark": 426,
+    "figurar": 1307,
+    "strek": {
+     "b": 0.186,
+     "ki95": [
+      0.147,
+      0.225
+     ]
+    },
+    "proporsjon": {
+     "b": 0.08,
+     "ki95": [
+      0.024,
+      0.133
+     ]
+    },
+    "detalj": {
+     "b": 0.425,
+     "ki95": [
+      0.387,
+      0.467
+     ]
+    }
+   },
+   "dom": "bestått"
+  },
+  "T6r": {
+   "merk": "ark med minst 4 figurar",
+   "med_duplikatark": {
+    "ark": 162,
+    "figurar": 914,
+    "R": 0.957,
+    "null": 0.724,
+    "null95": [
+     0.685,
+     0.766
+    ],
+    "p": 0.0005
+   },
+   "utan_duplikatark": {
+    "ark": 142,
+    "figurar": 797,
+    "R": 0.955,
+    "null": 0.681,
+    "null95": [
+     0.643,
+     0.726
+    ],
+    "p": 0.0005
+   }
+  }
+ },
+ "r2-t6b-binding-nye-former": {
+  "steinalderbåt": {
+   "ark": 8,
+   "figurar": 63,
+   "lokalitetar": 8,
+   "medium": {
+    "rubbing_frottage": 63
+   },
+   "R": 0.961,
+   "R_null": 0.656,
+   "R_null95": [
+    0.545,
+    0.806
+   ],
+   "p_R": 0.0005,
+   "par_skilde": 273,
+   "cos_skilde": 0.231,
+   "cos_null": 0.362,
+   "cos_null95": [
+    0.245,
+    0.504
+   ],
+   "p_cos": 0.9865,
+   "dom": "for få ark"
+  },
+  "fotsole": {
+   "ark": 17,
+   "figurar": 154,
+   "lokalitetar": 14,
+   "medium": {
+    "rubbing_frottage": 92,
+    "bw_tracing": 55,
+    "rti_3d": 7
+   },
+   "R": 0.442,
+   "R_null": 0.323,
+   "R_null95": [
+    0.221,
+    0.436
+   ],
+   "p_R": 0.02,
+   "par_skilde": 883,
+   "cos_skilde": 0.099,
+   "cos_null": 0.006,
+   "cos_null95": [
+    -0.032,
+    0.058
+   ],
+   "p_cos": 0.0005,
+   "dom": "for få ark"
+  },
+  "firbeinte": {
+   "ark": 143,
+   "figurar": 1033,
+   "lokalitetar": 132,
+   "medium": {
+    "rubbing_frottage": 332,
+    "bw_tracing": 588,
+    "rti_3d": 113
+   },
+   "R": 0.487,
+   "R_null": 0.37,
+   "R_null95": [
+    0.332,
+    0.413
+   ],
+   "p_R": 0.0005,
+   "par_skilde": 4570,
+   "cos_skilde": 0.113,
+   "cos_null": 0.027,
+   "cos_null95": [
+    0.007,
+    0.05
+   ],
+   "p_cos": 0.0005,
+   "dom": "bestått"
+  },
+  "menneske": {
+   "ark": 190,
+   "figurar": 972,
+   "lokalitetar": 172,
+   "medium": {
+    "bw_tracing": 484,
+    "rti_3d": 160,
+    "rubbing_frottage": 328
+   },
+   "R": 0.912,
+   "R_null": 0.891,
+   "R_null95": [
+    0.878,
+    0.904
+   ],
+   "p_R": 0.002,
+   "par_skilde": 2752,
+   "cos_skilde": 0.571,
+   "cos_null": 0.563,
+   "cos_null95": [
+    0.528,
+    0.599
+   ],
+   "p_cos": 0.3168,
+   "dom": "ikkje bestått"
+  },
+  "skip v2 (sett i runde 1)": {
+   "ark": 466,
+   "figurar": 2354,
+   "lokalitetar": 405,
+   "medium": {
+    "rubbing_frottage": 564,
+    "rti_3d": 160,
+    "bw_tracing": 1630
+   },
+   "R": 0.949,
+   "R_null": 0.762,
+   "R_null95": [
+    0.737,
+    0.79
+   ],
+   "p_R": 0.0005,
+   "par_skilde": 5819,
+   "cos_skilde": 0.506,
+   "cos_null": 0.416,
+   "cos_null95": [
+    0.388,
+    0.445
+   ],
+   "p_cos": 0.0005,
+   "dom": "bestått"
+  },
+  "negativ kontroll: runde motiv": {
+   "ark": 15,
+   "figurar": 173,
+   "lokalitetar": 12,
+   "medium": {
+    "bw_tracing": 26,
+    "rubbing_frottage": 127,
+    "rti_3d": 20
+   },
+   "R": 0.343,
+   "R_null": 0.322,
+   "R_null95": [
+    0.225,
+    0.413
+   ],
+   "p_R": 0.2024,
+   "par_skilde": 1326,
+   "cos_skilde": 0.073,
+   "cos_null": 0.007,
+   "cos_null95": [
+    -0.022,
+    0.046
+   ],
+   "p_cos": 0.0015,
+   "dom": "for få ark"
+  },
+  "plansjekontroll: firbeinte på unimus-plansjar": {
+   "ark": 52,
+   "figurar": 469,
+   "lokalitetar": 1,
+   "medium": {
+    "bw_tracing": 469
+   },
+   "R": 0.434,
+   "R_null": 0.477,
+   "R_null95": [
+    0.432,
+    0.523
+   ],
+   "p_R": 0.966,
+   "par_skilde": 2070,
+   "cos_skilde": 0.17,
+   "cos_null": 0.156,
+   "cos_null95": [
+    0.125,
+    0.19
+   ],
+   "p_cos": 0.1899,
+   "dom": "ikkje bestått"
+  },
+  "firbeinte, berre direkte avtrykk": {
+   "ark": 37,
+   "figurar": 445,
+   "lokalitetar": 31,
+   "medium": {
+    "rubbing_frottage": 332,
+    "rti_3d": 113
+   },
+   "R": 0.473,
+   "R_null": 0.33,
+   "R_null95": [
+    0.274,
+    0.392
+   ],
+   "p_R": 0.0005,
+   "par_skilde": 3061,
+   "cos_skilde": 0.117,
+   "cos_null": 0.037,
+   "cos_null95": [
+    0.013,
+    0.066
+   ],
+   "p_cos": 0.0005,
+   "dom": "bestått"
+  },
+  "menneske, berre direkte avtrykk": {
+   "ark": 73,
+   "figurar": 488,
+   "lokalitetar": 63,
+   "medium": {
+    "rti_3d": 160,
+    "rubbing_frottage": 328
+   },
+   "R": 0.897,
+   "R_null": 0.838,
+   "R_null95": [
+    0.804,
+    0.867
+   ],
+   "p_R": 0.0005,
+   "par_skilde": 1953,
+   "cos_skilde": 0.495,
+   "cos_null": 0.505,
+   "cos_null95": [
+    0.459,
+    0.555
+   ],
+   "p_cos": 0.6487,
+   "dom": "ikkje bestått"
+  }
+ },
+ "r2-t6b-kontroll-runde-klumpar": {
+  "merk": "lagt til etter registrering: den registrerte negative kontrollen brukte arkmerkelappar og var difor ikkje rein",
+  "runde klumpar (elongasjon < 1,15)": {
+   "ark": 20,
+   "figurar": 74,
+   "R": 0.447,
+   "R_stokka": 0.44,
+   "R_uniform": 0.454,
+   "p_R_stokka": 0.4138,
+   "par_skilde": 108,
+   "cos_skilde": 0.012,
+   "cos_ki95_ark": [
+    -0.143,
+    0.208
+   ],
+   "cos_stokka": -0.012,
+   "cos_stokka95": [
+    -0.129,
+    0.126
+   ],
+   "p_cos_stokka": 0.3343
+  },
+  "nesten runde (elongasjon < 1,3), alle medium": {
+   "ark": 91,
+   "figurar": 340,
+   "R": 0.472,
+   "R_stokka": 0.445,
+   "R_uniform": 0.45,
+   "p_R_stokka": 0.2104,
+   "par_skilde": 496,
+   "cos_skilde": 0.09,
+   "cos_ki95_ark": [
+    0.02,
+    0.172
+   ],
+   "cos_stokka": -0.005,
+   "cos_stokka95": [
+    -0.065,
+    0.057
+   ],
+   "p_cos_stokka": 0.003
+  },
+  "nesten runde, kalkering": {
+   "ark": 64,
+   "figurar": 244,
+   "R": 0.494,
+   "R_stokka": 0.442,
+   "R_uniform": 0.44,
+   "p_R_stokka": 0.086,
+   "par_skilde": 381,
+   "cos_skilde": 0.092,
+   "cos_ki95_ark": [
+    0.01,
+    0.183
+   ],
+   "cos_stokka": -0.004,
+   "cos_stokka95": [
+    -0.07,
+    0.073
+   ],
+   "p_cos_stokka": 0.0085
+  },
+  "nesten runde, frottasje og 3D": {
+   "ark": 27,
+   "figurar": 96,
+   "R": 0.471,
+   "R_stokka": 0.46,
+   "R_uniform": 0.454,
+   "p_R_stokka": 0.4198,
+   "par_skilde": 115,
+   "cos_skilde": 0.083,
+   "cos_ki95_ark": [
+    -0.044,
+    0.235
+   ],
+   "cos_stokka": -0.002,
+   "cos_stokka95": [
+    -0.12,
+    0.123
+   ],
+   "p_cos_stokka": 0.094
+  },
+  "alle avlange (elongasjon >= 1,3), kalkering": {
+   "ark": 1237,
+   "figurar": 8740,
+   "R": 0.507,
+   "R_stokka": 0.411,
+   "R_uniform": 0.348,
+   "p_R_stokka": 0.0005,
+   "par_skilde": 38120,
+   "cos_skilde": 0.2,
+   "cos_ki95_ark": [
+    0.169,
+    0.232
+   ],
+   "cos_stokka": 0.069,
+   "cos_stokka95": [
+    0.06,
+    0.079
+   ],
+   "p_cos_stokka": 0.0005
+  },
+  "alle avlange, frottasje": {
+   "ark": 279,
+   "figurar": 3339,
+   "R": 0.452,
+   "R_stokka": 0.305,
+   "R_uniform": 0.263,
+   "p_R_stokka": 0.0005,
+   "par_skilde": 21881,
+   "cos_skilde": 0.124,
+   "cos_ki95_ark": [
+    0.098,
+    0.153
+   ],
+   "cos_stokka": 0.029,
+   "cos_stokka95": [
+    0.019,
+    0.039
+   ],
+   "p_cos_stokka": 0.0005
+  },
+  "alle avlange, 3D": {
+   "ark": 136,
+   "figurar": 1560,
+   "R": 0.413,
+   "R_stokka": 0.275,
+   "R_uniform": 0.267,
+   "p_R_stokka": 0.0005,
+   "par_skilde": 9644,
+   "cos_skilde": 0.13,
+   "cos_ki95_ark": [
+    0.089,
+    0.175
+   ],
+   "cos_stokka": 0.007,
+   "cos_stokka95": [
+    -0.007,
+    0.021
+   ],
+   "p_cos_stokka": 0.0005
+  }
+ },
+ "r2-binding-utan-registrator": {
+  "merk": "par på same ark med senteravstand minst ei lengd; SHFA utan duplikatark; KI frå bootstrap på lokalitet; stokka = same figurar stokka mellom ark innan medium",
+  "rader": {
+   "skip, kalkering": {
+    "ark": 522,
+    "par": 3623,
+    "cos": 0.601,
+    "ki95": [
+     0.51,
+     0.686
+    ],
+    "stokka": 0.485,
+    "stokka95": [
+     0.452,
+     0.518
+    ]
+   },
+   "skip, direkte avtrykk, reine figurar": {
+    "ark": 50,
+    "par": 189,
+    "cos": 0.398,
+    "ki95": [
+     0.23,
+     0.589
+    ],
+    "stokka": 0.183,
+    "stokka95": [
+     0.089,
+     0.292
+    ]
+   },
+   "skip, direkte avtrykk, alle (teksturflak)": {
+    "ark": 149,
+    "par": 2650,
+    "cos": 0.371,
+    "ki95": [
+     0.263,
+     0.48
+    ],
+    "stokka": 0.388,
+    "stokka95": [
+     0.344,
+     0.434
+    ]
+   },
+   "menneske, kalkering": {
+    "ark": 208,
+    "par": 910,
+    "cos": 0.76,
+    "ki95": [
+     0.701,
+     0.809
+    ],
+    "stokka": 0.719,
+    "stokka95": [
+     0.69,
+     0.749
+    ]
+   },
+   "firbeinte, kalkering": {
+    "ark": 136,
+    "par": 1619,
+    "cos": 0.093,
+    "ki95": [
+     0.022,
+     0.158
+    ],
+    "stokka": 0.012,
+    "stokka95": [
+     -0.021,
+     0.047
+    ]
+   },
+   "fotsole, alle medium": {
+    "ark": 23,
+    "par": 934,
+    "cos": 0.094,
+    "ki95": [
+     0.041,
+     0.187
+    ],
+    "stokka": 0.01,
+    "stokka95": [
+     -0.028,
+     0.063
+    ]
+   },
+   "alle avlange merke utan skip, kalkering": {
+    "ark": 1249,
+    "par": 28399,
+    "cos": 0.159,
+    "ki95": [
+     0.118,
+     0.203
+    ],
+    "stokka": 0.016,
+    "stokka95": [
+     0.007,
+     0.026
+    ]
+   },
+   "nesten runde (elongasjon < 1,3)": {
+    "ark": 247,
+    "par": 663,
+    "cos": 0.084,
+    "ki95": [
+     0.029,
+     0.144
+    ],
+    "stokka": -0.003,
+    "stokka95": [
+     -0.055,
+     0.053
+    ]
+   },
+   "runde klumpar (elongasjon < 1,15)": {
+    "ark": 79,
+    "par": 167,
+    "cos": 0.068,
+    "ki95": [
+     -0.052,
+     0.209
+    ],
+    "stokka": -0.008,
+    "stokka95": [
+     -0.106,
+     0.098
+    ]
+   }
+  }
+ },
+ "r2-e1-partypar": {
+  "merk": "utforskande, ikkje registrert; par med avstand minst ei lengd; side om side er målt mot aksen til den største figuren i paret",
+  "kalkering, elongasjon >= 1,3": {
+   "skip–skip": {
+    "par": 3598,
+    "ark": 522,
+    "cos2": 0.607,
+    "cos2_ki95": [
+     0.515,
+     0.694
+    ],
+    "avstand_median_lengder": 3.13
+   },
+   "skip–anna avlangt": {
+    "par": 1036,
+    "ark": 230,
+    "cos2": 0.325,
+    "cos2_ki95": [
+     0.231,
+     0.422
+    ],
+    "avstand_median_lengder": 3.23
+   },
+   "anna–anna": {
+    "par": 245,
+    "ark": 89,
+    "cos2": 0.171,
+    "cos2_ki95": [
+     0.055,
+     0.296
+    ],
+    "avstand_median_lengder": 2.94
+   },
+   "skip–skip, side om side": {
+    "par": 1711,
+    "ark": 355,
+    "cos2": 0.615,
+    "cos2_ki95": [
+     0.503,
+     0.707
+    ],
+    "avstand_median_lengder": 3.15
+   },
+   "skip–skip, ende mot ende": {
+    "par": 1887,
+    "ark": 402,
+    "cos2": 0.6,
+    "cos2_ki95": [
+     0.497,
+     0.695
+    ],
+    "avstand_median_lengder": 3.1
+   }
+  },
+  "direkte avtrykk, elongasjon >= 1,3": {
+   "skip–skip": {
+    "par": 2567,
+    "ark": 149,
+    "cos2": 0.385,
+    "cos2_ki95": [
+     0.268,
+     0.506
+    ],
+    "avstand_median_lengder": 3.51
+   },
+   "skip–anna avlangt": {
+    "par": 1150,
+    "ark": 70,
+    "cos2": 0.252,
+    "cos2_ki95": [
+     0.155,
+     0.374
+    ],
+    "avstand_median_lengder": 3.39
+   },
+   "anna–anna": {
+    "par": 196,
+    "ark": 33,
+    "cos2": 0.098,
+    "cos2_ki95": [
+     -0.016,
+     0.26
+    ],
+    "avstand_median_lengder": 3.83
+   },
+   "skip–skip, side om side": {
+    "par": 1046,
+    "ark": 114,
+    "cos2": 0.35,
+    "cos2_ki95": [
+     0.264,
+     0.46
+    ],
+    "avstand_median_lengder": 3.36
+   },
+   "skip–skip, ende mot ende": {
+    "par": 1521,
+    "ark": 127,
+    "cos2": 0.409,
+    "cos2_ki95": [
+     0.272,
+     0.547
+    ],
+    "avstand_median_lengder": 3.64
+   }
+  },
+  "kalkering, elongasjon >= 2,5": {
+   "skip–skip": {
+    "par": 2651,
+    "ark": 464,
+    "cos2": 0.644,
+    "cos2_ki95": [
+     0.547,
+     0.73
+    ],
+    "avstand_median_lengder": 3.14
+   },
+   "skip–anna avlangt": {
+    "par": 378,
+    "ark": 116,
+    "cos2": 0.541,
+    "cos2_ki95": [
+     0.417,
+     0.656
+    ],
+    "avstand_median_lengder": 3.17
+   },
+   "anna–anna": {
+    "par": 35,
+    "ark": 26,
+    "cos2": 0.406,
+    "cos2_ki95": [
+     0.112,
+     0.649
+    ],
+    "avstand_median_lengder": 3.49
+   },
+   "skip–skip, side om side": {
+    "par": 1254,
+    "ark": 308,
+    "cos2": 0.633,
+    "cos2_ki95": [
+     0.517,
+     0.731
+    ],
+    "avstand_median_lengder": 3.15
+   },
+   "skip–skip, ende mot ende": {
+    "par": 1397,
+    "ark": 335,
+    "cos2": 0.654,
+    "cos2_ki95": [
+     0.543,
+     0.749
+    ],
+    "avstand_median_lengder": 3.13
+   }
+  },
+  "direkte avtrykk, elongasjon >= 2,5": {
+   "skip–skip": {
+    "par": 1227,
+    "ark": 130,
+    "cos2": 0.577,
+    "cos2_ki95": [
+     0.44,
+     0.703
+    ],
+    "avstand_median_lengder": 3.48
+   },
+   "skip–anna avlangt": {
+    "par": 274,
+    "ark": 47,
+    "cos2": 0.485,
+    "cos2_ki95": [
+     0.303,
+     0.671
+    ],
+    "avstand_median_lengder": 3.22
+   },
+   "anna–anna": {
+    "par": 33,
+    "ark": 10,
+    "cos2": 0.159,
+    "cos2_ki95": [
+     -0.125,
+     0.609
+    ],
+    "avstand_median_lengder": 3.08
+   },
+   "skip–skip, side om side": {
+    "par": 486,
+    "ark": 97,
+    "cos2": 0.538,
+    "cos2_ki95": [
+     0.411,
+     0.673
+    ],
+    "avstand_median_lengder": 3.29
+   },
+   "skip–skip, ende mot ende": {
+    "par": 741,
+    "ark": 108,
+    "cos2": 0.603,
+    "cos2_ki95": [
+     0.444,
+     0.738
+    ],
+    "avstand_median_lengder": 3.71
+   }
+  }
+ },
+ "r2-t6c-rekkjevidd": {
+  "skip v2, direkte avtrykk (primær)": {
+   "ark": 115,
+   "figurar": 724,
+   "lokalitetar": 92,
+   "par": 2616,
+   "b": -0.0383,
+   "b_ki95": [
+    -0.0564,
+    -0.0195
+   ],
+   "b_null95": [
+    -0.0326,
+    0.0317
+   ],
+   "p_einsidig": 0.0095,
+   "cos_alle_par": 0.365,
+   "ramme_null": 0.353,
+   "ramme_null95": [
+    0.312,
+    0.393
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 607,
+     "cos": 0.42,
+     "ki95": [
+      0.316,
+      0.514
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 864,
+     "cos": 0.374,
+     "ki95": [
+      0.256,
+      0.495
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 842,
+     "cos": 0.35,
+     "ki95": [
+      0.241,
+      0.474
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 286,
+     "cos": 0.277,
+     "ki95": [
+      0.11,
+      0.481
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 17,
+     "cos": 0.162,
+     "ki95": [
+      -0.26,
+      0.801
+     ]
+    }
+   ]
+  },
+  "skip v2, kalkering (sekundær)": {
+   "ark": 351,
+   "figurar": 1630,
+   "lokalitetar": 323,
+   "par": 3447,
+   "b": -0.0182,
+   "b_ki95": [
+    -0.057,
+    0.0166
+   ],
+   "b_null95": [
+    -0.0243,
+    0.0234
+   ],
+   "p_einsidig": 0.0715,
+   "cos_alle_par": 0.6,
+   "ramme_null": 0.459,
+   "ramme_null95": [
+    0.428,
+    0.49
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 922,
+     "cos": 0.596,
+     "ki95": [
+      0.491,
+      0.697
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 1273,
+     "cos": 0.611,
+     "ki95": [
+      0.502,
+      0.711
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 972,
+     "cos": 0.618,
+     "ki95": [
+      0.519,
+      0.715
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 277,
+     "cos": 0.511,
+     "ki95": [
+      0.375,
+      0.657
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 3,
+     "cos": 0.349,
+     "ki95": [
+      -0.948,
+      0.997
+     ]
+    }
+   ]
+  },
+  "skip strengt utval, kalkering": {
+   "ark": 247,
+   "figurar": 1103,
+   "lokalitetar": 230,
+   "par": 2221,
+   "b": -0.0329,
+   "b_ki95": [
+    -0.0823,
+    0.0041
+   ],
+   "b_null95": [
+    -0.0269,
+    0.0269
+   ],
+   "p_einsidig": 0.0115,
+   "cos_alle_par": 0.599,
+   "ramme_null": 0.434,
+   "ramme_null95": [
+    0.4,
+    0.472
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 563,
+     "cos": 0.625,
+     "ki95": [
+      0.494,
+      0.743
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 776,
+     "cos": 0.616,
+     "ki95": [
+      0.497,
+      0.727
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 666,
+     "cos": 0.595,
+     "ki95": [
+      0.47,
+      0.715
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 213,
+     "cos": 0.481,
+     "ki95": [
+      0.318,
+      0.648
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 3,
+     "cos": 0.349,
+     "ki95": [
+      -0.948,
+      0.997
+     ]
+    }
+   ]
+  },
+  "alle avlange utan skip, direkte": {
+   "ark": 372,
+   "figurar": 4030,
+   "lokalitetar": 256,
+   "par": 25394,
+   "b": -0.0326,
+   "b_ki95": [
+    -0.0488,
+    -0.0167
+   ],
+   "b_null95": [
+    -0.0126,
+    0.0121
+   ],
+   "p_einsidig": 0.0005,
+   "cos_alle_par": 0.107,
+   "ramme_null": 0.003,
+   "ramme_null95": [
+    -0.005,
+    0.012
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 5348,
+     "cos": 0.147,
+     "ki95": [
+      0.106,
+      0.184
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 8692,
+     "cos": 0.117,
+     "ki95": [
+      0.088,
+      0.148
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 8437,
+     "cos": 0.086,
+     "ki95": [
+      0.06,
+      0.114
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 2756,
+     "cos": 0.063,
+     "ki95": [
+      0.027,
+      0.103
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 161,
+     "cos": 0.05,
+     "ki95": [
+      -0.086,
+      0.199
+     ]
+    }
+   ]
+  },
+  "alle avlange utan skip, kalkering": {
+   "ark": 939,
+   "figurar": 6342,
+   "lokalitetar": 730,
+   "par": 28083,
+   "b": -0.0394,
+   "b_ki95": [
+    -0.0555,
+    -0.0231
+   ],
+   "b_null95": [
+    -0.0122,
+    0.0131
+   ],
+   "p_einsidig": 0.0005,
+   "cos_alle_par": 0.159,
+   "ramme_null": 0.014,
+   "ramme_null95": [
+    0.005,
+    0.023
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 4909,
+     "cos": 0.193,
+     "ki95": [
+      0.154,
+      0.235
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 8289,
+     "cos": 0.171,
+     "ki95": [
+      0.125,
+      0.224
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 9197,
+     "cos": 0.159,
+     "ki95": [
+      0.114,
+      0.206
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 4769,
+     "cos": 0.132,
+     "ki95": [
+      0.076,
+      0.181
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 919,
+     "cos": 0.023,
+     "ki95": [
+      -0.042,
+      0.183
+     ]
+    }
+   ]
+  },
+  "menneske, alle medium": {
+   "ark": 190,
+   "figurar": 972,
+   "lokalitetar": 171,
+   "par": 2812,
+   "b": -0.048,
+   "b_ki95": [
+    -0.0867,
+    -0.014
+   ],
+   "b_null95": [
+    -0.026,
+    0.0249
+   ],
+   "p_einsidig": 0.0005,
+   "cos_alle_par": 0.571,
+   "ramme_null": 0.562,
+   "ramme_null95": [
+    0.53,
+    0.596
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 619,
+     "cos": 0.625,
+     "ki95": [
+      0.527,
+      0.741
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 1042,
+     "cos": 0.581,
+     "ki95": [
+      0.448,
+      0.721
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 928,
+     "cos": 0.536,
+     "ki95": [
+      0.363,
+      0.74
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 212,
+     "cos": 0.508,
+     "ki95": [
+      0.32,
+      0.713
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 11,
+     "cos": 0.68,
+     "ki95": [
+      0.467,
+      0.847
+     ]
+    }
+   ]
+  },
+  "plansjekontroll: unimus, alle avlange": {
+   "ark": 184,
+   "figurar": 1566,
+   "lokalitetar": 59,
+   "par": 7685,
+   "b": -0.0578,
+   "b_ki95": [
+    -0.1225,
+    -0.0444
+   ],
+   "b_null95": [
+    -0.0226,
+    0.022
+   ],
+   "p_einsidig": 0.0005,
+   "cos_alle_par": 0.122,
+   "ramme_null": 0.072,
+   "ramme_null95": [
+    0.054,
+    0.09
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 1945,
+     "cos": 0.204,
+     "ki95": [
+      0.133,
+      0.452
+     ]
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 3052,
+     "cos": 0.104,
+     "ki95": [
+      0.053,
+      0.369
+     ]
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 2292,
+     "cos": 0.074,
+     "ki95": [
+      0.034,
+      0.266
+     ]
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 395,
+     "cos": 0.124,
+     "ki95": [
+      0.045,
+      0.341
+     ]
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 1,
+     "cos": 0.102,
+     "ki95": [
+      0.0,
+      0.102
+     ]
+    }
+   ]
+  },
+  "dom": "bestått: lokal binding",
+  "robustheit_side_om_side": {
+   "merk": "lagt til etter registrering: par der forskyvinga står meir enn 45 grader på aksen til den største figuren; kan ikkje vere bitar av same linje",
+   "skip v2, direkte avtrykk": {
+    "par": 1077,
+    "ark": 114,
+    "b": -0.0638,
+    "b_ki95": [
+     -0.099,
+     -0.0169
+    ],
+    "bolkar": [
+     {
+      "avstand_lengder": "1–2",
+      "par": 248,
+      "cos": 0.406
+     },
+     {
+      "avstand_lengder": "2–4",
+      "par": 388,
+      "cos": 0.381
+     },
+     {
+      "avstand_lengder": "4–8",
+      "par": 343,
+      "cos": 0.276
+     },
+     {
+      "avstand_lengder": "8–16",
+      "par": 95,
+      "cos": 0.207
+     },
+     {
+      "avstand_lengder": "16+",
+      "par": 3,
+      "cos": 0.222
+     }
+    ]
+   },
+   "skip v2, kalkering": {
+    "par": 1721,
+    "ark": 355,
+    "b": -0.0254,
+    "b_ki95": [
+     -0.071,
+     0.0168
+    ],
+    "bolkar": [
+     {
+      "avstand_lengder": "1–2",
+      "par": 448,
+      "cos": 0.642
+     },
+     {
+      "avstand_lengder": "2–4",
+      "par": 668,
+      "cos": 0.613
+     },
+     {
+      "avstand_lengder": "4–8",
+      "par": 475,
+      "cos": 0.631
+     },
+     {
+      "avstand_lengder": "8–16",
+      "par": 129,
+      "cos": 0.437
+     },
+     {
+      "avstand_lengder": "16+",
+      "par": 1,
+      "cos": -0.948
+     }
+    ]
+   },
+   "alle avlange utan skip, direkte": {
+    "par": 12661,
+    "ark": 375,
+    "b": -0.0351,
+    "b_ki95": [
+     -0.0565,
+     -0.0148
+    ],
+    "bolkar": [
+     {
+      "avstand_lengder": "1–2",
+      "par": 2432,
+      "cos": 0.123
+     },
+     {
+      "avstand_lengder": "2–4",
+      "par": 4342,
+      "cos": 0.117
+     },
+     {
+      "avstand_lengder": "4–8",
+      "par": 4438,
+      "cos": 0.077
+     },
+     {
+      "avstand_lengder": "8–16",
+      "par": 1368,
+      "cos": 0.042
+     },
+     {
+      "avstand_lengder": "16+",
+      "par": 81,
+      "cos": 0.047
+     }
+    ]
+   }
+  }
+ },
+ "r2-d-retning": {
+  "tydeleg tung ende (primær)": {
+   "figurar": 1648,
+   "ark": 843,
+   "lokalitetar": 698,
+   "D1": {
+    "del_chi_pluss": 0.504,
+    "ki95": [
+     0.479,
+     0.528
+    ],
+    "z_mot_0,5": 0.35
+   },
+   "D2": {
+    "par": 1657,
+    "ark_med_par": 417,
+    "del_like": 0.511,
+    "stokka": 0.499,
+    "stokka95": [
+     0.476,
+     0.523
+    ],
+    "p_einsidig": 0.1749
+   },
+   "D3": {
+    "ark": 185,
+    "figurar": 758,
+    "R_ned": 0.488,
+    "tilfeldig_vending": 0.353,
+    "vending95": [
+     0.341,
+     0.378
+    ],
+    "p_einsidig": 0.0005
+   },
+   "D4": [
+    {
+     "klasse": "same ark",
+     "par": 1657,
+     "overskot_like": 0.0111,
+     "ki95": [
+      -0.0152,
+      0.0375
+     ]
+    },
+    {
+     "klasse": "anna ark, same lokalitet",
+     "par": 1191,
+     "overskot_like": 0.0012,
+     "ki95": [
+      -0.0274,
+      0.0296
+     ]
+    },
+    {
+     "klasse": "annan lokalitet < 1 km",
+     "par": 20943,
+     "overskot_like": 0.0015,
+     "ki95": [
+      -0.0112,
+      0.0188
+     ]
+    },
+    {
+     "klasse": "1–10 km",
+     "par": 205864,
+     "overskot_like": -0.0007,
+     "ki95": [
+      -0.0044,
+      0.0036
+     ]
+    },
+    {
+     "klasse": "10–100 km",
+     "par": 655430,
+     "overskot_like": -0.0004,
+     "ki95": [
+      -0.0022,
+      0.0005
+     ]
+    },
+    {
+     "klasse": "> 100 km",
+     "par": 472043,
+     "overskot_like": -0.0002,
+     "ki95": [
+      -0.0023,
+      0.0005
+     ]
+    }
+   ],
+   "D4_rekkjevidd": "ingen"
+  },
+  "alle v2 (sensitivitet)": {
+   "figurar": 3308,
+   "ark": 1148,
+   "lokalitetar": 899,
+   "D1": {
+    "del_chi_pluss": 0.502,
+    "ki95": [
+     0.485,
+     0.52
+    ],
+    "z_mot_0,5": 0.27
+   },
+   "D2": {
+    "par": 7059,
+    "ark_med_par": 738,
+    "del_like": 0.499,
+    "stokka": 0.5,
+    "stokka95": [
+     0.489,
+     0.511
+    ],
+    "p_einsidig": 0.5042
+   },
+   "D3": {
+    "ark": 466,
+    "figurar": 2354,
+    "R_ned": 0.554,
+    "tilfeldig_vending": 0.341,
+    "vending95": [
+     0.336,
+     0.351
+    ],
+    "p_einsidig": 0.0005
+   },
+   "D4": [
+    {
+     "klasse": "same ark",
+     "par": 7059,
+     "overskot_like": -0.0006,
+     "ki95": [
+      -0.0104,
+      0.0101
+     ]
+    },
+    {
+     "klasse": "anna ark, same lokalitet",
+     "par": 5326,
+     "overskot_like": 0.0043,
+     "ki95": [
+      -0.0081,
+      0.0158
+     ]
+    },
+    {
+     "klasse": "annan lokalitet < 1 km",
+     "par": 80826,
+     "overskot_like": -0.0001,
+     "ki95": [
+      -0.006,
+      0.0075
+     ]
+    },
+    {
+     "klasse": "1–10 km",
+     "par": 820516,
+     "overskot_like": -0.0003,
+     "ki95": [
+      -0.0019,
+      0.0016
+     ]
+    },
+    {
+     "klasse": "10–100 km",
+     "par": 2624807,
+     "overskot_like": -0.0002,
+     "ki95": [
+      -0.0011,
+      0.0002
+     ]
+    },
+    {
+     "klasse": "> 100 km",
+     "par": 1931244,
+     "overskot_like": -0.0,
+     "ki95": [
+      -0.0009,
+      0.0003
+     ]
+    }
+   ],
+   "D4_rekkjevidd": "ingen"
+  },
+  "tydeleg, berre direkte avtrykk": {
+   "figurar": 444,
+   "ark": 167,
+   "lokalitetar": 138,
+   "D1": {
+    "del_chi_pluss": 0.482,
+    "ki95": [
+     0.44,
+     0.528
+    ],
+    "z_mot_0,5": -0.8
+   },
+   "D2": {
+    "par": 705,
+    "ark_med_par": 110,
+    "del_like": 0.492,
+    "stokka": 0.5,
+    "stokka95": [
+     0.465,
+     0.54
+    ],
+    "p_einsidig": 0.6547
+   },
+   "D3": {
+    "ark": 62,
+    "figurar": 291,
+    "R_ned": 0.335,
+    "tilfeldig_vending": 0.356,
+    "vending95": [
+     0.332,
+     0.416
+    ],
+    "p_einsidig": 0.948
+   },
+   "D4": [
+    {
+     "klasse": "same ark",
+     "par": 705,
+     "overskot_like": -0.0085,
+     "ki95": [
+      -0.0381,
+      0.0205
+     ]
+    },
+    {
+     "klasse": "anna ark, same lokalitet",
+     "par": 507,
+     "overskot_like": 0.0023,
+     "ki95": [
+      -0.0415,
+      0.0411
+     ]
+    },
+    {
+     "klasse": "annan lokalitet < 1 km",
+     "par": 1260,
+     "overskot_like": -0.0078,
+     "ki95": [
+      -0.0629,
+      0.0377
+     ]
+    },
+    {
+     "klasse": "1–10 km",
+     "par": 3884,
+     "overskot_like": 0.0086,
+     "ki95": [
+      -0.0189,
+      0.0399
+     ]
+    },
+    {
+     "klasse": "10–100 km",
+     "par": 28571,
+     "overskot_like": -0.0027,
+     "ki95": [
+      -0.0105,
+      0.0043
+     ]
+    },
+    {
+     "klasse": "> 100 km",
+     "par": 63419,
+     "overskot_like": -0.0008,
+     "ki95": [
+      -0.006,
+      0.0001
+     ]
+    }
+   ],
+   "D4_rekkjevidd": "ingen"
+  },
+  "tydeleg, berre kalkering": {
+   "figurar": 1204,
+   "ark": 676,
+   "lokalitetar": 596,
+   "D1": {
+    "del_chi_pluss": 0.512,
+    "ki95": [
+     0.482,
+     0.543
+    ],
+    "z_mot_0,5": 0.82
+   },
+   "D2": {
+    "par": 952,
+    "ark_med_par": 307,
+    "del_like": 0.525,
+    "stokka": 0.5,
+    "stokka95": [
+     0.47,
+     0.533
+    ],
+    "p_einsidig": 0.065
+   },
+   "D3": {
+    "ark": 123,
+    "figurar": 467,
+    "R_ned": 0.794,
+    "tilfeldig_vending": 0.355,
+    "vending95": [
+     0.339,
+     0.39
+    ],
+    "p_einsidig": 0.0005
+   },
+   "D4": [
+    {
+     "klasse": "same ark",
+     "par": 952,
+     "overskot_like": 0.0249,
+     "ki95": [
+      -0.0134,
+      0.0647
+     ]
+    },
+    {
+     "klasse": "anna ark, same lokalitet",
+     "par": 375,
+     "overskot_like": 0.0277,
+     "ki95": [
+      -0.0111,
+      0.074
+     ]
+    },
+    {
+     "klasse": "annan lokalitet < 1 km",
+     "par": 16561,
+     "overskot_like": 0.0033,
+     "ki95": [
+      -0.0127,
+      0.0236
+     ]
+    },
+    {
+     "klasse": "1–10 km",
+     "par": 164320,
+     "overskot_like": -0.0018,
+     "ki95": [
+      -0.0061,
+      0.0024
+     ]
+    },
+    {
+     "klasse": "10–100 km",
+     "par": 395131,
+     "overskot_like": -0.0002,
+     "ki95": [
+      -0.0028,
+      0.001
+     ]
+    },
+    {
+     "klasse": "> 100 km",
+     "par": 146867,
+     "overskot_like": -0.0,
+     "ki95": [
+      -0.0049,
+      0.0029
+     ]
+    }
+   ],
+   "D4_rekkjevidd": "ingen"
+  },
+  "D3_diagnose_etter_registrering": {
+   "direkte, alle v2": {
+    "ark": 115,
+    "figurar": 724,
+    "R_ned": 0.338,
+    "tilfeldig_vending": 0.336,
+    "vending95": [
+     0.324,
+     0.358
+    ],
+    "p": 0.2719
+   },
+   "direkte, tydeleg opp/ned (over medianen)": {
+    "ark": 25,
+    "figurar": 98,
+    "R_ned": 0.369,
+    "tilfeldig_vending": 0.405,
+    "vending95": [
+     0.332,
+     0.507
+    ],
+    "p": 0.6717
+   },
+   "kalkering, alle v2": {
+    "ark": 351,
+    "figurar": 1630,
+    "R_ned": 0.711,
+    "tilfeldig_vending": 0.343,
+    "vending95": [
+     0.337,
+     0.357
+    ],
+    "p": 0.0005
+   },
+   "kalkering, tydeleg opp/ned": {
+    "ark": 165,
+    "figurar": 681,
+    "R_ned": 0.987,
+    "tilfeldig_vending": 0.342,
+    "vending95": [
+     0.335,
+     0.358
+    ],
+    "p": 0.0005
+   }
+  }
+ },
+ "r2-t2b-setpunkt-direkte": {
+  "direkte avtrykk (primær)": {
+   "ark": 89,
+   "figurar": 646,
+   "rho_median": 0.034,
+   "ki95": [
+    0.0,
+    0.102
+   ],
+   "null95": [
+    -0.069,
+    0.046
+   ],
+   "p_einsidig": 0.052,
+   "del_ark_positiv": 0.573
+  },
+  "kalkering (sekundær)": {
+   "ark": 212,
+   "figurar": 1213,
+   "rho_median": 0.063,
+   "ki95": [
+    -0.018,
+    0.132
+   ],
+   "null95": [
+    -0.071,
+    0.038
+   ],
+   "p_einsidig": 0.0035,
+   "del_ark_positiv": 0.542
+  },
+  "dom": "ikkje bestått"
+ },
+ "primære_testar": {
+  "T6b firbeinte": {
+   "p": 0.0005,
+   "p_holm": 0.0035
+  },
+  "D3": {
+   "p": 0.0005,
+   "p_holm": 0.0035
+  },
+  "T6c": {
+   "p": 0.0095,
+   "p_holm": 0.0475
+  },
+  "T6b fotsole": {
+   "p": 0.02,
+   "p_holm": 0.08
+  },
+  "T2b": {
+   "p": 0.052,
+   "p_holm": 0.156
+  },
+  "D2": {
+   "p": 0.1749,
+   "p_holm": 0.3498
+  },
+  "T6b steinalderbåt": {
+   "p": 0.9865,
+   "p_holm": 0.9865
+  }
+ },
+ "dommar": {
+  "T1r": "bestått",
+  "T5r": "bestått",
+  "T3r": "bestått",
+  "T6b firbeinte": "bestått etter kravet, men på nivå med alle avlange merke",
+  "T6b menneske": "ikkje bestått",
+  "T6b fotsole": "for få ark",
+  "T6b steinalderbåt": "for få ark",
+  "T6c": "bestått etter kravet i direkte avtrykk; trekt fordi figurane der er teksturflak; uavgjort for skip i kalkering",
+  "D1": "ingen slagside",
+  "D2": "ikkje bestått",
+  "D3": "bestått, berre i kalkering",
+  "D4": "inga rekkjevidd",
+  "T2b": "ikkje bestått (p 0,052); sekundær kalkering rho 0,063"
+ },
+ "rettingar_til_runde_1": [
+  "nullen i test 6 (figurar stokka mellom ark) målte korleis arka var lagde",
+  "kontrollen i frottasje og 3D kvilte på teksturflak",
+  "menneskebindinga kom av at arkiv var blanda; innan SHFA 0,57 mot 0,56 for skilde par"
+ ]
+}

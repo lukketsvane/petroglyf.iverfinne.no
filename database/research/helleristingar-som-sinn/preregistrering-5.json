@@ -1,0 +1,19 @@
+{
+ "skrive": "2026-12-03T01:55:53+00:00",
+ "merknad": "Runde 5. Skrive før noko formtal er rekna på figurar frå det breie arkivet. Spørsmål: finst hjørnet i formrommet utanfor Bohuslän og utanfor éin registrator?",
+ "materiale": "dei skipsliknande kalkeringane frå runde 2 utan duplikatark (same utval som plansjen med skip sorterte etter form), haldne figurar med koordinatar; kvar figur dreidd til vassrett lengdeakse og snudd med kjølen ned etter opp-ned-malane, rasterisert til 240 px i full breidd",
+ "formtal": "params() frå runde 3, uendra; rutenett 7 x 7 som i runde 3; dei ni cellene er cellene med minst tre av dei 706 Moyano-skipa",
+ "grupper": {
+  "A": "inntil 50 km frå Aspeberget (58,70 N, 11,34 A)",
+  "B": "50 til 300 km",
+  "C": "over 300 km"
+ },
+ "kalibrering": "gruppe A skal gje median kjølboge mellom 0,000 og 0,012 og median stamnreising mellom 0,048 og 0,120 (kvartilane hos Moyano). Held ikkje dette, er miniatyrane for grove, og prøva vert ikkje lesen.",
+ "prøve": "del av figurane med gyldige formtal som fell i dei ni cellene, per gruppe med minst 50 figurar; 95 % intervall ved omtrekking av stader (2000 gonger)",
+ "kontroll": "dei same formtala på firbeinte dyr frå runde 2 (dyr_sel), dreidde og snudde på same vis",
+ "dom": {
+  "same hjørne": "B og C har kvar minst 70 % i dei ni cellene, og dyra ligg minst 15 prosentpoeng under skipa i same gruppe",
+  "ikkje same hjørne": "B eller C under 50 %",
+  "uavgjort": "elles"
+ }
+}

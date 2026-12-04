@@ -1,0 +1,41 @@
+{
+ "skrive": "2026-12-03T08:13:00+00:00",
+ "merknad": "Runde 12. Skrive før utfalla under er rekna; felta Hull, CrewN og Phase er sette, ikkje fordelingane. Kjent frå før: runde 10 og 11 (trinn i storleik og lengd, T15 hjørnet i kvar fase), takta 5,1 cm i median over alle skip.",
+ "T40 hjørnet i kvar skrogtype": {
+  "materiale": "dei 706 skipa etter Hull",
+  "dom": {
+   "same hjørne": "minst 85 % i dei ni cellene for kvar skrogtype med minst 30 skip",
+   "ikkje": "ein type under 70 %",
+   "uavgjort": "elles"
+  }
+ },
+ "T41 takta gjennom fasane": {
+  "spørsmål": "Held takta, lengd delt på talet på mannskapsstrekar, seg same i fjorten hundre år?",
+  "materiale": "skip med CrewN minst 3",
+  "dom": {
+   "fast takt": "medianen i kvar fase med minst 30 skip ligg innanfor 20 % av medianen for alle",
+   "ikkje fast": "ein fase utanfor 35 %",
+   "uavgjort": "elles"
+  }
+ },
+ "T42 takta og naboen": {
+  "spørsmål": "Har skip innan ein halv meter (same fase) likare takt enn skip langt unna?",
+  "mål": "R med absolutt skilnad i log takt, bakgrunn par med same fase minst 10 km frå kvarandre; uvisse og null som i T21",
+  "dom": {
+   "trinn": "R under 0,90, øvre intervallgrense under 1,00 og p under 0,05",
+   "ikkje trinn": "heile intervallet innanfor 0,90 til 1,10",
+   "uavgjort": "elles"
+  }
+ },
+ "T43 omarbeiding og ny hogging": {
+  "spørsmål": "Ligg dei omarbeidde skipa på Aspeberget nærare eit skip frå den nye fasen sin enn urørte skip frå same gamle fase gjer?",
+  "materiale": "omarbeidde skip med fase på båe versjonane; samanlikning: urørte skip i den gamle fasen, avstand til næraste skip i den nye fasen",
+  "prøve": "Mann-Whitney, einsidig",
+  "dom": {
+   "ny hogging": "p under 0,05 og median avstand lågare",
+   "ikkje": "p over 0,5",
+   "uavgjort": "elles"
+  }
+ },
+ "frø": 20261203
+}

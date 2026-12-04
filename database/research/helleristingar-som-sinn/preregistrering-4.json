@@ -1,0 +1,46 @@
+{
+ "skrive": "2026-12-03T01:10:07+00:00",
+ "merknad": "Runde 4. Skrive før noko utfall er rekna. Prøvene er utleidde av tre arbeid frå Levin-gruppa. Ingen av storleikane under er sette på før.",
+ "felles": {
+  "formtal": "kjølboge, stamnreising og skrogdjupn frå params() i runde 3, uendra",
+  "frø": 20261203,
+  "omstokkingar": 9999
+ },
+ "R4-1 normalisering": {
+  "kjelde": "Vandenberg, Adams og Levin 2012: forstyrra andlet nærmar seg kontrollgruppa over tid",
+  "spørsmål": "Flyttar ei omarbeiding skipet nærare norma til skipa som aldri vart omarbeidde?",
+  "materiale": "Aspeberget: omarbeidde skip med gyldige formtal for både eldre og nyare versjon; norm = skip på Aspeberget som korkje er eldre eller nyare versjon",
+  "mål": "avstand til norma = euklidsk avstand i tre formtal, kvart delt på robust standardavvik (1,4826 x MAD) i norma og sentrert på medianen i norma",
+  "prøve": "para skilnad d_ny minus d_gamal; einsidig forteiknsomstokking",
+  "dom": {
+   "retting mot norma": "median skilnad < 0, p < 0,05 og minst to tredelar av para nærare",
+   "bort frå norma": "median skilnad > 0 og tosidig p < 0,05",
+   "uavgjort": "elles"
+  },
+  "tillegg": "same prøve utan stamnreising, av di stamnane daterer den nyare versjonen; gruppeavstand eldre mot norm og nyare mot norm med omstokking av merkelappar"
+ },
+ "R4-2 morfotypar": {
+  "kjelde": "Gumuskaya mfl. 2024: tre statistisk skilde morfotypar funne med PCA og Ward-klynging",
+  "spørsmål": "Fell skipa i skilde typar, eller er forma eitt samanhengande felt?",
+  "materiale": "706 skip i Bohuslän-tabellen med gyldige formtal",
+  "mål": "silhuettbreidd for Ward-klynging med k = 2, 3 og 4 på dei tre formtala, standardiserte",
+  "null": "499 kunstige utval frå ein gaussisk kopula med same marginalfordelingar og same rangkorrelasjonar",
+  "dom": {
+   "skilde typar": "for minst éin k er silhuetten større enn alle 499 nullverdiar og minst 0,30",
+   "eitt felt": "elles"
+  }
+ },
+ "R4-3 delt stress": {
+  "kjelde": "Levin 2019: kopla celler deler tilstand og får felles mål",
+  "spørsmål": "Deler naboskip avviket frå norma?",
+  "materiale": "dei same 706 skipa; næraste skip på same felt etter kartkoordinatar; felt med minst fire skip",
+  "mål": "Spearman-korrelasjon mellom avstanden til norma hos eit skip og hos næraste naboskip; norma er medianen i dei 706",
+  "null": "avstandane stokka innan felt",
+  "intervall": "95 % ved omtrekking av heile felt",
+  "dom": {
+   "delt": "r minst 0,15 og p < 0,05",
+   "ikkje delt": "heile intervallet innanfor ±0,15",
+   "uavgjort": "elles"
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "skrive": "3. desember 2026, runde 15, rekna etterpå utan krav skrive før",
+ "arkivmerkte_steinalderbaatar": {
+  "merknad": "malane refS frå runde 2, uendra; same snuing gav skip_udflip frå runde 2 att i alle 3608 tilfelle",
+  "n_med_F": 112,
+  "p5": {
+   "n": 105,
+   "del_i_ni": 0.61,
+   "ki95": [
+    0.505,
+    0.702
+   ],
+   "snudde": 59,
+   "stader": 30
+  },
+  "som_teikna": {
+   "n": 105,
+   "del_i_ni": 0.543
+  },
+  "gunstigaste": {
+   "n": 105,
+   "del_i_ni": 0.762
+  }
+ },
+ "fotavtrykk_flatt_kart": {
+  "skip": 4677,
+  "del_i_bohuslan": 0.727,
+  "bohuslan_skip": 3400,
+  "aspeberget_figurar": 1235,
+  "aspeberget_skip": 352,
+  "aspeberget_felt": 27
+ },
+ "vogner_aspeberget": [
+  {
+   "id": 186,
+   "type": "Wheeled transport",
+   "subtype": "Wagon",
+   "felt": "Tanum 12:1",
+   "fase": "3-4"
+  },
+  {
+   "id": 380,
+   "type": "Wheeled transport",
+   "subtype": "Wagon",
+   "felt": "Tanum 120:1",
+   "fase": ">=3"
+  },
+  {
+   "id": 411,
+   "type": "Wheeled transport",
+   "subtype": "Wagon",
+   "felt": "Tanum 120:1",
+   "fase": ">=3"
+  },
+  {
+   "id": 591,
+   "type": "Wheeled transport",
+   "subtype": "Chariot",
+   "felt": "Tanum 18:1",
+   "fase": ">=3"
+  }
+ ],
+ "stamnar_maalfore": {
+  "merknad": "rekna etterpå med kravet frå R6 (R under 0,90, øvre grense under 1, p under 0,05); same fase; bakgrunn over 10 km; omtrekking av heile felt 1999; null: formene stokka mellom skipa 1999",
+  "skip": 706,
+  "felt": 132,
+  "bakgrunnspar": 40733,
+  "klassar": {
+   "<0,5 m": {
+    "par": 148,
+    "R": 0.754,
+    "ki95": [
+     0.637,
+     0.887
+    ],
+    "p": 0.0005
+   },
+   "0,5–2 m": {
+    "par": 722,
+    "R": 0.905,
+    "ki95": [
+     0.837,
+     0.97
+    ],
+    "p": 0.0005
+   },
+   "2–10 m": {
+    "par": 1591,
+    "R": 0.92,
+    "ki95": [
+     0.858,
+     0.967
+    ],
+    "p": 0.0005
+   },
+   "10–100 m": {
+    "par": 929,
+    "R": 0.928,
+    "ki95": [
+     0.793,
+     1.022
+    ],
+    "p": 0.001
+   },
+   "100 m–1 km": {
+    "par": 2638,
+    "R": 0.893,
+    "ki95": [
+     0.811,
+     0.998
+    ],
+    "p": 0.0005
+   },
+   "1–10 km": {
+    "par": 12247,
+    "R": 0.971,
+    "ki95": [
+     0.934,
+     1.012
+    ],
+    "p": 0.0005
+   }
+  }
+ }
+}

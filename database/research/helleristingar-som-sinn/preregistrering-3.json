@@ -1,0 +1,59 @@
+{
+ "tittel": "Runde 3: skipsforma prøvd i eit uavhengig materiale med ekspertkoding, meter og fasar",
+ "skrive_utc": "2026-12-02T23:53:59+00:00",
+ "status": "Lokal plan skriven før utrekning av utfalla under. Kjent på førehand: kodeboka, tal på figurar per type og fase, resultata frå runde 1 og 2, og analysane på /levin (skjult kant, spesifisitet, overføring, feltminne, omarbeidingsgeometri, registratorpar). Tolv Orient-verdiar for skip og fem felt-snitt for Aspect var synlege i ei utskrift før planen vart skriven og tyda på samsvar (gjeld P2). Ingen ekstern førehandsregistrering.",
+ "materiale": {
+  "kjelde": "10.5281/zenodo.22644490 (Moyano Di Carlo), AspebergetFigures (1 235 figurar, 28 felt), BohuslanShips (746 skip, 141 felt), MotifsRockFeatures (helling og eksposisjon per figur), SuperimpositionsAspe",
+  "kvifor": "Typar er sette per figur av ein arkeolog, koordinatane er i meter, kvar figur har helling og eksposisjon frå terrengmodell, skipa har fase. Materialet er uavhengig av SHFA-utvalet i runde 1 og 2 og av klyngevalet der.",
+  "felles_reglar": "Tidlegare versjonar i omarbeidingskjeder (figurar som står i feltet Updating hos ein annan) vert tekne ut. Felt = RAAnr. Frø 20261203. Omtrekking og omstokking 9 999. Usikkerheit ved omtrekking av heile felt."
+ },
+ "primaere": [
+  {
+   "id": "P1",
+   "namn": "Slag dreg slag",
+   "utval": "Aspeberget, figurative figurar (alle typar utanom Cupmark og Indeterminate), felt med minst 3 skip og minst 3 andre figurative",
+   "storleik": "O/E: tal skip der næraste figurative nabo (sentrumsavstand) er eit skip, delt på forventa ved tilfeldig merking innan felt",
+   "null": "Typemerka stokka innan felt",
+   "krav": "bestått om einsidig p < 0,05 og O/E > 1",
+   "sekundaert": "same for menneske og dyr; alle figurar medrekna; O/E for nabo nr. 1 til 5 og avstand i meter"
+  },
+  {
+   "id": "P2",
+   "namn": "Berget som ramme",
+   "utval": "Aspeberget, skip med Orient ulik 0 og helling minst 5 grader",
+   "storleik": "snitt av cos(Orient − Aspect), lik vekt per felt",
+   "null": "felta byter eksposisjon seg imellom (feltvis omstokking av Aspect-snitt)",
+   "krav": "bestått om 95 % KI ved feltomtrekking ligg over 0 og p < 0,05",
+   "sekundaert": "del innan 45 grader; menneske og dyr; avhengnad av helling; innan felt: avvik frå feltsnittet i Orient mot avvik i Aspect",
+   "atterhald": "Føreset at Orient er sett ut frå figuren og ikkje ut frå terrenget."
+  },
+  {
+   "id": "P3",
+   "namn": "Retning langs kjølen",
+   "utval": "Aspeberget, skip med Direction og Orient ulik 0",
+   "storleik": "rel = Direction − Orient; høgre/venstre om rel ligg innan 45 grader frå 90 eller 270; (a) del til høgre, (b) samsvar med næraste klassifiserte skip på feltet minus forventa",
+   "null": "retningsmerka stokka innan felt",
+   "krav": "«kopla» om p < 0,05 og samsvar over forventa; «fri» om 95 % KI for samsvar minus forventa ligg innan ±0,15; elles «uavgjort»"
+  },
+  {
+   "id": "P4",
+   "namn": "Storleik endrar ikkje forma, i meter",
+   "utval": "BohuslanShips utan merknad i Notes",
+   "storleik": "stigningstal med faste felteffektar: log proporsjon (kvadratrot av forholdet mellom hovudtreghetsmomenta) mot log lengd i meter; log strekbreidd (2·Area/Perimeter) mot log lengd for Outlined og Framed",
+   "krav": "bestått om KI for proporsjon ligg innan ±0,15 og øvre KI for strek ligg under 0,5",
+   "sekundaert": "Hollowed for seg; kvar skrogtype"
+  }
+ ],
+ "instrument": {
+  "P5": "Opp/ned frå malane i runde 2 (refS, uendra) vert kalibrert mot Orient på Aspeberget-skip. Krav minst 85 % innan 90 grader. Held det, vert formrommet målt på alle skip i BohuslanShips; elles berre på skip med Orient."
+ },
+ "estimat_utan_dom": [
+  "Formrom etter Raup: kjølboge, stamnreising og skrogdjupn i del av spennet, pluss lengd i meter; kva celler i rutenettet som er tome",
+  "Flytting i formrommet frå fase 1 til 5 (sirkelfare: fasane byggjer delvis på form)",
+  "Omarbeidingar: fasesprang og år mellom versjonar",
+  "Storleik hos naboskip: korrelasjon i log lengd mot omstokking innan felt",
+  "Parallellitet mellom naboskip i same og i ulik fase"
+ ],
+ "fleirtesting": "Holm over P1 til P4.",
+ "kutta_fraa_artikkelen": "Testar frå runde 1 og 2 med kjend feil går ut av artikkelen og står att i resultatfilene: T6c (direkte avtrykk er teksturflak), T2b og D3 på direkte avtrykk, T6b for klassar med for få ark, den ugyldige negative kontrollen, platekontrollen, T1 og T5 med svake nullar."
+}

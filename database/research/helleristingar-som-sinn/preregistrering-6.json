@@ -1,0 +1,38 @@
+{
+ "skrive": "2026-12-03T02:26:46+00:00",
+ "merknad": "Runde 6. Skrive etter at parteljinga per avstandsklasse er sett (berre posisjonar og fasar), og før noko formtal er jamført mellom par. Spørsmål: kor langt bortover berget og landskapet er to skip likare enn to tilfeldige skip? Drift ved lokal kopiering skal gje målføre: likskap som minkar med avstanden òg mellom felt.",
+ "kjent_frå_før": "naboskip deler fase 1,25 gonger forventa (runde 3); storleik hos naboar r = 0,12 (p = 0,13); delt avvik r = 0,13 (0,00 til 0,24); hjørnet i formrommet held 77 til 84 % utanfor Bohuslän (runde 5)",
+ "materiale": "dei 706 skipa utan merknad i BohuslanShips (132 felt), posisjon = midtpunktet til omrisset i kartmeter, fase frå kjelda",
+ "formmål": {
+  "tre tal": "kjølboge, stamnreising og skrogdjupn frå runde 3, uendra; kvart tal sett på robust skala (median og 1,4826 x MAD over dei 706), kutta ved +-4; avstand = euklidsk",
+  "silhuett": "rasteret frå runde 3 (240 px, kjøl ned), glatta og minka til 32 x 32, normert til lengd 1; avstand = den minste av euklidsk avstand til figuren og til spegelbiletet hans"
+ },
+ "klassar_m": [
+  0,
+  0.5,
+  2,
+  10,
+  100,
+  1000,
+  10000
+ ],
+ "bakgrunn": "par som ligg minst 10 km frå kvarandre",
+ "mål": "R = middelavstand i form i klassen delt på middelavstand i bakgrunnen; 1 = like ulike som skip ei mil unna",
+ "analysar": {
+  "same fase": "berre par der båe skipa har same fase; bakgrunnen like eins",
+  "alle par": "alle par"
+ },
+ "uvisse": "95 % intervall ved omtrekking av heile felt, 1999 gonger; par mellom to trekk av same felt tel ikkje",
+ "null": "formene stokka mellom skip innan fase (same fase) eller mellom alle skip (alle par), 1999 gonger; einsidig p for at R er så låg; Holm over dei fire kombinasjonane av to mellomfeltsklassar og to formmål",
+ "brukande_klasse": "minst 100 par frå minst 10 felt",
+ "dom_i_analysen_same_fase": {
+  "målføre": "i minst éin av klassane 100 til 1000 m og 1 til 10 km, for minst eitt formmål: R under 0,90, øvre intervallgrense under 1,00 og Holm-justert p under 0,05",
+  "ingen målføre": "i båe klassane og for båe formmåla ligg heile intervallet innanfor 0,90 til 1,10",
+  "uavgjort": "elles"
+ },
+ "skildrande_utan_dom": [
+  "R i klassane under 100 m (på berget), same fase og alle par",
+  "det breie arkivet: dei tre tala frå runde 5 på 2476 kalkeringar frå 801 stader, klassar same stad, 0 til 1, 1 til 5, 5 til 50, 50 til 300 km, bakgrunn over 300 km; ingen fasekontroll, difor ingen dom",
+  "omarbeidingane: avstand i dei tre tala mellom eldre og nyare versjon av dei 21 skipa, mot middelavstanden mellom skip som aldri vart omarbeidde på Aspeberget"
+ ]
+}

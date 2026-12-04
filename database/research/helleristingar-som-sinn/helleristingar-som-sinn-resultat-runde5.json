@@ -1,0 +1,185 @@
+{
+ "kalibrering": {
+  "n": 2129,
+  "median_kjolboge": 0.0061,
+  "median_stamnreising": 0.0692,
+  "godkjend": true
+ },
+ "gyldige_skip": 2476,
+ "av": 2495,
+ "skip": {
+  "A": {
+   "n": 2129,
+   "stader": 707,
+   "del_i_ni": 0.823,
+   "ki95": [
+    0.805,
+    0.84
+   ]
+  },
+  "B": {
+   "n": 152,
+   "stader": 37,
+   "del_i_ni": 0.77,
+   "ki95": [
+    0.699,
+    0.84
+   ]
+  },
+  "C": {
+   "n": 195,
+   "stader": 57,
+   "del_i_ni": 0.841,
+   "ki95": [
+    0.787,
+    0.895
+   ]
+  }
+ },
+ "dyr": {
+  "A": {
+   "n": 42,
+   "stader": 16,
+   "del_i_ni": 0.262,
+   "ki95": [
+    0.143,
+    0.37
+   ]
+  },
+  "B": {
+   "n": 41,
+   "stader": 2,
+   "del_i_ni": 0.293,
+   "ki95": [
+    0.154,
+    0.533
+   ]
+  },
+  "C": {
+   "n": 1215,
+   "stader": 201,
+   "del_i_ni": 0.231,
+   "ki95": [
+    0.205,
+    0.286
+   ]
+  }
+ },
+ "dyr_gyldige": 1298,
+ "dyr_av": 1327,
+ "kvartilar_alle_skip": {
+  "kjolboge": [
+   -0.038,
+   -0.002,
+   0.006,
+   0.017,
+   0.052
+  ],
+  "stamnreising": [
+   -0.037,
+   0.03,
+   0.069,
+   0.118,
+   0.203
+  ],
+  "skrogdjupn": [
+   0.025,
+   0.054,
+   0.1,
+   0.158,
+   0.264
+  ]
+ },
+ "arkiv_i_B_C": {
+  "shfa": 313,
+  "unimus": 34
+ },
+ "land_i_B_C": {
+  "SE": 312,
+  "NO": 34,
+  "DK": 1
+ },
+ "dom": "same hjørne",
+ "grupper_med_minst_50": [
+  "B",
+  "C"
+ ],
+ "kontrollmerknad": "opp-ned for dyra er henta frå dyremalane (dyr_udflip), slik preregistreringa krev; fyrste køyring brukte eit felt som berre finst for skip og gav ingen dyr",
+ "etter_stoyreinsing": {
+  "kalibrering": {
+   "n": 2101,
+   "median_kjolboge": 0.0062
+  },
+  "skip": {
+   "A": {
+    "n": 2101,
+    "stader": 703,
+    "del_i_ni": 0.824,
+    "ki95": [
+     0.808,
+     0.841
+    ]
+   },
+   "B": {
+    "n": 143,
+    "stader": 36,
+    "del_i_ni": 0.776,
+    "ki95": [
+     0.702,
+     0.845
+    ]
+   },
+   "C": {
+    "n": 192,
+    "stader": 56,
+    "del_i_ni": 0.839,
+    "ki95": [
+     0.783,
+     0.893
+    ]
+   }
+  },
+  "dyr": {
+   "A": {
+    "n": 42,
+    "stader": 16,
+    "del_i_ni": 0.262,
+    "ki95": [
+     0.143,
+     0.372
+    ]
+   },
+   "B": {
+    "n": 41,
+    "stader": 2,
+    "del_i_ni": 0.293,
+    "ki95": [
+     0.154,
+     0.533
+    ]
+   },
+   "C": {
+    "n": 1210,
+    "stader": 200,
+    "del_i_ni": 0.231,
+    "ki95": [
+     0.205,
+     0.286
+    ]
+   }
+  },
+  "utanfor_fem_mil": {
+   "n": 335,
+   "arkiv": {
+    "shfa": 302,
+    "unimus": 33
+   },
+   "land": {
+    "DK": 1,
+    "SE": 301,
+    "NO": 33
+   }
+  },
+  "fjerna_i_utvalet": 42
+ }
+}

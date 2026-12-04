@@ -1,0 +1,284 @@
+{
+ "formalgebra_omarbeidingar": {
+  "par": 21,
+  "inne_median": 0.9998,
+  "inne_min": 0.9897,
+  "par_over_99": 20,
+  "nytt_median": 0.051,
+  "tillegg_i_endefemdelane_median": 0.829,
+  "endefemdelane_del_av_ny_flate_median": 0.336
+ },
+ "per_par": [
+  {
+   "inne": 0.9997137295316615,
+   "nytt": 0.12101686383085829,
+   "i_endane": 0.2756863560732113,
+   "endedel_ny": 0.2655172413793103
+  },
+  {
+   "inne": 0.9999550824237524,
+   "nytt": 0.04413911550021468,
+   "i_endane": 0.8605706874189365,
+   "endedel_ny": 0.28007728638900814
+  },
+  {
+   "inne": 0.9999370237420493,
+   "nytt": 0.020360315893385984,
+   "i_endane": 0.44242424242424244,
+   "endedel_ny": 0.34557008884501483
+  },
+  {
+   "inne": 0.9996027279348474,
+   "nytt": 0.06566406733506622,
+   "i_endane": 1.0,
+   "endedel_ny": 0.39528406981062014
+  },
+  {
+   "inne": 0.9984175128577081,
+   "nytt": 0.2803231939163498,
+   "i_endane": 0.44184469311631064,
+   "endedel_ny": 0.42927756653992394
+  },
+  {
+   "inne": 0.999859164847546,
+   "nytt": 0.06320511974665172,
+   "i_endane": 1.0,
+   "endedel_ny": 0.369664181566273
+  },
+  {
+   "inne": 1.0,
+   "nytt": 0.021297192642787996,
+   "i_endane": 0.8205741626794258,
+   "endedel_ny": 0.33616956233759615
+  },
+  {
+   "inne": 0.9999079782828748,
+   "nytt": 0.05731636784268363,
+   "i_endane": 0.9445005045408678,
+   "endedel_ny": 0.41844997108155
+  },
+  {
+   "inne": 0.9991634599297307,
+   "nytt": 0.06789449040112377,
+   "i_endane": 1.0,
+   "endedel_ny": 0.4275011705946621
+  },
+  {
+   "inne": 0.9983976926774555,
+   "nytt": 0.11365576102418208,
+   "i_endane": 0.8285356695869838,
+   "endedel_ny": 0.2955903271692745
+  },
+  {
+   "inne": 1.0,
+   "nytt": 0.03514684641309581,
+   "i_endane": 1.0,
+   "endedel_ny": 0.2675333012357567
+  },
+  {
+   "inne": 0.9997789688898713,
+   "nytt": 0.013055257559503246,
+   "i_endane": 1.0,
+   "endedel_ny": 0.39433059985090096
+  },
+  {
+   "inne": 0.9998504337421478,
+   "nytt": 0.044863551935990856,
+   "i_endane": 1.0,
+   "endedel_ny": 0.36376625232176024
+  },
+  {
+   "inne": 1.0,
+   "nytt": 0.06485587583148558,
+   "i_endane": 1.0,
+   "endedel_ny": 0.286169623059867
+  },
+  {
+   "inne": 0.999751274717075,
+   "nytt": 0.032727710263506196,
+   "i_endane": 0.7647058823529411,
+   "endedel_ny": 0.26182168210804957
+  },
+  {
+   "inne": 0.9998403321092129,
+   "nytt": 0.017609914891948072,
+   "i_endane": 0.46325167037861914,
+   "endedel_ny": 0.2950935404165196
+  },
+  {
+   "inne": 0.9998118532455316,
+   "nytt": 0.03911759387619794,
+   "i_endane": 1.0,
+   "endedel_ny": 0.34542824422879875
+  },
+  {
+   "inne": 0.9985047846889952,
+   "nytt": 0.1436265709156194,
+   "i_endane": 0.0,
+   "endedel_ny": 0.26904334444729416
+  },
+  {
+   "inne": 0.9996673320026613,
+   "nytt": 0.05107760322096787,
+   "i_endane": 0.49149922720247297,
+   "endedel_ny": 0.2749664482513618
+  },
+  {
+   "inne": 0.9998216515070447,
+   "nytt": 0.014069644741470278,
+   "i_endane": 0.6375,
+   "endedel_ny": 0.3216672529018642
+  },
+  {
+   "inne": 0.9897251542501657,
+   "nytt": 0.21841464151247308,
+   "i_endane": 0.13891961651917403,
+   "endedel_ny": 0.3457426460225099
+  }
+ ],
+ "mannskap_gonger_takt_delt_paa_lengd": {
+  "skip": 592,
+  "median": 0.908,
+  "kvartilar": [
+   0.667,
+   1.238
+  ]
+ },
+ "merknad": "Rastrering med 2 mm i felles kartramme; endefemdelane er dei ytste 20 % av lengda til den nyare versjonen i kvar ende. Takt 0,051 m.",
+ "sirkel": {
+  "moyano_aspeberget": {
+   "skalgroper": 530,
+   "figurar": 1235,
+   "ringar": 18,
+   "hjul": 10,
+   "spiralar": 6,
+   "triskelar": 3,
+   "soler": 3
+  },
+  "runde_hjul_i_atlaset": {
+   "krav": "ytre omriss med rundleik minst 0,8 og sideforhold høgst 1,25; rom ordna kring midten",
+   "n": 267,
+   "rom": {
+    "1": 149,
+    "2": 4,
+    "3": 2,
+    "4": 88,
+    "5": 4,
+    "6": 5,
+    "7": 3,
+    "8": 8,
+    "9": 3,
+    "19": 1
+   },
+   "med_auga_av_dei_22_andre": "dei fleste kross eller åtte eiker med nav eller broten eik; to med éin diameter; eitt med seks eiker"
+  },
+  "doeme": {
+   "ring": {
+    "id": "hr_9ea415bd47c5_008",
+    "stad": "Askekärr Svenneby / Svenneby 19:1"
+   },
+   "kvarandre": {
+    "id": "hr_9cdc64deec3b_003",
+    "stad": "Bräcke Brastad / Brastad 141:2"
+   },
+   "spiral": {
+    "id": "hr_c4c829c9668e_003",
+    "stad": "Rished Askum / Askum 68:2"
+   },
+   "kross": {
+    "id": "fg_ff3257d19414_new-shfa-130125-c30",
+    "stad": "Kiviksgraven Södra Mellby / Södra Mellby 42:1"
+   },
+   "atte": {
+    "id": "fg_893636824ec1_new-shfa-112835-c245",
+    "stad": "Backa Brastad / Brastad 18:1"
+   },
+   "triskele": {
+    "id": "fg_9dcaaffed039_new-shfa-110111-c247",
+    "stad": "Aspeberget Tanum baksidan / Tanum 18:1"
+   },
+   "prikk": {
+    "id": "fg_c06e04c05552_new-shfa-113340-g57",
+    "stad": "Björke Skee / Skee 602:2"
+   },
+   "skive": {
+    "id": "fg_7efbefcf536e_new-bro-7-1-central-right-round-mark-b",
+    "stad": "Övre Störreberg Bro / Bro 7:1"
+   },
+   "sol": {
+    "id": "fg_645c4c736e08_new-shfa-108975-c646",
+    "stad": "Fossum Tanum / Tanum 255:1"
+   },
+   "lysestake": {
+    "id": "fg_26a607104fd7_new-shfa-115291-c225",
+    "stad": "Borg Skälv Norrköping / Borg 176:1"
+   },
+   "lysestake_ring": {
+    "id": "hr_26a607104fd7_001",
+    "stad": "Borg Skälv Norrköping / Borg 176:1"
+   }
+  }
+ },
+ "menneske": {
+  "n": 461,
+  "hogd_mot_breidd_median": 1.9,
+  "armspenn_median": 0.39,
+  "bein_frå_kvarandre": 263,
+  "kropp": {
+   "strek": 203,
+   "flate": 132,
+   "omriss": 126
+  },
+  "armhogd_frå_toppen_kvartilar": [
+   0.212,
+   0.356,
+   0.508
+  ]
+ },
+ "samansetjingar": {
+  "aspeberget_menneske": 139,
+  "rører_skip": 23,
+  "på_dekket": {
+   "menneske": [
+    252,
+    275,
+    626,
+    660
+   ],
+   "skip": [
+    [
+     293,
+     299
+    ],
+    [
+     272
+    ],
+    [
+     625
+    ],
+    [
+     718
+    ]
+   ]
+  },
+  "av_dei_andre_like_store_eller_større": "13 av 19",
+  "bohuslän_skip_med_mannskap": "592 av 746",
+  "hjul_i_kroppen": [
+   "Slänge, Tanum 158:1",
+   "Holländaröd, Brastad 139:1",
+   "Valla Östergård, Tossene 17:1",
+   "Aspeberget, Tanum 12:1"
+  ],
+  "tanum_12_1": {
+   "krigar": 267,
+   "krigar_cm": 61.1,
+   "hjul": 90,
+   "hjul_cm": 14.7,
+   "hjul_over_føtene_del_av_høgda": 0.36,
+   "stort_hjul": 255,
+   "stort_hjul_cm": 80.6,
+   "sol": 64,
+   "sol_cm": 72.9
+  }
+ }
+}

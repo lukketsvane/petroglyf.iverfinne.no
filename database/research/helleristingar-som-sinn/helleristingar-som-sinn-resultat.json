@@ -1,0 +1,622 @@
+{
+ "preregistrering": {
+  "skrive": "2026-12-02T19:13:14+00:00",
+  "korpus": "atlas/ i lukketsvane/petroglyf.iverfinne.no, commit ce89eac; utelukkingslistene er brukte; berre svart-kvitt-kalkeringar med 3-50 % blekk ved 64 px",
+  "former": {
+   "skip": "bronze_age_ship, 3665 spor; hovudutval 1894 skipsliknande (17 av 40 formklynger, valde med auget frå medoidane)",
+   "menneske": "anthropomorph, 1219 spor"
+  },
+  "frø": 20261202,
+  "test1_rom": {
+   "spørsmål": "Har formrommet haugar, eller er det éin sky?",
+   "mål": "middelavstand til 5. næraste nabo i dei 20 fyrste PCA-aksane (64 px silhuettar)",
+   "null": "200 stokkingar der kvar akse blir permutert for seg: same fordeling langs kvar akse, ingen samanheng mellom dei",
+   "krav": "observert/null < 0,90 og observert lågare enn alle 200 stokkingar"
+  },
+  "test2_setpunkt_bergflata": {
+   "spørsmål": "Liknar naboar på same ark meir enn fjerne figurar på same ark?",
+   "mål": "Spearman-rho per ark mellom formavstand (akseretta, speglingsfri, 32 px) og avstand på arket; formavstanden er justert for storleiksskilnad; median over ark med minst 4 figurar",
+   "null": "1000 permutasjonar av posisjonane innanfor kvart ark",
+   "krav": "lokal likskap: median rho >= 0,05 og p < 0,01. ingen lokal likskap: 95 % bootstrap-intervall heilt innanfor +-0,05. elles uavgjort",
+   "tolking": "lokal likskap passar med kopiering av naboen eller same hand; ingen lokal likskap passar med eitt felles setpunkt. registratoren er den same innanfor arket"
+  },
+  "test3_middel": {
+   "spørsmål": "Er forma den same når storleiken endrar seg?",
+   "modell": "faste effektar per ark: y - arkmiddel = b (ln lengd - arkmiddel); ark med minst 2 figurar",
+   "utfall": {
+    "strek": "ln absolutt strekbreidd (b = 0: reiskapen er fast; b = 1: teikninga er skalert)",
+    "proporsjon": "ln elongasjon (hovudakse/tverrakse)",
+    "detalj": "ln omkrins per lengd"
+   },
+   "uvisse": "2000 klyngebootstrap over ark; null: 2000 permutasjonar av lengd innanfor ark",
+   "krav": {
+    "reiskapen skalerer ikkje": "øvre grense for b_strek < 0,5",
+    "proporsjonen held": "intervallet for b_proporsjon heilt innanfor +-0,15",
+    "detaljen veks": "b_detalj > 0 og p < 0,01"
+   },
+   "dom": "bestått (same mål, ulike middel) om proporsjonen held og reiskapen ikkje skalerer"
+  },
+  "test5_økonomi": {
+   "spørsmål": "Gjev eit lite minne meir att for ekte skip enn for same blekk utan forma?",
+   "mål": "overlapp (Jaccard) mellom spor og rekonstruksjon frå k PCA-aksar, k = 1..128, 5-falda kryssvalidering",
+   "null": {
+    "stokka blekk": "same spor med dei åtte loddrette stripene permuterte",
+    "anna form": "like mange menneskespor gjennom skipsminnet"
+   },
+   "krav": "ekte > stokka for kvar k >= 8 (para forteiknstest, p < 0,01) og margin ved k = 32 >= 0,10"
+  },
+  "test6_binding": {
+   "spørsmål": "Rettar figurane på same ark seg etter kvarandre?",
+   "mål": "R = |middel av exp(2i theta)| per ark for figurar med elongasjon >= 2; median over ark med minst 4 slike",
+   "null": "2000 stokkingar av retningane på tvers av alle ark, same tal figurar per ark",
+   "krav": "observert median - null-median >= 0,10 og p < 0,01"
+  },
+  "test6_fotavtrykk": {
+   "skildring": "einingar ikkje breiare enn 100, 10, 1 og 0,1 km (complete linkage) for alle 6306 skipsspor; ingen krav"
+  },
+  "atterhald": [
+   "motivklassane er sette per ark og er ikkje stadfesta figur for figur",
+   "dateringane er malar per felt; tid er halden utanfor",
+   "99 % av skipa kjem frå eitt arkiv (SHFA)",
+   "miniatyrane er forenkla vektorspor; tynne strekar i store figurar kan vere fortjukka"
+  ]
+ },
+ "test1_rom": {
+  "resultat": {
+   "skip, skipsliknande": {
+    "utval": "skip, skipsliknande",
+    "spor": 1894,
+    "observert": 7.63,
+    "null": 8.727,
+    "høve": 0.874,
+    "null_min": 8.698,
+    "p": 0.005
+   },
+   "skip, alle skjerma": {
+    "utval": "skip, alle skjerma",
+    "spor": 3665,
+    "observert": 6.537,
+    "null": 8.479,
+    "høve": 0.771,
+    "null_min": 8.463,
+    "p": 0.005
+   },
+   "menneske, alle skjerma": {
+    "utval": "menneske, alle skjerma",
+    "spor": 1219,
+    "observert": 9.189,
+    "null": 10.389,
+    "høve": 0.885,
+    "null_min": 10.339,
+    "p": 0.005
+   }
+  },
+  "krav": {
+   "krav": "høve < 0,90 og under alle 200 stokkingar",
+   "dom": "bestått"
+  }
+ },
+ "test2_setpunkt_bergflata": {
+  "resultat": {
+   "skip, skipsliknande": {
+    "utval": "skip, skipsliknande",
+    "ark": 124,
+    "figurar": 657,
+    "par": 1627,
+    "beta_storleik": 0.916,
+    "median_rho": 0.023,
+    "median_rho_ujustert": 0.095,
+    "ki95": [
+     -0.069,
+     0.14
+    ],
+    "null_95": [
+     -0.102,
+     0.054
+    ],
+    "p": 0.1259,
+    "del_ark_positiv": 0.532
+   },
+   "skip, skipsliknande i alle retningar": {
+    "utval": "skip, skipsliknande i alle retningar",
+    "ark": 162,
+    "figurar": 914,
+    "par": 2511,
+    "beta_storleik": 0.981,
+    "median_rho": 0.03,
+    "median_rho_ujustert": 0.033,
+    "ki95": [
+     -0.055,
+     0.086
+    ],
+    "null_95": [
+     -0.086,
+     0.029
+    ],
+    "p": 0.019,
+    "del_ark_positiv": 0.519
+   },
+   "skip, alle skjerma": {
+    "utval": "skip, alle skjerma",
+    "ark": 382,
+    "figurar": 2294,
+    "par": 6971,
+    "beta_storleik": 1.089,
+    "median_rho": 0.03,
+    "median_rho_ujustert": 0.018,
+    "ki95": [
+     -0.014,
+     0.086
+    ],
+    "null_95": [
+     -0.063,
+     0.023
+    ],
+    "p": 0.001,
+    "del_ark_positiv": 0.521
+   }
+  },
+  "krav": {
+   "krav": "lokal likskap: median rho >= 0,05 og p < 0,01; ingen lokal likskap: KI heilt innanfor +-0,05",
+   "dom": "uavgjort"
+  }
+ },
+ "test3_middel": {
+  "resultat": {
+   "skip, skipsliknande": {
+    "utval": "skip, skipsliknande",
+    "ark": 474,
+    "figurar": 1487,
+    "median_lengdeforhold_størst_minst": 2.08,
+    "strek": {
+     "b": 0.181,
+     "ki95": [
+      0.142,
+      0.22
+     ],
+     "p_perm": 0.0005
+    },
+    "proporsjon": {
+     "b": 0.082,
+     "ki95": [
+      0.029,
+      0.133
+     ],
+     "p_perm": 0.0005
+    },
+    "detalj": {
+     "b": 0.42,
+     "ki95": [
+      0.383,
+      0.459
+     ],
+     "p_perm": 0.0005
+    }
+   },
+   "skip, alle skjerma": {
+    "utval": "skip, alle skjerma",
+    "ark": 810,
+    "figurar": 3316,
+    "median_lengdeforhold_størst_minst": 2.69,
+    "strek": {
+     "b": 0.171,
+     "ki95": [
+      0.143,
+      0.197
+     ],
+     "p_perm": 0.0005
+    },
+    "proporsjon": {
+     "b": 0.108,
+     "ki95": [
+      0.068,
+      0.147
+     ],
+     "p_perm": 0.0005
+    },
+    "detalj": {
+     "b": 0.332,
+     "ki95": [
+      0.304,
+      0.361
+     ],
+     "p_perm": 0.0005
+    }
+   },
+   "menneske, alle skjerma": {
+    "utval": "menneske, alle skjerma",
+    "ark": 297,
+    "figurar": 1003,
+    "median_lengdeforhold_størst_minst": 2.14,
+    "strek": {
+     "b": 0.142,
+     "ki95": [
+      0.088,
+      0.197
+     ],
+     "p_perm": 0.0005
+    },
+    "proporsjon": {
+     "b": -0.011,
+     "ki95": [
+      -0.078,
+      0.056
+     ],
+     "p_perm": 0.7206
+    },
+    "detalj": {
+     "b": 0.411,
+     "ki95": [
+      0.361,
+      0.46
+     ],
+     "p_perm": 0.0005
+    }
+   }
+  },
+  "krav": {
+   "reiskapen skalerer ikkje": true,
+   "proporsjonen held": true,
+   "detaljen veks": true,
+   "dom": "bestått"
+  }
+ },
+ "test5_økonomi": {
+  "resultat": {
+   "skip, skipsliknande": {
+    "utval": "skip, skipsliknande; anna form: menneske",
+    "spor": 1894,
+    "k": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64,
+     128
+    ],
+    "ekte": [
+     0.296,
+     0.296,
+     0.369,
+     0.447,
+     0.526,
+     0.612,
+     0.699,
+     0.784
+    ],
+    "stokka": [
+     0.218,
+     0.188,
+     0.184,
+     0.252,
+     0.313,
+     0.399,
+     0.507,
+     0.625
+    ],
+    "anna": [
+     0.092,
+     0.072,
+     0.037,
+     0.054,
+     0.128,
+     0.195,
+     0.285,
+     0.375
+    ],
+    "p_forteikn": [
+     2.2734485056426072e-290,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "margin_32": 0.213
+   },
+   "menneske, alle skjerma": {
+    "utval": "menneske; anna form: skip",
+    "spor": 1219,
+    "k": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64,
+     128
+    ],
+    "ekte": [
+     0.141,
+     0.185,
+     0.257,
+     0.33,
+     0.422,
+     0.525,
+     0.627,
+     0.72
+    ],
+    "stokka": [
+     0.007,
+     0.01,
+     0.051,
+     0.088,
+     0.168,
+     0.239,
+     0.317,
+     0.406
+    ],
+    "anna": [
+     0.002,
+     0.002,
+     0.02,
+     0.08,
+     0.153,
+     0.266,
+     0.373,
+     0.485
+    ],
+    "p_forteikn": [
+     3.2728937241343517e-155,
+     4.548115150006623e-180,
+     2.6537832055915665e-202,
+     4.712569192273067e-237,
+     1.2963896308238e-261,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "margin_32": 0.286
+   }
+  },
+  "krav": {
+   "ekte > stokka for k >= 8, p < 0,01": true,
+   "margin ved 32 >= 0,10": true,
+   "dom": "bestått"
+  }
+ },
+ "test6_binding": {
+  "resultat": {
+   "skip, skipsliknande": {
+    "utval": "skip, skipsliknande",
+    "ark": 118,
+    "figurar": 621,
+    "median_R": 0.98,
+    "null_median": 0.974,
+    "null_95": [
+     0.971,
+     0.978
+    ],
+    "uniform_median": 0.386,
+    "skilnad": 0.006,
+    "p": 0.001,
+    "del_ark_R_over_0_9": 0.983
+   },
+   "skip, alle skjerma": {
+    "utval": "skip, alle skjerma",
+    "ark": 331,
+    "figurar": 1896,
+    "median_R": 0.944,
+    "null_median": 0.712,
+    "null_95": [
+     0.687,
+     0.739
+    ],
+    "uniform_median": 0.371,
+    "skilnad": 0.232,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.598
+   },
+   "menneske, alle skjerma": {
+    "utval": "menneske, alle skjerma",
+    "ark": 67,
+    "figurar": 362,
+    "median_R": 0.915,
+    "null_median": 0.813,
+    "null_95": [
+     0.76,
+     0.861
+    ],
+    "uniform_median": 0.381,
+    "skilnad": 0.102,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.582
+   },
+   "skip, skipsliknande i alle retningar (post hoc)": {
+    "utval": "skip, skipsliknande i alle retningar (post hoc)",
+    "ark": 156,
+    "figurar": 866,
+    "median_R": 0.958,
+    "null_median": 0.748,
+    "null_95": [
+     0.706,
+     0.794
+    ],
+    "uniform_median": 0.376,
+    "skilnad": 0.211,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.679
+   },
+   "skip, frottasje (direkte avtrykk)": {
+    "utval": "skip, frottasje (direkte avtrykk)",
+    "ark": 68,
+    "figurar": 469,
+    "median_R": 0.936,
+    "null_median": 0.681,
+    "null_95": [
+     0.636,
+     0.731
+    ],
+    "uniform_median": 0.343,
+    "skilnad": 0.255,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.588
+   },
+   "skip, 3D (direkte avtrykk)": {
+    "utval": "skip, 3D (direkte avtrykk)",
+    "ark": 26,
+    "figurar": 202,
+    "median_R": 0.915,
+    "null_median": 0.692,
+    "null_95": [
+     0.633,
+     0.758
+    ],
+    "uniform_median": 0.327,
+    "skilnad": 0.223,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.615
+   },
+   "skip, frottasje og 3D (direkte avtrykk)": {
+    "utval": "skip, frottasje og 3D (direkte avtrykk)",
+    "ark": 94,
+    "figurar": 671,
+    "median_R": 0.933,
+    "null_median": 0.685,
+    "null_95": [
+     0.649,
+     0.726
+    ],
+    "uniform_median": 0.337,
+    "skilnad": 0.248,
+    "p": 0.0005,
+    "del_ark_R_over_0_9": 0.596
+   }
+  },
+  "par_med_avstand": {
+   "kalkeringar, skipsliknande i alle retningar; avstand > 1 x lengd": {
+    "utval": "kalkeringar, skipsliknande i alle retningar",
+    "ark": 429,
+    "par": 2511,
+    "middel_cos2": 0.679,
+    "null": 0.539,
+    "null_95": [
+     0.503,
+     0.575
+    ],
+    "p": 0.0005
+   },
+   "kalkeringar, skipsliknande i alle retningar; avstand > 2 x lengd": {
+    "utval": "kalkeringar, skipsliknande i alle retningar",
+    "ark": 342,
+    "par": 1824,
+    "middel_cos2": 0.662,
+    "null": 0.54,
+    "null_95": [
+     0.496,
+     0.584
+    ],
+    "p": 0.0005
+   },
+   "frottasje og 3D (direkte avtrykk); avstand > 1 x lengd": {
+    "utval": "frottasje og 3D (direkte avtrykk)",
+    "ark": 148,
+    "par": 2342,
+    "middel_cos2": 0.672,
+    "null": 0.46,
+    "null_95": [
+     0.403,
+     0.514
+    ],
+    "p": 0.0005
+   },
+   "frottasje og 3D (direkte avtrykk); avstand > 2 x lengd": {
+    "utval": "frottasje og 3D (direkte avtrykk)",
+    "ark": 133,
+    "par": 1726,
+    "middel_cos2": 0.652,
+    "null": 0.459,
+    "null_95": [
+     0.399,
+     0.517
+    ],
+    "p": 0.0005
+   },
+   "menneske, kalkeringar; avstand > 1 x lengd": {
+    "utval": "menneske, kalkeringar",
+    "ark": 224,
+    "par": 1030,
+    "middel_cos2": 0.739,
+    "null": 0.637,
+    "null_95": [
+     0.596,
+     0.676
+    ],
+    "p": 0.0005
+   },
+   "menneske, kalkeringar; avstand > 2 x lengd": {
+    "utval": "menneske, kalkeringar",
+    "ark": 188,
+    "par": 761,
+    "middel_cos2": 0.705,
+    "null": 0.636,
+    "null_95": [
+     0.589,
+     0.683
+    ],
+    "p": 0.002
+   }
+  },
+  "krav": {
+   "krav": "skilnad >= 0,10 og p < 0,01, skrive for hovudutvalet",
+   "dom_hovudutval": "ikkje bestått: takeffekt, utvalet er valt i nedteikna retning og er alt vassrett",
+   "post_hoc": "same krav på skipsliknande spor i alle retningar (same 17 klyngemalar, akseretta): oppfylt"
+  }
+ },
+ "test6_fotavtrykk": {
+  "skildring": "test6_fotavtrykk",
+  "rammer": [
+   {
+    "ramme": "Skandinavia",
+    "einingar": 17,
+    "i_ramma": 12,
+    "del_i_største": 0.759,
+    "spor": 6306,
+    "r90_km": 341.23,
+    "år_før": 500.0,
+    "år_etter": 700.0
+   },
+   {
+    "ramme": "Regionen",
+    "einingar": 15,
+    "i_ramma": 15,
+    "del_i_største": 0.154,
+    "spor": 4788,
+    "r90_km": 26.86,
+    "år_før": 100.0,
+    "år_etter": 100.0
+   },
+   {
+    "ramme": "Distriktet",
+    "einingar": 14,
+    "i_ramma": 13,
+    "del_i_største": 0.253,
+    "spor": 735,
+    "r90_km": 3.14,
+    "år_før": 500.0,
+    "år_etter": 700.0
+   },
+   {
+    "ramme": "Feltet",
+    "einingar": 10,
+    "i_ramma": 10,
+    "del_i_største": 0.199,
+    "spor": 186,
+    "r90_km": 0.35,
+    "år_før": 100.0,
+    "år_etter": 100.0
+   }
+  ],
+  "einingar_i_alt": {
+   "100.0": 17,
+   "10.0": 59,
+   "1.0": 264,
+   "0.1": 654
+  }
+ }
+}

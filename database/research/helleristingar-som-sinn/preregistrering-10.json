@@ -1,0 +1,53 @@
+{
+ "skrive": "2026-12-03T08:08:05+00:00",
+ "merknad": "Runde 10. Fem prøver skrivne før noko av utfalla under er rekna. Kjent frå før: runde 6 (skip innan 0,5 m: same fase R 0,81 og 0,80, alle par 0,85 og 0,84), runde 5 (hjørnet 82 % i det breie arkivet), runde 3 (fasane flyttar formtala lite), runde 9 (hjulmålføre uavgjort).",
+ "T10 same hand eller nabokopi": {
+  "spørsmål": "Er skip innan ein halv meter som høyrer til ulike fasar, likare enn skip frå ulike fasar langt unna? Same hand eller same økt kan ikkje spenne over fasar; nabokopi over tid kan.",
+  "materiale": "dei 706 skipa i Bohuslän, par innan 0,5 m med ulik fase",
+  "mål": "R som i runde 6, silhuett og tre tal; bakgrunn = par med ulik fase minst 10 km frå kvarandre",
+  "uvisse": "omtrekking av heile felt, 1999 gonger; null: formene stokka mellom alle skip, 1999 gonger",
+  "dom": {
+   "nabokopi over tid": "for silhuetten R under 0,90, øvre intervallgrense under 1,00 og p under 0,05",
+   "same hand": "heile intervallet for silhuetten innanfor 0,90 til 1,10",
+   "uavgjort": "elles"
+  }
+ },
+ "T12 hjulmålføre i eitt land": {
+  "spørsmål": "Står gradienten i hjultypane frå runde 9 att når berre svenske hjul er med, så arkiv og land ikkje kan lage han?",
+  "materiale": "dei svenske hjula i runde 9",
+  "mål, uvisse og dom": "som i preregistrering-9, med bakgrunn par over 100 km"
+ },
+ "T13 hjørnet gjennom periodane": {
+  "spørsmål": "Held hjørnet i kvar periode skipsliknande figurar i det breie arkivet er daterte til?",
+  "materiale": "dei skipsliknande kalkeringane i runde 5 etter støyreinsing, gruppert etter midtpunktet i dateringsspennet: før 1800 f.Kr., 1800–1100, 1100–500, etter 500 f.Kr.",
+  "dom": {
+   "same hjørne": "kvar periode med minst 50 figurar har minst 70 % i dei ni cellene",
+   "ikkje": "minst éin periode med minst 50 figurar under 50 %",
+   "uavgjort": "elles"
+  }
+ },
+ "T15 hjørnet i kvar fase": {
+  "spørsmål": "Held hjørnet i kvar av dei fem fasane i Bohuslän?",
+  "materiale": "dei 706 skipa",
+  "dom": {
+   "same hjørne": "minst 85 % i dei ni cellene i kvar fase",
+   "ikkje": "ein fase under 70 %",
+   "uavgjort": "elles"
+  }
+ },
+ "T21 skålgropene og handa": {
+  "spørsmål": "Har skålgroper, som ikkje har noko førebilete, same trinn i storleik ved ein halv meter? Er trinnet handa eller hoggsteinen si, skal det finnast her òg.",
+  "materiale": "dei 530 skålgropene på Aspeberget, diameter = 2 gonger kvadratrota av Area delt på pi; posisjon TA X og Y; felt RAAnr",
+  "mål": "R = middel av absolutt skilnad i log diameter for par i klassen delt på middelet for par minst 50 m frå kvarandre",
+  "uvisse": "omtrekking av heile felt, 1999 gonger; null: diametrane stokka mellom groper, 1999 gonger",
+  "dom": {
+   "trinn": "R under 0,90, øvre intervallgrense under 1,00 og p under 0,05",
+   "ikkje trinn": "heile intervallet innanfor 0,90 til 1,10",
+   "uavgjort": "elles"
+  }
+ },
+ "skildrande": [
+  "T11: R innan 0,5 m (same fase) for kvart av dei tre formtala åleine"
+ ],
+ "frø": 20261203
+}

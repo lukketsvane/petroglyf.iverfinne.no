@@ -1,16 +1,20 @@
-/helleristninger/
-/.petroglyf-import-*/
+/database/helleristninger/
+/database/helleristningar/
+/database/*.pdf
+/database/.petroglyf-import-*/
 __pycache__/
 
-/node_modules/
-/.next/
-/out/
+/website/node_modules/
+/website/.next/
+/website/out/
 
-/.venv/
-/data/
-/.local/
-/scripts/bedrock.py
+/database/.venv/
+/database/data/
+/database/.local/
+/database/results/
+/database/.claude/settings.local.json
+/database/scripts/bedrock.py
 .env
 .env.*
 !.env.example
-/notion_export*.zip
+/database/notion_export*.zip

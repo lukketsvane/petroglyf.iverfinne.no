@@ -1,0 +1,30 @@
+{
+ "skrive": "2026-12-03T07:52:50+00:00",
+ "merknad": "Runde 8. Skrive etter at parteljinga per avstandsklasse er sett (berre posisjonar og felt), og før noko formmål er jamført mellom par. Spørsmål: finst trinnet ved ein halv meter, som skipa i Bohuslän synte (skildrande i runde 6), òg for menneske på Aspeberget? Er trinnet handa si og ikkje skipet si, skal det finnast her òg.",
+ "kjent_frå_før": "runde 6: skip innan 0,5 m R = 0,81 (tre tal) og 0,80 (silhuett), 0,92 til 0,96 ut til 10 m; runde 3: menneske dreg menneske 1,64 gonger forventa; parteljinga: menneske 111 par frå 7 felt innan 0,5 m, 7 041 par over 50 m; dyr 37 par frå 4 felt innan 0,5 m",
+ "materiale": "Moyano Di Carlo, AspebergetFigures: Type Human, 144 etter at dei 24 eldre versjonane i omarbeidingskjeder er tekne ut, 11 felt; Animal, 76, 8 felt, berre skildrande; posisjon = midtpunkt i kartmeter (TA X og Y); felt = RAAnr",
+ "formmål": "silhuett som i runde 6: rasteret frå runde 3 (240 px) snudd etter ud, normert til maks 1, glatta med sigma 4 px, minka til 32 x 32 og vektoren normert til lengd 1; avstand = kvadratrota av 2 minus 2 gonger den største av cosinus til figuren og til spegelbiletet",
+ "klassar_m": [
+  0,
+  0.5,
+  2,
+  10,
+  50
+ ],
+ "bakgrunn": "par minst 50 m frå kvarandre (alle på ulike felt)",
+ "mål": "R = middelavstand i form i klassen delt på middelavstand i bakgrunnen",
+ "uvisse": "95 % intervall ved omtrekking av heile felt, 1999 gonger",
+ "null": "formene stokka mellom figurar av same type, 1999 gonger; einsidig p for at R er så låg",
+ "brukande_klasse": "minst 50 par frå minst 5 felt",
+ "dom_menneske_0_til_0,5_m": {
+  "trinn": "R under 0,90, øvre intervallgrense under 1,00 og p under 0,05",
+  "ikkje trinn": "heile intervallet innanfor 0,90 til 1,10",
+  "uavgjort": "elles"
+ },
+ "skildrande_utan_dom": [
+  "menneske i klassane 0,5 til 50 m",
+  "dyr i alle klassar"
+ ],
+ "tolking_fastsett_på_førehand": "Trinn stør at likskapen på kort hald høyrer til hogginga og ikkje til skipet, men skil framleis ikkje same hand eller same økt frå omhug. Ikkje trinn talar mot at trinnet hjå skipa er ein eigenskap ved hogginga.",
+ "frø": 20261203
+}
