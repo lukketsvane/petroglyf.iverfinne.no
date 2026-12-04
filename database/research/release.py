@@ -318,6 +318,10 @@ def validate_export(output):
 
 
 def build_card(counts, stats, provenance):
+    images = (
+        "https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/"
+        "47aa59a06947614772984c55a04f75552d031678/database/docs/images/morphology-20261202"
+    )
     configs = "\n".join(f"  - config_name: {name}\n    data_files:\n      - split: train\n        path: {name}.parquet" for name in KEYS)
     return f"""---
 pretty_name: Petroglyf Nordic Rock Art
@@ -339,7 +343,7 @@ configs:
 
 # Petroglyf: Nordic Rock Art
 
-![Corpus-scale overview of rock-art forms](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/corpus-overview.png)
+![Corpus-scale overview of rock-art forms]({images}/corpus-overview.png)
 
 Petroglyf is a research atlas of source-linked rock-art vectors, archaeological records and reconstructed compositions, beginning in the Nordic countries.
 
@@ -349,17 +353,17 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 
 ## Visual research
 
-![Corpus detail: 256 numbered display positions](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/corpus-detail.png)
+![Corpus detail: 256 numbered display positions]({images}/corpus-detail.png)
 
 *Exploratory archive overview and detail, not counts of authenticated carvings.*
 
-![Tree of forms: 50 archived traces in 25 shape clusters](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/tree-of-forms.png)
+![Tree of forms: 50 archived traces in 25 shape clusters]({images}/tree-of-forms.png)
 
-![Vessel morphology](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/vessel-morphology.png)
+![Vessel morphology]({images}/vessel-morphology.png)
 
-![Human morphology](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/human-morphology.png)
+![Human morphology]({images}/human-morphology.png)
 
-[Full morphology atlas](https://petroglyf.iverfinne.no/morphology.html) · [Selection, method and image hashes](https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/main/database/docs/images/morphology-20261202/selection.json)
+[Full morphology atlas](https://petroglyf.iverfinne.no/morphology.html) · [Selection, method and image hashes]({images}/selection.json)
 
 ## Dataset contents
 
