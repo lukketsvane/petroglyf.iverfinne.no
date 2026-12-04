@@ -222,6 +222,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "sud-maroc-wolff-ewague-2021.csv": (
+        "sud_maroc_wolff_ewague_2021",
+        "https://revues.imist.ma/index.php/BAM/fr_CA/article/download/33026/17032",
+        "5cb78f513b9ef0d49b2f56cf87d99aed34b5f750f00866cfac574698e6bda11c",
+        "engraving",
+    ),
     "adrar-metgourine-searight-2001.csv": (
         "adrar_metgourine_searight_2001",
         "https://eprints.bournemouth.ac.uk/381/1/Searight%2CSusan_Ph.D._2001.pdf#page=290",
