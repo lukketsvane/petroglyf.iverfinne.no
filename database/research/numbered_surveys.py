@@ -294,6 +294,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "foum-chenna-bravin-2023.csv": (
+        "foum_chenna_bravin_2023",
+        "https://www.academia.edu/101724261/Les_cavaliers_du_Maroc_dans_lart_rupestre_du_Haut_Atlas_et_de_la_vall%C3%A9e_du_Draa",
+        "be436f6e3389699e4452de1cc64b406ae9c0274dcd1dfcefe706c9abf4edcfa8",
+        "engraving",
+    ),
     "sud-maroc-wolff-ewague-2021.csv": (
         "sud_maroc_wolff_ewague_2021",
         "https://revues.imist.ma/index.php/BAM/fr_CA/article/download/33026/17032",

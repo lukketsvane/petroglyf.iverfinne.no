@@ -26,9 +26,10 @@ KINDS = {
 MOTIFS = {
     'animal': 'Animal', 'antelope': 'Antelope', 'anthropomorph': 'Human figure', 'axe_weapon': 'Axe or weapon',
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
-    'bronze_age_ship': 'Ship', 'canid': 'Canid', 'caprid': 'Caprid', 'chariot': 'Chariot', 'chariot_plough': 'Chariot or plough',
+    'bronze_age_ship': 'Ship', 'brooch': 'Brooch', 'camel': 'Camel', 'canid': 'Canid', 'caprid': 'Caprid',
+    'chariot': 'Chariot', 'chariot_plough': 'Chariot or plough',
     'circle': 'Circle', 'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
-    'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping',
+    'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping', 'dromedary': 'Dromedary',
     'elephant': 'Elephant', 'equid': 'Equid', 'felid': 'Felid', 'fish': 'Fish', 'foot': 'Footprint',
     'footprint': 'Footprint',
     'gazelle': 'Gazelle',
@@ -39,7 +40,8 @@ MOTIFS = {
     'meander': 'Meander', 'monkey': 'Monkey', 'oryx': 'Oryx', 'ostrich': 'Ostrich',
     'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
-    'sheep': 'Sheep', 'shield': 'Shield', 'ship': 'Ship', 'snake': 'Snake', 'spear': 'Spear', 'spiral': 'Spiral',
+    'scorpion': 'Scorpion', 'sheep': 'Sheep', 'shield': 'Shield', 'ship': 'Ship', 'snake': 'Snake',
+    'spear': 'Spear', 'spiral': 'Spiral',
     'tectiform': 'Tectiform', 'triangle': 'Triangle',
     'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
 }
