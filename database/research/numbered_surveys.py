@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "catazho-mosquera-2014.csv": (
+        "catazho_mosquera_2014",
+        "https://repositorio.puce.edu.ec/handle/123456789/21264",
+        "1af6a2c77736ea91def3e596dbead5ebed608a6cd0b073e24eee58096569c20c",
+        "engraving",
+    ),
     "siega-verde-alcolea-balbin-2006.csv": (
         "siega_verde_alcolea_balbin_2006",
         "https://www.academia.edu/103994607/SIEGA_VERDE_LIBRO_EDITADO",
