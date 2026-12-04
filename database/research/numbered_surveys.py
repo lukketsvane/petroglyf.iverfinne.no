@@ -327,13 +327,13 @@ DATASETS = {
     "brandberg-naib24-pager.csv": (
         "brandberg_naib24_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "c813212b2a9c8dda1590e95de8b57a98bec94d87ecd324f6fd6b3e386e25f18d",
+        "f4aafa334e82dd0d9fdb30591d391bd3f8212b74e1b61981efa050bda52e633f",
         "painting",
     ),
     "brandberg-naib15-pager.csv": (
         "brandberg_naib15_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "acd31f94a7ae81f2b076fee8f79a059389105206a96aa662229a0343c0bf1f4f",
+        "607a2e48daa83b42dfa8af0c0db5e8b2a21b2b52a61027598d851d14114ebdc6",
         "painting",
     ),
     "brandberg-naib23-pager.csv": (
@@ -345,13 +345,13 @@ DATASETS = {
     "brandberg-naib1-pager.csv": (
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "6f76f2f1de8e77012480ac8ad9c0fefaf019ce9292abc8aae3c477c18238b9de",
+        "d49bb626e2adc1becfe4df7c571f240751052176471ef1879a6bda5b22d75315",
         "painting",
     ),
     "brandberg-naib13-pager.csv": (
         "brandberg_naib13_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "ecf06c41f08be1a819ab7c2c7dbfd1d85b4dcf1961de2d49ae8b661f60d6fdf8",
+        "6829471427005349231586d77825a5f5c5eb1c6dc6e1632a2242ff8764909ba5",
         "painting",
     ),
     "brandberg-raiders1-pager.csv": (
@@ -466,6 +466,12 @@ DATASETS = {
         "brandberg_naib28_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "d0dc4d5f03fe98dcadbe16e5ffc3ef81929b4aa4ebb91f670de507f3f2ca18c7",
+        "painting",
+    ),
+    "brandberg-naib20-pager.csv": (
+        "brandberg_naib20_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "29eba6334f299e2114b6b42cc4c2935d67c70597424c94cd4f653a761734dbde",
         "painting",
     ),
     "brandberg-naib58-pager.csv": (
