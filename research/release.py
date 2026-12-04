@@ -14,6 +14,7 @@ import pyarrow.parquet as pq
 
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
 from .ingest import path_geometry
+from .nordbornholm import PANEL_SOURCE
 from .source_observations import RARAA_OUTLINE_SOURCES
 
 from .scenes import SCENE_COLUMNS, SCENE_KEYS
@@ -119,6 +120,13 @@ def write_registry_records(db, path):
         entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
                                 (key("nordbornholm_motif", record), site, "individual_motif", "DK", "ship")))
                        for (record,) in danish_ships)
+    danish_panels = db.execute("""
+        SELECT record_id FROM source_observations WHERE source_id=? AND identity_status='unique' ORDER BY record_id
+    """, (PANEL_SOURCE,)).fetchall()
+    require(not danish_panels or danish_ships, "Missing Hammersholm parent register record")
+    entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"], (key(PANEL_SOURCE, record),
+                        key("nordbornholm_site", "hammersholm"), "rock_art_surface", "DK", "rock_engraving")))
+                   for (record,) in danish_panels)
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
@@ -140,6 +148,9 @@ def validate_registry_records(table):
         elif country == "PT":
             require(kind == "individual_motif" and classification == "rock_engraving" and parent in outcrops,
                     "Invalid or unlinked Portuguese motif")
+        elif kind == "rock_art_surface":
+            require(country == "DK" and sites.get(parent) == country and classification == "rock_engraving",
+                    "Invalid or unlinked Danish rock-art surface")
         elif country == "DK":
             require(kind == "individual_motif" and classification == "ship" and sites.get(parent) == country,
                     "Invalid or unlinked Danish motif")

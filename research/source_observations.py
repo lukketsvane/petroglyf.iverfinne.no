@@ -13,11 +13,16 @@ import zipfile
 from zipfile import ZipFile
 
 from .ingest import path_geometry
+from . import nordbornholm
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 
 
 SOURCES = {
+    nordbornholm.PANEL_SOURCE: (
+        "rock_art_surface", nordbornholm.INDEX,
+        "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt", (nordbornholm.SNAPSHOT,),
+    ),
     "nordbornholm_motifs": (
         "individual_motif",
         "https://helleristninger-nordbornholm.dk/norre-herred/allinge-sandvig-sogn/h72",
@@ -378,7 +383,8 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
-        paths = [base / source_id / name for name in names]
+        directory = nordbornholm.SOURCE_ID if source_id == nordbornholm.PANEL_SOURCE else source_id
+        paths = [base / directory / name for name in names]
         if source_id in RARAA_OUTLINE_SOURCES and paths[0].is_file():
             listed = {row["filename"] for row in json.loads(paths[0].read_bytes())["records"]}
             if not listed or listed - set(names[1:]):
@@ -2265,6 +2271,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
             "hirada": hirada, "hirada_surfaces": hirada_surfaces, "hirada_scenes": hirada_scenes, "hirada_rocks": hirada_rocks,
             "hirada_sites": hirada_sites, "hirada_zones": hirada_zones,
             "bohuslan_report_16": bohuslan_report_16, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
