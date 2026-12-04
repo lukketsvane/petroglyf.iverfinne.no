@@ -40,6 +40,12 @@ BEAST_TECHNIQUES = {
 
 SOURCES = {
     **numbered_surveys.SOURCES,
+    "twyfelfontein_kinahan_2005": (
+        "rock_art_surface",
+        "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
+        "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
+        ("twyfelfontein-kinahan-2005-panels.csv",),
+    ),
     "cardiel_strobel_guichon_2018": (
         "rock_art_surface",
         "https://repositorio.filo.uba.ar/entities/publication/e57e30ac-8b3b-430d-a23c-2f19254aea53",
@@ -507,7 +513,7 @@ def inputs(archive):
             yield source_id, numbered_surveys.inventory(source_id)
             continue
         if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024", "lower_pecos_steelman_2025",
-                         "cardiel_strobel_guichon_2018"}:
+                         "cardiel_strobel_guichon_2018", "twyfelfontein_kinahan_2005"}:
             directory = Path(__file__).with_name("source-inventories")
             yield source_id, {name: (directory / name).read_bytes().replace(b"\r\n", b"\n") for name in names}
             continue
@@ -1045,6 +1051,17 @@ def chufin_graphic_motifs(files):
         attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
         attributes["source_table"] = inventory["source_table"]
         yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+
+
+def twyfelfontein_kinahan_panels(files):
+    data = files["twyfelfontein-kinahan-2005-panels.csv"]
+    if hashlib.sha256(data).hexdigest() != "6a71522430bd5677dac586e1f428ffa4df4ba5defc5a353dc296cdc22dbf89a5":
+        raise ValueError("Unexpected Twyfelfontein panel inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        panel = row["panel_id"]
+        yield f"twyfelfontein:{panel}", panel, "twyfelfontein:core-area", "unique", None, canonical({
+            "panel_id": panel, "source_locator": row["source_locator"],
+        })
 
 
 def cardiel_strobel_panels(files):
@@ -2704,6 +2721,7 @@ def apply(db, sources):
         load = {
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "cardiel_strobel_guichon_2018": cardiel_strobel_panels,
+            "twyfelfontein_kinahan_2005": twyfelfontein_kinahan_panels,
             "simanya_gran_2024": simanya_gran_2024,
             "orinoco_riris_2024": orinoco_riris_2024,
             "lower_pecos_steelman_2025": lower_pecos_steelman_2025,
