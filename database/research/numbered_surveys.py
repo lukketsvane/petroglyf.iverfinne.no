@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "pangal2-vera-1982.csv": (
+        "pangal2_vera_1982",
+        "https://www.mhnv.gob.cl/sites/www.mhnv.gob.cl/files/2021-11/1982%20%28Vol.%2015%29.pdf#page=11",
+        "6037d6750491f30fe7df8f00bec23ff8668372139b115b707edff2e3b401579b",
+        "engraving",
+    ),
+    "castle-hot-springs-wright-2026.csv": (
+        "castle_hot_springs_wright_2026",
+        "https://www.academia.edu/169489537/A_Study_of_Indigenous_Rock_Imagery_at_Castle_Hot_Springs_Castle_Creek_Central_Arizona",
+        "add5a3c3f8f0ce50e9f6b74d509a04c6b23441616f334cf41a01ed6abc61a9f8",
+        "engraving",
+    ),
     "los-casares-triguero-2024.csv": (
         "los_casares_triguero_2024",
         "https://www.academia.edu/117301964/SIGNOS_RUPESTRES_PALEOL%C3%8DTICOS_EN_EL_CENTRO_PENINSULAR_La_cueva_de_Los_Casares_como_caso_de_estudio",
