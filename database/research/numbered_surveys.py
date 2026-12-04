@@ -348,6 +348,42 @@ DATASETS = {
         "8f4db85eae04dabeccb87f52740f9fda8202470960fd0854fafd8ff5e546ff8b",
         "engraving",
     ),
+    "brandberg-naib6-pager.csv": (
+        "brandberg_naib6_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "7ed50d0f1bfb585e42e4ff784c292648795fa6d6f8d0e83ee344cf06329474a1",
+        "painting",
+    ),
+    "brandberg-naib7-pager.csv": (
+        "brandberg_naib7_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "113c2a5e7a7cba060bc448c14eb3c9aa9e990cb6d32471e034024a9690eb1859",
+        "painting",
+    ),
+    "brandberg-naib8-pager.csv": (
+        "brandberg_naib8_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "ba33985217bdb21c2fd92a0f5605f4706b704b8bf8fcaba47e1b77703a7bf586",
+        "painting",
+    ),
+    "brandberg-naib9-pager.csv": (
+        "brandberg_naib9_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "0d9192abe5311b97a826cb20a842014a350838569909d0c0dfce19b319d0dca8",
+        "painting",
+    ),
+    "brandberg-naib17-pager.csv": (
+        "brandberg_naib17_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "43efb2b5ca50c9e2c4c0c19e58ec607b93e30ea6897ab91a3397ca84e4359c8d",
+        "painting",
+    ),
+    "brandberg-naib18-pager.csv": (
+        "brandberg_naib18_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "c4617352593fdbb98d8f26381e7e473d85772cac82af28fd094726168b99c6f4",
+        "painting",
+    ),
     "brandberg-naib58-pager.csv": (
         "brandberg_naib58_pager",
         "https://doi.org/10.18716/hbi/ap12",
