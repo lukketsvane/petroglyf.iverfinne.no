@@ -1,0 +1,464 @@
+{
+  "source_dataset": "lukketsvane/petroglyf",
+  "source_revision": "d6f7d04c845c72d1d29e5fa9d3c6e691cbdaa07f",
+  "method": {
+    "normalization": "96x96, original orientation, isotropic scale, centered tight bounds; even-odd fill; binary threshold >127",
+    "distance": "Jaccard",
+    "linkage": "average, optimal leaf ordering",
+    "display": "last 25 clusters; up to three actual medoid-ranked examples; no ancestry inferred"
+  },
+  "leaves": [
+    {
+      "members": [
+        "hr_076dfbc595ab_000"
+      ],
+      "examples": [
+        "hr_076dfbc595ab_000"
+      ]
+    },
+    {
+      "members": [
+        "hr_3b7ecb8192f0_001"
+      ],
+      "examples": [
+        "hr_3b7ecb8192f0_001"
+      ]
+    },
+    {
+      "members": [
+        "hr_b2355796b25a_000"
+      ],
+      "examples": [
+        "hr_b2355796b25a_000"
+      ]
+    },
+    {
+      "members": [
+        "hr_b2355796b25a_006",
+        "hr_9ac438d8f484_002"
+      ],
+      "examples": [
+        "hr_b2355796b25a_006",
+        "hr_9ac438d8f484_002"
+      ]
+    },
+    {
+      "members": [
+        "hr_9ac438d8f484_008"
+      ],
+      "examples": [
+        "hr_9ac438d8f484_008"
+      ]
+    },
+    {
+      "members": [
+        "hr_3650f2e8b2ef_005"
+      ],
+      "examples": [
+        "hr_3650f2e8b2ef_005"
+      ]
+    },
+    {
+      "members": [
+        "hr_55309e897dfb_002",
+        "hr_8931f65f87f3_003",
+        "hr_248d4f5eb92c_000",
+        "hr_74429a62cbce_008",
+        "hr_864fce8d754e_014",
+        "hr_7d1682daab22_004",
+        "hr_7d1682daab22_005"
+      ],
+      "examples": [
+        "hr_248d4f5eb92c_000",
+        "hr_74429a62cbce_008",
+        "hr_864fce8d754e_014"
+      ]
+    },
+    {
+      "members": [
+        "hr_7b67621c180b_001"
+      ],
+      "examples": [
+        "hr_7b67621c180b_001"
+      ]
+    },
+    {
+      "members": [
+        "hr_9ac438d8f484_004",
+        "hr_7efbefcf536e_002"
+      ],
+      "examples": [
+        "hr_9ac438d8f484_004",
+        "hr_7efbefcf536e_002"
+      ]
+    },
+    {
+      "members": [
+        "hr_99dccc7addae_017"
+      ],
+      "examples": [
+        "hr_99dccc7addae_017"
+      ]
+    },
+    {
+      "members": [
+        "hr_b25d97b03e8c_000",
+        "hr_9cdc64deec3b_003",
+        "hr_c8229f75631d_008",
+        "hr_7a30e51ff8b4_000"
+      ],
+      "examples": [
+        "hr_9cdc64deec3b_003",
+        "hr_b25d97b03e8c_000",
+        "hr_c8229f75631d_008"
+      ]
+    },
+    {
+      "members": [
+        "hr_7725a36d92f9_001"
+      ],
+      "examples": [
+        "hr_7725a36d92f9_001"
+      ]
+    },
+    {
+      "members": [
+        "hr_b2388643b0e8_002"
+      ],
+      "examples": [
+        "hr_b2388643b0e8_002"
+      ]
+    },
+    {
+      "members": [
+        "hr_c8229f75631d_002"
+      ],
+      "examples": [
+        "hr_c8229f75631d_002"
+      ]
+    },
+    {
+      "members": [
+        "hr_7efbefcf536e_017"
+      ],
+      "examples": [
+        "hr_7efbefcf536e_017"
+      ]
+    },
+    {
+      "members": [
+        "hr_c9039c66cb9b_012",
+        "hr_7c662eb178b5_000",
+        "hr_9dcaaffed039_005",
+        "hr_b3888c668815_001",
+        "hr_c9039c66cb9b_017",
+        "hr_b3b0202222c5_000",
+        "hr_9c676a813627_000",
+        "hr_3b7ecb8192f0_002",
+        "hr_c9039c66cb9b_011",
+        "hr_c757ba7c9b55_001",
+        "hr_c8229f75631d_007",
+        "hr_7f0199bd8260_000",
+        "hr_78e6a9c62968_003",
+        "hr_7bab4368c055_002",
+        "hr_3b417cfc93a6_002"
+      ],
+      "examples": [
+        "hr_c757ba7c9b55_001",
+        "hr_c8229f75631d_007",
+        "hr_c9039c66cb9b_011"
+      ]
+    },
+    {
+      "members": [
+        "hr_3b8fa9a17127_001"
+      ],
+      "examples": [
+        "hr_3b8fa9a17127_001"
+      ]
+    },
+    {
+      "members": [
+        "hr_9d26de8c35a7_000"
+      ],
+      "examples": [
+        "hr_9d26de8c35a7_000"
+      ]
+    },
+    {
+      "members": [
+        "hr_7efbefcf536e_014"
+      ],
+      "examples": [
+        "hr_7efbefcf536e_014"
+      ]
+    },
+    {
+      "members": [
+        "hr_9cdc64deec3b_001"
+      ],
+      "examples": [
+        "hr_9cdc64deec3b_001"
+      ]
+    },
+    {
+      "members": [
+        "hr_b2355796b25a_005"
+      ],
+      "examples": [
+        "hr_b2355796b25a_005"
+      ]
+    },
+    {
+      "members": [
+        "hr_3c720167d12c_006"
+      ],
+      "examples": [
+        "hr_3c720167d12c_006"
+      ]
+    },
+    {
+      "members": [
+        "hr_f32c9d84a02e_007"
+      ],
+      "examples": [
+        "hr_f32c9d84a02e_007"
+      ]
+    },
+    {
+      "members": [
+        "hr_3eb91779cf9b_000"
+      ],
+      "examples": [
+        "hr_3eb91779cf9b_000"
+      ]
+    },
+    {
+      "members": [
+        "hr_c978795bce6f_000"
+      ],
+      "examples": [
+        "hr_c978795bce6f_000"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hr_3650f2e8b2ef_005",
+      "path_sha256": "77a93a1b12de8aba86b39664ad57fdc4e7571acdaf26fadd09d72e9aacac5f54"
+    },
+    {
+      "id": "hr_f32c9d84a02e_007",
+      "path_sha256": "4d749057311619d71d040dcd661b2e0569fbc3cd07b81e9c62591af812351c4e"
+    },
+    {
+      "id": "hr_7b67621c180b_001",
+      "path_sha256": "f27e8d2745fa41e84ca43b56e01cccfb8f0021a1981887fc17507143f9018b9f"
+    },
+    {
+      "id": "hr_3eb91779cf9b_000",
+      "path_sha256": "1ad9280877a2f0c48e55569e3088e8cd6ae381306d4a521247b0afd7bead86fe"
+    },
+    {
+      "id": "hr_076dfbc595ab_000",
+      "path_sha256": "d3b86af43e26fb130c9748c9e96d656942a61ea25e1880eac4a562867ca4a9c8"
+    },
+    {
+      "id": "hr_74429a62cbce_008",
+      "path_sha256": "d91ec14685facce1bce21dfe09754cb8b96d0dd54a739fe76a5870dbc579ce47"
+    },
+    {
+      "id": "hr_248d4f5eb92c_000",
+      "path_sha256": "9ebd5b182b8e063c5dbae76b856b791eb07f394de5020b462cd7576e09dcad9f"
+    },
+    {
+      "id": "hr_c978795bce6f_000",
+      "path_sha256": "0029ab78c4998899f60f9761313dd166de85929050836b96199c5d2b2a227a8b"
+    },
+    {
+      "id": "hr_8931f65f87f3_003",
+      "path_sha256": "4e540465a2128dcac71173c53c72657a14492be297a5945b0987be68c53f1100"
+    },
+    {
+      "id": "hr_55309e897dfb_002",
+      "path_sha256": "269281ca588beff0dbf21ab1cfe14c4a910d8169ab143a267ddffb7c5ba1def8"
+    },
+    {
+      "id": "hr_7d1682daab22_005",
+      "path_sha256": "fc0ac624f9d94c7dc4541028954fa065d18671c99d960f3bf605c56e4ea5f3d6"
+    },
+    {
+      "id": "hr_864fce8d754e_014",
+      "path_sha256": "88a0d82e596e6a4380961be7a88b02a2fdf1417b5ea4a955bceaf620dba38ed6"
+    },
+    {
+      "id": "hr_b2355796b25a_006",
+      "path_sha256": "3131e70c9c1674e2a91ccca1abefb1b960825f82cf55e91b4074b6aa9f537fba"
+    },
+    {
+      "id": "hr_9ac438d8f484_002",
+      "path_sha256": "338b858dfa35b01b73a214f15aed8371cc4bf3760516f21e7397315a50b32f61"
+    },
+    {
+      "id": "hr_3b7ecb8192f0_001",
+      "path_sha256": "e476a66409ee9cdbab56442b73afb09a43159a8a8f38e8d9c963b85cdbfbb0c1"
+    },
+    {
+      "id": "hr_99dccc7addae_017",
+      "path_sha256": "570cd5be9dc3fc260287dc60ade74929ba145370078740b8a23581279bf04210"
+    },
+    {
+      "id": "hr_7efbefcf536e_014",
+      "path_sha256": "f62b50f0669cf7e7ffd183035d334305354580d353573fd0556717e2b6a94f05"
+    },
+    {
+      "id": "hr_c9039c66cb9b_017",
+      "path_sha256": "5de95653bb85b06f357e346b8999951d6dc1093c7db176e5bd6344347d645423"
+    },
+    {
+      "id": "hr_c9039c66cb9b_011",
+      "path_sha256": "bf59de8ee0066e1f9a38b561a0c62dd816ce0968abc886c0538837dc36b973d9"
+    },
+    {
+      "id": "hr_9ac438d8f484_004",
+      "path_sha256": "254ffe01793ebe2bb991d73f46080ff3eb3099028cd3dab438fbbca4b3ac14ea"
+    },
+    {
+      "id": "hr_b2388643b0e8_002",
+      "path_sha256": "15134ee437150b468ee3c97824bf92026f8af08f0c568d020e490e4cf6d91947"
+    },
+    {
+      "id": "hr_9ac438d8f484_008",
+      "path_sha256": "c7bce92654f750a4a23294a024504a6540066ec194721614e1f24d205219c8a6"
+    },
+    {
+      "id": "hr_3c720167d12c_006",
+      "path_sha256": "8ac804ddfa81587ff3f65be418ea13a3bb716239f88d83dc89ed882f8c2d2d7c"
+    },
+    {
+      "id": "hr_c8229f75631d_008",
+      "path_sha256": "468516f6e590e1677d33e8ccec6ee634a4c8ded6eb2cc563bf7683b3b55a2001"
+    },
+    {
+      "id": "hr_9cdc64deec3b_003",
+      "path_sha256": "e1b36ef8a106fb17e0416ce1045192c40721234ecbe8a4a1966c7b7f7eafeeb9"
+    },
+    {
+      "id": "hr_b25d97b03e8c_000",
+      "path_sha256": "5854252863ac62264f22f81eaf3292eb769375e62f654d7d3379461aedb7b2fc"
+    },
+    {
+      "id": "hr_7a30e51ff8b4_000",
+      "path_sha256": "30ff4e34435bdb08a5665705f577a230db8c37a499b25fa176e5123ae3e54fb0"
+    },
+    {
+      "id": "hr_9dcaaffed039_005",
+      "path_sha256": "56a6074280c2629f8be5d0922c3d6b1b3538101ab406cc06f754cd12cea12d5c"
+    },
+    {
+      "id": "hr_b3888c668815_001",
+      "path_sha256": "6606bd6be2cb836e790268f10c5a6632d8f1b86c11e2485886146555f313c3f9"
+    },
+    {
+      "id": "hr_b2355796b25a_005",
+      "path_sha256": "351b79a737b687c1a496395850871de6cae2a9b08622c248ec8ed8e1c540f768"
+    },
+    {
+      "id": "hr_3b7ecb8192f0_002",
+      "path_sha256": "3f8830acef86701a1923072db24407a44b38fd5d9f0e42c55d0bd6c974219528"
+    },
+    {
+      "id": "hr_c8229f75631d_002",
+      "path_sha256": "00e5e5cf5bb321d54351aec1769adda320a2596160d5ffe8c24f8dac4c25b0da"
+    },
+    {
+      "id": "hr_7bab4368c055_002",
+      "path_sha256": "ea70ff80213f1b0d8d634e6525dbf513680f4c7a560fb928fd728c7e6a8172d4"
+    },
+    {
+      "id": "hr_78e6a9c62968_003",
+      "path_sha256": "672107c5b37ae443b267c0548772490549fffa4cb131536926775d23ec07a343"
+    },
+    {
+      "id": "hr_c8229f75631d_007",
+      "path_sha256": "3a1e2004a9d1a26ecd3a9f0936d0ee5347c0693359e621cede323389bb574853"
+    },
+    {
+      "id": "hr_7725a36d92f9_001",
+      "path_sha256": "df503b99b98497329232e64a27be81c45a3f71129d51fdb9cd8b8c1fa94b6c3e"
+    },
+    {
+      "id": "hr_b3b0202222c5_000",
+      "path_sha256": "96894b1d230643b1df91040d45bdf9b7b8000e1e7da214d52a265bd5c4cfbe35"
+    },
+    {
+      "id": "hr_7efbefcf536e_017",
+      "path_sha256": "4c7d8a62a24d143ecce2923fb7c276010027325ccb0e22b9095cc090aeeb4da1"
+    },
+    {
+      "id": "hr_c757ba7c9b55_001",
+      "path_sha256": "074628a9e1119efb0fbb63d35bd6ed67c9858d105c0463936d5164730aa8fc9c"
+    },
+    {
+      "id": "hr_7c662eb178b5_000",
+      "path_sha256": "e9e86f3d66b02c69f3ee396a03ff24166e584d1dcb92d7c7a3f985a8bede0ad6"
+    },
+    {
+      "id": "hr_9c676a813627_000",
+      "path_sha256": "cac51ddff2bb49c3c861e948ea68ef8c881cfa2c39c0e054b9cd713fb643b5f6"
+    },
+    {
+      "id": "hr_7f0199bd8260_000",
+      "path_sha256": "c271757756c594ae1e420067b3168d00d876d81f4102073b34a155c0b0dddcd9"
+    },
+    {
+      "id": "hr_7d1682daab22_004",
+      "path_sha256": "a6d9d942001ccbcb950ca6212fc7a22f7ec5d1ca5cd590afaa481f8107d5dd11"
+    },
+    {
+      "id": "hr_c9039c66cb9b_012",
+      "path_sha256": "1300855a382d61b714c86032c7b7251f8a9b437c78e2f52c80ac63e3c3cace5d"
+    },
+    {
+      "id": "hr_3b417cfc93a6_002",
+      "path_sha256": "30761f66e8ebe0cdd28d22db5a10cc4daad79421e0e63b4ccd7c3622d90666e0"
+    },
+    {
+      "id": "hr_b2355796b25a_000",
+      "path_sha256": "6c8ea1abb6e319501341829f88e14be054a0d38e35d852e30a0754e3efa5f928"
+    },
+    {
+      "id": "hr_7efbefcf536e_002",
+      "path_sha256": "809d4513e315b08c277fa90d9b18cf48d5c1f30d637dbcf9d31c828c6bdedd4c"
+    },
+    {
+      "id": "hr_9cdc64deec3b_001",
+      "path_sha256": "df99a61ab2d9c757693eec786975b2e77a0ee8d7e9543fc240c1e7601c6cb068"
+    },
+    {
+      "id": "hr_9d26de8c35a7_000",
+      "path_sha256": "3fe28dd32d16fc4222212ed0f3aa24f480e69abbff8caa24731b81c383768d50"
+    },
+    {
+      "id": "hr_3b8fa9a17127_001",
+      "path_sha256": "969a9f7cdf496b242e43bdc0776e9b7ebf2e75da33544a5ead1d115c7ff244f6"
+    }
+  ],
+  "assets": {
+    "corpus-detail.png": "446092da019d3a38602ea118e293346e71e6cef2bcbfb4e64913ec9474051300",
+    "corpus-overview.png": "d7bd570e1cfcfdd8b55a7456eb928e4dd11d8c8fe767573615a436715254dd0a",
+    "human-morphology.png": "2c11553cf42290ed38915736f6d9d774f5523ea1759705a8511732836e30d92e",
+    "tree-of-forms.png": "9a35824a0c0bd424f97fa0d697b6a55c1ec1a07535e2733bc86ab4ae4024e79b",
+    "vessel-morphology.png": "b45da6342b23e6a580dfad7976cd5f5c4e29d9e48269769bbacfd29e4c81e7e5"
+  },
+  "supplementary_images": {
+    "corpus-overview.png": {
+      "provided_image_sha256": "fc4cf4d732236e055db5d035c5d9ac53623cc529746b571936016e02ab1c2937",
+      "background": "Changed from #141414 to #000000; all other pixels preserved."
+    },
+    "corpus-detail.png": {
+      "provided_image_sha256": "446092da019d3a38602ea118e293346e71e6cef2bcbfb4e64913ec9474051300",
+      "background": "Original pure black image, byte-identical."
+    }
+  }
+}
