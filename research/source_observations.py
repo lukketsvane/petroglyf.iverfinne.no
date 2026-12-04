@@ -137,6 +137,12 @@ SOURCES = {
         "https://www.nature.com/articles/s41562-020-01041-0",
         ("motifs.json",),
     ),
+    "cantabrique_1911": (
+        "individual_motif",
+        "https://centrodeestudiosmontaneses.com/wp-content/uploads/DOC_CEM/BIBLIOTECA/EDICION_OTROS/les-cavernes-de-la-region-cantabrique-cem_1911.pdf",
+        "https://centrodeestudiosmontaneses.com/raros-interesantes-y-curiosos/",
+        ("cantabrique-1911.pdf", "motifs.csv"),
+    ),
     "pasiega_1913": (
         "individual_motif",
         "https://archive.org/details/lapasiegapuentev00breu",
@@ -888,6 +894,22 @@ PASIEGA_MOTIF_TERMS = {
     "tectiform": r"tectiforme",
     "ramified_sign": r"signe rouge très ramifié",
 }
+
+
+def cantabrique_1911(files):
+    pdf, inventory = files["cantabrique-1911.pdf"], files["motifs.csv"]
+    if (hashlib.sha256(pdf).hexdigest() != "44366e3761e2ff09dc273d35d05766131d8960d0833049c3efa22199a9262949"
+            or hashlib.sha256(inventory).hexdigest() != "4ddbe816699abb3204b68dbff24b27c3e45db7dba5400012890ea709a096bfcb"):
+        raise ValueError("Unexpected Cantabrian survey or reviewed motif inventory")
+    for row in csv.DictReader(io.StringIO(inventory.decode("utf-8-sig"))):
+        figure, part = int(row["figure"]), int(row["part"])
+        parent = f"cantabrique1911:figure:{figure}"
+        record = f"{parent}:{part}"
+        yield record, record, parent, "unique", None, canonical({
+            "site_name": row["site_name"], "motif_class": row["motif_class"],
+            "figure": figure, "part": part, "printed_page": int(row["printed_page"]),
+            "index_pdf_page": int(row["index_pdf_page"]),
+        })
 
 
 def pasiega_1913(files):
@@ -2283,6 +2305,7 @@ def apply(db, sources):
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs,
             "kokentau_shelters": kokentau_shelters,
+            "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
