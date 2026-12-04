@@ -60,6 +60,12 @@ DATASETS = {
         "f5f177cae4f9c99ce62a948babb8a34cef9a25cb71b8d7f6c7e9210231677c7f",
         "painting",
     ),
+    "nawarla-gabarnmang-gunn-thesis-2016.csv": (
+        "nawarla_gabarnmang_gunn_thesis_2016",
+        "https://doi.org/10.4225/03/5923bf596e2ce",
+        "f3fbfdf70d4dfd2f47991a3317e3fd87deb9a00b913bc122fb5b97689cb1f31f",
+        "painting",
+    ),
     "namforsen-bradon-2011.csv": (
         "namforsen_bradon_2011",
         "https://umu.diva-portal.org/smash/get/diva2:497241/FULLTEXT01.pdf",
