@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "alula-guagnin-2026.csv": (
+        "alula_guagnin_2026_figures",
+        "https://doi.org/10.1111/aae.70015",
+        "3afdc5247d431b0d01128353b2cb4879aafe3e0c5e8249d20035716bea429b04",
+        "engraving",
+    ),
     "gardete-gomes-2004.csv": (
         "gardete_gomes_2004",
         "https://dialnet.unirioja.es/descarga/articulo/1039224.pdf",
