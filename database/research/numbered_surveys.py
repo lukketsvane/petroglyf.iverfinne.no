@@ -453,7 +453,7 @@ DATASETS = {
     "brandberg-naib5-pager.csv": (
         "brandberg_naib5_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "4fa3ae2d1648aa6ab0e804f3894af2cbca09eb14100120b2e5a4c979d8d07846",
+        "8883c386efdf07862fcf9aa95e32a5dca01951e147819d2257a84a5d5f704d67",
         "painting",
     ),
     "namforsen-laxon-noton-2011.csv": (
@@ -465,7 +465,7 @@ DATASETS = {
     "brandberg-naib19-pager.csv": (
         "brandberg_naib19_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "6893322fef7ae331ab71601b6a807e3cdc4fa73bb790606e39e2287f03b1f2a9",
+        "5b057d95ea4b9edecbb6f6e6120ea661d8395d53bb103730692b856bb8a79e4d",
         "painting",
     ),
     "brandberg-naib10-pager.csv": (
