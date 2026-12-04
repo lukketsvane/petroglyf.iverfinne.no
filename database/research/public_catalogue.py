@@ -33,7 +33,7 @@ MOTIFS = {
     'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'hand': 'Hand', 'hand_stencil': 'Hand stencil',
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
     'incised_symbol': 'Incised symbol', 'macropod_track': 'Macropod track',
-    'meander': 'Meander', 'quadruped_other': 'Quadruped',
+    'meander': 'Meander', 'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'ship': 'Ship', 'snake': 'Snake', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
     'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
