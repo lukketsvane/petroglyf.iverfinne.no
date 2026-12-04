@@ -164,6 +164,12 @@ SOURCES = {
         "https://www.degruyterbrill.com/document/doi/10.1515/opar-2025-0072/html",
         ("table3.json",),
     ),
+    "doro_nawas_ras8_o": (
+        "individual_motif",
+        "https://doi.org/10.1371/journal.pone.0289560.g007",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0289560",
+        ("fig7-original.tif", "motifs.csv"),
+    ),
     "rivero_2024_parietal": (
         "individual_motif",
         "https://doi.org/10.1017/S0959774323000471",
@@ -968,6 +974,19 @@ def chufin_graphic_motifs(files):
         attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
         attributes["source_table"] = inventory["source_table"]
         yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+
+
+def doro_nawas_ras8_o(files):
+    figure, inventory = files["fig7-original.tif"], files["motifs.csv"]
+    if (hashlib.sha256(figure).hexdigest() != "24bf2131c1d07c895e9dc903e4c7e148251cd34c30b0d1463737d9c771a51dd5"
+            or hashlib.sha256(inventory).hexdigest() != "f8a1e267712c14da3b5be3a577e0f6802932a7b32756f39241d0bc7c1613fb79"):
+        raise ValueError("Unexpected Doro! nawas plate or reviewed engraving inventory")
+    for row in csv.DictReader(io.StringIO(inventory.decode("utf-8"))):
+        number = row["engraving_id"]
+        yield f"doro-nawas:ras8-o:{number}", number, "doro-nawas:ras8-o", "unique", None, canonical({
+            "site_name": "Doro! nawas", "panel_id": "RAS 8-O", "publication_figure": 7,
+            "technique": "engraving", "label_pixel": [int(row["label_x"]), int(row["label_y"])],
+        })
 
 
 def rivero_2024_parietal(files):
@@ -2522,7 +2541,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs, "chufin_graphic_motifs": chufin_graphic_motifs,
-            "rivero_2024_parietal": rivero_2024_parietal,
+            "doro_nawas_ras8_o": doro_nawas_ras8_o, "rivero_2024_parietal": rivero_2024_parietal,
             "amakhee_4": amakhee_4, "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
