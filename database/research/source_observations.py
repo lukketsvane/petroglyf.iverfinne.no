@@ -17,6 +17,7 @@ from . import ardales
 from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
+from . import rock_island
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 BEAST_TECHNIQUES = {
@@ -201,6 +202,7 @@ SOURCES = {
         "https://catalogue.bnf.fr/ark:/12148/cb31029690j",
         ("lapasiegapuentev00breu.pdf", "table-pages.txt", "motifs.jsonl"),
     ),
+    rock_island.SOURCE: ("individual_motif", rock_island.REPORT, rock_island.REPORT, (rock_island.SNAPSHOT,)),
     "magdalenian_gus": (
         "individual_motif",
         "https://doi.org/10.1007/s12520-024-02007-3",
@@ -459,6 +461,9 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
+        if source_id == rock_island.SOURCE:
+            yield source_id, {rock_island.SNAPSHOT: rock_island.inventory()}
+            continue
         directory = nordbornholm.SOURCE_ID if source_id in {nordbornholm.PANEL_SOURCE, nordbornholm.H37_SOURCE} else source_id
         paths = [base / directory / name for name in names]
         if source_id in RARAA_OUTLINE_SOURCES and paths[0].is_file():
@@ -2560,6 +2565,7 @@ def apply(db, sources):
             kmr_motif_counts.SOURCE: kmr_motif_counts.observations,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "kokentau_shelters": kokentau_shelters, "beast_rock_art": beast_rock_art,
+            rock_island.SOURCE: rock_island.observations,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
             "kilwa_sakaka_andreae": lambda f: andreae_survey_motifs(f, "kilwa_sakaka_andreae"),
