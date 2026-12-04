@@ -120,6 +120,18 @@ DATASETS = {
         "b8b9b74449659e5c103a442cd98448aad015a8ec199242c19b9dce8e6ccf275e",
         "engraving",
     ),
+    "punchayhuanca-castillo-2023.csv": (
+        "punchayhuanca_castillo_2023",
+        "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/18753564-443c-495b-8ce4-60fd20445991/content",
+        "216f6d7ca8033419e4d24122f5de879a296f9bed96aa4612c23c2f426d9e18c3",
+        "engraving",
+    ),
+    "brandberg-porters1-pager.csv": (
+        "brandberg_porters1_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "8c01eaf2ec2c86d4900035253b173afa582311db89a15d77055e1f37af837503",
+        "painting",
+    ),
     "danish-hand-signs-hansen-2019.csv": (
         "danish_hand_signs_hansen_2019",
         "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
