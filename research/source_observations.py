@@ -14,6 +14,8 @@ from zipfile import ZipFile
 
 from .ingest import path_geometry
 
+RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
+
 
 SOURCES = {
     "bohuslan_report_16": (
@@ -359,11 +361,14 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
         paths = [base / source_id / name for name in names]
-        if source_id in {"raraa_jose_esteves_7", "raraa_vermelhosa_1"} and paths[0].is_file():
+        if source_id in RARAA_OUTLINE_SOURCES and paths[0].is_file():
             listed = {row["filename"] for row in json.loads(paths[0].read_bytes())["records"]}
             if not listed or listed - set(names[1:]):
                 raise ValueError(f"Invalid RARAA sheet inventory: {source_id}")
             paths = [paths[0], *(path for path in paths[1:] if path.name in listed)]
+            outlines = base / source_id / "outlines.json"
+            if outlines.is_file():
+                paths.append(outlines)
         if source_id == "wadi_al_ajal_motifs" and paths[0].is_file():
             paths.append(base / "wadi_al_ajal" / "7_DATABASE_FINAL_2019.xlsx")
         if source_id in {"askeladden_cup_motifs", "askeladden_figure_motifs"} and paths[0].is_file():
@@ -742,8 +747,14 @@ def raraa_jose_esteves_19(files):
 
 
 def raraa_rock_sheets(files, outcrop, numbers=None, repeated=()):
-    available = set(files) - {"sheets.json"}
+    available = set(files) - {"sheets.json", "outlines.json"}
     rows = json.loads(files["sheets.json"])["records"]
+    outlines = {}
+    for outline in json.loads(files.get("outlines.json", b"[]")):
+        record_id = outline["id"]
+        if record_id in outlines:
+            raise ValueError(f"Repeated RARAA outline: {record_id}")
+        outlines[record_id] = outline
     if numbers is None:
         expected = Counter(row["inventory_id"] for row in rows)
         repeated = {record for record, count in expected.items() if count > 1}
@@ -764,8 +775,19 @@ def raraa_rock_sheets(files, outcrop, numbers=None, repeated=()):
         attributes = {key: row[key] for key in ("dataverse_file_id", "filename", "sha256", "download_url")}
         attributes.update(grupo=row["group"], tipo=row["type"], sub_tipo=row["subtype"], descricao=row["description"])
         status = "conflict" if record_id in repeated else "unique"
+        if record_id in outlines:
+            outline = outlines.pop(record_id)
+            x0, y0, x1, y1 = path_geometry(outline["path_d"])["bounds"]
+            if (status != "unique" or outline["source_sha256"] != row["sha256"]
+                    or hashlib.sha256(outline["path_d"].encode()).hexdigest() != outline["path_sha256"]
+                    or not re.fullmatch(r"[0-9a-f]{64}", outline["figma_svg_sha256"])
+                    or not re.fullmatch(r"[0-9]+:[0-9]+", outline["figma_node_id"])
+                    or type(outline["width_px"]) is not int or type(outline["height_px"]) is not int
+                    or not (0 <= x0 < x1 <= outline["width_px"] and 0 <= y0 < y1 <= outline["height_px"])):
+                raise ValueError(f"Invalid RARAA outline: {record_id}")
+            attributes["outline"] = outline
         yield record_id, record_id, row["outcrop_id"], status, None, canonical(attributes)
-    if available or any(expected.values()):
+    if available or outlines or any(expected.values()):
         raise ValueError(f"Incomplete RARAA inventory for {outcrop}")
 
 
