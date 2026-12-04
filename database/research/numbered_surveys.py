@@ -168,6 +168,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "demnate-luquet-1967.csv": (
+        "demnate_luquet_1967",
+        "https://wp-test.insap.ac.ma/wp-content/uploads/2021/09/019-Gravures_rupestres_de_la_region.pdf",
+        "828680eaf4ca529c288910b9eacbe9e67a25db69e503ab7c0757ede71e8e7213",
+        "engraving",
+    ),
     "haut-atlas-ewague-2013.csv": (
         "haut_atlas_ewague_2013",
         "https://doi.org/10.1016/j.anthro.2013.02.003",
