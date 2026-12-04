@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "rocotuyoc-norabuena-2020.csv": (
+        "rocotuyoc_norabuena_2020",
+        "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/ecd010e6-9a7b-4082-9fa2-a7a1639946ef/content",
+        "9dc1293233cfc6b35294156f17648567d7f16eed4ee932cc1a475d7ab85cbd2b",
+        "painting",
+    ),
     "maltravieso-collado-2022.csv": (
         "maltravieso_collado_2022",
         "https://www.academia.edu/123257121/ARTE_RUPESTRE_PALEOL%C3%8DTICO_EN_LA_CUEVA_DE_MALTRAVIESO_C%C3%81CERES_ESPA%C3%91A",
