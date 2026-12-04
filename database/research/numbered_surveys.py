@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "la-sarga-hernandez-2002.csv": (
+        "la_sarga_hernandez_2002",
+        "https://www.alcoi.org/export/sites/default/es/areas/cultura/museo/descargas/publi_monografias/SARGA_03r_CATALOGO.pdf",
+        "fd5ebdb2f35328b065544572f0fcbfcdb2bb530c9016e6fb9e1590884dc8057f",
+        "painting",
+    ),
     "shunte-rodriguez-2021.csv": (
         "shunte_rodriguez_2021",
         "https://hdl.handle.net/20.500.12672/17892",
