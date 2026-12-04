@@ -6,6 +6,30 @@ from pathlib import Path
 
 
 DATASETS = {
+    "pamparaqay-hostnig-2013.csv": (
+        "pamparaqay_hostnig_2013",
+        "https://www.rupestreweb.info/cebadapata.html",
+        "6c6898423e7f106c3d602040e02a65f591253020ea34e28ba70468847264efba",
+        "painting",
+    ),
+    "cajoncito-grezzana-2022.csv": (
+        "cajoncito_grezzana_2022",
+        "https://plarci.org/index.php/lazarandadeideas/article/download/1340/1379/6518",
+        "98b34ac813406a45c402897de03cfd3a4e551d0e03ebdde87da1cfd98139eba8",
+        "engraving",
+    ),
+    "chucamarca-strecker-taboada-2021.csv": (
+        "chucamarca_strecker_taboada_2021",
+        "https://siarb-bolivia.org/wp-content/uploads/2022/02/BOLETIN-35.pdf",
+        "e926c82071fb8741ae1eb5cec981eb1e5e3b1eb0e652efd5c1c1331431d1aa23",
+        "painting",
+    ),
+    "qelwacocha-van-dalen-gutierrez-2023.csv": (
+        "qelwacocha_van_dalen_gutierrez_2023",
+        "https://www.academia.edu/113279071/Las_quillcas_de_Qelwacocha_y_el_arte_rupestre_de_Pomacanchi_provincia_de_Acomayo_Cusco",
+        "985ce888b0a7cb075caf35b89ea7321abc186ce22da40a7e7e182130ac64ea40",
+        "painting",
+    ),
     "cantabrian-red-animals-garate-2010.csv": (
         "cantabrian_red_animals_garate_2010",
         "https://www.aranzadi.eus/fileadmin/docs/Munibe/2010001454.pdf",
