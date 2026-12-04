@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "tito-bustillo-balbin-moure-1981.csv": (
+        "tito_bustillo_balbin_moure_1981",
+        "https://uvadoc.uva.es/handle/10324/12634",
+        "025411ca5e007251ede18ac3180b84a72db9840dfff70107d46a3d403c620b17",
+        "painting",
+    ),
+    "cogul-rubio-vinas-2022.csv": (
+        "cogul_rubio_vinas_2022",
+        "https://patrimoni.gencat.cat/es/monumentos/monuments/conjunto-rupestre-de-la-roca-dels-moros-el-cogul/visita-virtual-es/visita-libre/",
+        "4967943b6c2eb812d68ec272ea793a75d798dfb4650babf651e48c97294e7c09",
+        "painting",
+    ),
     "macusani-corani-hostnig-2012.csv": (
         "macusani_corani_hostnig_2012",
         "https://sc4d781a1876a2547.jimcontent.com/download/version/1469480587/module/10801703760/name/Rainer%20Hostnig.pdf",
