@@ -252,6 +252,12 @@ DATASETS = {
         "8f4db85eae04dabeccb87f52740f9fda8202470960fd0854fafd8ff5e546ff8b",
         "engraving",
     ),
+    "brandberg-naib58-pager.csv": (
+        "brandberg_naib58_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "c1e19fcad091b926e7747ff00cfbdc9bf222f34f3a84df5206faa4df59decd93",
+        "painting",
+    ),
 }
 SOURCES = {
     source: ("individual_motif", url, url, (filename,))
