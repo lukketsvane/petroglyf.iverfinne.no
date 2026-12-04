@@ -30,7 +30,7 @@ MOTIFS = {
     'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
     'deer': 'Deer', 'dot_grouping': 'Dot grouping',
     'equid': 'Equid', 'fish': 'Fish', 'foot': 'Footprint', 'footprint': 'Footprint',
-    'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'hand_stencil': 'Hand stencil',
+    'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'hand': 'Hand', 'hand_stencil': 'Hand stencil',
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
     'incised_symbol': 'Incised symbol', 'meander': 'Meander', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
