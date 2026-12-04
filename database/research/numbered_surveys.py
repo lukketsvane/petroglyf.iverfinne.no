@@ -24,6 +24,24 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "nawarla-gabarnmang-e1-2017.csv": (
+        "nawarla_gabarnmang_e1_2017",
+        "https://doi.org/10.22459/TA47.11.2017.11",
+        "f5f177cae4f9c99ce62a948babb8a34cef9a25cb71b8d7f6c7e9210231677c7f",
+        "painting",
+    ),
+    "namforsen-bradon-2011.csv": (
+        "namforsen_bradon_2011",
+        "https://umu.diva-portal.org/smash/get/diva2:497241/FULLTEXT01.pdf",
+        "d436c0cedad806883f8197159270ff9f9315f2303356d82ae47268bcaced9f3c",
+        "engraving",
+    ),
+    "brandberg-naib5-pager.csv": (
+        "brandberg_naib5_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "a988f67dbca2417cd0fcfe48533994d2df9c29b558345d58edc4363adf273d81",
+        "painting",
+    ),
 }
 SOURCES = {
     source: ("individual_motif", url, url, (filename,))
@@ -47,6 +65,6 @@ def observations(files):
             "motif_class": row["motif_class"] or None,
             "reported_motif_class": row["reported_motif_class"],
             "source_locator": row["source_locator"],
-            "technique": technique,
+            "technique": row.get("technique", technique),
         }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         yield row["record_id"], row["source_code"], row["parent_id"], "unique", 1, attributes
