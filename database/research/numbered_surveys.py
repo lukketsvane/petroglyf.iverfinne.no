@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "la-griega-corchon-2012.csv": (
+        "la_griega_corchon_2012",
+        "https://revistas.uned.es/index.php/ETFI/article/download/5358/10267/15328",
+        "6d0541f88e439bd61d8b0d04cea5777ba2e1eecab76a75a973c92794a76b83a2",
+        "engraving",
+    ),
     "catazho-mosquera-2014.csv": (
         "catazho_mosquera_2014",
         "https://repositorio.puce.edu.ec/handle/123456789/21264",
