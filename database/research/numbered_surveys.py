@@ -309,7 +309,7 @@ DATASETS = {
     "brandberg-naib1-pager.csv": (
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "3f2d197d7344e754b9479837ee216bc39900c3ba4552d3b9ded61aa64949e5a9",
+        "6f76f2f1de8e77012480ac8ad9c0fefaf019ce9292abc8aae3c477c18238b9de",
         "painting",
     ),
     "brandberg-naib13-pager.csv": (
@@ -388,6 +388,48 @@ DATASETS = {
         "brandberg_naib18_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "c4617352593fdbb98d8f26381e7e473d85772cac82af28fd094726168b99c6f4",
+        "painting",
+    ),
+    "brandberg-raiders4-pager.csv": (
+        "brandberg_raiders4_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "6b561062f011b621abfd8c5bcb35d32c8ea5dda77c4cd8a22530ca9ee41b455e",
+        "painting",
+    ),
+    "brandberg-naib21-pager.csv": (
+        "brandberg_naib21_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "86feda8dcda307a5f1a4600e45e1128196dc7527e095f11ff263d54ba4c31d77",
+        "painting",
+    ),
+    "brandberg-naib22-pager.csv": (
+        "brandberg_naib22_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "a4d73ef102cc3481d2c7880f414a56e46ff55dfdb8e4a4f96aae683cad3c8625",
+        "painting",
+    ),
+    "brandberg-naib25-pager.csv": (
+        "brandberg_naib25_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "49e983dc98e73a876fe593cf21a9f6922725cb43f983d3912f9651fe379ebd79",
+        "painting",
+    ),
+    "brandberg-naib26-pager.csv": (
+        "brandberg_naib26_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "85271990618e0ec294bc43fd619b4199bfd4e15d8a4620b5d59956981386cff1",
+        "painting",
+    ),
+    "brandberg-naib27-pager.csv": (
+        "brandberg_naib27_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "20e937474f4ac7e2fb5c9accbd8bad28eaeeed95f182cd8ccaafba04faa6dd58",
+        "painting",
+    ),
+    "brandberg-naib28-pager.csv": (
+        "brandberg_naib28_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "d0dc4d5f03fe98dcadbe16e5ffc3ef81929b4aa4ebb91f670de507f3f2ca18c7",
         "painting",
     ),
     "brandberg-naib58-pager.csv": (
