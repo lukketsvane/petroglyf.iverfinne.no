@@ -118,6 +118,30 @@ SOURCES = {
         "https://datashare.ed.ac.uk/items/c975d85d-ed74-4567-a4e0-7f7ac03a2098",
         ("7_DATABASE_FINAL_2019.xlsx",),
     ),
+    "wadi_al_ajal_motifs": (
+        "individual_motif",
+        "https://doi.org/10.7488/ds/2609",
+        "https://datashare.ed.ac.uk/items/c975d85d-ed74-4567-a4e0-7f7ac03a2098",
+        ("motifs.jsonl",),
+    ),
+    "musayqira_andreae": (
+        "individual_motif",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/aae.12191",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        ("motifs.csv",),
+    ),
+    "kilwa_sakaka_andreae": (
+        "individual_motif",
+        "https://onlinelibrary.wiley.com/doi/10.1111/aae.12167",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("motifs.csv",),
+    ),
+    "owens_rose_andreae": (
+        "individual_motif",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7405993/",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("motifs.csv",),
+    ),
     "scrap": (
         "panel_motif_count",
         "https://doi.org/10.1186/s40494-024-01183-8",
@@ -196,6 +220,12 @@ SOURCES = {
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("kmr_rockart_part1.json", "kmr_rockart_part2.json", "kmr_rockart_part3.json", "kmr_rockart_part4.json", "kmr_rockart_part5.json"),
     ),
+    "kmr_ostergotland_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/lan/",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
     "ff_rock_art_dk": (
         "rock_art_site",
         "https://www.kulturarv.dk/ffgeoserver/public/wfs",
@@ -263,6 +293,8 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
         paths = [base / source_id / name for name in names]
+        if source_id == "wadi_al_ajal_motifs" and paths[0].is_file():
+            paths.append(base / "wadi_al_ajal" / "7_DATABASE_FINAL_2019.xlsx")
         measured = base / source_id / "measurements.csv"
         if source_id == "bohuslan_report_16" and measured.is_file():
             paths.append(measured)
@@ -679,47 +711,130 @@ def kuuku_iyu(files):
         raise ValueError("Empty Kuuku I'yu motif inventory")
 
 
-def wadi_al_ajal(files):
+def wadi_workbook_rows(workbook):
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with ZipFile(io.BytesIO(workbook)) as book:
+        strings = ["".join(node.text or "" for node in entry.iter(ns + "t"))
+                   for entry in ET.fromstring(book.read("xl/sharedStrings.xml"))]
+        rows = ET.fromstring(book.read("xl/worksheets/sheet1.xml")).iter(ns + "row")
+        for row in rows:
+            values = {}
+            for cell in row.findall(ns + "c"):
+                value = cell.findtext(ns + "v")
+                if value is not None:
+                    column = re.match(r"[A-Z]+", cell.attrib["r"]).group()
+                    values[column] = strings[int(value)] if cell.get("t") == "s" else value
+            yield row.attrib["r"], values
+
+
+def wadi_al_ajal(files):
     fields = {
         "E": "Topographic Context", "G": "Orientation", "H": "Vertical Location",
         "I": "Inclination (degrees)", "J": "Stylistic Group",
     }
-    with ZipFile(io.BytesIO(files["7_DATABASE_FINAL_2019.xlsx"])) as book:
-        strings = ["".join(node.text or "" for node in entry.iter(ns + "t"))
-                   for entry in ET.fromstring(book.read("xl/sharedStrings.xml"))]
-        rows = ET.fromstring(book.read("xl/worksheets/sheet1.xml")).iter(ns + "row")
-        entries = {}
-        alias_found = False
-        for row in rows:
-            values = {}
-            for cell in row:
-                value = cell.findtext(ns + "v")
-                if value is not None:
-                    column = re.match(r"[A-Z]+", cell.attrib["r"]).group()
-                    values[column] = (strings[int(value)] if cell.get("t") == "s" else value).strip()
-            area, panel = values.get("A", ""), values.get("B", "")
-            if (area, panel) == ("Area Code", "Panel No"):
-                if any(values.get(k) != label for k, label in fields.items()):
-                    raise ValueError("Unexpected Wadi al-Ajal workbook headers")
-                continue
-            if not panel and not values.get("C") and not values.get("D"):
-                continue
-            record_id = f"{area}:{panel}"
-            if not re.fullmatch(r"[A-Z]+", area) or not re.match(r"\d", panel) or record_id in entries:
-                raise ValueError(f"Invalid or repeated Wadi al-Ajal panel ID: {record_id!r}")
-            if record_id == "ZIN:902.57" and "902.64" in values.get("F", "") and not values.get("C") and not values.get("D"):
-                alias_found = True
-                continue
-            entries[record_id] = (area, {label: values.get(k) or None for k, label in fields.items()})
-        if not entries:
-            raise ValueError("Empty Wadi al-Ajal surface inventory")
-        if alias_found:
-            entries["ZIN:902.64"][1]["alternate_record_id"] = "ZIN:902.57"
-        if "source-drawings.zip" in files:
-            bind_wadi_drawings(entries, files["source-drawings.zip"])
-        for record_id, (area, attributes) in entries.items():
-            yield record_id, record_id, area, "unique", None, canonical(attributes)
+    entries = {}
+    alias_found = False
+    for _, values in wadi_workbook_rows(files["7_DATABASE_FINAL_2019.xlsx"]):
+        values = {key: value.strip() for key, value in values.items()}
+        area, panel = values.get("A", ""), values.get("B", "")
+        if (area, panel) == ("Area Code", "Panel No"):
+            if any(values.get(k) != label for k, label in fields.items()):
+                raise ValueError("Unexpected Wadi al-Ajal workbook headers")
+            continue
+        if not panel and not values.get("C") and not values.get("D"):
+            continue
+        record_id = f"{area}:{panel}"
+        if not re.fullmatch(r"[A-Z]+", area) or not re.match(r"\d", panel) or record_id in entries:
+            raise ValueError(f"Invalid or repeated Wadi al-Ajal panel ID: {record_id!r}")
+        if record_id == "ZIN:902.57" and "902.64" in values.get("F", "") and not values.get("C") and not values.get("D"):
+            alias_found = True
+            continue
+        entries[record_id] = (area, {label: values.get(k) or None for k, label in fields.items()})
+    if not entries:
+        raise ValueError("Empty Wadi al-Ajal surface inventory")
+    if alias_found:
+        entries["ZIN:902.64"][1]["alternate_record_id"] = "ZIN:902.57"
+    if "source-drawings.zip" in files:
+        bind_wadi_drawings(entries, files["source-drawings.zip"])
+    for record_id, (area, attributes) in entries.items():
+        yield record_id, record_id, area, "unique", None, canonical(attributes)
+
+
+def wadi_al_ajal_motifs(files):
+    workbook_name = "7_DATABASE_FINAL_2019.xlsx"
+    workbook = files[workbook_name]
+    digest = hashlib.sha256(workbook).hexdigest()
+    cells = dict(wadi_workbook_rows(workbook))
+    surfaces = {record[0] for record in wadi_al_ajal({workbook_name: workbook})}
+    source_url = SOURCES["wadi_al_ajal_motifs"][1]
+    seen, spans = set(), {}
+    for line in files["motifs.jsonl"].splitlines():
+        row = json.loads(line)
+        record_id, parent = row["record_id"], row["parent_surface_id"]
+        cell = re.fullmatch(r"catalogue!F([1-9]\d*)", row["source_cell"])
+        original = cells.get(cell[1], {}) if cell else {}
+        source_parent = f"{original.get('A', '').strip()}:{original.get('B', '').strip()}"
+        description = original.get("F", "")
+        start, end = row["source_cell_char_start"], row["source_cell_char_end"]
+        evidence = row["evidence_method"]
+        technique = row["production_technique"]
+        motif = row["reported_motif_class"]
+        if (record_id in seen or not record_id.startswith(f"wadi_al_ajal:{parent}:")
+                or parent not in surfaces or parent != source_parent
+                or row["record_kind"] != "individual_motif" or row["source_url"] != source_url
+                or row["source_workbook_sha256"] != digest
+                or type(start) is not int or type(end) is not int or not 0 <= start < end <= len(description)
+                or not isinstance(technique, str) or not technique.strip()
+                or technique.split(" and ")[0] not in description[start:end].lower()
+                or not isinstance(motif, str) or not motif.strip()
+                or not re.fullmatch(r"publisher_catalogue_explicit_singular_[a-z_]+_engraving", evidence)):
+            raise ValueError(f"Invalid Wadi motif evidence: {record_id}")
+        intervals = spans.setdefault(row["source_cell"], [])
+        if any(start < old_end and old_start < end for old_start, old_end in intervals):
+            raise ValueError(f"Overlapping Wadi motif evidence: {record_id}")
+        intervals.append((start, end))
+        seen.add(record_id)
+        attributes = {key: row[key] for key in (
+            "reported_motif_class", "production_technique", "evidence_method", "source_cell",
+            "source_cell_char_start", "source_cell_char_end",
+        )}
+        yield record_id, record_id, parent, "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Wadi al-Ajal motif evidence")
+
+
+def andreae_survey_motifs(files, source_id):
+    source_url = SOURCES[source_id][1]
+    table, prefix, survey = {
+        "musayqira_andreae": ("aae12191-tbl-0001", "musayqira", "musayqira"),
+        "kilwa_sakaka_andreae": ("aae12167-tbl-0002", "andreae-2020", "kilwa-sakaka-survey"),
+        "owens_rose_andreae": ("pone.0235421.t006", "andreae-owens-rose-2020", "owens-rose-survey"),
+    }[source_id]
+    statuses = {"source_identified_motif", "uncertain_motif_identity", "source_conflict", "text_modern_or_mixed",
+                "compound_or_uncertain", "non_motif_grinding_feature", "source_reworking_or_overlap_check"}
+    seen, included = set(), 0
+    for row in csv_rows(files["motifs.csv"]):
+        record_id, status = row["id"], row["status"]
+        motif = row["source_motif_class"].strip()
+        if source_id == "musayqira_andreae":
+            panel, number = row["panel"], row["source_element_number"]
+            code, parent = f"{panel}:{number}", f"{survey}:{panel}"
+            valid_code = panel in {"EP", "WP"} and bool(re.fullmatch(r"[1-9]\d*", number))
+        else:
+            code, parent = row["source_element_id"], survey
+            valid_code = bool(re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[1-9]\d*[a-zA-Z]?)*", code))
+        if (not valid_code or record_id != f"{prefix}:{code}" or record_id in seen or not motif
+                or row["evidence"] != f"{source_url}#{table}" or status not in statuses):
+            raise ValueError(f"Invalid published survey motif: {record_id}")
+        seen.add(record_id)
+        if status == "source_identified_motif":
+            included += 1
+            yield record_id, code, parent, "unique", None, canonical({
+                "reported_motif_class": motif,
+                "evidence_url": row["evidence"],
+            })
+    if not included:
+        raise ValueError(f"Empty published survey motif evidence: {source_id}")
 
 
 def bind_wadi_drawings(entries, data):
@@ -1402,6 +1517,46 @@ def kmr_rock_art_se(files):
         raise ValueError("Empty KMR rock-art inventory")
 
 
+def kmr_ostergotland_motifs(files):
+    excerpts = {}
+    for line in files["register-excerpts.jsonl"].splitlines():
+        row = json.loads(line)
+        row_id = row["fid"]
+        if row_id in excerpts:
+            raise ValueError(f"Repeated KMR evidence row: {row_id}")
+        excerpts[row_id] = row
+    seen = set()
+    for line in files["motifs.jsonl"].splitlines():
+        row = json.loads(line)
+        record_id = row["record_id"]
+        original = excerpts.pop(row["source_row_id"], {})
+        parent = str(UUID(row["register_uuid"]))
+        description = original.get("beskrivning", "")
+        start, end = row["source_field_char_start"], row["source_field_char_end"]
+        if (record_id != f"raa_kmr:{parent}:cup_mark" or record_id in seen
+                or row["motif_class"] != "cup_mark" or row["record_kind"] != "individual_motif"
+                or row["dedup_status"] != "no_exact_catalogue_geometry_match"
+                or row["unlinked_archive_geography_same_municipality_or_parish"] is not False
+                or original.get("uuid") != parent or original.get("lamningsnummer") != row["register_lamningsnummer"]
+                or original.get("raa_nummer") != row["register_raa_nummer"]
+                or original.get("aktualitetstatus") != "Bekräftad i fält"
+                or original.get("antikvariskbedomning") != "Fornlämning"
+                or original.get("lamningstyp") != "Hällristning"
+                or original.get("source_gpkg_sha256") != row["source_gpkg_sha256"]
+                or not re.fullmatch(r"[0-9a-f]{64}", row["source_gpkg_sha256"])
+                or type(start) is not int or type(end) is not int or not 0 <= start < end <= len(description)
+                or not re.fullmatch(r"1\s+(?:skålgrop|älvkvarn)", description[start:end], re.IGNORECASE)):
+            raise ValueError(f"Invalid KMR cup mark evidence: {record_id}")
+        seen.add(record_id)
+        yield record_id, row["register_lamningsnummer"], parent, "unique", None, canonical({
+            "motif_class": row["motif_class"], "source_url": original["url"],
+            "source_row_id": row["source_row_id"], "source_gpkg_sha256": row["source_gpkg_sha256"],
+            "source_field_char_start": start, "source_field_char_end": end,
+        })
+    if not seen or excerpts:
+        raise ValueError("Incomplete KMR cup mark evidence")
+
+
 def ff_rock_art_dk(files):
     records = {}
     for name, layer in (("ff_punkt_fredet_rockart.json", "punkt_fredet"),
@@ -1738,13 +1893,17 @@ def apply(db, sources):
             "raraa_jose_esteves_3": lambda f: raraa_rock_sheets(f, "VZE003", (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
-            "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal,
+            "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
+            "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
+            "kilwa_sakaka_andreae": lambda f: andreae_survey_motifs(f, "kilwa_sakaka_andreae"),
+            "owens_rose_andreae": lambda f: andreae_survey_motifs(f, "owens_rose_andreae"),
             "scrap": scrap, "awunbarna": awunbarna, "rupe_magna": rupe_magna,
             "irish_nms": irish_nms, "rings_in_the_rock": rings_in_the_rock, "lower_amur": lower_amur,
             "seradina_r12": seradina_r12, "unesco_iberian_sites": unesco_iberian_sites,
             "sicg_iphan_rupestre": sicg_iphan_rupestre, "lindosa": lindosa,
             "askeladden_bergkunst": askeladden_bergkunst, "museovirasto_kalliotaide": museovirasto_kalliotaide,
-            "kmr_rock_art_se": kmr_rock_art_se, "ff_rock_art_dk": ff_rock_art_dk,
+            "kmr_rock_art_se": kmr_rock_art_se, "kmr_ostergotland_motifs": kmr_ostergotland_motifs,
+            "ff_rock_art_dk": ff_rock_art_dk,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
             "pleistocene_rock_art": pleistocene_rock_art, "khatm_al_melaha": khatm_al_melaha,
