@@ -280,6 +280,12 @@ SOURCES = {
         "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
         ("motifs.jsonl", "register-excerpts.jsonl"),
     ),
+    "kmr_sweden_non_cup_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
     "ff_rock_art_dk": (
         "rock_art_site",
         "https://www.kulturarv.dk/ffgeoserver/public/wfs",
@@ -1696,7 +1702,10 @@ def kmr_rock_art_se(files):
         raise ValueError("Empty KMR rock-art inventory")
 
 
-def kmr_ostergotland_motifs(files):
+KMR_NON_CUP_TERMS = {"ship": "skepp", "foot": "fotsula", "ring": "ringfigur", "human": "människofigur"}
+
+
+def kmr_ostergotland_motifs(files, *, non_cup=False):
     excerpts = {}
     for line in files["register-excerpts.jsonl"].splitlines():
         row = json.loads(line)
@@ -1712,8 +1721,12 @@ def kmr_ostergotland_motifs(files):
         parent = str(UUID(row["register_uuid"]))
         description = original.get("beskrivning", "")
         start, end = row["source_field_char_start"], row["source_field_char_end"]
-        if (record_id != f"raa_kmr:{parent}:cup_mark" or record_id in seen
-                or row["motif_class"] != "cup_mark" or row["record_kind"] != "individual_motif"
+        motif_class = row["motif_class"]
+        term = KMR_NON_CUP_TERMS.get(motif_class) if non_cup else r"(?:skålgrop|älvkvarn)"
+        if (record_id != f"raa_kmr:{parent}:{motif_class}" or record_id in seen
+                or not term or (not non_cup and motif_class != "cup_mark")
+                or (non_cup and (row.get("reported_motif_word") != term or original.get("skadestatus") == "Förstörd"))
+                or row["record_kind"] != "individual_motif"
                 or row["dedup_status"] != "no_exact_catalogue_geometry_match"
                 or row["unlinked_archive_geography_same_municipality_or_parish"] is not False
                 or original.get("uuid") != parent or original.get("lamningsnummer") != row["register_lamningsnummer"]
@@ -1724,8 +1737,8 @@ def kmr_ostergotland_motifs(files):
                 or original.get("source_gpkg_sha256") != row["source_gpkg_sha256"]
                 or not re.fullmatch(r"[0-9a-f]{64}", row["source_gpkg_sha256"])
                 or type(start) is not int or type(end) is not int or not 0 <= start < end <= len(description)
-                or not re.fullmatch(r"1\s+(?:skålgrop|älvkvarn)", description[start:end], re.IGNORECASE)):
-            raise ValueError(f"Invalid KMR cup mark evidence: {record_id}")
+                or not re.fullmatch(rf"1\s+{term}", description[start:end], re.IGNORECASE)):
+            raise ValueError(f"Invalid KMR motif evidence: {record_id}")
         seen.add(record_id)
         yield record_id, row["register_lamningsnummer"], parent, "unique", None, canonical({
             "motif_class": row["motif_class"], "source_url": original["url"],
@@ -1733,7 +1746,7 @@ def kmr_ostergotland_motifs(files):
             "source_field_char_start": start, "source_field_char_end": end,
         })
     if not seen or excerpts:
-        raise ValueError("Incomplete KMR cup mark evidence")
+        raise ValueError("Incomplete KMR motif evidence")
 
 
 def ff_rock_art_dk(files):
@@ -2090,6 +2103,7 @@ def apply(db, sources):
             "kmr_uppsala_motifs": kmr_ostergotland_motifs, "kmr_sodermanland_motifs": kmr_ostergotland_motifs,
             "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
             "kmr_sweden_motifs": kmr_ostergotland_motifs,
+            "kmr_sweden_non_cup_motifs": lambda files: kmr_ostergotland_motifs(files, non_cup=True),
             "ff_rock_art_dk": ff_rock_art_dk,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
@@ -2097,13 +2111,14 @@ def apply(db, sources):
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
-    if "kmr_sweden_motifs" in sources:
+    if {"kmr_sweden_motifs", "kmr_sweden_non_cup_motifs"} & sources.keys():
         invalid = db.execute("""
             SELECT motif.record_id FROM source_observations AS motif
             LEFT JOIN source_observations AS site ON site.source_id='kmr_rock_art_se' AND site.record_id=motif.parent_id
+                AND site.identity_status='unique'
             LEFT JOIN source_observations AS prior ON prior.source_id GLOB 'kmr_*_motifs'
                 AND prior.source_id!=motif.source_id AND prior.record_id=motif.record_id
-            WHERE motif.source_id='kmr_sweden_motifs' AND (
+            WHERE motif.source_id IN ('kmr_sweden_motifs', 'kmr_sweden_non_cup_motifs') AND (
                 site.record_id IS NULL OR prior.record_id IS NOT NULL
                 OR json_extract(site.attributes,'$.lamningsnummer') IS NOT motif.record_code
                 OR json_extract(site.attributes,'$.lamningstyp') IS NOT 'Hällristning'
@@ -2112,7 +2127,7 @@ def apply(db, sources):
             LIMIT 1
         """).fetchone()
         if invalid:
-            raise ValueError(f"Unlinked or repeated KMR cup mark: {invalid[0]}")
+            raise ValueError(f"Unlinked or repeated KMR motif: {invalid[0]}")
     if "hirada_surfaces" in sources:
         verify_hirada_surface_links(db)
     if "hirada_scenes" in sources or "hirada_rocks" in sources:

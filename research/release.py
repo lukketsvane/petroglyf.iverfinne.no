@@ -37,7 +37,7 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
 REGISTRY_CARD = (
-    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks and Portuguese engravings. "
+    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, and Portuguese engravings. "
     "Each motif links to its register entry or rock outcrop by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
     "This configuration contains catalogue identifiers, record types, countries and classifications."
 )
@@ -65,7 +65,7 @@ def write_registry_records(db, path):
         return hash_bytes(f"{source}:{record}".encode()).hexdigest()
 
     motif_sources = ("kmr_ostergotland_motifs", "kmr_uppsala_motifs", "kmr_sodermanland_motifs", "kmr_vastmanland_motifs",
-                     "kmr_sweden_motifs")
+                     "kmr_sweden_motifs", "kmr_sweden_non_cup_motifs")
     sources = ("kmr_rock_art_se", "ff_rock_art_dk", *motif_sources)
     entries = []
     rows = db.execute(f"""
@@ -121,7 +121,8 @@ def validate_registry_records(table):
             require(kind == "individual_motif" and classification == "rock_engraving" and parent in outcrops,
                     "Invalid or unlinked Portuguese motif")
         else:
-            require(kind == "individual_motif" and country == "SE" and classification == "cup_mark" and sites.get(parent) == country,
+            require(kind == "individual_motif" and country == "SE" and sites.get(parent) == country
+                    and classification in {"cup_mark", "ship", "foot", "ring", "human"},
                     "Invalid or unlinked register motif")
 
 
