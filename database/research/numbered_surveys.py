@@ -285,7 +285,7 @@ DATASETS = {
     "bangudae-lee-2017.csv": (
         "bangudae_lee_2017",
         "https://www.academia.edu/35760912/Bangudae_Petroglyphs_and_Prehistoric_Whaling_pdf",
-        "0758066bd2bb89cd7c6f9eb102d694d4a23e2116f47fb8845562c918ef32d168",
+        "3cf69cd88e6759984b73ac061002978ff0a2c8b89e0751b5843080388cb8b521",
         "engraving",
     ),
     "nemiscau-vaillancourt-2003.csv": (
