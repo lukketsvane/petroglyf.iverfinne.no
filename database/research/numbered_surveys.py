@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "armintxe-gonzalez-sainz-2020.csv": (
+        "armintxe_gonzalez_sainz_2020",
+        "https://www.bizkaia.eus/fitxategiak/04/ondarea/Kobie/PDF/7/KOBIE_BAI_8_web-1.pdf",
+        "8614e54827208ae4a7adfc2786fcff90851d824910e9d11b89324473f44c0944",
+        "engraving",
+    ),
+    "fuente-trucho-handpas-2018.csv": (
+        "fuente_trucho_handpas_2018",
+        "https://www.academia.edu/46916548/HANDPAS_5_CUEVA_DE_LA_FUENTE_DEL_TRUCHO_",
+        "1f9cd24b933825a47ebb1e4e70ac4efad776fd00edbbe216edeba6bcfa6ae996",
+        "painting",
+    ),
     "pamparaqay-hostnig-2013.csv": (
         "pamparaqay_hostnig_2013",
         "https://www.rupestreweb.info/cebadapata.html",
