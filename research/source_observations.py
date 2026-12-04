@@ -118,6 +118,12 @@ SOURCES = {
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("sheets.json",) + tuple(f"VZE-Rocha19_{i}.jpeg" for i in range(1, 64)),
     ),
+    "magdalenian_gus": (
+        "individual_motif",
+        "https://doi.org/10.1007/s12520-024-02007-3",
+        "https://github.com/inakiintxaurbe/spatial-organization-patterns-related-to-magdalenian-cave-art/tree/e10b9473b10538f892b0bead144e582e63530cfc",
+        ("Table_GUs.xlsx",),
+    ),
     "kuuku_iyu": (
         "individual_motif",
         "https://doi.org/10.5281/zenodo.15694058",
@@ -752,7 +758,7 @@ def kuuku_iyu(files):
         raise ValueError("Empty Kuuku I'yu motif inventory")
 
 
-def wadi_workbook_rows(workbook):
+def xlsx_first_sheet_rows(workbook):
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     with ZipFile(io.BytesIO(workbook)) as book:
         strings = ["".join(node.text or "" for node in entry.iter(ns + "t"))
@@ -768,6 +774,31 @@ def wadi_workbook_rows(workbook):
             yield row.attrib["r"], values
 
 
+def magdalenian_gus(files):
+    rows = iter(xlsx_first_sheet_rows(files["Table_GUs.xlsx"]))
+    _, headings = next(rows)
+    columns = ("GU", "Cave", "Last. Inv.", "Reference", "Page (Fig.)", "Theme", "Tehcnique (s)",
+               "Surface", "Surface texture", "Format", "Finishing grade", "Orientation", "Inclination",
+               "Use of morphologies", "Bounded canvas", "Length", "Height", "Dimension")
+    if tuple(headings.get(c) for c in "ABCDEFGHIJKLMNOPQR") != columns:
+        raise ValueError("Unexpected Magdalenian graphic-unit workbook headers")
+    caves = {"S": "Santimamiñe", "Lum": "Lumentxa", "Atr": "Atxurra", "Ek": "Ekain", "Al": "Altxerri",
+             "AitIV": "Aitzbitarte IV", "AitV": "Aitzbitarte V", "Alk": "Alkerdi 1", "Etx": "Etxeberri"}
+    seen = set()
+    for source_row, values in rows:
+        record_id = values["A"]
+        cave, sector, panel, number = record_id.split(".")
+        if (record_id in seen or caves.get(cave) != values["B"] or not sector or not panel or not number.isdecimal()
+                or any(not values.get(k) for k in "DFG")):
+            raise ValueError(f"Invalid Magdalenian graphic unit: {record_id}")
+        seen.add(record_id)
+        attributes = {headings[k]: v for k, v in values.items() if k in headings and k != "A"}
+        attributes.update(source_row=int(source_row), country="FR" if cave == "Etx" else "ES")
+        yield record_id, record_id, f"{cave}.{sector}.{panel}", "unique", None, canonical(attributes)
+    if not seen:
+        raise ValueError("Empty Magdalenian graphic-unit inventory")
+
+
 def wadi_al_ajal(files):
     fields = {
         "E": "Topographic Context", "G": "Orientation", "H": "Vertical Location",
@@ -775,7 +806,7 @@ def wadi_al_ajal(files):
     }
     entries = {}
     alias_found = False
-    for _, values in wadi_workbook_rows(files["7_DATABASE_FINAL_2019.xlsx"]):
+    for _, values in xlsx_first_sheet_rows(files["7_DATABASE_FINAL_2019.xlsx"]):
         values = {key: value.strip() for key, value in values.items()}
         area, panel = values.get("A", ""), values.get("B", "")
         if (area, panel) == ("Area Code", "Panel No"):
@@ -805,7 +836,7 @@ def wadi_al_ajal_motifs(files):
     workbook_name = "7_DATABASE_FINAL_2019.xlsx"
     workbook = files[workbook_name]
     digest = hashlib.sha256(workbook).hexdigest()
-    cells = dict(wadi_workbook_rows(workbook))
+    cells = dict(xlsx_first_sheet_rows(workbook))
     surfaces = {record[0] for record in wadi_al_ajal({workbook_name: workbook})}
     source_url = SOURCES["wadi_al_ajal_motifs"][1]
     seen, spans = set(), {}
@@ -1936,7 +1967,8 @@ def apply(db, sources):
             "raraa_vermelhosa_1": lambda f: raraa_rock_sheets(f, "VRM001"),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
-            "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
+            "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
+            "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
             "kilwa_sakaka_andreae": lambda f: andreae_survey_motifs(f, "kilwa_sakaka_andreae"),
             "owens_rose_andreae": lambda f: andreae_survey_motifs(f, "owens_rose_andreae"),
