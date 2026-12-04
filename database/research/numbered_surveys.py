@@ -372,6 +372,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "jebel-rat-bravin-2023.csv": (
+        "jebel_rat_bravin_2023",
+        "https://www.academia.edu/101724261/Les_cavaliers_du_Maroc_dans_lart_rupestre_du_Haut_Atlas_et_de_la_vall%C3%A9e_du_Draa",
+        "2a31e10f813a8024ce5aa10e8d73018c9af24567a221a1d9a3f5a7493b8457de",
+        "engraving",
+    ),
     "foum-chenna-bravin-2023.csv": (
         "foum_chenna_bravin_2023",
         "https://www.academia.edu/101724261/Les_cavaliers_du_Maroc_dans_lart_rupestre_du_Haut_Atlas_et_de_la_vall%C3%A9e_du_Draa",
