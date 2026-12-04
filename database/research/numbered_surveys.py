@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "fariseu-santos-2021.csv": (
+        "fariseu_santos_2021",
+        "https://hdl.handle.net/10400.26/38284",
+        "42913d92456f56cfe62b80466cf51adfc1be16b2dc76c667002e6d462fb766e6",
+        "engraving",
+    ),
     "bangudae-lee-2017.csv": (
         "bangudae_lee_2017",
         "https://www.academia.edu/35760912/Bangudae_Petroglyphs_and_Prehistoric_Whaling_pdf",
