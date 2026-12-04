@@ -180,6 +180,12 @@ DATASETS = {
         "a988f67dbca2417cd0fcfe48533994d2df9c29b558345d58edc4363adf273d81",
         "painting",
     ),
+    "namforsen-laxon-noton-2011.csv": (
+        "namforsen_laxon_noton_2011",
+        "https://umu.diva-portal.org/smash/get/diva2:497241/FULLTEXT01.pdf",
+        "e2267a4a2460b66e049b9565ba5d8a5ab99462ff00b8a0bf77655b31e56bae9a",
+        "engraving",
+    ),
     "brandberg-naib19-pager.csv": (
         "brandberg_naib19_pager",
         "https://doi.org/10.18716/hbi/ap12",
