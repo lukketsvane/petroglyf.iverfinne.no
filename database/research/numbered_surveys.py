@@ -84,6 +84,12 @@ DATASETS = {
         "c813212b2a9c8dda1590e95de8b57a98bec94d87ecd324f6fd6b3e386e25f18d",
         "painting",
     ),
+    "dampier-skew-valley-lorblanchet-2018.csv": (
+        "dampier_skew_valley_lorblanchet_2018",
+        "https://doi.org/10.3853/j.1835-4211.27.2018.1689",
+        "b8b9b74449659e5c103a442cd98448aad015a8ec199242c19b9dce8e6ccf275e",
+        "engraving",
+    ),
     "danish-hand-signs-hansen-2019.csv": (
         "danish_hand_signs_hansen_2019",
         "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
