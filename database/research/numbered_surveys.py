@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "onega-poikalainen-ernits-2019.csv": (
+        "onega_poikalainen_ernits_2019",
+        "https://teadusjategu.ee/wp-content/uploads/2019/07/Description-Rock-Carvings-of-Lake-Onega-II.pdf",
+        "ca20e387af8069ef67bfc7695cc13445ac813f2709f79a66a8b210b37c4a4712",
+        "engraving",
+    ),
     "armintxe-gonzalez-sainz-2020.csv": (
         "armintxe_gonzalez_sainz_2020",
         "https://www.bizkaia.eus/fitxategiak/04/ondarea/Kobie/PDF/7/KOBIE_BAI_8_web-1.pdf",
