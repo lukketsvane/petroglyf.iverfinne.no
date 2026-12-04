@@ -64,17 +64,18 @@ def write_registry_records(db, path):
     def key(source, record):
         return hash_bytes(f"{source}:{record}".encode()).hexdigest()
 
+    motif_sources = ("kmr_ostergotland_motifs", "kmr_uppsala_motifs", "kmr_sodermanland_motifs", "kmr_vastmanland_motifs")
+    sources = ("kmr_rock_art_se", "ff_rock_art_dk", *motif_sources)
     entries = []
-    rows = db.execute("""
+    rows = db.execute(f"""
         SELECT source_id, record_id, parent_id, attributes FROM source_observations
-        WHERE identity_status = 'unique' AND source_id IN
-            ('kmr_rock_art_se', 'ff_rock_art_dk', 'kmr_ostergotland_motifs')
+        WHERE identity_status = 'unique' AND source_id IN ({','.join('?' for _ in sources)})
         ORDER BY source_id, record_id
-    """)
+    """, sources)
     for source, record, parent, attributes in rows:
         fields = json.loads(attributes)
         country = "DK" if source == "ff_rock_art_dk" else "SE"
-        if source == "kmr_ostergotland_motifs":
+        if source in motif_sources:
             kind, classification, parent_id = "individual_motif", fields["motif_class"], key("kmr_rock_art_se", parent)
         else:
             if country == "SE" and fields["aktualitetsstatus"] != "Bekräftad i fält":

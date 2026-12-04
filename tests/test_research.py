@@ -92,6 +92,9 @@ class ResearchTests(unittest.TestCase):
                 ("ff_rock_art_dk", "danish", "", "unique", {"anlaegstype": "Skåltegn"}),
                 ("kmr_ostergotland_motifs", "cup", "confirmed", "unique", {"motif_class": "cup_mark"}),
                 ("kmr_ostergotland_motifs", "disputed", "unconfirmed", "conflict", {}),
+                ("kmr_uppsala_motifs", "uppsala", "confirmed", "unique", {"motif_class": "cup_mark"}),
+                ("kmr_sodermanland_motifs", "sodermanland", "confirmed", "unique", {"motif_class": "cup_mark"}),
+                ("kmr_vastmanland_motifs", "vastmanland", "confirmed", "unique", {"motif_class": "cup_mark"}),
                 ("other_source", "withheld", "", "unique", {}),
                 ("raraa_meijapao", "MJ001-001", "MJ001", "unique", {}),
                 ("raraa_meijapao_xml", "MJ001-001", "MJ001", "unique", {}),
@@ -100,11 +103,12 @@ class ResearchTests(unittest.TestCase):
             ]
             db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?)", [(*row[:4], json.dumps(row[4])) for row in rows])
             out = Path(temp) / "registry_records.parquet"
-            self.assertEqual(write_registry_records(db, out), 5)
+            self.assertEqual(write_registry_records(db, out), 8)
             table = pq.read_table(out)
             self.assertEqual(table.column_names, PUBLIC_COLUMNS["registry_records"])
             records = {r["classification"]: r for r in table.to_pylist()}
-            self.assertEqual(records["cup_mark"]["parent_record_id"], records["rock_carving"]["record_id"])
+            self.assertEqual([r["parent_record_id"] for r in table.to_pylist() if r["classification"] == "cup_mark"],
+                             [records["rock_carving"]["record_id"]] * 4)
             self.assertEqual(records["cup_mark_site"]["country"], "DK")
             portuguese = {row["record_kind"]: row for row in table.to_pylist() if row["country"] == "PT"}
             self.assertEqual(set(portuguese), {"rock_art_outcrop", "individual_motif"})

@@ -238,6 +238,24 @@ SOURCES = {
         "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
         ("motifs.jsonl", "register-excerpts.jsonl"),
     ),
+    "kmr_uppsala_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/lan/l%c3%a4mningar_l%c3%a4n_uppsala.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
+    "kmr_sodermanland_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/lan/l%c3%a4mningar_l%c3%a4n_s%c3%b6dermanland.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
+    "kmr_vastmanland_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/lan/l%c3%a4mningar_l%c3%a4n_v%c3%a4stmanland.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
     "ff_rock_art_dk": (
         "rock_art_site",
         "https://www.kulturarv.dk/ffgeoserver/public/wfs",
@@ -1928,6 +1946,8 @@ def apply(db, sources):
             "sicg_iphan_rupestre": sicg_iphan_rupestre, "lindosa": lindosa,
             "askeladden_bergkunst": askeladden_bergkunst, "museovirasto_kalliotaide": museovirasto_kalliotaide,
             "kmr_rock_art_se": kmr_rock_art_se, "kmr_ostergotland_motifs": kmr_ostergotland_motifs,
+            "kmr_uppsala_motifs": kmr_ostergotland_motifs, "kmr_sodermanland_motifs": kmr_ostergotland_motifs,
+            "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
             "ff_rock_art_dk": ff_rock_art_dk,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
