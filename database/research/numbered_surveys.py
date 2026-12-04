@@ -150,6 +150,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "oukaimeden-jodin-1966.csv": (
+        "oukaimeden_jodin_1966",
+        "https://wp-test.insap.ac.ma/wp-content/uploads/2021/10/003-les-gravures-rupestres.pdf",
+        "08a69ab6993e28751424c1a96016f39d4650dd70b3dc4ceeb16667cde71366ea",
+        "engraving",
+    ),
     "mont-bego-masson-mourey-2015.csv": (
         "mont_bego_masson_mourey_2015",
         "https://www.academia.edu/32072081",
