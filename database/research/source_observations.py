@@ -40,6 +40,12 @@ BEAST_TECHNIQUES = {
 
 SOURCES = {
     **numbered_surveys.SOURCES,
+    "cardiel_strobel_guichon_2018": (
+        "rock_art_surface",
+        "https://repositorio.filo.uba.ar/entities/publication/e57e30ac-8b3b-430d-a23c-2f19254aea53",
+        "https://repositorio.filo.uba.ar/entities/publication/e57e30ac-8b3b-430d-a23c-2f19254aea53",
+        ("cardiel-strobel-guichon-2018-panels.csv",),
+    ),
     "simanya_gran_2024": ("individual_motif", SIMANYA_GRAN_PAPER, SIMANYA_GRAN_PAPER, ("simanya-gran-2024.csv",)),
     "orinoco_riris_2024": ("individual_motif", ORINOCO_PAPER, ORINOCO_PAPER, ("orinoco-riris-2024.csv",)),
     "lower_pecos_steelman_2025": (
@@ -500,7 +506,8 @@ def inputs(archive):
         if source_id in numbered_surveys.SOURCES:
             yield source_id, numbered_surveys.inventory(source_id)
             continue
-        if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024", "lower_pecos_steelman_2025"}:
+        if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024", "lower_pecos_steelman_2025",
+                         "cardiel_strobel_guichon_2018"}:
             directory = Path(__file__).with_name("source-inventories")
             yield source_id, {name: (directory / name).read_bytes().replace(b"\r\n", b"\n") for name in names}
             continue
@@ -1038,6 +1045,21 @@ def chufin_graphic_motifs(files):
         attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
         attributes["source_table"] = inventory["source_table"]
         yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+
+
+def cardiel_strobel_panels(files):
+    data = files["cardiel-strobel-guichon-2018-panels.csv"]
+    if hashlib.sha256(data).hexdigest() != "979f1914eafd81f8f4046bf0607e17dfa9d5687a9346122d5c7322589718ac18":
+        raise ValueError("Unexpected Cardiel–Strobel panel inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        sector, site, panel = (row[key] for key in ("sector", "site", "panel"))
+        parent = f"cardiel-strobel:{sector}:{site}"
+        yield f"{parent}:{panel}", panel, parent, "unique", None, canonical({
+            "sector": sector, "site_code": site, "panel_code": panel,
+            "reported_redundancy_index": float(row["redundancy_index"]),
+            "reported_type_quantity": int(row["reported_quantity"]),
+            "source_locator": f"Appendix 3, p. {row['printed_page']}",
+        })
 
 
 def doro_nawas_ras8_o(files):
@@ -2681,6 +2703,7 @@ def apply(db, sources):
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
+            "cardiel_strobel_guichon_2018": cardiel_strobel_panels,
             "simanya_gran_2024": simanya_gran_2024,
             "orinoco_riris_2024": orinoco_riris_2024,
             "lower_pecos_steelman_2025": lower_pecos_steelman_2025,
