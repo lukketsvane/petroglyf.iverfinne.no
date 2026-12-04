@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("folders", type=Path, nargs="+")
-    parser.add_argument("--section-id", help="Existing review section directly on page 3:2")
+    parser.add_argument("--section-id", help="Existing native section directly on a recognized review page")
     parser.add_argument("--board-id", help="Existing board ID for a single source")
     args = parser.parse_args()
     if args.board_id and len(args.folders) != 1:

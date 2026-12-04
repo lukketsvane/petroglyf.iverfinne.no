@@ -60,14 +60,18 @@ function model() {
   const canonical = add(doc, 'PAGE', 'Renamed tracing', '3:2');
   const legacy = add(doc, 'PAGE', 'Review batch legacy');
   const unrelated = add(doc, 'PAGE', 'Review batch newest');
-  const section = add(canonical, 'SECTION', 'Review 01');
-  section.resize = undefined;
-  section.resizeCalls = [];
-  section.resizeWithoutConstraints = (width, height) => {
-    section.resizeCalls.push([width, height]);
-    section.width = width;
-    section.height = height;
-  };
+  function makeSection(page, name, id) {
+    const section = add(page, 'SECTION', name, id);
+    section.resize = undefined;
+    section.resizeCalls = [];
+    section.resizeWithoutConstraints = (width, height) => {
+      section.resizeCalls.push([width, height]);
+      section.width = width;
+      section.height = height;
+    };
+    return section;
+  }
+  const section = makeSection(canonical, 'Review 01');
   const figma = {
     root: doc, currentPage: canonical,
     async setCurrentPageAsync(page) { this.currentPage = page; },
@@ -95,7 +99,7 @@ function model() {
     const sandbox = Object.getPrototypeOf(async function () {}).constructor;
     return new sandbox('figma', template.replace('__CFGS__', JSON.stringify({ boards: [cfg], sectionId })))(figma);
   }
-  return { add, doc, canonical, legacy, unrelated, section, run, created, pageLoads };
+  return { add, doc, canonical, legacy, unrelated, section, makeSection, run, created, pageLoads };
 }
 
 test('moves only specified legacy upload, preserves IDs and reuses the same board after edits', async () => {
@@ -200,4 +204,56 @@ test('accepts explicit placements in a direct intake section and rejects deeper 
   assert.equal(accepted.batchRows[0][4], true, accepted.results[0].error);
   assert.equal(nested.frame.parent, artwork);
   assert.equal(placement.frame.parent.parent, figma.section);
+});
+
+test('routes new boards to the live intake section and falls back for older copies', async () => {
+  for (const live of [true, false]) {
+    const figma = model();
+    const target = live ? figma.makeSection(figma.canonical, 'New review', '247:4') : figma.canonical;
+    const upload = figma.created(figma.canonical, true);
+    const input = { ...config, combined: true, index: 0, candidateUpload: upload.frame.id };
+    const result = await figma.run(input);
+    assert.equal(result.batchRows[0][4], true, result.results[0].error);
+    assert.equal(upload.frame.parent.parent, target);
+  }
+});
+
+test('rejects an overlapping archive expansion before moving uploads and supports an intake retry', async () => {
+  const figma = model();
+  const intake = figma.makeSection(figma.canonical, 'Intake', '247:4');
+  intake.x = 2000;
+  const archive = figma.add(figma.doc, 'PAGE', 'SHFA', '156:2');
+  const target = figma.makeSection(archive, 'Archive section');
+  const other = figma.makeSection(archive, 'Neighbor');
+  other.x = 1000;
+  other.y = 300;
+  const upload = figma.created(figma.canonical, true);
+  const input = { ...config, combined: true, index: 0, candidateUpload: upload.frame.id };
+  const failed = await figma.run(input, target.id);
+  assert.match(failed.results[0].error, /would overlap Neighbor.*Use intake section 247:4/);
+  assert.equal(upload.frame.parent, figma.canonical);
+  assert.equal(upload.orig.parent.parent, upload.frame);
+  assert.deepEqual(target.children, []);
+  assert.deepEqual(target.resizeCalls, []);
+
+  const result = await figma.run(input);
+  assert.equal(result.batchRows[0][4], true, result.results[0].error);
+  assert.equal(upload.frame.parent.parent, intake);
+  other.x = 2000;
+  const repeated = await figma.run(input, target.id);
+  assert.deepEqual(result.batchRows, repeated.batchRows);
+  assert.deepEqual(target.children, []);
+});
+
+test('places a new board in a free archive section on a recognized page', async () => {
+  const figma = model();
+  const archive = figma.add(figma.doc, 'PAGE', 'Unimus', '172:2');
+  const target = figma.makeSection(archive, 'Archive section');
+  const neighbor = figma.makeSection(archive, 'Neighbor');
+  neighbor.x = 1800;
+  const upload = figma.created(figma.canonical, true);
+  const result = await figma.run({ ...config, combined: true, index: 0, candidateUpload: upload.frame.id }, target.id);
+  assert.equal(result.batchRows[0][4], true, result.results[0].error);
+  assert.equal(upload.frame.parent.parent, target);
+  assert.ok(target.x + target.width < neighbor.x);
 });

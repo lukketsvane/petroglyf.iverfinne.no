@@ -35,11 +35,17 @@ function sha256(bytes) {
 if (sha256(new Uint8Array([97, 98, 99])) !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') throw new Error('sha256 self-test failed');
 
 const { boards: configs, sectionId } = __CFGS__;
-const page = await figma.getNodeByIdAsync('3:2');
+const intakePageId = '3:2';
+const intakeSectionId = '247:4';
+const destinationPages = new Set([intakePageId, '156:2', '172:2', '184:2', '186:2', '153:2']);
+const page = await figma.getNodeByIdAsync(intakePageId);
 if (page?.type !== 'PAGE') throw new Error('Tracing review page 3:2 is unavailable');
-const target = sectionId ? await figma.getNodeByIdAsync(sectionId) : page;
-if (!target || (target !== page && (target.type !== 'SECTION' || target.parent?.id !== page.id)))
-  throw new Error('Expected a section directly on tracing review page 3:2');
+const requested = await figma.getNodeByIdAsync(sectionId || intakeSectionId);
+const validSection = requested?.type === 'SECTION' && requested.parent?.type === 'PAGE' &&
+  destinationPages.has(requested.parent.id);
+if (sectionId && !validSection) throw new Error('Expected a native destination section directly on a recognized review page');
+const target = validSection && (sectionId || requested.parent.id === intakePageId) ? requested : page;
+const targetPage = target.type === 'SECTION' ? target.parent : target;
 
 const svg = { format: 'SVG', suffix: '', contentsOnly: true, svgIdAttribute: true, svgOutlineText: false, svgSimplifyStroke: false, colorProfile: 'DOCUMENT' };
 const candidateName = id => 'CANDIDATE | ' + id;
@@ -77,6 +83,7 @@ for (const config of configs.filter(item => item.boardId)) {
   }
 }
 pages.set(page.id, page);
+pages.set(targetPage.id, targetPage);
 const searchBySource = configs.some(config => !config.boardId);
 if (searchBySource) for (const owner of figma.root.children) pages.set(owner.id, owner);
 for (const owner of pages.values()) {
@@ -172,6 +179,21 @@ function checkUpload(config, frame, group) {
       group.children.length !== config.paths || group.children.some(node => node.type !== 'VECTOR'))
     throw new Error('Candidate upload does not match the native dimensions or vector count');
 }
+function sectionSize(section, x, y, boardW, boardH) {
+  const width = Math.max(section.width, x + boardW + 32);
+  const height = Math.max(section.height, y + boardH + 32);
+  const occupied = [{ x: section.x + x, y: section.y + y, width: boardW, height: boardH }];
+  if (width > section.width)
+    occupied.push({ x: section.x + section.width, y: section.y, width: width - section.width, height });
+  if (height > section.height)
+    occupied.push({ x: section.x, y: section.y + section.height, width: section.width, height: height - section.height });
+  const neighbor = section.parent.children.find(node => node.type === 'SECTION' && node.id !== section.id &&
+    occupied.some(rect => rect.x < node.x + node.width && node.x < rect.x + rect.width &&
+      rect.y < node.y + node.height && node.y < rect.y + rect.height));
+  if (neighbor)
+    throw new Error('Destination section would overlap ' + neighbor.name + ' (' + neighbor.id + '). Use intake section ' + intakeSectionId + ' or a section with more room.');
+  return { width, height };
+}
 const INK = { r: 0.0941176488995552, g: 0.0941176488995552, b: 0.10588235408067703 };
 async function build(config) {
   let board = findBoard(config);
@@ -220,14 +242,17 @@ async function build(config) {
   const W = config.width, H = config.height, PAD = 24, GAP = 40, TOP = 145;
   const boardW = Math.max(1400, PAD + W + GAP + W + PAD), notesTop = TOP + H + 28;
   const y = Math.max(0, ...target.children.filter(node => node.id !== frame.id && node.id !== orig.id).map(node => node.y + node.height)) + 280;
+  const boardH = notesTop + 2 * 24 + 22;
+  const x = target.type === 'SECTION' ? 32 : 0;
+  const size = target.type === 'SECTION' ? sectionSize(target, x, y, boardW, boardH) : null;
   board = figma.createFrame();
   let startedMoving = false;
   const created = [board.id];
   try {
     target.appendChild(board);
     board.name = boardName(config.sourceId);
-    board.resize(boardW, notesTop + 2 * 24 + 22);
-    board.x = target.type === 'SECTION' ? 32 : 0;
+    board.resize(boardW, boardH);
+    board.x = x;
     board.y = y;
     board.fills = [{ type: 'SOLID', color: { r: 0.9607843160629272, g: 0.9607843160629272, b: 0.95686274766922 } }];
     board.clipsContent = false;
@@ -265,11 +290,8 @@ async function build(config) {
     frame.y = TOP;
     if (config.combined && current.wrapper !== orig) current.wrapper.remove();
     prepareCandidate(frame, current.group);
-    if (target.type === 'SECTION') {
-      const width = Math.max(target.width, board.x + board.width + 32);
-      const height = Math.max(target.height, board.y + board.height + 32);
-      if (width > target.width || height > target.height) target.resizeWithoutConstraints(width, height);
-    }
+    if (size && (size.width > target.width || size.height > target.height))
+      target.resizeWithoutConstraints(size.width, size.height);
     indexBoard(board);
     return await receipt(board, config, created, orig);
   } catch (error) {
