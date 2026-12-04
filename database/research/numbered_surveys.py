@@ -6,6 +6,24 @@ from pathlib import Path
 
 
 DATASETS = {
+    "pangoa-van-dalen-2012.csv": (
+        "pangoa_van_dalen_2012",
+        "https://doi.org/10.70748/ba.11.2012.211",
+        "61320b9e95a702b295c2ee9feda1217955e1feaa8303bae635584d238a702849",
+        "engraving",
+    ),
+    "sasaima-martinez-2006.csv": (
+        "sasaima_martinez_2006",
+        "https://www.rupestreweb.info/sasaima2.html",
+        "a6b36c0447be982c6b44e624e6e98c17d49eb78b66a422d81b089168d93b8215",
+        "engraving",
+    ),
+    "luichupampa-echevarria-castillo-2024.csv": (
+        "luichupampa_echevarria_castillo_2024",
+        "https://doi.org/10.70748/ba.v10i30.117",
+        "91b829695968b517ca729be8b646b6ff2bef6ca3561035d7dfb7edebec4a9fbb",
+        "engraving",
+    ),
     "monfrague-central-collado-2015.csv": (
         "monfrague_central_collado_2015",
         "https://www.academia.edu/15476961/Corpus_de_arte_rupestre_en_Extremadura_Vol_III_Arte_Rupestre_en_el_Parque_Nacional_de_Monfrag%C3%BCe_el_Sector_Central",
