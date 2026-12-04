@@ -144,6 +144,12 @@ DATASETS = {
         "c813212b2a9c8dda1590e95de8b57a98bec94d87ecd324f6fd6b3e386e25f18d",
         "painting",
     ),
+    "brandberg-naib1-pager.csv": (
+        "brandberg_naib1_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "3f2d197d7344e754b9479837ee216bc39900c3ba4552d3b9ded61aa64949e5a9",
+        "painting",
+    ),
     "dampier-skew-valley-lorblanchet-2018.csv": (
         "dampier_skew_valley_lorblanchet_2018",
         "https://doi.org/10.3853/j.1835-4211.27.2018.1689",
