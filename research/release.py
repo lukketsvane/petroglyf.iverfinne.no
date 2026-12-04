@@ -32,9 +32,13 @@ REGISTRY_CLASSES = {
     "SE": {"Hällristning": "rock_carving", "Bildristning": "image_carving", "Hällmålning": "rock_painting"},
     "DK": {"Skåltegn": "cup_mark_site", "Helleristning/billedsten": "rock_carving_or_picture_stone"},
 }
+PORTUGUESE_MOTIF_SOURCES = (
+    "raraa_meijapao", "raraa_meijapao_xml", "raraa_vermelhosa", "raraa_vermelhosa_1",
+    "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
+)
 REGISTRY_CARD = (
-    "`registry_records` contains Swedish and Danish rock-art register entries and individually recorded Swedish cup marks. "
-    "Cup marks link to their register entry by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
+    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks and Portuguese engravings. "
+    "Each motif links to its register entry or rock outcrop by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
     "This configuration contains catalogue identifiers, record types, countries and classifications."
 )
 
@@ -78,6 +82,21 @@ def write_registry_records(db, path):
             field = "lamningstyp" if country == "SE" else "anlaegstype"
             kind, classification, parent_id = "rock_art_site", REGISTRY_CLASSES[country][fields[field]], None
         entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"], (key(source, record), parent_id, kind, country, classification))))
+    placeholders = ",".join("?" for _ in PORTUGUESE_MOTIF_SOURCES)
+    valid_motifs = db.execute(f"""
+        SELECT record_id, parent_id FROM source_observations
+        WHERE source_id IN ({placeholders})
+        GROUP BY record_id, parent_id HAVING sum(identity_status != 'unique') = 0
+        ORDER BY record_id, parent_id
+    """, PORTUGUESE_MOTIF_SOURCES).fetchall()
+    parents = sorted({parent for _, parent in valid_motifs})
+    entries += [dict(zip(PUBLIC_COLUMNS["registry_records"],
+                         (key("raraa_outcrop", parent), None, "rock_art_outcrop", "PT", "rock_engraving")))
+                for parent in parents]
+    for record, parent in valid_motifs:
+        require(parent and record.startswith(parent + "-"), "Invalid Portuguese motif inventory identity")
+        entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                                (key("raraa_motif", record), key("raraa_outcrop", parent), "individual_motif", "PT", "rock_engraving"))))
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
@@ -87,12 +106,18 @@ def write_registry_records(db, path):
 def validate_registry_records(table):
     rows = table.to_pylist()
     sites = {r["record_id"]: r["country"] for r in rows if r["record_kind"] == "rock_art_site"}
+    outcrops = {r["record_id"] for r in rows if r["record_kind"] == "rock_art_outcrop"}
     ids = [r["record_id"] for r in rows]
     require(len(set(ids)) == len(ids) and all(r and len(r) == 64 for r in ids), "Duplicate or missing register record ID")
     for row in rows:
         kind, country, classification, parent = (row[k] for k in ("record_kind", "country", "classification", "parent_record_id"))
         if kind == "rock_art_site":
             require(parent is None and classification in REGISTRY_CLASSES.get(country, {}).values(), "Invalid register site")
+        elif kind == "rock_art_outcrop":
+            require(parent is None and country == "PT" and classification == "rock_engraving", "Invalid Portuguese outcrop")
+        elif country == "PT":
+            require(kind == "individual_motif" and classification == "rock_engraving" and parent in outcrops,
+                    "Invalid or unlinked Portuguese motif")
         else:
             require(kind == "individual_motif" and country == "SE" and classification == "cup_mark" and sites.get(parent) == country,
                     "Invalid or unlinked register motif")

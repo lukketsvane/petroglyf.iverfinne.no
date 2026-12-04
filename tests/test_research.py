@@ -93,15 +93,22 @@ class ResearchTests(unittest.TestCase):
                 ("kmr_ostergotland_motifs", "cup", "confirmed", "unique", {"motif_class": "cup_mark"}),
                 ("kmr_ostergotland_motifs", "disputed", "unconfirmed", "conflict", {}),
                 ("other_source", "withheld", "", "unique", {}),
+                ("raraa_meijapao", "MJ001-001", "MJ001", "unique", {}),
+                ("raraa_meijapao_xml", "MJ001-001", "MJ001", "unique", {}),
+                ("raraa_meijapao", "MJ001-002", "MJ001", "conflict", {}),
+                ("raraa_meijapao_xml", "MJ001-002", "MJ001", "unique", {}),
             ]
             db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?)", [(*row[:4], json.dumps(row[4])) for row in rows])
             out = Path(temp) / "registry_records.parquet"
-            self.assertEqual(write_registry_records(db, out), 3)
+            self.assertEqual(write_registry_records(db, out), 5)
             table = pq.read_table(out)
             self.assertEqual(table.column_names, PUBLIC_COLUMNS["registry_records"])
             records = {r["classification"]: r for r in table.to_pylist()}
             self.assertEqual(records["cup_mark"]["parent_record_id"], records["rock_carving"]["record_id"])
             self.assertEqual(records["cup_mark_site"]["country"], "DK")
+            portuguese = {row["record_kind"]: row for row in table.to_pylist() if row["country"] == "PT"}
+            self.assertEqual(set(portuguese), {"rock_art_outcrop", "individual_motif"})
+            self.assertEqual(portuguese["individual_motif"]["parent_record_id"], portuguese["rock_art_outcrop"]["record_id"])
             db.execute("UPDATE source_observations SET parent_id='unconfirmed' WHERE record_id='cup'")
             with self.assertRaisesRegex(ValueError, "unlinked register motif"):
                 write_registry_records(db, out)

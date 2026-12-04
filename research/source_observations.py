@@ -94,6 +94,18 @@ SOURCES = {
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("sheets.json",) + tuple(f"output_{i}.jpeg" for i in range(1, 11)),
     ),
+    "raraa_jose_esteves_7": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/4WXFR0",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("sheets.json",) + tuple(f"VZE-Rocha07_{i}.jpeg" for i in range(1, 67)),
+    ),
+    "raraa_vermelhosa_1": (
+        "individual_motif",
+        "https://doi.org/10.34622/datarepositorium/B1ZQ8S",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("sheets.json",) + tuple(f"Atlas Vermelhosa 001- motivos{i:02d}.pdf" for i in range(1, 21)),
+    ),
     "raraa_jose_esteves_8": (
         "individual_motif",
         "https://doi.org/10.34622/datarepositorium/PONZKO",
@@ -293,6 +305,11 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
         paths = [base / source_id / name for name in names]
+        if source_id in {"raraa_jose_esteves_7", "raraa_vermelhosa_1"} and paths[0].is_file():
+            listed = {row["filename"] for row in json.loads(paths[0].read_bytes())["records"]}
+            if not listed or listed - set(names[1:]):
+                raise ValueError(f"Invalid RARAA sheet inventory: {source_id}")
+            paths = [paths[0], *(path for path in paths[1:] if path.name in listed)]
         if source_id == "wadi_al_ajal_motifs" and paths[0].is_file():
             paths.append(base / "wadi_al_ajal" / "7_DATABASE_FINAL_2019.xlsx")
         measured = base / source_id / "measurements.csv"
@@ -668,14 +685,20 @@ def raraa_jose_esteves_19(files):
     return raraa_rock_sheets(files, "VZE019", numbers, ("VZE019-023", "VZE019-023", "VZE019-030"))
 
 
-def raraa_rock_sheets(files, outcrop, numbers, repeated=()):
+def raraa_rock_sheets(files, outcrop, numbers=None, repeated=()):
     available = set(files) - {"sheets.json"}
-    expected = Counter(f"{outcrop}-{n:03d}" for n in numbers)
-    expected.update(repeated)
+    rows = json.loads(files["sheets.json"])["records"]
+    if numbers is None:
+        expected = Counter(row["inventory_id"] for row in rows)
+        repeated = {record for record, count in expected.items() if count > 1}
+    else:
+        expected = Counter(f"{outcrop}-{n:03d}" for n in numbers)
+        expected.update(repeated)
     accessions = set()
-    for row in json.loads(files["sheets.json"])["records"]:
+    for row in rows:
         record_id, name, file_id = row["inventory_id"], row["filename"], row["dataverse_file_id"]
         if (expected[record_id] <= 0 or row["outcrop_id"] != outcrop or name not in available or file_id in accessions
+                or not re.fullmatch(rf"{outcrop}-[0-9]{{3}}", record_id)
                 or row["download_url"] != f"https://datarepositorium.uminho.pt/api/access/datafile/{file_id}"
                 or hashlib.sha256(files[name]).hexdigest() != row["sha256"]):
             raise ValueError(f"Invalid RARAA inventory sheet: {record_id}")
@@ -1891,6 +1914,8 @@ def apply(db, sources):
             "bohuslan_report_16": bohuslan_report_16, "era": era, "moyano": moyano, "raraa_vermelhosa": raraa,
             "raraa_meijapao": raraa, "raraa_meijapao_xml": raraa_meijapao_xml,
             "raraa_jose_esteves_3": lambda f: raraa_rock_sheets(f, "VZE003", (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)),
+            "raraa_jose_esteves_7": lambda f: raraa_rock_sheets(f, "VZE007"),
+            "raraa_vermelhosa_1": lambda f: raraa_rock_sheets(f, "VRM001"),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "kuuku_iyu": kuuku_iyu, "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
