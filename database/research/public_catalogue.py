@@ -31,13 +31,13 @@ MOTIFS = {
     'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping',
     'equid': 'Equid', 'fish': 'Fish', 'foot': 'Footprint', 'footprint': 'Footprint',
     'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'geometric_star': 'Star',
-    'hand': 'Hand', 'hand_stencil': 'Hand stencil',
+    'halberd': 'Halberd', 'hand': 'Hand', 'hand_stencil': 'Hand stencil',
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
-    'incised_symbol': 'Incised symbol', 'line': 'Line', 'macropod_track': 'Macropod track',
+    'incised_symbol': 'Incised symbol', 'line': 'Line', 'lizard': 'Lizard', 'macropod_track': 'Macropod track',
     'meander': 'Meander', 'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'ship': 'Ship', 'snake': 'Snake', 'spiral': 'Spiral', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
-    'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
+    'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
 }
 SCHEMA = pa.schema([
     ('observation_id', pa.string()), ('record_kind', pa.string()),
