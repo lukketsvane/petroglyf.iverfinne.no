@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "maltravieso-collado-2022.csv": (
+        "maltravieso_collado_2022",
+        "https://www.academia.edu/123257121/ARTE_RUPESTRE_PALEOL%C3%8DTICO_EN_LA_CUEVA_DE_MALTRAVIESO_C%C3%81CERES_ESPA%C3%91A",
+        "b9261b8487498f39ab38bda51258ad30be00fe8cd82fd02b3c8c98bb0acf79b3",
+        "painting",
+    ),
     "pangoa-van-dalen-2012.csv": (
         "pangoa_van_dalen_2012",
         "https://doi.org/10.70748/ba.11.2012.211",
