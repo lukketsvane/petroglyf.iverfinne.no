@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "fariseu-rock9-aubry-2025.csv": (
+        "fariseu_rock9_aubry_2025",
+        "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/Estudos%20Sobre%20Arte%20Rupestre/EstArteRupestre_artigo4_TA.pdf",
+        "e7b197c8dea6a494f069b69f6cb0b59b4fdc58dadf34faee2c9d2d35245bc057",
+        "engraving",
+    ),
     "fariseu-santos-2021.csv": (
         "fariseu_santos_2021",
         "https://hdl.handle.net/10400.26/38284",
