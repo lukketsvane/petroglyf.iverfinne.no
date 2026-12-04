@@ -164,6 +164,12 @@ SOURCES = {
         "https://www.degruyterbrill.com/document/doi/10.1515/opar-2025-0072/html",
         ("table3.json",),
     ),
+    "amakhee_4": (
+        "individual_motif",
+        "https://doi.org/10.15184/aqy.2020.246",
+        "https://www.cambridge.org/core/journals/antiquity/article/amakhee-4-a-newly-documented-rock-art-site-in-the-swaga-swaga-game-reserve/E7EACF28F4EA1BEFC3C8142F34353C49",
+        ("anamakhee.pdf", "motifs.csv"),
+    ),
     "cantabrique_1911": (
         "individual_motif",
         "https://centrodeestudiosmontaneses.com/wp-content/uploads/DOC_CEM/BIBLIOTECA/EDICION_OTROS/les-cavernes-de-la-region-cantabrique-cem_1911.pdf",
@@ -956,6 +962,19 @@ def chufin_graphic_motifs(files):
         attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
         attributes["source_table"] = inventory["source_table"]
         yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+
+
+def amakhee_4(files):
+    pdf, inventory = files["anamakhee.pdf"], files["motifs.csv"]
+    if (hashlib.sha256(pdf).hexdigest() != "2fee37fecb2caf93d9d7b92a0451458bcc3e8e20fbc2cb96441ce99aa6541517"
+            or hashlib.sha256(inventory).hexdigest() != "522216bf0178623d6797fc919ef1f819a5b25652a729a187b169f812384e6276"):
+        raise ValueError("Unexpected Amak'hee 4 survey or reviewed motif inventory")
+    for row in csv.DictReader(io.StringIO(inventory.decode("utf-8"))):
+        number = row["motif_number"]
+        yield f"amakhee4:{number}", number, "amakhee4:panel", "unique", None, canonical({
+            "site_name": "Amak'hee 4", "publication_figure": 3, "pdf_page": 4,
+            "reported_taxon": row["reported_taxon"] or None,
+        })
 
 
 def cantabrique_1911(files):
@@ -2471,7 +2490,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs, "chufin_graphic_motifs": chufin_graphic_motifs,
-            "cantabrique_1911": cantabrique_1911,
+            "amakhee_4": amakhee_4, "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
