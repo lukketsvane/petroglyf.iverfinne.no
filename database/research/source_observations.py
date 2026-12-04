@@ -19,6 +19,7 @@ from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
 from . import rock_island
+from . import sulawesi
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 COVA_DONES_PAPERS = {
@@ -34,6 +35,13 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    sulawesi.SOURCE: ("individual_motif", sulawesi.PAPER, sulawesi.PAPER, (sulawesi.SNAPSHOT,)),
+    "kvennavika_mantere_2026": (
+        "individual_motif",
+        "https://doi.org/10.3368/aa.60.2.129",
+        "https://doi.org/10.3368/aa.60.2.129",
+        ("kvennavika-mantere-2026.csv",),
+    ),
     "cova_dones": (
         "individual_motif",
         COVA_DONES_PAPERS["2023"],
@@ -478,6 +486,13 @@ def inputs(archive):
             continue
         if source_id == rock_island.SOURCE:
             yield source_id, {rock_island.SNAPSHOT: rock_island.inventory()}
+            continue
+        if source_id == sulawesi.SOURCE:
+            yield source_id, {sulawesi.SNAPSHOT: sulawesi.inventory()}
+            continue
+        if source_id == "kvennavika_mantere_2026":
+            path = Path(__file__).with_name("source-inventories") / names[0]
+            yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
             continue
         directory = nordbornholm.SOURCE_ID if source_id in {nordbornholm.PANEL_SOURCE, nordbornholm.H37_SOURCE} else source_id
         paths = [base / directory / name for name in names]
@@ -1039,6 +1054,20 @@ def cova_dones(files):
         })
     if not ids:
         raise ValueError("Empty Cova Dones inventory")
+
+
+def kvennavika_mantere_2026(files):
+    data = files["kvennavika-mantere-2026.csv"]
+    if hashlib.sha256(data).hexdigest() != "418803689490c1c284842e440946a22f6d41fe65febe8d4542cc820b0eab54d3":
+        raise ValueError("Unexpected reviewed Kvennavika motif inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        number = int(row["figure_number"])
+        panel = row["register_id"]
+        record = f"kvennavika:fig5:{number:02}"
+        yield record, record, panel, "unique", 1, canonical({
+            "site_name": row["site"], "motif_class": row["motif_class"],
+            "publication_figure": row["source_figure"], "figure_number": number,
+        })
 
 
 def rivero_2024_parietal(files):
@@ -2583,6 +2612,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            "kvennavika_mantere_2026": kvennavika_mantere_2026,
             "cova_dones": cova_dones,
             toro_muerto.SOURCE: toro_muerto.outcrops,
             nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
@@ -2607,6 +2637,7 @@ def apply(db, sources):
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "kokentau_shelters": kokentau_shelters, "beast_rock_art": beast_rock_art,
             rock_island.SOURCE: rock_island.observations,
+            sulawesi.SOURCE: sulawesi.observations,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
             "kilwa_sakaka_andreae": lambda f: andreae_survey_motifs(f, "kilwa_sakaka_andreae"),
