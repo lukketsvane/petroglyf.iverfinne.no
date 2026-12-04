@@ -27,7 +27,7 @@ MOTIFS = {
     'animal': 'Animal', 'anthropomorph': 'Human figure', 'axe_weapon': 'Axe or weapon',
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'caprid': 'Caprid', 'chariot_plough': 'Chariot or plough',
-    'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
+    'circle': 'Circle', 'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
     'deer': 'Deer', 'dot_grouping': 'Dot grouping',
     'equid': 'Equid', 'fish': 'Fish', 'foot': 'Footprint', 'footprint': 'Footprint',
     'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'geometric_star': 'Star',
@@ -36,7 +36,7 @@ MOTIFS = {
     'incised_symbol': 'Incised symbol', 'line': 'Line', 'macropod_track': 'Macropod track',
     'meander': 'Meander', 'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
-    'ship': 'Ship', 'snake': 'Snake', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
+    'ship': 'Ship', 'snake': 'Snake', 'spiral': 'Spiral', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
     'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
 }
 SCHEMA = pa.schema([

@@ -8,12 +8,19 @@ import unittest
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
 
-from research import source_observations
+from research import numbered_surveys, public_catalogue, source_observations
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "helleristninger"
 
 
 class SourceObservationsTest(unittest.TestCase):
+    def test_numbered_survey_classes_have_public_labels(self):
+        for source in numbered_surveys.SOURCES:
+            with self.subTest(source=source):
+                rows = numbered_surveys.observations(numbered_surveys.inventory(source))
+                classes = {json.loads(row[-1])["motif_class"] for row in rows}
+                self.assertEqual(classes - {None} - public_catalogue.MOTIFS.keys(), set())
+
     def test_raraa_rock_19_retains_each_sheet_with_a_conflicting_printed_id(self):
         manifest = Path(source_observations.__file__).parent / "source-inventories/raraa-jose-esteves-rocha-19.json"
         records = json.loads(manifest.read_bytes())["records"]
