@@ -210,6 +210,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "oum-aleg-searight-2001.csv": (
+        "oum_aleg_searight_2001",
+        "https://eprints.bournemouth.ac.uk/381/",
+        "89df7183c87f6ee03578193fd6bfc3b51800727781f6c8b4d30361d6e89c5c84",
+        "engraving",
+    ),
     "ouaoufnoute-ewague-hoarau-2010.csv": (
         "ouaoufnoute_ewague_hoarau_2010",
         "https://www.icomos.org/images/Doc_centre/PDF/INORA/Inora_56_2010_1_small.pdf#page=16",
