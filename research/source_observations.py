@@ -26,6 +26,12 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    "pictish_class_i_sproat": (
+        "individual_motif",
+        "https://richardsproat.com/data/non-linguistic-symbols/",
+        "https://www.apache.org/licenses/LICENSE-2.0",
+        ("Pictish.xml",),
+    ),
     nordbornholm.PANEL_SOURCE: (
         "rock_art_surface", nordbornholm.INDEX,
         "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt", (nordbornholm.SNAPSHOT,),
@@ -2410,6 +2416,36 @@ def shfa_archive_documents(files, archived):
         raise ValueError("SHFA gallery document counts do not match the page manifest")
 
 
+def pictish_class_i(files):
+    def listed_units(container, prefix=()):
+        for index, node in enumerate(container, 1):
+            position = (*prefix, index)
+            if node.tag in {"line", "side"}:
+                yield from listed_units(node, position)
+            elif node.tag in {"symbol", "symbolUnit"}:
+                yield position, node
+
+    stones = set()
+    for stone in ET.fromstring(files["Pictish.xml"]).findall("./entry/document[@class='I']"):
+        region = stone.attrib["region"].strip()
+        name = stone.findtext("description", "").strip()
+        parent = canonical([region, name])
+        if not region or not name or parent in stones:
+            raise ValueError("Missing or repeated Class I stone: " + parent)
+        stones.add(parent)
+        for position, unit in listed_units(stone.find("docText")):
+            if any(item.get("reliability") or item.tag == "alternative" for item in unit.iter()):
+                continue
+            components = [title.text.strip() for title in unit.iter("title") if title.text and title.text.strip()]
+            if not components:
+                raise ValueError("Missing Class I symbol title: " + parent)
+            record = canonical([region, name, *position])
+            yield record, record, parent, "unique", 1, canonical({
+                "motif_class": "incised_symbol", "period": "early_medieval", "stone_class": "I",
+                "region": region, "stone": name, "position": position, "components": components,
+            })
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -2455,6 +2491,7 @@ def apply(db, sources):
                 files, non_cup=True, non_cup_terms=KMR_SPECIALIST_TERMS),
             "ff_rock_art_dk": ff_rock_art_dk,
             "nordbornholm_motifs": nordbornholm_motifs,
+            "pictish_class_i_sproat": pictish_class_i,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
             "pleistocene_rock_art": pleistocene_rock_art, "khatm_al_melaha": khatm_al_melaha,

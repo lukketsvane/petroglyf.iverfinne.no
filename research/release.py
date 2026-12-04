@@ -43,8 +43,8 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
 REGISTRY_CARD = (
-    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, and Portuguese engravings. "
-    "Each motif links to its register entry or rock outcrop by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
+    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, Portuguese engravings, and early medieval Pictish stone symbols. "
+    "Each motif links to its register entry, rock outcrop, or symbol stone by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
     "This configuration contains catalogue identifiers, record types, countries and classifications."
 )
 OUTLINES_CARD = (
@@ -138,6 +138,18 @@ def write_registry_records(db, path):
     entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"], (key(PANEL_SOURCE, record),
                         key("nordbornholm_site", "hammersholm"), "rock_art_surface", "DK", "rock_engraving")))
                    for (record,) in danish_panels)
+    pictish = db.execute("""
+        SELECT record_id, parent_id FROM source_observations
+        WHERE source_id='pictish_class_i_sproat' AND identity_status='unique'
+        ORDER BY record_id
+    """).fetchall()
+    entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                            (key("pictish_class_i_stone", parent), None, "rock_art_stone", "GB", "incised_symbol_stone")))
+                   for parent in sorted({parent for _, parent in pictish}))
+    entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                            (key("pictish_class_i_motif", record), key("pictish_class_i_stone", parent),
+                             "individual_motif", "GB", "incised_symbol")))
+                   for record, parent in pictish)
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
@@ -148,12 +160,19 @@ def validate_registry_records(table):
     rows = table.to_pylist()
     sites = {r["record_id"]: r["country"] for r in rows if r["record_kind"] == "rock_art_site"}
     outcrops = {r["record_id"] for r in rows if r["record_kind"] == "rock_art_outcrop"}
+    stones = {r["record_id"] for r in rows if r["record_kind"] == "rock_art_stone"}
     ids = [r["record_id"] for r in rows]
     require(len(set(ids)) == len(ids) and all(r and len(r) == 64 for r in ids), "Duplicate or missing register record ID")
     for row in rows:
         kind, country, classification, parent = (row[k] for k in ("record_kind", "country", "classification", "parent_record_id"))
         if kind == "rock_art_site":
             require(parent is None and classification in REGISTRY_CLASSES.get(country, {}).values(), "Invalid register site")
+        elif kind == "rock_art_stone":
+            require(parent is None and country == "GB" and classification == "incised_symbol_stone",
+                    "Invalid Pictish stone")
+        elif classification == "incised_symbol":
+            require(kind == "individual_motif" and country == "GB" and parent in stones,
+                    "Invalid or unlinked Pictish motif")
         elif kind == "rock_art_outcrop":
             require(parent is None and country == "PT" and classification == "rock_engraving", "Invalid Portuguese outcrop")
         elif country == "PT":
