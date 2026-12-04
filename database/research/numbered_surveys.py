@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "central-iberian-signs-triguero-2024.csv": (
+        "central_iberian_signs_triguero_2024",
+        "https://www.academia.edu/117301964/SIGNOS_RUPESTRES_PALEOL%C3%8DTICOS_EN_EL_CENTRO_PENINSULAR_La_cueva_de_Los_Casares_como_caso_de_estudio",
+        "bed972ee5729ed62622b38ff1e11b5e8a899d7013cde59277f8b5b6968ba090e",
+        "engraving",
+    ),
     "hurtado-ballereau-niemeyer-1999.csv": (
         "hurtado_ballereau_niemeyer_1999",
         "https://www.chungara.cl/Vols/1999/Vol31-2/Los_sitios_rupestres_del_valle_del_rio_Hurtado.pdf",
