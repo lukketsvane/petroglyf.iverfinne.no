@@ -41,6 +41,10 @@ SOURCES = {
         "rock_art_surface", nordbornholm.INDEX,
         "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt", (nordbornholm.SNAPSHOT,),
     ),
+    nordbornholm.H37_SOURCE: (
+        "individual_motif", f"{nordbornholm.INDEX}/h37",
+        "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt", (nordbornholm.SNAPSHOT,),
+    ),
     "shfa_archive_documents": (
         "rock_art_document",
         "https://shfa.dh.gu.se/api/gallery/",
@@ -455,7 +459,7 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     for source_id, (_, _, _, names) in SOURCES.items():
-        directory = nordbornholm.SOURCE_ID if source_id == nordbornholm.PANEL_SOURCE else source_id
+        directory = nordbornholm.SOURCE_ID if source_id in {nordbornholm.PANEL_SOURCE, nordbornholm.H37_SOURCE} else source_id
         paths = [base / directory / name for name in names]
         if source_id in RARAA_OUTLINE_SOURCES and paths[0].is_file():
             listed = {row["filename"] for row in json.loads(paths[0].read_bytes())["records"]}
@@ -2536,6 +2540,7 @@ def apply(db, sources):
         load = {
             toro_muerto.SOURCE: toro_muerto.outcrops,
             nordbornholm.PANEL_SOURCE: nordbornholm.panel_supplement,
+            nordbornholm.H37_SOURCE: lambda f: nordbornholm.observations(f[nordbornholm.SNAPSHOT], nordbornholm.H37_SOURCE),
             "shfa_archive_documents": lambda f: shfa_archive_documents(f, {
                 row[0] for row in db.execute("SELECT source_id FROM sources WHERE source_archive='shfa'")
             }),

@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
 from .ingest import path_geometry
 from .toro_muerto import SOURCE as TORO_MUERTO_SOURCE
-from .nordbornholm import PANEL_SOURCE
+from .nordbornholm import H37_SOURCE, PANEL_SOURCE
 from . import public_catalogue
 from .source_observations import BEAST_TECHNIQUES, RARAA_OUTLINE_SOURCES
 
@@ -129,9 +129,9 @@ def write_registry_records(db, path):
                                 (key("raraa_motif", record), key("raraa_outcrop", parent), "individual_motif", "PT", "rock_engraving"))))
     danish_ships = db.execute("""
         SELECT record_id FROM source_observations
-        WHERE source_id='nordbornholm_motifs' AND identity_status='unique'
+        WHERE source_id IN ('nordbornholm_motifs', ?) AND identity_status='unique'
         ORDER BY record_id
-    """).fetchall()
+    """, (H37_SOURCE,)).fetchall()
     if danish_ships:
         site = key("nordbornholm_site", "hammersholm")
         entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"],

@@ -10,6 +10,7 @@ INDEX = 'https://helleristninger-nordbornholm.dk/norre-herred/allinge-sandvig-so
 SOURCE_ID = 'nordbornholm_hammersholm'
 PANEL_SOURCE = SOURCE_ID + '_panels'
 MOTIF_SOURCE = SOURCE_ID + '_motifs'
+H37_SOURCE = SOURCE_ID + '_h37_motifs'
 SNAPSHOT = 'allinge-sandvig.zip'
 ROOT_PANEL = re.compile(r'H\d+[A-Z]?')
 AREA = re.compile(r'(H\d+)OMR(\d+)')
@@ -98,6 +99,19 @@ def observations(data, unit):
                 counts[motif] = {'quantity': int(number), 'qualifier': {'ca.':'approximate','mindst':'minimum','højst':'maximum'}.get(qualifier.lower(),'reported')}
             yield code, code, 'Hammersholm', 'unique', None, stable_json({
                 'record_url':url, 'source_sha256':digest, 'classification':'rock_engraving', 'reported_counts':counts,
+            })
+    elif unit == H37_SOURCE:
+        if 'H37' not in panels:
+            raise ValueError('Hammersholm H37 is missing from the source snapshot')
+        url, text, digest = panels['H37']
+        numbers = {int(number) for number in re.findall(r'\bsk[iï]b nr\. (\d+)\b', text, re.I)}
+        if (url != f'{INDEX}/h37' or numbers != {1, 2, 3, 4, 5, 6}
+                or not re.search(r'muligt enkeltfuret skib \(sk[iï]b nr\. 6\).*?forbundet med en vis usikkerhed', text, re.I)):
+            raise ValueError('Hammersholm H37 ship numbering or uncertainty differs from the reviewed source')
+        for number in sorted(numbers - {6}):
+            record_id = f'H37-{number:02}'
+            yield record_id, record_id, 'H37', 'unique', 1, stable_json({
+                'source_url': url, 'source_sha256': digest, 'motif_class': 'ship',
             })
     elif unit == 'motif':
         seen = set()
