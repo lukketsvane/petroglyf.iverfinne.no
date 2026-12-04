@@ -118,6 +118,12 @@ SOURCES = {
         "https://creativecommons.org/publicdomain/zero/1.0/",
         ("sheets.json",) + tuple(f"VZE-Rocha19_{i}.jpeg" for i in range(1, 64)),
     ),
+    "finch_kimberley_motifs": (
+        "individual_motif",
+        "https://doi.org/10.1038/s41562-020-01041-0",
+        "https://www.nature.com/articles/s41562-020-01041-0",
+        ("motifs.json",),
+    ),
     "magdalenian_gus": (
         "individual_motif",
         "https://doi.org/10.1007/s12520-024-02007-3",
@@ -798,6 +804,28 @@ def xlsx_first_sheet_rows(workbook):
                     column = re.match(r"[A-Z]+", cell.attrib["r"]).group()
                     values[column] = strings[int(value)] if cell.get("t") == "s" else value
             yield row.attrib["r"], values
+
+
+def finch_kimberley_motifs(files):
+    data = files["motifs.json"]
+    if hashlib.sha256(data).hexdigest() != "7433779f54083260a979f2067879d7acb5570b62973db828d31e9a3f23a05712":
+        raise ValueError("Unexpected Finch Kimberley motif inventory checksum")
+    records = json.loads(data)["records"]
+    if len(records) != 16:
+        raise ValueError("Incomplete Finch Kimberley motif inventory")
+    seen = set()
+    for row in records:
+        record_id = row["motif_id"]
+        prefix = row["encoded_site_prefix"]
+        aliases = row.get("published_id_variants", [])
+        identity = {value.replace("-", "_") for value in [record_id, *aliases]}
+        if (not re.fullmatch(r"[A-Z]{2}\d+[A-Z]?_\d{2}", record_id)
+                or prefix != record_id.split("_")[0] or identity != {record_id} or record_id in seen):
+            raise ValueError(f"Invalid Finch Kimberley motif identity: {record_id}")
+        seen.add(record_id)
+        attributes = {key: row[key] for key in ("nest_sample_codes", "evidence_url", "published_id_variants",
+                                               "variant_evidence_url") if key in row}
+        yield record_id, record_id, prefix, "unique", None, canonical(attributes)
 
 
 def magdalenian_gus(files):
@@ -2087,6 +2115,7 @@ def apply(db, sources):
             "raraa_vermelhosa_1": lambda f: raraa_rock_sheets(f, "VRM001"),
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
+            "finch_kimberley_motifs": finch_kimberley_motifs,
             "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
