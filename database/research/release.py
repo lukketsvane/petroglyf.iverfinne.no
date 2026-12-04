@@ -327,7 +327,7 @@ configs:
 
 # Petroglyf rock art dataset
 
-Petroglyf is a dataset of rock carvings and paintings. Of its **{counts['catalogue_observations']:,} records**, **{motifs:,} describe individual motifs**. A carved boat is one motif. The panel it appears on and the site where it was found can each have a separate record.
+Petroglyf is a dataset of rock carvings and paintings. Of its **{counts['catalogue_observations']:,} records**, **{motifs:,} describe individual motifs**. A carved boat is one motif.
 
 The `figures` table contains **{counts['figures']:,} vector tracings**. The `sites` table contains **{counts['sites']:,} site records**. These tables overlap. To count motifs, filter `catalogue_observations` to `record_kind = individual_motif`.
 
