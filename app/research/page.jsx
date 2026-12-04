@@ -107,7 +107,8 @@ export default function Page() {
           <a href={github+'/tree/main/research/results'}><strong>Research results</strong><span>Versioned machine-readable evidence</span></a>
         </div>
         <div className="pr-downloads" aria-label="Published web data">
-          <a href="/figures.json">Figures JSON</a><a href="/register.json">Register JSON</a><a href="/scenes.json">Compositions JSON</a>
+          <a href="/figures.json">Figures JSON</a><a href="/register.json">Atlas register JSON</a><a href="/scenes.json">Compositions JSON</a>
+          <a href="https://huggingface.co/datasets/lukketsvane/petroglyf/resolve/main/registry_records.parquet">Full public registry Parquet</a>
         </div>
       </section>
     </div>
