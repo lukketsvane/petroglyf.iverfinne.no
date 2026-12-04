@@ -435,7 +435,7 @@ DATASETS = {
     "brandberg-raiders1-pager.csv": (
         "brandberg_raiders1_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "7edc7c5e4c98eb8aa64dfcd0273ce882576541cd593a32a75cb2ef3faaf8e22d",
+        "6a4cdda33f82a8f65f0dd1d1d9e06a60c14e611cf0f4d99f58f88d67332d3157",
         "painting",
     ),
     "dampier-skew-valley-lorblanchet-2018.csv": (
@@ -459,7 +459,7 @@ DATASETS = {
     "brandberg-porters1-pager.csv": (
         "brandberg_porters1_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "8c01eaf2ec2c86d4900035253b173afa582311db89a15d77055e1f37af837503",
+        "9d655aa10089e2afe23588e56196d881a8b7e70fa8bf0a5dddb3f9a85b9d4342",
         "painting",
     ),
     "danish-hand-signs-hansen-2019.csv": (
@@ -507,7 +507,7 @@ DATASETS = {
     "brandberg-raiders4-pager.csv": (
         "brandberg_raiders4_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "6b561062f011b621abfd8c5bcb35d32c8ea5dda77c4cd8a22530ca9ee41b455e",
+        "c37fd3c1362ac12fac1ff0e5dba8e8c3e8abb89ac9cab26b792b282b8b68900e",
         "painting",
     ),
     "brandberg-naib21-pager.csv": (
@@ -549,7 +549,7 @@ DATASETS = {
     "brandberg-naib20-pager.csv": (
         "brandberg_naib20_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "29eba6334f299e2114b6b42cc4c2935d67c70597424c94cd4f653a761734dbde",
+        "8a65a6a31b88e8062e9fa8671cfc7d60026ed804d3ecfe0a7276d2ff2f9ff578",
         "painting",
     ),
     "brandberg-naib2-pager.csv": (
@@ -586,6 +586,18 @@ DATASETS = {
         "brandberg_maerchen1_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "45f2e5d51152d4b8a33bcf279de8dd58db5a6598f66c59fc8bf6595d2124a793",
+        "painting",
+    ),
+    "brandberg-dome-gwasira-2011.csv": (
+        "brandberg_dome_gwasira_2011",
+        "https://kups.ub.uni-koeln.de/7976/",
+        "ac44024ec506d119466e3b2d5bfc80b0a5882a7a793b0bb324ddfadd2deea9b7",
+        "engraving",
+    ),
+    "erongo-mauran-2019.csv": (
+        "erongo_mauran_2019",
+        "https://doi.org/10.1007/s12520-019-00787-7",
+        "b08cf1a1ebab01a6b78b57a935818f65e9e18ac2f72dfa44cd57d60dd8727d3f",
         "painting",
     ),
     "brandberg-naib58-pager.csv": (
