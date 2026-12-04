@@ -28,7 +28,7 @@ MOTIFS = {
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'brooch': 'Brooch', 'camel': 'Camel', 'canid': 'Canid', 'caprid': 'Caprid',
     'chariot': 'Chariot', 'chariot_plough': 'Chariot or plough',
-    'circle': 'Circle', 'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
+    'circle': 'Circle', 'claviform': 'Claviform', 'corniform': 'Horned figure', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
     'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping', 'dromedary': 'Dromedary',
     'elephant': 'Elephant', 'equid': 'Equid', 'felid': 'Felid', 'fish': 'Fish', 'foot': 'Footprint',
     'footprint': 'Footprint',
@@ -39,11 +39,12 @@ MOTIFS = {
     'incised_symbol': 'Incised symbol', 'line': 'Line', 'lizard': 'Lizard', 'macropod_track': 'Macropod track',
     'meander': 'Meander', 'monkey': 'Monkey', 'oryx': 'Oryx', 'ostrich': 'Ostrich',
     'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
-    'relief_symbol': 'Relief symbol', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
+    'relief_symbol': 'Relief symbol', 'reticulated_topographic': 'Reticulated or topographic figure', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'scorpion': 'Scorpion', 'sheep': 'Sheep', 'shield': 'Shield', 'ship': 'Ship', 'snake': 'Snake',
     'spear': 'Spear', 'spiral': 'Spiral',
     'tectiform': 'Tectiform', 'triangle': 'Triangle',
-    'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
+    'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross', 'yoke': 'Yoke',
+    'zoomorph': 'Animal figure',
 }
 SCHEMA = pa.schema([
     ('observation_id', pa.string()), ('record_kind', pa.string()),
