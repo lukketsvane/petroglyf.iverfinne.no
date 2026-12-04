@@ -144,6 +144,12 @@ SOURCES = {
         "https://github.com/inakiintxaurbe/spatial-organization-patterns-related-to-magdalenian-cave-art/tree/e10b9473b10538f892b0bead144e582e63530cfc",
         ("Table_GUs.xlsx",),
     ),
+    "kokentau_shelters": (
+        "rock_art_surface",
+        "https://doi.org/10.5281/zenodo.18665683",
+        "https://creativecommons.org/licenses/by/4.0/",
+        ("Kokentau_Attributes.xlsx", "Kokentau_Attributes.geojson"),
+    ),
     "kuuku_iyu": (
         "individual_motif",
         "https://doi.org/10.5281/zenodo.15694058",
@@ -915,6 +921,54 @@ def pasiega_1913(files):
         })
     if not seen:
         raise ValueError("Empty La Pasiega motif inventory")
+
+
+def kokentau_shelters(files):
+    sheet = iter(xlsx_first_sheet_rows(files["Kokentau_Attributes.xlsx"]))
+    _, labels = next(sheet)
+    fields = ("Anthropomorphic stick figures", "Panel-bodied anthropomorphs", "Zoomorphs",
+              "Geometric motifs", "Undetermined motifs")
+    expected = ("Number", "N", "E", "Amount of figures", *fields, "Files")
+    if tuple(labels.get(k, "").strip() for k in "ABCDEFGHIJ") != expected:
+        raise ValueError("Unexpected Kokentau inventory columns")
+    mapping = json.loads(files["Kokentau_Attributes.geojson"])
+    if mapping["type"] != "FeatureCollection" or mapping["crs"]["properties"]["name"] != "urn:ogc:def:crs:OGC:1.3:CRS84":
+        raise ValueError("Unexpected Kokentau map")
+    features = {}
+    for feature in mapping["features"]:
+        identity = feature["properties"]["Number"]
+        if identity in features or feature["geometry"]["type"] != "Point":
+            raise ValueError(f"Repeated or invalid Kokentau map feature: {identity}")
+        features[identity] = feature
+    total_figures = total_shelters = 0
+    outcrops = set()
+    for _, row in sheet:
+        shelter = row["A"]
+        if shelter not in features or not re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", shelter):
+            raise ValueError(f"Unlinked or repeated Kokentau shelter: {shelter}")
+        outcrop, number = map(int, shelter.split("-"))
+        feature = features.pop(shelter)
+        properties = feature["properties"]
+        figures = int(row["D"])
+        counts = {field: int(row[col]) for col, field in zip("EFGHI", fields)}
+        lon, lat = map(float, (row["C"], row["B"]))
+        gx, gy = feature["geometry"]["coordinates"]
+        images = row["J"].splitlines()
+        prefix = f"out{outcrop:02d}_sh{number:02d}_"
+        if (not (49 < lat < 51 and 78 < lon < 81) or not all(math.isclose(a, b, abs_tol=1e-8, rel_tol=0)
+                for a, b in ((lon, gx), (lat, gy), (lon, properties["E"]), (lat, properties["N"])))
+                or figures <= 0 or any(n < 0 for n in counts.values()) or figures != sum(counts.values())
+                or any(properties[k] != value for k, value in counts.items())
+                or properties["Amount of figures"] != figures or properties["Files"] != row["J"]
+                or not any(image.casefold().startswith(prefix) for image in images)):
+            raise ValueError(f"Inconsistent Kokentau inventory for shelter {shelter}")
+        total_shelters += 1
+        total_figures += figures
+        outcrops.add(outcrop)
+        attributes = {"lon": lon, "lat": lat, "motif_counts": counts, "source_files": images}
+        yield f"kokentau:{shelter}", shelter, f"kokentau:outcrop:{outcrop}", "unique", figures, canonical(attributes)
+    if features or (total_shelters, len(outcrops), total_figures) != (75, 34, 702):
+        raise ValueError("Incomplete Kokentau shelter map or attributes")
 
 
 def magdalenian_gus(files):
@@ -2221,6 +2275,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs,
+            "kokentau_shelters": kokentau_shelters,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
