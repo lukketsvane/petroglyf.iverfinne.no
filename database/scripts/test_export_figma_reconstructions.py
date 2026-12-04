@@ -2,7 +2,9 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import sqlite3
+import stat
 import tempfile
 import unittest
 from pathlib import Path
@@ -158,6 +160,61 @@ class PublicationGateTests(unittest.TestCase):
         self.assertTrue(variant["public"])
         self.assertIn(b"H4",(self.out/"1-2.svg").read_bytes())
         self.assertIn(b"H5",self.native.read_bytes())
+
+    def test_write_and_switch_errors_leave_previous_export_intact_and_retryable(self):
+        self.approve()
+        variant=self.run_export()[0]
+        self.previous={('source','1-2'):(self.sha,variant["svg_sha256"])}
+        (self.out/"unrelated").mkdir()
+        unrelated=self.out/"unrelated"/"keep.txt"
+        unrelated.write_bytes(b"keep")
+        unrelated.chmod(stat.S_IREAD)
+        original_mode=stat.S_IMODE(unrelated.stat().st_mode)
+        def contents():
+            return {p.relative_to(self.out):p.read_bytes() for p in self.out.rglob('*') if p.is_file()}
+        before=contents()
+        self.native.write_bytes(self.native.read_bytes().replace(b"H4", b"H5"))
+        self.approve()
+        stage,previous=exporter.output_paths(self.out)
+        with patch.object(exporter.os,"fsync",side_effect=OSError("staged write failed")):
+            with self.assertRaisesRegex(OSError,"staged write failed"):
+                self.run_export()
+        self.assertEqual(contents(),before)
+        replace=os.replace
+        def fail_switch(source, destination):
+            if source==stage:
+                self.assertFalse(self.out.exists())
+                self.assertTrue(previous.is_dir())
+                raise OSError("directory switch failed")
+            return replace(source,destination)
+        with patch.object(exporter.os,"replace",side_effect=fail_switch):
+            with self.assertRaisesRegex(OSError,"directory switch failed"):
+                self.run_export()
+        self.assertEqual(contents(),before)
+        self.assertFalse(stage.exists())
+        self.assertFalse(previous.exists())
+        installed=self.run_export()[0]
+        self.assertNotEqual(installed["svg_sha256"],variant["svg_sha256"])
+        self.assertEqual(hashlib.sha256((self.out/"1-2.svg").read_bytes()).hexdigest(),installed["svg_sha256"])
+        self.assertEqual(unrelated.read_bytes(),b"keep")
+        self.assertEqual(stat.S_IMODE(unrelated.stat().st_mode),original_mode)
+        after=contents()
+        self.run_export()
+        self.assertEqual(contents(),after)
+
+    def test_restart_recovers_interrupted_switch_before_validating_handoff(self):
+        self.approve()
+        self.run_export()
+        before={p.name:p.read_bytes() for p in self.out.iterdir()}
+        stage,previous=exporter.output_paths(self.out)
+        stage.mkdir()
+        (stage/"1-2.svg").write_bytes(b"incomplete")
+        os.replace(self.out,previous)
+        with self.assertRaisesRegex(ValueError,"Invalid Figma node ID"):
+            self.export_inventory([dict(self.board,board="invalid")])
+        self.assertEqual({p.name:p.read_bytes() for p in self.out.iterdir()},before)
+        self.assertFalse(stage.exists())
+        self.assertFalse(previous.exists())
 
 
 if __name__=="__main__":

@@ -5,7 +5,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sqlite3
+import stat
 import subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -162,12 +164,70 @@ def withdrawals(previous):
     return result
 
 
+def output_paths(output):
+    return (output.with_name(f".{output.name}.export-stage"),
+            output.with_name(f".{output.name}.export-previous"))
+
+
+def discard_output_tree(path):
+    def remove_read_only_file(remove, filename, error):
+        if os.name != "nt" or remove is not os.unlink or not isinstance(error[1], PermissionError):
+            raise error[1]
+        current = os.lstat(filename)
+        if not stat.S_ISREG(current.st_mode) or current.st_mode & stat.S_IWRITE or current.st_nlink != 1:
+            raise error[1]
+        os.chmod(filename, stat.S_IWRITE)
+        remove(filename)
+
+    shutil.rmtree(path, onerror=remove_read_only_file)
+
+
+def recover_output(output):
+    stage, previous = output_paths(output)
+    if previous.exists():
+        if output.exists():
+            discard_output_tree(previous)
+        else:
+            os.replace(previous, output)
+    if stage.exists():
+        discard_output_tree(stage)
+
+
+def install_output(output, pending, removed):
+    stage, previous = output_paths(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if output.exists():
+            shutil.copytree(output, stage, symlinks=True)
+        else:
+            stage.mkdir()
+        for name, data in pending.items():
+            path = stage / name
+            if path.is_symlink():
+                path.unlink()
+            with path.open("wb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+        for name in removed:
+            (stage / name).unlink(missing_ok=True)
+        if output.exists():
+            os.replace(output, previous)
+        os.replace(stage, output)
+    except BaseException:
+        recover_output(output)
+        raise
+    recover_output(output)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Export reviewed candidate geometry from a Figma handoff")
     parser.add_argument("--handoff", type=Path, default=WORK, help="directory containing inventory.json and native exports by Figma node ID")
     parser.add_argument("--output", type=Path, default=OUT, help="directory for the reconstruction preview")
     args = parser.parse_args(argv)
     coordination.require_release(coordination.registry(), os.environ.get("PETROGLYF_RELEASE_TOKEN"))
+    output = args.output.resolve()
+    recover_output(output)
     baseline = committed_manifest()
     workspace, inv = handoff(args.handoff, baseline)
     catalogue = ROOT / "data/catalog.sqlite3"
@@ -222,16 +282,16 @@ def main(argv=None):
                     root.append(d)
                 root.append(group)
                 svg = serial(root)
-                path = args.output / (variant["id"] + ".svg")
+                svg_name = variant["id"] + ".svg"
                 svg_hash = hashlib.sha256(svg.encode("utf-8")).hexdigest()
                 if not reviewed and previous.get(identity) != (row["source_sha256"], svg_hash):
                     raise ValueError(f"{identity}: changed published geometry requires fresh publication review")
                 published.add(identity)
-                pending[path] = svg.encode("utf-8")
-                variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+path.name,"geometry_url":"/reconstruction-data/"+variant["id"]+".json","svg_sha256":svg_hash,"method":method})
-                geometry_path = args.output / (variant["id"]+".json")
-                pending[geometry_path] = (json.dumps({"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-                variant["geometry_sha256"] = hashlib.sha256(pending[geometry_path]).hexdigest()
+                pending[svg_name] = svg.encode("utf-8")
+                geometry_name = variant["id"] + ".json"
+                variant.update({"public":True,"element_count":len(elements),"svg_url":"/reconstruction-data/"+svg_name,"geometry_url":"/reconstruction-data/"+geometry_name,"svg_sha256":svg_hash,"method":method})
+                pending[geometry_name] = (json.dumps({"id":variant["id"],"viewBox":viewbox,"defs":"".join(serial(d) for d in defs),"group_attributes":group.attrib,"elements":elements,"metadata":metadata}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+                variant["geometry_sha256"] = hashlib.sha256(pending[geometry_name]).hexdigest()
             else:
                 variant.update({"public":False,"reason":hold or ("Unresolved source ink" if variant["status"]=="unresolved_ink" else "Reuse rights not verified" if not eligible else "Export configuration pending" if not f["configured"] else "Source-verified publication review pending")})
             row["variants"].append(variant)
@@ -240,14 +300,9 @@ def main(argv=None):
     missing = set(previous) - published - reconciled
     if missing:
         raise ValueError(f"Previously published candidates missing or withheld: {sorted(missing)}; reconcile before release")
-    index = (json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-    args.output.mkdir(parents=True, exist_ok=True)
-    for path, data in pending.items():
-        path.write_bytes(data)
-    for _, key in reconciled:
-        for suffix in (".svg", ".json"):
-            (args.output / (key + suffix)).unlink(missing_ok=True)
-    (args.output/"index.json").write_bytes(index)
+    pending["index.json"] = (json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    removed = {key + suffix for _, key in reconciled for suffix in (".svg", ".json")}
+    install_output(output, pending, removed)
     public = [v for r in rows for v in r["variants"] if v["public"]]
     print(json.dumps({"boards":len(rows),"configured_frames":sum(len(r["variants"]) for r in rows),"public_variants":len(public),"public_elements":sum(v["element_count"] for v in public),"withheld_frames":sum(not v["public"] for r in rows for v in r["variants"]) }))
 
