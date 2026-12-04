@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "borologa-stout-gunn-2019.csv": (
+        "borologa_stout_gunn_2019",
+        "https://doi.org/10.1080/03122417.2019.1681129",
+        "05d5844378e1f783d619120068e06af2790bfe5a76481832343a483f01e8f039",
+        "painting",
+    ),
     "kybra-gunn-2011.csv": (
         "kybra_gunn_2011",
         "https://www.rswa.org.au/wp-content/uploads/2023/10/ROY20SOC2094.420GUNN20557-58120LOW.pdf",
@@ -121,9 +127,11 @@ def observations(files):
             "source_locator": row["source_locator"],
             "technique": row.get("technique", technique),
         }
-        if row.get("reported_form"):
-            attributes["reported_form"] = row["reported_form"]
-        if row.get("reported_length_cm"):
-            attributes["reported_length_cm"] = int(row["reported_length_cm"])
+        for field in ("reported_form", "reported_colour"):
+            if row.get(field):
+                attributes[field] = row[field]
+        for field in ("reported_length_cm", "reported_height_cm"):
+            if row.get(field):
+                attributes[field] = int(row[field])
         yield (row["record_id"], row["source_code"], row["parent_id"], "unique", 1,
                json.dumps(attributes, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
