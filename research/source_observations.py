@@ -17,6 +17,13 @@ from . import nordbornholm
 
 RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 
+BEAST_TECHNIQUES = {
+    "Rock art": "unspecified",
+    "Rock art (painting)": "painting",
+    "Rock art (engraved and painted)": "engraving_and_painting",
+    "Rock art (petroglyph)": "engraving",
+}
+
 
 SOURCES = {
     nordbornholm.PANEL_SOURCE: (
@@ -154,6 +161,12 @@ SOURCES = {
         "https://doi.org/10.1007/s12520-024-02007-3",
         "https://github.com/inakiintxaurbe/spatial-organization-patterns-related-to-magdalenian-cave-art/tree/e10b9473b10538f892b0bead144e582e63530cfc",
         ("Table_GUs.xlsx",),
+    ),
+    "beast_rock_art": (
+        "panel_motif_count",
+        "https://doi.org/10.7910/DVN/FYQ2F4",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        ("BEAST.xlsx",),
     ),
     "kokentau_shelters": (
         "rock_art_surface",
@@ -949,6 +962,45 @@ def pasiega_1913(files):
         })
     if not seen:
         raise ValueError("Empty La Pasiega motif inventory")
+
+
+def beast_rock_art(files):
+    def normalize(value):
+        return " ".join(value.casefold().split())
+
+    sheet = iter(xlsx_first_sheet_rows(files["BEAST.xlsx"]))
+    _, labels = next(sheet)
+    expected = {"A": "Entry", "C": "Common_Name", "F": "Depiction type/Object", "G": "Number_shown",
+                "H": "Region", "I": "Site", "J": "Context", "U": "Bibliography"}
+    if any(labels.get(col) != name for col, name in expected.items()):
+        raise ValueError("Unexpected BEAST workbook columns")
+    rows = []
+    ids, contexts, sites = set(), Counter(), Counter()
+    for _, original in sheet:
+        if original.get("F") not in BEAST_TECHNIQUES:
+            continue
+        row = {key: value.strip() for key, value in original.items()}
+        identity = row["A"]
+        if not identity.isdecimal() or identity in ids or not all(row.get(k) for k in "CGHIU"):
+            raise ValueError(f"Missing or repeated BEAST record: {identity}")
+        ids.add(identity)
+        place = normalize(row["H"]), normalize(row["I"])
+        taxon = normalize(row.get("B") or row["C"])
+        context = normalize(row.get("J", ""))
+        key = (*place, taxon)
+        sites[key] += 1
+        contexts[(*key, context)] += 1
+        rows.append((identity, place, key, context, row))
+    for identity, place, key, context, row in rows:
+        repeated = contexts[(*key, context)] > 1 or (contexts[(*key, "")] > 0 and sites[key] > 1)
+        parent = hashlib.sha256(canonical(place).encode()).hexdigest()
+        count = int(row["G"]) if re.fullmatch(r"[1-9][0-9]*", row["G"]) else None
+        attributes = {labels[col]: value for col, value in row.items() if col in labels and col != "A"}
+        attributes["publication_eligible"] = bool(context and not repeated
+                                                 and not re.search(r"\brecent\b", row.get("S", ""), re.IGNORECASE))
+        yield f"beast:{identity}", identity, f"beast:site:{parent}", "conflict" if repeated else "unique", count, canonical(attributes)
+    if len(rows) != 2082:
+        raise ValueError(f"Unexpected BEAST rock-art row count: {len(rows)}")
 
 
 def kokentau_shelters(files):
@@ -2304,6 +2356,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs,
+            "beast_rock_art": beast_rock_art,
             "kokentau_shelters": kokentau_shelters,
             "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,

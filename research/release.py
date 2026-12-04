@@ -15,12 +15,13 @@ import pyarrow.parquet as pq
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, fingerprint, read_json, require, sha256, verify_connection, verify_inputs
 from .ingest import path_geometry
 from .nordbornholm import PANEL_SOURCE
-from .source_observations import RARAA_OUTLINE_SOURCES
+from .source_observations import BEAST_TECHNIQUES, RARAA_OUTLINE_SOURCES
 
 from .scenes import SCENE_COLUMNS, SCENE_KEYS
 
 DEFAULT_OUTPUT = ROOT / "data/releases/v0.2.0-draft"
-KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS, "registry_records": ("record_id",), "registry_outlines": ("record_id",)}
+KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS, "registry_records": ("record_id",),
+        "registry_outlines": ("record_id",), "depiction_observations": ("record_id",)}
 PUBLIC_COLUMNS = {
     "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
     "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
@@ -28,6 +29,7 @@ PUBLIC_COLUMNS = {
     "dual_trace_qa": "figure_id core_region source_archive media_type motif_family polygon_iou hausdorff_px mean_boundary_dist_px area_delta_pct topology_agreement severity cause_category".split(),
     "registry_records": "record_id parent_record_id record_kind country classification".split(),
     "registry_outlines": "record_id width_px height_px path_d fill_rule".split(),
+    "depiction_observations": "record_id site_id technique scientific_name common_name taxon_uncertain reported_count".split(),
 }
 PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
@@ -50,11 +52,19 @@ OUTLINES_CARD = (
     "Join on `record_id` in `registry_records`. Each path uses the documented sheet's pixel coordinates and even-odd fill. "
     "The vector reproduces the extracted drawing at its original raster size."
 )
+DEPICTIONS_CARD = (
+    "`depiction_observations` contains published wildlife depiction observations from rock-art contexts in Egypt and Nubia. "
+    "Rows identify literature records at documented contexts. Individual records may describe several depicted animals. "
+    "Counts appear where the source gives an exact number, and technique or species certainty may vary by observation."
+)
 
 
 def schema_for(archive, name):
     if name == "registry_records":
         return pa.schema([(c, pa.string()) for c in PUBLIC_COLUMNS[name]])
+    if name == "depiction_observations":
+        types = {"reported_count": pa.int64(), "taxon_uncertain": pa.bool_()}
+        return pa.schema([(c, types.get(c, pa.string())) for c in PUBLIC_COLUMNS[name]])
     if name in SCENE_COLUMNS or name == "registry_outlines":
         return pa.schema([(c, pa.int64() if c in ("width_px","height_px") else pa.float64() if c in ("a","b","c","d","e","f") else pa.large_string() if c=="path_d" else pa.string()) for c in PUBLIC_COLUMNS[name]])
     original = pq.read_schema(archive / "dataset" / (name + ".parquet"))
@@ -178,12 +188,31 @@ def write_registry_outlines(db, path):
     return table.num_rows
 
 
+def write_depiction_observations(db, path):
+    rows = db.execute("""
+        SELECT record_id, parent_id, reported_count, attributes FROM source_observations
+        WHERE source_id='beast_rock_art' AND identity_status='unique'
+          AND json_extract(attributes, '$.publication_eligible')=1
+        ORDER BY record_id
+    """)
+    entries = []
+    for record, parent, count, attributes in rows:
+        details = json.loads(attributes)
+        entries.append(dict(record_id=hash_bytes(record.encode()).hexdigest(), site_id=parent.removeprefix("beast:site:"),
+                            technique=BEAST_TECHNIQUES[details["Depiction type/Object"]],
+                            scientific_name=details.get("Scientific_Name") or None, common_name=details["Common_Name"],
+                            taxon_uncertain=bool(details.get("ID_Certainty")), reported_count=count))
+    table = pa.Table.from_pylist(entries, schema=schema_for(None, "depiction_observations"))
+    pq.write_table(table, path, compression="zstd")
+    return table.num_rows
+
+
 def validate_export(output):
     output = Path(output)
     manifest = read_json(output / "MANIFEST.json")
     require(manifest["status"] == "draft_not_published", "Unexpected release status")
     keys = set(KEYS)
-    for name in ("registry_records", "registry_outlines"):
+    for name in ("registry_records", "registry_outlines", "depiction_observations"):
         if name + ".parquet" not in manifest["files"]:
             keys.remove(name)
     require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in keys)}, "Unexpected manifest files")
@@ -210,6 +239,13 @@ def validate_export(output):
             require(row["record_id"] in motifs and row["fill_rule"] == "evenodd"
                     and 0 <= x0 < x1 <= row["width_px"] and 0 <= y0 < y1 <= row["height_px"],
                     "Invalid or unlinked registry outline")
+    if "depiction_observations" in tables:
+        depictions = tables["depiction_observations"]
+        require(depictions.schema == schema_for(None, "depiction_observations"), "Unexpected depiction observation types")
+        for row in depictions.to_pylist():
+            require(all(row[k] and len(row[k]) == 64 and all(c in "0123456789abcdef" for c in row[k]) for k in ("record_id", "site_id"))
+                    and row["technique"] in BEAST_TECHNIQUES.values() and row["common_name"] and row["taxon_uncertain"] is not None
+                    and (row["reported_count"] is None or row["reported_count"] > 0), "Invalid rock-art depiction observation")
     f, s, a, q = (tables[k] for k in ("figures", "sites", "sources", "dual_trace_qa"))
     require(set(f["source_id"].to_pylist()) <= set(a["source_id"].to_pylist()), "Unlinked figure sources")
     require(set(x for x in f["site_uid"].to_pylist() if x is not None) <= set(s["site_uid"].to_pylist()), "Unlinked site")
@@ -295,10 +331,13 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 | scene_relations | {counts['scene_relations']:,} |
 | registry_records | {counts['registry_records']:,} |
 | registry_outlines | {counts['registry_outlines']:,} |
+| depiction_observations | {counts['depiction_observations']:,} |
 
 {REGISTRY_CARD}
 
 {OUTLINES_CARD}
+
+{DEPICTIONS_CARD}
 
 ## Scenes and elements
 
@@ -388,6 +427,7 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
             print(f"Exported {name}: {count:,}", flush=True)
         counts["registry_records"] = write_registry_records(db, stage / "registry_records.parquet")
         counts["registry_outlines"] = write_registry_outlines(db, stage / "registry_outlines.parquet")
+        counts["depiction_observations"] = write_depiction_observations(db, stage / "depiction_observations.parquet")
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
         (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
         manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
