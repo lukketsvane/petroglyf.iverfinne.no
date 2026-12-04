@@ -78,6 +78,12 @@ DATASETS = {
         "700c8a661856ea458cb7466e8bfdc07eb0adf1a5465f76bccd6ff251d61882a7",
         "painting",
     ),
+    "brandberg-naib24-pager.csv": (
+        "brandberg_naib24_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "c813212b2a9c8dda1590e95de8b57a98bec94d87ecd324f6fd6b3e386e25f18d",
+        "painting",
+    ),
     "danish-hand-signs-hansen-2019.csv": (
         "danish_hand_signs_hansen_2019",
         "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
