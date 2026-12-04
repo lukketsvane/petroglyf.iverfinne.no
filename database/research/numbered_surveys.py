@@ -81,7 +81,7 @@ DATASETS = {
     "nawarla-gabarnmang-gunn-thesis-2016.csv": (
         "nawarla_gabarnmang_gunn_thesis_2016",
         "https://doi.org/10.4225/03/5923bf596e2ce",
-        "f3fbfdf70d4dfd2f47991a3317e3fd87deb9a00b913bc122fb5b97689cb1f31f",
+        "4d50821d6145e6038e3d0faedb5ceb0293b4e2bdc308f873f1934846c8312f7b",
         "painting",
     ),
     "namforsen-bradon-2011.csv": (
@@ -163,8 +163,8 @@ def observations(files):
             "source_locator": row["source_locator"],
             "technique": row.get("technique", technique),
         }
-        for field in ("reported_form", "reported_colour", "sample_locator", "cams_sample_id", "lab_sample_id",
-                      "date_rcybp", "cal_bp_95", "cal_bp_68_3"):
+        for field in ("reported_form", "reported_colour", "reported_phase", "reported_assemblage",
+                      "sample_locator", "cams_sample_id", "lab_sample_id", "date_rcybp", "cal_bp_95", "cal_bp_68_3"):
             if row.get(field):
                 attributes[field] = row[field]
         for field in ("reported_length_cm", "reported_height_cm"):
