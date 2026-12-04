@@ -2,8 +2,8 @@
 
 One shared project, not four competing datasets.
 
-- Figma page [01 / Tracing review](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) is the editable geometry workspace. Archived source documentation is the evidence. The canonical catalogue and source hashes remain in the CYGNUS main repository. Git is the versioned integration snapshot.
-- All agents use the shared root `C:\Users\Iver\Documents\GitHub\petroglyf.iverfinne.no`, including when working in isolated Git worktrees. Do not maintain independent milestone totals, duplicate source boards or alternate publication pipelines. Run the coordination commands from `database/`. The sole writable ownership database is `database/.local/coordination.sqlite3`. The exploratory data/coordination/leases.sqlite3 and any alternate claim commands are retired; preserve their evidence and use only scripts/project_coordination.py for claims. The data/coordination register and work queue may be refreshed as derived read-only evidence views, never as a second ownership system.
+- Figma page [01 / Tracing review](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2) is the editable geometry workspace. Archived source documentation is the evidence. SHADOW is the host for the canonical catalogue, source hashes and release work. Git is the versioned integration snapshot.
+- All agents work on `main` in the shared SHADOW checkout at `C:\Users\Shadow\Documents\GitHub\petroglyf.iverfinne.no`. Do not maintain independent milestone totals, duplicate source boards or alternate publication pipelines. Run the coordination commands from `database/`. The sole writable ownership database is `database/.local/coordination.sqlite3`. The exploratory data/coordination/leases.sqlite3 and any alternate claim commands are retired; preserve their evidence and use only scripts/project_coordination.py for claims. The data/coordination register and work queue may be refreshed as derived read-only evidence views, never as a second ownership system.
 
 | Owner | Exclusive responsibility |
 |---|---|
