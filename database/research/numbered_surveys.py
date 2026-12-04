@@ -495,13 +495,13 @@ DATASETS = {
     "brandberg-naib1-pager.csv": (
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "d49bb626e2adc1becfe4df7c571f240751052176471ef1879a6bda5b22d75315",
+        "97858aa4c08e0808055aecc246240d667bc5f60eef74bf9c1d13e29c0592f7d8",
         "painting",
     ),
     "brandberg-naib13-pager.csv": (
         "brandberg_naib13_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "6829471427005349231586d77825a5f5c5eb1c6dc6e1632a2242ff8764909ba5",
+        "9c33c21d9119e7c57dacdf58c8b70fa97821d0714ec658362dd1607e49e4a332",
         "painting",
     ),
     "brandberg-raiders1-pager.csv": (
