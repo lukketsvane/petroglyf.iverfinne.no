@@ -441,7 +441,7 @@ DATASETS = {
     "brandberg-naib23-pager.csv": (
         "brandberg_naib23_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "a458f647c6c6db3d4e3d2fb10ba56fb8bdc4aec23f98f6e9923d014d3df96994",
+        "1ea6b1f9b30a92bfbe66b9cbc8cf77d9c4a03df2a493affcc2f53b7afd5ce6fc",
         "painting",
     ),
     "brandberg-naib1-pager.csv": (
@@ -525,7 +525,7 @@ DATASETS = {
     "brandberg-naib18-pager.csv": (
         "brandberg_naib18_pager",
         "https://doi.org/10.18716/hbi/ap12",
-        "c4617352593fdbb98d8f26381e7e473d85772cac82af28fd094726168b99c6f4",
+        "ff43f215ac8963aaaa887188c55a165efcb8bcf9da51deff1cda6f65540e6f2c",
         "painting",
     ),
     "brandberg-raiders4-pager.csv": (
@@ -622,6 +622,48 @@ DATASETS = {
         "erongo_mauran_2019",
         "https://doi.org/10.1007/s12520-019-00787-7",
         "b08cf1a1ebab01a6b78b57a935818f65e9e18ac2f72dfa44cd57d60dd8727d3f",
+        "painting",
+    ),
+    "brandberg-hungorob1-pager.csv": (
+        "brandberg_hungorob1_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=56",
+        "435f64775a00356f5cb52f5c9ea70203a4db304d437af16186912b9c8da1fb33",
+        "painting",
+    ),
+    "brandberg-hungorob2-pager.csv": (
+        "brandberg_hungorob2_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=59",
+        "69c03ae947b0c46d902134da9fc4db397319490517e733a6da86f936c56c6211",
+        "painting",
+    ),
+    "brandberg-hungorob3-pager.csv": (
+        "brandberg_hungorob3_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=62",
+        "f215f60236c47ab73b54d4f311dae8e4393042ad1b321893eea4eaa027488cb9",
+        "painting",
+    ),
+    "brandberg-hungorob4-pager.csv": (
+        "brandberg_hungorob4_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=79",
+        "6748421a9268afce9e79a40d8f83b05de8f34e58ee9b8468d21e90c65a691b89",
+        "painting",
+    ),
+    "brandberg-hungorob5-pager.csv": (
+        "brandberg_hungorob5_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=81",
+        "8345139ddce813291d39a625eae6982681b32b70db9c64bcd3f97b13d60e48d5",
+        "painting",
+    ),
+    "brandberg-hungorob6-pager.csv": (
+        "brandberg_hungorob6_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=83",
+        "2c9fd268124e4eb5d45bf181b56a62b35a2ae30a644b1de02c2d61b607bd7dde",
+        "painting",
+    ),
+    "brandberg-hungorob7-pager.csv": (
+        "brandberg_hungorob7_pager",
+        "https://hbi.uni-koeln.de/files/media/PDF/Buecher/AP4.pdf#page=85",
+        "ac7f398808ecbe13293e601293834080565d701c136e14fc72622a072cae1f96",
         "painting",
     ),
     "brandberg-naib58-pager.csv": (
