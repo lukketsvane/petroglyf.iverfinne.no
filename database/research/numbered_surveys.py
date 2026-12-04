@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "dalakngalarr-james-2017.csv": (
+        "dalakngalarr_james_2017",
+        "https://press-files.anu.edu.au/downloads/press/n3991/html/ch13.xhtml?page=19&referer=",
+        "2527a317102a74a2f9d54f848d71b75d11cd83ab285ad6e9e6204e1683a40be2",
+        "painting",
+    ),
     "escoural-gdh-numbered.csv": (
         "escoural_gdh_numbered",
         "https://gdh.org/search/?_site=gruta-do-escoural",
@@ -145,7 +151,8 @@ def observations(files):
             "source_locator": row["source_locator"],
             "technique": row.get("technique", technique),
         }
-        for field in ("reported_form", "reported_colour", "sample_locator", "cams_sample_id", "date_rcybp", "cal_bp_95"):
+        for field in ("reported_form", "reported_colour", "sample_locator", "cams_sample_id", "lab_sample_id",
+                      "date_rcybp", "cal_bp_95", "cal_bp_68_3"):
             if row.get(field):
                 attributes[field] = row[field]
         for field in ("reported_length_cm", "reported_height_cm"):
