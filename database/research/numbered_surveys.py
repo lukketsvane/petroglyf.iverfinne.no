@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "jaqkechia-hancco-cusiatau-2024.csv": (
+        "jaqkechia_hancco_cusiatau_2024",
+        "https://hdl.handle.net/20.500.12918/9506",
+        "45d828d4741aa979a5b81642b6db7632eca72940b08d3de6fb45900db7c87c99",
+        "painting",
+    ),
+    "gatico-ballester-2018.csv": (
+        "gatico_ballester_2018",
+        "https://boletin.scha.cl/index.php/boletin/article/view/596",
+        "ea044e11fca7867d6ec7bc012678b8af3dac3199ae01d39214f8dd091bccf109",
+        "engraving",
+    ),
     "coves-civil-domingo-2005.csv": (
         "coves_civil_domingo_2005",
         "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
@@ -21,7 +33,7 @@ DATASETS = {
     "orozas-fauconnier-2024.csv": (
         "orozas_fauconnier_2024",
         "https://siarb-bolivia.org/wp-content/uploads/2024/11/bol38.pdf#page=44",
-        "3e98f3ba34e41ad19147da52a9a3fb6f91912d8ceea8c5ba98fcbd4044618058",
+        "87b51bb1671a5595ef8d405e56b0784230e0fd6834b6659ac1972e219edbfbae",
         "engraving",
     ),
     "central-iberian-signs-triguero-2024.csv": (
