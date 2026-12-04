@@ -126,6 +126,12 @@ SOURCES = {
         "https://www.nature.com/articles/s41562-020-01041-0",
         ("motifs.json",),
     ),
+    "pasiega_1913": (
+        "individual_motif",
+        "https://archive.org/details/lapasiegapuentev00breu",
+        "https://catalogue.bnf.fr/ark:/12148/cb31029690j",
+        ("lapasiegapuentev00breu.pdf", "table-pages.txt", "motifs.jsonl"),
+    ),
     "magdalenian_gus": (
         "individual_motif",
         "https://doi.org/10.1007/s12520-024-02007-3",
@@ -848,6 +854,61 @@ def finch_kimberley_motifs(files):
         attributes = {key: row[key] for key in ("nest_sample_codes", "evidence_url", "published_id_variants",
                                                "variant_evidence_url") if key in row}
         yield record_id, record_id, prefix, "unique", None, canonical(attributes)
+
+
+PASIEGA_PLAN_OCR = {
+    "i": "1", "g": "9", "io": "10", "ii": "11", "[3": "13", "i5": "15",
+    "i(S": "18", "3g": "39", "q5": "45", "6H": "68", "6()": "69",
+}
+PASIEGA_MOTIF_TERMS = {
+    "horse": r"cheval",
+    "deer": r"cerf|biche",
+    "bison": r"bison",
+    "bovid": r"bœuf|bovidé",
+    "caprid": r"capridé|bouquetins?|isard|le plus à droite",
+    "ungulate": r"isard ou cervidé",
+    "tectiform": r"tectiforme",
+    "ramified_sign": r"signe rouge très ramifié",
+}
+
+
+def pasiega_1913(files):
+    pdf = hashlib.sha256(files["lapasiegapuentev00breu.pdf"]).hexdigest()
+    table = files["table-pages.txt"]
+    require_hashes = (
+        "7fef480aee6bf2332071c0edf1f1946c5a9685478a76795a31499e84a32e05e7",
+        "d61819a272e36f2a01fe4a901794dfd62ad882ee97a8e89c04f45f9274b299ac",
+    )
+    if (pdf, hashlib.sha256(table).hexdigest()) != require_hashes:
+        raise ValueError("Unexpected La Pasiega survey or inventory transcription")
+    pages = [page.splitlines() for page in table.decode("utf-8").split("\x0c")]
+    seen, used = set(), set()
+    for line in files["motifs.jsonl"].splitlines():
+        row = json.loads(line)
+        page, first, last = row["pdf_page"], row["first_line"], row["end_line"]
+        group, part, motif = row["plan_group"], row["part"], row["motif_class"]
+        parent = f"pasiega1913:plan:{group}"
+        record = f"pasiega1913:{group}:{part}"
+        if (not 75 <= page <= 78 or not 0 <= first < last <= len(pages[page - 75])
+                or not re.fullmatch(r"\d{1,2}[ab]?", group) or type(part) is not int or part < 1
+                or record in seen or row["record_id"] != record or row["parent_id"] != parent
+                or motif not in PASIEGA_MOTIF_TERMS):
+            raise ValueError(f"Invalid La Pasiega inventory record: {record}")
+        entry = " ".join(" ".join(pages[page - 75][first:last]).split())
+        label = entry.split()[0]
+        start, end = row["word_span"]
+        locator = (page, first, start, end)
+        if (PASIEGA_PLAN_OCR.get(label, label) != group or not 0 <= start < end <= len(entry)
+                or locator in used or not re.search(rf"\b(?:{PASIEGA_MOTIF_TERMS[motif]})\b", entry[start:end], re.I)):
+            raise ValueError(f"Invalid La Pasiega figure locator: {record}")
+        seen.add(record)
+        used.add(locator)
+        yield record, record, parent, "unique", None, canonical({
+            "site_name": "La Pasiega", "motif_class": motif, "plan_group": group,
+            "pdf_page": page, "inventory_line": first + 1, "word_span": [start, end],
+        })
+    if not seen:
+        raise ValueError("Empty La Pasiega motif inventory")
 
 
 def magdalenian_gus(files):
@@ -2138,7 +2199,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs,
-            "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
+            "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
             "musayqira_andreae": lambda f: andreae_survey_motifs(f, "musayqira_andreae"),
             "kilwa_sakaka_andreae": lambda f: andreae_survey_motifs(f, "kilwa_sakaka_andreae"),
