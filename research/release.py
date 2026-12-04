@@ -36,6 +36,7 @@ PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
 EXTRA["trace_iou"] = pa.float64()
 REGISTRY_CLASSES = {
+    "BR": {"rock_art": "rock_art"},
     "PE": {"rock_engraving": "rock_engraving"},
     "SE": {"Hällristning": "rock_carving", "Bildristning": "image_carving", "Hällmålning": "rock_painting"},
     "DK": {"Skåltegn": "cup_mark_site", "Helleristning/billedsten": "rock_carving_or_picture_stone"},
@@ -45,6 +46,7 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
 REGISTRY_CARD = (
+    "The Brazilian records represent documented rock-art sites. "
     "Toro Muerto records are engraved boulders. "
     "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, Portuguese engravings, and early medieval Pictish stone symbols. "
     "Each motif links to its register entry, rock outcrop, or symbol stone by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
@@ -163,6 +165,12 @@ def write_registry_records(db, path):
         entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
                             (key(TORO_MUERTO_SOURCE, record), parent, "rock_art_outcrop", "PE", "rock_engraving")))
                        for (record,) in peruvian_outcrops)
+    brazilian_sites = db.execute(
+        "SELECT record_id FROM source_observations WHERE source_id='sicg_iphan_rupestre' AND identity_status='unique' ORDER BY record_id"
+    )
+    entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                            (key("sicg_iphan_rupestre", record), None, "rock_art_site", "BR", "rock_art")))
+                   for (record,) in brazilian_sites)
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
