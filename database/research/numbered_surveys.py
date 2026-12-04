@@ -42,6 +42,18 @@ DATASETS = {
         "a988f67dbca2417cd0fcfe48533994d2df9c29b558345d58edc4363adf273d81",
         "painting",
     ),
+    "brandberg-naib19-pager.csv": (
+        "brandberg_naib19_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "6893322fef7ae331ab71601b6a807e3cdc4fa73bb790606e39e2287f03b1f2a9",
+        "painting",
+    ),
+    "danish-hand-signs-hansen-2019.csv": (
+        "danish_hand_signs_hansen_2019",
+        "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
+        "8f4db85eae04dabeccb87f52740f9fda8202470960fd0854fafd8ff5e546ff8b",
+        "engraving",
+    ),
 }
 SOURCES = {
     source: ("individual_motif", url, url, (filename,))
