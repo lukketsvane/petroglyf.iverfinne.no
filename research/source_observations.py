@@ -18,6 +18,12 @@ RARAA_OUTLINE_SOURCES = ("raraa_jose_esteves_7", "raraa_vermelhosa_1")
 
 
 SOURCES = {
+    "nordbornholm_motifs": (
+        "individual_motif",
+        "https://helleristninger-nordbornholm.dk/norre-herred/allinge-sandvig-sogn/h72",
+        "https://helleristninger-nordbornholm.dk/projektet/det-aktuelle-projekt",
+        ("numbered-motifs.csv",),
+    ),
     "bohuslan_report_16": (
         "panel_motif_count",
         "https://hallristning.se/filer/Tanum.pdf",
@@ -2181,6 +2187,22 @@ def khatm_al_melaha(files):
         yield entry
 
 
+def nordbornholm_motifs(files):
+    seen = set()
+    for row in csv.DictReader(io.StringIO(files["numbered-motifs.csv"].decode("utf-8-sig"))):
+        record, panel = row["record_id"], row["panel_id"]
+        status, url, digest = row["evidence_status"], row["source_url"], row["source_sha256"]
+        valid = (panel in {"H72", "H75"} and re.fullmatch(panel + r"-[0-9]{2}", record)
+                 and record not in seen and row["motif_class"] == "ship"
+                 and status in {"documented", "possible_sketch"} and re.fullmatch(r"[0-9a-f]{64}", digest)
+                 and url.startswith(("https://helleristninger-nordbornholm.dk/", "https://bornholmsmuseum.dk/")))
+        if not valid:
+            raise ValueError("Invalid or repeated Nordbornholm motif: " + record)
+        seen.add(record)
+        if status == "documented":
+            yield record, record, panel, "unique", 1, canonical(row)
+
+
 def apply(db, sources):
     db.executescript(SCHEMA)
     checksums = fingerprint(sources)
@@ -2217,6 +2239,7 @@ def apply(db, sources):
             "kmr_sweden_motifs": kmr_ostergotland_motifs,
             "kmr_sweden_non_cup_motifs": lambda files: kmr_ostergotland_motifs(files, non_cup=True),
             "ff_rock_art_dk": ff_rock_art_dk,
+            "nordbornholm_motifs": nordbornholm_motifs,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
             "pleistocene_rock_art": pleistocene_rock_art, "khatm_al_melaha": khatm_al_melaha,

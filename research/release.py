@@ -40,7 +40,7 @@ PORTUGUESE_MOTIF_SOURCES = (
     "raraa_jose_esteves_3", "raraa_jose_esteves_7", "raraa_jose_esteves_8", "raraa_jose_esteves_19",
 )
 REGISTRY_CARD = (
-    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, and Portuguese engravings. "
+    "`registry_records` contains Nordic rock-art register entries, individually recorded Swedish cup marks, ships, footprints, rings and human figures, Danish ships, and Portuguese engravings. "
     "Each motif links to its register entry or rock outcrop by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
     "This configuration contains catalogue identifiers, record types, countries and classifications."
 )
@@ -107,6 +107,18 @@ def write_registry_records(db, path):
         require(parent and record.startswith(parent + "-"), "Invalid Portuguese motif inventory identity")
         entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"],
                                 (key("raraa_motif", record), key("raraa_outcrop", parent), "individual_motif", "PT", "rock_engraving"))))
+    danish_ships = db.execute("""
+        SELECT record_id FROM source_observations
+        WHERE source_id='nordbornholm_motifs' AND identity_status='unique'
+        ORDER BY record_id
+    """).fetchall()
+    if danish_ships:
+        site = key("nordbornholm_site", "hammersholm")
+        entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                                (site, None, "rock_art_site", "DK", "rock_carving_or_picture_stone"))))
+        entries.extend(dict(zip(PUBLIC_COLUMNS["registry_records"],
+                                (key("nordbornholm_motif", record), site, "individual_motif", "DK", "ship")))
+                       for (record,) in danish_ships)
     table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
     validate_registry_records(table)
     pq.write_table(table, path, compression="zstd")
@@ -128,6 +140,9 @@ def validate_registry_records(table):
         elif country == "PT":
             require(kind == "individual_motif" and classification == "rock_engraving" and parent in outcrops,
                     "Invalid or unlinked Portuguese motif")
+        elif country == "DK":
+            require(kind == "individual_motif" and classification == "ship" and sites.get(parent) == country,
+                    "Invalid or unlinked Danish motif")
         else:
             require(kind == "individual_motif" and country == "SE" and sites.get(parent) == country
                     and classification in {"cup_mark", "ship", "foot", "ring", "human"},
