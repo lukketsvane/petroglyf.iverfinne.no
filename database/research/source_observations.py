@@ -29,6 +29,7 @@ COVA_DONES_PAPERS = {
 }
 SIMANYA_GRAN_PAPER = "https://doi.org/10.1016/j.jasrep.2024.104626"
 ORINOCO_PAPER = "https://doi.org/10.15184/aqy.2024.55"
+LOWER_PECOS_PAPER = "https://doi.org/10.1126/sciadv.adx7205"
 BEAST_TECHNIQUES = {
     "Rock art": "unspecified",
     "Rock art (painting)": "painting",
@@ -41,6 +42,9 @@ SOURCES = {
     **numbered_surveys.SOURCES,
     "simanya_gran_2024": ("individual_motif", SIMANYA_GRAN_PAPER, SIMANYA_GRAN_PAPER, ("simanya-gran-2024.csv",)),
     "orinoco_riris_2024": ("individual_motif", ORINOCO_PAPER, ORINOCO_PAPER, ("orinoco-riris-2024.csv",)),
+    "lower_pecos_steelman_2025": (
+        "individual_motif", LOWER_PECOS_PAPER, LOWER_PECOS_PAPER, ("lower-pecos-steelman-2025.csv",),
+    ),
     sulawesi.SOURCE: ("individual_motif", sulawesi.PAPER, sulawesi.PAPER, (sulawesi.SNAPSHOT,)),
     "kvennavika_mantere_2026": (
         "individual_motif",
@@ -495,7 +499,7 @@ def inputs(archive):
         if source_id in numbered_surveys.SOURCES:
             yield source_id, numbered_surveys.inventory(source_id)
             continue
-        if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024"}:
+        if source_id in {"cova_dones", "simanya_gran_2024", "orinoco_riris_2024", "lower_pecos_steelman_2025"}:
             path = Path(__file__).with_name("source-inventories") / names[0]
             yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
             continue
@@ -1096,6 +1100,17 @@ def orinoco_riris_2024(files):
             "publication_figure": int(row["publication_figure"]), "figure_item": row["figure_item"],
             "approximate_length_m": int(row["approximate_length_m"]), "source_url": row["source_url"],
         })
+
+
+def lower_pecos_steelman_2025(files):
+    data = files["lower-pecos-steelman-2025.csv"]
+    if hashlib.sha256(data).hexdigest() != "66956b5c20e854cf2504f4696eba612a77ef71a16045ccc94ee40ca40f78039b":
+        raise ValueError("Unexpected reviewed Lower Pecos inventory")
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        attributes = {key: row[key] for key in ("source_locator", "analysis_id", "technique", "source_url")}
+        if row["main_figure"]:
+            attributes.update(main_figure=int(row["main_figure"]), main_figure_item=row["main_figure_item"])
+        yield row["motif_id"], row["source_figure_id"], row["site_id"], "unique", 1, canonical(attributes)
 
 
 def kvennavika_mantere_2026(files):
@@ -2662,6 +2677,7 @@ def apply(db, sources):
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "simanya_gran_2024": simanya_gran_2024,
             "orinoco_riris_2024": orinoco_riris_2024,
+            "lower_pecos_steelman_2025": lower_pecos_steelman_2025,
             "kvennavika_mantere_2026": kvennavika_mantere_2026,
             "cova_dones": cova_dones,
             toro_muerto.SOURCE: toro_muerto.outcrops,
