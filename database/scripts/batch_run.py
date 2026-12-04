@@ -2,14 +2,15 @@
 
 Usage: python scripts/batch_run.py prepare <batch json>
        python scripts/batch_run.py upload <batch json> <marker>
+       python scripts/batch_run.py boards <batch json> [section node ID]
        python scripts/batch_run.py finish <batch json> <marker>
 <batch json> is a list of traced plate folders (scripts/batch_trace.py), best kept under .local/batch-run/<name>.json.
 State is kept beside it in <name>-run/. <marker> is a string the running session has printed; upload URLs and board
 rows are read from that session's own transcript, so no model re-types them. Run with the interpreter that has
 numpy, scipy and Pillow.
 
-Between prepare and upload: create a Figma page "Review batch <name>" and ask upload_assets for one URL per plate
-with currentPageId set to it. Between upload and finish: run scripts/figma_batch_boards.js and write
+Between prepare and upload: ask upload_assets for one URL per pending plate with currentPageId set to 3:2.
+Between upload and finish: generate code with boards, run the emitted boards.js in use_figma, and write
 <folder>/review.json for every plate: {"model": "...", "tiles": n, "reject": {"<component id>": "<reason>"}}.
 """
 import base64
@@ -24,7 +25,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image
+from figma_board_code import board_config, write_code
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -34,7 +35,6 @@ CLAIMS = ROOT / ".local/database-trace-claims.json"
 TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif"}
 LIMIT = 10 * 1000 * 1000
 MAX_PIXELS = 4096
-Image.MAX_IMAGE_PIXELS = None
 USAGE = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
@@ -73,6 +73,9 @@ def evidence_path(sid):
 
 def embedded(original):
     """The plate bytes to embed. Figma drops an SVG image wider or taller than 4096 px, so a larger plate goes as a resampled copy."""
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = None
     with Image.open(original) as image:
         if max(image.size) <= MAX_PIXELS:
             return original.read_bytes()
@@ -227,7 +230,7 @@ def upload(batch, state_dir, marker):
             request = urllib.request.Request(url, data=Path(plate["upload"]).read_bytes(), method="POST", headers={"Content-Type": "image/svg+xml"})
             with urllib.request.urlopen(request, timeout=300) as response:
                 answer = json.loads(response.read().decode("utf8"))
-            if not answer.get("success"):
+            if not answer.get("success") or not answer.get("placedOnNodeId"):
                 raise ValueError(json.dumps(answer)[:200])
             plate["node"] = answer.get("placedOnNodeId")
             done += 1
@@ -237,6 +240,23 @@ def upload(batch, state_dir, marker):
         state["used_urls"] = sorted(used)
         write(state_dir / "state.json", state)
     print(json.dumps({"uploaded": done, "failed": failed, "waiting": sum(not p.get("node") for p in state["plates"].values())}))
+
+
+def boards(state_dir, section_id=None):
+    state = read(state_dir / "state.json")
+    configs = []
+    for plate in sorted(state["plates"].values(), key=lambda p: p["index"]):
+        if not plate.get("node") and not plate.get("board"):
+            continue
+        previous = plate.get("board") or []
+        config = board_config(Path(plate["folder"]), combined=True, index=plate["index"],
+                              candidateUpload=plate.get("node"), boardId=plate.get("board_id") or (previous[1] if len(previous) > 1 else None))
+        if (config["sourceId"], config["sha"], config["expectedSha"], config["paths"]) != (
+            plate["source_id"], plate["source_sha256"], plate["candidate_sha256"], plate["paths"]
+        ):
+            raise SystemExit("Prepared source changed since upload: " + plate["source_id"])
+        configs.append(config)
+    write_code(state_dir / "boards.js", configs, section_id)
 
 
 def apply_review(plate):
@@ -305,8 +325,13 @@ def finish(batch, state_dir, marker):
     mine = {p["source_id"]: p for p in plates.values()}
     for text in tool_results(session, "use_figma"):
         for row in json_in(text).get("batchRows", []):
-            if row[0] in mine and (row[4] is True or not mine[row[0]].get("board") or mine[row[0]]["board"][4] is not True):
-                mine[row[0]]["board"] = row
+            if isinstance(row, list) and len(row) == 6 and row[0] in mine:
+                plate = mine[row[0]]
+                if row[4] is True and (row[5] != plate["candidate_sha256"] or row[3] != plate["paths"] or not row[1] or not row[2]):
+                    continue
+                if row[1]:
+                    plate["board_id"] = row[1]
+                plate["board"] = row
     write(state_dir / "state.json", state)
     problems = {}
     for p in plates.values():
@@ -372,13 +397,18 @@ def finish(batch, state_dir, marker):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("prepare", "upload", "finish") or (sys.argv[1] != "prepare" and len(sys.argv) != 4):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("prepare", "upload", "boards", "finish"):
+        raise SystemExit(__doc__)
+    command = sys.argv[1]
+    if len(sys.argv) not in {"prepare": (3,), "upload": (4,), "boards": (3, 4), "finish": (4,)}[command]:
         raise SystemExit(__doc__)
     batch = Path(sys.argv[2]).resolve()
     state_dir = batch.with_name(batch.stem + "-run")
     state_dir.mkdir(parents=True, exist_ok=True)
-    if sys.argv[1] == "prepare":
+    if command == "prepare":
         prepare(batch, state_dir)
+    elif command == "boards":
+        boards(state_dir, sys.argv[3] if len(sys.argv) == 4 else None)
     else:
         {"upload": upload, "finish": finish}[sys.argv[1]](batch, state_dir, sys.argv[3])
 

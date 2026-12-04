@@ -1,5 +1,5 @@
-// Builds one review board from two uploads (candidate SVG, original image) and verifies the candidate export.
-// __CFGS__ is replaced by figma_board_code.py with one entry per source. Run through use_figma (mutating).
+// Builds or reuses source review boards and verifies each native candidate export.
+// Generate the runnable script with figma_board_code.py, then run through use_figma.
 function sha256(bytes) {
   const primes = [];
   for (let n = 2; primes.length < 64; n++) { if (primes.every(p => n % p)) primes.push(n); }
@@ -34,83 +34,213 @@ function sha256(bytes) {
 }
 if (sha256(new Uint8Array([97, 98, 99])) !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') throw new Error('sha256 self-test failed');
 
-const CFGS = __CFGS__;
+const { boards: configs, sectionId } = __CFGS__;
 const page = await figma.getNodeByIdAsync('3:2');
-await figma.setCurrentPageAsync(page);
-await figma.loadFontAsync({ family: 'Inter', style: 'Bold' });
-await figma.loadFontAsync({ family: 'Inter', style: 'Medium' });
-const build = async CFG => {
-  if (page.children.some(c => c.name === 'Review / ' + CFG.sourceId)) throw new Error('A board for this source already exists; nothing changed');
-  const cand = await figma.getNodeByIdAsync(CFG.candidateUpload);
-  const orig = await figma.getNodeByIdAsync(CFG.originalUpload);
-  if (!cand || cand.type !== 'FRAME' || cand.parent.id !== page.id || cand.children.length !== 1 || cand.children[0].type !== 'GROUP' || cand.children[0].name !== 'CANDIDATE | ' + CFG.sourceId)
-    throw new Error('Candidate upload is not in the expected state; nothing changed');
-  if (cand.width !== CFG.width || cand.height !== CFG.height) throw new Error('Candidate upload is ' + cand.width + 'x' + cand.height + ', expected the native frame; nothing changed');
-  const group = cand.children[0];
-  if (group.children.length !== CFG.paths || group.children.some(c => c.type !== 'VECTOR')) throw new Error('Candidate upload holds ' + group.children.length + ' nodes, expected ' + CFG.paths + ' vectors; nothing changed');
-  if (!orig || orig.parent.id !== page.id || !Array.isArray(orig.fills) || !orig.fills.some(f => f.type === 'IMAGE')) throw new Error('Original upload is not an image node on the page; nothing changed');
+if (page?.type !== 'PAGE') throw new Error('Tracing review page 3:2 is unavailable');
+const target = sectionId ? await figma.getNodeByIdAsync(sectionId) : page;
+if (!target || (target !== page && (target.type !== 'SECTION' || target.parent?.id !== page.id)))
+  throw new Error('Expected a section directly on tracing review page 3:2');
+await figma.loadAllPagesAsync();
 
-  const W = CFG.width, H = CFG.height, PAD = 24, GAP = 40, TOP = 145;
-  const column = page.children.filter(c => c.x > -100 && c.x < 100 && c.id !== cand.id && c.id !== orig.id);
-  const boardY = Math.max(...column.map(c => c.y + c.height)) + 280;
-  const boardW = Math.max(1400, PAD + W + GAP + W + PAD);
-  const notesTop = TOP + H + 28;
-  const board = figma.createFrame();
-  board.name = 'Review / ' + CFG.sourceId;
-  board.x = 0; board.y = boardY;
-  board.resize(boardW, notesTop + 2 * 24 + 22);
-  board.fills = [{ type: 'SOLID', color: { r: 0.9607843160629272, g: 0.9607843160629272, b: 0.95686274766922 } }];
-  board.clipsContent = false;
-  const INK = { r: 0.0941176488995552, g: 0.0941176488995552, b: 0.10588235408067703 };
-  const created = [board.id];
-  const text = (chars, style, size, x, y, width) => {
-    const t = figma.createText();
-    t.fontName = { family: 'Inter', style };
-    t.fontSize = size;
-    t.characters = chars;
-    t.fills = [{ type: 'SOLID', color: INK }];
-    board.appendChild(t);
-    t.textAutoResize = 'HEIGHT';
-    t.resize(width, t.height);
-    t.x = x; t.y = y;
-    created.push(t.id);
-    return t;
-  };
-  const full = boardW - 2 * PAD;
-  text(CFG.title, 'Bold', 32, PAD, 16, full);
-  text(CFG.identity, 'Medium', 16, PAD, 60, full);
-  text('01 / Original plate (locked)', 'Bold', 18, PAD, 112, W);
-  text('02 / Candidate composition · ' + CFG.paths + ' editable paths', 'Bold', 18, PAD + W + GAP, 112, W);
-  text('Source: ' + CFG.url + '  |  Native frame: ' + W + ' × ' + H + ' px', 'Medium', 15, PAD, notesTop, full);
-  text('SHA-256: ' + CFG.sha, 'Medium', 15, PAD, notesTop + 24, full);
-
-  board.appendChild(orig);
-  orig.name = 'ORIGINAL | ' + CFG.sourceId;
-  if (orig.width !== W || orig.height !== H) orig.resize(W, H);
-  orig.x = PAD; orig.y = TOP;
-  orig.locked = true;
-  board.appendChild(cand);
-  cand.name = 'CANDIDATE | ' + CFG.sourceId;
-  cand.x = PAD + W + GAP; cand.y = TOP;
-  figma.ungroup(group);
-  cand.fills = [];
-  cand.clipsContent = false;
-  cand.exportSettings = [{ format: 'SVG', suffix: '', contentsOnly: true, svgIdAttribute: true, svgOutlineText: false, svgSimplifyStroke: false, colorProfile: 'DOCUMENT' }];
-  const vectors = cand.children.filter(c => c.type === 'VECTOR');
-  const names = new Set(vectors.map(v => v.name));
-  const bytes = await cand.exportAsync({ ...cand.exportSettings[0] });
-  const sha = sha256(bytes);
-  return {
-    source: CFG.sourceId, createdNodeIds: created, mutatedNodeIds: [cand.id, orig.id],
-    board: { id: board.id, name: board.name, x: board.x, y: board.y, w: board.width, h: board.height },
-    original: { id: orig.id, parent: orig.parent.id, w: orig.width, h: orig.height, locked: orig.locked },
-    candidate: { id: cand.id, parent: cand.parent.id, children: cand.children.length, vectors: vectors.length, uniqueNames: names.size, w: cand.width, h: cand.height,
-      exportBytes: bytes.length, exportSha256: sha, matchesLocalCandidate: sha === CFG.expectedSha && bytes.length === CFG.expectedBytes },
-  };
-};
-const results = [];
-for (const cfg of CFGS) {
-  try { results.push(await build(cfg)); }
-  catch (e) { results.push({ source: cfg.sourceId, error: String(e && e.message || e) }); break; }
+const svg = { format: 'SVG', suffix: '', contentsOnly: true, svgIdAttribute: true, svgOutlineText: false, svgSimplifyStroke: false, colorProfile: 'DOCUMENT' };
+const sourceKey = 'petroglyfSourceId';
+const candidateName = id => 'CANDIDATE | ' + id;
+const originalName = id => 'ORIGINAL | ' + id;
+const boardName = id => 'Review / ' + id;
+const matchesSource = (node, id) => node.type === 'FRAME' && (
+  node.getPluginData(sourceKey) === id || node.name === boardName(id) ||
+  (node.children.some(child => child.type === 'FRAME' && child.name === candidateName(id)) &&
+   node.children.some(child => child.name === originalName(id)))
+);
+function containedFrames(container) {
+  return container.children.flatMap(node => node.type === 'SECTION' ? containedFrames(node) : node.type === 'FRAME' ? [node] : []);
 }
-return { results };
+function findBoard(config) {
+  const { sourceId, boardId } = config;
+  const known = figma.root.children.flatMap(containedFrames).filter(node => matchesSource(node, sourceId));
+  if (boardId && !known.some(node => node.id === boardId))
+    throw new Error('Explicit board ID is missing or belongs to a different source');
+  if (known.length > 1)
+    throw new Error('Multiple boards for source: ' + known.map(node => node.id).join(', '));
+  return known[0];
+}
+function inspectCandidate(node, config) {
+  if (node?.type !== 'FRAME' || Math.abs(node.width - config.width) > 0.01 || Math.abs(node.height - config.height) > 0.01)
+    throw new Error('Candidate frame does not match the native dimensions');
+  const names = new Set(node.children.map(child => child.name));
+  if (!node.children.length || node.children.some(child => child.type !== 'VECTOR') || names.size !== node.children.length)
+    throw new Error('Candidate must contain independently named vectors only');
+}
+async function receipt(board, config, created, original) {
+  const candidates = board.children.filter(child => child.type === 'FRAME' && child.name === candidateName(config.sourceId));
+  if (candidates.length !== 1) throw new Error('Existing board has no unique candidate frame: ' + board.id);
+  const candidate = candidates[0];
+  inspectCandidate(candidate, config);
+  const bytes = await candidate.exportAsync(svg);
+  const sha = sha256(bytes);
+  const verified = sha === config.expectedSha && bytes.length === config.expectedBytes && candidate.children.length === config.paths;
+  return {
+    source: config.sourceId, status: created ? 'created' : 'reused',
+    createdNodeIds: created || [], mutatedNodeIds: created ? [candidate.id, original.id] : [],
+    board: { id: board.id, name: board.name, x: board.x, y: board.y, w: board.width, h: board.height },
+    original: original ? { id: original.id, parent: original.parent.id, w: original.width, h: original.height, locked: original.locked } : null,
+    candidate: { id: candidate.id, parent: board.id, children: candidate.children.length, vectors: candidate.children.length,
+      uniqueNames: candidate.children.length, w: candidate.width, h: candidate.height, exportBytes: bytes.length,
+      exportSha256: sha, matchesLocalCandidate: verified },
+  };
+}
+
+const image = node => Array.isArray(node.fills) && node.fills.some(fill => fill.type === 'IMAGE');
+function stagingPage(node) {
+  return node?.parent?.type === 'PAGE' && (node.parent.id === page.id || node.parent.name.startsWith('Review batch '));
+}
+function unpack(config, frame) {
+  if (!stagingPage(frame) || frame.type !== 'FRAME') throw new Error('Expected an explicit pending candidate upload on the canonical or legacy review page');
+  const prefix = 'CANDIDATE | ';
+  const groups = frame.children.filter(node => node.type === 'GROUP' && node.name.startsWith(prefix));
+  if (groups.length !== 1) throw new Error('Expected one candidate group in the upload');
+  const group = groups[0];
+  if (config.combined) {
+    const fields = group.name.slice(prefix.length).split('|').map(decodeURIComponent);
+    const expected = [config.sourceId, String(config.index), config.title, config.url, config.sha, config.expectedSha, String(config.expectedBytes)];
+    if (fields.length !== expected.length || fields.some((value, i) => value !== expected[i]))
+      throw new Error('Combined upload metadata does not match the prepared source');
+    const originals = frame.children.filter(node => node !== group).flatMap(node => [node, ...(typeof node.findAll === 'function' ? node.findAll(image) : [])]).filter(image);
+    if (originals.length !== 1) throw new Error('Expected one original image in the combined upload');
+    const original = originals[0];
+    for (let node = original; node.parent !== frame; node = node.parent) {
+      if (node.parent.children.length !== 1) throw new Error('Original image wrapper contains additional content');
+    }
+    let wrapper = original;
+    while (wrapper.parent !== frame) wrapper = wrapper.parent;
+    if (frame.children.length !== 2) throw new Error('Combined upload contains additional content');
+    return { group, original, wrapper };
+  }
+  if (frame.children.length !== 1 || group.name !== candidateName(config.sourceId))
+    throw new Error('Separate upload has an unexpected candidate group');
+  return { group };
+}
+function prepareCandidate(frame, group) {
+  figma.ungroup(group);
+  frame.fills = [];
+  frame.clipsContent = false;
+  frame.exportSettings = [svg];
+}
+function checkUpload(config, frame, group) {
+  if (Math.abs(frame.width - config.width) > 0.01 || Math.abs(frame.height - config.height) > 0.01 ||
+      group.children.length !== config.paths || group.children.some(node => node.type !== 'VECTOR'))
+    throw new Error('Candidate upload does not match the native dimensions or vector count');
+}
+const INK = { r: 0.0941176488995552, g: 0.0941176488995552, b: 0.10588235408067703 };
+async function build(config) {
+  let board = findBoard(config);
+  if (board) return receipt(board, config, null, board.children.find(child => child.name === originalName(config.sourceId)));
+
+  const frame = await figma.getNodeByIdAsync(config.candidateUpload);
+  const { group, original } = unpack(config, frame);
+  const orig = original || await figma.getNodeByIdAsync(config.originalUpload);
+  if (!orig || !image(orig) || (!config.combined && orig.parent?.id !== frame.parent?.id))
+    throw new Error('Original upload is not an image associated with the candidate upload');
+  if (config.combined && (Math.abs(orig.width - config.width) > 0.01 || Math.abs(orig.height - config.height) > 0.01))
+    throw new Error('Combined upload original is not at native dimensions');
+  checkUpload(config, frame, group);
+  await figma.setCurrentPageAsync(page);
+
+  // Validate a disposable copy before moving either native upload or changing its geometry.
+  const preview = frame.clone();
+  try {
+    const copy = unpack(config, preview);
+    if (copy.original) {
+      copy.wrapper.remove();
+    }
+    preview.name = candidateName(config.sourceId);
+    prepareCandidate(preview, copy.group);
+    inspectCandidate(preview, config);
+    const bytes = await preview.exportAsync(svg);
+    if (bytes.length !== config.expectedBytes || sha256(bytes) !== config.expectedSha)
+      throw new Error('Upload export differs from the prepared SVG; original uploads are untouched');
+  } finally {
+    preview.remove();
+  }
+  await figma.loadFontAsync({ family: 'Inter', style: 'Bold' });
+  await figma.loadFontAsync({ family: 'Inter', style: 'Medium' });
+  board = findBoard(config);
+  if (board) return receipt(board, config, null, board.children.find(child => child.name === originalName(config.sourceId)));
+  // A parallel import can consume the pending nodes while the preview is exporting.
+  const current = unpack(config, frame);
+  if ((current.original && current.original.id !== orig.id) ||
+      (!current.original && orig.parent?.id !== frame.parent?.id))
+    throw new Error('Original upload moved during verification');
+  checkUpload(config, frame, current.group);
+  const W = config.width, H = config.height, PAD = 24, GAP = 40, TOP = 145;
+  const boardW = Math.max(1400, PAD + W + GAP + W + PAD), notesTop = TOP + H + 28;
+  const y = Math.max(0, ...target.children.filter(node => node.id !== frame.id && node.id !== orig.id).map(node => node.y + node.height)) + 280;
+  board = figma.createFrame();
+  let startedMoving = false;
+  const created = [board.id];
+  try {
+    target.appendChild(board);
+    board.setPluginData(sourceKey, config.sourceId);
+    board.name = boardName(config.sourceId);
+    board.resize(boardW, notesTop + 2 * 24 + 22);
+    board.x = target.type === 'SECTION' ? 32 : 0;
+    board.y = y;
+    board.fills = [{ type: 'SOLID', color: { r: 0.9607843160629272, g: 0.9607843160629272, b: 0.95686274766922 } }];
+    board.clipsContent = false;
+    const addText = (chars, style, size, x, textY, width) => {
+      const t = figma.createText();
+      board.appendChild(t);
+      created.push(t.id);
+      t.fontName = { family: 'Inter', style };
+      t.fontSize = size;
+      t.characters = chars;
+      t.fills = [{ type: 'SOLID', color: INK }];
+      t.textAutoResize = 'HEIGHT';
+      t.resize(width, t.height);
+      t.x = x;
+      t.y = textY;
+    };
+    const full = boardW - 2 * PAD;
+    addText(config.title, 'Bold', 32, PAD, 16, full);
+    addText(config.sourceId, 'Medium', 16, PAD, 60, full);
+    addText('01 / Original plate (locked)', 'Bold', 18, PAD, 112, W);
+    addText('02 / Candidate composition · ' + config.paths + ' editable paths', 'Bold', 18, PAD + W + GAP, 112, W);
+    addText('Source: ' + config.url + '  |  Native frame: ' + W + ' × ' + H + ' px', 'Medium', 15, PAD, notesTop, full);
+    addText('SHA-256: ' + config.sha, 'Medium', 15, PAD, notesTop + 24, full);
+
+    startedMoving = true;
+    board.appendChild(orig);
+    orig.name = originalName(config.sourceId);
+    if (orig.width !== W || orig.height !== H) orig.resize(W, H);
+    orig.x = PAD;
+    orig.y = TOP;
+    orig.locked = true;
+    board.appendChild(frame);
+    frame.name = candidateName(config.sourceId);
+    frame.x = PAD + W + GAP;
+    frame.y = TOP;
+    if (config.combined && current.wrapper !== orig) current.wrapper.remove();
+    prepareCandidate(frame, current.group);
+    if (target.type === 'SECTION') target.resize(Math.max(target.width, board.x + board.width + 32), Math.max(target.height, board.y + board.height + 32));
+    return await receipt(board, config, created, orig);
+  } catch (error) {
+    if (!startedMoving) board.remove();
+    else throw new Error('Preserved board ' + board.id + ' and its current contents: ' + error.message);
+    throw error;
+  }
+}
+const results = [], batchRows = [], createdNodeIds = [];
+for (const config of configs) {
+  try {
+    const result = await build(config);
+    results.push(result);
+    const { board, candidate } = result;
+    batchRows.push([config.sourceId, board.id, candidate.id, candidate.vectors, candidate.matchesLocalCandidate, candidate.exportSha256]);
+    if (result.status === 'created') createdNodeIds.push(board.id);
+  } catch (error) {
+    const message = String(error?.message || error);
+    results.push({ source: config.sourceId, error: message });
+    batchRows.push([config.sourceId, null, null, 0, false, message]);
+  }
+}
+return { results, batchRows, createdNodeIds };

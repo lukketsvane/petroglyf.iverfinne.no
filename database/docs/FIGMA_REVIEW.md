@@ -24,11 +24,19 @@ Use repeatable `--source-id` options to select named sources, or use `--offset` 
 
 ## Edit in Figma
 
-1. Use the **01 | Tracing review** page. Duplicate the review board for each source, using the source ID as its name.
+1. Use **01 | Tracing review** (page ID `3:2`). Open the existing source board when one exists, including boards filed on archive pages. Create one board for a new source.
 2. Import the two SVGs into Figma at their native dimensions. Keep the archival reference locked. Check the actual source image via the manifest link or the recovered local source; do not judge the tracing from its silhouette alone.
 3. Edit the candidate, not the archival reference. Keep the full native source frame and independent editable paths. Preserve existing figure IDs; assign each new region a unique `new-...` ID. Separate scene composition, motif interpretation, and mechanical contour cleanup.
 4. Exclude a modern scale bar, text, logo, grid or other annotation only when the source confirms it. Uncertain marks remain explicitly uncertain. Do not rotate, thicken, smooth away evidence, close gaps by invention, or equate connected components with archaeological motifs.
 5. Outline strokes and remove decorative layers, text, raster images, masks and effects. Export only the native candidate frame as SVG, with **Include "id" attribute** enabled. Keep the original viewBox. The review board, notes and reference frame must not be exported.
+
+### Import traced sources with existing placements
+
+For an automated batch, use `database/scripts/batch_run.py prepare <batch.json>`. Request one `upload_assets` URL per pending plate with `currentPageId` set to `3:2`, then run `database/scripts/batch_run.py upload <batch.json> <marker>` through the same session. Run `database/scripts/batch_run.py boards <batch.json> [section-node-id]`, then run the generated `<name>-run/boards.js` through `use_figma`. The optional ID must refer to an existing section directly on page `3:2`. New boards go on page `3:2` when no section ID is supplied.
+
+For separate candidate and original uploads, request both URLs on page `3:2` and use `database/scripts/figma_upload.py`. Retry with fresh URLs for missing uploads and JSON `null` for completed uploads. Generate the board script using `database/scripts/figma_board_code.py <out.js> <source-folder>`, optionally with `--section-id ID`. For one existing board, `--board-id ID` reads that board without another upload and verifies the board belongs to the source.
+
+The generated scripts use explicit upload IDs, including placements left on legacy batch pages. They reuse one existing board per source in place and report duplicates or an export mismatch for review. Each successful import preserves the original and candidate node IDs. Read `batchRows` or `results` before proceeding. An edited candidate can be reused with a false `matchesLocalCandidate` result. Review and export the current Figma candidate before using it as evidence.
 
 ## Submit a candidate
 
