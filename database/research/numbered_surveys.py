@@ -375,7 +375,7 @@ DATASETS = {
     "jebel-rat-bravin-2023.csv": (
         "jebel_rat_bravin_2023",
         "https://www.academia.edu/101724261/Les_cavaliers_du_Maroc_dans_lart_rupestre_du_Haut_Atlas_et_de_la_vall%C3%A9e_du_Draa",
-        "471bc1c9c6484198fd2f5e2b83f7a5d51b6644b792c7eaa86b82a82cb9c162f8",
+        "dd1e22fbaab27c8649bcf553e89640f7e44d39cbdd8a156036b6f76aa3c4f00f",
         "engraving",
     ),
     "foum-chenna-bravin-2023.csv": (
