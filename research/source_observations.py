@@ -262,6 +262,12 @@ SOURCES = {
         "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
         ("motifs.jsonl", "register-excerpts.jsonl"),
     ),
+    "kmr_sweden_motifs": (
+        "individual_motif",
+        "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg",
+        "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+        ("motifs.jsonl", "register-excerpts.jsonl"),
+    ),
     "ff_rock_art_dk": (
         "rock_art_site",
         "https://www.kulturarv.dk/ffgeoserver/public/wfs",
@@ -1980,6 +1986,7 @@ def apply(db, sources):
             "kmr_rock_art_se": kmr_rock_art_se, "kmr_ostergotland_motifs": kmr_ostergotland_motifs,
             "kmr_uppsala_motifs": kmr_ostergotland_motifs, "kmr_sodermanland_motifs": kmr_ostergotland_motifs,
             "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
+            "kmr_sweden_motifs": kmr_ostergotland_motifs,
             "ff_rock_art_dk": ff_rock_art_dk,
             "raraa_vermelhosa_sites": raraa_vermelhosa_sites, "raraa_vermelhosa_outcrops": raraa_vermelhosa_outcrops,
             "raraa_vermelhosa_scenes": raraa_vermelhosa_scenes,
@@ -1987,6 +1994,22 @@ def apply(db, sources):
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
+    if "kmr_sweden_motifs" in sources:
+        invalid = db.execute("""
+            SELECT motif.record_id FROM source_observations AS motif
+            LEFT JOIN source_observations AS site ON site.source_id='kmr_rock_art_se' AND site.record_id=motif.parent_id
+            LEFT JOIN source_observations AS prior ON prior.source_id GLOB 'kmr_*_motifs'
+                AND prior.source_id!=motif.source_id AND prior.record_id=motif.record_id
+            WHERE motif.source_id='kmr_sweden_motifs' AND (
+                site.record_id IS NULL OR prior.record_id IS NOT NULL
+                OR json_extract(site.attributes,'$.lamningsnummer') IS NOT motif.record_code
+                OR json_extract(site.attributes,'$.lamningstyp') IS NOT 'Hällristning'
+                OR json_extract(site.attributes,'$.aktualitetsstatus') IS NOT 'Bekräftad i fält'
+                OR json_extract(site.attributes,'$.antikvarisk_bedomning') IS NOT 'Fornlämning')
+            LIMIT 1
+        """).fetchone()
+        if invalid:
+            raise ValueError(f"Unlinked or repeated KMR cup mark: {invalid[0]}")
     if "hirada_surfaces" in sources:
         verify_hirada_surface_links(db)
     if "hirada_scenes" in sources or "hirada_rocks" in sources:

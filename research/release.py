@@ -64,7 +64,8 @@ def write_registry_records(db, path):
     def key(source, record):
         return hash_bytes(f"{source}:{record}".encode()).hexdigest()
 
-    motif_sources = ("kmr_ostergotland_motifs", "kmr_uppsala_motifs", "kmr_sodermanland_motifs", "kmr_vastmanland_motifs")
+    motif_sources = ("kmr_ostergotland_motifs", "kmr_uppsala_motifs", "kmr_sodermanland_motifs", "kmr_vastmanland_motifs",
+                     "kmr_sweden_motifs")
     sources = ("kmr_rock_art_se", "ff_rock_art_dk", *motif_sources)
     entries = []
     rows = db.execute(f"""
