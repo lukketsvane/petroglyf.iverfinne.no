@@ -25,7 +25,7 @@ KINDS = {
 }
 MOTIFS = {
     'animal': 'Animal', 'anthropomorph': 'Human figure', 'axe_weapon': 'Axe or weapon',
-    'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
+    'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'caprid': 'Caprid', 'chariot_plough': 'Chariot or plough',
     'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
     'deer': 'Deer', 'dot_grouping': 'Dot grouping',
@@ -33,7 +33,7 @@ MOTIFS = {
     'geometric': 'Geometric', 'geometric_spiral': 'Spiral', 'geometric_star': 'Star',
     'hand': 'Hand', 'hand_stencil': 'Hand stencil',
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
-    'incised_symbol': 'Incised symbol', 'macropod_track': 'Macropod track',
+    'incised_symbol': 'Incised symbol', 'line': 'Line', 'macropod_track': 'Macropod track',
     'meander': 'Meander', 'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'ship': 'Ship', 'snake': 'Snake', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
