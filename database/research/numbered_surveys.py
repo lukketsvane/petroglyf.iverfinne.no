@@ -21,7 +21,7 @@ DATASETS = {
     "qurini-arenas-2015.csv": (
         "qurini_arenas_2015",
         "https://www.academia.edu/13005137/Boletin_SIARB_29_Julio_2015",
-        "34c0ee8a3fac20243036db3d4137b523f7307d2c0b015f8262462cd18a71cbcf",
+        "dafe5f52e7e5c85cba30bfe92c272614c9d0f91c08d9e0e059254b63bcf3f956",
         "painting",
     ),
     "rinconada-boman-ruiz-2007.csv": (
@@ -33,7 +33,7 @@ DATASETS = {
     "ariquilda-briones-chacama-1987.csv": (
         "ariquilda_briones_chacama_1987",
         "https://www.chungara.cl/Vols/1987/Vol18/Arte_rupestre_de_Ariquilda.pdf",
-        "a995248dacab830d86836a238c7923556e73ac602b4addf3398141cc8b88df4b",
+        "28e9a16c46f64e3474bbb675d1bfcf57112393874564da32f81f4aa0f4d1076e",
         "geoglyph",
     ),
     "armintxe-gonzalez-sainz-2020.csv": (
