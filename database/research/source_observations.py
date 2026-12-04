@@ -474,7 +474,7 @@ def inputs(archive):
     for source_id, (_, _, _, names) in SOURCES.items():
         if source_id == "cova_dones":
             path = Path(__file__).with_name("source-inventories") / names[0]
-            yield source_id, {path.name: path.read_bytes()}
+            yield source_id, {path.name: path.read_bytes().replace(b"\r\n", b"\n")}
             continue
         if source_id == rock_island.SOURCE:
             yield source_id, {rock_island.SNAPSHOT: rock_island.inventory()}
