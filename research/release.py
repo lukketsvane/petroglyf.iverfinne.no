@@ -1,6 +1,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
+from hashlib import sha256 as hash_bytes
 import json
 import os
 from pathlib import Path
@@ -16,19 +17,31 @@ from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, f
 from .scenes import SCENE_COLUMNS, SCENE_KEYS
 
 DEFAULT_OUTPUT = ROOT / "data/releases/v0.2.0-draft"
-KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS}
+KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS, "registry_records": ("record_id",)}
 PUBLIC_COLUMNS = {
     "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
     "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
     "sources": "source_id source_archive source_folder media_type quarantined sha256 source_url site region country raw_status".split(),
     "dual_trace_qa": "figure_id core_region source_archive media_type motif_family polygon_iou hausdorff_px mean_boundary_dist_px area_delta_pct topology_agreement severity cause_category".split(),
+    "registry_records": "record_id parent_record_id record_kind country classification".split(),
 }
 PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
 EXTRA["trace_iou"] = pa.float64()
+REGISTRY_CLASSES = {
+    "SE": {"Hällristning": "rock_carving", "Bildristning": "image_carving", "Hällmålning": "rock_painting"},
+    "DK": {"Skåltegn": "cup_mark_site", "Helleristning/billedsten": "rock_carving_or_picture_stone"},
+}
+REGISTRY_CARD = (
+    "`registry_records` contains Swedish and Danish rock-art register entries and individually recorded Swedish cup marks. "
+    "Cup marks link to their register entry by `parent_record_id`. Site entries can cover multiple carvings and can also appear in the `sites` table. "
+    "This configuration contains catalogue identifiers, record types, countries and classifications."
+)
 
 
 def schema_for(archive, name):
+    if name == "registry_records":
+        return pa.schema([(c, pa.string()) for c in PUBLIC_COLUMNS[name]])
     if name in SCENE_COLUMNS:
         return pa.schema([(c, pa.int64() if c in ("width_px","height_px") else pa.float64() if c in ("a","b","c","d","e","f") else pa.large_string() if c=="path_d" else pa.string()) for c in PUBLIC_COLUMNS[name]])
     original = pq.read_schema(archive / "dataset" / (name + ".parquet"))
@@ -43,11 +56,54 @@ def public_url(url):
     return p.scheme in ("http", "https") and bool(p.netloc) and not (p.username or p.password)
 
 
+def write_registry_records(db, path):
+    def key(source, record):
+        return hash_bytes(f"{source}:{record}".encode()).hexdigest()
+
+    entries = []
+    rows = db.execute("""
+        SELECT source_id, record_id, parent_id, attributes FROM source_observations
+        WHERE identity_status = 'unique' AND source_id IN
+            ('kmr_rock_art_se', 'ff_rock_art_dk', 'kmr_ostergotland_motifs')
+        ORDER BY source_id, record_id
+    """)
+    for source, record, parent, attributes in rows:
+        fields = json.loads(attributes)
+        country = "DK" if source == "ff_rock_art_dk" else "SE"
+        if source == "kmr_ostergotland_motifs":
+            kind, classification, parent_id = "individual_motif", fields["motif_class"], key("kmr_rock_art_se", parent)
+        else:
+            if country == "SE" and fields["aktualitetsstatus"] != "Bekräftad i fält":
+                continue
+            field = "lamningstyp" if country == "SE" else "anlaegstype"
+            kind, classification, parent_id = "rock_art_site", REGISTRY_CLASSES[country][fields[field]], None
+        entries.append(dict(zip(PUBLIC_COLUMNS["registry_records"], (key(source, record), parent_id, kind, country, classification))))
+    table = pa.Table.from_pylist(entries, schema=schema_for(None, "registry_records"))
+    validate_registry_records(table)
+    pq.write_table(table, path, compression="zstd")
+    return table.num_rows
+
+
+def validate_registry_records(table):
+    rows = table.to_pylist()
+    sites = {r["record_id"]: r["country"] for r in rows if r["record_kind"] == "rock_art_site"}
+    ids = [r["record_id"] for r in rows]
+    require(len(set(ids)) == len(ids) and all(r and len(r) == 64 for r in ids), "Duplicate or missing register record ID")
+    for row in rows:
+        kind, country, classification, parent = (row[k] for k in ("record_kind", "country", "classification", "parent_record_id"))
+        if kind == "rock_art_site":
+            require(parent is None and classification in REGISTRY_CLASSES.get(country, {}).values(), "Invalid register site")
+        else:
+            require(kind == "individual_motif" and country == "SE" and classification == "cup_mark" and sites.get(parent) == country,
+                    "Invalid or unlinked register motif")
+
+
 def validate_export(output):
     output = Path(output)
     manifest = read_json(output / "MANIFEST.json")
     require(manifest["status"] == "draft_not_published", "Unexpected release status")
-    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in KEYS)}, "Unexpected manifest files")
+    keys = KEYS if "registry_records.parquet" in manifest["files"] else set(KEYS) - {"registry_records"}
+    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in keys)}, "Unexpected manifest files")
     require({p.name for p in output.iterdir()} == set(manifest["files"]) | {"MANIFEST.json"}, "Unexpected release contents")
     tables = {}
     for name, checksum in manifest["files"].items():
@@ -60,6 +116,8 @@ def validate_export(output):
             ids = list(zip(*(t[k].to_pylist() for k in KEYS[key])))
             require(all(None not in row for row in ids) and len(set(ids)) == len(ids), "Duplicate or missing ID")
             tables[key] = t
+    if "registry_records" in tables:
+        validate_registry_records(tables["registry_records"])
     f, s, a, q = (tables[k] for k in ("figures", "sites", "sources", "dual_trace_qa"))
     require(set(f["source_id"].to_pylist()) <= set(a["source_id"].to_pylist()), "Unlinked figure sources")
     require(set(x for x in f["site_uid"].to_pylist() if x is not None) <= set(s["site_uid"].to_pylist()), "Unlinked site")
@@ -129,7 +187,7 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 
 ## Dataset contents
 
-**Research release candidate (v0.2.0), not fully archaeologically validated.** Ten linked tables contain derived vector paths and associated metadata, not raw source images, photographs, scans or QA overlays. Original place names and source classifications are retained.
+**Research release candidate (v0.2.0), not fully archaeologically validated.** The tables contain derived vector paths, associated metadata and register records.
 
 | Configuration | Records |
 |---|---:|
@@ -143,6 +201,9 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 | scene_members | {counts['scene_members']:,} |
 | element_relations | {counts['element_relations']:,} |
 | scene_relations | {counts['scene_relations']:,} |
+| registry_records | {counts['registry_records']:,} |
+
+{REGISTRY_CARD}
 
 ## Scenes and elements
 
@@ -160,7 +221,7 @@ The figures configuration preserves the archived vector path, original viewBox a
 
 ## Geometry and provenance
 
-Ancient motifs are distinct from modern source representations. These are derived paths, not source image files. Every record keeps its source ID, source link and checksum as provenance.
+Ancient motifs are distinct from modern source representations. The vector catalogue keeps source IDs, links and checksums as provenance.
 
 ## Usage
 
@@ -230,6 +291,7 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
                     count += len(rows)
             counts[name] = count
             print(f"Exported {name}: {count:,}", flush=True)
+        counts["registry_records"] = write_registry_records(db, stage / "registry_records.parquet")
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
         (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
         manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}

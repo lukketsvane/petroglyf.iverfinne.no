@@ -5,9 +5,10 @@ import tempfile
 import unittest
 
 import pyarrow as pa
+import pyarrow.parquet as pq
 
 from research.catalog import coordinate_status, geometry, load_table, raw_status, safe_path, sha256
-from research.release import KEYS, public_url, validate_export
+from research.release import KEYS, PUBLIC_COLUMNS, public_url, validate_export, write_registry_records
 from scripts.build_register import export
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +82,29 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(public_url(None))
         self.assertFalse(public_url("file:///private/data"))
         self.assertFalse(public_url("https://name:password@example.org/record"))
+
+    def test_registry_release_filters_and_links_records(self):
+        with sqlite3.connect(":memory:") as db, tempfile.TemporaryDirectory() as temp:
+            db.execute("CREATE TABLE source_observations(source_id, record_id, parent_id, identity_status, attributes)")
+            rows = [
+                ("kmr_rock_art_se", "confirmed", "", "unique", {"aktualitetsstatus": "Bekräftad i fält", "lamningstyp": "Hällristning", "record_url": "https://example.org/private"}),
+                ("kmr_rock_art_se", "unconfirmed", "", "unique", {"aktualitetsstatus": "Uppgift om lämning, ej bekräftad i fält"}),
+                ("ff_rock_art_dk", "danish", "", "unique", {"anlaegstype": "Skåltegn"}),
+                ("kmr_ostergotland_motifs", "cup", "confirmed", "unique", {"motif_class": "cup_mark"}),
+                ("kmr_ostergotland_motifs", "disputed", "unconfirmed", "conflict", {}),
+                ("other_source", "withheld", "", "unique", {}),
+            ]
+            db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?)", [(*row[:4], json.dumps(row[4])) for row in rows])
+            out = Path(temp) / "registry_records.parquet"
+            self.assertEqual(write_registry_records(db, out), 3)
+            table = pq.read_table(out)
+            self.assertEqual(table.column_names, PUBLIC_COLUMNS["registry_records"])
+            records = {r["classification"]: r for r in table.to_pylist()}
+            self.assertEqual(records["cup_mark"]["parent_record_id"], records["rock_carving"]["record_id"])
+            self.assertEqual(records["cup_mark_site"]["country"], "DK")
+            db.execute("UPDATE source_observations SET parent_id='unconfirmed' WHERE record_id='cup'")
+            with self.assertRaisesRegex(ValueError, "unlinked register motif"):
+                write_registry_records(db, out)
 
     def test_register_filter(self):
         base = {"site_uid": "s", "country": "NO", "lat": 60, "lon": 10, "geo_level": "site_centroid",
