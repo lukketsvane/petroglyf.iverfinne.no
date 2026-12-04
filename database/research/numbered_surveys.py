@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "los-casares-triguero-2024.csv": (
+        "los_casares_triguero_2024",
+        "https://www.academia.edu/117301964/SIGNOS_RUPESTRES_PALEOL%C3%8DTICOS_EN_EL_CENTRO_PENINSULAR_La_cueva_de_Los_Casares_como_caso_de_estudio",
+        "855f5c34cd8ff2bfc6697f55b142993ea254ebc49ae0f952e65a50f58ce17cd4",
+        "engraving",
+    ),
     "la-griega-corchon-2012.csv": (
         "la_griega_corchon_2012",
         "https://revistas.uned.es/index.php/ETFI/article/download/5358/10267/15328",
