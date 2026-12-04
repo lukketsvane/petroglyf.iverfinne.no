@@ -164,6 +164,12 @@ SOURCES = {
         "https://www.degruyterbrill.com/document/doi/10.1515/opar-2025-0072/html",
         ("table3.json",),
     ),
+    "rivero_2024_parietal": (
+        "individual_motif",
+        "https://doi.org/10.1017/S0959774323000471",
+        "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/wounded-animals-and-where-to-find-them-the-symbolism-of-hunting-in-palaeolithic-art/6C91582F900A99E809BC0620A7FC41B9",
+        ("S0959774323000471sup001.docx", "motifs.csv"),
+    ),
     "amakhee_4": (
         "individual_motif",
         "https://doi.org/10.15184/aqy.2020.246",
@@ -962,6 +968,32 @@ def chufin_graphic_motifs(files):
         attributes = {key: row[key] for key in ("theme", "technique", "previously_documented")}
         attributes["source_table"] = inventory["source_table"]
         yield record_id, record_id, parent_id, "unique", None, canonical(attributes)
+
+
+def rivero_2024_parietal(files):
+    supplement, inventory = files["S0959774323000471sup001.docx"], files["motifs.csv"]
+    if (hashlib.sha256(supplement).hexdigest() != "6af25568d2affc70c898767b83285556ef42660729a61d3230c0f67ba3760dc3"
+            or hashlib.sha256(inventory).hexdigest() != "187c51cc86933f879cf784b3ebee473fbe43f348274d312a90988c0611bb7d96"):
+        raise ValueError("Unexpected Rivero et al. supplement or reviewed motif inventory")
+    with ZipFile(io.BytesIO(supplement)) as archive:
+        document = ET.fromstring(archive.read("word/document.xml"))
+    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    table = document.find("w:body/w:tbl", ns)
+    source = [[" ".join("".join(t.text or "" for t in cell.findall(".//w:t", ns)).split())
+               for cell in row.findall("w:tc", ns)] for row in table.findall("w:tr", ns)]
+    if source[0] != ["Site", "Code", "Chronology", "Bibliography"]:
+        raise ValueError("Unexpected Rivero et al. Table S1 columns")
+    appearances = Counter((site, code) for site, code, _, _ in source[1:])
+    for row in csv.DictReader(io.StringIO(inventory.decode("utf-8"))):
+        position = int(row["s1_row"])
+        site, code, period, reference = source[position]
+        if (site, code) != (row["site_name"], row["motif_code"]) or appearances[site, code] != 1:
+            raise ValueError(f"Unmatched Rivero et al. Table S1 row: {position}")
+        parent = f"rivero2024:{site}"
+        yield f"{parent}:{code}", code, parent, "unique", None, canonical({
+            "site_name": site, "source_table": "S1", "source_row": position,
+            "reported_period": period, "inventory_reference": reference,
+        })
 
 
 def amakhee_4(files):
@@ -2490,6 +2522,7 @@ def apply(db, sources):
             "raraa_jose_esteves_8": raraa_jose_esteves_8,
             "raraa_jose_esteves_19": raraa_jose_esteves_19,
             "finch_kimberley_motifs": finch_kimberley_motifs, "chufin_graphic_motifs": chufin_graphic_motifs,
+            "rivero_2024_parietal": rivero_2024_parietal,
             "amakhee_4": amakhee_4, "cantabrique_1911": cantabrique_1911,
             "pasiega_1913": pasiega_1913, "magdalenian_gus": magdalenian_gus, "kuuku_iyu": kuuku_iyu,
             "wadi_al_ajal": wadi_al_ajal, "wadi_al_ajal_motifs": wadi_al_ajal_motifs,
