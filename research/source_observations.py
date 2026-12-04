@@ -226,6 +226,12 @@ SOURCES = {
         "https://data.norge.no/nlod",
         ("page1.json", "page2.json", "page3.json", "page4.json", "page5.json", "kodeliste_enkeltminneart.json", "kodeliste_kulturminnekategori.json"),
     ),
+    "askeladden_cup_motifs": (
+        "individual_motif",
+        "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/enkeltminner",
+        "https://data.norge.no/nlod",
+        ("motifs.jsonl",),
+    ),
     "museovirasto_kalliotaide": (
         "rock_art_site",
         "https://mverkkodatashare.blob.core.windows.net/share/tutkija.zip",
@@ -342,6 +348,8 @@ def inputs(archive):
             paths = [paths[0], *(path for path in paths[1:] if path.name in listed)]
         if source_id == "wadi_al_ajal_motifs" and paths[0].is_file():
             paths.append(base / "wadi_al_ajal" / "7_DATABASE_FINAL_2019.xlsx")
+        if source_id == "askeladden_cup_motifs" and paths[0].is_file():
+            paths.extend(base / "askeladden_bergkunst" / name for name in ASKELADDEN_PAGES)
         measured = base / source_id / "measurements.csv"
         if source_id == "bohuslan_report_16" and measured.is_file():
             paths.append(measured)
@@ -1344,11 +1352,30 @@ ASKELADDEN_ROCK_ART_CATEGORY = "E-BER"
 ASKELADDEN_ROCK_ART_ART = {"1101", "1102", "1103", "1104", "1105", "1106", "1107"}
 
 
+ASKELADDEN_PAGES = tuple(f"page{i}.json" for i in range(1, 6))
+ASKELADDEN_ONE_CUP = re.compile(
+    r"(?im)(?:\A|(?<=[.!:\n]))\s*(?:\d{4}:\s*)?(?:"
+    r"det (?:er|ble|vart) (?:registrert|funnet|funne|påvist|observert|dokumentert)\s+"
+    r"|det (?:finnes|finst|ligger)\s+|(?:registrert|funnet|funne|påvist|observert)\s+)?"
+    r"(?P<number>1|én|éin|eitt|en|ei|ein)\s+"
+    r"(?:(?:enkeltliggende|enkeltståande|enkeltstående|eneste|einaste|tydelig|tydeleg|sikker|liten|stor|godt markert)\s+){0,2}"
+    r"skålgrop\b(?!\s*(?:\?|eller|som kan være|som kan vere))"
+)
+ASKELADDEN_CUP_CONFLICT = re.compile(
+    r"(?i)\b(?:[2-9][0-9]*|1[0-9]+|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|flere|fleire|mange|nokre|noen)\s+"
+    r"(?:(?:mulige|moglege|sikre|tydelige)\s+)?(?:skålgroper|groper)\b"
+    r"|\b(?:ikkje|ikke)\s+(?:gjenfunnet|gjenfunne|attfunne|påvist|skålgrop)"
+    r"|\b(?:naturleg|naturlig)(?:e)?\s+(?:dannelse|danning|grop|fordypning|forseinking)"
+    r"|\b(?:usikker|tvilsom|uviss|mogleg|mulig|antatt|truleg|trolig)\s+(?:skålgrop|bergkunst|helleristning)"
+    r"|\b(?:ytterligere|ytterlegare|andre)\s+(?:(?:mulige|moglege)\s+)?skålgrop(?:er)?\b"
+)
+
+
 def askeladden_bergkunst(files):
     arts = {i["codevalue"]: i["label"] for i in json.loads(files["kodeliste_enkeltminneart.json"])["containeditems"]}
     cats = {i["codevalue"]: i["label"] for i in json.loads(files["kodeliste_kulturminnekategori.json"])["containeditems"]}
     seen = set()
-    for name in ("page1.json", "page2.json", "page3.json", "page4.json", "page5.json"):
+    for name in ASKELADDEN_PAGES:
         page = json.loads(files[name])
         if page.get("type") != "FeatureCollection" or page["numberReturned"] != len(page["features"]):
             raise ValueError(f"Invalid Askeladden page: {name}")
@@ -1407,6 +1434,42 @@ MJ_LAJI = {
     "kiinteä muinaisjäännös", "muu kulttuuriperintökohde", "mahdollinen muinaisjäännös", "löytöpaikka",
     "luonnonmuodostuma", "muu kohde", "poistettu kiinteä muinaisjäännös (ei rauhoitettu)", "havaintokohde",
 }
+
+
+def askeladden_cup_span(properties):
+    if properties.get("enkeltminneart") != "1104" or properties.get("vernetype") != "AUT":
+        return None
+    description = properties.get("informasjon") or ""
+    matches = list(ASKELADDEN_ONE_CUP.finditer(description))
+    if len(matches) == 1 and not ASKELADDEN_CUP_CONFLICT.search(description):
+        match = matches[0]
+        return [match.start("number"), match.end()]
+
+
+def askeladden_cup_motifs(files):
+    originals = {
+        (name, feature["id"]): feature["properties"]
+        for name in ASKELADDEN_PAGES
+        for feature in json.loads(files[name])["features"]
+    }
+    seen = set()
+    for line in files["motifs.jsonl"].splitlines():
+        row = json.loads(line)
+        parent = row["register_id"]
+        record = f"askeladden:{parent}:cup_mark"
+        original = originals.get((row["page"], parent), {})
+        span = askeladden_cup_span(original)
+        if (record in seen or row["record_id"] != record or not re.fullmatch(r"\d+-\d+", parent)
+                or original.get("kulturminneId") != parent or original.get("lokalitetId") != row["locality_id"]
+                or span is None or span != row["source_span"]):
+            raise ValueError(f"Invalid Askeladden cup-mark evidence: {record}")
+        seen.add(record)
+        yield record, record, parent, "unique", None, canonical({
+            "motif_class": "cup_mark", "locality_id": row["locality_id"],
+            "page": row["page"], "source_span": span,
+        })
+    if not seen:
+        raise ValueError("Empty Askeladden cup-mark evidence")
 
 
 def gpkg_point(blob):
@@ -1983,6 +2046,7 @@ def apply(db, sources):
             "seradina_r12": seradina_r12, "unesco_iberian_sites": unesco_iberian_sites,
             "sicg_iphan_rupestre": sicg_iphan_rupestre, "lindosa": lindosa,
             "askeladden_bergkunst": askeladden_bergkunst, "museovirasto_kalliotaide": museovirasto_kalliotaide,
+            "askeladden_cup_motifs": askeladden_cup_motifs,
             "kmr_rock_art_se": kmr_rock_art_se, "kmr_ostergotland_motifs": kmr_ostergotland_motifs,
             "kmr_uppsala_motifs": kmr_ostergotland_motifs, "kmr_sodermanland_motifs": kmr_ostergotland_motifs,
             "kmr_vastmanland_motifs": kmr_ostergotland_motifs,
