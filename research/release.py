@@ -16,13 +16,15 @@ from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, TABLES, connect_readonly, f
 from .ingest import path_geometry
 from .toro_muerto import SOURCE as TORO_MUERTO_SOURCE
 from .nordbornholm import PANEL_SOURCE
+from . import public_catalogue
 from .source_observations import BEAST_TECHNIQUES, RARAA_OUTLINE_SOURCES
 
 from .scenes import SCENE_COLUMNS, SCENE_KEYS
 
 DEFAULT_OUTPUT = ROOT / "data/releases/v0.2.0-draft"
 KEYS = {**{k:(v,) for k,v in TABLES.items()}, **SCENE_KEYS, "registry_records": ("record_id",),
-        "registry_outlines": ("record_id",), "depiction_observations": ("record_id",)}
+        "registry_outlines": ("record_id",), "depiction_observations": ("record_id",),
+        "catalogue_observations": ("observation_id",)}
 PUBLIC_COLUMNS = {
     "figures": "figure_id site_uid site_panel_id site_panel_id_provenance site region core_region country lat lon geo_precision_m geo_precision_label geo_level coordinates_provenance coordinate_status site_link_status date_from_year date_to_year dating_method dating_precision_years dating_citation period period_label motif_family motif_class svg_figures_d view_box fill_rule svg_sha256 scale_calibrated scale_source width_px height_px area_px2 vertex_count solidity compactness aspect_ratio hole_count component_count source_id source_archive sha256 source_url media_type crop_x crop_y crop_w crop_h method tracer confidence dual_trace_qa_status trace_severity trace_iou atlas_decision atlas_reason raw_status literature_refs".split(),
     "sites": "site_uid site_panel_id askeladden_id raa_id lamning_id shfa_site_id site_name parish_or_kommune region_or_fylke core_region country lat lon geo_precision_m geo_level coord_source coordinate_status date_from_year date_to_year dating_method dating_precision_years dating_text dating_citation period period_label motif_summary archives source_url".split(),
@@ -31,6 +33,7 @@ PUBLIC_COLUMNS = {
     "registry_records": "record_id parent_record_id record_kind country classification".split(),
     "registry_outlines": "record_id width_px height_px path_d fill_rule".split(),
     "depiction_observations": "record_id site_id technique scientific_name common_name taxon_uncertain reported_count".split(),
+    "catalogue_observations": public_catalogue.SCHEMA.names,
 }
 PUBLIC_COLUMNS.update(SCENE_COLUMNS)
 EXTRA = {k: pa.string() for k in "site_uid coordinate_status site_link_status svg_sha256 view_box fill_rule atlas_decision atlas_reason raw_status trace_severity".split()}
@@ -255,7 +258,7 @@ def validate_export(output):
     manifest = read_json(output / "MANIFEST.json")
     require(manifest["status"] == "draft_not_published", "Unexpected release status")
     keys = set(KEYS)
-    for name in ("registry_records", "registry_outlines", "depiction_observations"):
+    for name in ("registry_records", "registry_outlines", "depiction_observations", "catalogue_observations"):
         if name + ".parquet" not in manifest["files"]:
             keys.remove(name)
     require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in keys)}, "Unexpected manifest files")
@@ -273,6 +276,8 @@ def validate_export(output):
             tables[key] = t
     if "registry_records" in tables:
         validate_registry_records(tables["registry_records"])
+    if "catalogue_observations" in tables:
+        public_catalogue.validate_table(tables["catalogue_observations"])
     if "registry_outlines" in tables:
         require("registry_records" in tables, "Missing registry for outlines")
         motifs = {r["record_id"] for r in tables["registry_records"].to_pylist()
@@ -375,6 +380,9 @@ Petroglyf is a research atlas of source-linked rock-art vectors, archaeological 
 | registry_records | {counts['registry_records']:,} |
 | registry_outlines | {counts['registry_outlines']:,} |
 | depiction_observations | {counts['depiction_observations']:,} |
+| catalogue_observations | {counts['catalogue_observations']:,} |
+
+`catalogue_observations` indexes the uniquely identified observations in the SQLite catalogue using public IDs, record kinds, broad classifications and reported counts. The same snapshot format is browsable in the [catalogue](https://petroglyf.iverfinne.no/catalogue/).
 
 {REGISTRY_CARD}
 
@@ -471,6 +479,11 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
         counts["registry_records"] = write_registry_records(db, stage / "registry_records.parquet")
         counts["registry_outlines"] = write_registry_outlines(db, stage / "registry_outlines.parquet")
         counts["depiction_observations"] = write_depiction_observations(db, stage / "depiction_observations.parquet")
+        catalogue = public_catalogue.export(
+            db, public_catalogue.catalogue_key(ROOT / '.local' / 'catalogue-export' / 'key'),
+            parquet=stage / 'catalogue_observations.parquet',
+        )
+        counts['catalogue_observations'] = catalogue['total']
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
         (stage / "README.md").write_text(build_card(counts, stats, provenance), encoding="utf-8", newline="\n")
         manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}

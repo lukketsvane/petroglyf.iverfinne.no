@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "total": 105311,
+  "under_review": 595,
+  "kinds": [
+    {
+      "kind": "individual_motif",
+      "label": "Individual motifs",
+      "count": 24752,
+      "file": "individual_motif.json"
+    },
+    {
+      "kind": "rock_art_site",
+      "label": "Sites",
+      "count": 32010,
+      "file": "rock_art_site.json"
+    },
+    {
+      "kind": "rock_art_rock",
+      "label": "Rocks and outcrops",
+      "count": 4468,
+      "file": "rock_art_rock.json"
+    },
+    {
+      "kind": "rock_art_surface",
+      "label": "Panels and surfaces",
+      "count": 8334,
+      "file": "rock_art_surface.json"
+    },
+    {
+      "kind": "rock_art_scene",
+      "label": "Scenes",
+      "count": 1582,
+      "file": "rock_art_scene.json"
+    },
+    {
+      "kind": "rock_art_zone",
+      "label": "Zones",
+      "count": 240,
+      "file": "rock_art_zone.json"
+    },
+    {
+      "kind": "panel_motif_count",
+      "label": "Motif-count observations",
+      "count": 11476,
+      "file": "panel_motif_count.json"
+    },
+    {
+      "kind": "rock_art_document",
+      "label": "Archive documentation",
+      "count": 22449,
+      "file": "rock_art_document.json"
+    }
+  ]
+}

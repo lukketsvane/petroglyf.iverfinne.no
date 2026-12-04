@@ -20,4 +20,5 @@ body{position:fixed;inset:0;background:light-dark(#f9f8f5,#15191b);font-family:I
 .pg-page{position:fixed;left:0;right:0;bottom:0;top:var(--pg-top);box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;animation:pg-in .16s ease-out}
 @keyframes pg-in{from{opacity:0}to{opacity:1}}
 @media(max-width:380px){.pg-bar{font-size:13px;gap:0}.pg-bar a{padding:0 8px}.pg-bar a[aria-current=page]::after{left:8px;right:8px}}
+@media(max-width:420px){.pg-bar{overflow-x:auto;scrollbar-width:none}.pg-bar a{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.pg-page{animation:none}}

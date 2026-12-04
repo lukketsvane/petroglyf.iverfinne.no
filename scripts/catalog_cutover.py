@@ -26,13 +26,14 @@ sys.path.insert(0, str(WORKTREE))
 from research import catalog, ingest  # noqa: E402
 
 WEB_PATHS = ("app", "atlas", "public", "package.json", "package-lock.json", "next.config.mjs", "vercel.json")
-SITE_DATA = ("atlas/figures.json", "atlas/scenes.json", "atlas/shape-metrics.json", "atlas/forms-lite.json", "atlas/thumbs-*.json", "public/scene-data")
+SITE_DATA = ("atlas/figures.json", "atlas/scenes.json", "atlas/shape-metrics.json", "atlas/forms-lite.json", "atlas/thumbs-*.json", "public/scene-data", "public/catalogue-data")
 
 
 def refresh_site(root):
     """Regenerate the website's data from the new catalogue and commit it, so new entries appear without code changes."""
     for module, action in (("research.scenes", "export"), ("research.workbench", "check")):
         subprocess.check_call([sys.executable, "-m", module, action], cwd=root, stdout=subprocess.DEVNULL)
+    subprocess.check_call([sys.executable, "-m", "research.public_catalogue"], cwd=root, stdout=subprocess.DEVNULL)
     git(root, "add", "--all", "--", *SITE_DATA)
     if subprocess.call(["git", "-C", str(root), "diff", "--cached", "--quiet", "--", *SITE_DATA]):
         git(root, "commit", "--quiet", "-m", "Refresh website data from the catalogue", "--", *SITE_DATA)
