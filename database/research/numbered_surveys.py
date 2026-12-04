@@ -252,6 +252,18 @@ DATASETS = {
         "c813212b2a9c8dda1590e95de8b57a98bec94d87ecd324f6fd6b3e386e25f18d",
         "painting",
     ),
+    "brandberg-naib15-pager.csv": (
+        "brandberg_naib15_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "acd31f94a7ae81f2b076fee8f79a059389105206a96aa662229a0343c0bf1f4f",
+        "painting",
+    ),
+    "brandberg-naib23-pager.csv": (
+        "brandberg_naib23_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "a458f647c6c6db3d4e3d2fb10ba56fb8bdc4aec23f98f6e9923d014d3df96994",
+        "painting",
+    ),
     "brandberg-naib1-pager.csv": (
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
