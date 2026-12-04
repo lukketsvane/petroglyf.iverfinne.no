@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "orozas-fauconnier-2024.csv": (
+        "orozas_fauconnier_2024",
+        "https://siarb-bolivia.org/wp-content/uploads/2024/11/bol38.pdf#page=44",
+        "3e98f3ba34e41ad19147da52a9a3fb6f91912d8ceea8c5ba98fcbd4044618058",
+        "engraving",
+    ),
     "central-iberian-signs-triguero-2024.csv": (
         "central_iberian_signs_triguero_2024",
         "https://www.academia.edu/117301964/SIGNOS_RUPESTRES_PALEOL%C3%8DTICOS_EN_EL_CENTRO_PENINSULAR_La_cueva_de_Los_Casares_como_caso_de_estudio",
