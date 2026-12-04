@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "covaron-pedroses-martinez-2020.csv": (
+        "covaron_pedroses_martinez_2020",
+        "https://oai.e-spacio.uned.es/server/api/core/bitstreams/930dd056-ef32-4dff-a2da-3c268800b793/content",
+        "9e7fbb17bc069e560ad73b1a505e04fefc9d8cded180a6eda65e5f59cbfe0838",
+        "painting",
+    ),
+    "remosillo-baldellou-1996.csv": (
+        "remosillo_baldellou_1996",
+        "https://revistas.iea.es/index.php/BLK/article/download/744/743",
+        "e447aaad3d9ac9cf144c29f71f163db62cced21d9b0e8bc111325ceb49fc7b0d",
+        "painting",
+    ),
     "rocotuyoc-norabuena-2020.csv": (
         "rocotuyoc_norabuena_2020",
         "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/ecd010e6-9a7b-4082-9fa2-a7a1639946ef/content",
