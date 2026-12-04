@@ -35,7 +35,7 @@ MOTIFS = {
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
     'incised_symbol': 'Incised symbol', 'line': 'Line', 'lizard': 'Lizard', 'macropod_track': 'Macropod track',
     'meander': 'Meander', 'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
-    'relief_symbol': 'Relief symbol', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
+    'relief_symbol': 'Relief symbol', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'ship': 'Ship', 'snake': 'Snake', 'spiral': 'Spiral', 'tectiform': 'Tectiform', 'triangle': 'Triangle',
     'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross',
 }

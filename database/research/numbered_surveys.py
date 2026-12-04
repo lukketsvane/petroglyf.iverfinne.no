@@ -156,6 +156,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "haut-atlas-ewague-2013.csv": (
+        "haut_atlas_ewague_2013",
+        "https://doi.org/10.1016/j.anthro.2013.02.003",
+        "24bde1c6dba95c2b337b3535c8b87486cf13f5c35cfe12e1199ff1e5656147fa",
+        "engraving",
+    ),
     "oukaimeden-jodin-1966.csv": (
         "oukaimeden_jodin_1966",
         "https://wp-test.insap.ac.ma/wp-content/uploads/2021/10/003-les-gravures-rupestres.pdf",
