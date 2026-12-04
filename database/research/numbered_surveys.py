@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 DATASETS = {
+    "monfrague-central-collado-2015.csv": (
+        "monfrague_central_collado_2015",
+        "https://www.academia.edu/15476961/Corpus_de_arte_rupestre_en_Extremadura_Vol_III_Arte_Rupestre_en_el_Parque_Nacional_de_Monfrag%C3%BCe_el_Sector_Central",
+        "3f8f402c02702a8d47372bf07ad5244d6bbd44646a62feafc1c1eb6aaa3e3a9a",
+        "painting",
+    ),
     "la-sarga-hernandez-2002.csv": (
         "la_sarga_hernandez_2002",
         "https://www.alcoi.org/export/sites/default/es/areas/cultura/museo/descargas/publi_monografias/SARGA_03r_CATALOGO.pdf",
