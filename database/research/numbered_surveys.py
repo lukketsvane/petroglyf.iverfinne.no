@@ -6,6 +6,18 @@ from pathlib import Path
 
 
 DATASETS = {
+    "namoradas-gomes-2025.csv": (
+        "namoradas_gomes_2025",
+        "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/Estudos%20Sobre%20Arte%20Rupestre/EstArteRupestre_artigo7_MVG.pdf",
+        "ca4806b0db33a7c7c3a528c2f9b74c6ecba259c695958328be2103c5db931339",
+        "engraving",
+    ),
+    "jose-esteves-80-santos-2025.csv": (
+        "jose_esteves_80_santos_2025",
+        "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/Estudos%20Sobre%20Arte%20Rupestre/EstArteRupestre_artigo5_ATS.pdf",
+        "122b5d5ae8bc27950e24862e49128b9d84dc524e4a288f9be0d2eb666a600a4c",
+        "engraving",
+    ),
     "fariseu-rock9-aubry-2025.csv": (
         "fariseu_rock9_aubry_2025",
         "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/Estudos%20Sobre%20Arte%20Rupestre/EstArteRupestre_artigo4_TA.pdf",
