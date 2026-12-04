@@ -26,7 +26,7 @@ KINDS = {
 MOTIFS = {
     'animal': 'Animal', 'anthropomorph': 'Human figure', 'axe_weapon': 'Axe or weapon',
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
-    'bronze_age_ship': 'Ship', 'canid': 'Canid', 'caprid': 'Caprid', 'chariot_plough': 'Chariot or plough',
+    'bronze_age_ship': 'Ship', 'canid': 'Canid', 'caprid': 'Caprid', 'chariot': 'Chariot', 'chariot_plough': 'Chariot or plough',
     'circle': 'Circle', 'claviform': 'Claviform', 'cross': 'Cross', 'cup_mark': 'Cup mark', 'cupmark': 'Cup mark',
     'dagger': 'Dagger', 'deer': 'Deer', 'dot_grouping': 'Dot grouping',
     'equid': 'Equid', 'fish': 'Fish', 'foot': 'Footprint', 'footprint': 'Footprint',

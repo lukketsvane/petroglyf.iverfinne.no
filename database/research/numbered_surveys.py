@@ -186,6 +186,12 @@ DATASETS = {
         "d1b20f594bdd6ba75bc7eecf9bd0f10037ae0a3b9c01cab5b7f5a9450cf76bd2",
         "painting",
     ),
+    "ouaoufnoute-ewague-hoarau-2010.csv": (
+        "ouaoufnoute_ewague_hoarau_2010",
+        "https://www.icomos.org/images/Doc_centre/PDF/INORA/Inora_56_2010_1_small.pdf#page=16",
+        "a6b805f7c6e867f90f81ba37f64c83b116134883b2cb2b588ea15391af487fb2",
+        "engraving",
+    ),
     "demnate-luquet-1967.csv": (
         "demnate_luquet_1967",
         "https://wp-test.insap.ac.ma/wp-content/uploads/2021/09/019-Gravures_rupestres_de_la_region.pdf",
