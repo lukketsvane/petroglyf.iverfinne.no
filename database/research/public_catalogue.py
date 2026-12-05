@@ -24,7 +24,8 @@ KINDS = {
     'rock_art_document': 'Archive documentation',
 }
 MOTIFS = {
-    'animal': 'Animal', 'antelope': 'Antelope', 'anthropomorph': 'Human figure', 'axe_weapon': 'Axe or weapon',
+    'animal': 'Animal', 'antelope': 'Antelope', 'anthropomorph': 'Human figure',
+    'architectural_figure': 'Architectural figure', 'axe_weapon': 'Axe or weapon',
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'brooch': 'Brooch', 'camel': 'Camel', 'canid': 'Canid', 'caprid': 'Caprid',
     'chariot': 'Chariot', 'chariot_plough': 'Chariot or plough',
@@ -41,7 +42,7 @@ MOTIFS = {
     'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'reticulated_topographic': 'Reticulated or topographic figure', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'scorpion': 'Scorpion', 'sheep': 'Sheep', 'shield': 'Shield', 'ship': 'Ship', 'snake': 'Snake',
-    'spear': 'Spear', 'spiral': 'Spiral',
+    'spear': 'Spear', 'spiral': 'Spiral', 'stupa': 'Stupa',
     'tectiform': 'Tectiform', 'triangle': 'Triangle',
     'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross', 'yoke': 'Yoke',
     'zoomorph': 'Animal figure',
