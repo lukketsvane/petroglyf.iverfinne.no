@@ -4,16 +4,17 @@
   "buildCommand": "npm --prefix website run build",
   "outputDirectory": "website/out",
   "trailingSlash": true,
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "petroglyph-vj.iverfinne.no"
         }
       ],
-      "destination": "/glyf/:path*"
+      "destination": "/glyf/",
+      "permanent": false
     }
   ]
 }
