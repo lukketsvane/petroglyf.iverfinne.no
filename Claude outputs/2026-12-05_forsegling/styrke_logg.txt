@@ -1,0 +1,10 @@
+start Sat 12/05/2026  1:47:07.18
+AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+logiske kjerner 8
+python: uv run --no-project --python 3.13 --with numpy --with pandas --with scipy python
+3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+2.5.5 3.1.2 1.18.1 8
+4480 bitar, 20000 forsøk per celle, 8 arbeidarar, 8 kjerner
+89/4480 bitar, 1.0 min, att om lag 49.9 min
+178/4480 bitar, 1.6 min, att om lag 38.6 min
+267/4480 bitar, 2.1 min, att om lag 33.2 min

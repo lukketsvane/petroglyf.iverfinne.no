@@ -108,6 +108,18 @@ DATASETS = {
         "4967943b6c2eb812d68ec272ea793a75d798dfb4650babf651e48c97294e7c09",
         "painting",
     ),
+    "las-monedas-wisher-2024.csv": (
+        "las_monedas_wisher_2024",
+        "https://doi.org/10.1017/S0959774323000288",
+        "027e22b48316b4e4f0a00053935d3182f09f3b3db7acd5e2b0e31a1ff8d4bcf1",
+        "charcoal_drawing",
+    ),
+    "cova-dels-cavalls-villaverde-2002.csv": (
+        "cova_dels_cavalls_villaverde_2002",
+        "https://www.academia.edu/61517446/La_Cova_dels_Cavalls_en_el_Barranc_de_la_Valltorta",
+        "046e46eef457dcff6979602b1ad49d81409aea817a532ea08fc9ef1f905c487b",
+        "painting",
+    ),
     "macusani-corani-hostnig-2012.csv": (
         "macusani_corani_hostnig_2012",
         "https://sc4d781a1876a2547.jimcontent.com/download/version/1469480587/module/10801703760/name/Rainer%20Hostnig.pdf",
@@ -130,18 +142,6 @@ DATASETS = {
         "macashca_tamara_2017",
         "https://repositorio.unasam.edu.pe/backend/api/core/bitstreams/f9f8a626-b7c1-469c-8227-e856a7744673/content",
         "4683ed2461edd9ca6cd8cc03f04500f5929696afd77aa9f05a3842f2af7ec2b2",
-        "painting",
-    ),
-    "las-monedas-wisher-2024.csv": (
-        "las_monedas_wisher_2024",
-        "https://doi.org/10.1017/S0959774323000288",
-        "027e22b48316b4e4f0a00053935d3182f09f3b3db7acd5e2b0e31a1ff8d4bcf1",
-        "charcoal_drawing",
-    ),
-    "cova-dels-cavalls-villaverde-2002.csv": (
-        "cova_dels_cavalls_villaverde_2002",
-        "https://www.academia.edu/61517446/La_Cova_dels_Cavalls_en_el_Barranc_de_la_Valltorta",
-        "046e46eef457dcff6979602b1ad49d81409aea817a532ea08fc9ef1f905c487b",
         "painting",
     ),
     "covaron-pedroses-martinez-2020.csv": (
@@ -204,16 +204,22 @@ DATASETS = {
         "de3130e40810dab15424cf73cb4d0d6c18e2ba17810333ce6d3892f5eb8d9f62",
         "engraving",
     ),
+    "jaqkechia-hancco-cusiatau-2024.csv": (
+        "jaqkechia_hancco_cusiatau_2024",
+        "https://hdl.handle.net/20.500.12918/9506",
+        "45d828d4741aa979a5b81642b6db7632eca72940b08d3de6fb45900db7c87c99",
+        "painting",
+    ),
     "remigia-mas-josep-domingo-2005.csv": (
         "remigia_mas_josep_domingo_2005",
         "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
         "a3eb5ea8b342deebe9388e24b79085f49285920cd120c136d0308215d21e4d5f",
         "painting",
     ),
-    "jaqkechia-hancco-cusiatau-2024.csv": (
-        "jaqkechia_hancco_cusiatau_2024",
-        "https://hdl.handle.net/20.500.12918/9506",
-        "45d828d4741aa979a5b81642b6db7632eca72940b08d3de6fb45900db7c87c99",
+    "coves-civil-domingo-2005.csv": (
+        "coves_civil_domingo_2005",
+        "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
+        "da91b3dc9051aad3d5b9a87b6a27a932c39f63ad5a2240c06a014c4946b08f5e",
         "painting",
     ),
     "gatico-ballester-2018.csv": (
@@ -221,12 +227,6 @@ DATASETS = {
         "https://boletin.scha.cl/index.php/boletin/article/view/596",
         "ea044e11fca7867d6ec7bc012678b8af3dac3199ae01d39214f8dd091bccf109",
         "engraving",
-    ),
-    "coves-civil-domingo-2005.csv": (
-        "coves_civil_domingo_2005",
-        "https://www.academia.edu/129777849/T%C3%A9cnica_y_ejecuci%C3%B3n_de_la_figura_en_el_arte_rupestre_levantino",
-        "da91b3dc9051aad3d5b9a87b6a27a932c39f63ad5a2240c06a014c4946b08f5e",
-        "painting",
     ),
     "saltadora-domingo-2007.csv": (
         "saltadora_domingo_2007",
@@ -450,17 +450,17 @@ DATASETS = {
         "d436c0cedad806883f8197159270ff9f9315f2303356d82ae47268bcaced9f3c",
         "engraving",
     ),
-    "brandberg-naib5-pager.csv": (
-        "brandberg_naib5_pager",
-        "https://doi.org/10.18716/hbi/ap12",
-        "8883c386efdf07862fcf9aa95e32a5dca01951e147819d2257a84a5d5f704d67",
-        "painting",
-    ),
     "namforsen-laxon-noton-2011.csv": (
         "namforsen_laxon_noton_2011",
         "https://umu.diva-portal.org/smash/get/diva2:497241/FULLTEXT01.pdf",
         "e2267a4a2460b66e049b9565ba5d8a5ab99462ff00b8a0bf77655b31e56bae9a",
         "engraving",
+    ),
+    "brandberg-naib5-pager.csv": (
+        "brandberg_naib5_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "8883c386efdf07862fcf9aa95e32a5dca01951e147819d2257a84a5d5f704d67",
+        "painting",
     ),
     "brandberg-naib19-pager.csv": (
         "brandberg_naib19_pager",
@@ -472,6 +472,12 @@ DATASETS = {
         "brandberg_naib10_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "12174c4ba012ea0168ae5b1a3d8bb41802bad6b99f8bf19169b26d1684a75347",
+        "painting",
+    ),
+    "brandberg-naib13-pager.csv": (
+        "brandberg_naib13_pager",
+        "https://doi.org/10.18716/hbi/ap12",
+        "9c33c21d9119e7c57dacdf58c8b70fa97821d0714ec658362dd1607e49e4a332",
         "painting",
     ),
     "brandberg-naib24-pager.csv": (
@@ -496,12 +502,6 @@ DATASETS = {
         "brandberg_naib1_pager",
         "https://doi.org/10.18716/hbi/ap12",
         "97858aa4c08e0808055aecc246240d667bc5f60eef74bf9c1d13e29c0592f7d8",
-        "painting",
-    ),
-    "brandberg-naib13-pager.csv": (
-        "brandberg_naib13_pager",
-        "https://doi.org/10.18716/hbi/ap12",
-        "9c33c21d9119e7c57dacdf58c8b70fa97821d0714ec658362dd1607e49e4a332",
         "painting",
     ),
     "brandberg-raiders1-pager.csv": (
@@ -533,12 +533,6 @@ DATASETS = {
         "https://doi.org/10.18716/hbi/ap12",
         "9d655aa10089e2afe23588e56196d881a8b7e70fa8bf0a5dddb3f9a85b9d4342",
         "painting",
-    ),
-    "danish-hand-signs-hansen-2019.csv": (
-        "danish_hand_signs_hansen_2019",
-        "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
-        "8f4db85eae04dabeccb87f52740f9fda8202470960fd0854fafd8ff5e546ff8b",
-        "engraving",
     ),
     "brandberg-naib6-pager.csv": (
         "brandberg_naib6_pager",
@@ -719,6 +713,12 @@ DATASETS = {
         "https://doi.org/10.18716/hbi/ap12",
         "c1e19fcad091b926e7747ff00cfbdc9bf222f34f3a84df5206faa4df59decd93",
         "painting",
+    ),
+    "danish-hand-signs-hansen-2019.csv": (
+        "danish_hand_signs_hansen_2019",
+        "https://www.academia.edu/44636664/Handtegnets_udstrakte_fingre_En_anderledes_tilgang_til_tydningen_af_bronzealdermotiverne",
+        "8f4db85eae04dabeccb87f52740f9fda8202470960fd0854fafd8ff5e546ff8b",
+        "engraving",
     ),
 }
 
