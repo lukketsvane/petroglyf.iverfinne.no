@@ -1,0 +1,33 @@
+[
+  {
+    "id": "simpson1867-plate2-fig11-routing-linn",
+    "svg": "simpson1867-plate2-fig11-routing-linn.svg",
+    "svg_sha256": "26c5aca0faf774dcaafe08221643d32eda716169419332b379d1a9e0cbb3c774",
+    "geometry_sha256": "3a33c6f8a3f97179e746e37e66a1dec4bf3ad64114803378b5855ddfb16cf26a",
+    "source_url": "https://archive.org/details/SimpsonArchaicSculpturingsOfCupsCirclesCU",
+    "source_locator": "Plate II fig. 11, PDF p. 222",
+    "source_pdf_sha256": "7872094996a860fd672d895b98eeb9dd9f0ea6fafbc3b2fd03589e8b8b4b0954",
+    "plate_sha256": "be7d4f5b263aea51c1fba4291a3162502772056c591eb321654ea200238f6ff5",
+    "crop_xyxy_pixels_at_95dpi": [
+      232,
+      410,
+      358,
+      562
+    ],
+    "removed_type_crop": [
+      0,
+      0,
+      38,
+      26
+    ],
+    "mask_iou": 1.0,
+    "status": "site_and_historical_figure_verified",
+    "label": "Roughting Linn cup and rings with radiating lines",
+    "authority_id": "NHLE 1006600",
+    "authority_url": "https://historicengland.org.uk/listing/the-list/list-entry/1006600",
+    "historical_parallel": "Tate 1865, Plate XI printed figure 10 and catalogue of plates, p. 46",
+    "net_new_motif_count": null,
+    "source_id": "simpson1867:plate2:fig11",
+    "rights": "Public domain, Simpson (1867)"
+  }
+]
