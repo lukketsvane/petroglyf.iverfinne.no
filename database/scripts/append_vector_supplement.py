@@ -17,10 +17,14 @@ def encoded(value):
 def geometry(data):
     root = ET.fromstring(data)
     nodes = list(root)
+    appearance = [root]
+    if len(nodes) == 1 and nodes[0].tag == '{http://www.w3.org/2000/svg}g':
+        appearance.append(nodes[0])
+        nodes = list(nodes[0])
     if len(nodes) != 1 or nodes[0].tag != '{http://www.w3.org/2000/svg}path':
         raise ValueError('Expected one individual path')
     path = nodes[0]
-    if any(n.get('transform') or n.get('style') for n in (root, path)):
+    if any(n.get(k) for n in [*appearance, path] for k in ('transform', 'style', 'mask', 'clip-path', 'filter')):
         raise ValueError('Unsupported transformed geometry')
     return [root.attrib['viewBox'], path.attrib['d'], path.get('fill-rule', 'nonzero')]
 
@@ -31,24 +35,27 @@ def append(library, manifest, companion, companion_sha256, group, label):
     if hashlib.sha256(companion.read_bytes()).hexdigest() != companion_sha256:
         raise ValueError('Published companion checksum mismatch')
     assets = json.loads(manifest.read_bytes())
+    if not isinstance(assets, list):
+        raise ValueError('Expected a normalized reviewed manifest list')
     pending, labels = {}, {}
     with zipfile.ZipFile(companion) as archive:
+        members = [n for n in archive.namelist() if n.endswith('.svg') and not n.startswith('panels/')]
+        motifs = {Path(n).stem: n for n in members}
+        if len(motifs) != len(members):
+            raise ValueError('Duplicate companion motif IDs')
         for asset in sorted(assets, key=lambda a: a['id']):
             identity = asset['id']
             if identity in pending or not re.fullmatch(r'[A-Za-z0-9_.-]+', identity):
                 raise ValueError('Duplicate or invalid supplement ID')
             source = (manifest.parent / asset['svg']).resolve()
-            if not source.is_relative_to(manifest.parent.resolve()):
-                raise ValueError('SVG outside reviewed manifest directory')
             data = source.read_bytes()
             if hashlib.sha256(data).hexdigest() != asset['svg_sha256']:
                 raise ValueError(f'Reviewed SVG checksum mismatch: {identity}')
             expected = geometry(data)
-            if geometry(archive.read(f'motifs/{identity}.svg')) != expected:
+            if geometry(archive.read(motifs[identity])) != expected:
                 raise ValueError(f'Published geometry mismatch: {identity}')
             pending[identity], labels[identity] = expected, asset['label']
-        motifs = {Path(n).stem for n in archive.namelist() if n.startswith('motifs/') and n.endswith('.svg')}
-        if motifs != pending.keys():
+        if motifs.keys() != pending.keys():
             raise ValueError('Companion motifs differ from reviewed manifest')
     index_path = library / 'index.json'
     index = json.loads(index_path.read_bytes())

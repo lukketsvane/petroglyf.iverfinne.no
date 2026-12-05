@@ -68,6 +68,9 @@ export default function Vectors({index}) {
       Download a tracing with its original coordinates and fill rule, or get a collection below.</p>
     <a href={new URL(index.archive, 'https://petroglyf.iverfinne.no' + base).href}>Download core collection: {format.format(index.archive_count ?? index.total)} vectors (ZIP)</a>
     <p><a href="/vector-supplements/stow-1905.zip" download>15 Stow tracings + 3 panels</a></p>
+    <p><a href="/vector-supplements/mallery-arizona-6-8.zip" download>8 Arizona tracings</a></p>
+    <p><a href="/vector-supplements/stow-1930.zip" download>27 Stow 1930 tracings</a></p>
+    <p><a href="/vector-supplements/roughting-linn.zip" download>1 Roughting Linn tracing</a></p>
     <div className="catalogue-controls">
       <label htmlFor="vector-search">Search by name or ID
         <input id="vector-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}/>
