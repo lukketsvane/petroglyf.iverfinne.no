@@ -44,6 +44,8 @@ const LOOKS = [
 ];
 const set = {size: .34, sens: .66, drift: .5, look: 0, cur: 0};
 try { Object.assign(set, JSON.parse(localStorage.getItem('petroglyf-vis2') || '{}')); } catch (e) {}
+const inClaude = !!(window.claude && window.claude.use);
+set.look = (set.look + 1 + Math.floor(Math.random() * (LOOKS.length - 1))) % LOOKS.length;
 const save = () => { try { localStorage.setItem('petroglyf-vis2', JSON.stringify(set)); } catch (e) {} };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const TAU = Math.PI * 2;
@@ -54,7 +56,7 @@ const audio = new Audio();
 let actx = null, an = null, freq = null, prevF = null, loaded = false, unlocked = false, name = 'petroglyf';
 const lv = {bass: 0, mid: 0, high: 0}, peak = {bass: .05, mid: .05, high: .05};
 const fluxHist = [], bassHist = [], env = [];
-let lastOn = 0, lastKick = 0, phase = 0, rev = 0, lastDraw = 0, lastClick = 0, ignoreClick = 0;
+let lastOn = 0, lastKick = 0, phase = Math.random() * 10, rev = 0, lastDraw = 0, lastClick = 0, ignoreClick = 0;
 let period = 0, conf = 0, anchor = 0, nextCut = 0, lastTempo = 0;
 let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm', recDest = null, saveBtn = null;
 const rings = [], strands = [], hints = {};
@@ -698,7 +700,7 @@ function startRec() {
 }
 function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
 audio.addEventListener('ended', () => { if (li + 1 < list.length) playTrack(li + 1); else stopRec(); });
-function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else if (!loaded && !spMode) spStart(); else startRec(); }
+function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else if (!loaded && !spMode) { if (!inClaude) spStart(); } else startRec(); }
 let downloads = null;
 if (window.claude && claude.use) claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
 function saveRec() {
@@ -776,7 +778,7 @@ addEventListener('keydown', e => {
   else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
   else if (e.key === 'r' || e.key === 'R') hold();
   else if (e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') skip(/n/i.test(e.key) ? 1 : -1);
-  else if (e.key === 's' || e.key === 'S') { unlock(); spStart(); }
+  else if ((e.key === 's' || e.key === 'S') && !inClaude) { unlock(); spStart(); }
   else return;
   save();
 });
