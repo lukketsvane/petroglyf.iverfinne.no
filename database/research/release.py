@@ -8,6 +8,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 from urllib.parse import urlsplit
+import zipfile
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -244,7 +245,10 @@ def validate_export(output):
     for name in ("registry_records", "registry_outlines", "depiction_observations", "catalogue_observations"):
         if name + ".parquet" not in manifest["files"]:
             keys.remove(name)
-    require(set(manifest["files"]) == {"README.md", *(name + ".parquet" for name in keys)}, "Unexpected manifest files")
+    expected = {"README.md", *(name + ".parquet" for name in keys)}
+    if "vector_library" in manifest:
+        expected.add("tracings.zip")
+    require(set(manifest["files"]) == expected, "Unexpected manifest files")
     require({p.name for p in output.iterdir()} == set(manifest["files"]) | {"MANIFEST.json"}, "Unexpected release contents")
     tables = {}
     for name, checksum in manifest["files"].items():
@@ -261,6 +265,17 @@ def validate_export(output):
         validate_registry_records(tables["registry_records"])
     if "catalogue_observations" in tables:
         public_catalogue.validate_table(tables["catalogue_observations"])
+    if "vector_library" in manifest:
+        library = manifest["vector_library"]
+        with zipfile.ZipFile(output / "tracings.zip") as bundle:
+            names = bundle.namelist()
+            require(len(names) == len(set(names)) == library["total"], "Unexpected SVG count")
+            require(all(n.endswith(".svg") and n.count("/") == 1 for n in names), "Unexpected SVG archive structure")
+            require(Counter(n.split("/")[0] for n in names) == library["groups"], "SVG collection counts differ")
+            figure_names = {"figures/" + i + ".svg" for i in tables["figures"]["figure_id"].to_pylist()}
+            require({n for n in names if n.startswith("figures/")} <= figure_names, "SVG figure has no catalogue ID")
+            require({"outlines/" + i + ".svg" for i in tables["registry_outlines"]["record_id"].to_pylist()} ==
+                    {n for n in names if n.startswith("outlines/")}, "SVG outline IDs differ")
     if "registry_outlines" in tables:
         require("registry_records" in tables, "Missing registry for outlines")
         motifs = {r["record_id"] for r in tables["registry_records"].to_pylist()
@@ -300,8 +315,11 @@ def validate_export(output):
     return manifest
 
 
-def build_card(counts, catalogue):
+def build_card(counts, catalogue, vector_library=None):
     motifs = next((row['count'] for row in catalogue['kinds'] if row['kind'] == 'individual_motif'), 0)
+    vector_count = vector_library["total"] if vector_library else counts["figures"]
+    hub = "https://huggingface.co/datasets/lukketsvane/petroglyf/resolve/main"
+    download = f"[Download all SVGs]({hub}/tracings.zip?download=true)" if vector_library else f"[Download the figures table]({hub}/figures.parquet?download=true)"
     images = (
         "https://raw.githubusercontent.com/lukketsvane/petroglyf.iverfinne.no/"
         "47aa59a06947614772984c55a04f75552d031678/database/docs/images/morphology-20261202"
@@ -327,11 +345,11 @@ configs:
 
 # Petroglyf rock art dataset
 
-Petroglyf is a dataset of rock carvings and paintings. Of its **{counts['catalogue_observations']:,} records**, **{motifs:,} describe individual motifs**. A carved boat is one motif.
+**{vector_count:,} vector tracings** of rock carvings, paintings and historical rock-art drawings.
 
-The `figures` table contains **{counts['figures']:,} vector tracings**. The `sites` table contains **{counts['sites']:,} site records**. These tables overlap. To count motifs, filter `catalogue_observations` to `record_kind = individual_motif`.
+The catalogue contains **{motifs:,} individual motif records** among {counts['catalogue_observations']:,} total records.
 
-[Browse the catalogue](https://petroglyf.iverfinne.no/catalogue/) · [Explore the shapes](https://petroglyf.iverfinne.no/view/) · [File counts and checksums](./MANIFEST.json)
+[Browse the tracings](https://petroglyf.iverfinne.no/vectors/) · {download} · [Catalogue](https://petroglyf.iverfinne.no/catalogue/) · [File counts and checksums](./MANIFEST.json)
 
 <details>
 <summary>View five illustrations of the traced shapes</summary>
@@ -412,8 +430,12 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
         )
         counts['catalogue_observations'] = catalogue['total']
         stats = {"trace_agreement_passes": statuses["verified_pass"], "not_dual_traced": statuses["not_dual_traced"], "qa_status": dict(statuses), "withheld_figures": db.execute("SELECT count(*) FROM figures").fetchone()[0] - counts["figures"]}
-        (stage / "README.md").write_text(build_card(counts, catalogue), encoding="utf-8", newline="\n")
-        manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
+        from scripts.export_vector_library import export
+        vector_data = Path(temp) / "vectors"
+        library = export(stage, archive / "figma_assets", ROOT / "research" / "tracing-sources", vector_data, atlas)
+        (vector_data / "tracings.zip").replace(stage / "tracings.zip")
+        (stage / "README.md").write_text(build_card(counts, catalogue, library), encoding="utf-8", newline="\n")
+        manifest = {"version": "0.2.0-draft", "status": "draft_not_published", "provenance": provenance, "rows": counts, "quality": stats, "vector_library": library, "files": {p.name: sha256(p) for p in sorted(stage.iterdir())}}
         (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         validate_export(stage)
         stage.rename(output)

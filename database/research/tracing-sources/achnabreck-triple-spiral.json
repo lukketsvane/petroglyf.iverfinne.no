@@ -1,0 +1,28 @@
+[
+  {
+    "motif_id": "uk:achnabreck:simpson1867:plate2:fig10",
+    "designation": "SM90006",
+    "source_locator": "Simpson 1867, Plate II Figure 10, upper group, triple spiral",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Simpson_Archaic_Sculpturings_of_Cups_Circles_c_U_0221_Fig10.png",
+    "identity_url": "https://www.historicenvironment.scot/visit/all/kilmartin-glen-achnabreck-rock-art/history-and-stories/",
+    "rights": "Public Domain Mark 1.0",
+    "source_sha256": "cdf827ef05b81a39000b2f1ba7e0628fa9c645eeea3950ad9d418cedb4f06f86",
+    "geometry_sha256": "824246c0c03defd5f10c8528598352fb8859c80cc716750026313f5bc1317d33",
+    "svg_sha256": "27dd82ae1b1695e263a25159d1639a5e9a87c54748ea6fa3be95debbcd64ea5e",
+    "mask_iou": 0.9825142755702831,
+    "crop_xyxy_pixels": [
+      45,
+      140,
+      711,
+      822
+    ],
+    "minimum_component_pixels": 120,
+    "threshold": 110,
+    "polygon_tolerance_pixels": 0.65,
+    "method": "Deterministic contours of the historical drawing; original gaps retained.",
+    "motif_count": 1,
+    "id": "achnabreck-triple-spiral",
+    "label": "Triple spiral, Achnabreck",
+    "svg": "achnabreck-triple-spiral.svg"
+  }
+]
