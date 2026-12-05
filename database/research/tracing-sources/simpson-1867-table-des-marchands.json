@@ -1,0 +1,32 @@
+[
+  {
+    "id": "simpson1867-plate30-fig2-table-des-marchands",
+    "svg": "simpson1867-plate30-fig2-table-des-marchands.svg",
+    "svg_sha256": "b1285c867ec4219f1635ca6338fba392b7aab109b0c976a05978c4051afd8d76",
+    "geometry_sha256": "f3a2f0ef910525acb7b6e48f19f5ec3f66cae6a56b151700d04019a31aa02a61",
+    "source_raster_sha256": "c9d06a029eaf7f88e584ed1206c2857f45c53714978ae160022d2df7bddda753",
+    "source_locator": "Plate XXX fig. 2; PDF p. 334",
+    "source_url": "https://archive.org/details/SimpsonArchaicSculpturingsOfCupsCirclesCU",
+    "authority_id": "PA00091386",
+    "authority_url": "https://pop.culture.gouv.fr/notice/merimee/PA00091386",
+    "crop_xyxy_pixels_at_105dpi": [
+      187,
+      340,
+      451,
+      443
+    ],
+    "dark_threshold": 125,
+    "status": "reviewed_historical_illustration",
+    "mask_iou": 1.0,
+    "label": "Table des Marchands capstone, Simpson illustration",
+    "rights": "Public domain, Simpson (1867)",
+    "source_id": "simpson1867:plate30:fig2",
+    "excluded_type_crop_xyxy_at_105dpi": [
+      258,
+      350,
+      275,
+      370
+    ],
+    "scope": "Capstone drawing preserved as a single composite historical illustration."
+  }
+]
