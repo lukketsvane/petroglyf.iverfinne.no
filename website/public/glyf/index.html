@@ -22,11 +22,15 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#sp{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:80px;border-radius:12px;overflow:hidden;z-index:2}
+#sp iframe{display:block;border:0}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="v" aria-label="Petroglyfer som skifter i takt med musikken. Trykk for å velge lydfil."></canvas>
+<div id="sp" hidden></div>
 <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
 <script>
 {
@@ -58,7 +62,8 @@ window.__vis = {bpm: 0, conf: 0, cuts: 0, fired: []};
 let score = null, cuts = null, kicks2 = [], ci = 0, ki = 0, lastT = 0, token = 0, planSens = -1, curLabel = -1, lvlNow = 1;
 const regionPtr = {}, scores = [];
 let list = [], li = 0, url = null;
-const SP = {id: '8f06abc8c27c45ab9628f47abb912eb0', scope: 'user-read-playback-state user-read-currently-playing user-modify-playback-state'};
+const SP = {id: '8f06abc8c27c45ab9628f47abb912eb0', scope: 'user-read-playback-state user-read-currently-playing user-modify-playback-state user-top-read'};
+let embed = null, queue = [], qi = 0, ePos = null, eEnd = false;
 let sp = null, spMode = false, spTimer = 0, spState = null, spAt = 0, spTrack = '', mic = null;
 try { sp = JSON.parse(localStorage.getItem('petroglyf-sp') || 'null'); } catch (e) {}
 
@@ -554,9 +559,10 @@ function unlock() {
   actx.resume().catch(() => {});
   if (!unlocked && !loaded) { unlocked = true; audio.src = SILENT; audio.play().then(() => audio.pause()).catch(() => {}); }
 }
-const toggle = () => { if (spMode) { spApi(spState && spState.is_playing ? '/me/player/pause' : '/me/player/play', 'PUT').then(() => setTimeout(spPoll, 300)); return; } if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
+const toggle = () => { if (embed) { embed.togglePlay(); return; } if (spMode) { spApi(spState && spState.is_playing ? '/me/player/pause' : '/me/player/play', 'PUT').then(() => setTimeout(spPoll, 300)); return; } if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
 function skip(d) {
-  if (spMode) spApi(d > 0 ? '/me/player/next' : '/me/player/previous', 'POST').then(() => setTimeout(spPoll, 400));
+  if (embed && queue.length) { qi = (qi + d + queue.length) % queue.length; embed.loadUri(queue[qi]); embed.play(); }
+  else if (spMode) spApi(d > 0 ? '/me/player/next' : '/me/player/previous', 'POST').then(() => setTimeout(spPoll, 400));
   else if (list.length > 1) playTrack(li + d);
 }
 const spRedirect = () => location.origin + location.pathname;
@@ -571,7 +577,7 @@ async function spToken(body) {
   const r = await fetch('https://accounts.spotify.com/api/token', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({client_id: SP.id, ...body})});
   if (!r.ok) { sp = null; localStorage.removeItem('petroglyf-sp'); throw new Error('spotify token ' + r.status); }
   const d = await r.json();
-  sp = {at: d.access_token, rt: d.refresh_token || (sp && sp.rt), exp: Date.now() + (d.expires_in - 60) * 1000};
+  sp = {at: d.access_token, rt: d.refresh_token || (sp && sp.rt), exp: Date.now() + (d.expires_in - 60) * 1000, scope: d.scope || (sp && sp.scope) || SP.scope};
   localStorage.setItem('petroglyf-sp', JSON.stringify(sp));
 }
 async function spApi(path, method = 'GET') {
@@ -585,22 +591,47 @@ async function spApi(path, method = 'GET') {
   } catch (e) { console.error(e.message); return null; }
 }
 async function spStart() {
-  if (!sp) { spAuth(); return; }
+  if (!sp || (sp.scope && !sp.scope.includes('user-top-read'))) { spAuth(); return; }
   unlock(); stopRec(); recBlob = null; audio.pause(); loaded = false; list = []; score = cuts = null;
   spMode = true; window.__vis.sp = {mode: true};
   try {
     if (!mic) { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); mic = actx.createMediaStreamSource(s); mic.connect(an); }
   } catch (e) { console.error('mic', e.message); }
+  const now = await spApi('/me/player');
+  if (!(now && now.item && now.is_playing)) {
+    const top = await spApi('/me/top/tracks?limit=50&time_range=medium_term');
+    const uris = top && top.items ? top.items.map(t => t.uri) : [];
+    if (uris.length) spEmbed(uris);
+  }
   spPoll();
+}
+function spEmbed(uris) {
+  queue = uris; qi = 0;
+  const box = document.getElementById('sp'); box.hidden = false; box.innerHTML = '<div></div>';
+  const go = API => API.createController(box.firstChild, {uri: queue[0], width: '100%', height: 80}, c => {
+    embed = c;
+    c.addListener('playback_update', e => {
+      ePos = {...e.data, at: performance.now() / 1000};
+      const d = e.data;
+      if (d.duration && d.position >= d.duration - 600) { if (!eEnd) { eEnd = true; skip(1); } } else if (d.position < d.duration - 2000) eEnd = false;
+    });
+    c.addListener('ready', () => c.play());
+  });
+  if (window.__spApi) go(window.__spApi);
+  else {
+    window.onSpotifyIframeApiReady = API => { window.__spApi = API; go(API); };
+    const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true; document.body.appendChild(sc);
+  }
 }
 function spStop() {
   spMode = false; clearTimeout(spTimer); spState = null; spTrack = '';
+  if (embed) { try { embed.pause(); embed.destroy(); } catch (e) {} embed = null; ePos = null; queue = []; const box = document.getElementById('sp'); box.hidden = true; box.innerHTML = ''; }
   if (mic) { mic.disconnect(); mic.mediaStream.getTracks().forEach(t => t.stop()); mic = null; }
 }
 async function spPoll() {
   clearTimeout(spTimer);
   if (!spMode) return;
-  const d = await spApi('/me/player');
+  const d = embed ? (ePos && queue[qi] ? {is_playing: !ePos.isPaused, progress_ms: ePos.position + (ePos.isPaused ? 0 : (performance.now() / 1000 - ePos.at) * 1000), item: {id: queue[qi], name: '', artists: [], duration_ms: ePos.duration || 1}} : null) : await spApi('/me/player');
   if (!spMode) return;
   spState = d && d.item ? d : null; spAt = performance.now() / 1000;
   const id = spState ? spState.item.id || spState.item.uri : '';
@@ -612,7 +643,7 @@ async function spPoll() {
     rings.push({t: spAt, s: 1}); if (rings.length > 3) rings.shift();
   }
   window.__vis.sp = {mode: true, track: spTrack, playing: !!(spState && spState.is_playing), mic: !!mic};
-  spTimer = setTimeout(spPoll, 2500);
+  spTimer = setTimeout(spPoll, embed ? 500 : 2500);
 }
 (async () => {
   const q = new URLSearchParams(location.search);
