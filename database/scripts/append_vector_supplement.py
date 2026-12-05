@@ -14,6 +14,12 @@ def encoded(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
 
 
+def write_index(path, index):
+    stage = path.with_suffix('.json.tmp')
+    stage.write_bytes(encoded(index))
+    stage.replace(path)
+
+
 def geometry(data):
     root = ET.fromstring(data)
     nodes = list(root)
@@ -29,7 +35,7 @@ def geometry(data):
     return [root.attrib['viewBox'], path.attrib['d'], path.get('fill-rule', 'nonzero')]
 
 
-def append(library, manifest, companion, companion_sha256, group, label):
+def append(library, manifest, companion, companion_sha256, group, label, archive_url=None, archive_label=None):
     if not re.fullmatch(r'[a-z0-9-]+', group):
         raise ValueError('Invalid supplement group')
     if hashlib.sha256(companion.read_bytes()).hexdigest() != companion_sha256:
@@ -57,6 +63,13 @@ def append(library, manifest, companion, companion_sha256, group, label):
             pending[identity], labels[identity] = expected, asset['label']
         if motifs.keys() != pending.keys():
             raise ValueError('Companion motifs differ from reviewed manifest')
+        panels = sum(n.startswith('panels/') and n.endswith('.svg') for n in archive.namelist())
+    download = None
+    if archive_url is not None:
+        if not archive_label or not (archive_url.startswith('/vector-supplements/') or archive_url.startswith('https://')):
+            raise ValueError('Invalid companion download metadata')
+        download = {'url': archive_url, 'label': archive_label, 'sha256': companion_sha256,
+                    'count': len(pending), 'panels': panels}
     index_path = library / 'index.json'
     index = json.loads(index_path.read_bytes())
     records = {r[0]: r for r in index['records']}
@@ -71,6 +84,12 @@ def append(library, manifest, companion, companion_sha256, group, label):
             chunk = json.loads(gzip.decompress((library / index['chunks'][row[3]]['file']).read_bytes()))
             if row[1:3] != [labels[identity], group] or chunk[identity] != pending[identity]:
                 raise ValueError(f'Conflicting vector ID: {identity}')
+        existing_group = next(g for g in index['groups'] if g['key'] == group)
+        if download is not None and existing_group.get('archive') != download:
+            if existing_group.get('archive') is not None:
+                raise ValueError('Conflicting companion download metadata')
+            existing_group['archive'] = download
+            write_index(index_path, index)
         return {'total': index['total'], 'added': 0}
     if any(g['key'] == group for g in index['groups']):
         raise ValueError('Supplement group already exists with different records')
@@ -82,13 +101,14 @@ def append(library, manifest, companion, companion_sha256, group, label):
     chunk_index = len(index['chunks'])
     index.setdefault('archive_count', index['total'])
     index['chunks'].append({'file': name, 'count': len(pending)})
-    index['groups'].append({'key': group, 'label': label, 'count': len(pending)})
+    entry = {'key': group, 'label': label, 'count': len(pending)}
+    if download is not None:
+        entry['archive'] = download
+    index['groups'].append(entry)
     index['records'].extend([identity, labels[identity], group, chunk_index] for identity in pending)
     index['total'] += len(pending)
     chunk_path.write_bytes(chunk_bytes)
-    stage = index_path.with_suffix('.json.tmp')
-    stage.write_bytes(encoded(index))
-    stage.replace(index_path)
+    write_index(index_path, index)
     return {'total': index['total'], 'added': len(pending), 'chunk': name}
 
 
@@ -100,5 +120,8 @@ if __name__ == '__main__':
     parser.add_argument('--companion-sha256', required=True)
     parser.add_argument('--group', required=True)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--archive-url', required=True)
+    parser.add_argument('--archive-label', required=True)
     args = parser.parse_args()
-    print(json.dumps(append(args.library, args.manifest, args.companion, args.companion_sha256, args.group, args.label)))
+    print(json.dumps(append(args.library, args.manifest, args.companion, args.companion_sha256, args.group,
+                            args.label, args.archive_url, args.archive_label)))
