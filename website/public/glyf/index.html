@@ -67,6 +67,7 @@ let list = [], li = 0, url = null;
 const SP = {id: '8f06abc8c27c45ab9628f47abb912eb0', scope: 'user-read-playback-state user-read-currently-playing user-modify-playback-state user-top-read'};
 let embed = null, queue = [], qi = 0, ePos = null, eEnd = false;
 let sp = null, spMode = false, spTimer = 0, spState = null, spAt = 0, spTrack = '', mic = null;
+let live = null, tgt = -1, FP = null, tap = null; const CH = {br: [], pk: []}, LAT = .06;
 try { sp = JSON.parse(localStorage.getItem('petroglyf-sp') || 'null'); } catch (e) {}
 
 function resize() {
@@ -241,7 +242,48 @@ function drawUi(L, now) {
     g.beginPath(); g.moveTo(x, y - 11 * DPR); g.lineTo(x, y + 9 * DPR); g.moveTo(x - 8 * DPR, y + 1 * DPR); g.lineTo(x, y + 9 * DPR); g.lineTo(x + 8 * DPR, y + 1 * DPR); g.stroke();
   }
 }
-function next(now) { if (N) { set.cur = (set.cur + 1) % N; shownAt = now; window.__vis.cuts++; } }
+function step(k) {
+  let j = set.cur;
+  if (FP && tgt >= 0) for (let c = 0, n = 0; c < k && n < N; n++) { j = (j + 1) % N; if (Math.abs(FP[j] - tgt) < .2) c++; }
+  else j = (j + k) % N;
+  set.cur = j;
+}
+function next(now, k = 1) { if (N) { step(k); shownAt = now; window.__vis.cuts++; } }
+function formChar() {
+  const s = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    let A = 0, P = 0, T = 0, nc = 0, p = [];
+    const flush = () => {
+      const n = p.length / 2;
+      if (n >= 3) {
+        nc++; let a = 0;
+        for (let k = 0; k < n; k++) { const j = (k + 1) % n; a += p[2 * k] * p[2 * j + 1] - p[2 * j] * p[2 * k + 1]; P += Math.hypot(p[2 * j] - p[2 * k], p[2 * j + 1] - p[2 * k + 1]); }
+        A += Math.abs(a / 2);
+        const st = n >= 12 ? 2 : 1, m = Math.ceil(n / st); let pa = 0, t = 0;
+        for (let k = 0; k <= m; k++) { const u = (k % m) * st, v = ((k + 1) % m) * st, g = Math.atan2(p[2 * v + 1] - p[2 * u + 1], p[2 * v] - p[2 * u]); if (k) { let d = g - pa; d -= TAU * Math.round(d / TAU); t += Math.abs(d); } pa = g; }
+        T += t / TAU;
+      }
+      p = [];
+    };
+    for (let k = OFF[i]; k < OFF[i + 1]; k += 2) { if (BYTES[k] === 255 && BYTES[k + 1] === 255) flush(); else p.push(BYTES[k], BYTES[k + 1]); }
+    flush();
+    s[i] = Math.log(Math.max(1e-3, T / Math.max(1, nc))) - Math.log(4 * Math.PI * A / Math.max(1e-9, P * P) + 1e-3);
+  }
+  const o = Array.from(s.keys()).sort((a, b) => s[a] - s[b]); FP = new Float32Array(N); o.forEach((i, r) => { FP[i] = r / (N - 1); });
+}
+const pct = (s, v) => { let lo = 0, hi = s.length; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < v) lo = m + 1; else hi = m; } return s.length ? lo / s.length : .5; };
+function charIn(r, from) {
+  for (let i = from; i < r.br.length; i++) { CH.br.push(r.br[i]); CH.pk.push(r.pk[i]); }
+  for (const k of ['br', 'pk']) if (CH[k].length > 6000) CH[k].splice(0, CH[k].length - 6000);
+  CH.sb = [...CH.br].sort((a, b) => a - b); CH.sp = [...CH.pk].sort((a, b) => a - b);
+}
+const charOf = (r, a, b) => { let v = 0; for (let i = a; i < b; i++) v += pct(CH.sb, r.br[i]) + pct(CH.sp, r.pk[i]); return v / 2 / Math.max(1, b - a); };
+function targets(sc) {
+  charIn(sc, 0); sc.tg = {}; const acc = {};
+  for (const x of sc.sections) (acc[x.label] = acc[x.label] || []).push(charOf(sc, x.a, Math.min(x.b, sc.br.length)));
+  for (const k in acc) sc.tg[k] = acc[k].reduce((a, b) => a + b) / acc[k].length;
+}
+const clock = () => score && score.live ? actx.currentTime + LAT : audio.currentTime;
 
 function tempo(now) {
   const B = new Float32Array(400), t0 = now - 8;
@@ -285,19 +327,21 @@ function analyse(now) {
   let flux = 0, kick = 0;
   for (let k = 1; k < freq.length; k++) { const d = freq[k] - prevF[k]; if (d > 0) { flux += d; if (k < kb) kick += d; } }
   prevF.set(freq);
-  if (score) { follow(now); return; }
-  env.push([now, flux]);
-  while (env.length && env[0][0] < now - 10) env.shift();
-  if (now - lastTempo > 1.5) { lastTempo = now; tempo(now); }
+  if (score) { follow(now); if (!score.live) return; drop(now, avg(30, 12000)); }
   const test = (h, v, kk, gap, last) => {
     h.push(v); if (h.length > 50) h.shift();
     const mu = h.reduce((a, b) => a + b, 0) / h.length, sd = Math.sqrt(h.reduce((a, b) => a + (b - mu) ** 2, 0) / h.length);
     return h.length > 10 && v > mu + kk * sd && v > 4 && now - last > gap;
   };
-  const onset = test(fluxHist, flux, 2.6 - set.sens * 1.9, .3 - set.sens * .22, lastOn);
-  if (period && conf > .08) {
-    if (now >= nextCut) { next(now); nextCut += period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)]; }
-  } else if (onset) { lastOn = now; next(now); }
+  if (!score) {
+    env.push([now, flux]);
+    while (env.length && env[0][0] < now - 10) env.shift();
+    if (now - lastTempo > 1.5) { lastTempo = now; tempo(now); }
+    const onset = test(fluxHist, flux, 2.6 - set.sens * 1.9, .3 - set.sens * .22, lastOn);
+    if (period && conf > .08) {
+      if (now >= nextCut) { next(now); nextCut += period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)]; }
+    } else if (onset) { lastOn = now; next(now); }
+  }
   if (test(bassHist, kick, 1.9, .34, lastKick)) {
     lastKick = now; rings.push({t: now, s: .55 + lv.bass * .45}); if (rings.length > 3) rings.shift();
     if (Math.random() < .25) rev = now + .25;
@@ -359,17 +403,43 @@ function analyseTrack(L, R, sr) {
     if (sc > best) { best = sc; bl = l; }
   }
   const den = ac[bl - 1] - 2 * ac[bl] + ac[bl + 1], per = bl + (den < 0 ? Math.max(-.5, Math.min(.5, .5 * (ac[bl - 1] - ac[bl + 1]) / den)) : 0);
+  const nl = maxL - minL + 1, stp = Math.round(fps), Wn = Math.round(6 * fps), nW = Math.max(1, Math.ceil(T / stp));
+  const S = new Float64Array(nW * nl), lag = new Float64Array(nW), bk = new Int16Array(nW * nl);
+  for (let w = 0; w < nW; w++) {
+    const a = Math.max(0, w * stp - Wn), b = Math.min(T, w * stp + Wn);
+    let e = 1e-9; for (let t = a; t < b; t++) e += o[t] * o[t];
+    for (let l = minL; l <= maxL; l++) { let s = 0; for (let t = a + l; t < b; t++) s += o[t] * o[t - l]; S[w * nl + l - minL] = Math.max(0, s / e) * Math.exp(-.5 * (Math.log2(per / l) / .5) ** 2); }
+  }
+  let V = new Float64Array(nl), V2 = new Float64Array(nl);
+  for (let w = 0; w < nW; w++) {
+    for (let j = 0; j < nl; j++) {
+      const em = Math.log(S[w * nl + j] + 1e-3);
+      if (!w) { V2[j] = em; continue; }
+      let bs = -1e18, bi = j;
+      for (let i = Math.max(0, j - 12); i <= Math.min(nl - 1, j + 12); i++) { const v = V[i] - 30 * Math.log2((minL + j) / (minL + i)) ** 2; if (v > bs) { bs = v; bi = i; } }
+      V2[j] = bs + em; bk[w * nl + j] = bi;
+    }
+    [V, V2] = [V2, V];
+  }
+  let jj = 0; for (let k = 1; k < nl; k++) if (V[k] > V[jj]) jj = k;
+  for (let w = nW - 1; w >= 0; w--) {
+    const s0 = S[w * nl + Math.max(0, jj - 1)], s1 = S[w * nl + jj], s2 = S[w * nl + Math.min(nl - 1, jj + 1)], dn = s0 - 2 * s1 + s2;
+    lag[w] = minL + jj + (jj > 0 && jj < nl - 1 && dn < 0 ? Math.max(-.5, Math.min(.5, .5 * (s0 - s2) / dn)) : 0);
+    if (w) jj = bk[w * nl + jj];
+  }
+  const pt = new Float64Array(T);
+  for (let t = 0; t < T; t++) { const f = Math.min(nW - 1, t / stp), w = Math.floor(f), q = f - w; pt[t] = lag[w] * (1 - q) + lag[Math.min(nW - 1, w + 1)] * q; }
   const cum = new Float64Array(T), back = new Int32Array(T).fill(-1), lam = 100;
   for (let t = 0; t < T; t++) {
-    let bs = 0, bi = -1;
-    for (let u = Math.max(0, t - Math.round(2 * per)); u <= t - Math.round(per / 2); u++) {
-      const s = cum[u] - lam * Math.log((t - u) / per) ** 2;
+    const pp = pt[t]; let bs = 0, bi = -1;
+    for (let u = Math.max(0, t - Math.round(2 * pp)); u <= t - Math.round(pp / 2); u++) {
+      const s = cum[u] - lam * Math.log((t - u) / pp) ** 2;
       if (bi < 0 || s > bs) { bs = s; bi = u; }
     }
     cum[t] = o[t] + (bi >= 0 && bs > 0 ? bs : 0); back[t] = bi >= 0 && bs > 0 ? bi : -1;
   }
   let last = T - 1, lm = -1e9;
-  for (let t = Math.max(0, T - Math.round(2 * per)); t < T; t++) if (cum[t] > lm) { lm = cum[t]; last = t; }
+  for (let t = Math.max(0, T - Math.round(2 * pt[T - 1])); t < T; t++) if (cum[t] > lm) { lm = cum[t]; last = t; }
   let bt = []; for (let t = last; t >= 0; t = back[t]) bt.push(t);
   bt.reverse();
   bt = bt.map(t => { let b = t; for (let u = Math.max(1, t - 3); u <= Math.min(T - 1, t + 3); u++) if (o[u] > o[b]) b = u; return b; });
@@ -377,21 +447,24 @@ function analyseTrack(L, R, sr) {
   while (bt.length > 8 && o[bt[bt.length - 1]] < thr && o[bt[bt.length - 2]] < thr) bt.pop();
   let mo = 0; for (const a of o) mo += a; mo /= T;
   let mb = 0; for (const t of bt) mb += o[t]; mb /= Math.max(1, bt.length);
-  const beats = bt.map(t => (t * hop + N / 2) / sr), nb = beats.length;
+  const ft = t => (t * hop + N / 2) / sr + .03, beats = bt.map(ft), nb = beats.length;
   let phase = 0, ps = -1;
   for (let f = 0; f < 4; f++) { let s = 0; for (let i = f; i < nb; i += 4) s += ol[bt[i]] + .5 * o[bt[i]]; if (s > ps) { ps = s; phase = f; } }
   const D = 24 + 12 + 1, F = new Float32Array(Math.max(1, nb - 1) * D), inten = new Float32Array(Math.max(1, nb - 1)), width = new Float32Array(Math.max(1, nb - 1));
+  const brA = new Float32Array(Math.max(0, nb - 1)), pkA = new Float32Array(Math.max(0, nb - 1)), lbA = new Float32Array(Math.max(0, nb - 1));
   for (let i = 0; i < nb - 1; i++) {
     const a = bt[i], b = Math.max(bt[i + 1], a + 1), m = b - a;
-    let ch = new Float64Array(12), cn = 0, ll = 0, rr = 0, lrs = 0, ld = 0, od = 0, hd = 0;
+    let ch = new Float64Array(12), cn = 0, ll = 0, rr = 0, lrs = 0, ld = 0, od = 0, hd = 0, pr = 0, hi = 0, lo = 0;
     for (let t = a; t < b; t++) {
       for (let k = 0; k < NB; k++) F[i * D + k] += E[t * NB + k] / m;
       for (let k = 0; k < 12; k++) ch[k] += C[t * 12 + k];
-      ll += lr[3 * t]; rr += lr[3 * t + 1]; lrs += lr[3 * t + 2]; ld += loud[t] / m; od += o[t] / m; hd += high[t] / m;
+      ll += lr[3 * t]; rr += lr[3 * t + 1]; lrs += lr[3 * t + 2]; ld += loud[t] / m; od += o[t] / m; hd += high[t] / m; pr += on[t] / m;
     }
     for (const v of ch) cn += v * v; cn = Math.sqrt(cn) || 1;
     for (let k = 0; k < 12; k++) F[i * D + 24 + k] = ch[k] / cn;
     F[i * D + 36] = ld; inten[i] = ld * .08 + od + .5 * hd; width[i] = 1 - lrs / (Math.sqrt(ll * rr) || 1);
+    for (let k = 0; k < NB; k++) { if (k >= highB) hi += F[i * D + k]; if (k < lowB) lo += F[i * D + k]; }
+    brA[i] = hi / Math.max(1, NB - highB) - lo / Math.max(1, lowB); pkA[i] = pr; lbA[i] = ld;
   }
   const nf = Math.max(1, nb - 1), Z = new Float32Array(nf * D);
   for (let k = 0; k < D; k++) {
@@ -447,18 +520,18 @@ function analyseTrack(L, R, sr) {
   for (let t = 1; t < T - 1; t++) {
     if (ol[t] < km + 1.5 * kv) continue;
     let ok = true; for (let u = Math.max(0, t - w6); ok && u <= Math.min(T - 1, t + w6); u++) if (ol[u] > ol[t]) ok = false;
-    if (ok) kicks.push([(t * hop + N / 2) / sr, Math.min(1, ol[t] / kp)]);
+    if (ok) kicks.push([ft(t), Math.min(1, ol[t] / kp)]);
   }
   const op = Array.from(o).sort((a, b) => a - b)[Math.floor(.985 * T)] || 1, accents = [];
-  for (let t = 1; t < T - 1; t++) if (o[t] > op && o[t] >= o[t - 1] && o[t] >= o[t + 1]) accents.push((t * hop + N / 2) / sr);
+  for (let t = 1; t < T - 1; t++) if (o[t] > op && o[t] >= o[t - 1] && o[t] >= o[t + 1]) accents.push(ft(t));
   return {dur: n / sr, bpm: 60 * fps / per, conf: mb / (mo || 1), beats, phase,
           sections: secs.map(s => ({a: s.a, b: s.b, t0: beats[s.a], t1: beats[Math.min(nb - 1, s.b)], label: s.label, level: s.level})),
-          kicks, accents, width: Array.from(width)};
+          kicks, accents, width: Array.from(width), br: Array.from(brA), pk: Array.from(pkA), lb: Array.from(lbA)};
 }
 
 function follow(now) {
   if (planSens !== set.sens) plan();
-  const t = audio.currentTime;
+  const t = clock();
   if (t < lastT - .05 || t > lastT + 1) seekTo(t);
   lastT = t;
   while (ci < cuts.length && cuts[ci].t <= t + .015) fire(cuts[ci++], now);
@@ -467,18 +540,20 @@ function follow(now) {
   }
 }
 function fire(c, now) {
-  if (window.__vis.fired.length < 2000) window.__vis.fired.push(+audio.currentTime.toFixed(3));
+  if (window.__vis.fired.length < 2000) window.__vis.fired.push(+clock().toFixed(3));
   if (c.jump !== undefined) {
     jumpTo(c.jump); lvlNow = c.lvl; shownAt = now; window.__vis.cuts++;
     rings.push({t: now, s: 1}); if (rings.length > 3) rings.shift();
     if (c.drop) rev = now + .6;
-  } else next(now);
+  } else next(now, c.st || 1);
+  window.__vis.fp = FP ? +FP[set.cur].toFixed(3) : -1; window.__vis.tgt = +tgt.toFixed(3);
   lastDraw = 0;
 }
 const regionOf = label => Math.floor(((label * 3 + 1 + li * 5) % 8) * N / 8);
 function jumpTo(label) {
   if (curLabel >= 0) regionPtr[curLabel] = set.cur;
-  curLabel = label; set.cur = regionPtr[label] ?? regionOf(label);
+  curLabel = label; if (score && score.tg && score.tg[label] !== undefined) tgt = score.tg[label];
+  if (regionPtr[label] !== undefined) set.cur = regionPtr[label]; else { set.cur = regionOf(label); step(1); }
 }
 function seekTo(t) {
   ci = 0; while (ci < cuts.length && cuts[ci].t <= t) ci++;
@@ -494,13 +569,14 @@ function plan() {
   score.sections.forEach((s, j) => {
     const lvl = clamp(s.level + sh, 0, 4), hs = [16, 8, 4, 2, 1][lvl], prev = score.sections[j - 1], nxt = j < score.sections.length - 1;
     const drop = !!prev && s.level - prev.level >= 2, H = (s.b - s.a) * 2;
-    out.push({t: B[s.a], jump: s.label, lvl: s.level, drop});
+    if (!s.cont) out.push({t: B[s.a], jump: s.label, lvl: s.level, drop});
     for (let h = 1; h < H; h++) {
       const k = nxt && H - h <= 8 ? Math.max(1, hs / 2) : hs;
       if (h % k || (drop && h < 2)) continue;
-      out.push({t: bt(s.a + h / 2)});
+      const x = s.a + h / 2;
+      out.push({t: bt(x), st: h % 2 ? 1 : ((x - score.phase) % 4 + 4) % 4 ? 2 : 4});
     }
-    if (lvl >= 2) for (const t of score.accents) if (t > s.t0 && t < s.t1) out.push({t});
+    if (lvl >= 2) for (const t of score.accents) if (t > s.t0 && t < s.t1) out.push({t, st: 3});
   });
   out.sort((a, b) => a.t - b.t);
   cuts = [];
@@ -511,8 +587,8 @@ function plan() {
     let lo = 0, hi = nb - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m] < t) lo = m + 1; else hi = m; }
     if (Math.min(Math.abs(B[lo] - t), lo ? Math.abs(B[lo - 1] - t) : 9) < .07) { kicks2.push([t, v]); lk = t; }
   }
-  Object.assign(window.__vis, {bpm: Math.round(score.bpm), sections: score.sections.length, mode: 'score', planned: cuts.map(c => +c.t.toFixed(3)), rings: kicks2.length});
-  seekTo(audio.currentTime); lastT = audio.currentTime;
+  Object.assign(window.__vis, {bpm: Math.round(score.bpm), sections: score.sections.length, mode: score.live ? 'live' : 'score', planned: cuts.map(c => +c.t.toFixed(3)), rings: kicks2.length});
+  seekTo(clock()); lastT = clock();
 }
 const decode = (c, b) => new Promise((res, rej) => { const p = c.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); });
 async function study(i, tok) {
@@ -524,7 +600,7 @@ async function study(i, tok) {
     const w = new Worker(URL.createObjectURL(new Blob([analyseTrack.toString() + '\nonmessage = e => postMessage(analyseTrack(e.data.L, e.data.R, e.data.sr));'], {type: 'text/javascript'})));
     w.onmessage = e => {
       w.terminate(); if (list[i] !== f) return;
-      scores[i] = e.data;
+      scores[i] = e.data; targets(e.data);
       if (i === li && tok === token) { score = e.data; plan(); }
       const j = (i + 1) % list.length;
       if (i === li && list.length > 1 && !scores[j]) study(j, -1);
@@ -596,7 +672,8 @@ async function spStart() {
   if (!sp || (sp.scope && !sp.scope.includes('user-top-read'))) { spAuth(); return; }
   unlock(); stopRec(); recBlob = null; audio.pause(); loaded = false; list = []; score = cuts = null;
   spMode = true; window.__vis.sp = {mode: true}; set.spotify = 1; save();
-  if (!mic) (async () => { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); if (!spMode || mic) return s.getTracks().forEach(t => t.stop()); mic = actx.createMediaStreamSource(s); mic.connect(an); })().catch(e => console.error('mic', e.message));
+  try { navigator.audioSession.type = 'auto'; } catch (e) {}
+  if (!mic) (async () => { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); if (!spMode || mic) return s.getTracks().forEach(t => t.stop()); mic = actx.createMediaStreamSource(s); mic.connect(an); liveOn(); })().catch(e => console.error('mic', e.message));
   const now = await spApi('/me/player');
   if (!(now && now.item && now.is_playing)) {
     const top = await spApi('/me/top/tracks?limit=50&time_range=medium_term');
@@ -631,6 +708,7 @@ function spLoad(i) {
 function spStop() {
   spMode = false; clearTimeout(spTimer); spState = null; spTrack = '';
   if (embed) { try { embed.pause(); embed.destroy(); } catch (e) {} embed = null; ePos = null; queue = []; const box = document.getElementById('sp'); box.hidden = true; box.innerHTML = ''; }
+  liveOff();
   if (mic) { mic.disconnect(); mic.mediaStream.getTracks().forEach(t => t.stop()); mic = null; }
 }
 async function spPoll() {
@@ -638,11 +716,13 @@ async function spPoll() {
   if (!spMode) return;
   const d = embed ? (ePos && queue[qi] ? {is_playing: !ePos.isPaused, progress_ms: ePos.position + (ePos.isPaused ? 0 : (performance.now() / 1000 - ePos.at) * 1000), item: {id: queue[qi], name: '', artists: [], duration_ms: ePos.duration || 1}} : null) : await spApi('/me/player');
   if (!spMode) return;
+  const was = !!(spState && spState.is_playing);
   spState = d && d.item ? d : null; spAt = performance.now() / 1000;
+  if (!was && spState && spState.is_playing) liveReset();
   if (spState && spState.is_playing && actx && actx.state !== 'running') actx.resume().catch(() => {});
   const id = spState ? spState.item.id || spState.item.uri : '';
   if (id && id !== spTrack) {
-    spTrack = id; name = (spState.item.artists || []).map(a => a.name).join(', ') + ' - ' + spState.item.name;
+    spTrack = id; name = (spState.item.artists || []).map(a => a.name).join(', ') + ' - ' + spState.item.name; liveReset();
     fluxHist.length = bassHist.length = env.length = 0; period = 0; conf = 0;
     let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     if (N) { set.cur = Math.floor((h % 8) * N / 8); shownAt = spAt; }
@@ -650,6 +730,92 @@ async function spPoll() {
   }
   window.__vis.sp = {mode: true, track: spTrack, playing: !!(spState && spState.is_playing), mic: !!mic};
   spTimer = setTimeout(spPoll, queue.length ? 500 : 2500);
+}
+const TAP = `registerProcessor('tap', class extends AudioWorkletProcessor {
+  constructor() { super(); this.d = Math.max(1, Math.round(sampleRate / 22050)); this.b = new Float32Array(2048); this.i = 0; this.a = 0; this.k = 0; this.t = 0; }
+  process(inp) {
+    const x = inp[0] && inp[0][0];
+    if (x) for (let j = 0; j < x.length; j++) {
+      this.a += x[j]; if (++this.k < this.d) continue;
+      if (!this.i) this.t = currentTime + (j + 1 - this.d) / sampleRate;
+      this.b[this.i++] = this.a / this.d; this.a = this.k = 0;
+      if (this.i === 2048) { this.port.postMessage({t: this.t, x: this.b}, [this.b.buffer]); this.b = new Float32Array(2048); this.i = 0; }
+    }
+    return true;
+  }
+});`;
+async function liveOn() {
+  if (live || !mic || !actx.audioWorklet) return;
+  const sr = actx.sampleRate / Math.max(1, Math.round(actx.sampleRate / 22050));
+  const L = live = {sr, buf: new Float32Array(Math.ceil(sr * 30)), w: 0, n: 0, end: 0, t0: 0, gen: 0, busy: false, hist: [], histT: 0, label: 100, level: 2, e: [], dropAt: -99};
+  try {
+    tap = tap || actx.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], {type: 'text/javascript'})));
+    await tap;
+    if (live !== L || !mic) return;
+    L.node = new AudioWorkletNode(actx, 'tap'); L.z = actx.createGain(); L.z.gain.value = 0;
+    mic.connect(L.node); L.node.connect(L.z); L.z.connect(actx.destination);
+    L.node.port.onmessage = e => { const x = e.data.x; if (!L.n) L.t0 = e.data.t; if (!L.snd) { const i = x.findIndex(v => Math.abs(v) > .02); if (i >= 0) L.snd = e.data.t + i / L.sr; } for (let i = 0; i < x.length; i++) { L.buf[L.w] = x[i]; L.w = (L.w + 1) % L.buf.length; } L.n += x.length; L.end = e.data.t + x.length / L.sr; };
+    L.worker = new Worker(URL.createObjectURL(new Blob([analyseTrack.toString() + '\nonmessage = e => postMessage(analyseTrack(e.data.L, e.data.L, e.data.sr));'], {type: 'text/javascript'})));
+    L.worker.onmessage = e => { L.busy = false; if (live === L) liveScore(e.data, L.w0); };
+    L.worker.onerror = e => { console.error('live', e.message); L.busy = false; };
+    L.timer = setInterval(liveRun, 2000);
+  } catch (err) { console.error('live', err.message); if (live === L) live = null; }
+}
+function liveOff() {
+  const L = live; if (!L) return;
+  live = null; clearInterval(L.timer); if (L.worker) L.worker.terminate();
+  if (L.node) { try { mic.disconnect(L.node); } catch (e) {} L.node.disconnect(); L.z.disconnect(); }
+  if (score && score.live) score = cuts = null;
+}
+function liveReset() {
+  const L = live; if (!L) return;
+  L.n = 0; L.snd = 0; L.gen++; L.hist = []; L.histT = 0; L.e = []; L.dropAt = -99;
+  if (score && score.live) score = cuts = null;
+}
+function liveRun() {
+  const L = live; if (!L || L.busy || !spMode || !(spState && spState.is_playing)) return;
+  const n = L.buf.length, have = Math.min(L.n, n); if (have < L.sr * 8) return;
+  const x = new Float32Array(have), s = (L.w - have + n) % n, k = Math.min(have, n - s);
+  x.set(L.buf.subarray(s, s + k)); if (k < have) x.set(L.buf.subarray(0, have - k), k);
+  L.busy = true; L.w0 = L.end - have / L.sr; L.g0 = L.gen;
+  L.worker.postMessage({L: x, sr: L.sr}, [x.buffer]);
+}
+function liveScore(r, w0) {
+  const L = live; if (L.g0 !== L.gen || !spMode || r.beats.length < 12 || !(r.conf > 1.2)) return;
+  const B = r.beats.map(b => w0 + b), k = Math.min(12, B.length), i0 = B.length - k, m = r.br.length, a = Math.max(0, m - 8);
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = i0; i < B.length; i++) { const x = i - i0; sx += x; sy += B[i]; sxx += x * x; sxy += x * B[i]; }
+  const per = (k * sxy - sx * sy) / (k * sxx - sx * sx), c0 = (sy - per * sx) / k;
+  if (!(per > .25 && per < 1.1)) return;
+  for (let i = B.length; B[B.length - 1] < actx.currentTime + 12; i++) B.push(c0 + per * (i - i0));
+  let from = 0; while (from < m && w0 + r.beats[from] <= L.histT) from++;
+  for (let i = from; i < m; i++) L.hist.push(r.lb[i] * .08 + r.pk[i]);
+  if (m) L.histT = w0 + r.beats[m - 1];
+  charIn(r, from); tgt = charOf(r, a, m);
+  let cur = 0; for (let i = a; i < m; i++) cur += r.lb[i] * .08 + r.pk[i]; cur /= Math.max(1, m - a);
+  const q = [...L.hist].sort((x, y) => x - y);
+  if (actx.currentTime - L.dropAt > 8 * per) L.level = [.2, .4, .6, .8].filter(f => cur > q[Math.floor(f * (q.length - 1))]).length;
+  score = {live: true, bpm: 60 / per, beats: B, phase: r.phase, accents: r.accents.map(t => w0 + t), kicks: [], tg: {[L.label]: tgt},
+    sections: [{a: 0, b: B.length - 1, t0: B[0], t1: B[B.length - 1] + per, label: L.label, level: L.level, cont: true}]};
+  plan();
+  window.__vis.live = {t0: L.t0, snd: L.snd, at: +actx.currentTime.toFixed(3), bpm: +(60 / per).toFixed(2), conf: +r.conf.toFixed(2), level: L.level, tgt: +tgt.toFixed(3), lat: LAT, beats: B.filter(t => t > actx.currentTime - 8).map(t => +t.toFixed(3))};
+}
+function drop(now, e) {
+  const L = live; if (!L) return;
+  const per = 60 / score.bpm;
+  L.e.push([now, e]); while (L.e[0][0] < now - 20) L.e.shift();
+  if (actx.currentTime - L.dropAt < 8 * per) return;
+  let a = 0, na = 0, b = 0, nb = 0, c = 0, nc = 0, d = 0, nd = 0;
+  for (const [t, v] of L.e) {
+    if (t > now - .12) { a += v; na++; continue; }
+    if (t <= now - .12 - 16 * per) continue;
+    b += v; nb++; if (t > now - .12 - 8 * per) { c += v; nc++; } if (t > now - .12 - per) { d += v; nd++; }
+  }
+  if (na < 3 || nb < 16 * per * 30 || nc < 8 * per * 30 || !nd || a / na - b / nb < .07 || a / na - c / nc < .13 || a / na - d / nd < .1) return;
+  L.dropAt = actx.currentTime; L.label++; L.level = Math.min(4, L.level + 2);
+  score.sections[0].label = L.label; score.sections[0].level = L.level; score.tg[L.label] = tgt;
+  fire({jump: L.label, lvl: L.level, drop: true}, now); plan();
+  window.__vis.drops = (window.__vis.drops || 0) + 1; window.__vis.dropAt = +actx.currentTime.toFixed(3);
 }
 (async () => {
   const q = new URLSearchParams(location.search);
@@ -665,6 +831,7 @@ function loadList(files) {
   const fs = [...(files || [])].filter(f => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|aac|wav|flac|ogg|opus|aiff?)$/i.test(f.name));
   if (!fs.length) return;
   stopRec(); recBlob = null; spStop(); set.spotify = 0; save();
+  try { navigator.audioSession.type = 'playback'; } catch (e) {}
   list = fs.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   scores.length = 0; name = list.length > 1 ? 'playlist' : (list[0].name || 'petroglyf').replace(/\.[^.]+$/, '');
   playTrack(0);
@@ -797,7 +964,7 @@ resize(); makeTexture();
 fetch('lib.json').then(r => r.json()).then(d => {
   const raw = atob(d.b64); BYTES = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) BYTES[i] = raw.charCodeAt(i);
-  OFF = d.off; N = d.n; set.cur %= N;
+  OFF = d.off; N = d.n; set.cur %= N; formChar();
 }).catch(() => {});
 requestAnimationFrame(frame);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
