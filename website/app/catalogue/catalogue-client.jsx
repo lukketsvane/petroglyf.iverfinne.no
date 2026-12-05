@@ -47,6 +47,7 @@ export default function Catalogue({manifest}) {
       Each row represents a source observation.
     </p>
     <a href={base + 'catalogue.csv'} download>Download complete catalogue (CSV)</a>
+    <p><a href="/vectors/">Browse and download published vectors (SVG)</a></p>
     {category && <>
       <div className="catalogue-controls">
         <label htmlFor="catalogue-category">Category
