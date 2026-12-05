@@ -42,12 +42,14 @@ def read_svg(path, expected_hash, archive_figure=False):
         nodes = list(group)
     else:
         nodes = list(root)
+        if len(nodes) == 1 and nodes[0].tag == "{http://www.w3.org/2000/svg}g" and set(nodes[0].attrib) <= {"id"}:
+            nodes = list(nodes[0])
     if len(nodes) != 1 or not nodes[0].tag.endswith("}path"):
         raise ValueError(f"Expected a single SVG path: {path}")
     node = nodes[0]
     if any(n.get("transform") or n.get("style") for n in (root, node)) or node.get("stroke") not in (None, "none"):
         raise ValueError(f"Unsupported SVG appearance: {path}")
-    return root.attrib["viewBox"], node.attrib["d"], node.get("fill-rule", "nonzero")
+    return root.attrib["viewBox"], node.attrib["d"], node.get("fill-rule", root.get("fill-rule", "nonzero"))
 
 
 def eligible_archive_ids(atlas, archived):
