@@ -14,323 +14,537 @@
 <title>Petroglyf-visualisering</title>
 <style>
 /* VOICE: a stage with no chrome; the music and the carvings are the whole interface
-   IDEA: a rock panel under running water, 9,998 carvings surfacing on the beat in nearest-neighbour order
-   PICTURE: full-screen canvas; one carving drawn in flickering pale line, ink hairs drifting, rings on the kick
-   COLOUR and TYPE: water #2142ac to #b7e3eb, line #d6f4fa, ink #0c1840; night, rock and paper looks; no type
-   LAYOUT: tap to load or pause, double tap for a new track, hold to film the whole track, fingers tune */
-:root{color-scheme:dark;--bg:#2142ac}
+   IDEA: the catalogue's 19,000 carvings surfacing on the beat: one figure, a whole rock panel, or a god in rings
+   PICTURE: scrolling water bands, a figure assembling in pale line, ink hairs and small carvings drifting at the viewer
+   COLOUR and TYPE: water #2142ac to #b7e3eb, line white, ink #141c3c; night, rock and paper looks; no type
+   LAYOUT: tap to load or pause, double tap for a new track, hold to film the whole track, two and three fingers tune */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#2142ac;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.idle{cursor:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#file{position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
 <canvas id="v" aria-label="Petroglyfer som skifter i takt med musikken. Trykk for å velge lydfil."></canvas>
-<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" tabindex="-1">
+<audio id="au" preload="auto" playsinline></audio>
 <script>
 {
 try { navigator.audioSession.type = 'playback'; } catch (e) {}
-const cv = document.getElementById('v'), g = cv.getContext('2d'), fileIn = document.getElementById('file');
+const $ = (id) => document.getElementById(id);
+const cv = $('v'), ctx = cv.getContext('2d'), au = $('au'), file = $('file'), bg = document.createElement('canvas');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2, rnd = Math.random;
+const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+/* ---------- looks and settings ---------- */
+const hex = (h) => [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16));
+const WATER = ['a6d7e6', 'b0dfe9', 'b5e2e9', 'afdbe6', '9ec8da', '83a8cc', '6082bd', '3656b0', '2042ac', '2245af', '284cb7', '2e53c1',
+  '3158c8', '335ac9', '3b64ca', '4874cd', '5685d1', '6196d6', '6ca4d9', '73addd', '76b2de', '78b5de', '85bde0', '96c9e4'].map(hex);
+const ROCK = ['a0988d', '968e83', '82796f', '685f57', '4a4440', '2e2b29', '34302d', '453f3a', '5a534d', '6e665e', '857c72', '958c81'].map(hex);
 const LOOKS = [
-  {bands: [[33, 66, 172], [111, 159, 211], [183, 227, 235]], ink: '214,244,250', frag: true, fleck: '12,24,64', rings: true, tex: .1, arrow: '33,66,172'},
-  {bg: '#000', ink: '255,255,255', arrow: '0,0,0'},
-  {bands: [[46, 43, 41], [104, 98, 91], [160, 152, 141]], ink: '180,70,42', fleck: '22,18,16', tex: .1, arrow: '30,26,24'},
-  {bg: '#fff', ink: '0,0,0', arrow: '255,255,255'}
+  {pal: WATER, line: '#ffffff', bloom: '#e4f8ff', fringe: '#18307c', ink: '#141c3c', soft: '#3d63cf', dark: '#1a2fa6', light: '#a9e6f2', fill: '#f7fbff', speck: '#0b1440'},
+  {pal: [[0, 0, 0]], line: '#ffffff', bloom: '#ffffff', fringe: '#000000', ink: '#c3cbdc', soft: '#56607a', dark: '#1b2133', light: '#d6dce8', fill: '#ffffff', speck: '#10131c'},
+  {pal: ROCK, line: '#c8573a', bloom: '#f2b08a', fringe: '#1c1410', ink: '#16120f', soft: '#6a5a4a', dark: '#2e2b29', light: '#a0988d', fill: '#e9e2d6', speck: '#2a201a'},
+  {pal: [[255, 255, 255]], line: '#000000', bloom: '#000000', fringe: '#ffffff', ink: '#3a3a3a', soft: '#a8a8a8', dark: '#111111', light: '#dddddd', fill: '#111111', speck: '#f2f2f2'}
 ];
-const set = {size: .34, sens: .66, drift: .5, look: 0, cur: 0};
-try { Object.assign(set, JSON.parse(localStorage.getItem('petroglyf-vis2') || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem('petroglyf-vis2', JSON.stringify(set)); } catch (e) {} };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const TAU = Math.PI * 2;
-let W = 0, H = 0, DPR = 1, U = 1, band, bctx, bimg, tex;
-let N = 0, OFF = null, BYTES = null, shownAt = 0, idleSwap = 0, idleRing = 0;
-const cache = new Map();
-const audio = new Audio();
-let actx = null, an = null, freq = null, prevF = null, loaded = false, unlocked = false, name = 'petroglyf';
-const lv = {bass: 0, mid: 0, high: 0}, peak = {bass: .05, mid: .05, high: .05};
-const fluxHist = [], bassHist = [], env = [];
-let lastOn = 0, lastKick = 0, phase = 0, rev = 0, lastDraw = 0, lastClick = 0, ignoreClick = 0;
-let period = 0, conf = 0, anchor = 0, nextCut = 0, lastTempo = 0;
-let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm', recDest = null, saveBtn = null;
-const rings = [], strands = [], hints = {};
-window.__vis = {bpm: 0, conf: 0, cuts: 0};
+const DEF = {speed: 1, hue: 0, size: 1, angle: 0, dust: 1, react: 1, density: 1, mode: 0, look: 0};
+const LIM = {speed: [.15, 4], size: [.4, 2.2], angle: [-90, 90], dust: [0, 2.5], react: [.2, 3], density: [.5, 4], mode: [0, 3], look: [0, 3]};
+const set = {...DEF};
+try { Object.assign(set, JSON.parse(localStorage.getItem('petroglyf-vis3') || '{}')); } catch (e) {}
+function limit() {
+  for (const k in DEF) { if (typeof set[k] !== 'number' || !isFinite(set[k])) set[k] = DEF[k]; if (LIM[k]) set[k] = clamp(set[k], LIM[k][0], LIM[k][1]); }
+  set.hue = ((set.hue % 360) + 540) % 360 - 180; set.mode = Math.round(set.mode); set.look = Math.round(set.look);
+}
+limit();
+let saveT = 0;
+const save = () => { limit(); clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('petroglyf-vis3', JSON.stringify(set)); } catch (e) {} }, 400); };
+function hueMat(deg) {
+  const a = deg * Math.PI / 180, k = Math.cos(a), s = Math.sin(a);
+  return [.213 + .787 * k - .213 * s, .715 - .715 * k - .715 * s, .072 - .072 * k + .928 * s,
+    .213 - .213 * k + .143 * s, .715 + .285 * k + .140 * s, .072 - .072 * k - .283 * s,
+    .213 - .213 * k - .787 * s, .715 - .715 * k + .715 * s, .072 + .928 * k + .072 * s];
+}
+let tintKey = '', tints = {};
+function tint(name) {                                               // look colours, turned by the hue gesture
+  const key = set.hue + ':' + set.look;
+  if (tintKey !== key) { tintKey = key; tints = {}; }
+  if (tints[name]) return tints[name];
+  const m = hueMat(set.hue), c = hex(LOOKS[set.look][name].slice(1));
+  const v = (i) => Math.round(clamp(m[3 * i] * c[0] + m[3 * i + 1] * c[1] + m[3 * i + 2] * c[2], 0, 255));
+  return (tints[name] = `rgb(${v(0)},${v(1)},${v(2)})`);
+}
 
+/* ---------- background: palette-mapped band field in WebGL, drawn into the one visible canvas ---------- */
+const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R; uniform float T, PH, RAD, K, ANG, DEN, HUE; uniform sampler2D P;
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * n(p); p = p * 2.03 + 17.1; a *= .5; } return s; }
+void main(){
+  vec2 p = (gl_FragCoord.xy - .5 * R) / R.y;
+  float ca = cos(ANG), sa = sin(ANG);
+  vec2 q = vec2(ca * p.x + sa * p.y, ca * p.y - sa * p.x);
+  float y = .5 - q.y, r = length(p * vec2(.78, 1.));
+  float f = mix(y, r * 1.3 + y * .3, RAD) * DEN;
+  float w = fbm(vec2(q.x * 1.4 + T * .02, q.y * 12.)) - .5, b = fbm(p * 2.4 + vec2(0., T * .012)) - .5;
+  f += w * .035 + b * .025;
+  vec3 c = texture2D(P, vec2(fract(f - PH), .5)).rgb;
+  c *= 1. + b * .08 + K * .07;
+  float k = cos(HUE), s = sin(HUE);
+  c = mat3(.213 + .787 * k - .213 * s, .213 - .213 * k + .143 * s, .213 - .213 * k - .787 * s,
+           .715 - .715 * k - .715 * s, .715 + .285 * k + .140 * s, .715 - .715 * k + .715 * s,
+           .072 - .072 * k + .928 * s, .072 - .072 * k - .283 * s, .072 + .928 * k + .072 * s) * c;
+  c = clamp(c, 0., 1.) + (h(floor(gl_FragCoord.xy)) - .5) * .02;
+  gl_FragColor = vec4(c, 1.);
+}`;
+const gl = bg.getContext('webgl', {alpha: false, antialias: false, depth: false, stencil: false});
+let U = null, bctx = null, lutLook = -1;
+if (gl) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+  gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    U = {}; for (const k of ['R', 'T', 'PH', 'RAD', 'K', 'ANG', 'DEN', 'HUE']) U[k] = gl.getUniformLocation(pr, k);
+  }
+} else bctx = bg.getContext('2d');
+function uploadLook() {                                             // cyclic Catmull-Rom through the look's colours
+  lutLook = set.look;
+  const P = LOOKS[set.look].pal, m = P.length, lut = new Uint8Array(256 * 4);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 256 * m, k = Math.floor(x), f = x - k, p0 = P[(k + m - 1) % m], p1 = P[k % m], p2 = P[(k + 1) % m], p3 = P[(k + 2) % m];
+    for (let c = 0; c < 3; c++) lut[i * 4 + c] = clamp(.5 * (2 * p1[c] + (p2[c] - p0[c]) * f + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * f * f + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * f * f * f), 0, 255);
+    lut[i * 4 + 3] = 255;
+  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut);
+}
+function drawBG(t, ph, rad, k) {
+  if (U) {
+    if (lutLook !== set.look) uploadLook();
+    gl.viewport(0, 0, bg.width, bg.height);
+    gl.uniform2f(U.R, bg.width, bg.height); gl.uniform1f(U.T, t % 1000); gl.uniform1f(U.PH, ph - Math.floor(ph));
+    gl.uniform1f(U.RAD, rad); gl.uniform1f(U.K, k); gl.uniform1f(U.ANG, set.angle * Math.PI / 180);
+    gl.uniform1f(U.DEN, set.density); gl.uniform1f(U.HUE, set.hue * Math.PI / 180); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  } else if (bctx) {                                                // no WebGL: plain scrolling bands
+    const P = LOOKS[set.look].pal, h = bg.height / set.density, off = ph - Math.floor(ph);
+    for (let j = -1; j * h < bg.height + h; j++) {
+      const y0 = (j + off) * h, g = bctx.createLinearGradient(0, y0, 0, y0 + h);
+      P.forEach((p, i) => g.addColorStop(i / P.length, `rgb(${p})`)); g.addColorStop(1, `rgb(${P[0]})`);
+      bctx.fillStyle = g; bctx.fillRect(0, y0, bg.width, h);
+    }
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(bg, 0, 0, W, H);
+}
+
+let W = 0, H = 0, M = 0, D = 1, SAT = 0, SAB = 0;
 function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = cv.width = Math.round(innerWidth * DPR); H = cv.height = Math.round(innerHeight * DPR);
-  U = Math.min(W, H) / 720;
-  band = document.createElement('canvas'); band.width = 1; band.height = H;
-  bctx = band.getContext('2d'); bimg = bctx.createImageData(1, H);
-}
-function makeTexture() {
-  tex = document.createElement('canvas'); tex.width = tex.height = 512;
-  const t = tex.getContext('2d');
-  for (let i = 0; i < 70; i++) {
-    const x = Math.random() * 512, y = Math.random() * 512, r = 30 + Math.random() * 140, light = Math.random() < .5;
-    const gr = t.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, light ? 'rgba(255,255,255,.35)' : 'rgba(0,10,40,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    t.fillStyle = gr;
-    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { t.save(); t.translate(ox, oy); t.fillRect(x - r, y - r, 2 * r, 2 * r); t.restore(); }
-  }
-  for (let i = 0; i < 1800; i++) {
-    const a = Math.random() * .35;
-    t.fillStyle = Math.random() < .5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * .6})`;
-    const x = Math.random() * 512, y = Math.random() * 512, w = 1 + Math.random() * 26;
-    t.fillRect(x, y, w, 1); if (x + w > 512) t.fillRect(x - 512, y, w, 1);
-  }
-}
-function strand(f = {}) {
-  const r = Math.random();
-  f.kind = r < .7 ? 0 : r < .88 ? 1 : 2;
-  f.x = Math.random(); f.y = Math.random();
-  const len = 10 * Math.pow(18, Math.random()), n = f.kind === 2 ? 9 : 4 + (Math.random() * 4 | 0);
-  let a = Math.random() * TAU, x = 0, y = 0, p = [0, 0];
-  for (let i = 1; i < n; i++) {
-    if (f.kind === 2) { p.push((Math.random() - .5) * 9, (Math.random() - .5) * 6); continue; }
-    a += (Math.random() - .5) * 1.2; x += Math.cos(a) * len / (n - 1); y += Math.sin(a) * len / (n - 1); p.push(x, y);
-  }
-  if (f.kind !== 2) {
-    const q = [p[0], p[1]];
-    for (let k = 0; k < p.length / 2 - 1; k++) {
-      const x0 = p[2 * k], y0 = p[2 * k + 1], x1 = p[2 * k + 2], y1 = p[2 * k + 3];
-      q.push(.75 * x0 + .25 * x1, .75 * y0 + .25 * y1, .25 * x0 + .75 * x1, .25 * y0 + .75 * y1);
-    }
-    q.push(p[p.length - 2], p[p.length - 1]); p = q;
-  }
-  f.p = p; f.w = .5 + Math.random() * 1.7; f.a = .4 + Math.random() * .5;
-  f.vx = (Math.random() - .5) * .01; f.vy = (Math.random() - .5) * .02;
-  return f;
-}
-for (let i = 0; i < 160; i++) strands.push(strand());
-
-function form(i) {
-  if (cache.has(i)) return cache.get(i);
-  const cs = [];
-  let pts = [];
-  for (let k = OFF[i]; k < OFF[i + 1]; k += 2) {
-    if (BYTES[k] === 255 && BYTES[k + 1] === 255) { if (pts.length >= 6) cs.push(pts); pts = []; }
-    else pts.push(BYTES[k] * .4, BYTES[k + 1] * .4);
-  }
-  const path = new Path2D(), segs = [];
-  for (const p of cs) {
-    const n = p.length / 2;
-    path.moveTo((p[2 * n - 2] + p[0]) / 2, (p[2 * n - 1] + p[1]) / 2);
-    for (let k = 0; k < n; k++) {
-      const j = (k + 1) % n;
-      path.quadraticCurveTo(p[2 * k], p[2 * k + 1], (p[2 * k] + p[2 * j]) / 2, (p[2 * k + 1] + p[2 * j + 1]) / 2);
-    }
-    path.closePath();
-    for (let a = 0; a < n; a += 5) {
-      const seg = [];
-      for (let k = a; k <= a + 6 && k <= n; k++) seg.push(p[2 * (k % n)], p[2 * (k % n) + 1]);
-      if (seg.length >= 4) segs.push(seg);
-    }
-  }
-  const f = {path, segs};
-  cache.set(i, f);
-  if (cache.size > 80) cache.delete(cache.keys().next().value);
-  return f;
+  D = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.width = Math.round(innerWidth * D); H = cv.height = Math.round(innerHeight * D); M = Math.min(W, H);
+  bg.width = Math.max(2, Math.round(innerWidth * D * .5)); bg.height = Math.max(2, Math.round(innerHeight * D * .5));
+  const cs = getComputedStyle(document.documentElement);
+  SAT = (parseFloat(cs.getPropertyValue('--st')) || 0) * D; SAB = (parseFloat(cs.getPropertyValue('--sb')) || 0) * D;
+  panel.length = 0;
 }
 
-function drawBack(L, dt, now) {
-  if (!L.bands) { g.fillStyle = L.bg; g.fillRect(0, 0, W, H); return; }
-  phase += dt * (.12 + lv.bass * .9) * (.25 + set.drift * 1.5) * (now < rev ? -.6 : 1) * (.7 + Math.random() * .6);
-  const d = bimg.data, C = L.bands;
-  for (let y = 0; y < H; y++) {
-    const t = y / H;
-    let v = .5 + .45 * Math.sin(TAU * (2 * t + phase)) + .14 * Math.sin(TAU * (4.7 * t - 1.3 * phase + .3));
-    v = clamp(v); v = v * v * (3 - 2 * v);
-    const s = v < .5 ? 0 : 1, k = v < .5 ? v * 2 : (v - .5) * 2, o = y * 4;
-    for (let c = 0; c < 3; c++) d[o + c] = C[s][c] + (C[s + 1][c] - C[s][c]) * k;
-    d[o + 3] = 255;
-  }
-  bctx.putImageData(bimg, 0, 0);
-  g.drawImage(band, 0, 0, W, H);
-  if (L.tex) {
-    const o = Math.random() * 24 | 0;
-    g.save(); g.globalAlpha = L.tex; g.translate(-o, -o);
-    g.fillStyle = g.createPattern(tex, 'repeat'); g.fillRect(0, 0, W + 24, H + 24); g.restore();
-  }
-}
-function drawRings(now) {
-  for (let i = rings.length - 1; i >= 0; i--) {
-    const r = rings[i], age = now - r.t;
-    if (age > 1.3) { rings.splice(i, 1); continue; }
-    const a = (1 - age / 1.3) * r.s, R = Math.min(W, H) * (.1 + age * .5), x = W / 2, y = H / 2;
-    const gr = g.createRadialGradient(x, y, 0, x, y, R * 1.3);
-    gr.addColorStop(0, `rgba(196,236,242,${.32 * a})`); gr.addColorStop(.62, `rgba(183,227,235,${.22 * a})`);
-    gr.addColorStop(.78, `rgba(33,66,172,${.55 * a})`); gr.addColorStop(1, 'rgba(33,66,172,0)');
-    g.fillStyle = gr; g.fillRect(x - R * 1.3, y - R * 1.3, R * 2.6, R * 2.6);
-  }
-}
-function drawStrands(L, dt) {
-  const n = Math.min(strands.length, Math.round((26 + lv.high * 80) * (.45 + set.drift * 1.1)));
-  g.lineCap = 'round';
+/* ---------- the catalogue: every published vector, ~3 000 ranked for the centre ---------- */
+let LIB = null;
+fetch('lib.json').then((r) => r.json()).then((d) => {
+  const raw = atob(d.b64), u8 = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+  const v = new DataView(u8.buffer), n = v.getUint32(0, true), figs = [], center = [[], [], [], []], gods = [];
+  let o = 4;
   for (let i = 0; i < n; i++) {
-    const f = strands[i];
-    if (Math.random() < .05 + lv.high * .1) strand(f);
-    f.x = (f.x + f.vx * dt + 1) % 1; f.y = (f.y + f.vy * dt + 1) % 1;
-    const ox = f.x * W + (Math.random() - .5) * 2 * U, oy = f.y * H + (Math.random() - .5) * 2 * U, p = f.p, m = p.length / 2;
-    g.strokeStyle = g.fillStyle = `rgba(${L.fleck},${f.a})`;
-    if (f.kind === 2) {
-      for (let k = 0; k < m; k++) { g.beginPath(); g.arc(ox + p[2 * k] * U, oy + p[2 * k + 1] * U, (.8 + Math.random()) * U, 0, TAU); g.fill(); }
-      continue;
+    const fl = v.getUint8(o), nc = v.getUint8(o + 1), cons = []; o += 2;
+    for (let c = 0; c < nc; c++) {
+      const np = v.getUint16(o, true), a = new Int16Array(np * 2); let x = v.getInt16(o + 2, true), y = v.getInt16(o + 4, true); o += 6;
+      a[0] = x; a[1] = y;
+      for (let j = 1; j < np; j++) { x += v.getInt8(o); y += v.getInt8(o + 1); o += 2; a[2 * j] = x; a[2 * j + 1] = y; }
+      cons.push(a);
     }
-    for (let k = 0; k < m - 1; k++) {
-      if (f.kind === 1 && k % 3) continue;
-      g.lineWidth = Math.max(.4, f.w * (.25 + .75 * Math.sin(Math.PI * (k + .5) / (m - 1)))) * U;
-      g.beginPath(); g.moveTo(ox + p[2 * k] * U, oy + p[2 * k + 1] * U); g.lineTo(ox + p[2 * k + 2] * U, oy + p[2 * k + 3] * U); g.stroke();
-    }
+    const f = {cl: fl & 3, cons}; figs.push(f);
+    if (fl & 4) center[fl & 3].push(f);
+    if (fl & 8) gods.push(f);
   }
-}
-function drawFigure(L, now) {
-  if (!N) return;
-  const f = form(set.cur), s = set.size * Math.min(W, H) / 100, age = (now - shownAt) * 15;
-  g.save(); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-50, -50);
-  if (!L.frag) { g.fillStyle = `rgb(${L.ink})`; g.fill(f.path, 'evenodd'); g.restore(); return; }
-  const vis = Math.min(1, .55 + lv.mid * .45) * (age < 1 ? .3 : age < 2 ? .55 : age < 3 ? .8 : 1);
-  g.lineCap = g.lineJoin = 'round'; g.lineWidth = 1.8 * U / s;
-  g.strokeStyle = `rgba(${L.ink},.95)`; g.shadowColor = `rgba(${L.ink},.55)`; g.shadowBlur = (2 + lv.mid * 7) * U;
-  g.beginPath();
-  for (const p of f.segs) {
-    if (Math.random() > vis) continue;
-    const m = p.length / 2;
-    g.moveTo(p[0], p[1]);
-    for (let k = 1; k < m - 1; k++) g.quadraticCurveTo(p[2 * k], p[2 * k + 1], (p[2 * k] + p[2 * k + 2]) / 2, (p[2 * k + 1] + p[2 * k + 3]) / 2);
-    g.lineTo(p[2 * m - 2], p[2 * m - 1]);
-  }
-  g.stroke(); g.restore();
-}
-function drawUi(L, now) {
-  const w = Math.max(2, 2 * DPR), m = 14 * DPR;
-  g.fillStyle = `rgb(${L.ink})`;
-  const show = (k, fn) => { const age = now - (hints[k] || -9); if (age < 1.2) { g.globalAlpha = .9 * (1 - age / 1.2); fn(); g.globalAlpha = 1; } };
-  show('size', () => g.fillRect(W - m - w, H - m - (H - 2 * m) * set.size / .95, w, (H - 2 * m) * set.size / .95));
-  show('drift', () => g.fillRect(m, H - m - (H - 2 * m) * set.drift, w, (H - 2 * m) * set.drift));
-  show('sens', () => { for (let k = 0; k < 4; k++) if (k <= Math.min(3, set.sens * 4 | 0)) g.fillRect(m + k * 22 * DPR, H - m - 10 * DPR, 14 * DPR, w * 2); });
-  if (loaded && audio.duration) {
-    g.globalAlpha = now - (hints.seek || -9) < 1.5 ? .85 : .22;
-    g.fillRect(0, H - w, W * audio.currentTime / audio.duration, w); g.globalAlpha = 1;
-  }
-  if (rec) { g.fillStyle = '#e5322d'; g.beginPath(); g.arc(W - 26 * DPR, 26 * DPR, (5 + 2 * Math.sin(now * 6)) * DPR, 0, TAU); g.fill(); }
-  saveBtn = null;
-  if (recBlob && !rec) {
-    const r = 26 * DPR, x = W / 2, y = H - 64 * DPR;
-    saveBtn = {x, y, r};
-    g.fillStyle = `rgb(${L.ink})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-    g.strokeStyle = `rgb(${L.arrow})`; g.lineWidth = 3 * DPR; g.lineCap = g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(x, y - 11 * DPR); g.lineTo(x, y + 9 * DPR); g.moveTo(x - 8 * DPR, y + 1 * DPR); g.lineTo(x, y + 9 * DPR); g.lineTo(x + 8 * DPR, y + 1 * DPR); g.stroke();
-  }
-}
-function next(now) { if (N) { set.cur = (set.cur + 1) % N; shownAt = now; window.__vis.cuts++; } }
+  LIB = {figs, center, gods};
+}).catch(() => {});
 
-function tempo(now) {
+const cache = new Map();
+function prep(fig) {                                                // split each outline into short pieces that can fly apart
+  let P = cache.get(fig);
+  if (P) { cache.delete(fig); cache.set(fig, P); return P; }
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const c of fig.cons) for (let i = 0; i < c.length; i += 2) { x0 = Math.min(x0, c[i]); x1 = Math.max(x1, c[i]); y0 = Math.min(y0, c[i + 1]); y1 = Math.max(y1, c[i + 1]); }
+  const segs = [], full = new Path2D();
+  const piece = (pts) => {
+    const n = pts.length / 2; let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { cx += pts[2 * i]; cy += pts[2 * i + 1]; }
+    cx /= n; cy /= n;
+    const path = new Path2D();
+    for (let i = 0; i < n; i++) path[i ? 'lineTo' : 'moveTo']((pts[2 * i] - cx) / 1000, (pts[2 * i + 1] - cy) / 1000);
+    const a = Math.hypot(cx, cy) < 40 ? rnd() * TAU : Math.atan2(cy, cx) + (rnd() - .5) * 1.2;
+    segs.push({path, cx: cx / 1000, cy: cy / 1000, dx: Math.cos(a), dy: Math.sin(a), dist: .25 + rnd() * .55, rot: (rnd() - .5) * 2.6,
+      delay: rnd() * .08, band: Math.min(7, Math.floor((y1 - cy) / Math.max(1, y1 - y0) * 8)), r: rnd()});
+  };
+  for (const c of fig.cons) {
+    const n = c.length / 2;
+    full.moveTo(c[0] / 1000, c[1] / 1000);
+    for (let i = 1; i < n; i++) full.lineTo(c[2 * i] / 1000, c[2 * i + 1] / 1000);
+    full.closePath();
+    let pts = [c[0], c[1]], acc = 0;
+    for (let i = 1; i <= n; i++) {
+      const j = i % n, x = c[2 * j], y = c[2 * j + 1];
+      acc += Math.hypot(x - pts[pts.length - 2], y - pts[pts.length - 1]); pts.push(x, y);
+      if (acc >= 70 || i === n) { piece(pts); pts = [x, y]; acc = 0; }
+    }
+  }
+  P = {segs, full, w: Math.max(.2, (x1 - x0) / 1000), h: Math.max(.2, (y1 - y0) / 1000), sx: rnd() * .3, sy: rnd() * .3};
+  cache.set(fig, P); if (cache.size > 260) cache.delete(cache.keys().next().value);
+  return P;
+}
+function outline(fig, size) {                                       // whole figure as one small path, for the swarm
+  const p = new Path2D(), k = size / 1000;
+  for (const c of fig.cons) { p.moveTo(c[0] * k, c[1] * k); for (let i = 2; i < c.length; i += 2) p.lineTo(c[i] * k, c[i + 1] * k); p.closePath(); }
+  return p;
+}
+const pickFrom = (list) => list[(rnd() * list.length) | 0];
+function stroke3(path, s, a) {                                      // the carved line: bloom, fringe, core
+  const core = Math.max(1.2, M / 330);
+  ctx.lineCap = 'butt';
+  ctx.globalAlpha = a * .13; ctx.strokeStyle = tint('bloom'); ctx.lineWidth = core * 4.5 / s; ctx.stroke(path);
+  ctx.globalAlpha = a * .2; ctx.strokeStyle = tint('fringe'); ctx.lineWidth = core * 2.3 / s; ctx.stroke(path);
+  ctx.lineCap = 'round'; ctx.globalAlpha = a; ctx.strokeStyle = tint('line'); ctx.lineWidth = core / s; ctx.stroke(path);
+}
+
+/* one figure in the middle, assembling from flying pieces */
+const PRIOR = [1, 1.15, 1.25, .55];                                 // ship, animal, human, sun
+const figs = [], catAvg = [.3, .3, .3, .3];
+function pickCat() {                                                // the band group that stands out picks the kind of figure
+  const g = [0, 2, 4, 6].map((b) => (S[b] + S[b + 1]) / 2);
+  const w = g.map((v, i) => Math.pow(v / Math.max(.05, catAvg[i]), 3) * PRIOR[i]);
+  let r = rnd() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < 4; i++) if ((r -= w[i]) <= 0) return i;
+  return 2;
+}
+function newFigure(t) {
+  const cl = pickCat();
+  for (const o of figs) if (o.died == null) o.died = t;
+  figs.push({P: prep(pickFrom(LIB.center[cl])), born: t, died: null, cl});
+}
+function drawOutline(o, t, alpha) {
+  const P = o.P, m = M * set.size * Math.min(.42 / P.h, .56 / P.w) * (o.cl === 3 ? .8 : 1) * (1 + (reduce ? 0 : .035) * kickR);
+  const X = W / 2 + Math.sin(t * .31) * M * .012, Y = H / 2 + Math.sin(t * .23 + 1) * M * .01;
+  const asm = clamp(period ? period * .45 : .26, .14, .3), flick = .12 * S[7] * set.react;
+  ctx.lineJoin = 'round';
+  for (const s of P.segs) {
+    let k = reduce ? 1 : clamp((t - o.born - s.delay) / asm); k = 1 - (1 - k) ** 3;
+    let off = (1 - k) * s.dist, rot = (1 - k) * s.rot, a = alpha * clamp(k * 1.5 + .1);
+    if (o.died != null) { const d = clamp((t - o.died - s.delay * .5) / .3); off += d * d * s.dist * .9; rot += d * s.rot * .6; a *= (1 - d) * (1 - d); }
+    if (a < .01 || (!reduce && (s.r + t * 7.3) % 1 < flick)) continue;   // highs make the line flicker
+    const g = 1 + EQ[s.band] * .09 * set.react;                     // equaliser: each height band of the figure swells with its frequency band
+    const x = X + (s.cx * g + s.dx * off) * m, y = Y + (s.cy * g + s.dy * off) * m, c = Math.cos(rot) * m, sn = Math.sin(rot) * m;
+    ctx.setTransform(c, sn, -sn, c, x, y); stroke3(s.path, m, a);
+  }
+}
+
+/* a whole rock panel: rows are frequency bands, bass ships at the bottom, sun signs at the top */
+const panel = [];
+function layoutPanel() {
+  const cols = W > H * 1.2 ? 6 : W > H * .8 ? 5 : 3, rows = 4, cw = W / cols, ch = (H - SAT - SAB) * .84 / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const cl = 3 - r;
+    panel.push({x: cw * (c + .5 + (rnd() - .5) * .25), y: SAT + (H - SAT - SAB) * .08 + ch * (r + .5 + (rnd() - .5) * .2), s: Math.min(cw, ch) * .78,
+      cl, band: Math.min(7, 2 * cl + (c % 2)), P: null, born: -9, old: null, died: -9});
+  }
+}
+function swapPanel(t, n) {
+  if (!panel.length) layoutPanel();
+  for (let i = 0; i < n; i++) {
+    const c = pickFrom(panel);
+    c.old = c.P; c.died = t; c.P = prep(pickFrom(LIB.center[c.cl])); c.born = t;
+  }
+}
+function drawPanel(t, alpha) {
+  if (!panel.length) layoutPanel();
+  for (const c of panel) if (!c.P) { c.P = prep(pickFrom(LIB.center[c.cl])); c.born = t - rnd() * .3; }
+  ctx.lineJoin = 'round';
+  for (const c of panel) {
+    const e = EQ[c.band] * set.react, lit = .32 + .68 * clamp(S[c.band] * 1.4);
+    const draw1 = (P, a, k) => {
+      if (a < .01) return;
+      const m = c.s * Math.min(1 / P.h, 1.25 / P.w) * (k * (1 + .1 * e));
+      ctx.setTransform(m, 0, 0, m, c.x, c.y); stroke3(P.full, m, a);
+    };
+    if (c.old) draw1(c.old, alpha * lit * (1 - clamp((t - c.died) / .3)), 1 + .15 * clamp((t - c.died) / .3));
+    const k = clamp((t - c.born) / .25);
+    draw1(c.P, alpha * lit * k, .85 + .15 * (1 - (1 - k) ** 3));
+  }
+}
+
+/* a god: the tallest human figures, white and pecked, inside the rings */
+let speck = null, speckTint = null, speckKey = '';
+function drawGod(fig, alpha, t) {
+  const P = prep(fig), sc = Math.min(H * .58 / P.h, W * .9) * set.size * (1 + (reduce ? 0 : .03) * kickR), ink = tint('speck');
+  if (!speck) {
+    speck = document.createElement('canvas'); speck.width = speck.height = 512; const g = speck.getContext('2d'); g.fillStyle = '#fff';
+    for (let i = 0; i < 900; i++) { const r = 1 + Math.pow(rnd(), 2.6) * 13; g.beginPath(); g.ellipse(rnd() * 512, rnd() * 512, r, r * (.35 + rnd() * .8), rnd() * TAU, 0, TAU); g.fill(); }
+  }
+  if (speckKey !== tintKey + ink) {
+    speckKey = tintKey + ink; speckTint = document.createElement('canvas'); speckTint.width = speckTint.height = 512;
+    const g = speckTint.getContext('2d'); g.drawImage(speck, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = ink; g.fillRect(0, 0, 512, 512);
+  }
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.setTransform(sc, 0, 0, sc, W / 2, H / 2 + Math.sin(t * 5.2 * set.speed) * M * .006);
+  ctx.fillStyle = tint('fill'); ctx.fill(P.full, 'evenodd');
+  ctx.save(); ctx.clip(P.full, 'evenodd'); ctx.globalAlpha = alpha * .9; ctx.drawImage(speckTint, -.75 + P.sx, -.75 + P.sy, 1.2, 1.2); ctx.restore();
+  ctx.lineJoin = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(2, M / 160) / sc; ctx.stroke(P.full);
+  ctx.restore();
+}
+
+/* rings that leave the centre on each kick */
+const rings = [];
+function drawRings(t, alpha) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = rings.length - 1; i >= 0; i--) {
+    const r = rings[i], age = t - r.t;
+    if (age > 1.3) { rings.splice(i, 1); continue; }
+    const a = (1 - age / 1.3) * r.s * alpha, R = M * (.1 + age * .5), x = W / 2, y = H / 2, g = ctx.createRadialGradient(x, y, 0, x, y, R * 1.3);
+    g.addColorStop(0, tint('light')); g.addColorStop(.62, tint('light')); g.addColorStop(.78, tint('dark')); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = .3 * a; ctx.fillStyle = g; ctx.fillRect(x - R * 1.3, y - R * 1.3, R * 2.6, R * 2.6);
+  }
+}
+
+/* painted labyrinth tunnel at the biggest lifts in the track */
+function drawLab(u, seed) {
+  const a = sstep(0, .07, u) * (1 - sstep(.72, 1, u)); if (a <= 0) return;
+  const hs = (i) => { const x = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453; return x - Math.floor(x) - .5; };
+  ctx.setTransform(1, 0, 0, 1, W / 2, H / 2); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (let k = 0; k < 11; k++) {
+    const s = M * .07 * Math.pow(1.5, k + u * 3.4 - 1); if (s < M * .015 || s > Math.max(W, H)) continue;
+    const lw = s * .17, ax = s * 1.32, j = (i) => hs(k * 13 + i) * s * .07;
+    const p = new Path2D(); p.moveTo(-ax + j(1), -s + j(2)); p.lineTo(ax + j(3), -s + j(4)); p.lineTo(ax + j(5), s + j(6)); p.lineTo(-ax + j(7), s + j(8)); p.closePath();
+    const f = a * sstep(M * .015, M * .07, s), odd = k % 2;
+    ctx.globalAlpha = f * (odd ? .45 : .82); ctx.strokeStyle = tint(odd ? 'light' : 'dark'); ctx.lineWidth = lw; ctx.stroke(p);
+    ctx.translate(lw * .12, -lw * .08);
+    ctx.globalAlpha = f * .3; ctx.strokeStyle = tint(odd ? 'bloom' : 'ink'); ctx.lineWidth = lw * .55; ctx.stroke(p);
+    ctx.translate(-lw * .12, lw * .08);
+  }
+}
+
+/* swarm toward the viewer: charcoal hairs and small carvings from the whole catalogue */
+const SW = [];
+function scratchPath() {
+  const n = 4 + ((rnd() * 8) | 0), seg = .018 + rnd() * .03, kink = rnd() < .3, pts = [];
+  let a = rnd() * TAU, x = 0, y = 0, mx = 0, my = 0;
+  for (let i = 0; i < n; i++) { pts.push(x, y); mx += x / n; my += y / n; a += kink && i === n >> 1 ? (rnd() < .5 ? -1 : 1) * (1.4 + rnd() * 1.2) : (rnd() - .5) * 1.1; x += Math.cos(a) * seg; y += Math.sin(a) * seg; }
+  const path = new Path2D(); path.moveTo(pts[0] - mx, pts[1] - my);
+  for (let i = 2; i < pts.length - 2; i += 2) path.quadraticCurveTo(pts[i] - mx, pts[i + 1] - my, (pts[i] + pts[i + 2]) / 2 - mx, (pts[i + 1] + pts[i + 3]) / 2 - my);
+  path.lineTo(pts[pts.length - 2] - mx, pts[pts.length - 1] - my);
+  return path;
+}
+function particle(far) {
+  const glyph = !!LIB && rnd() < .45;
+  let x, y; do { x = (rnd() * 2 - 1) * 1.7; y = (rnd() * 2 - 1) * 1.05; } while (Math.abs(x) < .22 && Math.abs(y) < .22 && rnd() < .8);
+  return {glyph, path: glyph ? outline(pickFrom(LIB.figs), .16 + rnd() * .2) : scratchPath(), x, y,
+    z: far ? 2.6 + rnd() * .5 : .4 + rnd() * 2.7, r: glyph ? (rnd() - .5) * .8 : rnd() * TAU, vr: (rnd() - .5) * (glyph ? .2 : .5), w: .7 + rnd(), dash: !glyph && rnd() < .2};
+}
+function drawSwarm(dt, speed) {
+  const want = Math.round(34 * set.dust), F = M * .5, ink = tint('ink'), soft = tint('soft');
+  while (SW.length < want) SW.push(particle(false));
+  SW.length = Math.min(SW.length, want);
+  ctx.lineJoin = 'round';
+  for (let i = 0; i < SW.length; i++) {
+    const s = SW[i]; s.z -= dt * speed; s.r += s.vr * dt;
+    const sc = F / s.z, X = W / 2 + s.x * sc, Y = H / 2 + s.y * sc;
+    if (s.z < .25 || Math.abs(X - W / 2) > W * .8 || Math.abs(Y - H / 2) > H * .8) { SW[i] = particle(true); continue; }
+    const a = clamp((3.1 - s.z) / .6) * clamp((s.z - .25) / .2), near = clamp((.85 - s.z) / .45);
+    const lw = (s.glyph ? .8 + .5 * s.w : 1.1 + 1.3 * s.w) * (M / 720) * Math.pow(1.2 / s.z, .55), c = Math.cos(s.r) * sc, sn = Math.sin(s.r) * sc;
+    ctx.setTransform(c, sn, -sn, c, X, Y); ctx.lineCap = 'round';
+    ctx.setLineDash(s.dash ? [.012, .016] : []);
+    if (near < 1) {
+      ctx.globalAlpha = a * (1 - near) * (s.glyph ? .62 : .78); ctx.strokeStyle = ink; ctx.lineWidth = lw / sc; ctx.stroke(s.path);
+      ctx.globalAlpha *= .55; ctx.lineWidth = lw * .5 / sc; ctx.translate(.7 / sc, -.5 / sc); ctx.stroke(s.path);
+    }
+    if (near > 0) {                                                 // too close: out of focus and soft
+      ctx.strokeStyle = soft;
+      ctx.globalAlpha = a * near * .22; ctx.lineWidth = lw * 4 / sc; ctx.stroke(s.path);
+      ctx.globalAlpha = a * near * .1; ctx.lineWidth = lw * 8 / sc; ctx.stroke(s.path);
+    }
+  }
+  ctx.setLineDash([]);
+}
+
+/* ---------- audio ---------- */
+let AC = null, an = null, fbuf = null, prevLog = null, plan = null, url = null, loadTok = 0, hasTrack = false, unlocked = false, name = 'petroglyf';
+const EDGES = [40, 90, 180, 350, 700, 1400, 2800, 5600, 12000];
+const E = new Float32Array(8), S = new Float32Array(8), HI = new Float32Array(8).fill(-30), LO = new Float32Array(8).fill(-80);
+const EQ = new Float32Array(8), EQV = new Float32Array(8);
+let loud = 0, kick = 0, kickR = 0, kickNow = false, onset = false, fluxMu = 0, fluxSd = 0, lastOnset = -9, lastKick = -9, lowAvg = 0;
+let period = 0, conf = 0, anchor = 0, lastTempo = -9;
+const env = [];
+window.__vis = {bpm: 0, conf: 0, cuts: 0};
+function ensureAudio() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!AC && C) {
+    AC = new C(); const src = AC.createMediaElementSource(au); an = AC.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0;
+    src.connect(an); an.connect(AC.destination); fbuf = new Float32Array(an.frequencyBinCount); prevLog = new Float32Array(an.frequencyBinCount);
+  }
+  if (AC && AC.state !== 'running') AC.resume().catch(() => {});
+}
+function unlock() {                                                 // iOS: a silent play inside the tap lets the chosen file start later
+  if (unlocked || hasTrack) return; unlocked = true;
+  const n = 800, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => { for (let i = 0; i < 4; i++) b.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  au.src = URL.createObjectURL(new Blob([b.buffer], {type: 'audio/wav'}));
+  const p = au.play(); if (p && p.then) p.then(() => { if (!hasTrack) au.pause(); }).catch(() => {});
+}
+function tempo(now) {                                               // beat period and phase from the last 8 s of onset strength
   const B = new Float32Array(400), t0 = now - 8;
   for (const [t, v] of env) { const k = Math.floor((t - t0) * 50); if (k >= 0 && k < 400) B[k] += v; }
   let mean = 0; for (const v of B) mean += v; mean /= 400;
   let e0 = 1e-9; for (let k = 0; k < 400; k++) { B[k] = Math.max(0, B[k] - mean); e0 += B[k] * B[k]; }
-  const S = new Float32Array(52);
-  let best = 0, bestL = 0;
+  const A = new Float32Array(52); let best = 0, bestL = 0;
   for (let L = 16; L <= 51; L++) {
     let s = 0; for (let k = L; k < 400; k++) s += B[k] * B[k - L];
-    S[L] = s;
-    const sc = s * Math.exp(-.5 * (Math.log2(3000 / L / 120) / .6) ** 2);
+    A[L] = s; const sc = s * Math.exp(-.5 * (Math.log2(3000 / L / 120) / .6) ** 2);
     if (L >= 17 && L <= 50 && sc > best) { best = sc; bestL = L; }
   }
   conf = best / e0;
   if (!bestL) return;
-  const den = S[bestL - 1] - 2 * S[bestL] + S[bestL + 1];
-  const Lr = bestL + (den < 0 ? clamp(.5 * (S[bestL - 1] - S[bestL + 1]) / den, -.5, .5) : 0);
+  const den = A[bestL - 1] - 2 * A[bestL] + A[bestL + 1];
+  const Lr = bestL + (den < 0 ? clamp(.5 * (A[bestL - 1] - A[bestL + 1]) / den, -.5, .5) : 0);
   period = Lr / 50;
   let bo = 0, bs = -1;
   for (let o = 0; o < Math.round(Lr); o++) { let s = 0; for (let j = 0; 399 - o - Math.round(j * Lr) >= 0; j++) s += B[399 - o - Math.round(j * Lr)]; if (s > bs) { bs = s; bo = o; } }
   anchor = t0 + (399 - bo) / 50;
-  const step = period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)];
-  nextCut = anchor + Math.ceil((now - anchor) / step) * step;
   window.__vis.bpm = Math.round(60 / period); window.__vis.conf = +conf.toFixed(3);
 }
-function analyse(now) {
-  if (!an || audio.paused) {
-    for (const k in lv) lv[k] *= .9;
-    if (!loaded) {
-      if (now - idleSwap > 1.4) { idleSwap = now; next(now); }
-      if (now - idleRing > 2.4) { idleRing = now; rings.push({t: now, s: .45}); }
+function analyse(dt, t, live) {
+  onset = kickNow = false;
+  if (live) {
+    an.getFloatFrequencyData(fbuf);
+    const hz = AC.sampleRate / an.fftSize, top = Math.min(fbuf.length, Math.ceil(12000 / hz));
+    let flux = 0;
+    for (let i = 2; i < top; i++) { const v = Math.log1p(1000 * Math.pow(10, fbuf[i] / 20)); if (v > prevLog[i]) flux += v - prevLog[i]; prevLog[i] = v; }
+    flux /= top - 2;
+    env.push([t, flux]); while (env.length && env[0][0] < t - 10) env.shift();
+    if (t - lastTempo > 1.5) { lastTempo = t; tempo(t); }
+    for (let b = 0; b < 8; b++) {
+      const i0 = Math.max(1, Math.floor(EDGES[b] / hz)), i1 = Math.max(i0 + 1, Math.ceil(EDGES[b + 1] / hz));
+      let p = 0; for (let i = i0; i < i1; i++) p += Math.pow(10, fbuf[i] / 10);
+      const db = 10 * Math.log10(p / (i1 - i0) + 1e-12);
+      HI[b] = Math.max(db, HI[b] - dt * 1.5); LO[b] = Math.min(db, LO[b] + dt * .8); if (HI[b] - LO[b] < 20) LO[b] = HI[b] - 20;
+      E[b] = Math.pow(clamp((db - LO[b]) / (HI[b] - LO[b])), 1.6);
     }
-    return;
+    if (flux > fluxMu + 2.2 * fluxSd + .004 && t - lastOnset > .11) { onset = true; lastOnset = t; }
+    const a = 1 - Math.exp(-dt / .6); fluxMu += (flux - fluxMu) * a; fluxSd += (Math.abs(flux - fluxMu) - fluxSd) * a;
+    const low = (E[0] + E[1]) / 2;
+    if (low - lowAvg > .16 && t - lastKick > .14) { kickNow = true; kick = 1; lastKick = t; EQV[0] += 5; EQV[1] += 4; rings.push({t, s: .55 + low * .45}); if (rings.length > 3) rings.shift(); }
+    lowAvg += (low - lowAvg) * (1 - Math.exp(-dt / .3));
+  } else {
+    for (let b = 0; b < 8; b++) E[b] = .22 + .14 * Math.sin(t * (.7 + b * .13) + b * 1.7);
+    if (t - lastOnset > 2.6) { onset = true; lastOnset = t; rings.push({t, s: .45}); }
   }
-  an.getByteFrequencyData(freq);
-  const hz = actx.sampleRate / 2 / freq.length, bin = f => Math.max(1, Math.round(f / hz)), kb = bin(150);
-  const avg = (a, b) => { let s = 0; for (let k = bin(a); k < bin(b); k++) s += freq[k]; return s / Math.max(1, bin(b) - bin(a)) / 255; };
-  const raw = {bass: avg(30, 150), mid: avg(150, 2000), high: avg(2000, 12000)};
-  for (const k in raw) { peak[k] = Math.max(raw[k], peak[k] * .997, .02); lv[k] = Math.min(1, raw[k] / peak[k]); }
-  let flux = 0, kick = 0;
-  for (let k = 1; k < freq.length; k++) { const d = freq[k] - prevF[k]; if (d > 0) { flux += d; if (k < kb) kick += d; } }
-  prevF.set(freq);
-  env.push([now, flux]);
-  while (env.length && env[0][0] < now - 10) env.shift();
-  if (now - lastTempo > 1.5) { lastTempo = now; tempo(now); }
-  const test = (h, v, kk, gap, last) => {
-    h.push(v); if (h.length > 50) h.shift();
-    const mu = h.reduce((a, b) => a + b, 0) / h.length, sd = Math.sqrt(h.reduce((a, b) => a + (b - mu) ** 2, 0) / h.length);
-    return h.length > 10 && v > mu + kk * sd && v > 4 && now - last > gap;
+  let sum = 0;
+  for (let b = 0; b < 8; b++) {
+    S[b] += (E[b] - S[b]) * (1 - Math.exp(-dt / (E[b] > S[b] ? .03 : .18))); sum += S[b];
+    EQV[b] += (S[b] * S[b] - EQ[b]) * 140 * dt; EQV[b] *= Math.exp(-dt * 8); EQ[b] += EQV[b] * dt;      // springy equaliser
+  }
+  for (let i = 0; i < 4; i++) catAvg[i] += ((S[2 * i] + S[2 * i + 1]) / 2 - catAvg[i]) * (1 - Math.exp(-dt / 8));
+  loud += (sum / 8 - loud) * (1 - Math.exp(-dt / .4));
+  kick *= Math.exp(-dt * 6); kickR = Math.min(1.5, kick * set.react);
+}
+
+/* offline pass over the whole file: sections, lifts for the labyrinth, and where the gods come */
+function decode(buf) {
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!O || !buf || buf.byteLength > 80e6) return null;
+  const oc = new O(1, 2, 22050);
+  return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }).then(makePlan);
+}
+function makePlan(ab) {
+  const hop = Math.round(ab.sampleRate / 10), n = Math.floor(ab.length / hop), dur = ab.duration, L = new Float64Array(n);
+  for (let c = 0; c < ab.numberOfChannels; c++) {
+    const d = ab.getChannelData(c);
+    for (let i = 0; i < n; i++) { let s = 0; for (let j = i * hop, e = j + hop; j < e; j++) s += d[j] * d[j]; L[i] += s / hop; }
+  }
+  const P = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) P[i + 1] = P[i] + 10 * Math.log10(L[i] / ab.numberOfChannels + 1e-10);
+  const mean = (a, b) => { a = Math.max(0, a); b = Math.min(n, b); return b > a ? (P[b] - P[a]) / (b - a) : 0; };
+  const peaks = (score, from, to, gap, min, max) => {
+    const c = []; for (let i = from; i < to; i++) c.push([score(i), i]);
+    c.sort((x, y) => y[0] - x[0]); const out = [];
+    for (const [v, i] of c) { if (v < min || out.length >= max) break; if (out.every((s) => Math.abs(s - i) > gap)) out.push(i); }
+    return out.sort((x, y) => x - y);
   };
-  const onset = test(fluxHist, flux, 2.6 - set.sens * 1.9, .3 - set.sens * .22, lastOn);
-  if (period && conf > .08) {
-    if (now >= nextCut) { next(now); nextCut += period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)]; }
-  } else if (onset) { lastOn = now; next(now); }
-  if (test(bassHist, kick, 1.9, .34, lastKick)) {
-    lastKick = now; rings.push({t: now, s: .55 + lv.bass * .45}); if (rings.length > 3) rings.shift();
-    if (Math.random() < .25) rev = now + .25;
-  }
+  const lab = peaks((i) => mean(i, i + 20) - mean(i - 40, i), 50, n - 25, 300, 5, 2).map((i) => i / 10 - .15);
+  let best = 0, at = dur * .75;
+  for (let i = Math.floor(n * .55); i < n - 200; i++) { const v = mean(i - 40, i) - mean(i, i + 40); if (v > best) { best = v; at = i / 10; } }
+  if (best < 3.5) at = dur * .75;
+  const rad = dur < 45 ? Infinity : clamp(at, dur * .5, dur - 20);
+  const cuts = peaks((i) => Math.abs(mean(i, i + 80) - mean(i - 80, i)), 120, Math.min(n - 80, rad * 10 - 120), 200, 2, 6).map((i) => i / 10);
+  return {lab, rad, cuts};
 }
-function frame(ms) {
-  const now = ms / 1000;
-  analyse(now);
-  if (now - lastDraw >= 1 / 15 - .004) {
-    const dt = lastDraw ? Math.min(now - lastDraw, .2) : 0, L = LOOKS[set.look];
-    lastDraw = now;
-    drawBack(L, dt, now);
-    if (L.rings) drawRings(now);
-    if (L.fleck) drawStrands(L, dt);
-    drawFigure(L, now);
-    drawUi(L, now);
-  }
-  requestAnimationFrame(frame);
+function sceneAt(at) {                                              // 0 one figure, 1 rock panel, 2 god in rings
+  if (set.mode) return [set.mode - 1, set.mode - 1, 1];
+  if (!plan || !hasTrack) return [0, 0, 1];
+  const b = [0, ...plan.cuts, plan.rad].filter((x) => isFinite(x));
+  let k = 0; while (k + 1 < b.length && at >= b[k + 1]) k++;
+  const kind = (i) => (isFinite(plan.rad) && b[i] >= plan.rad ? 2 : i % 2);
+  return [kind(Math.max(0, k - 1)), kind(k), k ? sstep(b[k], b[k] + 2.5, at) : 1];
 }
 
-const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-function unlock() {
-  if (!actx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    actx = new AC();
-    an = actx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .55;
-    actx.createMediaElementSource(audio).connect(an); an.connect(actx.destination);
-    freq = new Uint8Array(an.frequencyBinCount); prevF = new Uint8Array(an.frequencyBinCount);
-  }
-  actx.resume().catch(() => {});
-  if (!unlocked && !loaded) { unlocked = true; audio.src = SILENT; audio.play().then(() => audio.pause()).catch(() => {}); }
+/* ---------- playback and filming ---------- */
+let lock = null, icon = null, wantPlay = false;
+let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm', recDest = null, saveBtn = null, ignoreClick = 0;
+function play() {
+  ensureAudio();
+  const p = au.play(); if (p && p.catch) p.catch(() => {});        // if blocked, the next tap starts it
+  try { if (navigator.wakeLock && !lock) navigator.wakeLock.request('screen').then((l) => { lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); } catch (e) {}
 }
-const toggle = () => { if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
-function loadFile(f) {
-  if (!f) return;
+au.addEventListener('pause', () => { if (lock) { lock.release().catch(() => {}); lock = null; } });
+function toggle() { wantPlay = false; if (au.paused) play(); else au.pause(); icon = {k: au.paused ? 'pause' : 'play', t: tt}; }
+au.addEventListener('canplay', () => { if (wantPlay && au.paused) play(); wantPlay = false; });
+function load(f) {
   stopRec(); recBlob = null;
-  audio.src = URL.createObjectURL(f); loaded = true; name = (f.name || 'petroglyf').replace(/\.[^.]+$/, '');
-  fluxHist.length = bassHist.length = env.length = 0; period = 0; conf = 0;
-  audio.play().catch(() => {});
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); au.src = url; hasTrack = true; plan = null; wantPlay = true; name = (f.name || 'petroglyf').replace(/\.[^.]+$/, '');
+  env.length = 0; period = 0; conf = 0;
+  const tok = ++loadTok; play();
+  f.arrayBuffer().then(decode).then((p) => { if (tok === loadTok) plan = p; }).catch(() => {});
 }
-fileIn.addEventListener('change', () => loadFile(fileIn.files[0]));
-
-function startRec() {
-  if (!loaded || !window.MediaRecorder || !cv.captureStream) return;
-  if (!recDest) { recDest = actx.createMediaStreamDestination(); an.connect(recDest); }
+const isAudio = (f) => /^audio\//.test(f.type) || /\.(mp3|wav|m4a|aac|ogg|oga|opus|flac)$/i.test(f.name);
+function pick() { ensureAudio(); unlock(); file.click(); }
+file.onchange = () => { const f = file.files[0]; if (f && isAudio(f)) load(f); file.value = ''; };
+function startRec() {                                               // film the whole track from the start, with its sound
+  if (!hasTrack || !AC || !window.MediaRecorder || !cv.captureStream) return;
+  if (!recDest) { recDest = AC.createMediaStreamDestination(); an.connect(recDest); }
   recTrack = cv.captureStream(30).getVideoTracks()[0];
   const stream = new MediaStream([recTrack, ...recDest.stream.getAudioTracks()]);
-  const type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)) || '';
   try { rec = new MediaRecorder(stream, type ? {mimeType: type, videoBitsPerSecond: 16e6, audioBitsPerSecond: 256e3} : {}); } catch (e) { rec = null; return; }
   recChunks = []; recBlob = null;
   const r = rec;
-  r.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+  r.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
   r.onstop = () => {
     const t = r.mimeType || type || 'video/webm';
     recExt = t.includes('mp4') ? 'mp4' : 'webm';
@@ -338,11 +552,11 @@ function startRec() {
     if (recTrack) recTrack.stop();
     rec = null;
   };
-  audio.currentTime = 0; actx.resume().catch(() => {}); audio.play().catch(() => {});
+  au.currentTime = 0; play();
   r.start(1000);
 }
 function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
-audio.addEventListener('ended', stopRec);
+au.addEventListener('ended', stopRec);
 function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else startRec(); }
 function saveRec() {
   if (!recBlob) return;
@@ -356,75 +570,220 @@ function saveRec() {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   recBlob = null;
 }
+function fullscreen() {
+  const d = document, el = d.documentElement;
+  try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {}
+}
 
-cv.addEventListener('click', e => {
-  const now = performance.now();
-  if (now < ignoreClick) return;
-  if (saveBtn && Math.hypot(e.clientX * DPR - saveBtn.x, e.clientY * DPR - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
-  unlock();
-  if (!loaded) { fileIn.click(); return; }
-  if (now - lastClick < 320) { lastClick = 0; toggle(); fileIn.click(); return; }
-  lastClick = now; toggle();
+/* ---------- touch: 1 finger tap, hold and scrub, 2 and 3 fingers for settings ---------- */
+const pts = new Map();
+let gest = null, one = null, seq = null, scrubbing = false, lastTouch = -9, gauge = null, lastMove = performance.now(), moved = false, lp = 0;
+const wake = () => { lastMove = performance.now(); document.body.classList.remove('idle'); };
+const show = (k) => { gauge = {k, t: tt}; save(); };
+function centroid() { let x = 0, y = 0; for (const p of pts.values()) { x += p.x; y += p.y; } return [x / pts.size, y / pts.size]; }
+function spread(c) { let s = 0; for (const p of pts.values()) s += Math.hypot(p.x - c[0], p.y - c[1]); return s / pts.size; }
+function twist() { const a = [...pts.values()]; return Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x); }
+function startGesture() { const c = centroid(); gest = {n: pts.size, c0: c, s0: spread(c), a0: pts.size === 2 ? twist() : 0, snap: {...set}, kind: null}; }
+function applyGesture() {
+  const c = centroid(), dx = c[0] - gest.c0[0], dy = c[1] - gest.c0[1], ratio = spread(c) / Math.max(1, gest.s0);
+  let da = gest.n === 2 ? twist() - gest.a0 : 0; da = Math.atan2(Math.sin(da), Math.cos(da));
+  if (!gest.kind) {                                                 // lock onto the dominant motion, then follow only that
+    const sc = {panH: Math.abs(dx) / 18, panV: Math.abs(dy) / 18, pinch: Math.abs(Math.log(ratio)) / .12, twist: Math.abs(da) / .2};
+    let best = null, bv = 1; for (const k in sc) if (sc[k] > bv) { bv = sc[k]; best = k; }
+    if (!best || (gest.n === 3 && best === 'twist')) return;
+    seq.moved = true; startGesture(); gest.kind = best; return;
+  }
+  const s = gest.snap, w = innerWidth, h = innerHeight, k = gest.kind;
+  if (gest.n === 2) {
+    if (k === 'panV') { set.speed = s.speed * Math.exp(-dy / h * 2.6); show('speed'); }
+    else if (k === 'panH') { set.hue = s.hue + dx / w * 300; show('hue'); }
+    else if (k === 'pinch') { set.size = s.size * ratio; show('size'); }
+    else { set.angle = s.angle + da * 180 / Math.PI; show('angle'); }
+  } else {
+    if (k === 'panV') { set.dust = s.dust - dy / h * 3; show('dust'); }
+    else if (k === 'panH') { set.react = s.react * Math.exp(dx / w * 2.4); show('react'); }
+    else if (k === 'pinch') { set.density = s.density * ratio; show('density'); }
+  }
+}
+addEventListener('pointerdown', (e) => {
+  if (!pts.size) seq = {maxN: 0, moved: false, t0: tt};
+  pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); seq.maxN = Math.max(seq.maxN, pts.size);
+  lastTouch = tt; wake(); clearTimeout(lp);
+  if (pts.size === 1) { one = {x0: e.clientX, y0: e.clientY, at0: au.currentTime || 0, mode: null}; lp = setTimeout(() => { if (one && !one.mode && pts.size === 1) { seq.moved = true; hold(); } }, 650); }
+  else { one = null; scrubbing = false; startGesture(); }
 });
-
-let gs = null, lp = 0;
-const centre = t => { let x = 0, y = 0; for (const p of t) { x += p.clientX; y += p.clientY; } return [x / t.length, y / t.length]; };
-const begin = (n, x, y) => ({n, x, y, axis: null, base: {...set}, t: loaded ? audio.currentTime : 0});
-cv.addEventListener('touchstart', e => {
-  const n = e.touches.length, [x, y] = centre(e.touches);
-  if (n >= 2) e.preventDefault();
-  gs = begin(n, x, y);
+addEventListener('pointermove', (e) => {
+  const p = pts.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse') wake(); return; }
+  p.x = e.clientX; p.y = e.clientY; lastTouch = tt;
+  if (gest) moved = true;                                          // applied once per frame, after every finger has reported
+  else if (one && pts.size === 1) {
+    const dx = p.x - one.x0, dy = p.y - one.y0;
+    if (!one.mode && Math.hypot(dx, dy) > 12) { clearTimeout(lp); one.mode = Math.abs(dx) > Math.abs(dy) * 1.2 && hasTrack && au.duration ? 'scrub' : 'none'; seq.moved = true; }
+    if (one.mode === 'scrub') { scrubbing = true; au.currentTime = clamp(one.at0 + dx / innerWidth * au.duration, 0, au.duration - .05); }
+  }
+});
+const up = (e) => {
+  if (!pts.delete(e.pointerId)) return;
   clearTimeout(lp);
-  if (n === 1) lp = setTimeout(hold, 650);
-}, {passive: false});
-cv.addEventListener('touchmove', e => {
-  e.preventDefault();
-  if (!gs) return;
-  const n = e.touches.length, [x, y] = centre(e.touches);
-  if (n !== gs.n) { clearTimeout(lp); gs = begin(n, x, y); return; }
-  const dx = x - gs.x, dy = y - gs.y, now = performance.now() / 1000;
-  if (!gs.axis) { if (Math.hypot(dx, dy) < 12) return; gs.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; clearTimeout(lp); }
-  const b = gs.base;
-  if (n === 1 && gs.axis === 'x' && loaded && audio.duration) {
-    audio.currentTime = clamp(gs.t + dx / innerWidth * Math.min(audio.duration, 120), 0, audio.duration - .1); hints.seek = now;
-  } else if (n === 2 && gs.axis === 'y') { set.size = clamp(b.size - dy / 500, .12, .95); hints.size = now; }
-  else if (n === 2) { set.sens = clamp(b.sens + dx / 400); hints.sens = now; }
-  else if (n >= 3 && gs.axis === 'y') { set.drift = clamp(b.drift - dy / 400); hints.drift = now; }
-  else if (n >= 3) set.look = ((b.look + Math.round(dx / 90)) % LOOKS.length + LOOKS.length) % LOOKS.length;
-}, {passive: false});
-cv.addEventListener('touchend', e => { clearTimeout(lp); if (!e.touches.length) { gs = null; save(); } });
-cv.addEventListener('touchcancel', () => { clearTimeout(lp); gs = null; });
-cv.addEventListener('wheel', e => {
-  e.preventDefault();
-  const now = performance.now() / 1000;
-  if (e.shiftKey) { set.sens = clamp(set.sens - e.deltaY / 800); hints.sens = now; }
-  else { set.size = clamp(set.size - e.deltaY / 1500, .12, .95); hints.size = now; }
-  save();
-}, {passive: false});
-addEventListener('keydown', e => {
-  const now = performance.now() / 1000;
-  if (e.code === 'Space') { e.preventDefault(); toggle(); }
-  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    if (loaded && audio.duration) { audio.currentTime = clamp(audio.currentTime + (e.key === 'ArrowRight' ? 5 : -5), 0, audio.duration - .1); hints.seek = now; }
-  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { set.size = clamp(set.size + (e.key === 'ArrowUp' ? .04 : -.04), .12, .95); hints.size = now; }
-  else if (e.key === 'l' || e.key === 'L') set.look = (set.look + 1) % LOOKS.length;
-  else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
-  else if (e.key === 'r' || e.key === 'R') hold();
-  else return;
-  save();
+  if (pts.size >= 2) { startGesture(); return; }
+  gest = null;
+  if (!pts.size) {
+    one = null; scrubbing = false;
+    const held = tt - seq.t0;
+    if (!seq.moved && seq.maxN === 3 && held < .45) { set.look = (set.look + 1) % LOOKS.length; show('look'); }
+    else if (!seq.moved && seq.maxN === 2 && held > .9) { Object.assign(set, DEF); show('reset'); }
+  }
+};
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+let lastClick = -9, lcx = 0, lcy = 0;
+cv.addEventListener('click', (e) => {                               // taps: the browser's click keeps the gesture needed for files and sound
+  if (performance.now() < ignoreClick || (seq && (seq.moved || seq.maxN > 1))) return;
+  if (saveBtn && Math.hypot(e.clientX * D - saveBtn.x, e.clientY * D - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
+  const now = performance.now() / 1000, dbl = now - lastClick < .32 && Math.hypot(e.clientX - lcx, e.clientY - lcy) < 40;
+  lastClick = dbl ? -9 : now; lcx = e.clientX; lcy = e.clientY;
+  if (!hasTrack || dbl) pick(); else toggle();
 });
-addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => { e.preventDefault(); unlock(); loadFile(e.dataTransfer.files[0]); });
+let gsnap = 1;
+addEventListener('gesturestart', (e) => { e.preventDefault(); gsnap = set.size; });
+addEventListener('gesturechange', (e) => { e.preventDefault(); if (!pts.size) { set.size = gsnap * e.scale; show('size'); } });   // desktop Safari pinch
+addEventListener('wheel', (e) => {                                  // trackpad: two-finger scroll and pinch, with shift and alt for the three-finger set
+  e.preventDefault(); wake();
+  const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, dx = e.deltaX * k, dy = e.deltaY * k, v = Math.abs(dy) >= Math.abs(dx);
+  if (e.ctrlKey) { set.size *= Math.exp(-dy * .01); show('size'); }
+  else if (e.altKey) { if (v) { set.density *= Math.exp(-dy * .004); show('density'); } else { set.angle -= dx * .15; show('angle'); } }
+  else if (e.shiftKey) { if (v) { set.dust += dy * .004; show('dust'); } else { set.react *= Math.exp(-dx * .003); show('react'); } }
+  else if (v) { set.speed *= Math.exp(dy * .002); show('speed'); }
+  else { set.hue -= dx * .25; show('hue'); }
+}, {passive: false});
+addEventListener('keydown', (e) => {
+  wake();
+  if (e.code === 'Space') { e.preventDefault(); hasTrack ? toggle() : pick(); }
+  else if (e.key === 'o') pick();
+  else if (e.key === 'f') fullscreen();
+  else if (e.key === 'r' || e.key === 'R') hold();
+  else if (e.key === 'l' || e.key === 'L') { set.look = (set.look + 1) % LOOKS.length; show('look'); }
+  else if (e.key === 'm') { set.mode = (set.mode + 1) % 4; show('mode'); }
+  else if (e.key === '0') { Object.assign(set, DEF); show('reset'); }
+  else if (e.key === 'ArrowRight' && au.duration) au.currentTime = Math.min(au.duration - .05, au.currentTime + 5);
+  else if (e.key === 'ArrowLeft' && au.duration) au.currentTime = Math.max(0, au.currentTime - 5);
+});
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => { e.preventDefault(); const f = [...((e.dataTransfer && e.dataTransfer.files) || [])].find(isAudio); if (f) { ensureAudio(); load(f); } });
 addEventListener('pagehide', () => { save(); stopRec(); });
-addEventListener('resize', resize);
-resize(); makeTexture();
-fetch('lib.json').then(r => r.json()).then(d => {
-  const raw = atob(d.b64); BYTES = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) BYTES[i] = raw.charCodeAt(i);
-  OFF = d.off; N = d.n; set.cur %= N;
-}).catch(() => {});
+
+/* ---------- marks instead of words ---------- */
+let progA = 0;
+function drawUI(dt, at, dur) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.setLineDash([]); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const lw = 1.5 * D, ui = tint('line');
+  ctx.strokeStyle = ctx.fillStyle = ui;
+  progA += (((hasTrack && au.paused) || scrubbing || tt - lastTouch < 2.5 ? 1 : 0) - progA) * (1 - Math.exp(-dt / .25));
+  if (hasTrack && dur && progA > .01) {                             // progress hairline
+    const y = H - SAB - 3 * D;
+    ctx.globalAlpha = progA * .22; ctx.fillRect(0, y, W, 2 * D);
+    ctx.globalAlpha = progA * .85; ctx.fillRect(0, y, W * at / dur, 2 * D);
+  }
+  if (!hasTrack) {                                                  // a breathing ring with an arrow: tap to bring a song
+    const r = M * .035, cx = W / 2, cy = H - SAB - M * .12;
+    ctx.globalAlpha = .45 + .25 * Math.sin(tt * 2.2); ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(cx, cy, r * (1 + .06 * Math.sin(tt * 2.2)), 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy + r * .45); ctx.lineTo(cx, cy - r * .45); ctx.moveTo(cx - r * .32, cy - r * .12); ctx.lineTo(cx, cy - r * .45); ctx.lineTo(cx + r * .32, cy - r * .12); ctx.stroke();
+  }
+  if (icon && tt - icon.t < .8) {                                   // play or pause flash
+    const a = 1 - (tt - icon.t) / .8, r = M * .05, cx = W / 2, cy = H / 2;
+    ctx.globalAlpha = a * .8; ctx.lineWidth = lw * 1.4; ctx.beginPath();
+    if (icon.k === 'play') { ctx.moveTo(cx - r * .55, cy - r * .7); ctx.lineTo(cx + r * .75, cy); ctx.lineTo(cx - r * .55, cy + r * .7); ctx.closePath(); }
+    else { ctx.moveTo(cx - r * .35, cy - r * .7); ctx.lineTo(cx - r * .35, cy + r * .7); ctx.moveTo(cx + r * .35, cy - r * .7); ctx.lineTo(cx + r * .35, cy + r * .7); }
+    ctx.stroke();
+  }
+  if (rec) { ctx.globalAlpha = 1; ctx.fillStyle = '#e5322d'; ctx.beginPath(); ctx.arc(W - 26 * D, SAT + 26 * D, (5 + 2 * Math.sin(tt * 6)) * D, 0, TAU); ctx.fill(); }
+  saveBtn = null;
+  if (recBlob && !rec) {                                            // the film is ready: tap the arrow to keep it
+    const r = 26 * D, x = W / 2, y = H - SAB - 64 * D;
+    saveBtn = {x, y, r};
+    ctx.globalAlpha = 1; ctx.fillStyle = ui; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = tint('dark'); ctx.lineWidth = 3 * D; ctx.beginPath();
+    ctx.moveTo(x, y - 11 * D); ctx.lineTo(x, y + 9 * D); ctx.moveTo(x - 8 * D, y + D); ctx.lineTo(x, y + 9 * D); ctx.lineTo(x + 8 * D, y + D); ctx.stroke();
+    ctx.strokeStyle = ctx.fillStyle = ui;
+  }
+  if (!gauge || tt - gauge.t > 1.4) return;
+  const a = Math.min(1, (1.4 - (tt - gauge.t)) / .4), k = gauge.k, e = 22 * D, dot = 4 * D;
+  const lg = (x, lo, hi) => (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo));
+  ctx.globalAlpha = a * .8; ctx.lineWidth = lw;
+  const track = (x0, y0, x1, y1, v) => {
+    ctx.globalAlpha = a * .35; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.globalAlpha = a * .9; ctx.beginPath(); ctx.arc(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v, dot, 0, TAU); ctx.fill();
+  };
+  if (k === 'speed') track(W - e, H * .75, W - e, H * .25, lg(set.speed, .15, 4));
+  else if (k === 'dust') track(e, H * .75, e, H * .25, set.dust / 2.5);
+  else if (k === 'react') track(W * .25, H - SAB - e * 1.6, W * .75, H - SAB - e * 1.6, lg(set.react, .2, 3));
+  else if (k === 'hue') {
+    const y = SAT + e, g = ctx.createLinearGradient(W * .25, 0, W * .75, 0);
+    for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${(i * 60 + 225) % 360},70%,70%)`);
+    ctx.strokeStyle = g; ctx.lineWidth = 3 * D; ctx.beginPath(); ctx.moveTo(W * .25, y); ctx.lineTo(W * .75, y); ctx.stroke();
+    ctx.strokeStyle = ui; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(W * (.25 + .5 * (set.hue + 180) / 360), y, dot * 1.4, 0, TAU); ctx.stroke();
+  } else if (k === 'size') { ctx.setLineDash([4 * D, 6 * D]); ctx.beginPath(); ctx.arc(W / 2, H / 2, M * .22 * set.size, 0, TAU); ctx.stroke(); }
+  else if (k === 'angle') {
+    const r = Math.hypot(W, H) * .3, t = set.angle * Math.PI / 180;
+    ctx.beginPath(); ctx.moveTo(W / 2 - Math.cos(t) * r, H / 2 - Math.sin(t) * r); ctx.lineTo(W / 2 + Math.cos(t) * r, H / 2 + Math.sin(t) * r); ctx.stroke();
+  } else if (k === 'density') {
+    const n = Math.round(set.density * 2) + 1, h = M * .2;
+    for (let i = 0; i < n; i++) { const y = H / 2 - h / 2 + h * (n > 1 ? i / (n - 1) : .5); ctx.beginPath(); ctx.moveTo(W / 2 - M * .08, y); ctx.lineTo(W / 2 + M * .08, y); ctx.stroke(); }
+  } else if (k === 'look' || k === 'mode') {                        // dots: which of the looks or scenes is on
+    const n = k === 'look' ? LOOKS.length : 4, cur = k === 'look' ? set.look : set.mode, gap = 18 * D;
+    for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.arc(W / 2 + (i - (n - 1) / 2) * gap, H / 2, dot * (i === cur ? 1.6 : 1), 0, TAU); i === cur ? ctx.fill() : ctx.stroke(); }
+  } else if (k === 'reset') { ctx.beginPath(); ctx.arc(W / 2, H / 2, M * (.05 + .25 * (tt - gauge.t)), 0, TAU); ctx.stroke(); }
+}
+
+/* ---------- frame ---------- */
+let PH = 0, tt = 0, lastT = performance.now() / 1000, godFig = null, lastGod = -9, radS = 0, nextCut = 0, lastCut = -9;
+function cut(scene, t) {                                            // one beat-locked change in whatever is on screen
+  window.__vis.cuts++; lastCut = t;
+  if (scene === 1) swapPanel(t, 1 + (loud > .5 ? 2 : 1));
+  else if (scene === 2) { godFig = pickFrom(LIB.gods.length ? LIB.gods : LIB.center[2]); lastGod = t; }
+  else newFigure(t);
+}
+function frame(ms) {
+  const now = ms / 1000, dt = Math.min(.05, Math.max(0, now - lastT)); lastT = now; tt += dt;
+  if (moved && gest && pts.size === gest.n) applyGesture();
+  moved = false;
+  const live = !!(an && hasTrack && !au.paused && AC.state === 'running');
+  analyse(dt, tt, live);
+  const at = au.currentTime || 0, dur = hasTrack && isFinite(au.duration) ? au.duration : 0, mo = (reduce ? .35 : 1) * set.speed;
+  const [from, to, mix] = sceneAt(at), w = [0, 0, 0]; w[from] += 1 - mix; w[to] += mix;
+  radS += (w[2] - radS) * (1 - Math.exp(-dt / .5));
+  let lab = -1, seed = 0;
+  if (plan && hasTrack && !reduce && w[2] < .5) plan.lab.forEach((s, i) => { const u = (at - s) / 2.6; if (u >= 0 && u < 1) { lab = u; seed = i + 1; } });
+  PH += dt * mo * (live ? .24 + .3 * loud + .5 * kickR : .14);
+  drawBG(tt, PH, radS, (reduce ? 0 : kickR * .8) + (lab >= 0 ? Math.max(0, 1 - lab * 6) : 0));
+
+  if (!reduce) drawRings(tt, 1 - radS * .5);
+  if (lab >= 0) drawLab(lab, seed);
+  if (LIB) {
+    const scene = w[to] >= w[from] ? to : from;
+    const k = loud > .55 ? 1 : loud > .35 ? 2 : 4, step = Math.max(.25, period * k * (set.react > 1.6 ? .5 : set.react < .6 ? 2 : 1) * (scene === 2 ? 2 : 1));
+    if (live && period && conf > .08) {                             // on the beat grid when the tempo is clear
+      if (tt >= nextCut) { if (tt - lastCut > .2) cut(scene, tt); nextCut = anchor + Math.ceil((tt + .05 - anchor) / step) * step; }
+    } else {
+      const hold = Math.max(reduce ? 1.5 : 0, live ? (.62 + 1.1 * (1 - clamp(loud * 1.6))) / Math.sqrt(set.react) : 2.2);
+      if ((onset && tt - lastCut > hold) || tt - lastCut > (live ? 3.4 : 2.8)) cut(scene, tt);
+    }
+    if (!figs.length) newFigure(tt);
+    if (w[0] > .001) for (const o of figs) drawOutline(o, tt, w[0] * (1 - radS));
+    for (let i = figs.length - 1; i >= 0; i--) if (figs[i].died != null && tt - figs[i].died > .5) figs.splice(i, 1);
+    if (w[1] > .001) drawPanel(tt, w[1]);
+    if (radS > .001) { if (!godFig) godFig = pickFrom(LIB.gods.length ? LIB.gods : LIB.center[2]); drawGod(godFig, radS, tt); }
+  }
+  drawSwarm(dt, mo * (live ? .2 + .75 * loud + 1.3 * kickR : .14));
+  drawUI(dt, at, dur);
+  if (hasTrack && !au.paused && performance.now() - lastMove > 2600) document.body.classList.add('idle');
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', resize); resize();
 requestAnimationFrame(frame);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:') {   // installed app works offline
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
 }
 </script>
 </body>
