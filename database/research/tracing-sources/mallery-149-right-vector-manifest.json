@@ -1,0 +1,57 @@
+[
+  {
+    "status": "reviewed_historical_illustration",
+    "excluded_external_cup_crop": [
+      416,
+      585,
+      438,
+      608
+    ],
+    "motif_id": "uk:achnabreck:mallery1893:fig149:right-lower-composite",
+    "figure": 149,
+    "locator": "right-lower-composite",
+    "designation": "SM90006",
+    "source_url": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#page192",
+    "source_image_sha256": "21b85c7d0ee44401bbb5693bba85a44db2fdbfbe514e7f15af0e5d64919ac313",
+    "rights": "Public domain, Mallery (1893), U.S. Government Printing Office",
+    "crop_xyxy_pixels": [
+      394,
+      443,
+      550,
+      687
+    ],
+    "keep_polygon_in_crop_pixels": null,
+    "geometry_sha256": "bf6c3e9c670706aaa441112e06bdb967e59cef4336f8787dad62267711810812",
+    "svg_sha256": "054adbcec006f703d8735fcb804c7b30a402aeb8e1602dae0314b01c3cb2a18e",
+    "mask_iou": 0.98592,
+    "svg": "achnabreck-right-lower-composite.svg",
+    "id": "achnabreck-right-lower-composite",
+    "label": "Achnabreck right-hand panel, lower ring and groove design",
+    "authority_url": "https://portal.historicenvironment.scot/designation/SM90006"
+  },
+  {
+    "status": "reviewed_historical_illustration",
+    "excluded_external_cup_crop": null,
+    "motif_id": "uk:achnabreck:mallery1893:fig149:right-lower-external-cup",
+    "figure": 149,
+    "locator": "right-lower-external-cup",
+    "designation": "SM90006",
+    "source_url": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#page192",
+    "source_image_sha256": "21b85c7d0ee44401bbb5693bba85a44db2fdbfbe514e7f15af0e5d64919ac313",
+    "rights": "Public domain, Mallery (1893), U.S. Government Printing Office",
+    "crop_xyxy_pixels": [
+      416,
+      585,
+      438,
+      608
+    ],
+    "keep_polygon_in_crop_pixels": null,
+    "geometry_sha256": "eb9151c7d382376b83b9aedcc6200d8f131e475c559f6d88b6ff02e811b6770e",
+    "svg_sha256": "f0fca6cb97e28b3291837bbbcff823478cb1fa188c29cd551559bf9ca21b7b82",
+    "mask_iou": 1.0,
+    "svg": "achnabreck-right-lower-external-cup.svg",
+    "id": "achnabreck-right-lower-external-cup",
+    "label": "Achnabreck right-hand panel, cup beside lower design",
+    "authority_url": "https://portal.historicenvironment.scot/designation/SM90006"
+  }
+]
