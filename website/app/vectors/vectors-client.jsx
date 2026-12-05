@@ -66,7 +66,8 @@ export default function Vectors({index}) {
   return <>
     <p className="catalogue-coverage"><strong>{format.format(index.total)} published vectors.</strong>{' '}
       Download a tracing with its original coordinates and fill rule, or get the complete SVG collection.</p>
-    <a href={base + index.archive} download>Download all {format.format(index.total)} vectors (ZIP)</a>
+    <a href={new URL(index.archive, 'https://petroglyf.iverfinne.no' + base).href}>Download all {format.format(index.total)} vectors (ZIP)</a>
+    <p><a href="/vector-supplements/stow-1905.zip" download>15 Stow tracings + 3 panels</a></p>
     <div className="catalogue-controls">
       <label htmlFor="vector-search">Search by name or ID
         <input id="vector-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}/>
