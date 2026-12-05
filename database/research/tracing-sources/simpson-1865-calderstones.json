@@ -1,0 +1,54 @@
+[
+  {
+    "id": "simpson1865-calder-stone-1-inner-base-left",
+    "svg": "simpson1865-calder-stone-1-inner-base-left.svg",
+    "svg_sha256": "0aeaff48fc2d74ca707e11feba72a7b36ec6183a982d459fd25bf0ed16bd11b1",
+    "geometry_sha256": "a15329887df52e51399b2b176bc40859e49471f54c750c219c2796ca8df7090f",
+    "source_url": "https://www.hslc.org.uk/wp-content/uploads/2017/08/17-14-Simpson.pdf",
+    "source_locator": "Plate V, Stone No. 1, inner surface, base left; PDF p. 4",
+    "parallel_1867": "Plate VI, fig. 2",
+    "crop_xyxy_pixels_at_105dpi": [
+      206,
+      700,
+      236,
+      733
+    ],
+    "dark_threshold": 130,
+    "source_raster_sha256": "e8a3858b3dea1dc5dd79109f2b6e825c169a6b5589716239ab2b74438db65240",
+    "mask_iou": 1.0,
+    "status": "historical_figure_and_modern_panel_verified",
+    "authority_id": "NHLE 1008531",
+    "authority_url": "https://historicengland.org.uk/listing/the-list/list-entry/1008531",
+    "modern_survey_url": "https://www.academia.edu/24545558/Encryption_and_display_Recording_new_images_on_the_Calderstones_in_Liverpool",
+    "modern_stone": "C",
+    "identification_evidence": "The same slab has a distinctive large break, a field of cups, and a single quadruple-ring motif at its base on the opposite face, identifying it as modern Stone C.",
+    "label": "Calderstones Stone C, inner base left",
+    "rights": "Public domain, Simpson (1865)"
+  },
+  {
+    "id": "simpson1865-calder-stone-1-inner-base-right",
+    "svg": "simpson1865-calder-stone-1-inner-base-right.svg",
+    "svg_sha256": "d2a0992bf8ec903db2ef11c7394213fd43b09f5ada8807471ff5faea1abc410a",
+    "geometry_sha256": "3f74901f047cdc25b0400fb6d226715713e5c5b45901dc604b25f83023973724",
+    "source_url": "https://www.hslc.org.uk/wp-content/uploads/2017/08/17-14-Simpson.pdf",
+    "source_locator": "Plate V, Stone No. 1, inner surface, base right; PDF p. 4",
+    "parallel_1867": "Plate VI, fig. 2",
+    "crop_xyxy_pixels_at_105dpi": [
+      256,
+      685,
+      302,
+      725
+    ],
+    "dark_threshold": 158,
+    "source_raster_sha256": "e8a3858b3dea1dc5dd79109f2b6e825c169a6b5589716239ab2b74438db65240",
+    "mask_iou": 1.0,
+    "status": "historical_figure_and_modern_panel_verified",
+    "authority_id": "NHLE 1008531",
+    "authority_url": "https://historicengland.org.uk/listing/the-list/list-entry/1008531",
+    "modern_survey_url": "https://www.academia.edu/24545558/Encryption_and_display_Recording_new_images_on_the_Calderstones_in_Liverpool",
+    "modern_stone": "C",
+    "identification_evidence": "The same slab has a distinctive large break, a field of cups, and a single quadruple-ring motif at its base on the opposite face, identifying it as modern Stone C.",
+    "label": "Calderstones Stone C, inner base right",
+    "rights": "Public domain, Simpson (1865)"
+  }
+]
