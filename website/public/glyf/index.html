@@ -27,7 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </head>
 <body>
 <canvas id="v" aria-label="Petroglyfer som skifter i takt med musikken. Trykk for å velge lydfil."></canvas>
-<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
 <script>
 {
 try { navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -56,7 +56,8 @@ let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm'
 const rings = [], strands = [], hints = {};
 window.__vis = {bpm: 0, conf: 0, cuts: 0, fired: []};
 let score = null, cuts = null, kicks2 = [], ci = 0, ki = 0, lastT = 0, token = 0, planSens = -1, curLabel = -1, lvlNow = 1;
-const regionPtr = {};
+const regionPtr = {}, scores = [];
+let list = [], li = 0, url = null;
 
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -211,6 +212,7 @@ function drawUi(L, now) {
   show('size', () => g.fillRect(W - m - w, H - m - (H - 2 * m) * set.size / .95, w, (H - 2 * m) * set.size / .95));
   show('drift', () => g.fillRect(m, H - m - (H - 2 * m) * set.drift, w, (H - 2 * m) * set.drift));
   show('sens', () => { for (let k = 0; k < 4; k++) if (k <= Math.min(3, set.sens * 4 | 0)) g.fillRect(m + k * 22 * DPR, H - m - 10 * DPR, 14 * DPR, w * 2); });
+  show('track', () => { const n = list.length; if (n < 2) return; const d = Math.min(14 * DPR, W * .6 / n), x0 = (W - n * d) / 2; for (let k = 0; k < n; k++) g.fillRect(x0 + k * d + d * .15, m, d * .7, k === li ? w * 3 : w); });
   if (loaded && audio.duration) {
     g.globalAlpha = now - (hints.seek || -9) < 1.5 ? .85 : .22;
     g.fillRect(0, H - w, W * audio.currentTime / audio.duration, w); g.globalAlpha = 1;
@@ -459,7 +461,7 @@ function fire(c, now) {
   } else next(now);
   lastDraw = 0;
 }
-const regionOf = label => Math.floor(((label * 3 + 1) % 8) * N / 8);
+const regionOf = label => Math.floor(((label * 3 + 1 + li * 5) % 8) * N / 8);
 function jumpTo(label) {
   if (curLabel >= 0) regionPtr[curLabel] = set.cur;
   curLabel = label; set.cur = regionPtr[label] ?? regionOf(label);
@@ -499,14 +501,20 @@ function plan() {
   seekTo(audio.currentTime); lastT = audio.currentTime;
 }
 const decode = (c, b) => new Promise((res, rej) => { const p = c.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); });
-async function study(f, tok) {
+async function study(i, tok) {
   try {
-    const buf = await f.arrayBuffer(), OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const f = list[i], buf = await f.arrayBuffer(), OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     let ab; try { ab = await decode(new OAC(2, 1, 22050), buf.slice(0)); } catch (e) { ab = await decode(actx, buf); }
-    if (tok !== token) return;
+    if (list[i] !== f) return;
     const L = new Float32Array(ab.getChannelData(0)), R = ab.numberOfChannels > 1 ? new Float32Array(ab.getChannelData(1)) : L.slice();
     const w = new Worker(URL.createObjectURL(new Blob([analyseTrack.toString() + '\nonmessage = e => postMessage(analyseTrack(e.data.L, e.data.R, e.data.sr));'], {type: 'text/javascript'})));
-    w.onmessage = e => { w.terminate(); if (tok === token) { score = e.data; plan(); } };
+    w.onmessage = e => {
+      w.terminate(); if (list[i] !== f) return;
+      scores[i] = e.data;
+      if (i === li && tok === token) { score = e.data; plan(); }
+      const j = (i + 1) % list.length;
+      if (i === li && list.length > 1 && !scores[j]) study(j, -1);
+    };
     w.onerror = e => { console.error('analysis', e.message); w.terminate(); };
     w.postMessage({L, R, sr: ab.sampleRate}, [L.buffer, R.buffer]);
   } catch (e) { console.error('study', e && e.message); }
@@ -539,15 +547,26 @@ function unlock() {
   if (!unlocked && !loaded) { unlocked = true; audio.src = SILENT; audio.play().then(() => audio.pause()).catch(() => {}); }
 }
 const toggle = () => { if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
-function loadFile(f) {
-  if (!f) return;
+function loadList(files) {
+  const fs = [...(files || [])].filter(f => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|aac|wav|flac|ogg|opus|aiff?)$/i.test(f.name));
+  if (!fs.length) return;
   stopRec(); recBlob = null;
-  audio.src = URL.createObjectURL(f); loaded = true; name = (f.name || 'petroglyf').replace(/\.[^.]+$/, '');
+  list = fs.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
+  scores.length = 0; name = list.length > 1 ? 'playlist' : (list[0].name || 'petroglyf').replace(/\.[^.]+$/, '');
+  playTrack(0);
+}
+function playTrack(i) {
+  if (!list.length) return;
+  li = (i + list.length) % list.length;
+  if (url) URL.revokeObjectURL(url);
+  audio.src = url = URL.createObjectURL(list[li]); loaded = true;
   fluxHist.length = bassHist.length = env.length = 0; period = 0; conf = 0;
-  token++; score = cuts = null; curLabel = -1; for (const k in regionPtr) delete regionPtr[k]; study(f, token);
+  token++; score = cuts = null; curLabel = -1; for (const k in regionPtr) delete regionPtr[k];
+  if (scores[li]) { score = scores[li]; plan(); } else study(li, token);
+  hints.track = performance.now() / 1000; window.__vis.track = li; window.__vis.tracks = list.length;
   audio.play().catch(() => {});
 }
-fileIn.addEventListener('change', () => loadFile(fileIn.files[0]));
+fileIn.addEventListener('change', () => loadList(fileIn.files));
 
 function startRec() {
   if (!loaded || !window.MediaRecorder || !cv.captureStream) return;
@@ -566,14 +585,18 @@ function startRec() {
     if (recTrack) recTrack.stop();
     rec = null;
   };
-  audio.currentTime = 0; actx.resume().catch(() => {}); audio.play().catch(() => {});
+  if (li) playTrack(0); else audio.currentTime = 0;
+  actx.resume().catch(() => {}); audio.play().catch(() => {});
   r.start(1000);
 }
 function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
-audio.addEventListener('ended', stopRec);
+audio.addEventListener('ended', () => { if (li + 1 < list.length) playTrack(li + 1); else stopRec(); });
 function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else startRec(); }
+let downloads = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
 function saveRec() {
   if (!recBlob) return;
+  if (downloads) { downloads.save({filename: `${name}-petroglyf.${recExt}`, data: recBlob}).then(() => { recBlob = null; }).catch(() => {}); return; }
   const f = new File([recBlob], `${name}-petroglyf.${recExt}`, {type: recBlob.type});
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({files: [f]})) {
     navigator.share({files: [f]}).then(() => { recBlob = null; }).catch(() => {});
@@ -612,6 +635,7 @@ cv.addEventListener('touchmove', e => {
   if (n !== gs.n) { clearTimeout(lp); gs = begin(n, x, y); return; }
   const dx = x - gs.x, dy = y - gs.y, now = performance.now() / 1000;
   if (!gs.axis) { if (Math.hypot(dx, dy) < 12) return; gs.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; clearTimeout(lp); }
+  gs.dy = dy;
   const b = gs.base;
   if (n === 1 && gs.axis === 'x' && loaded && audio.duration) {
     audio.currentTime = clamp(gs.t + dx / innerWidth * Math.min(audio.duration, 120), 0, audio.duration - .1); hints.seek = now;
@@ -620,7 +644,13 @@ cv.addEventListener('touchmove', e => {
   else if (n >= 3 && gs.axis === 'y') { set.drift = clamp(b.drift - dy / 400); hints.drift = now; }
   else if (n >= 3) set.look = ((b.look + Math.round(dx / 90)) % LOOKS.length + LOOKS.length) % LOOKS.length;
 }, {passive: false});
-cv.addEventListener('touchend', e => { clearTimeout(lp); if (!e.touches.length) { gs = null; save(); } });
+cv.addEventListener('touchend', e => {
+  clearTimeout(lp);
+  if (!e.touches.length) {
+    if (gs && gs.n === 1 && gs.axis === 'y' && Math.abs(gs.dy || 0) > 60 && list.length > 1) playTrack(li + (gs.dy < 0 ? 1 : -1));
+    gs = null; save();
+  }
+});
 cv.addEventListener('touchcancel', () => { clearTimeout(lp); gs = null; });
 cv.addEventListener('wheel', e => {
   e.preventDefault();
@@ -638,11 +668,12 @@ addEventListener('keydown', e => {
   else if (e.key === 'l' || e.key === 'L') set.look = (set.look + 1) % LOOKS.length;
   else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
   else if (e.key === 'r' || e.key === 'R') hold();
+  else if ((e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') && list.length > 1) playTrack(li + (/n/i.test(e.key) ? 1 : -1));
   else return;
   save();
 });
 addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => { e.preventDefault(); unlock(); loadFile(e.dataTransfer.files[0]); });
+addEventListener('drop', e => { e.preventDefault(); unlock(); loadList(e.dataTransfer.files); });
 addEventListener('pagehide', () => { save(); stopRec(); });
 addEventListener('resize', resize);
 resize(); makeTexture();
