@@ -1,0 +1,97 @@
+"""Append a reviewed motif supplement without rewriting frozen vector shards."""
+
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
+
+
+def geometry(data):
+    root = ET.fromstring(data)
+    nodes = list(root)
+    if len(nodes) != 1 or nodes[0].tag != '{http://www.w3.org/2000/svg}path':
+        raise ValueError('Expected one individual path')
+    path = nodes[0]
+    if any(n.get('transform') or n.get('style') for n in (root, path)):
+        raise ValueError('Unsupported transformed geometry')
+    return [root.attrib['viewBox'], path.attrib['d'], path.get('fill-rule', 'nonzero')]
+
+
+def append(library, manifest, companion, companion_sha256, group, label):
+    if not re.fullmatch(r'[a-z0-9-]+', group):
+        raise ValueError('Invalid supplement group')
+    if hashlib.sha256(companion.read_bytes()).hexdigest() != companion_sha256:
+        raise ValueError('Published companion checksum mismatch')
+    assets = json.loads(manifest.read_bytes())
+    pending, labels = {}, {}
+    with zipfile.ZipFile(companion) as archive:
+        for asset in sorted(assets, key=lambda a: a['id']):
+            identity = asset['id']
+            if identity in pending or not re.fullmatch(r'[A-Za-z0-9_.-]+', identity):
+                raise ValueError('Duplicate or invalid supplement ID')
+            source = (manifest.parent / asset['svg']).resolve()
+            if not source.is_relative_to(manifest.parent.resolve()):
+                raise ValueError('SVG outside reviewed manifest directory')
+            data = source.read_bytes()
+            if hashlib.sha256(data).hexdigest() != asset['svg_sha256']:
+                raise ValueError(f'Reviewed SVG checksum mismatch: {identity}')
+            expected = geometry(data)
+            if geometry(archive.read(f'motifs/{identity}.svg')) != expected:
+                raise ValueError(f'Published geometry mismatch: {identity}')
+            pending[identity], labels[identity] = expected, asset['label']
+        motifs = {Path(n).stem for n in archive.namelist() if n.startswith('motifs/') and n.endswith('.svg')}
+        if motifs != pending.keys():
+            raise ValueError('Companion motifs differ from reviewed manifest')
+    index_path = library / 'index.json'
+    index = json.loads(index_path.read_bytes())
+    records = {r[0]: r for r in index['records']}
+    if len(records) != index['total']:
+        raise ValueError('Invalid existing vector identities')
+    overlap = records.keys() & pending.keys()
+    if overlap:
+        if overlap != pending.keys():
+            raise ValueError('Partially conflicting supplement IDs')
+        for identity in overlap:
+            row = records[identity]
+            chunk = json.loads(gzip.decompress((library / index['chunks'][row[3]]['file']).read_bytes()))
+            if row[1:3] != [labels[identity], group] or chunk[identity] != pending[identity]:
+                raise ValueError(f'Conflicting vector ID: {identity}')
+        return {'total': index['total'], 'added': 0}
+    if any(g['key'] == group for g in index['groups']):
+        raise ValueError('Supplement group already exists with different records')
+    name = f'supplement-{group}.json.gz'
+    chunk_bytes = gzip.compress(encoded(pending), compresslevel=6, mtime=0)
+    chunk_path = library / name
+    if chunk_path.exists() and chunk_path.read_bytes() != chunk_bytes:
+        raise ValueError('Conflicting supplement shard')
+    chunk_index = len(index['chunks'])
+    index.setdefault('archive_count', index['total'])
+    index['chunks'].append({'file': name, 'count': len(pending)})
+    index['groups'].append({'key': group, 'label': label, 'count': len(pending)})
+    index['records'].extend([identity, labels[identity], group, chunk_index] for identity in pending)
+    index['total'] += len(pending)
+    chunk_path.write_bytes(chunk_bytes)
+    stage = index_path.with_suffix('.json.tmp')
+    stage.write_bytes(encoded(index))
+    stage.replace(index_path)
+    return {'total': index['total'], 'added': len(pending), 'chunk': name}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('library', type=Path)
+    parser.add_argument('manifest', type=Path)
+    parser.add_argument('companion', type=Path)
+    parser.add_argument('--companion-sha256', required=True)
+    parser.add_argument('--group', required=True)
+    parser.add_argument('--label', required=True)
+    args = parser.parse_args()
+    print(json.dumps(append(args.library, args.manifest, args.companion, args.companion_sha256, args.group, args.label)))
