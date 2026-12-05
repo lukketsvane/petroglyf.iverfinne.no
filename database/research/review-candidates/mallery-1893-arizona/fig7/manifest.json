@@ -69,5 +69,34 @@
     "technique": "pecked engraving",
     "spatial_scope": "Printed arrangement only. The field account records approximate arrangement and no scale.",
     "hold": "Incomplete arched form held because the source drawing is clipped."
-  }
+  },
+  "existing_crop_crosswalk": [
+    {
+      "figure_id": "hr_df79b410c11a_cp_6_11",
+      "crop_xywh_pixels": [
+        6,
+        11,
+        103,
+        78
+      ]
+    },
+    {
+      "figure_id": "hr_df79b410c11a_cp_725_27",
+      "crop_xywh_pixels": [
+        725,
+        27,
+        42,
+        79
+      ]
+    },
+    {
+      "figure_id": "hr_df79b410c11a_cp_737_146",
+      "crop_xywh_pixels": [
+        737,
+        146,
+        57,
+        96
+      ]
+    }
+  ]
 }

@@ -55,5 +55,25 @@
     "technique": "pecked engraving",
     "spatial_scope": "Printed arrangement only. The field account records approximate arrangement and no scale.",
     "hold": "First pattern excluded as documented white-pigment painting."
-  }
+  },
+  "existing_crop_crosswalk": [
+    {
+      "figure_id": "hr_a4fb34def471_cp_645_28",
+      "crop_xywh_pixels": [
+        645,
+        28,
+        77,
+        267
+      ]
+    },
+    {
+      "figure_id": "hr_a4fb34def471_cp_198_439",
+      "crop_xywh_pixels": [
+        198,
+        439,
+        76,
+        146
+      ]
+    }
+  ]
 }
