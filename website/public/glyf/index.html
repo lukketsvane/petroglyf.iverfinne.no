@@ -58,6 +58,9 @@ window.__vis = {bpm: 0, conf: 0, cuts: 0, fired: []};
 let score = null, cuts = null, kicks2 = [], ci = 0, ki = 0, lastT = 0, token = 0, planSens = -1, curLabel = -1, lvlNow = 1;
 const regionPtr = {}, scores = [];
 let list = [], li = 0, url = null;
+const SP = {id: '8f06abc8c27c45ab9628f47abb912eb0', scope: 'user-read-playback-state user-read-currently-playing user-modify-playback-state'};
+let sp = null, spMode = false, spTimer = 0, spState = null, spAt = 0, spTrack = '', mic = null;
+try { sp = JSON.parse(localStorage.getItem('petroglyf-sp') || 'null'); } catch (e) {}
 
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -213,6 +216,10 @@ function drawUi(L, now) {
   show('drift', () => g.fillRect(m, H - m - (H - 2 * m) * set.drift, w, (H - 2 * m) * set.drift));
   show('sens', () => { for (let k = 0; k < 4; k++) if (k <= Math.min(3, set.sens * 4 | 0)) g.fillRect(m + k * 22 * DPR, H - m - 10 * DPR, 14 * DPR, w * 2); });
   show('track', () => { const n = list.length; if (n < 2) return; const d = Math.min(14 * DPR, W * .6 / n), x0 = (W - n * d) / 2; for (let k = 0; k < n; k++) g.fillRect(x0 + k * d + d * .15, m, d * .7, k === li ? w * 3 : w); });
+  if (spMode && spState && spState.item) {
+    g.globalAlpha = .22;
+    g.fillRect(0, H - w, W * clamp((spState.progress_ms / 1000 + (spState.is_playing ? now - spAt : 0)) / (spState.item.duration_ms / 1000)), w); g.globalAlpha = 1;
+  }
   if (loaded && audio.duration) {
     g.globalAlpha = now - (hints.seek || -9) < 1.5 ? .85 : .22;
     g.fillRect(0, H - w, W * audio.currentTime / audio.duration, w); g.globalAlpha = 1;
@@ -255,7 +262,7 @@ function tempo(now) {
   window.__vis.bpm = Math.round(60 / period); window.__vis.conf = +conf.toFixed(3);
 }
 function analyse(now) {
-  if (!an || audio.paused) {
+  if (!an || (audio.paused && !(spMode && mic && spState && spState.is_playing))) {
     for (const k in lv) lv[k] *= .9;
     if (!loaded) {
       if (now - idleSwap > 1.4) { idleSwap = now; next(now); }
@@ -540,17 +547,86 @@ function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext;
     actx = new AC();
     an = actx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .55;
-    actx.createMediaElementSource(audio).connect(an); an.connect(actx.destination);
+    const src = actx.createMediaElementSource(audio), z = actx.createGain();
+    src.connect(an); src.connect(actx.destination); z.gain.value = 0; an.connect(z); z.connect(actx.destination);
     freq = new Uint8Array(an.frequencyBinCount); prevF = new Uint8Array(an.frequencyBinCount);
   }
   actx.resume().catch(() => {});
   if (!unlocked && !loaded) { unlocked = true; audio.src = SILENT; audio.play().then(() => audio.pause()).catch(() => {}); }
 }
-const toggle = () => { if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
+const toggle = () => { if (spMode) { spApi(spState && spState.is_playing ? '/me/player/pause' : '/me/player/play', 'PUT').then(() => setTimeout(spPoll, 300)); return; } if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
+function skip(d) {
+  if (spMode) spApi(d > 0 ? '/me/player/next' : '/me/player/previous', 'POST').then(() => setTimeout(spPoll, 400));
+  else if (list.length > 1) playTrack(li + d);
+}
+const spRedirect = () => location.origin + location.pathname;
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function spAuth() {
+  const v = b64u(crypto.getRandomValues(new Uint8Array(48))), st = b64u(crypto.getRandomValues(new Uint8Array(12)));
+  const ch = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+  localStorage.setItem('petroglyf-sp-pkce', JSON.stringify({v, st}));
+  location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({response_type: 'code', client_id: SP.id, scope: SP.scope, redirect_uri: spRedirect(), code_challenge_method: 'S256', code_challenge: ch, state: st});
+}
+async function spToken(body) {
+  const r = await fetch('https://accounts.spotify.com/api/token', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({client_id: SP.id, ...body})});
+  if (!r.ok) { sp = null; localStorage.removeItem('petroglyf-sp'); throw new Error('spotify token ' + r.status); }
+  const d = await r.json();
+  sp = {at: d.access_token, rt: d.refresh_token || (sp && sp.rt), exp: Date.now() + (d.expires_in - 60) * 1000};
+  localStorage.setItem('petroglyf-sp', JSON.stringify(sp));
+}
+async function spApi(path, method = 'GET') {
+  if (!sp) return null;
+  try {
+    if (Date.now() > sp.exp) await spToken({grant_type: 'refresh_token', refresh_token: sp.rt});
+    const call = () => fetch('https://api.spotify.com/v1' + path, {method, headers: {Authorization: 'Bearer ' + sp.at}});
+    let r = await call();
+    if (r.status === 401) { await spToken({grant_type: 'refresh_token', refresh_token: sp.rt}); r = await call(); }
+    return r.status === 200 ? await r.json() : null;
+  } catch (e) { console.error(e.message); return null; }
+}
+async function spStart() {
+  if (!sp) { spAuth(); return; }
+  unlock(); stopRec(); recBlob = null; audio.pause(); loaded = false; list = []; score = cuts = null;
+  spMode = true; window.__vis.sp = {mode: true};
+  try {
+    if (!mic) { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); mic = actx.createMediaStreamSource(s); mic.connect(an); }
+  } catch (e) { console.error('mic', e.message); }
+  spPoll();
+}
+function spStop() {
+  spMode = false; clearTimeout(spTimer); spState = null; spTrack = '';
+  if (mic) { mic.disconnect(); mic.mediaStream.getTracks().forEach(t => t.stop()); mic = null; }
+}
+async function spPoll() {
+  clearTimeout(spTimer);
+  if (!spMode) return;
+  const d = await spApi('/me/player');
+  if (!spMode) return;
+  spState = d && d.item ? d : null; spAt = performance.now() / 1000;
+  const id = spState ? spState.item.id || spState.item.uri : '';
+  if (id && id !== spTrack) {
+    spTrack = id; name = (spState.item.artists || []).map(a => a.name).join(', ') + ' - ' + spState.item.name;
+    fluxHist.length = bassHist.length = env.length = 0; period = 0; conf = 0;
+    let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    if (N) { set.cur = Math.floor((h % 8) * N / 8); shownAt = spAt; }
+    rings.push({t: spAt, s: 1}); if (rings.length > 3) rings.shift();
+  }
+  window.__vis.sp = {mode: true, track: spTrack, playing: !!(spState && spState.is_playing), mic: !!mic};
+  spTimer = setTimeout(spPoll, 2500);
+}
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('code') && !q.has('error')) return;
+  history.replaceState(null, '', location.pathname);
+  const p = JSON.parse(localStorage.getItem('petroglyf-sp-pkce') || 'null');
+  localStorage.removeItem('petroglyf-sp-pkce');
+  if (!p || !q.get('code') || q.get('state') !== p.st) return;
+  try { await spToken({grant_type: 'authorization_code', code: q.get('code'), redirect_uri: spRedirect(), code_verifier: p.v}); } catch (e) { console.error(e.message); }
+})();
 function loadList(files) {
   const fs = [...(files || [])].filter(f => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|aac|wav|flac|ogg|opus|aiff?)$/i.test(f.name));
   if (!fs.length) return;
-  stopRec(); recBlob = null;
+  stopRec(); recBlob = null; spStop();
   list = fs.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   scores.length = 0; name = list.length > 1 ? 'playlist' : (list[0].name || 'petroglyf').replace(/\.[^.]+$/, '');
   playTrack(0);
@@ -569,7 +645,7 @@ function playTrack(i) {
 fileIn.addEventListener('change', () => loadList(fileIn.files));
 
 function startRec() {
-  if (!loaded || !window.MediaRecorder || !cv.captureStream) return;
+  if (!(loaded || spMode) || !window.MediaRecorder || !cv.captureStream) return;
   if (!recDest) { recDest = actx.createMediaStreamDestination(); an.connect(recDest); }
   recTrack = cv.captureStream(30).getVideoTracks()[0];
   const stream = new MediaStream([recTrack, ...recDest.stream.getAudioTracks()]);
@@ -585,13 +661,13 @@ function startRec() {
     if (recTrack) recTrack.stop();
     rec = null;
   };
-  if (li) playTrack(0); else audio.currentTime = 0;
+  if (loaded) { if (li) playTrack(0); else audio.currentTime = 0; }
   actx.resume().catch(() => {}); audio.play().catch(() => {});
   r.start(1000);
 }
 function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
 audio.addEventListener('ended', () => { if (li + 1 < list.length) playTrack(li + 1); else stopRec(); });
-function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else startRec(); }
+function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else if (!loaded && !spMode) spStart(); else startRec(); }
 let downloads = null;
 if (window.claude && claude.use) claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
 function saveRec() {
@@ -613,7 +689,7 @@ cv.addEventListener('click', e => {
   if (now < ignoreClick) return;
   if (saveBtn && Math.hypot(e.clientX * DPR - saveBtn.x, e.clientY * DPR - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
   unlock();
-  if (!loaded) { fileIn.click(); return; }
+  if (!loaded && !spMode) { fileIn.click(); return; }
   if (now - lastClick < 320) { lastClick = 0; toggle(); fileIn.click(); return; }
   lastClick = now; toggle();
 });
@@ -647,7 +723,7 @@ cv.addEventListener('touchmove', e => {
 cv.addEventListener('touchend', e => {
   clearTimeout(lp);
   if (!e.touches.length) {
-    if (gs && gs.n === 1 && gs.axis === 'y' && Math.abs(gs.dy || 0) > 60 && list.length > 1) playTrack(li + (gs.dy < 0 ? 1 : -1));
+    if (gs && gs.n === 1 && gs.axis === 'y' && Math.abs(gs.dy || 0) > 60) skip(gs.dy < 0 ? 1 : -1);
     gs = null; save();
   }
 });
@@ -668,7 +744,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'l' || e.key === 'L') set.look = (set.look + 1) % LOOKS.length;
   else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
   else if (e.key === 'r' || e.key === 'R') hold();
-  else if ((e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') && list.length > 1) playTrack(li + (/n/i.test(e.key) ? 1 : -1));
+  else if (e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') skip(/n/i.test(e.key) ? 1 : -1);
+  else if (e.key === 's' || e.key === 'S') { unlock(); spStart(); }
   else return;
   save();
 });
