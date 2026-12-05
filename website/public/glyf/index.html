@@ -595,7 +595,7 @@ async function spApi(path, method = 'GET') {
 async function spStart() {
   if (!sp || (sp.scope && !sp.scope.includes('user-top-read'))) { spAuth(); return; }
   unlock(); stopRec(); recBlob = null; audio.pause(); loaded = false; list = []; score = cuts = null;
-  spMode = true; window.__vis.sp = {mode: true};
+  spMode = true; window.__vis.sp = {mode: true}; set.spotify = 1; save();
   try {
     if (!mic) { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); mic = actx.createMediaStreamSource(s); mic.connect(an); }
   } catch (e) { console.error('mic', e.message); }
@@ -645,7 +645,7 @@ async function spPoll() {
     rings.push({t: spAt, s: 1}); if (rings.length > 3) rings.shift();
   }
   window.__vis.sp = {mode: true, track: spTrack, playing: !!(spState && spState.is_playing), mic: !!mic};
-  spTimer = setTimeout(spPoll, embed ? 500 : 2500);
+  spTimer = setTimeout(spPoll, queue.length ? 500 : 2500);
 }
 (async () => {
   const q = new URLSearchParams(location.search);
@@ -654,12 +654,13 @@ async function spPoll() {
   const p = JSON.parse(localStorage.getItem('petroglyf-sp-pkce') || 'null');
   localStorage.removeItem('petroglyf-sp-pkce');
   if (!p || !q.get('code') || q.get('state') !== p.st) return;
-  try { await spToken({grant_type: 'authorization_code', code: q.get('code'), redirect_uri: spRedirect(), code_verifier: p.v}); } catch (e) { console.error(e.message); }
+  try { await spToken({grant_type: 'authorization_code', code: q.get('code'), redirect_uri: spRedirect(), code_verifier: p.v}); spStart(); } catch (e) { console.error(e.message); }
 })();
+if (sp && set.spotify && !inClaude && !new URLSearchParams(location.search).has('code')) setTimeout(spStart, 300);
 function loadList(files) {
   const fs = [...(files || [])].filter(f => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|aac|wav|flac|ogg|opus|aiff?)$/i.test(f.name));
   if (!fs.length) return;
-  stopRec(); recBlob = null; spStop();
+  stopRec(); recBlob = null; spStop(); set.spotify = 0; save();
   list = fs.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   scores.length = 0; name = list.length > 1 ? 'playlist' : (list[0].name || 'petroglyf').replace(/\.[^.]+$/, '');
   playTrack(0);
@@ -721,7 +722,9 @@ cv.addEventListener('click', e => {
   const now = performance.now();
   if (now < ignoreClick) return;
   if (saveBtn && Math.hypot(e.clientX * DPR - saveBtn.x, e.clientY * DPR - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
+  const woke = spMode && actx && actx.state !== 'running';
   unlock();
+  if (woke) return;
   if (!loaded && !spMode) { fileIn.click(); return; }
   if (now - lastClick < 320) { lastClick = 0; toggle(); fileIn.click(); return; }
   lastClick = now; toggle();
@@ -778,7 +781,7 @@ addEventListener('keydown', e => {
   else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
   else if (e.key === 'r' || e.key === 'R') hold();
   else if (e.key === 'n' || e.key === 'N' || e.key === 'p' || e.key === 'P') skip(/n/i.test(e.key) ? 1 : -1);
-  else if ((e.key === 's' || e.key === 'S') && !inClaude) { unlock(); spStart(); }
+  else if ((e.key === 's' || e.key === 'S') && !inClaude) { if (spMode) { spStop(); set.spotify = 0; } else { unlock(); spStart(); } }
   else return;
   save();
 });
