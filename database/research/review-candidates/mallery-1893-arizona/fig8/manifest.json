@@ -1,0 +1,27 @@
+{
+  "status": "pending_archaeological_review",
+  "source_figure": 8,
+  "source_id": "ia_mallery_1893_dp082_pg050h",
+  "source_image_sha256": "4474a52d05e5713a196bc6e9a12b6e7240ad9d24f243ad3548a827cb452e1a89",
+  "motifs": [
+    {
+      "id": "mallery_1893_fig8-concentric-rings-with-line",
+      "crop_xyxy_pixels": [
+        90,
+        343,
+        237,
+        515
+      ],
+      "svg": "mallery_1893_fig8-concentric-rings-with-line.svg",
+      "svg_sha256": "2761f29c1a571054e101d5d0e1ed67ec879afa298d29f98f1d4c5755b24dc1ad"
+    }
+  ],
+  "figma_board": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=269-5",
+  "figma_candidate": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=269-2",
+  "source_evidence": {
+    "source_url": "https://www.gutenberg.org/files/54653/54653-h/54653-h.htm#page050",
+    "source_locator": "Mallery 1893, Arizona, Figure 8, after J. R. Bartlett",
+    "technique": "pecked engraving",
+    "spatial_scope": "Native coordinates of the published illustration, without field scale."
+  }
+}
