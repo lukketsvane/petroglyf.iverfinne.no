@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Petroglyf">
+<meta name="theme-color" content="#2142ac">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Petroglyf-visualisering</title>
+<style>
+/* VOICE: a stage with no chrome; the music and the carvings are the whole interface
+   IDEA: a rock panel under running water, 9,998 carvings surfacing on the beat in nearest-neighbour order
+   PICTURE: full-screen canvas; one carving drawn in flickering pale line, ink hairs drifting, rings on the kick
+   COLOUR and TYPE: water #2142ac to #b7e3eb, line #d6f4fa, ink #0c1840; night, rock and paper looks; no type
+   LAYOUT: tap to load or pause, double tap for a new track, hold to film the whole track, fingers tune */
+:root{color-scheme:dark;--bg:#2142ac}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="v" aria-label="Petroglyfer som skifter i takt med musikken. Trykk for å velge lydfil."></canvas>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+<script>
+{
+try { navigator.audioSession.type = 'playback'; } catch (e) {}
+const cv = document.getElementById('v'), g = cv.getContext('2d'), fileIn = document.getElementById('file');
+const LOOKS = [
+  {bands: [[33, 66, 172], [111, 159, 211], [183, 227, 235]], ink: '214,244,250', frag: true, fleck: '12,24,64', rings: true, tex: .1, arrow: '33,66,172'},
+  {bg: '#000', ink: '255,255,255', arrow: '0,0,0'},
+  {bands: [[46, 43, 41], [104, 98, 91], [160, 152, 141]], ink: '180,70,42', fleck: '22,18,16', tex: .1, arrow: '30,26,24'},
+  {bg: '#fff', ink: '0,0,0', arrow: '255,255,255'}
+];
+const set = {size: .34, sens: .66, drift: .5, look: 0, cur: 0};
+try { Object.assign(set, JSON.parse(localStorage.getItem('petroglyf-vis2') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('petroglyf-vis2', JSON.stringify(set)); } catch (e) {} };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const TAU = Math.PI * 2;
+let W = 0, H = 0, DPR = 1, U = 1, band, bctx, bimg, tex;
+let N = 0, OFF = null, BYTES = null, shownAt = 0, idleSwap = 0, idleRing = 0;
+const cache = new Map();
+const audio = new Audio();
+let actx = null, an = null, freq = null, prevF = null, loaded = false, unlocked = false, name = 'petroglyf';
+const lv = {bass: 0, mid: 0, high: 0}, peak = {bass: .05, mid: .05, high: .05};
+const fluxHist = [], bassHist = [], env = [];
+let lastOn = 0, lastKick = 0, phase = 0, rev = 0, lastDraw = 0, lastClick = 0, ignoreClick = 0;
+let period = 0, conf = 0, anchor = 0, nextCut = 0, lastTempo = 0;
+let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm', recDest = null, saveBtn = null;
+const rings = [], strands = [], hints = {};
+window.__vis = {bpm: 0, conf: 0, cuts: 0};
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.width = Math.round(innerWidth * DPR); H = cv.height = Math.round(innerHeight * DPR);
+  U = Math.min(W, H) / 720;
+  band = document.createElement('canvas'); band.width = 1; band.height = H;
+  bctx = band.getContext('2d'); bimg = bctx.createImageData(1, H);
+}
+function makeTexture() {
+  tex = document.createElement('canvas'); tex.width = tex.height = 512;
+  const t = tex.getContext('2d');
+  for (let i = 0; i < 70; i++) {
+    const x = Math.random() * 512, y = Math.random() * 512, r = 30 + Math.random() * 140, light = Math.random() < .5;
+    const gr = t.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, light ? 'rgba(255,255,255,.35)' : 'rgba(0,10,40,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    t.fillStyle = gr;
+    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { t.save(); t.translate(ox, oy); t.fillRect(x - r, y - r, 2 * r, 2 * r); t.restore(); }
+  }
+  for (let i = 0; i < 1800; i++) {
+    const a = Math.random() * .35;
+    t.fillStyle = Math.random() < .5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * .6})`;
+    const x = Math.random() * 512, y = Math.random() * 512, w = 1 + Math.random() * 26;
+    t.fillRect(x, y, w, 1); if (x + w > 512) t.fillRect(x - 512, y, w, 1);
+  }
+}
+function strand(f = {}) {
+  const r = Math.random();
+  f.kind = r < .7 ? 0 : r < .88 ? 1 : 2;
+  f.x = Math.random(); f.y = Math.random();
+  const len = 10 * Math.pow(18, Math.random()), n = f.kind === 2 ? 9 : 4 + (Math.random() * 4 | 0);
+  let a = Math.random() * TAU, x = 0, y = 0, p = [0, 0];
+  for (let i = 1; i < n; i++) {
+    if (f.kind === 2) { p.push((Math.random() - .5) * 9, (Math.random() - .5) * 6); continue; }
+    a += (Math.random() - .5) * 1.2; x += Math.cos(a) * len / (n - 1); y += Math.sin(a) * len / (n - 1); p.push(x, y);
+  }
+  if (f.kind !== 2) {
+    const q = [p[0], p[1]];
+    for (let k = 0; k < p.length / 2 - 1; k++) {
+      const x0 = p[2 * k], y0 = p[2 * k + 1], x1 = p[2 * k + 2], y1 = p[2 * k + 3];
+      q.push(.75 * x0 + .25 * x1, .75 * y0 + .25 * y1, .25 * x0 + .75 * x1, .25 * y0 + .75 * y1);
+    }
+    q.push(p[p.length - 2], p[p.length - 1]); p = q;
+  }
+  f.p = p; f.w = .5 + Math.random() * 1.7; f.a = .4 + Math.random() * .5;
+  f.vx = (Math.random() - .5) * .01; f.vy = (Math.random() - .5) * .02;
+  return f;
+}
+for (let i = 0; i < 160; i++) strands.push(strand());
+
+function form(i) {
+  if (cache.has(i)) return cache.get(i);
+  const cs = [];
+  let pts = [];
+  for (let k = OFF[i]; k < OFF[i + 1]; k += 2) {
+    if (BYTES[k] === 255 && BYTES[k + 1] === 255) { if (pts.length >= 6) cs.push(pts); pts = []; }
+    else pts.push(BYTES[k] * .4, BYTES[k + 1] * .4);
+  }
+  const path = new Path2D(), segs = [];
+  for (const p of cs) {
+    const n = p.length / 2;
+    path.moveTo((p[2 * n - 2] + p[0]) / 2, (p[2 * n - 1] + p[1]) / 2);
+    for (let k = 0; k < n; k++) {
+      const j = (k + 1) % n;
+      path.quadraticCurveTo(p[2 * k], p[2 * k + 1], (p[2 * k] + p[2 * j]) / 2, (p[2 * k + 1] + p[2 * j + 1]) / 2);
+    }
+    path.closePath();
+    for (let a = 0; a < n; a += 5) {
+      const seg = [];
+      for (let k = a; k <= a + 6 && k <= n; k++) seg.push(p[2 * (k % n)], p[2 * (k % n) + 1]);
+      if (seg.length >= 4) segs.push(seg);
+    }
+  }
+  const f = {path, segs};
+  cache.set(i, f);
+  if (cache.size > 80) cache.delete(cache.keys().next().value);
+  return f;
+}
+
+function drawBack(L, dt, now) {
+  if (!L.bands) { g.fillStyle = L.bg; g.fillRect(0, 0, W, H); return; }
+  phase += dt * (.12 + lv.bass * .9) * (.25 + set.drift * 1.5) * (now < rev ? -.6 : 1) * (.7 + Math.random() * .6);
+  const d = bimg.data, C = L.bands;
+  for (let y = 0; y < H; y++) {
+    const t = y / H;
+    let v = .5 + .45 * Math.sin(TAU * (2 * t + phase)) + .14 * Math.sin(TAU * (4.7 * t - 1.3 * phase + .3));
+    v = clamp(v); v = v * v * (3 - 2 * v);
+    const s = v < .5 ? 0 : 1, k = v < .5 ? v * 2 : (v - .5) * 2, o = y * 4;
+    for (let c = 0; c < 3; c++) d[o + c] = C[s][c] + (C[s + 1][c] - C[s][c]) * k;
+    d[o + 3] = 255;
+  }
+  bctx.putImageData(bimg, 0, 0);
+  g.drawImage(band, 0, 0, W, H);
+  if (L.tex) {
+    const o = Math.random() * 24 | 0;
+    g.save(); g.globalAlpha = L.tex; g.translate(-o, -o);
+    g.fillStyle = g.createPattern(tex, 'repeat'); g.fillRect(0, 0, W + 24, H + 24); g.restore();
+  }
+}
+function drawRings(now) {
+  for (let i = rings.length - 1; i >= 0; i--) {
+    const r = rings[i], age = now - r.t;
+    if (age > 1.3) { rings.splice(i, 1); continue; }
+    const a = (1 - age / 1.3) * r.s, R = Math.min(W, H) * (.1 + age * .5), x = W / 2, y = H / 2;
+    const gr = g.createRadialGradient(x, y, 0, x, y, R * 1.3);
+    gr.addColorStop(0, `rgba(196,236,242,${.32 * a})`); gr.addColorStop(.62, `rgba(183,227,235,${.22 * a})`);
+    gr.addColorStop(.78, `rgba(33,66,172,${.55 * a})`); gr.addColorStop(1, 'rgba(33,66,172,0)');
+    g.fillStyle = gr; g.fillRect(x - R * 1.3, y - R * 1.3, R * 2.6, R * 2.6);
+  }
+}
+function drawStrands(L, dt) {
+  const n = Math.min(strands.length, Math.round((26 + lv.high * 80) * (.45 + set.drift * 1.1)));
+  g.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const f = strands[i];
+    if (Math.random() < .05 + lv.high * .1) strand(f);
+    f.x = (f.x + f.vx * dt + 1) % 1; f.y = (f.y + f.vy * dt + 1) % 1;
+    const ox = f.x * W + (Math.random() - .5) * 2 * U, oy = f.y * H + (Math.random() - .5) * 2 * U, p = f.p, m = p.length / 2;
+    g.strokeStyle = g.fillStyle = `rgba(${L.fleck},${f.a})`;
+    if (f.kind === 2) {
+      for (let k = 0; k < m; k++) { g.beginPath(); g.arc(ox + p[2 * k] * U, oy + p[2 * k + 1] * U, (.8 + Math.random()) * U, 0, TAU); g.fill(); }
+      continue;
+    }
+    for (let k = 0; k < m - 1; k++) {
+      if (f.kind === 1 && k % 3) continue;
+      g.lineWidth = Math.max(.4, f.w * (.25 + .75 * Math.sin(Math.PI * (k + .5) / (m - 1)))) * U;
+      g.beginPath(); g.moveTo(ox + p[2 * k] * U, oy + p[2 * k + 1] * U); g.lineTo(ox + p[2 * k + 2] * U, oy + p[2 * k + 3] * U); g.stroke();
+    }
+  }
+}
+function drawFigure(L, now) {
+  if (!N) return;
+  const f = form(set.cur), s = set.size * Math.min(W, H) / 100, age = (now - shownAt) * 15;
+  g.save(); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-50, -50);
+  if (!L.frag) { g.fillStyle = `rgb(${L.ink})`; g.fill(f.path, 'evenodd'); g.restore(); return; }
+  const vis = Math.min(1, .55 + lv.mid * .45) * (age < 1 ? .3 : age < 2 ? .55 : age < 3 ? .8 : 1);
+  g.lineCap = g.lineJoin = 'round'; g.lineWidth = 1.8 * U / s;
+  g.strokeStyle = `rgba(${L.ink},.95)`; g.shadowColor = `rgba(${L.ink},.55)`; g.shadowBlur = (2 + lv.mid * 7) * U;
+  g.beginPath();
+  for (const p of f.segs) {
+    if (Math.random() > vis) continue;
+    const m = p.length / 2;
+    g.moveTo(p[0], p[1]);
+    for (let k = 1; k < m - 1; k++) g.quadraticCurveTo(p[2 * k], p[2 * k + 1], (p[2 * k] + p[2 * k + 2]) / 2, (p[2 * k + 1] + p[2 * k + 3]) / 2);
+    g.lineTo(p[2 * m - 2], p[2 * m - 1]);
+  }
+  g.stroke(); g.restore();
+}
+function drawUi(L, now) {
+  const w = Math.max(2, 2 * DPR), m = 14 * DPR;
+  g.fillStyle = `rgb(${L.ink})`;
+  const show = (k, fn) => { const age = now - (hints[k] || -9); if (age < 1.2) { g.globalAlpha = .9 * (1 - age / 1.2); fn(); g.globalAlpha = 1; } };
+  show('size', () => g.fillRect(W - m - w, H - m - (H - 2 * m) * set.size / .95, w, (H - 2 * m) * set.size / .95));
+  show('drift', () => g.fillRect(m, H - m - (H - 2 * m) * set.drift, w, (H - 2 * m) * set.drift));
+  show('sens', () => { for (let k = 0; k < 4; k++) if (k <= Math.min(3, set.sens * 4 | 0)) g.fillRect(m + k * 22 * DPR, H - m - 10 * DPR, 14 * DPR, w * 2); });
+  if (loaded && audio.duration) {
+    g.globalAlpha = now - (hints.seek || -9) < 1.5 ? .85 : .22;
+    g.fillRect(0, H - w, W * audio.currentTime / audio.duration, w); g.globalAlpha = 1;
+  }
+  if (rec) { g.fillStyle = '#e5322d'; g.beginPath(); g.arc(W - 26 * DPR, 26 * DPR, (5 + 2 * Math.sin(now * 6)) * DPR, 0, TAU); g.fill(); }
+  saveBtn = null;
+  if (recBlob && !rec) {
+    const r = 26 * DPR, x = W / 2, y = H - 64 * DPR;
+    saveBtn = {x, y, r};
+    g.fillStyle = `rgb(${L.ink})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.strokeStyle = `rgb(${L.arrow})`; g.lineWidth = 3 * DPR; g.lineCap = g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(x, y - 11 * DPR); g.lineTo(x, y + 9 * DPR); g.moveTo(x - 8 * DPR, y + 1 * DPR); g.lineTo(x, y + 9 * DPR); g.lineTo(x + 8 * DPR, y + 1 * DPR); g.stroke();
+  }
+}
+function next(now) { if (N) { set.cur = (set.cur + 1) % N; shownAt = now; window.__vis.cuts++; } }
+
+function tempo(now) {
+  const B = new Float32Array(400), t0 = now - 8;
+  for (const [t, v] of env) { const k = Math.floor((t - t0) * 50); if (k >= 0 && k < 400) B[k] += v; }
+  let mean = 0; for (const v of B) mean += v; mean /= 400;
+  let e0 = 1e-9; for (let k = 0; k < 400; k++) { B[k] = Math.max(0, B[k] - mean); e0 += B[k] * B[k]; }
+  const S = new Float32Array(52);
+  let best = 0, bestL = 0;
+  for (let L = 16; L <= 51; L++) {
+    let s = 0; for (let k = L; k < 400; k++) s += B[k] * B[k - L];
+    S[L] = s;
+    const sc = s * Math.exp(-.5 * (Math.log2(3000 / L / 120) / .6) ** 2);
+    if (L >= 17 && L <= 50 && sc > best) { best = sc; bestL = L; }
+  }
+  conf = best / e0;
+  if (!bestL) return;
+  const den = S[bestL - 1] - 2 * S[bestL] + S[bestL + 1];
+  const Lr = bestL + (den < 0 ? clamp(.5 * (S[bestL - 1] - S[bestL + 1]) / den, -.5, .5) : 0);
+  period = Lr / 50;
+  let bo = 0, bs = -1;
+  for (let o = 0; o < Math.round(Lr); o++) { let s = 0; for (let j = 0; 399 - o - Math.round(j * Lr) >= 0; j++) s += B[399 - o - Math.round(j * Lr)]; if (s > bs) { bs = s; bo = o; } }
+  anchor = t0 + (399 - bo) / 50;
+  const step = period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)];
+  nextCut = anchor + Math.ceil((now - anchor) / step) * step;
+  window.__vis.bpm = Math.round(60 / period); window.__vis.conf = +conf.toFixed(3);
+}
+function analyse(now) {
+  if (!an || audio.paused) {
+    for (const k in lv) lv[k] *= .9;
+    if (!loaded) {
+      if (now - idleSwap > 1.4) { idleSwap = now; next(now); }
+      if (now - idleRing > 2.4) { idleRing = now; rings.push({t: now, s: .45}); }
+    }
+    return;
+  }
+  an.getByteFrequencyData(freq);
+  const hz = actx.sampleRate / 2 / freq.length, bin = f => Math.max(1, Math.round(f / hz)), kb = bin(150);
+  const avg = (a, b) => { let s = 0; for (let k = bin(a); k < bin(b); k++) s += freq[k]; return s / Math.max(1, bin(b) - bin(a)) / 255; };
+  const raw = {bass: avg(30, 150), mid: avg(150, 2000), high: avg(2000, 12000)};
+  for (const k in raw) { peak[k] = Math.max(raw[k], peak[k] * .997, .02); lv[k] = Math.min(1, raw[k] / peak[k]); }
+  let flux = 0, kick = 0;
+  for (let k = 1; k < freq.length; k++) { const d = freq[k] - prevF[k]; if (d > 0) { flux += d; if (k < kb) kick += d; } }
+  prevF.set(freq);
+  env.push([now, flux]);
+  while (env.length && env[0][0] < now - 10) env.shift();
+  if (now - lastTempo > 1.5) { lastTempo = now; tempo(now); }
+  const test = (h, v, kk, gap, last) => {
+    h.push(v); if (h.length > 50) h.shift();
+    const mu = h.reduce((a, b) => a + b, 0) / h.length, sd = Math.sqrt(h.reduce((a, b) => a + (b - mu) ** 2, 0) / h.length);
+    return h.length > 10 && v > mu + kk * sd && v > 4 && now - last > gap;
+  };
+  const onset = test(fluxHist, flux, 2.6 - set.sens * 1.9, .3 - set.sens * .22, lastOn);
+  if (period && conf > .08) {
+    if (now >= nextCut) { next(now); nextCut += period * [4, 2, 1, .5][Math.min(3, set.sens * 4 | 0)]; }
+  } else if (onset) { lastOn = now; next(now); }
+  if (test(bassHist, kick, 1.9, .34, lastKick)) {
+    lastKick = now; rings.push({t: now, s: .55 + lv.bass * .45}); if (rings.length > 3) rings.shift();
+    if (Math.random() < .25) rev = now + .25;
+  }
+}
+function frame(ms) {
+  const now = ms / 1000;
+  analyse(now);
+  if (now - lastDraw >= 1 / 15 - .004) {
+    const dt = lastDraw ? Math.min(now - lastDraw, .2) : 0, L = LOOKS[set.look];
+    lastDraw = now;
+    drawBack(L, dt, now);
+    if (L.rings) drawRings(now);
+    if (L.fleck) drawStrands(L, dt);
+    drawFigure(L, now);
+    drawUi(L, now);
+  }
+  requestAnimationFrame(frame);
+}
+
+const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function unlock() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    actx = new AC();
+    an = actx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .55;
+    actx.createMediaElementSource(audio).connect(an); an.connect(actx.destination);
+    freq = new Uint8Array(an.frequencyBinCount); prevF = new Uint8Array(an.frequencyBinCount);
+  }
+  actx.resume().catch(() => {});
+  if (!unlocked && !loaded) { unlocked = true; audio.src = SILENT; audio.play().then(() => audio.pause()).catch(() => {}); }
+}
+const toggle = () => { if (!loaded) return; if (audio.paused) { actx.resume().catch(() => {}); audio.play().catch(() => {}); } else audio.pause(); };
+function loadFile(f) {
+  if (!f) return;
+  stopRec(); recBlob = null;
+  audio.src = URL.createObjectURL(f); loaded = true; name = (f.name || 'petroglyf').replace(/\.[^.]+$/, '');
+  fluxHist.length = bassHist.length = env.length = 0; period = 0; conf = 0;
+  audio.play().catch(() => {});
+}
+fileIn.addEventListener('change', () => loadFile(fileIn.files[0]));
+
+function startRec() {
+  if (!loaded || !window.MediaRecorder || !cv.captureStream) return;
+  if (!recDest) { recDest = actx.createMediaStreamDestination(); an.connect(recDest); }
+  recTrack = cv.captureStream(30).getVideoTracks()[0];
+  const stream = new MediaStream([recTrack, ...recDest.stream.getAudioTracks()]);
+  const type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  try { rec = new MediaRecorder(stream, type ? {mimeType: type, videoBitsPerSecond: 16e6, audioBitsPerSecond: 256e3} : {}); } catch (e) { rec = null; return; }
+  recChunks = []; recBlob = null;
+  const r = rec;
+  r.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+  r.onstop = () => {
+    const t = r.mimeType || type || 'video/webm';
+    recExt = t.includes('mp4') ? 'mp4' : 'webm';
+    if (recChunks.length) recBlob = new Blob(recChunks, {type: t});
+    if (recTrack) recTrack.stop();
+    rec = null;
+  };
+  audio.currentTime = 0; actx.resume().catch(() => {}); audio.play().catch(() => {});
+  r.start(1000);
+}
+function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
+audio.addEventListener('ended', stopRec);
+function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else startRec(); }
+function saveRec() {
+  if (!recBlob) return;
+  const f = new File([recBlob], `${name}-petroglyf.${recExt}`, {type: recBlob.type});
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({files: [f]})) {
+    navigator.share({files: [f]}).then(() => { recBlob = null; }).catch(() => {});
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  recBlob = null;
+}
+
+cv.addEventListener('click', e => {
+  const now = performance.now();
+  if (now < ignoreClick) return;
+  if (saveBtn && Math.hypot(e.clientX * DPR - saveBtn.x, e.clientY * DPR - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
+  unlock();
+  if (!loaded) { fileIn.click(); return; }
+  if (now - lastClick < 320) { lastClick = 0; toggle(); fileIn.click(); return; }
+  lastClick = now; toggle();
+});
+
+let gs = null, lp = 0;
+const centre = t => { let x = 0, y = 0; for (const p of t) { x += p.clientX; y += p.clientY; } return [x / t.length, y / t.length]; };
+const begin = (n, x, y) => ({n, x, y, axis: null, base: {...set}, t: loaded ? audio.currentTime : 0});
+cv.addEventListener('touchstart', e => {
+  const n = e.touches.length, [x, y] = centre(e.touches);
+  if (n >= 2) e.preventDefault();
+  gs = begin(n, x, y);
+  clearTimeout(lp);
+  if (n === 1) lp = setTimeout(hold, 650);
+}, {passive: false});
+cv.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (!gs) return;
+  const n = e.touches.length, [x, y] = centre(e.touches);
+  if (n !== gs.n) { clearTimeout(lp); gs = begin(n, x, y); return; }
+  const dx = x - gs.x, dy = y - gs.y, now = performance.now() / 1000;
+  if (!gs.axis) { if (Math.hypot(dx, dy) < 12) return; gs.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; clearTimeout(lp); }
+  const b = gs.base;
+  if (n === 1 && gs.axis === 'x' && loaded && audio.duration) {
+    audio.currentTime = clamp(gs.t + dx / innerWidth * Math.min(audio.duration, 120), 0, audio.duration - .1); hints.seek = now;
+  } else if (n === 2 && gs.axis === 'y') { set.size = clamp(b.size - dy / 500, .12, .95); hints.size = now; }
+  else if (n === 2) { set.sens = clamp(b.sens + dx / 400); hints.sens = now; }
+  else if (n >= 3 && gs.axis === 'y') { set.drift = clamp(b.drift - dy / 400); hints.drift = now; }
+  else if (n >= 3) set.look = ((b.look + Math.round(dx / 90)) % LOOKS.length + LOOKS.length) % LOOKS.length;
+}, {passive: false});
+cv.addEventListener('touchend', e => { clearTimeout(lp); if (!e.touches.length) { gs = null; save(); } });
+cv.addEventListener('touchcancel', () => { clearTimeout(lp); gs = null; });
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const now = performance.now() / 1000;
+  if (e.shiftKey) { set.sens = clamp(set.sens - e.deltaY / 800); hints.sens = now; }
+  else { set.size = clamp(set.size - e.deltaY / 1500, .12, .95); hints.size = now; }
+  save();
+}, {passive: false});
+addEventListener('keydown', e => {
+  const now = performance.now() / 1000;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (loaded && audio.duration) { audio.currentTime = clamp(audio.currentTime + (e.key === 'ArrowRight' ? 5 : -5), 0, audio.duration - .1); hints.seek = now; }
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { set.size = clamp(set.size + (e.key === 'ArrowUp' ? .04 : -.04), .12, .95); hints.size = now; }
+  else if (e.key === 'l' || e.key === 'L') set.look = (set.look + 1) % LOOKS.length;
+  else if (e.key === '[' || e.key === ']') { set.sens = clamp(set.sens + (e.key === ']' ? .25 : -.25)); hints.sens = now; }
+  else if (e.key === 'r' || e.key === 'R') hold();
+  else return;
+  save();
+});
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); unlock(); loadFile(e.dataTransfer.files[0]); });
+addEventListener('pagehide', () => { save(); stopRec(); });
+addEventListener('resize', resize);
+resize(); makeTexture();
+fetch('lib.json').then(r => r.json()).then(d => {
+  const raw = atob(d.b64); BYTES = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) BYTES[i] = raw.charCodeAt(i);
+  OFF = d.off; N = d.n; set.cur %= N;
+}).catch(() => {});
+requestAnimationFrame(frame);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
