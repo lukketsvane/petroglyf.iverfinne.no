@@ -1,0 +1,59 @@
+{
+  "status": "pending_archaeological_review",
+  "source_id": "ia_mallery_1893_dp080_pg048bh",
+  "source_figure": 6,
+  "existing_figure_ids": [
+    "hr_a4fb34def471_cp_645_28",
+    "hr_a4fb34def471_cp_198_439"
+  ],
+  "motifs": [
+    {
+      "id": "mallery_1893_fig6-right-radiating-figure",
+      "crop_xyxy_pixels": [
+        817,
+        125,
+        998,
+        328
+      ],
+      "source_sha256": "a4fb34def4711ce67780870ebc01e282b0920c7b1066753acc1f09eabb385c90",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig6-right-radiating-figure.svg",
+      "svg_sha256": "27b0c1ed3a326dbac046e8efc041dc77b88bdf9ff01079bb1691855d6c98c0c9"
+    },
+    {
+      "id": "mallery_1893_fig6-left-branching-stem",
+      "crop_xyxy_pixels": [
+        2,
+        367,
+        72,
+        623
+      ],
+      "source_sha256": "a4fb34def4711ce67780870ebc01e282b0920c7b1066753acc1f09eabb385c90",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig6-left-branching-stem.svg",
+      "svg_sha256": "a549977c9dd0fb486e64e6f1d5cfb490aba6aeed43bc7db25930365e6424330a"
+    },
+    {
+      "id": "mallery_1893_fig6-lower-horned-quadruped",
+      "crop_xyxy_pixels": [
+        500,
+        317,
+        715,
+        497
+      ],
+      "source_sha256": "a4fb34def4711ce67780870ebc01e282b0920c7b1066753acc1f09eabb385c90",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig6-lower-horned-quadruped.svg",
+      "svg_sha256": "898e52022ea236e5750451b98c9f7ce6a98c528271b9c1fc09c8c6758b65db01"
+    }
+  ],
+  "figma_board": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=268-13",
+  "figma_candidate": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=268-2",
+  "source_evidence": {
+    "source_url": "https://www.gutenberg.org/files/54653/54653-h/54653-h.htm#page048",
+    "source_locator": "Mallery 1893, Arizona, Figure 6; G. K. Gilbert field sketches",
+    "technique": "pecked engraving",
+    "spatial_scope": "Printed arrangement only. The field account records approximate arrangement and no scale.",
+    "hold": "First pattern excluded as documented white-pigment painting."
+  }
+}

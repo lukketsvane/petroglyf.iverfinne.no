@@ -1,0 +1,73 @@
+{
+  "status": "pending_archaeological_review",
+  "source_id": "ia_mallery_1893_dp081_pg049h",
+  "source_figure": 7,
+  "existing_figure_ids": [
+    "hr_df79b410c11a_cp_6_11",
+    "hr_df79b410c11a_cp_725_27",
+    "hr_df79b410c11a_cp_737_146"
+  ],
+  "motifs": [
+    {
+      "id": "mallery_1893_fig7-small-branched-motif",
+      "crop_xyxy_pixels": [
+        144,
+        57,
+        189,
+        107
+      ],
+      "source_sha256": "df79b410c11af85f24ee20d2342d56bf7797b7d7fa6816706b2647c5abe1aff2",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig7-small-branched-motif.svg",
+      "svg_sha256": "a0044b0f2af1b342f6e44ce37c399aa4bf671f6aba58dab5d4e86fe09e90a053"
+    },
+    {
+      "id": "mallery_1893_fig7-small-animal",
+      "crop_xyxy_pixels": [
+        240,
+        84,
+        299,
+        149
+      ],
+      "source_sha256": "df79b410c11af85f24ee20d2342d56bf7797b7d7fa6816706b2647c5abe1aff2",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig7-small-animal.svg",
+      "svg_sha256": "b32bb419e7c938084f49a1b1af24d44dd6334ad4c73147e1448aa7bda722f65c"
+    },
+    {
+      "id": "mallery_1893_fig7-vertical-ring-chain",
+      "crop_xyxy_pixels": [
+        547,
+        27,
+        589,
+        129
+      ],
+      "source_sha256": "df79b410c11af85f24ee20d2342d56bf7797b7d7fa6816706b2647c5abe1aff2",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig7-vertical-ring-chain.svg",
+      "svg_sha256": "68a8f03d9e981730dc1c467a933d4006b3212089db18cb8ba73cc3d949dfa919"
+    },
+    {
+      "id": "mallery_1893_fig7-right-tiered-figure",
+      "crop_xyxy_pixels": [
+        580,
+        115,
+        681,
+        219
+      ],
+      "source_sha256": "df79b410c11af85f24ee20d2342d56bf7797b7d7fa6816706b2647c5abe1aff2",
+      "mask_iou": 1,
+      "svg": "mallery_1893_fig7-right-tiered-figure.svg",
+      "svg_sha256": "b7cedc7450888fb81d63e6954fc5bbbb5fc91131fc814eb3ae0fbe14ba401586"
+    }
+  ],
+  "figma_board": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=268-14",
+  "figma_candidate": "https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz?node-id=268-6",
+  "source_evidence": {
+    "source_url": "https://www.gutenberg.org/files/54653/54653-h/54653-h.htm#page049",
+    "source_locator": "Mallery 1893, Arizona, Figure 7; G. K. Gilbert field sketches",
+    "technique": "pecked engraving",
+    "spatial_scope": "Printed arrangement only. The field account records approximate arrangement and no scale.",
+    "hold": "Incomplete arched form held because the source drawing is clipped."
+  }
+}
