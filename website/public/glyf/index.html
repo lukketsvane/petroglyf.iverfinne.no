@@ -596,9 +596,7 @@ async function spStart() {
   if (!sp || (sp.scope && !sp.scope.includes('user-top-read'))) { spAuth(); return; }
   unlock(); stopRec(); recBlob = null; audio.pause(); loaded = false; list = []; score = cuts = null;
   spMode = true; window.__vis.sp = {mode: true}; set.spotify = 1; save();
-  try {
-    if (!mic) { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); mic = actx.createMediaStreamSource(s); mic.connect(an); }
-  } catch (e) { console.error('mic', e.message); }
+  if (!mic) (async () => { const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); if (!spMode || mic) return s.getTracks().forEach(t => t.stop()); mic = actx.createMediaStreamSource(s); mic.connect(an); })().catch(e => console.error('mic', e.message));
   const now = await spApi('/me/player');
   if (!(now && now.item && now.is_playing)) {
     const top = await spApi('/me/top/tracks?limit=50&time_range=medium_term');
@@ -636,6 +634,7 @@ async function spPoll() {
   const d = embed ? (ePos && queue[qi] ? {is_playing: !ePos.isPaused, progress_ms: ePos.position + (ePos.isPaused ? 0 : (performance.now() / 1000 - ePos.at) * 1000), item: {id: queue[qi], name: '', artists: [], duration_ms: ePos.duration || 1}} : null) : await spApi('/me/player');
   if (!spMode) return;
   spState = d && d.item ? d : null; spAt = performance.now() / 1000;
+  if (spState && spState.is_playing && actx && actx.state !== 'running') actx.resume().catch(() => {});
   const id = spState ? spState.item.id || spState.item.uri : '';
   if (id && id !== spTrack) {
     spTrack = id; name = (spState.item.artists || []).map(a => a.name).join(', ') + ' - ' + spState.item.name;
@@ -724,7 +723,7 @@ cv.addEventListener('click', e => {
   if (saveBtn && Math.hypot(e.clientX * DPR - saveBtn.x, e.clientY * DPR - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
   const woke = spMode && actx && actx.state !== 'running';
   unlock();
-  if (woke) return;
+  if (woke && spState && spState.is_playing) return;
   if (!loaded && !spMode) { fileIn.click(); return; }
   if (now - lastClick < 320) { lastClick = 0; toggle(); fileIn.click(); return; }
   lastClick = now; toggle();
