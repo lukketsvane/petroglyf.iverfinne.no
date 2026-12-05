@@ -1,0 +1,76 @@
+{
+  "decision": "approved_for_publication",
+  "review_type": "independent source review",
+  "reviewer": "Petroglyf release coordinator",
+  "review_reference": "Codex coordination chat 01a242dc-663a-7ad3-989f-4fed1c1d385e",
+  "scope": "Historical source tracings at the printed-figure level. Modern boulder identities, makers, dates and field scale are unset.",
+  "evidence": "Compared eight source crops against rendered SVGs. Gilbert reports pecking and distinguishes a separate painting on pp. 48–49. Bartlett describes the concentric rings and projecting line on p. 50.",
+  "exclusions": [
+    "Figure 6 painted pattern",
+    "Figure 7 clipped arch",
+    "Five previously traced archival crops in the candidate crosswalks"
+  ],
+  "archive": {
+    "url": "/vector-supplements/mallery-arizona-6-8.zip",
+    "sha256": "79358d28d66910685f9cea8f29b3366234315f4f6c6985f0cb5a88a5e8043dc2",
+    "bytes": 19930
+  },
+  "motifs": [
+    {
+      "figure": 6,
+      "id": "mallery_1893_fig6-right-radiating-figure",
+      "svg": "mallery_1893_fig6-right-radiating-figure.svg",
+      "svg_sha256": "27b0c1ed3a326dbac046e8efc041dc77b88bdf9ff01079bb1691855d6c98c0c9",
+      "candidate_manifest": "fig6/manifest.json"
+    },
+    {
+      "figure": 6,
+      "id": "mallery_1893_fig6-left-branching-stem",
+      "svg": "mallery_1893_fig6-left-branching-stem.svg",
+      "svg_sha256": "a549977c9dd0fb486e64e6f1d5cfb490aba6aeed43bc7db25930365e6424330a",
+      "candidate_manifest": "fig6/manifest.json"
+    },
+    {
+      "figure": 6,
+      "id": "mallery_1893_fig6-lower-horned-quadruped",
+      "svg": "mallery_1893_fig6-lower-horned-quadruped.svg",
+      "svg_sha256": "898e52022ea236e5750451b98c9f7ce6a98c528271b9c1fc09c8c6758b65db01",
+      "candidate_manifest": "fig6/manifest.json"
+    },
+    {
+      "figure": 7,
+      "id": "mallery_1893_fig7-small-branched-motif",
+      "svg": "mallery_1893_fig7-small-branched-motif.svg",
+      "svg_sha256": "a0044b0f2af1b342f6e44ce37c399aa4bf671f6aba58dab5d4e86fe09e90a053",
+      "candidate_manifest": "fig7/manifest.json"
+    },
+    {
+      "figure": 7,
+      "id": "mallery_1893_fig7-small-animal",
+      "svg": "mallery_1893_fig7-small-animal.svg",
+      "svg_sha256": "b32bb419e7c938084f49a1b1af24d44dd6334ad4c73147e1448aa7bda722f65c",
+      "candidate_manifest": "fig7/manifest.json"
+    },
+    {
+      "figure": 7,
+      "id": "mallery_1893_fig7-vertical-ring-chain",
+      "svg": "mallery_1893_fig7-vertical-ring-chain.svg",
+      "svg_sha256": "68a8f03d9e981730dc1c467a933d4006b3212089db18cb8ba73cc3d949dfa919",
+      "candidate_manifest": "fig7/manifest.json"
+    },
+    {
+      "figure": 7,
+      "id": "mallery_1893_fig7-right-tiered-figure",
+      "svg": "mallery_1893_fig7-right-tiered-figure.svg",
+      "svg_sha256": "b7cedc7450888fb81d63e6954fc5bbbb5fc91131fc814eb3ae0fbe14ba401586",
+      "candidate_manifest": "fig7/manifest.json"
+    },
+    {
+      "figure": 8,
+      "id": "mallery_1893_fig8-concentric-rings-with-line",
+      "svg": "mallery_1893_fig8-concentric-rings-with-line.svg",
+      "svg_sha256": "2761f29c1a571054e101d5d0e1ed67ec879afa298d29f98f1d4c5755b24dc1ad",
+      "candidate_manifest": "fig8/manifest.json"
+    }
+  ]
+}
