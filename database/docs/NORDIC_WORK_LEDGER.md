@@ -615,3 +615,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Python environment established at `database/.venv` (Python 3.12.16, `database/requirements-research.txt`); `database/tests/` passes 137/137 (7 archive-staged skips, 0 failures, 0 errors) after adding `'animal_track'`, `'mammoth'`, and `'unclassified'` to `database/research/public_catalogue.py` (`MOTIFS`).
 - Appended verified historical supplements to `website/public/vector-data/index.json`: `achnabreck-right-1893` (2 motifs) and `table-des-marchands-1867` (1 motif), bringing total searchable vector tracings from 20,377 to 20,380 (`11` groups, `83` chunks); `website` build and `tests/research-site.mjs` pass.
 - `database/data/catalog.sqlite3` staged/rebuilt with `--registry database/.local/empty-registry` because `database/data/figma-review/submissions/` is absent on this host.
+
+## 2026-12-06 / Vector supplements Wave 2: Stow & Bleek (1930) + Mallery (1893)
+
+- Appended verified historical supplements to `website/public/vector-data/index.json`: `stow-1930-wave2` (86 motifs, companion SHA-256 `fbe609cbaf46991bf220779286cc557c56d811a6586c69eb29716d73d2717082`) and `mallery-1893-wave2` (100 motifs, companion SHA-256 `25297c24f16aed29db701a83c35f2a11b73cd8e999bd55e416fcc1515ef01f57`).
+- Total searchable vector tracings increased from 20,380 to 20,566 (`13` groups, `85` chunks, integrity verified).
