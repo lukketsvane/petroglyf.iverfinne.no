@@ -609,3 +609,9 @@ The linked ChatGPT project conversation was not readable through the connected b
 - No eligible group, not integrated: shfa_110110, shfa_110109, shfa_134506 (boards exist).
 - Finding: the rule takes rock cracks and flake outlines (Aspeberget sheets), double-line outline strokes (Vingen, Hardbakken) and printed text for figures. Filter these plate types before review.
 - Cost: about 10 million tokens including cache reads, over 50,000 per eligible group; the 1,500 target is missed, so do not scale this route as run.
+
+## 2026-12-06 / Environment baseline, MOTIFS label fixes, and historical supplement integration
+
+- Python environment established at `database/.venv` (Python 3.12.16, `database/requirements-research.txt`); `database/tests/` passes 137/137 (7 archive-staged skips, 0 failures, 0 errors) after adding `'animal_track'`, `'mammoth'`, and `'unclassified'` to `database/research/public_catalogue.py` (`MOTIFS`).
+- Appended verified historical supplements to `website/public/vector-data/index.json`: `achnabreck-right-1893` (2 motifs) and `table-des-marchands-1867` (1 motif), bringing total searchable vector tracings from 20,377 to 20,380 (`11` groups, `83` chunks); `website` build and `tests/research-site.mjs` pass.
+- `database/data/catalog.sqlite3` staged/rebuilt with `--registry database/.local/empty-registry` because `database/data/figma-review/submissions/` is absent on this host.

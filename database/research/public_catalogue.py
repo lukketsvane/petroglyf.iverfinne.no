@@ -24,7 +24,7 @@ KINDS = {
     'rock_art_document': 'Archive documentation',
 }
 MOTIFS = {
-    'animal': 'Animal', 'antelope': 'Antelope', 'anthropomorph': 'Human figure',
+    'animal': 'Animal', 'animal_track': 'Animal track', 'antelope': 'Antelope', 'anthropomorph': 'Human figure',
     'architectural_figure': 'Architectural figure', 'axe_weapon': 'Axe or weapon',
     'bear': 'Bear', 'bird': 'Bird', 'bird_track': 'Bird track', 'bison': 'Bison', 'boat': 'Boat', 'bovid': 'Bovid',
     'bronze_age_ship': 'Ship', 'brooch': 'Brooch', 'camel': 'Camel', 'canid': 'Canid', 'caprid': 'Caprid',
@@ -38,12 +38,12 @@ MOTIFS = {
     'halberd': 'Halberd', 'hand': 'Hand', 'hand_stencil': 'Hand stencil', 'hartebeest': 'Hartebeest',
     'horse': 'Horse', 'human': 'Human figure', 'hunter_warrior': 'Hunter or warrior',
     'incised_symbol': 'Incised symbol', 'line': 'Line', 'lizard': 'Lizard', 'macropod_track': 'Macropod track',
-    'meander': 'Meander', 'monkey': 'Monkey', 'oryx': 'Oryx', 'ostrich': 'Ostrich',
+    'mammoth': 'Mammoth', 'meander': 'Meander', 'monkey': 'Monkey', 'oryx': 'Oryx', 'ostrich': 'Ostrich',
     'plant': 'Plant figure', 'quadruped_other': 'Quadruped',
     'relief_symbol': 'Relief symbol', 'reticulated_topographic': 'Reticulated or topographic figure', 'rhinoceros': 'Rhinoceros', 'rider': 'Rider', 'ring': 'Ring', 'ring_cross': 'Ring cross',
     'scorpion': 'Scorpion', 'sheep': 'Sheep', 'shield': 'Shield', 'ship': 'Ship', 'snake': 'Snake',
     'spear': 'Spear', 'spiral': 'Spiral', 'stupa': 'Stupa',
-    'tectiform': 'Tectiform', 'triangle': 'Triangle',
+    'tectiform': 'Tectiform', 'triangle': 'Triangle', 'unclassified': 'Unclassified',
     'weapon': 'Weapon', 'weapon_figure': 'Weapon figure', 'wheel_cross': 'Wheel cross', 'yoke': 'Yoke',
     'zoomorph': 'Animal figure',
 }
