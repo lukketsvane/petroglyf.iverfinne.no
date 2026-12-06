@@ -3,5 +3,18 @@
   "installCommand": "npm --prefix website ci",
   "buildCommand": "npm --prefix website run build",
   "outputDirectory": "website/out",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "petroglyph-vj.iverfinne.no"
+        }
+      ],
+      "destination": "/glyf/",
+      "permanent": false
+    }
+  ]
 }
