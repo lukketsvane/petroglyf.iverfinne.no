@@ -625,3 +625,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified Amazonian supplement `global-koch-grunberg-1907-wave1` (+75 motifs from *Südamerikanische Felszeichnungen*, Tafeln 1–12; companion SHA-256 `a164597da47238fd77aaff6b27d06fffb3f2c6b786aa58b9fec90d2ae0d4fb96`) to `website/public/vector-data/index.json`.
 - Total searchable vector tracings increased from 20,566 to 20,641 (`14` groups, `86` chunks, integrity verified).
+
+## 2026-12-06 / Vector Wave 4 (Mallery 1893 Wave 3) and Heidelberg Upper Indus Online inventories
+
+- Appended verified `mallery-1893-wave3` (+170 motifs from Figs. 22, 26, 36, 56, 109, 116, 119, Plate XII; companion SHA-256 `1399b5b3f172dc46dbd6e94062830926dcbd22e4263d44376e180f07b125ef11`) to `website/public/vector-data/index.json` -> **20,811** total searchable tracings (`15` groups, `87` chunks); `website` build (53/53) and `tests/research-site.mjs` pass.
+- Integrated 4 verified Heidelberg Upper Indus Online inventories (`526` `individual_motif` records across 13 stations): `upper_indus_heidelberg_online_chilas_ii_iii` (77), `upper_indus_heidelberg_online_chilas_vii_viii` (173), `upper_indus_heidelberg_online_chilas_ix_x` (120), `upper_indus_heidelberg_online_thor_yasin_manro` (156); `database/tests/` passed 137/137 (7 skipped).
