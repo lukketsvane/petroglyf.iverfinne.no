@@ -641,3 +641,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Built `database/data/catalog.sqlite3` (`350.3 MB`, 7,007 sources, 27,136 sites, 26,260 figures, 1,314 `dual_trace_qa`, 54,606 `source_observations` across 240 sources) with `--registry database/.local/empty-registry` (filtering the 25 un-ingested `fg_*` keys from `excluded-figures.json` in-memory); `verify_connection` and `verify_inputs(..., ingestion=False)` pass.
 - Appended verified `shfa-wave1` (+48 Nordic motifs from `shfa_114155` Fossum Tanum 35 & `shfa_115536` Borg Skälv 13; companion SHA-256 `107aa8f509583c1d2a5364e43f879fde6ec0bb8c53345c6d9b4e6064548873a7`) and `simpson-1867-wave2` (+65 British/Scottish/Brittany historical motifs; companion SHA-256 `79f41fff3b90c854722f192ced3f599fda2b42a5bb188b6187e3e8ab69725d8e`) to `website/public/vector-data/index.json` -> **21,035** total searchable tracings (`19` groups, `91` chunks).
 - Integrated 2 verified structured inventories (`253` `individual_motif` records): `cerro_calvario_asillo_naupa_2026` (74) and `emu_cave_wollemi_tacon_2006` (179). `database/tests/` passed 137/137 (7 skipped).
+
+## 2026-12-06 / Batched Wave 7: Europe & RAA Wave 3 (+30) and Spain & Arabia inventories (+243)
+
+- Appended verified `global-europe-raa-wave3` (+30 European & Swedish RAA motifs; companion SHA-256 `081ad4e1bb9f03c5f94bc824d640296e4f266e13e778f862ef7b03ca792fccb1`) to `website/public/vector-data/index.json` -> **21,065** total searchable tracings (`20` groups, `92` chunks).
+- Integrated 2 verified structured inventories (`243` `individual_motif` records): `el_castillo_huntley_2025` (91) and `northern_arabia_sahout_guagnin_2025` (152). `database/tests/` passed 137/137 (7 skipped).
