@@ -646,3 +646,7 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified `global-europe-raa-wave3` (+30 European & Swedish RAA motifs; companion SHA-256 `081ad4e1bb9f03c5f94bc824d640296e4f266e13e778f862ef7b03ca792fccb1`) to `website/public/vector-data/index.json` -> **21,065** total searchable tracings (`20` groups, `92` chunks).
 - Integrated 2 verified structured inventories (`243` `individual_motif` records): `el_castillo_huntley_2025` (91) and `northern_arabia_sahout_guagnin_2025` (152). `database/tests/` passed 137/137 (7 skipped).
+
+## 2026-12-06 / Batched Wave 8: SHFA Wave 2 (+172) and Holmberg 1848 Wave 1 (+225)
+
+- Appended verified `shfa-wave2` (+172 Nordic motifs across 22 plates; companion SHA-256 `1c18249706a4957d17cc0bbf7f1cefbc02bd4d553a67c72737f18b6f320f0032`) and `holmberg-1848-wave1` (+225 Tanum motifs from Tab. 6–19; companion SHA-256 `76b04e38f71fa34e950b39a557de3fb87ad9c3296c11c3c352381bbd7a5e6e99`) to `website/public/vector-data/index.json` -> **21,462** total searchable tracings (`22` groups, `94` chunks).
