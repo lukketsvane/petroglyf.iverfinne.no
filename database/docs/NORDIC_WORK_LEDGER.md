@@ -630,3 +630,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified `mallery-1893-wave3` (+170 motifs from Figs. 22, 26, 36, 56, 109, 116, 119, Plate XII; companion SHA-256 `1399b5b3f172dc46dbd6e94062830926dcbd22e4263d44376e180f07b125ef11`) to `website/public/vector-data/index.json` -> **20,811** total searchable tracings (`15` groups, `87` chunks); `website` build (53/53) and `tests/research-site.mjs` pass.
 - Integrated 4 verified Heidelberg Upper Indus Online inventories (`526` `individual_motif` records across 13 stations): `upper_indus_heidelberg_online_chilas_ii_iii` (77), `upper_indus_heidelberg_online_chilas_vii_viii` (173), `upper_indus_heidelberg_online_chilas_ix_x` (120), `upper_indus_heidelberg_online_thor_yasin_manro` (156); `database/tests/` passed 137/137 (7 skipped).
+
+## 2026-12-06 / Batched Wave 5: Vector supplements (+111) and structured inventories (+543)
+
+- Appended verified `global-koch-grunberg-1907-wave2` (+97 Amazonian motifs, Tafeln 13–29; companion SHA-256 `f30c5708c23ec5fcefb4958285987bf659db7e3a9bcacd4b568db65b500773d6`) and `tate-1865-wave2` (+14 motifs, Plate XII Figs. 3–4; companion SHA-256 `eb63d74e7cc97f00f259ef8e1214933d37a1a6270c2a23828834a322b411fe52`) to `website/public/vector-data/index.json` -> **20,922** total searchable tracings (`17` groups, `89` chunks).
+- Integrated 4 verified structured inventories (`543` `individual_motif` records): `aitzbitarte_gravettian_garate_2020` (229), `upper_indus_heidelberg_online_chilas_iv_vi_minar_gah_supplement` (75), `el_raton_rubio_2012` (194), `el_jazmin_punzo_2021` (45). `database/tests/` passed 137/137 (7 skipped).
