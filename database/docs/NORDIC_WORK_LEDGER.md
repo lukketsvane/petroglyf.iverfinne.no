@@ -620,3 +620,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified historical supplements to `website/public/vector-data/index.json`: `stow-1930-wave2` (86 motifs, companion SHA-256 `fbe609cbaf46991bf220779286cc557c56d811a6586c69eb29716d73d2717082`) and `mallery-1893-wave2` (100 motifs, companion SHA-256 `25297c24f16aed29db701a83c35f2a11b73cd8e999bd55e416fcc1515ef01f57`).
 - Total searchable vector tracings increased from 20,380 to 20,566 (`13` groups, `85` chunks, integrity verified).
+
+## 2026-12-06 / Vector supplements Wave 3: Koch-Grünberg (1907) Wave 1
+
+- Appended verified Amazonian supplement `global-koch-grunberg-1907-wave1` (+75 motifs from *Südamerikanische Felszeichnungen*, Tafeln 1–12; companion SHA-256 `a164597da47238fd77aaff6b27d06fffb3f2c6b786aa58b9fec90d2ae0d4fb96`) to `website/public/vector-data/index.json`.
+- Total searchable vector tracings increased from 20,566 to 20,641 (`14` groups, `86` chunks, integrity verified).
