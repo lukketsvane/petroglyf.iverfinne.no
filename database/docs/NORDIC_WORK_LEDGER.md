@@ -650,3 +650,7 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-06 / Batched Wave 8: SHFA Wave 2 (+172) and Holmberg 1848 Wave 1 (+225)
 
 - Appended verified `shfa-wave2` (+172 Nordic motifs across 22 plates; companion SHA-256 `1c18249706a4957d17cc0bbf7f1cefbc02bd4d553a67c72737f18b6f320f0032`) and `holmberg-1848-wave1` (+225 Tanum motifs from Tab. 6–19; companion SHA-256 `76b04e38f71fa34e950b39a557de3fb87ad9c3296c11c3c352381bbd7a5e6e99`) to `website/public/vector-data/index.json` -> **21,462** total searchable tracings (`22` groups, `94` chunks).
+
+## 2026-12-06 / Batched Wave 9: Brunius W1 (+240), North America W4 (+91), and SHFA/Unimus W3 (+53)
+
+- Appended verified `brunius-1868-wave1` (+240 Bohuslän motifs from Plates I–XV; companion SHA-256 `f82080577b6cd4f4f355cf78aca13abf1f02522e09dd59b52d09c9eca21993be`), `global-north-america-rock-art-wave4` (+91 North American motifs; companion SHA-256 `d5910ba1ff9bf966d12fbc78cfa49ddacd27b5e851f633c04e538bcf047590e8`), and `shfa-wave3` (+53 Nordic motifs across 8 SHFA/Unimus plates; companion SHA-256 `392d15c810b32a9ac6f3900aa4d1bd686601b088ae54e708e9291b3e42b8e883`) to `website/public/vector-data/index.json` -> **21,846** total searchable tracings (`25` groups, `97` chunks, integrity verified).
