@@ -168,39 +168,42 @@ def _build_walk_records(
     return json_frames, csv_rows
 
 
-def _build_readme() -> bytes:
-    text = """Petroglyf Corpus Vector Sequence Archive (v4)
+def _build_readme(total_vectors: int, seq_counts: dict[str, int]) -> bytes:
+    def _c(name: str) -> str:
+        return f"{seq_counts.get(f'sequences/{name}.csv', 0):,}"
+
+    text = f"""Petroglyf Corpus Vector Sequence Archive (v4)
 ===========================================
 
 Contents
 --------
 vectors/
-    All 25,624 single-<path> SVG silhouettes, numbered 00001..25624 in canonical
+    All {total_vectors:,} single-<path> SVG silhouettes, numbered 00001..{total_vectors:05d} in canonical
     entire-corpus nearest-neighbor walk order:
-        vectors/{number:05d}__{id}.svg
-    Sorting vectors/ lexicographically reproduces the full 25,624-frame walk.
+        vectors/{{number:05d}}__{{id}}.svg
+    Sorting vectors/ lexicographically reproduces the full {total_vectors:,}-frame walk.
 
 vectors_index.csv
-    Master table (25,624 rows) mapping each vector number, filename, and ID to
+    Master table ({total_vectors:,} rows) mapping each vector number, filename, and ID to
     its group, category, country, site, viewBox, fill-rule, 1-based frame
     position in every walk (empty if absent), and rank-1 nearest neighbor.
 
 sequences.json
     Structured JSON containing all 7 full walks, the 5 smoothed 420-frame GIF
-    windows, and all 200 top cross-corpus match pairs with exact vector numbers
+    windows, and all {_c('cross_corpus_matches')} top cross-corpus match pairs with exact vector numbers
     and ZIP file paths.
 
 sequences/*.csv
     Individual frame-ordered CSV tables for every walk, GIF slice, and the
     cross-corpus matches:
-      - entire_corpus.csv (25,624)
-      - entire_corpus_highlight.csv (450)
-      - animals.csv (2,113) / animals_gif_420.csv (420)
-      - ships.csv (4,759) / ships_gif_420.csv (420)
-      - humans.csv (2,189) / humans_gif_420.csv (420)
-      - symbols.csv (1,000) / symbols_gif_420.csv (420)
-      - new_global.csv (5,322) / new_global_gif_420.csv (420)
-      - cross_corpus_matches.csv (200)
+      - entire_corpus.csv ({_c('entire_corpus')})
+      - entire_corpus_highlight.csv ({_c('entire_corpus_highlight')})
+      - animals.csv ({_c('animals')}) / animals_gif_420.csv ({_c('animals_gif_420')})
+      - ships.csv ({_c('ships')}) / ships_gif_420.csv ({_c('ships_gif_420')})
+      - humans.csv ({_c('humans')}) / humans_gif_420.csv ({_c('humans_gif_420')})
+      - symbols.csv ({_c('symbols')}) / symbols_gif_420.csv ({_c('symbols_gif_420')})
+      - new_global.csv ({_c('new_global')}) / new_global_gif_420.csv ({_c('new_global_gif_420')})
+      - cross_corpus_matches.csv ({_c('cross_corpus_matches')})
 
 manifest.json
     Archive totals, file paths, FPS defaults, and walk smoothness metrics.
@@ -212,7 +215,7 @@ import csv, io, zipfile
 with zipfile.ZipFile("petroglyf-vectors-v4-sequences.zip") as zf:
     rows = csv.DictReader(io.TextIOWrapper(zf.open("sequences/animals_gif_420.csv"), "utf-8"))
     for r in rows:
-        svg_bytes = zf.read(r["file"])  # vectors/{vector_number_padded}__{id}.svg
+        svg_bytes = zf.read(r["file"])  # vectors/{{vector_number_padded}}__{{id}}.svg
 """
     return text.encode("utf-8")
 
@@ -513,7 +516,7 @@ def build_zip(out_zip: Path, sim_dir: Path, results_dir: Path) -> dict[str, Any]
     manifest = {
         "version": "v4",
         "total_vectors": len(ordered_records),
-        "numbering_order": "entire_corpus (1-based: 00001..25624)",
+        "numbering_order": f"entire_corpus (1-based: 00001..{len(ordered_records):05d})",
         "svg_path_pattern": "vectors/{number:05d}__{id}.svg",
         "group_count": summary_raw.get("group_count"),
         "countries_represented": summary_raw.get("countries_represented"),
@@ -528,8 +531,9 @@ def build_zip(out_zip: Path, sim_dir: Path, results_dir: Path) -> dict[str, Any]
     if tmp_zip.exists():
         tmp_zip.unlink()
 
+    seq_counts = {s["csv_path"]: int(s["frames"]) for s in manifest_sequences}
     with zipfile.ZipFile(tmp_zip, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        zf.writestr("README.txt", _build_readme())
+        zf.writestr("README.txt", _build_readme(len(ordered_records), seq_counts))
         zf.writestr("manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False).encode("utf-8"))
         zf.writestr("vectors_index.csv", _csv_bytes(idx_headers, idx_rows))
         zf.writestr("sequences.json", json.dumps(sequences_json, ensure_ascii=False).encode("utf-8"))
@@ -551,36 +555,28 @@ def build_zip(out_zip: Path, sim_dir: Path, results_dir: Path) -> dict[str, Any]
 
 
 def verify_zip(out_zip: Path, sample_n: int = 200) -> dict[str, Any]:
-    expected_counts = {
-        "sequences/entire_corpus.csv": 25624,
-        "sequences/entire_corpus_highlight.csv": 450,
-        "sequences/animals.csv": 2113,
-        "sequences/animals_gif_420.csv": 420,
-        "sequences/ships.csv": 4759,
-        "sequences/ships_gif_420.csv": 420,
-        "sequences/humans.csv": 2189,
-        "sequences/humans_gif_420.csv": 420,
-        "sequences/symbols.csv": 1000,
-        "sequences/symbols_gif_420.csv": 420,
-        "sequences/new_global.csv": 5322,
-        "sequences/new_global_gif_420.csv": 420,
-        "sequences/cross_corpus_matches.csv": 200,
-    }
-
     with zipfile.ZipFile(out_zip, mode="r") as zf:
         bad_member = zf.testzip()
         if bad_member is not None:
             raise RuntimeError(f"ZIP CRC check failed at {bad_member}")
 
         names = set(zf.namelist())
+        if "manifest.json" not in names:
+            raise AssertionError("Missing manifest.json in ZIP")
+        manifest = json.loads(zf.read("manifest.json").decode("utf-8"))
+        expected_total = int(manifest["total_vectors"])
+        if expected_total <= 0:
+            raise AssertionError(f"Invalid manifest total_vectors={expected_total}")
+        expected_counts = {s["csv_path"]: int(s["frames"]) for s in manifest["sequences"]}
+
         vector_files = sorted(n for n in names if n.startswith("vectors/") and n.endswith(".svg"))
-        if len(vector_files) != 25624:
-            raise AssertionError(f"Expected 25624 SVGs under vectors/, got {len(vector_files)}")
+        if len(vector_files) != expected_total:
+            raise AssertionError(f"Expected {expected_total} SVGs under vectors/, got {len(vector_files)}")
 
         # Check vectors_index.csv
         idx_rows = list(csv.DictReader(io.TextIOWrapper(zf.open("vectors_index.csv"), "utf-8")))
-        if len(idx_rows) != 25624:
-            raise AssertionError(f"vectors_index.csv rows={len(idx_rows)} != 25624")
+        if len(idx_rows) != expected_total:
+            raise AssertionError(f"vectors_index.csv rows={len(idx_rows)} != {expected_total}")
         nonzero_files: list[str] = []
         for row in idx_rows:
             if row["file"] not in names:
