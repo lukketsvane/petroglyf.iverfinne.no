@@ -32,6 +32,9 @@ export default function Vectors({index}) {
   const [retry, setRetry] = useState(0);
   const cache = useRef({});
   const search = query.trim().toLocaleLowerCase();
+  const supplements = useMemo(() => index.groups.filter(item => item.archive), [index.groups]);
+  const supplementTotal = useMemo(() => supplements.reduce((sum, item) => sum + item.count, 0), [supplements]);
+  const selectedGroup = useMemo(() => index.groups.find(item => item.key === group) || null, [index.groups, group]);
   const filtered = useMemo(() => index.records.filter(([id, label, key]) =>
     (!group || key === group) && `${id} ${label}`.toLocaleLowerCase().includes(search)), [index.records, group, search]);
   const visible = filtered.slice(page * pageSize, (page + 1) * pageSize);
@@ -64,12 +67,27 @@ export default function Vectors({index}) {
   }, [chunks, index.chunks, retry]);
 
   return <>
-    <p className="catalogue-coverage"><strong>{format.format(index.total)} published vectors.</strong>{' '}
-      Download a tracing with its original coordinates and fill rule, or get a collection below.</p>
-    <a href={new URL(index.archive, 'https://petroglyf.iverfinne.no' + base).href}>Download core collection: {format.format(index.archive_count ?? index.total)} vectors (ZIP)</a>
-    {index.groups.filter(item => item.archive).map(item => <p key={item.key}>
-      <a href={item.archive.url} download>{item.archive.label}</a>
-    </p>)}
+    <p className="catalogue-coverage"><strong>{`${format.format(index.total)} published vectors across ${format.format(index.groups.length)} collections.`}</strong>{' '}
+      Download any tracing as a single-path SVG with its original viewBox and fill rule, or download a collection archive below.</p>
+    <div className="vector-downloads">
+      <div className="vector-downloads-bar">
+        <a href={new URL(index.archive, 'https://petroglyf.iverfinne.no' + base).href}>
+          {`Download core collection: ${format.format(index.archive_count ?? index.total)} vectors (ZIP)`}
+        </a>
+        {selectedGroup?.archive && <a href={selectedGroup.archive.url} download>
+          {`Download selected: ${selectedGroup.archive.label} (ZIP)`}
+        </a>}
+      </div>
+      <details className="vector-archives">
+        <summary>{`Supplement collection ZIPs (${format.format(supplements.length)} archives · ${format.format(supplementTotal)} tracings)`}</summary>
+        <ul className="vector-archive-list">
+          {supplements.map(item => <li key={item.key}>
+            <a href={item.archive.url} download>{item.archive.label}</a>
+            <span>{format.format(item.count)}</span>
+          </li>)}
+        </ul>
+      </details>
+    </div>
     <div className="catalogue-controls">
       <label htmlFor="vector-search">Search by name or ID
         <input id="vector-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}/>

@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 // One persistent frame for every view: the tab row stays on top and the map
 // (with its form explorer) stays mounted, so switching views never reloads data.
-const TABS = [['map', '/'], ['forms', '/view/'], ['reconstructions', '/reconstructions/'], ['catalogue', '/catalogue/'], ['research', '/research/']];
+const TABS = [['map', '/'], ['forms', '/view/'], ['reconstructions', '/reconstructions/'], ['catalogue', '/catalogue/'], ['vectors', '/vectors/'], ['research', '/research/']];
 const MEMORY = 'petroglyf.tabs.v1';
 const trim = path => (path || '/').replace(/\/+$/, '') || '/';
 const sectionOf = path => {
@@ -15,6 +15,7 @@ const sectionOf = path => {
   if (p === '/view') return 'forms';
   if (p.startsWith('/reconstructions')) return 'reconstructions';
   if (p === '/catalogue') return 'catalogue';
+  if (p.startsWith('/vectors')) return 'vectors';
   if (p === '/research') return 'research';
   return null;
 };
