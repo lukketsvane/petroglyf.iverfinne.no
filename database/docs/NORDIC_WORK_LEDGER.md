@@ -676,3 +676,7 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-08 / Wave 14: Eurasia Wave 2 (+342)
 
 - Appended verified `eurasia-svg-wave2` (+342 Martirosyan 1971 Geghama Mountains motifs, p. 113–169; companion SHA-256 `f6f4c32afb951495de5b5c542e829e196698fbb6945e517f1ccfd2bff1bdafad`) to `website/public/vector-data/index.json` -> **23,827** total searchable tracings (`32` groups, `104` chunks, integrity verified).
+
+## 2026-12-08 / Batched Wave 15: Eurasia Waves 3 & 4 (+434)
+
+- Appended verified `eurasia-svg-wave3` (+242 Martirosyan 1971 Geghama Mountains motifs, p. 171–195; companion SHA-256 `13c68aa1cb3b6c6658d617e6543b24e345617e095393a95c7dc6f6ff3a60d9a7`) and `eurasia-svg-wave4` (+192 Martirosyan 1971 Geghama Mountains motifs, p. 198–223; companion SHA-256 `b312f4ce05a8dad3447149e4b7b3a2d44a707b065c3aaf93ce2d44050edef23d`) to `website/public/vector-data/index.json` -> **24,261** total searchable tracings (`34` groups, `106` chunks, integrity verified).
