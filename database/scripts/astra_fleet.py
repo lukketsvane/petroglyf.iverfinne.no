@@ -13,6 +13,10 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
+FONTFORGE_BIN = Path(r"C:\Program Files\FontForgeBuilds\bin")
+if FONTFORGE_BIN.is_dir():
+    os.environ["PATH"] = f"{FONTFORGE_BIN};{os.environ.get('PATH', '')}"
+
 import cairosvg
 import cv2
 import numpy as np

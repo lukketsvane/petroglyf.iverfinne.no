@@ -13,7 +13,9 @@ def gpkg(rows, second=False):
     c.execute('create table "UNESCO World Heritage - X"(fid, geom, "ID", "Name & Location", "State Party", "Coordinates", "Coordinates_1", "lon x", "lat y")')
     c.executemany('insert into "UNESCO World Heritage - X" values(?,?,?,?,?,?,?,?,?)', rows)
     c.commit(); c.close()
-    data = open(path, "rb").read(); os.remove(path)
+    with open(path, "rb") as f:
+        data = f.read()
+    os.remove(path)
     return data
 
 

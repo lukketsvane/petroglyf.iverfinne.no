@@ -36,7 +36,7 @@ export default function Arklesar() {
     </label>
     <figcaption>Flytt skiljet og følg den same kjølen frå ark til ark. Tre merke utanfor båten avgjer korleis arka ligg. Hovudet til venstre for ringen er halde av som kontroll.</figcaption>
     <details className="lv-round-details"><summary>Om arkbileta</summary>
-      <p>Gerhard Milstreu og Tanums Hällristningsmuseum Underslös, 2002. Me har gjort arka grå, dreia og skalert frottasjen og skore ut same del av motivgruppa frå begge. Nettbiletet av frottasjen har 32 gråtonar. Målingane byggjer på originalarka. <a href="https://shfa.dh.gu.se/image/135079">Grafikk i SHFA</a> · <a href="https://shfa.dh.gu.se/image/134602">Frottasje i SHFA</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p>Me har gjort arka grå, dreia og skalert frottasjen og skore ut same del av motivgruppa frå begge. Nettbiletet av frottasjen har 32 gråtonar. Målingane byggjer på originalarka. <a href="https://shfa.dh.gu.se/image/135079">Grafikk i SHFA</a> · <a href="https://shfa.dh.gu.se/image/134602">Frottasje i SHFA</a></p>
     </details>
   </figure>;
 }

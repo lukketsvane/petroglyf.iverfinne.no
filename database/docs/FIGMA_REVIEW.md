@@ -85,7 +85,7 @@ The export script checks native dimensions, candidate layer counts, distinct IDs
 
 The reconstruction explorer uses a source-mask-constrained, ray-intersected height field. Local groove width controls a rounded recess profile; disconnected marks stay disconnected. Stone displacement, photographic albedo, surface normals, light elevation, oblique viewing, cavity shadows and adjustable depth are display-only. The image-space surface filtering reduces aliasing of fine carvings without modifying the native vectors. At zoom 2 and above, a bounded viewport tile is regenerated from the original SVG, with native-coordinate placement and overlap blending into the overview field. Recess depth is constrained by local width; high-frequency material grain is introduced only at close viewing scales. The relief is not a photogrammetric or metrically measured model of an archaeological site. Use Tracing to inspect and export the unchanged source-frame vectors.
 
-The generic stone material is [Rock 01](https://polyhaven.com/a/rock_01) by Rob Tuytel, distributed by Poly Haven under [CC0](https://polyhaven.com/license). The color image is derived from the 2K diffuse map; the packed surface image combines normal X/Y and low-pass displacement from the 2K normal and displacement maps. Both are generic appearance assets, not archaeological source images.
+The generic stone material is derived from [Rock 01](https://polyhaven.com/a/rock_01). The color image is derived from the 2K diffuse map; the packed surface image combines normal X/Y and low-pass displacement from the 2K normal and displacement maps. Both are generic appearance assets, not archaeological source images.
 
 Derived asset SHA-256:
 

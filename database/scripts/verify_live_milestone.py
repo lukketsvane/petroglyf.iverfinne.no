@@ -3,11 +3,16 @@ import hashlib
 import io
 import json
 import math
+import os
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+FONTFORGE_BIN = Path(r"C:\Program Files\FontForgeBuilds\bin")
+if FONTFORGE_BIN.is_dir():
+    os.environ["PATH"] = f"{FONTFORGE_BIN};{os.environ.get('PATH', '')}"
 
 import cairosvg
 import numpy as np

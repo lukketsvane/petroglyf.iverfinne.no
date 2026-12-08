@@ -14,8 +14,8 @@
       170
     ],
     "keep_polygon_in_crop_pixels": null,
-    "geometry_sha256": "a7c24e26a4a2660d47d1846927fd1a005af2d5f552a03beb742d6a8dc6da385f",
-    "svg_sha256": "d6a658d01421d16344bcb39c8a4d19aea95048c98c88d667d7a000ef6bb8855a",
+    "geometry_sha256": "e40ec7f49638e90317db6f1eb40884d4357ec0896a99c2956be590d894517086",
+    "svg_sha256": "a1de587d051dd9bc3748922d832a2eb88781207a4834a1da27b263b2419693c9",
     "mask_iou": 0.98514,
     "svg": "achnabreck-left-upper-rings.svg",
     "id": "achnabreck-left-upper-rings",
@@ -61,8 +61,8 @@
         29
       ]
     ],
-    "geometry_sha256": "41ec25dc65fff8329f7d138a8721ebe7540f5f2469de6935da165ba6ecf6323a",
-    "svg_sha256": "63a04259775ee067e86bc64b748b58d175d856d438f9cdc0ebb7bcceb4d04eef",
+    "geometry_sha256": "28557f5f2499af247e4c65f505101d9bbc709ffa49941d950c1045adfed9b9c5",
+    "svg_sha256": "b961dfee4e7ea64e040827250fcf8203af58b5141bb41d1c73cf9cf31bdd8abb",
     "mask_iou": 0.99436,
     "svg": "achnabreck-left-middle-upper-rings.svg",
     "id": "achnabreck-left-middle-upper-rings",
@@ -105,8 +105,8 @@
       741
     ],
     "keep_polygon_in_crop_pixels": null,
-    "geometry_sha256": "483d215b4e7d8aed22dc1e7650b1622b35c47637b64efad98ea684de4fc6be72",
-    "svg_sha256": "7f2c800ba8299eac02446bac6790d58ef0d46574cc400ff5105314bd1c054392",
+    "geometry_sha256": "16606d1ebbf68edeb302bdfc0ddee81c109250e557c5202387daa460075569bf",
+    "svg_sha256": "e205b350d746a1d81268dc87c73c98b1157a66e9f7b35e6d3c18fb4471b87a87",
     "mask_iou": 0.99608,
     "svg": "achnabreck-left-bottom-double-spiral.svg",
     "id": "achnabreck-left-bottom-double-spiral",
@@ -299,14 +299,15 @@
     "foreground_pixels": 814,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "cb6b762827f3da5a338236ca2bd742a5b31c364bc0926585262cc97edc392c99",
-    "svg_sha256": "0f2e93e49e5f8b4602fae6bb0dc9c0fe25c6c18497919ec35fcc3f6fae0ad341",
+    "svg_sha256": "da70819a2b717f4beb57aa3900bde84c5a2c2b92d18049908104209a95827c66",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Goose or duck, Depuch Island"
+    "label": "Goose or duck, Depuch Island",
+    "geometry_sha256": "18985b982d3fce514414ece7ca0d90a5c146375ed7eee7bd67a384fea0a40816"
   },
   {
     "id": "depuch-mallery-1893-fig-131-b",
@@ -330,14 +331,15 @@
     "foreground_pixels": 1519,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "4bd2d54fd974a7c7d4214c2e40099e5790fc3f1cde1d0b3160a6dc4eac141bcc",
-    "svg_sha256": "6856b52a2d1bdc76772409f132c58a545cc29c9faf9e7fff308dcb3e93b8e04e",
+    "svg_sha256": "4eb9f3b89a2683ad61aa61920625b161de050c328334d53b3568f4e3b86b2d98",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Beetle, Depuch Island"
+    "label": "Beetle, Depuch Island",
+    "geometry_sha256": "4033aebe557fdf03f83fd73ec147444bd67a1dfb73a925e2dbf79171a9f8a533"
   },
   {
     "id": "depuch-mallery-1893-fig-131-d",
@@ -361,14 +363,15 @@
     "foreground_pixels": 1798,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "f18dd35ca61b18c6170ef7aa198a9529afd93a7f358ad282db711b065adff655",
-    "svg_sha256": "de18cd672c1afd7eeeac65fe034a675c32706aecaf2b117983b46bac65e3abb5",
+    "svg_sha256": "09eef5d96040cbaed1830befa83168b50739ac9a920f7bf5463ae7c220f787c1",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Human with spear and throwing stick, Depuch Island"
+    "label": "Human with spear and throwing stick, Depuch Island",
+    "geometry_sha256": "84f064398bb9f18d1babaec2ec72b29e1a0051a3d69e46b8e8e9cbe66bfb2441"
   },
   {
     "id": "depuch-mallery-1893-fig-131-i",
@@ -392,14 +395,15 @@
     "foreground_pixels": 1794,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "a366f61318fb260e377fa0c26ab7eaca3b09ee04a5de5c6c16de63f42fdee49d",
-    "svg_sha256": "8104d9909697056594c2f8c63da4c8f6f97c4f60879519a9abea6624ddaad476",
+    "svg_sha256": "67c38dd2330384b130b3931236a347e535571e78aebd4dc4c15c73fcbef06366",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Dog, Depuch Island"
+    "label": "Dog, Depuch Island",
+    "geometry_sha256": "1c62db6d3dd35a2f71f74345cc3a305fc3d5225f6d358737ca827378c8d9d088"
   },
   {
     "id": "depuch-mallery-1893-fig-131-j",
@@ -423,14 +427,15 @@
     "foreground_pixels": 5301,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "f42593168786e103dfeb416f4f1950ff4b17193330b1fc6b24248cb7135b7ae8",
-    "svg_sha256": "0be836be7a51349eb088e2377b19d566bd2a6cf1baccd510eb1f640f5d6b0d96",
+    "svg_sha256": "7af0f9c11b2a2acf37bb6ceda72948b0ebba69e79ca51ebea7b411e4d9afa20b",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Crab, Depuch Island"
+    "label": "Crab, Depuch Island",
+    "geometry_sha256": "edf4bd55cba87e621bcda7141acb659135aafc383f829e19da6ef74c8e7a6f19"
   },
   {
     "id": "depuch-mallery-1893-fig-131-k",
@@ -454,13 +459,14 @@
     "foreground_pixels": 3947,
     "round_trip_differing_pixels": 0,
     "mask_sha256": "0df44d6573044721553b7ee38c2d183bac59eccf05036383a881911fd62d652d",
-    "svg_sha256": "5f5e5fdb3b2469607c5371780adc16aa581fa0162085ed43725ef667295af2ee",
+    "svg_sha256": "c73275ac390bd2597a5d1cd1f7be35ec3606f48bd029c4551a7d4568f374e297",
     "publication": "Garrick Mallery, Picture-writing of the American Indians, US Government Printing Office, 1893",
     "rights_evidence": "https://library.si.edu/digital-library/book/picturewritingof00mall",
     "source_page": "https://www.gutenberg.org/cache/epub/54653/pg54653-images.html#ebm_caption144",
     "source_image": "https://www.gutenberg.org/cache/epub/54653/images/dp222_pg163h.png",
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
-    "label": "Kangaroo, Depuch Island"
+    "label": "Kangaroo, Depuch Island",
+    "geometry_sha256": "eeb43bba80e437ddf3f881d1fb91c2ebd061bb9cc6ca031d9f678835052f8504"
   }
 ]

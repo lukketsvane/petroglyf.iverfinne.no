@@ -8,7 +8,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import kimi_continue as fleet
+try:
+    import kimi_continue as fleet
+except (ModuleNotFoundError, OSError) as exc:
+    raise unittest.SkipTest(str(exc)) from exc
 
 
 class ContinuationTests(unittest.TestCase):

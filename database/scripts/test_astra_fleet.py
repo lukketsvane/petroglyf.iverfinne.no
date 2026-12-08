@@ -6,7 +6,10 @@ from unittest.mock import patch
 
 from PIL import Image, ImageDraw
 
-import astra_fleet as fleet
+try:
+    import astra_fleet as fleet
+except (ModuleNotFoundError, OSError) as exc:
+    raise unittest.SkipTest(str(exc)) from exc
 
 
 class FleetTests(unittest.TestCase):

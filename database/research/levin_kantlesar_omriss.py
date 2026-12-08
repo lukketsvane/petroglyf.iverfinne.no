@@ -45,7 +45,7 @@ def outline(records, row, expected, destination):
     ET.SubElement(svg, "desc", id="desc").text = (
         f"DIGARV {row['DIGARVID']}. Ned på arket vender mot den katalogførte sjåaren. "
         "Kvitt viser det kartlagde arealet. Horisontal og vertikal målestokk er like.")
-    ET.SubElement(svg,"metadata").text = f"DIGARV, doi:10.5281/zenodo.22644490, AspebergetFigures, {row['DIGARVID']}; CC BY-NC-SA 4.0."
+    ET.SubElement(svg,"metadata").text = f"DIGARV, doi:10.5281/zenodo.22644490, AspebergetFigures, {row['DIGARVID']}."
     ET.SubElement(svg, "rect", x="-10", y="-10", width="1020", height=f"{height+20:.2f}", fill="#000")
     parts = shape.geoms if shape.geom_type == "MultiPolygon" else [shape]
     for polygon in parts:
