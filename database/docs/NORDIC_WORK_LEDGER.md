@@ -664,3 +664,7 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified `holmberg-1848-wave3` (+243 Tanum & Stångenäs motifs from Tab. 27–28, 33–36; companion SHA-256 `351b4710cc9d82fd5fe1ea4a606826fd76e9b3de76f17be7b79751e42af77e00`) to `website/public/vector-data/index.json` -> **22,383** total searchable tracings (`27` groups, `99` chunks); `website` build and `tests/research-site.mjs` pass.
 - Integrated 4 verified Russian inventories (`209` `individual_motif` records): `lower_amur_sikachi_alyan_catalog` (51), `lower_amur_sheremetyevo_catalog` (40), `lower_amur_kiya_catalog` (7), and `karakol_kubarev_2009` (111); `database/tests/` passed 137/137 (7 skipped).
+
+## 2026-12-08 / Batched Wave 12: SHFA Wave 4 (+363) and Europe Alpine & RAA Wave 5 (+275)
+
+- Appended verified `shfa-wave4` (+363 Bohuslän motifs across 13 SHFA plates; companion SHA-256 `62367fac308d41d0ff610edadfcbd115ecc3184055d9ab8ac654d9ab7929e921`) and `global-europe-alpine-raa-wave5` (+275 Alpine Europe, Valcamonica, Armenia & Swedish RAA motifs; companion SHA-256 `5bbfb1b5a0b36b9c7fb04005fae06da649ac6fd16dd83e1048289daf3c5cf86e`) to `website/public/vector-data/index.json` -> **23,021** total searchable tracings (`29` groups, `101` chunks, integrity verified).
