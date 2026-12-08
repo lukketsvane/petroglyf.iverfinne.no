@@ -668,3 +668,7 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-08 / Batched Wave 12: SHFA Wave 4 (+363) and Europe Alpine & RAA Wave 5 (+275)
 
 - Appended verified `shfa-wave4` (+363 Bohuslän motifs across 13 SHFA plates; companion SHA-256 `62367fac308d41d0ff610edadfcbd115ecc3184055d9ab8ac654d9ab7929e921`) and `global-europe-alpine-raa-wave5` (+275 Alpine Europe, Valcamonica, Armenia & Swedish RAA motifs; companion SHA-256 `5bbfb1b5a0b36b9c7fb04005fae06da649ac6fd16dd83e1048289daf3c5cf86e`) to `website/public/vector-data/index.json` -> **23,021** total searchable tracings (`29` groups, `101` chunks, integrity verified).
+
+## 2026-12-08 / Batched Wave 13: Eurasia Wave 1 (+270) and Nordic Unimus/Wikimedia/RAA Wave 1 (+194)
+
+- Appended verified `eurasia-svg-wave1` (+270 Martirosyan 1971 Geghama Mountains motifs; companion SHA-256 `cc83e3f835cae06f04268a5871222007457688b41f5950f01cb508ec5ec318dc`) and `nordic-unimus-wave1` (+194 Nordic Unimus, Wikimedia & RAA motifs across 23 plates; companion SHA-256 `47c7f64e6559993f153f036e4801afb1bf844bd8106b3d1ab02304f76fff3eb4`) to `website/public/vector-data/index.json` -> **23,485** total searchable tracings (`31` groups, `103` chunks, integrity verified).
