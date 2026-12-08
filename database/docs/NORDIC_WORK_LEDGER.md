@@ -659,3 +659,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 
 - Appended verified `holmberg-1848-wave2` (+294 Bohuslän motifs from Tanum/Qville/Sotenäs Tab. 20–31; companion SHA-256 `a2e4639f902990b4e2dd8aeb5c9bf49a9809d7fcc14967d97391817665636ac5`) to `website/public/vector-data/index.json` -> **22,140** total searchable tracings (`26` groups, `98` chunks); `website` build and `tests/research-site.mjs` pass.
 - Integrated 2 verified Australian inventories (`382` `individual_motif` records): `gallery_rock_wollemi_tacon_2019` (48) and `depuch_island_mccarthy_1961` (334); `database/tests/` passed 137/137 (7 skipped).
+
+## 2026-12-08 / Batched Wave 11: Holmberg 1848 Wave 3 (+243) and Lower Amur & Altai Karakol inventories (+209)
+
+- Appended verified `holmberg-1848-wave3` (+243 Tanum & Stångenäs motifs from Tab. 27–28, 33–36; companion SHA-256 `351b4710cc9d82fd5fe1ea4a606826fd76e9b3de76f17be7b79751e42af77e00`) to `website/public/vector-data/index.json` -> **22,383** total searchable tracings (`27` groups, `99` chunks); `website` build and `tests/research-site.mjs` pass.
+- Integrated 4 verified Russian inventories (`209` `individual_motif` records): `lower_amur_sikachi_alyan_catalog` (51), `lower_amur_sheremetyevo_catalog` (40), `lower_amur_kiya_catalog` (7), and `karakol_kubarev_2009` (111); `database/tests/` passed 137/137 (7 skipped).
