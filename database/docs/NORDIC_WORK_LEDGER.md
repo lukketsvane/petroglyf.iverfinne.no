@@ -691,3 +691,8 @@ The linked ChatGPT project conversation was not readable through the connected b
   - `shfa-wave5` (+324, companion SHA-256 `bc3db7b8a9e36d7130bb14a4cb0babf8a31a1e235814b27968a1877fe10c74d5`)
   - `americas-svg-wave1` (+171, companion SHA-256 `c67f8e43d7207d996bd01e2914784b465bd9f0cca998f3ba2503468872f93082`)
 - `website/public/vector-data/index.json` now holds **25,624** total searchable tracings (`40` groups, `112` chunks, integrity verified).
+
+## 2026-12-08 / Full-corpus similarity, walks, and v4 media deliverables (25,624 vectors)
+
+- Computed 128-dim PCA/SVD similarity (`pca_explained_variance_ratio_sum=0.969213`, 0 empty masks, 0 NaNs) and 2-opt smooth walks across all **25,624** vectors (`40` groups, `21` countries) via `database/scripts/vector_similarity_walk.py`; saved compact results in `database/research/results/vector-similarity-v4/` (`summary.json`, `cross_corpus_matches.{json,csv}` with 200 pairs, `near_duplicates.json` with 397 pairs) and local parquet/walks/media in `database/.local/vector-similarity-v4/` (rendered & visually verified via `database/scripts/render_similarity_media.py`: 6 MP4s, 7 GIFs, 2 QA sheets).
+- Verified `py_compile` on both scripts and `database/tests/` (**137 tests in 7.74s — OK, 7 skipped**).
