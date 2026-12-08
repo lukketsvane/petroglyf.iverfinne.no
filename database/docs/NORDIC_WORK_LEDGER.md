@@ -654,3 +654,8 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-06 / Batched Wave 9: Brunius W1 (+240), North America W4 (+91), and SHFA/Unimus W3 (+53)
 
 - Appended verified `brunius-1868-wave1` (+240 Bohuslän motifs from Plates I–XV; companion SHA-256 `f82080577b6cd4f4f355cf78aca13abf1f02522e09dd59b52d09c9eca21993be`), `global-north-america-rock-art-wave4` (+91 North American motifs; companion SHA-256 `d5910ba1ff9bf966d12fbc78cfa49ddacd27b5e851f633c04e538bcf047590e8`), and `shfa-wave3` (+53 Nordic motifs across 8 SHFA/Unimus plates; companion SHA-256 `392d15c810b32a9ac6f3900aa4d1bd686601b088ae54e708e9291b3e42b8e883`) to `website/public/vector-data/index.json` -> **21,846** total searchable tracings (`25` groups, `97` chunks, integrity verified).
+
+## 2026-12-08 / Batched Wave 10: Holmberg 1848 Wave 2 (+294) and Australia inventories (+382)
+
+- Appended verified `holmberg-1848-wave2` (+294 Bohuslän motifs from Tanum/Qville/Sotenäs Tab. 20–31; companion SHA-256 `a2e4639f902990b4e2dd8aeb5c9bf49a9809d7fcc14967d97391817665636ac5`) to `website/public/vector-data/index.json` -> **22,140** total searchable tracings (`26` groups, `98` chunks); `website` build and `tests/research-site.mjs` pass.
+- Integrated 2 verified Australian inventories (`382` `individual_motif` records): `gallery_rock_wollemi_tacon_2019` (48) and `depuch_island_mccarthy_1961` (334); `database/tests/` passed 137/137 (7 skipped).
