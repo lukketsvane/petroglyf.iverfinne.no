@@ -680,3 +680,14 @@ The linked ChatGPT project conversation was not readable through the connected b
 ## 2026-12-08 / Batched Wave 15: Eurasia Waves 3 & 4 (+434)
 
 - Appended verified `eurasia-svg-wave3` (+242 Martirosyan 1971 Geghama Mountains motifs, p. 171–195; companion SHA-256 `13c68aa1cb3b6c6658d617e6543b24e345617e095393a95c7dc6f6ff3a60d9a7`) and `eurasia-svg-wave4` (+192 Martirosyan 1971 Geghama Mountains motifs, p. 198–223; companion SHA-256 `b312f4ce05a8dad3447149e4b7b3a2d44a707b065c3aaf93ce2d44050edef23d`) to `website/public/vector-data/index.json` -> **24,261** total searchable tracings (`34` groups, `106` chunks, integrity verified).
+
+## 2026-12-08 / Batched Wave 16: Stow W3 (+245), Nordic Unimus W2 (+165), Americas W6 (+189), Eurasia W5 (+269), SHFA W5 (+324), Americas/Oceania W1 (+171)
+
+- Appended 6 verified vector supplements (**+1,363** motifs total):
+  - `stow-1930-wave3` (+245, companion SHA-256 `031420d626218ed6030b749805fb7380ad4f820059f382254328fb1c716c431a`)
+  - `nordic-unimus-wave2` (+165, companion SHA-256 `5596259ebedc62a1b2217dc02ec39248cd67f4edf353a078f40acc05fe4554b6`)
+  - `global-americas-plates-wave6` (+189, companion SHA-256 `4ed75bdc220eddbd945d6aade37c33a73131538a751b91062257644e5cc5d336`)
+  - `eurasia-svg-wave5` (+269, companion SHA-256 `2dba4b399d7c6317e2f342cbda86a565bf6a511edf3d3fb9633a6c7c572aa32e`)
+  - `shfa-wave5` (+324, companion SHA-256 `bc3db7b8a9e36d7130bb14a4cb0babf8a31a1e235814b27968a1877fe10c74d5`)
+  - `americas-svg-wave1` (+171, companion SHA-256 `c67f8e43d7207d996bd01e2914784b465bd9f0cca998f3ba2503468872f93082`)
+- `website/public/vector-data/index.json` now holds **25,624** total searchable tracings (`40` groups, `112` chunks, integrity verified).
