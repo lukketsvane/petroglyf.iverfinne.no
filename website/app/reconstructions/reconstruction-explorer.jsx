@@ -15,6 +15,8 @@ const CAVEAT_FULL = 'Derived tracing; incomplete or uncertain source coverage. N
 
 // Exports keep provenance (source ID, link, checksum, review status), not credits or licences.
 const provenance = ({rights_holder, licence, licence_url, adaptation_licence, adaptation_licence_url, ...rest}) => rest;
+const POLICY_NOTE = /\b(?:creative\s+commons|cc(?:\s*0|\s*by(?:-[a-z0-9.]+)*)|licen[cs]e[ds]?|contributor\s*:|attribution|credits?)\b/i;
+const publicNotes = notes => (notes || []).map(n => String(n).split(/\s*[|•·]\s*/).filter(p => p && !POLICY_NOTE.test(p)).join(' · ').trim()).filter(Boolean);
 
 function catalogueGeometry(p,source,variant) {
   if(p.source_id!==source.source_id||p.id!=='candidate:'+p.source_sha256||p.frame.join(' ')!=='0 0 '+variant.width+' '+variant.height)throw Error('Catalogue frame mismatch');
@@ -86,15 +88,18 @@ export default function ReconstructionExplorer({sources}) {
   const [view,setView]=useState({angle:225,tilt:22,yaw:0,elevation:19,depth:1.2});
   const [zoom,setZoom]=useState(1);
   const [resetKey,setResetKey]=useState(0);
+  const [notice,setNotice]=useState('');
   const group=useRef(null);
   const list=useRef(null);
   const info=useRef(null);
+  const replacedInvalid=useRef('');
   const source=pick(sourceId)||fallback;
   const variant=source.variants.find(v=>v.id===variantId);
   const current=payload?.id===variant?.id?payload:null;
   const element=current?.elements.find(e=>e.id===selected);
   const scene=source.scene;
   const figma=variant?.figma_url||source.figma_url;
+  const notes=useMemo(()=>publicNotes(source.notes),[source.notes]);
   const filtered=useMemo(()=>{const q=query.toLowerCase().trim();return sources.filter(s=>[s.site,s.source_id].some(v=>v.toLowerCase().includes(q)));},[sources,query]);
 
   const show=(s,v)=>{
@@ -105,13 +110,23 @@ export default function ReconstructionExplorer({sources}) {
     if(info.current)info.current.open=false;
   };
   const sync=(s,v)=>history.replaceState(null,'','?source='+encodeURIComponent(s.source_id)+(v&&v!==defaultVariant(s)?'&variant='+encodeURIComponent(v):''));
-  const selectSource=s=>{show(s);sync(s);};
-  const selectVariant=v=>{setVariantId(v);setSelected('');sync(source,v);};
+  const selectSource=s=>{setNotice('');show(s);sync(s);};
+  const selectVariant=v=>{setNotice('');setVariantId(v);setSelected('');sync(source,v);};
 
   // The URL is the state: react when ?source= changes from outside (tab resume, cross-links, back/forward).
   useEffect(()=>{
+    if(!wanted){setNotice('');return;}
     const s=pick(wanted);
-    if(s&&s.source_id!==sourceId)show(s,params.get('variant'));
+    if(s){
+      if(replacedInvalid.current===s.source_id){replacedInvalid.current='';return;}
+      setNotice('');
+      if(s.source_id!==sourceId)show(s,params.get('variant'));
+      return;
+    }
+    replacedInvalid.current=fallback.source_id;
+    setNotice('Unknown source “'+wanted+'”; showing '+fallback.site+'.');
+    if(sourceId!==fallback.source_id)show(fallback);
+    sync(fallback);
   },[wanted]);
   useEffect(()=>{
     const box=list.current,el=box?.querySelector('[aria-pressed="true"]');
@@ -165,9 +180,10 @@ export default function ReconstructionExplorer({sources}) {
         <div className="rx-title">
           <p className="rx-kicker" title={CAVEAT_FULL}>{variant?.kind==='candidate_composition'?'Catalogue candidate · partial tracing · not archaeologically verified':CAVEAT}</p>
           <h1 data-source={source.source_id}>{source.site}</h1>
+          {notice&&<p className="rx-notice" role="status">{notice}</p>}
         </div>
         {scene&&<nav className="rx-nav" aria-label="Same composition elsewhere">
-          <Link href={'/?scene='+encodeURIComponent(scene)} aria-label="Show on map" title="Show this composition on the map"><Icon name="map"/></Link>
+          <Link href={'/?scene='+encodeURIComponent(scene)} prefetch={false} aria-label="Show on map" title="Show this composition on the map"><Icon name="map"/></Link>
         </nav>}
         {(source.variants.length>1||variant?.public)&&<div className="rx-selects">
           {source.variants.length>1&&<div className="rx-variants" role="group" aria-label="Reconstruction variant">{source.variants.map((v,i)=>{const label=candidateLabel(v)+' · '+(v.public?v.element_count+' elements':v.vector_layers+' layers, Figma review only');return <button key={v.id} data-variant={v.id} aria-pressed={v.id===variantId} aria-label={'Variant '+(i+1)+': '+label} title={label} onClick={()=>selectVariant(v.id)}>{i+1}</button>;})}</div>}
@@ -212,7 +228,7 @@ export default function ReconstructionExplorer({sources}) {
               <p>{CAVEAT_FULL}</p>
               {variant&&<p>{candidateLabel(variant)} · {variant.width} × {variant.height} source pixels · {variant.public?variant.element_count+' editable groups':variant.vector_layers+' layers'}</p>}
               <p>{source.source_id}</p>
-              {source.notes.length>0&&<ul>{source.notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}
+              {notes.length>0&&<ul>{notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}
             </div>
           </details>
         </div>

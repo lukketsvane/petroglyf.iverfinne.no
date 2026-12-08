@@ -27,6 +27,7 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
 .rx-head{display:flex;align-items:flex-end;gap:12px;min-width:0}
 .rx-title{flex:1;min-width:0}
 .rx-kicker{margin:0;font-size:11px;color:var(--muted);letter-spacing:.01em}
+.rx-notice{margin:2px 0 0;font-size:11px;color:var(--muted)}
 .rx-head h1{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .rx-nav{display:flex;flex:none}
 .rx-nav a,.rx-actions a,.rx-actions button,.rx-info summary,.relief-toolbar button{min-width:var(--hit);height:var(--hit);display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;touch-action:manipulation}
@@ -71,7 +72,7 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
 .rx .relief-message{position:absolute;color:#f2f0e9;background:#20221ee0;font-size:11px;padding:5px 8px;pointer-events:none}
 .rx .relief-message{left:50%;top:50%;transform:translate(-50%,-50%)}
 
-/* Footer: one attribution line, pictogram actions, details on demand */
+/* Footer: pictogram actions and details on demand */
 .rx-foot{position:relative;z-index:3;display:flex;align-items:center;gap:12px;min-width:0}
 .rx-actions{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
 .rx-info summary{list-style:none}
@@ -99,7 +100,6 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
   .rx-nav{grid-area:nav}
   .rx-selects{grid-area:selects}
   .rx-selects select{flex:1;width:100%;max-width:none;height:44px;font-size:16px}
-  .rx-canvas{}
   .relief-toolbar{padding:2px;gap:4px;min-height:calc(var(--hit) + 4px)}
   .relief-switch{padding-right:4px}
   .rx-foot{flex-direction:column;align-items:stretch;gap:0}

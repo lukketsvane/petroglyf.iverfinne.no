@@ -105,7 +105,7 @@ export default function Page() {
             <h3><a href="/vector-similarity-walks.png">Nearest-neighbor corpus walks</a></h3>
             <p data-study="similarity-walks">{similarityV4.embedding_dim}-D PCA silhouette embeddings ({percent(similarityV4.pca_explained_variance_ratio_sum)} variance explained) ordered via 2-opt walks (adjacent similarity {similarityV4.walks.entire_corpus.baseline_mean_adj_sim.toFixed(2)} → {similarityV4.walks.entire_corpus.optimized_mean_adj_sim.toFixed(2)}).</p>
             <div className="pr-downloads">
-              <Link className="pr-evidence" href="/vectors/">Browse {number(vectorIndex.total)} vectors</Link>
+              <Link className="pr-evidence" href="/vectors/" prefetch={false}>Browse {number(vectorIndex.total)} vectors</Link>
               <a className="pr-evidence" href={github+'/blob/main/database/research/results/vector-similarity-v4/summary.json'}>Metrics JSON ↗</a>
             </div>
           </article>
@@ -114,7 +114,7 @@ export default function Page() {
       <section className="pr-section" aria-labelledby="explore">
         <div className="pr-heading"><h2 id="explore">Explore the research</h2></div>
         <div className="pr-links">
-          <Link href="/levin/" lang="nn"><strong>Helleristingar som sinn</strong><span>Sju prøver av skipsforma og to avlesingar av same båt</span></Link>
+          <Link href="/levin/" lang="nn" prefetch={false}><strong>Helleristingar som sinn</strong><span>Sju prøver av skipsforma og to avlesingar av same båt</span></Link>
           <a href="/form-grammar.html"><strong>Form grammar</strong><span>Recurring geometric structures</span></a>
           <a href="/human-pathways.html"><strong>Human pathways</strong><span>Formal relationships among human-like figures</span></a>
           <a href="/topology-test.html"><strong>Topology</strong><span>Connectivity and enclosed regions</span></a>

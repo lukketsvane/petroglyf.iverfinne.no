@@ -30,8 +30,22 @@ export default function Shell({ atlas, children }) {
   const [booted, setBooted] = useState(onAtlas);
   const [hrefs, setHrefs] = useState({});
   const last = useRef(section);
+  const bar = useRef(null);
 
   useEffect(() => { setHrefs(remembered()); }, []);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const syncFade = () => {
+      el.dataset.moreLeft = el.scrollLeft > 2 ? 'true' : 'false';
+      el.dataset.moreRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 2 ? 'true' : 'false';
+    };
+    syncFade();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(syncFade) : null;
+    ro?.observe(el);
+    addEventListener('resize', syncFade);
+    return () => { ro?.disconnect(); removeEventListener('resize', syncFade); };
+  }, []);
   useEffect(() => {
     // iOS Safari ignores user-scalable=no; its proprietary gesture events are the reliable page-zoom stop.
     // Views implement their own pinch through pointer events, which this does not affect.
@@ -67,8 +81,8 @@ export default function Shell({ atlas, children }) {
     setHrefs(next);
   };
   return <>
-    <nav className="pg-bar" aria-label="Atlas views">
-      {TABS.map(([name, href]) => <Link key={name} href={hrefs[name] || href} prefetch={name === 'forms' ? false : undefined} onClick={e => leave(e, name)}
+    <nav className="pg-bar" ref={bar} aria-label="Atlas views" onScroll={e => { const el = e.currentTarget; el.dataset.moreLeft = el.scrollLeft > 2 ? 'true' : 'false'; el.dataset.moreRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 2 ? 'true' : 'false'; }}>
+      {TABS.map(([name, href]) => <Link key={name} href={hrefs[name] || href} prefetch={false} onClick={e => leave(e, name)}
         aria-current={section === name ? 'page' : undefined}>{name}</Link>)}
     </nav>
     <div className="pg-atlas" data-active={onAtlas}>{booted && atlas}</div>

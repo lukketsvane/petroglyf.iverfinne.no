@@ -23,7 +23,7 @@ export default function Page() {
     <article className="lv-sheet">
       <header className="lv-hero">
         <div>
-          <Link className="lv-back" href="/research/">← Forsking</Link>
+          <Link className="lv-back" href="/research/" prefetch={false}>← Forsking</Link>
           <h1>Helleristingar som sinn</h1>
           <p className="lv-lead">Kvar legg ristaren det neste hogget om ei sprekk kjem i vegen for kjølen? Streken kan ta ein omveg og skipet likevel få dei same proporsjonane. Med Michael Levin spør me om skipsforma kan halde på eit mål gjennom hendene som ristar henne.</p>
         </div>

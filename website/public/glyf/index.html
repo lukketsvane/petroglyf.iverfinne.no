@@ -583,6 +583,14 @@ function makePlan(ab) {
   const cuts = peaks((i) => Math.abs(mean(i, i + 80) - mean(i - 80, i)), 120, Math.min(n - 80, rad * 10 - 120), 200, 2, 6).map((i) => i / 10);
   return {lab, rad, cuts};
 }
+function sceneAt(at) {                                              // 0 one figure, 1 rock panel, 2 god in rings
+  if (set.mode) return [set.mode - 1, set.mode - 1, 1];
+  if (!plan || !hasTrack) return [0, 0, 1];
+  const b = [0, ...plan.cuts, plan.rad].filter((x) => isFinite(x));
+  let k = 0; while (k + 1 < b.length && at >= b[k + 1]) k++;
+  const kind = (i) => (isFinite(plan.rad) && b[i] >= plan.rad ? 2 : i % 2);
+  return [kind(Math.max(0, k - 1)), kind(k), k ? sstep(b[k], b[k] + 2.5, at) : 1];
+}
 function analyseTrack(L, R, sr) {
   const n = L.length, N = 1024, hop = n / sr > 600 ? 512 : 256, fps = sr / hop;
   const T = Math.max(2, Math.floor((n - N) / hop) + 1), NB = 24;

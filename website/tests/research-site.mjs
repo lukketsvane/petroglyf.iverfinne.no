@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
 
 const read = path => JSON.parse(readFileSync(path,'utf8'));
 const html=readFileSync('out/research/index.html','utf8');
@@ -45,4 +45,47 @@ for(const path of ['index.html','view/index.html','reconstructions/index.html','
   assert(pageHtml.includes('href="/research/"'),'missing research navigation: '+path);
   assert(pageHtml.includes('href="/vectors/"'),'missing vectors navigation: '+path);
 }
+
+// Shell & page Links disable static-export RSC prefetching
+for(const file of ['app/shell.jsx','app/research/page.jsx','app/levin/page.jsx']){
+  const src=readFileSync(file,'utf8');
+  const links=src.match(/<Link\b[^>]*>/g)||[];
+  assert(links.length>0,'expected <Link> in '+file);
+  for(const link of links)assert(link.includes('prefetch={false}'),'missing prefetch={false} in '+file+': '+link);
+}
+
+// Root layout metadata (description, Open Graph, Twitter)
+const rootHtml=readFileSync('out/index.html','utf8');
+for(const meta of ['name="description"','property="og:title"','property="og:description"','name="twitter:card"']){
+  assert(rootHtml.includes(meta),'missing root metadata tag '+meta);
+}
+
+// Reconstructions public index policy cleanliness
+const reconIndex=read('public/reconstruction-data/index.json');
+const policyPattern=/\b(?:creative\s+commons|cc\s*by(?:\s*-?[a-z0-9.]+)*|cc0|contributor\s*:|licen[cs]e[ds]?|attribution|credits?)\b/i;
+for(const src of reconIndex.sources){
+  for(const note of src.notes||[]){
+    assert(!policyPattern.test(note),'policy string in reconstruction notes ('+src.source_id+'): '+note);
+  }
+}
+
+// glyf/ sceneAt helper present
+const glyfHtml=readFileSync('out/glyf/index.html','utf8');
+assert(/function\s+sceneAt\b/.test(glyfHtml),'missing sceneAt function in out/glyf/index.html');
+
+// /research/ back links on all 6 static HTML studies
+for(const file of ['form-grammar.html','human-morphospace.html','human-pathways.html','morphology.html','structural-atlas.html','topology-test.html']){
+  const studyHtml=readFileSync('out/'+file,'utf8');
+  assert(studyHtml.includes('href="/research/"'),'missing /research/ back link in '+file);
+}
+
+// Built vectors bundle includes Copy SVG & #000000 fill, and static HTML matches vector index totals
+const chunksDir='out/_next/static/chunks';
+const chunkTexts=readdirSync(chunksDir).filter(f=>f.endsWith('.js')).map(f=>readFileSync(chunksDir+'/'+f,'utf8'));
+assert(chunkTexts.some(s=>s.includes('Copy SVG')&&s.includes('#000000')),'missing Copy SVG or #000000 fill in built JS chunks');
+const supplements=vectorIndex.groups.filter(g=>g.archive);
+const supplementTotal=supplements.reduce((sum,g)=>sum+g.count,0);
+assert(vectorsHtml.includes(number(supplementTotal)+' additional tracings'),'missing supplement total on /vectors/');
+assert(vectorsHtml.includes(number(supplements.length)+' supplement archives'),'missing supplement archive count on /vectors/');
+
 console.log('PASS: research navigation, build-time counts, findings, vector similarity and linked assets');
