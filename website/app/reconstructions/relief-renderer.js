@@ -136,7 +136,7 @@ void main(){
   float fineLuma=dot(fineColor,vec3(.2126,.7152,.0722));
   srgb*=mix(1.,.62+fineLuma*.86,closeDetail*.85);
   float luminance=dot(srgb,vec3(.2126,.7152,.0722));
-  srgb=mix(srgb,vec3(luminance),.22);
+  srgb=vec3(luminance);
   vec3 rock=pow(max(srgb,vec3(.001)),vec3(2.2));
   vec3 fresh=mix(rock,vec3(dot(rock,vec3(.2126,.7152,.0722))),.25)*1.17;
   rock=mix(rock,fresh,cut*.58*(1.-.7*overview));
@@ -150,7 +150,7 @@ void main(){
   coverage+=.15*sampleField(p-(pixelX+pixelY)*.36).b;
   float microOcclusion=1.-coverage*mix(.08,.78,overview);
   float ambient=(.28+.34*max(0.,n.z))*(1.-.30*cavity)*microOcclusion;
-  vec3 rgb=rock*(ambient*vec3(.86,.94,1.04)+shade*shadow*microOcclusion*1.65*vec3(1.08,1.01,.90));
+  vec3 rgb=rock*(ambient*vec3(.947)+shade*shadow*microOcclusion*1.65*vec3(.997));
   vec3 view=vec3(-forward*s,c);
   vec3 halfway=normalize(light+view);
   rgb+=vec3(.018)*pow(max(dot(n,halfway),0.),8.)*shadow*shade*(1.-cut*.35);

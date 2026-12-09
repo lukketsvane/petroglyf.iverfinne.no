@@ -1,5 +1,5 @@
 /* Reconstruction explorer: one screen inside .pg-page; only the source list scrolls. */
-.rx{--paper:light-dark(#f9f8f5,#000);--ink:light-dark(#171a1b,#eef1f2);--muted:light-dark(#62696d,#a1a9ae);--line:light-dark(#dddcd7,#262626);--hover:light-dark(#efeee9,#141414);--glass:light-dark(rgba(249,248,245,.92),rgba(0,0,0,.88));--hit:36px;
+.rx{--paper:light-dark(#f9f8f5,#000);--ink:light-dark(#171a1b,#eef1f2);--muted:light-dark(#62696d,#a0a0a0);--line:light-dark(#dddcd7,#262626);--hover:light-dark(#efeee9,#141414);--glass:light-dark(rgba(249,248,245,.92),rgba(0,0,0,.88));--hit:36px;
 height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--paper);color:var(--ink);font-size:13px;line-height:1.35;overflow:hidden}
 .rx *,.rx *::before,.rx *::after{box-sizing:border-box}
 .rx a{color:inherit}

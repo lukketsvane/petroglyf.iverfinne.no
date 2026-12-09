@@ -70,9 +70,9 @@ const after=await mapcam();assert(Math.abs(after.zoom-m.zoom)<.001&&Math.abs(aft
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(250);
 const c3=await gridcam();assert(Math.abs(c2.z-c3.z)<.001&&Math.abs(c2.u-c3.u)<.01&&Math.abs(c2.v-c3.v)<.01,'grid camera reset');
 console.log('both camera states retained, filter retained');
-const palette=await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())");assert.deepEqual(palette,['#a7acb2','#6aa8ff','#3fd0c2','#ff7a55','#f2b632']);console.log('dark palette',palette);
+const palette=await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())");assert.deepEqual(palette,['#fff','#fff','#fff','#fff','#fff']);console.log('dark palette',palette);
 await ev("document.documentElement.dataset.theme='light'");await sleep(150);
-assert.deepEqual(await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())"),['#a7acb2','#6aa8ff','#3fd0c2','#ff7a55','#f2b632'],'the atlas is dark-only');
+assert.deepEqual(await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())"),['#fff','#fff','#fff','#fff','#fff'],'the atlas is dark-only');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('#a').value=-4000;document.querySelector('#a').dispatchEvent(new Event('input'))");
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(200);
