@@ -18,6 +18,12 @@ async function fetchJson(url, signal) {
   return response.json();
 }
 
+const sortModes = new Set(['count', 'class']);
+const csvCell = value => {
+  const text = value == null ? '' : String(value);
+  return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+};
+
 function clampPage(page, pageCount) {
   return Math.max(0, Math.min(page, Math.max(1, pageCount) - 1));
 }
@@ -67,6 +73,7 @@ export default function Catalogue({manifest}) {
   const [result, setResult] = useState(null);
   const [query, setQuery] = useState('');
   const [classification, setClassification] = useState('');
+  const [sort, setSort] = useState('');
   const [page, setPage] = useState(0);
   const [retry, setRetry] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
@@ -87,6 +94,8 @@ export default function Catalogue({manifest}) {
         return nextKind;
       });
       setQuery(nextQuery);
+      const rawSort = params.get('sort') ?? '';
+      setSort(sortModes.has(rawSort) ? rawSort : '');
       setClassification(nextClassification);
       setPage(nextPage);
       setUrlReady(true);
@@ -151,6 +160,28 @@ export default function Catalogue({manifest}) {
     });
   }, [rows, search, activeClassification]);
 
+  const sorted = useMemo(() => {
+    if (!filtered || !sort) return filtered;
+    const copy = filtered.slice();
+    if (sort === 'count') copy.sort((a, b) => (b[2] ?? -1) - (a[2] ?? -1));
+    else copy.sort((a, b) => (!a[1] - !b[1]) || (a[1] || '').localeCompare(b[1] || ''));
+    return copy;
+  }, [filtered, sort]);
+
+  const exportCsv = () => {
+    if (!filtered) return;
+    const lines = ['public_id,category,classification,reported_count'];
+    for (const [id, cls, count] of (sorted ?? filtered)) lines.push([id, kind, cls, count].map(csvCell).join(','));
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `catalogue-${kind}-filtered.csv`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const pageCount = filtered ? Math.max(1, Math.ceil(filtered.length / pageSize)) : 1;
   const safePage = filtered ? clampPage(page, pageCount) : page;
   const start = safePage * pageSize;
@@ -161,17 +192,19 @@ export default function Catalogue({manifest}) {
     if (kind && kind !== defaultKind) params.set('kind', kind);
     if (query) params.set('q', query);
     if (activeClassification) params.set('class', activeClassification);
+    if (sort) params.set('sort', sort);
     const pageToSync = filtered ? safePage : page;
     if (pageToSync > 0) params.set('page', String(pageToSync + 1));
     const qs = params.toString();
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [urlReady, kind, defaultKind, query, activeClassification, page, safePage, filtered]);
+  }, [urlReady, kind, defaultKind, query, activeClassification, sort, page, safePage, filtered]);
 
-  const hasFilters = Boolean(query || activeClassification);
+  const hasFilters = Boolean(query || activeClassification || sort);
   const clearFilters = () => {
     setQuery('');
+    setSort('');
     setClassification('');
     setPage(0);
   };
@@ -186,6 +219,7 @@ export default function Catalogue({manifest}) {
       <a href={base + 'catalogue.csv'} download>Download complete catalogue (CSV)</a>
       {category && <a href={fileUrl(category.file)} download>Download category (JSON)</a>}
       <Link href="/vectors/" prefetch={false}>Browse published vectors (SVG)</Link>
+      {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
     </div>
     {category && <>
       <div className="catalogue-controls">
@@ -223,6 +257,16 @@ export default function Catalogue({manifest}) {
               setPage(0);
             }}/>
         </label>
+        <label htmlFor="catalogue-sort">Sort
+          <select id="catalogue-sort" value={sort} onChange={event => {
+            setSort(event.target.value);
+            setPage(0);
+          }}>
+            <option value="">Default order</option>
+            <option value="count">Highest count first</option>
+            <option value="class">Classification A–Z</option>
+          </select>
+        </label>
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
       {rows === undefined && <p role="status">Loading records…</p>}
@@ -239,7 +283,7 @@ export default function Catalogue({manifest}) {
           <div className="catalogue-table-wrap">
             <table aria-label={category.label ?? label(kind)}>
               <thead><tr><th scope="col">Public ID</th><th scope="col">Classification</th><th scope="col">Reported count</th></tr></thead>
-              <tbody>{filtered.slice(start, start + pageSize).map(([id, cls, count]) =>
+              <tbody>{(sorted ?? filtered).slice(start, start + pageSize).map(([id, cls, count]) =>
                 <tr key={id}><td><code>{id}</code></td><td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}</td><td>{count ?? '—'}</td></tr>
               )}</tbody>
             </table>

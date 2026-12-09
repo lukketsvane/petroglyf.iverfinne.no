@@ -1,15 +1,50 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {gunzipSync} from 'node:zlib';
 import Link from 'next/link';
+import SimilarityPairs from './similarity-pairs';
 import './research.css';
 
 export const metadata = {title:'Petroglyf | Research',description:'Explore the geometry, composition and evidence of documented rock art.'};
 
 const read = (...path) => JSON.parse(readFileSync(join(process.cwd(),...path),'utf8'));
+const readGz = (...path) => JSON.parse(gunzipSync(readFileSync(join(process.cwd(),...path))).toString('utf8'));
 const number = n => n.toLocaleString('en-US');
 const percent = n => Math.round(n*100)+'%';
 const github = 'https://github.com/lukketsvane/petroglyf.iverfinne.no';
 const evidence = name => github+'/blob/main/database/research/results/'+name+'-20261202.json';
+const regionNames = new Intl.DisplayNames(['en'], {type: 'region'});
+const FAMILY_MAP = {
+  animal: 'animal',
+  human: 'human',
+  vessel: 'vessel',
+  ship: 'vessel',
+  boat: 'vessel',
+  symbol: 'symbol',
+  scene_or_unclassified: 'scene_or_unclassified',
+  unclassified: 'scene_or_unclassified'
+};
+const FAMILY_LABELS = {
+  animal: 'Animal',
+  human: 'Human',
+  vessel: 'Boat',
+  symbol: 'Symbol',
+  scene_or_unclassified: 'Unclassified'
+};
+const lookupDict = (list, idx) => Number.isInteger(idx) && idx >= 0 && Array.isArray(list) ? (list[idx] || '') : '';
+const formatCountry = code => {
+  if (!code || code === 'NON_NORDIC' || !/^[A-Z]{2}$/.test(code)) return '';
+  try {
+    return regionNames.of(code) || code;
+  } catch {
+    return '';
+  }
+};
+const formatToken = value => {
+  const clean = String(value || '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return clean ? clean[0].toUpperCase() + clean.slice(1) : '';
+};
+const normalizeFillRule = rule => rule === 'nonzero' ? 'nonzero' : 'evenodd';
 
 export default function Page() {
   const catalogue=read('atlas','figures.json');
@@ -38,10 +73,136 @@ export default function Page() {
   const register=read('atlas','register.json').rows.length;
   const scenes=read('atlas','scenes.json').scenes.length;
   const vectorIndex=read('public','vector-data','index.json');
+  const vectorMeta=readGz('public','vector-data','metadata.json.gz');
   const similarityV4=read('..','database','research','results','vector-similarity-v4','summary.json');
+  const crossCorpusRaw=read('..','database','research','results','vector-similarity-v4','cross_corpus_matches.json');
   const persistence=read('..','database','research','results','form-persistence-20261202.json').summaries.overall;
   const structural=read('..','database','research','results','structural-atlas-20261202.json').overall;
   const human=read('..','database','research','results','human-morphospace-20261202.json');
+
+  const recordById=new Map();
+  for(const rec of vectorIndex.records||[])recordById.set(rec[0],rec);
+
+  const resolveSide=(id,matchGroup,matchCat,matchCountry,matchSite)=>{
+    const metaRow=vectorMeta.items?.[id];
+    const rec=recordById.get(id);
+    const metaCountry=lookupDict(vectorMeta.countries,metaRow?.[0]);
+    const countryCode=(matchCountry&&matchCountry!=='NON_NORDIC'&&/^[A-Z]{2}$/.test(matchCountry))
+      ? matchCountry
+      : (metaCountry&&metaCountry!=='NON_NORDIC'&&/^[A-Z]{2}$/.test(metaCountry)?metaCountry:'');
+    const familyRaw=lookupDict(vectorMeta.families,metaRow?.[3])||matchCat||'';
+    const family=FAMILY_MAP[familyRaw]||'scene_or_unclassified';
+    const rawClass=lookupDict(vectorMeta.classes,metaRow?.[4]);
+    const motifClass=(!rawClass||rawClass==='unclassified_motif'||rawClass==='unclassified'||rawClass==='non_motif_artifact')
+      ? ''
+      : rawClass.replace(/[_-]+/g,' ');
+    return {
+      id,
+      chunkIdx:rec?.[3],
+      countryCode,
+      country:formatCountry(countryCode),
+      site:matchSite||lookupDict(vectorMeta.sites,metaRow?.[2])||'',
+      family,
+      familyLabel:FAMILY_LABELS[family]||'Unclassified',
+      motifClass,
+      group:matchGroup||rec?.[2]||''
+    };
+  };
+
+  const matchRows=(Array.isArray(crossCorpusRaw)?crossCorpusRaw:(crossCorpusRaw?.matches||[]))
+    .filter(m=>m?.id_a&&m?.id_b&&recordById.has(m.id_a)&&recordById.has(m.id_b))
+    .slice()
+    .sort((a,b)=>(a.rank??1e9)-(b.rank??1e9)||(b.combined_sim??0)-(a.combined_sim??0))
+    .map((m,idx)=>{
+      const a=resolveSide(m.id_a,m.group_a,m.category_a,m.country_a,m.site_a);
+      const b=resolveSide(m.id_b,m.group_b,m.category_b,m.country_b,m.site_b);
+      const crossCountry=Boolean(a.countryCode&&b.countryCode&&a.countryCode!==b.countryCode);
+      return {
+        rank:m.rank??(idx+1),
+        sim:m.combined_sim??m.cosine_sim??0,
+        crossCountry,
+        families:a.family===b.family?[a.family]:[a.family,b.family],
+        a,
+        b
+      };
+    });
+
+  const chosen=[];
+  const picked=new Set();
+  const addPair=pair=>{
+    const key=pair.a.id+'--'+pair.b.id;
+    if(picked.has(key)||chosen.length>=24)return false;
+    picked.add(key);
+    chosen.push(pair);
+    return true;
+  };
+  const crossPairs=matchRows.filter(p=>p.crossCountry);
+  const samePairs=matchRows.filter(p=>!p.crossCountry);
+  const pairCountryCounts=new Map();
+  for(const p of crossPairs){
+    if(chosen.length>=24)break;
+    const ck=[p.a.countryCode,p.b.countryCode].sort().join('-');
+    const seen=pairCountryCounts.get(ck)||0;
+    if(seen<2&&addPair(p))pairCountryCounts.set(ck,seen+1);
+  }
+  for(const p of crossPairs){
+    if(chosen.length>=24)break;
+    addPair(p);
+  }
+  for(const p of samePairs){
+    if(chosen.length>=24)break;
+    addPair(p);
+  }
+  chosen.sort((a,b)=>a.rank-b.rank);
+
+  const chunkCache=new Map();
+  for(const pair of chosen){
+    for(const side of [pair.a,pair.b]){
+      const cIdx=side.chunkIdx;
+      if(Number.isInteger(cIdx)&&!chunkCache.has(cIdx)){
+        const chunkMeta=vectorIndex.chunks?.[cIdx];
+        if(chunkMeta?.file)chunkCache.set(cIdx,readGz('public','vector-data',chunkMeta.file));
+      }
+    }
+  }
+  const toSvgTuple=raw=>[Array.isArray(raw[0])?raw[0].join(' '):String(raw[0]),String(raw[1]),normalizeFillRule(raw[2])];
+  const similarityPairs=chosen.map(pair=>{
+    const svgA=chunkCache.get(pair.a.chunkIdx)?.[pair.a.id];
+    const svgB=chunkCache.get(pair.b.chunkIdx)?.[pair.b.id];
+    if(!svgA||!svgB)return null;
+    return {
+      rank:pair.rank,
+      sim:pair.sim,
+      crossCountry:pair.crossCountry,
+      families:pair.families,
+      a:{id:pair.a.id,site:pair.a.site,country:pair.a.country,family:pair.a.family,familyLabel:pair.a.familyLabel,motifClass:pair.a.motifClass,group:pair.a.group,svg:toSvgTuple(svgA)},
+      b:{id:pair.b.id,site:pair.b.site,country:pair.b.country,family:pair.b.family,familyLabel:pair.b.familyLabel,motifClass:pair.b.motifClass,group:pair.b.group,svg:toSvgTuple(svgB)}
+    };
+  }).filter(Boolean);
+
+  const countryCounts=new Map();
+  const techniqueCounts=new Map();
+  let documentedTechniques=0;
+  for(const row of Object.values(vectorMeta.items||{})){
+    const cCode=lookupDict(vectorMeta.countries,row[0]);
+    if(cCode&&cCode!=='NON_NORDIC')countryCounts.set(cCode,(countryCounts.get(cCode)||0)+1);
+    const tech=lookupDict(vectorMeta.techniques,row[6]);
+    if(tech){
+      techniqueCounts.set(tech,(techniqueCounts.get(tech)||0)+1);
+      documentedTechniques++;
+    }
+  }
+  const topCountries=[...countryCounts.entries()]
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,10)
+    .map(([code,count])=>({code,name:formatCountry(code)||code,count}));
+  const topTechniques=[...techniqueCounts.entries()]
+    .sort((a,b)=>b[1]-a[1])
+    .map(([key,count])=>({key,name:formatToken(key),count}));
+  const unspecifiedTechniques=Math.max(0,vectorIndex.total-documentedTechniques);
+  const simHeadingLabel=similarityV4.total_vectors===vectorIndex.total
+    ? number(similarityV4.total_vectors)+' verified vectors'
+    : number(similarityV4.total_vectors)+'-vector study snapshot';
   const metrics=[
     ['forms',figures,'figure records','/view/'],
     ['register',register,'register entries','/'],
@@ -89,7 +250,7 @@ export default function Page() {
         <p className="pr-note">Measurements describe documented vector representations. They do not establish the age, meaning, authenticity or historical evolution of the carvings.</p>
       </section>
       <section className="pr-section" aria-labelledby="similarity">
-        <div className="pr-heading"><h2 id="similarity">Vector similarity &amp; corpus walks</h2><span>{number(similarityV4.total_vectors)}-vector study snapshot · {similarityV4.group_count} collections · {similarityV4.countries_represented} countries</span></div>
+        <div className="pr-heading"><h2 id="similarity">Vector similarity &amp; corpus walks</h2><span>{simHeadingLabel} · {similarityV4.group_count} collections · {similarityV4.countries_represented} countries</span></div>
         <div className="pr-studies pr-studies-two">
           <article>
             <a className="pr-image pr-image-light" href="/vector-similarity-matches.png" aria-label="Cross-corpus morphological matches"><img src="/vector-similarity-matches.png" alt="" loading="lazy" decoding="async"/></a>
@@ -109,6 +270,40 @@ export default function Page() {
               <a className="pr-evidence" href={github+'/blob/main/database/research/results/vector-similarity-v4/summary.json'}>Metrics JSON ↗</a>
             </div>
           </article>
+        </div>
+        <SimilarityPairs pairs={similarityPairs} />
+      </section>
+      <section className="pr-section" aria-labelledby="coverage">
+        <div className="pr-heading"><h2 id="coverage">Global vector coverage</h2><span>{number(vectorIndex.total)} published vectors · {countryCounts.size} countries</span></div>
+        <div className="pr-coverage">
+          <div className="pr-cov-panel">
+            <h3>Top countries</h3>
+            <ul className="pr-cov-list">
+              {topCountries.map(c=>{
+                const share=vectorIndex.total?((c.count/vectorIndex.total)*100):0;
+                return <li key={c.code}>
+                  <span className="pr-cov-row"><span>{c.name}</span><span>{number(c.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
+                  <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                </li>;
+              })}
+            </ul>
+          </div>
+          <div className="pr-cov-panel">
+            <h3>Recording &amp; carving techniques</h3>
+            <ul className="pr-cov-list">
+              {topTechniques.map(t=>{
+                const share=vectorIndex.total?((t.count/vectorIndex.total)*100):0;
+                return <li key={t.key}>
+                  <span className="pr-cov-row"><span>{t.name}</span><span>{number(t.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
+                  <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                </li>;
+              })}
+              {unspecifiedTechniques>0&&<li className="pr-cov-muted">
+                <span className="pr-cov-row"><span>Unspecified in source</span><span>{number(unspecifiedTechniques)} <small>({((unspecifiedTechniques/vectorIndex.total)*100).toFixed(1)}%)</small></span></span>
+                <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,(unspecifiedTechniques/vectorIndex.total)*100)+'%'}}/></span>
+              </li>}
+            </ul>
+          </div>
         </div>
       </section>
       <section className="pr-section" aria-labelledby="explore">

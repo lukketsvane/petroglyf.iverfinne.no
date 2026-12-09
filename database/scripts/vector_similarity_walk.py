@@ -714,6 +714,22 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
                 if isinstance(entry, dict) and "id" in entry:
                     ts_map[entry["id"]] = entry
 
+    # Live web metadata (country/family/class by id) as fallback for non-parquet records
+    vmeta_items: dict[str, list[Any]] = {}
+    vmeta_lists: dict[str, list[str]] = {}
+    vmeta_path = VECTOR_DATA_DIR / "metadata.json.gz"
+    if vmeta_path.exists():
+        vm = json.loads(gzip.decompress(vmeta_path.read_bytes()).decode("utf-8"))
+        vmeta_items = vm.get("items", {})
+        vmeta_lists = {k: vm.get(k, []) for k in ("countries", "families", "classes")}
+
+    def _vm(rec_id: str, field: int, lst: str) -> str:
+        row = vmeta_items.get(rec_id)
+        if not row or not isinstance(row[field], int):
+            return ""
+        vals = vmeta_lists.get(lst, [])
+        return vals[row[field]] if 0 <= row[field] < len(vals) else ""
+
     # Load all shards
     shard_paths: dict[int, dict[str, list[str]]] = {}
     for ch_idx, ch in enumerate(chunks_meta):
@@ -759,9 +775,15 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
 
         pq_row = pq_map.get(rec_id)
         ts_row = ts_map.get(rec_id)
+        if pq_row is None and rec_id in vmeta_items:
+            fam_v, cls_v = _vm(rec_id, 3, "families"), _vm(rec_id, 4, "classes")
+            if fam_v or cls_v:
+                pq_row = {"motif_family": fam_v, "motif_class": cls_v, "country": "", "site_panel_id": "", "site": "", "source_id": ""}
         cat = _infer_category(rec_id, label, group, pq_row, ts_row)
+        vm_country = _vm(rec_id, 0, "countries")
         country = (
-            (pq_row.get("country") if pq_row else None)
+            (vm_country if re.fullmatch(r"[A-Z]{2}", vm_country) else None)
+            or (pq_row.get("country") if pq_row else None)
             or (ts_row.get("country") if ts_row else None)
             or _infer_country_from_id_or_group(rec_id, group)
         )

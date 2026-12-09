@@ -1,10 +1,11 @@
 {
-  "total_vectors": 25483,
-  "group_count": 40,
+  "total_vectors": 27771,
+  "group_count": 46,
   "groups": {
     "achnabreck-right-1893": 2,
     "americas-svg-wave1": 171,
     "arizona-1893": 8,
+    "brandberg-dampier-wave1": 351,
     "brunius-1868-wave1": 240,
     "calderstones-1865": 2,
     "eurasia-svg-wave1": 270,
@@ -12,21 +13,25 @@
     "eurasia-svg-wave3": 242,
     "eurasia-svg-wave4": 192,
     "eurasia-svg-wave5": 269,
-    "figures": 19724,
+    "figures": 19656,
     "global-americas-plates-wave6": 189,
     "global-europe-alpine-raa-wave5": 275,
     "global-europe-raa-wave3": 30,
     "global-koch-grunberg-1907-wave1": 75,
     "global-koch-grunberg-1907-wave2": 97,
     "global-north-america-rock-art-wave4": 91,
+    "gum-tree-valley-wave1": 382,
     "holmberg-1848-wave1": 225,
     "holmberg-1848-wave2": 294,
     "holmberg-1848-wave3": 243,
     "illustrations": 397,
+    "kalbak-tash-kubarev-wave1": 368,
+    "kalbak-tash-kubarev-wave2": 549,
     "mallery-1893-wave2": 100,
     "mallery-1893-wave3": 170,
     "nordic-unimus-wave1": 194,
     "nordic-unimus-wave2": 165,
+    "nubia-verner-wave1": 282,
     "outlines": 40,
     "roughting-linn": 1,
     "shfa-wave1": 48,
@@ -34,6 +39,7 @@
     "shfa-wave3": 53,
     "shfa-wave4": 363,
     "shfa-wave5": 324,
+    "shfa-wave6": 424,
     "simpson-1867-wave2": 65,
     "stow-1905": 15,
     "stow-1930": 27,
@@ -44,98 +50,102 @@
     "tate-1865-wave2": 14
   },
   "category_counts": {
-    "animal": 2110,
-    "human": 2184,
-    "ship": 4751,
-    "symbol": 1000,
-    "unclassified": 15438
+    "animal": 3303,
+    "human": 2879,
+    "ship": 5482,
+    "symbol": 1865,
+    "unclassified": 14242
   },
   "supplement_category_counts": {
-    "animal": 208,
-    "human": 263,
-    "ship": 29,
-    "symbol": 399,
-    "unclassified": 4423
+    "animal": 1098,
+    "human": 779,
+    "ship": 198,
+    "symbol": 1164,
+    "unclassified": 4439
   },
-  "supplement_total": 5322,
-  "countries_represented": 21,
+  "supplement_total": 7678,
+  "countries_represented": 31,
   "top_countries": {
-    "SE": 16247,
-    "NO": 5836,
+    "SE": 16615,
+    "NO": 5816,
     "AM": 1320,
-    "US": 525,
+    "RU": 917,
+    "AU": 792,
+    "US": 528,
+    "BR": 400,
     "ZA": 395,
-    "BR": 186,
-    "FR": 142,
-    "AU": 118,
+    "EG": 282,
+    "FR": 145,
+    "GB": 113,
     "IT": 103,
-    "GB": 84,
+    "NA": 82,
+    "VE": 53,
+    "PT": 40,
     "VC": 22,
-    "DK": 13,
+    "DK": 21,
+    "GY": 17,
+    "CL": 16,
+    "MX": 13,
     "PR": 13,
     "GD": 12,
-    "GY": 10,
-    "GP": 8,
-    "AR": 4,
-    "FI": 2,
-    "VE": 2,
-    "ES": 1,
-    "CA": 1
+    "PE": 12,
+    "BS": 11,
+    "LS": 11
   },
   "embedding_dim": 128,
-  "pca_explained_variance_ratio_sum": 0.969275,
+  "pca_explained_variance_ratio_sum": 0.969353,
   "empty_masks": 0,
   "nan_count": 0,
-  "top1_mean_combined_sim": 0.669813,
-  "top1_mean_cosine_sim": 0.802334,
-  "top1_mean_soft_iou": 0.435811,
-  "top1_mean_chamfer_sim": 0.781146,
-  "top1_cross_group_count": 8808,
-  "near_duplicate_pairs_count": 226,
+  "top1_mean_combined_sim": 0.672252,
+  "top1_mean_cosine_sim": 0.803547,
+  "top1_mean_soft_iou": 0.439762,
+  "top1_mean_chamfer_sim": 0.783698,
+  "top1_cross_group_count": 11859,
+  "near_duplicate_pairs_count": 225,
   "cross_corpus_matches_count": 200,
   "walks": {
     "entire_corpus": {
-      "count": 25483,
-      "baseline_mean_adj_sim": 0.131289,
-      "greedy_mean_adj_sim": 0.759528,
-      "optimized_mean_adj_sim": 0.762662
+      "count": 27771,
+      "baseline_mean_adj_sim": 0.220619,
+      "greedy_mean_adj_sim": 0.761762,
+      "optimized_mean_adj_sim": 0.764693
     },
     "entire_corpus_highlight": {
       "count": 450,
-      "baseline_mean_adj_sim": 0.039439,
-      "greedy_mean_adj_sim": 0.596865,
-      "optimized_mean_adj_sim": 0.607324
+      "baseline_mean_adj_sim": 0.093165,
+      "greedy_mean_adj_sim": 0.604641,
+      "optimized_mean_adj_sim": 0.615582
     },
     "animals": {
-      "count": 2110,
-      "baseline_mean_adj_sim": 0.10617,
-      "greedy_mean_adj_sim": 0.66473,
-      "optimized_mean_adj_sim": 0.670091
+      "count": 3303,
+      "baseline_mean_adj_sim": 0.19166,
+      "greedy_mean_adj_sim": 0.682606,
+      "optimized_mean_adj_sim": 0.686903
     },
     "ships": {
-      "count": 4751,
-      "baseline_mean_adj_sim": 0.258856,
-      "greedy_mean_adj_sim": 0.758897,
-      "optimized_mean_adj_sim": 0.763169
+      "count": 5482,
+      "baseline_mean_adj_sim": 0.33718,
+      "greedy_mean_adj_sim": 0.764953,
+      "optimized_mean_adj_sim": 0.768942
     },
     "humans": {
-      "count": 2184,
-      "baseline_mean_adj_sim": 0.326897,
-      "greedy_mean_adj_sim": 0.733139,
-      "optimized_mean_adj_sim": 0.737436
+      "count": 2879,
+      "baseline_mean_adj_sim": 0.353058,
+      "greedy_mean_adj_sim": 0.733226,
+      "optimized_mean_adj_sim": 0.737591
     },
     "symbols": {
-      "count": 1000,
-      "baseline_mean_adj_sim": 0.177674,
-      "greedy_mean_adj_sim": 0.64922,
-      "optimized_mean_adj_sim": 0.658415
+      "count": 1865,
+      "baseline_mean_adj_sim": 0.258924,
+      "greedy_mean_adj_sim": 0.688174,
+      "optimized_mean_adj_sim": 0.694381
     },
     "new_global": {
-      "count": 5322,
-      "baseline_mean_adj_sim": 0.213625,
-      "greedy_mean_adj_sim": 0.743435,
-      "optimized_mean_adj_sim": 0.747798
+      "count": 7678,
+      "baseline_mean_adj_sim": 0.329607,
+      "greedy_mean_adj_sim": 0.745413,
+      "optimized_mean_adj_sim": 0.749248
     }
   },
-  "runtime_seconds": 303.26
+  "runtime_seconds": 306.42
 }

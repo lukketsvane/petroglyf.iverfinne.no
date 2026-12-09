@@ -221,6 +221,7 @@ $('vecLink').addEventListener('click',e=>{if(embedded&&!e.metaKey&&!e.ctrlKey&&!
 $('pickVec').addEventListener('click',()=>{if(!sel)return;const href='/vectors/?q='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 $('pickMap').addEventListener('click',()=>{if(!sel)return;const href='/?figure='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)pick(null)});
+addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;if(search.hidden)return;e.preventDefault();if(sel)pick(null);search.focus()});
 function release(e,cancelled=false){
  if(!pointers.has(e.pointerId))return;
  pointers.delete(e.pointerId);

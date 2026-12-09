@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 
+const policyPatternPage=/\b(?:creative\s+commons|cc\s*by(?:\s*-?[a-z0-9.]+)*|cc0|contributor\s*:|licen[cs]e[ds]?|attribution)\b/i;
 const read = path => JSON.parse(readFileSync(path,'utf8'));
 const html=readFileSync('out/research/index.html','utf8');
 const number=n=>n.toLocaleString('en-US');
@@ -48,7 +49,7 @@ for(const path of ['index.html','view/index.html','reconstructions/index.html','
 }
 
 // Shell & page Links disable static-export RSC prefetching
-for(const file of ['app/shell.jsx','app/research/page.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
+for(const file of ['app/shell.jsx','app/research/page.jsx','app/research/similarity-pairs.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
   const src=readFileSync(file,'utf8');
   const links=src.match(/<Link\b[^>]*>/g)||[];
   assert(links.length>0,'expected <Link> in '+file);
@@ -58,6 +59,14 @@ for(const file of ['app/research/page.jsx','app/catalogue/catalogue-client.jsx']
   const src=readFileSync(file,'utf8');
   assert(!/<a\b[^>]*href=["']\/vectors\/["']/.test(src),'raw <a href="/vectors/"> remains in '+file);
 }
+
+// Cross-corpus SVG pair explorer and coverage summary on /research/
+assert(html.includes('href="/vectors/?q='),'missing /vectors/?q= cross-links on /research/');
+assert(html.includes('<svg'),'missing inline SVG pairs on /research/');
+const researchText=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ');
+assert(!policyPatternPage.test(researchText),'policy string on /research/: '+(researchText.match(policyPatternPage)||[])[0]);
+assert(!/europeana/i.test(researchText),'Europeana string on /research/');
+assert(!/europeana/i.test(vectorsHtml.replace(/<script[\s\S]*?<\/script>/g,'')),'Europeana string on /vectors/');
 
 // Root layout metadata (description, Open Graph, Twitter)
 const rootHtml=readFileSync('out/index.html','utf8');

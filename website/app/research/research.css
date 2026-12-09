@@ -41,3 +41,41 @@
 .pr-family-label{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:14px;font-weight:500}
 .pr-family-label small{font-size:12px;color:var(--pg-muted);font-variant-numeric:tabular-nums}
 @media(max-width:680px){.pr-families{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.pr-families a:last-child:nth-child(odd){grid-column:1/-1}.pr-families a:last-child:nth-child(odd) .pr-samples{max-width:calc(50% - clamp(5px,1vw,12px))}.pr-samples{height:40px}}
+
+.pr-pairs-wrap{margin-top:24px;padding-top:20px;border-top:1px solid var(--pg-edge)}
+.pr-pairs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.pr-pairs-head h3{font-size:16px;font-weight:600;margin:0 0 4px}
+.pr-pairs-head p{margin:0}
+.pr-pair-filters{display:flex;flex-wrap:wrap;gap:6px}
+.pr-pill{appearance:none;font:inherit;font-size:12px;line-height:1.2;color:var(--pg-ink);background:light-dark(rgba(0,0,0,.04),rgba(255,255,255,.06));border:1px solid var(--pg-edge);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .12s,border-color .12s}
+.pr-pill:hover:not(:disabled){border-color:light-dark(rgba(0,0,0,.28),rgba(255,255,255,.32))}
+.pr-pill[aria-pressed="true"]{background:var(--pg-ink);color:light-dark(#fafaf8,#000);border-color:var(--pg-ink);font-weight:500}
+.pr-pill:disabled{opacity:.4;cursor:not-allowed}
+.pr-pill-accent{border-style:dashed}
+.pr-pill-accent[aria-pressed="true"]{border-style:solid}
+.pr-pairs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pr-pair-card{min-width:0;border:1px solid var(--pg-edge);border-radius:6px;padding:12px;background:light-dark(rgba(0,0,0,.015),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:10px}
+.pr-pair-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.pr-pair-rank{font-weight:600;font-variant-numeric:tabular-nums}
+.pr-pair-scope{color:var(--pg-muted)}
+.pr-pair-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr-pair-side{min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--pg-edge);border-radius:4px;background:light-dark(#fff,#090909);text-decoration:none;transition:border-color .12s}
+.pg-research a.pr-pair-side:hover,.pg-research a.pr-pair-side:focus-visible{text-decoration:none;border-color:var(--pg-ink)}
+.pr-pair-svg{display:flex;align-items:center;justify-content:center;height:112px;padding:6px;background:light-dark(#f5f5f2,#000);border-radius:3px}
+.pr-pair-svg svg{width:100%;height:100%;display:block;color:var(--pg-ink)}
+.pr-pair-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pr-pair-info strong{font-size:13px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.pr-pair-site{font-size:12px;color:var(--pg-ink);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr-pair-sub{font-size:11px;color:var(--pg-muted);overflow-wrap:anywhere}
+.pr-pair-info code{font-size:11px;color:var(--pg-muted);overflow-wrap:anywhere;margin-top:2px}
+.pr-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.pr-cov-panel h3{font-size:14px;font-weight:600;margin:0 0 10px}
+.pr-cov-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pr-cov-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:3px}
+.pr-cov-row small{color:var(--pg-muted);font-size:12px}
+.pr-cov-muted .pr-cov-row{color:var(--pg-muted)}
+.pr-cov-bar{display:block;height:4px;background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.09));border-radius:2px;overflow:hidden}
+.pr-cov-bar span{display:block;height:100%;background:var(--pg-ink);border-radius:2px}
+.pr-cov-muted .pr-cov-bar span{background:var(--pg-muted)}
+@media(max-width:780px){.pr-pairs-grid,.pr-coverage{grid-template-columns:1fr}}
+@media(max-width:440px){.pr-pair-sides{grid-template-columns:1fr}.pr-pair-svg{height:96px}}
