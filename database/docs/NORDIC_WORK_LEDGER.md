@@ -715,3 +715,12 @@ The linked ChatGPT project conversation was not readable through the connected b
 - Re-rendered all `6` H.264 `1080x1080` MP4 walks, `7` `480x480` looping GIFs, `cross-corpus-matches-sheet.png`, and `walk-preview-strip.png` via `database/scripts/render_similarity_media.py`.
 - Made `database/scripts/export_vector_sequence_zip.py` dynamic (`manifest.json`-driven verification and dynamic `README.txt` counts) and rebuilt/verified `petroglyf-vectors-v4-sequences.zip` (`50.80 MB`, `crc_ok=true`, `25,483` SVGs, `13` sequence CSVs, `200` XML samples verified), removing redundant `database/.local/audit-v5/staged-public/` and refreshing Desktop copies.
 
+
+## 2026-12-09 / Legibility review and reviewed classification of discernible glyphs
+
+- Plan: Notion "Database round 9–23 Dec 2026". Round metric: discernible unique motifs, with the raw count reported beside it.
+- `database/research/results/legibility-20261209.json` records the review of all 29,260 published glyphs: 4,308 discernible, 3,533 reviewed not discernible, 1,227 near-duplicates, 20,192 unreviewed (below the quality-model threshold). Discernibility is a model-assisted visual judgement, not archaeological validation.
+- Discernible yield by source: Holmberg 1848 44–58%, SHFA waves 41–47%, Brunius 1868 42%, Martirosyan 1971 20–38%, Stow/Mallery/Simpson/Alpine-RAA 8–18%, archive tracings 6.1%. 2,434 of 3,135 archive source images have no discernible component.
+- Classification of discernible glyphs without a motif class: kNN on the signed-distance embedding, every proposal checked on 21 contact sheets. Precision of the unreviewed proposals was 0.82 (vote ≥ 0.7) and 0.38 (0.5–0.7), far below the leave-one-out estimate, so kNN labels must not be published without review. 2,212 reviewed classes kept; 1,225 written to `website/atlas/figures.json` (motif_source ai_visual_contact_sheet, confidence 2) and 333 to vector labels. Atlas family 0 fell from 16,420 to 15,305 (53.4%). In the forms "best" view, unclassified fell from 1,603 to 488. About 65,000 tokens in total, about 30 per classified motif.
+- Vector library: `database/scripts/pack_best_vectors.py` leads the index with the 2,946 discernible vectors in morphological order (225 chunks).
+- Handoff to database owner on SHADOW: ingest the legibility flags and the reviewed classes into the catalogue (no catalogue on this host). Next: WP1 regrouping needs source-frame offsets for archive components; WP3 same-carving pilot on Bohuslän.
