@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useState} from 'react';
+import Link from 'next/link';
 
 const base = '/catalogue-data/';
 const pageSize = 50;
@@ -65,6 +66,7 @@ export default function Catalogue({manifest}) {
   const [kind, setKind] = useState(defaultKind);
   const [result, setResult] = useState(null);
   const [query, setQuery] = useState('');
+  const [classification, setClassification] = useState('');
   const [page, setPage] = useState(0);
   const [retry, setRetry] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
@@ -77,6 +79,7 @@ export default function Catalogue({manifest}) {
       const rawKind = params.get('kind') ?? '';
       const nextKind = kindSet.has(rawKind) ? rawKind : defaultKind;
       const nextQuery = params.get('q') ?? '';
+      const nextClassification = params.get('class') ?? '';
       const parsedPage = Number.parseInt(params.get('page') ?? '1', 10);
       const nextPage = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage - 1 : 0;
       setKind(prev => {
@@ -84,6 +87,7 @@ export default function Catalogue({manifest}) {
         return nextKind;
       });
       setQuery(nextQuery);
+      setClassification(nextClassification);
       setPage(nextPage);
       setUrlReady(true);
     };
@@ -105,14 +109,47 @@ export default function Catalogue({manifest}) {
   }, [category, retry]);
 
   const rows = result?.kind === kind ? result.rows : undefined;
+  const classStats = useMemo(() => {
+    if (!rows) return {options: [], set: new Set(), classifiedCount: 0, unclassifiedCount: 0};
+    const counts = new Map();
+    let classifiedCount = 0;
+    let unclassifiedCount = 0;
+    for (const [, cls] of rows) {
+      if (cls) {
+        classifiedCount++;
+        counts.set(cls, (counts.get(cls) || 0) + 1);
+      } else {
+        unclassifiedCount++;
+      }
+    }
+    const options = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return {
+      options,
+      set: new Set(options.map(([k]) => k)),
+      classifiedCount,
+      unclassifiedCount
+    };
+  }, [rows]);
+
+  const activeClassification = !rows
+    ? classification
+    : (classification === '__classified__' || classification === '__unclassified__' || classStats.set.has(classification)
+      ? classification
+      : '');
+
   const search = query.trim().toLocaleLowerCase();
   const filtered = useMemo(() => {
     if (!rows) return undefined;
-    if (!search) return rows;
-    return rows.filter(([id, classification]) =>
-      id.toLocaleLowerCase().includes(search) ||
-      (classification ? classification.toLocaleLowerCase().includes(search) : false));
-  }, [rows, search]);
+    if (!search && !activeClassification) return rows;
+    return rows.filter(([id, cls]) => {
+      if (activeClassification === '__classified__' && !cls) return false;
+      if (activeClassification === '__unclassified__' && cls) return false;
+      if (activeClassification && activeClassification !== '__classified__' && activeClassification !== '__unclassified__' && cls !== activeClassification) return false;
+      if (!search) return true;
+      return id.toLocaleLowerCase().includes(search) ||
+        (cls ? cls.toLocaleLowerCase().includes(search) : false);
+    });
+  }, [rows, search, activeClassification]);
 
   const pageCount = filtered ? Math.max(1, Math.ceil(filtered.length / pageSize)) : 1;
   const safePage = filtered ? clampPage(page, pageCount) : page;
@@ -123,13 +160,21 @@ export default function Catalogue({manifest}) {
     const params = new URLSearchParams();
     if (kind && kind !== defaultKind) params.set('kind', kind);
     if (query) params.set('q', query);
+    if (activeClassification) params.set('class', activeClassification);
     const pageToSync = filtered ? safePage : page;
     if (pageToSync > 0) params.set('page', String(pageToSync + 1));
     const qs = params.toString();
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [urlReady, kind, defaultKind, query, page, safePage, filtered]);
+  }, [urlReady, kind, defaultKind, query, activeClassification, page, safePage, filtered]);
+
+  const hasFilters = Boolean(query || activeClassification);
+  const clearFilters = () => {
+    setQuery('');
+    setClassification('');
+    setPage(0);
+  };
 
   return <>
     <p className="catalogue-coverage">
@@ -137,13 +182,17 @@ export default function Catalogue({manifest}) {
       {format.format(manifest.under_review)} records are under review.
       Each row represents a source observation.
     </p>
-    <a href={base + 'catalogue.csv'} download>Download complete catalogue (CSV)</a>
-    <p><a href="/vectors/">Browse and download published vectors (SVG)</a></p>
+    <div className="catalogue-downloads">
+      <a href={base + 'catalogue.csv'} download>Download complete catalogue (CSV)</a>
+      {category && <a href={fileUrl(category.file)} download>Download category (JSON)</a>}
+      <Link href="/vectors/" prefetch={false}>Browse published vectors (SVG)</Link>
+    </div>
     {category && <>
       <div className="catalogue-controls">
         <label htmlFor="catalogue-category">Category
           <select id="catalogue-category" value={kind} onChange={event => {
             setKind(event.target.value);
+            setClassification('');
             setResult(null);
             setPage(0);
           }}>
@@ -152,6 +201,21 @@ export default function Catalogue({manifest}) {
             </option>)}
           </select>
         </label>
+        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification">Classification
+          <select id="catalogue-classification" value={activeClassification} onChange={event => {
+            setClassification(event.target.value);
+            setPage(0);
+          }}>
+            <option value="">All records ({format.format(rows.length)})</option>
+            {classStats.unclassifiedCount > 0 && <>
+              <option value="__classified__">Classified only ({format.format(classStats.classifiedCount)})</option>
+              <option value="__unclassified__">Unclassified only ({format.format(classStats.unclassifiedCount)})</option>
+            </>}
+            {classStats.options.map(([cls, count]) => <option key={cls} value={cls}>
+              {cls} ({format.format(count)})
+            </option>)}
+          </select>
+        </label>}
         <label htmlFor="catalogue-search">Search by ID or classification
           <input id="catalogue-search" type="search" value={query} autoComplete="off"
             spellCheck={false} onChange={event => {
@@ -159,7 +223,7 @@ export default function Catalogue({manifest}) {
               setPage(0);
             }}/>
         </label>
-        <a href={fileUrl(category.file)} download>Download category (JSON)</a>
+        {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
       {rows === undefined && <p role="status">Loading records…</p>}
       {rows === null && <div className="catalogue-alert" role="alert">
@@ -169,14 +233,14 @@ export default function Catalogue({manifest}) {
       {filtered && <>
         <Pagination idPrefix="catalogue-top" page={safePage} pageCount={pageCount} total={filtered.length} onPageChange={setPage} announce/>
         {filtered.length === 0 ? <div className="catalogue-empty" role="status">
-          <p>No records match your current search.</p>
-          {query && <button type="button" onClick={() => { setQuery(''); setPage(0); }}>Clear filters</button>}
+          <p>No records match your current search or filters.</p>
+          {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
         </div> : <>
           <div className="catalogue-table-wrap">
             <table aria-label={category.label ?? label(kind)}>
               <thead><tr><th scope="col">Public ID</th><th scope="col">Classification</th><th scope="col">Reported count</th></tr></thead>
-              <tbody>{filtered.slice(start, start + pageSize).map(([id, classification, count]) =>
-                <tr key={id}><td><code>{id}</code></td><td>{classification ?? '—'}</td><td>{count ?? '—'}</td></tr>
+              <tbody>{filtered.slice(start, start + pageSize).map(([id, cls, count]) =>
+                <tr key={id}><td><code>{id}</code></td><td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}</td><td>{count ?? '—'}</td></tr>
               )}</tbody>
             </table>
           </div>

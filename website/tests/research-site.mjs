@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 
 const read = path => JSON.parse(readFileSync(path,'utf8'));
 const html=readFileSync('out/research/index.html','utf8');
@@ -47,11 +48,15 @@ for(const path of ['index.html','view/index.html','reconstructions/index.html','
 }
 
 // Shell & page Links disable static-export RSC prefetching
-for(const file of ['app/shell.jsx','app/research/page.jsx','app/levin/page.jsx']){
+for(const file of ['app/shell.jsx','app/research/page.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
   const src=readFileSync(file,'utf8');
   const links=src.match(/<Link\b[^>]*>/g)||[];
   assert(links.length>0,'expected <Link> in '+file);
   for(const link of links)assert(link.includes('prefetch={false}'),'missing prefetch={false} in '+file+': '+link);
+}
+for(const file of ['app/research/page.jsx','app/catalogue/catalogue-client.jsx']){
+  const src=readFileSync(file,'utf8');
+  assert(!/<a\b[^>]*href=["']\/vectors\/["']/.test(src),'raw <a href="/vectors/"> remains in '+file);
 }
 
 // Root layout metadata (description, Open Graph, Twitter)
@@ -78,14 +83,42 @@ for(const file of ['form-grammar.html','human-morphospace.html','human-pathways.
   const studyHtml=readFileSync('out/'+file,'utf8');
   assert(studyHtml.includes('href="/research/"'),'missing /research/ back link in '+file);
 }
+for(const file of ['human-morphospace.html','structural-atlas.html']){
+  const studyHtml=readFileSync('out/'+file,'utf8');
+  assert(studyHtml.includes('/?figure=')&&studyHtml.includes('/vectors/?q='),'missing cross-links in '+file);
+}
 
 // Built vectors bundle includes Copy SVG & #000000 fill, and static HTML matches vector index totals
 const chunksDir='out/_next/static/chunks';
 const chunkTexts=readdirSync(chunksDir).filter(f=>f.endsWith('.js')).map(f=>readFileSync(chunksDir+'/'+f,'utf8'));
 assert(chunkTexts.some(s=>s.includes('Copy SVG')&&s.includes('#000000')),'missing Copy SVG or #000000 fill in built JS chunks');
+assert(chunkTexts.some(s=>s.includes('Download rich metadata (JSON.GZ)')&&s.includes('metadata.json.gz')),'missing rich metadata download link in built JS chunks');
 const supplements=vectorIndex.groups.filter(g=>g.archive);
 const supplementTotal=supplements.reduce((sum,g)=>sum+g.count,0);
 assert(vectorsHtml.includes(number(supplementTotal)+' additional tracings'),'missing supplement total on /vectors/');
 assert(vectorsHtml.includes(number(supplements.length)+' supplement archives'),'missing supplement archive count on /vectors/');
+
+// Rich vector metadata bundle parity & policy cleanliness
+assert(existsSync('public/vector-data/metadata.json.gz'),'missing public/vector-data/metadata.json.gz');
+assert(existsSync('out/vector-data/metadata.json.gz'),'missing out/vector-data/metadata.json.gz');
+const vectorMeta=JSON.parse(gunzipSync(readFileSync('public/vector-data/metadata.json.gz')).toString('utf8'));
+assert.equal(vectorMeta.version,1,'unexpected metadata version');
+assert.equal(vectorMeta.total,vectorIndex.total,'metadata total mismatch vs index.json');
+assert.equal(Object.keys(vectorMeta.items).length,vectorIndex.total,'metadata items length mismatch vs index.json');
+for(const dictKey of ['countries','regions','sites','families','classes','periods','techniques']){
+  assert(Array.isArray(vectorMeta[dictKey]),'missing metadata dictionary: '+dictKey);
+  for(const entry of vectorMeta[dictKey]){
+    if(entry)assert(!policyPattern.test(entry),'policy string in vector metadata '+dictKey+': '+entry);
+  }
+}
+for(const [id,row] of Object.entries(vectorMeta.items)){
+  if(row[11])assert(!policyPattern.test(row[11]),'policy string in vector metadata locator ('+id+'): '+row[11]);
+}
+for(const id of Object.keys(review)){
+  const row=vectorMeta.items[id];
+  if(!row)continue;
+  assert.equal(vectorMeta.families[row[3]],'scene_or_unclassified','review figure family mismatch in vectorMeta: '+id);
+  assert.equal(vectorMeta.classes[row[4]],'unclassified_motif','review figure class mismatch in vectorMeta: '+id);
+}
 
 console.log('PASS: research navigation, build-time counts, findings, vector similarity and linked assets');

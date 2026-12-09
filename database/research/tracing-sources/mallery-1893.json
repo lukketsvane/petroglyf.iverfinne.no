@@ -19,7 +19,14 @@
     "mask_iou": 0.98514,
     "svg": "achnabreck-left-upper-rings.svg",
     "id": "achnabreck-left-upper-rings",
-    "label": "Achnabreck left upper rings"
+    "label": "Achnabreck left upper rings",
+    "site": "Achnabreck",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 173 129"
   },
   {
     "motif_id": "uk:achnabreck:mallery1893:fig149:left-middle-upper-rings",
@@ -66,7 +73,14 @@
     "mask_iou": 0.99436,
     "svg": "achnabreck-left-middle-upper-rings.svg",
     "id": "achnabreck-left-middle-upper-rings",
-    "label": "Achnabreck left middle upper rings"
+    "label": "Achnabreck left middle upper rings",
+    "site": "Achnabreck",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 128 95"
   },
   {
     "motif_id": "uk:achnabreck:mallery1893:fig149:left-wavy-groove-rings",
@@ -88,7 +102,14 @@
     "mask_iou": 0.98415,
     "svg": "achnabreck-left-wavy-groove-rings.svg",
     "id": "achnabreck-left-wavy-groove-rings",
-    "label": "Achnabreck left wavy groove rings"
+    "label": "Achnabreck left wavy groove rings",
+    "site": "Achnabreck",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 144 87"
   },
   {
     "motif_id": "uk:achnabreck:mallery1893:fig149:left-bottom-double-spiral",
@@ -110,7 +131,14 @@
     "mask_iou": 0.99608,
     "svg": "achnabreck-left-bottom-double-spiral.svg",
     "id": "achnabreck-left-bottom-double-spiral",
-    "label": "Achnabreck left bottom double spiral"
+    "label": "Achnabreck left bottom double spiral",
+    "site": "Achnabreck",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "geometric_spiral",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 120 81"
   },
   {
     "motif_id": "uk:ballymenach:mallery1893:fig150:upper-guttered-ring",
@@ -173,7 +201,14 @@
     "mask_iou": 1.0,
     "svg": "ballymenach-upper-guttered-ring.svg",
     "id": "ballymenach-upper-guttered-ring",
-    "label": "Ballymenach upper guttered ring"
+    "label": "Ballymenach upper guttered ring",
+    "site": "Ballymeanoch",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 43 67"
   },
   {
     "motif_id": "uk:ballymenach:mallery1893:fig150:middle-guttered-ring",
@@ -232,7 +267,14 @@
     "mask_iou": 0.98905,
     "svg": "ballymenach-middle-guttered-ring.svg",
     "id": "ballymenach-middle-guttered-ring",
-    "label": "Ballymenach middle guttered ring"
+    "label": "Ballymenach middle guttered ring",
+    "site": "Ballymeanoch",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 53 87"
   },
   {
     "motif_id": "uk:ballymenach:mallery1893:fig150:lower-unguttered-ring",
@@ -275,7 +317,14 @@
     "mask_iou": 1.0,
     "svg": "ballymenach-lower-unguttered-ring.svg",
     "id": "ballymenach-lower-unguttered-ring",
-    "label": "Ballymenach lower unguttered ring"
+    "label": "Ballymenach lower unguttered ring",
+    "site": "Ballymeanoch",
+    "region": "Argyll, Scotland",
+    "country": "GB",
+    "motif_class": "ring",
+    "period": "neolithic_to_bronze_age",
+    "technique": "engraving",
+    "view_box": "0 0 47 44"
   },
   {
     "id": "depuch-mallery-1893-fig-131-a",
@@ -307,7 +356,14 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Goose or duck, Depuch Island",
-    "geometry_sha256": "18985b982d3fce514414ece7ca0d90a5c146375ed7eee7bd67a384fea0a40816"
+    "geometry_sha256": "18985b982d3fce514414ece7ca0d90a5c146375ed7eee7bd67a384fea0a40816",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": "bird",
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 126 74"
   },
   {
     "id": "depuch-mallery-1893-fig-131-b",
@@ -339,7 +395,14 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Beetle, Depuch Island",
-    "geometry_sha256": "4033aebe557fdf03f83fd73ec147444bd67a1dfb73a925e2dbf79171a9f8a533"
+    "geometry_sha256": "4033aebe557fdf03f83fd73ec147444bd67a1dfb73a925e2dbf79171a9f8a533",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": null,
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 125 137"
   },
   {
     "id": "depuch-mallery-1893-fig-131-d",
@@ -371,7 +434,14 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Human with spear and throwing stick, Depuch Island",
-    "geometry_sha256": "84f064398bb9f18d1babaec2ec72b29e1a0051a3d69e46b8e8e9cbe66bfb2441"
+    "geometry_sha256": "84f064398bb9f18d1babaec2ec72b29e1a0051a3d69e46b8e8e9cbe66bfb2441",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": "anthropomorph",
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 133 170"
   },
   {
     "id": "depuch-mallery-1893-fig-131-i",
@@ -403,7 +473,14 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Dog, Depuch Island",
-    "geometry_sha256": "1c62db6d3dd35a2f71f74345cc3a305fc3d5225f6d358737ca827378c8d9d088"
+    "geometry_sha256": "1c62db6d3dd35a2f71f74345cc3a305fc3d5225f6d358737ca827378c8d9d088",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": "canid",
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 238 137"
   },
   {
     "id": "depuch-mallery-1893-fig-131-j",
@@ -435,7 +512,14 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Crab, Depuch Island",
-    "geometry_sha256": "edf4bd55cba87e621bcda7141acb659135aafc383f829e19da6ef74c8e7a6f19"
+    "geometry_sha256": "edf4bd55cba87e621bcda7141acb659135aafc383f829e19da6ef74c8e7a6f19",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": null,
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 330 233"
   },
   {
     "id": "depuch-mallery-1893-fig-131-k",
@@ -467,6 +551,13 @@
     "source_image_sha256": "331ac31e20664ef1d383c9bdd6c0f9e71f9cd4d531dbb6cf11e3993d3ac98d26",
     "verification": "ImageMagick SVG raster at native scan size vs thresholded scan crop, after excluding printed reference letters. Zero differing mask pixels required.",
     "label": "Kangaroo, Depuch Island",
-    "geometry_sha256": "eeb43bba80e437ddf3f881d1fb91c2ebd061bb9cc6ca031d9f678835052f8504"
+    "geometry_sha256": "eeb43bba80e437ddf3f881d1fb91c2ebd061bb9cc6ca031d9f678835052f8504",
+    "site": "Depuch Island",
+    "region": "Pilbara, Western Australia",
+    "country": "AU",
+    "motif_class": null,
+    "period": "pre_contact_australia",
+    "technique": "engraving",
+    "view_box": "0 0 313 292"
   }
 ]

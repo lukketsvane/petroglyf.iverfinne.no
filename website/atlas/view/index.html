@@ -56,8 +56,8 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 <canvas id="grid" aria-label="Pannable atlas of rock art forms"></canvas>
 <div id="status" role="status">Loading forms …</div>
 <div class="panel glass" id="panel">
-<a href="/vectors/" target="_top" style="color:inherit;font-size:12px">Download vectors</a>
-<div class="row" id="filters" aria-label="Motif filters"></div><div class="row" id="pick" hidden><p id="pickText"></p><button class="icon" id="pickMap" aria-label="Show on map" title="Show on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button></div>
+<a id="vecLink" href="/vectors/" target="_top" style="color:inherit;font-size:12px">Download vectors</a>
+<div class="row" id="filters" aria-label="Motif filters"></div><div class="row" id="pick" hidden><p id="pickText"></p><span style="display:flex;gap:4px;flex:none"><button class="icon" id="pickVec" aria-label="Open in vector library" title="Open in vector library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 17v2a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-2"/></svg></button><button class="icon" id="pickMap" aria-label="Show on map" title="Show on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button></span></div>
 <button id="dateFilter" hidden aria-label="Reset date filter"></button>
 <div class="row">
 <input id="formSearch" type="search" aria-label="Search by place, motif or figure ID" placeholder="Search place or motif" autocomplete="off">
@@ -217,6 +217,8 @@ function at(p){const c=cell*cam.z,j=Math.floor((p.x-cam.x)/c),k=Math.floor((p.y-
 function pick(a){sel=a&&a!==sel?a:null;$('pick').hidden=!sel;$('filters').hidden=!!sel;$('arrange').parentElement.hidden=!!sel;
  if(sel){const r=sel.r,from=r[13],to=r[14],yr=y=>y<0?nf.format(-y)+' BCE':y===0?'BCE/CE':nf.format(y)+' CE';$('pickText').innerHTML='<b>'+esc((r[4]||'Unnamed').split(' / ')[0])+'</b><span>'+esc(FAM[r[6]])+' · '+esc(from<0&&to<0?nf.format(-from)+'–'+nf.format(-to)+' BCE':yr(from)+'–'+yr(to))+'</span>'}
  render()}
+$('vecLink').addEventListener('click',e=>{if(embedded&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();parent.postMessage({type:'ha:navigate',href:'/vectors/'},location.origin)}});
+$('pickVec').addEventListener('click',()=>{if(!sel)return;const href='/vectors/?q='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 $('pickMap').addEventListener('click',()=>{if(!sel)return;const href='/?figure='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)pick(null)});
 function release(e,cancelled=false){

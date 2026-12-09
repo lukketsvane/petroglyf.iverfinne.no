@@ -4,6 +4,7 @@
 .catalogue-coverage{max-width:54ch;color:var(--pg-muted);line-height:1.55}
 .catalogue-coverage strong{color:var(--pg-ink)}
 .catalogue a{color:inherit;text-underline-offset:.2em}
+.catalogue-downloads{display:flex;flex-wrap:wrap;gap:10px 20px;margin:14px 0 0;font-size:.9375rem}
 .catalogue-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin:26px 0 12px}
 .catalogue-controls label{display:grid;gap:5px;flex:1 1 170px;min-width:0;font-size:.875rem}
 .catalogue-controls a{align-self:center}
@@ -27,4 +28,6 @@
 .catalogue th:first-child{width:46%}
 .catalogue th:last-child{width:18%}
 .catalogue th:last-child,.catalogue td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.catalogue .catalogue-tag{min-height:0;padding:2px 8px;border-radius:3px;font-size:.8125rem;text-align:left}
+.catalogue .catalogue-tag[aria-pressed="true"]{background:light-dark(#1a1a1a,#eee);color:light-dark(#fff,#111)}
 .catalogue code{font-size:.84em;user-select:text;-webkit-user-select:text}

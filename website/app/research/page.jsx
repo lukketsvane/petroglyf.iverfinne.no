@@ -89,7 +89,7 @@ export default function Page() {
         <p className="pr-note">Measurements describe documented vector representations. They do not establish the age, meaning, authenticity or historical evolution of the carvings.</p>
       </section>
       <section className="pr-section" aria-labelledby="similarity">
-        <div className="pr-heading"><h2 id="similarity">Vector similarity &amp; corpus walks</h2><span>{number(similarityV4.total_vectors)} verified vectors · {similarityV4.group_count} collections · {similarityV4.countries_represented} countries</span></div>
+        <div className="pr-heading"><h2 id="similarity">Vector similarity &amp; corpus walks</h2><span>{number(similarityV4.total_vectors)}-vector study snapshot · {similarityV4.group_count} collections · {similarityV4.countries_represented} countries</span></div>
         <div className="pr-studies pr-studies-two">
           <article>
             <a className="pr-image pr-image-light" href="/vector-similarity-matches.png" aria-label="Cross-corpus morphological matches"><img src="/vector-similarity-matches.png" alt="" loading="lazy" decoding="async"/></a>
@@ -133,7 +133,7 @@ export default function Page() {
           <a href={github+'/tree/main/database/research/results'}><strong>Research results</strong><span>Versioned machine-readable evidence</span></a>
         </div>
         <div className="pr-downloads" aria-label="Published web data">
-          <a href="/vectors/">Browse {number(vectorIndex.total)} vectors and download SVGs</a>
+          <Link href="/vectors/" prefetch={false}>Browse {number(vectorIndex.total)} vectors and download SVGs</Link>
           <a href="/figures.json">Figures JSON</a><a href="/register.json">Atlas register JSON</a><a href="/scenes.json">Compositions JSON</a>
           <a href="https://huggingface.co/datasets/lukketsvane/petroglyf/resolve/main/registry_records.parquet">Full public registry Parquet</a>
         </div>

@@ -123,6 +123,16 @@ const PER = ['Hunter-gatherer rock art, Stone Age','Agrarian rock art, Bronze Ag
 const MEDIA = {bw_tracing:'tracing',rubbing_frottage:'rubbing',rti_3d:'RTI / 3D'};
 const nf = new Intl.NumberFormat('en-GB');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanRegion = s => {
+  if (!s) return '';
+  let t = String(s).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  const words = [];
+  for (const w of t.split(' ')) if (!words.some(x => x.toLowerCase() === w.toLowerCase())) words.push(w);
+  const low = words.map(w => w.toLowerCase());
+  if (low.includes('sverige') && low.includes('sweden')) return 'Sweden';
+  return words.join(' ');
+};
 const yr = y => y < 0 ? nf.format(-y) + ' BCE' : y === 0 ? 'BCE/CE' : nf.format(y) + ' CE';
 const span = (a, b) => a < 0 && b < 0 ? `${nf.format(-a)}–${nf.format(-b)} BCE` : `${yr(a)}–${yr(b)}`;
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -130,6 +140,7 @@ const ICON = {
   scene:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M7 15.5l3.2-4.2 2.3 2.8 2.5-3.6 2.5 5"/></svg>',
   forms:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>',
   zoom:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>',
+  vector:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 17v2a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-2"/></svg>',
   link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg>'};
 // One pictogram action: a named button, an in-app link (data-nav) or an external link.
 const act = (attr, label, icon, href, external) => href
@@ -439,14 +450,15 @@ function openCard(i){
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
   S.sel = i;
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
+  const locText = [(r[4] || 'Unnamed').split(' / ')[0], cleanRegion(F.regions[r[5]])].filter(Boolean).join(', ');
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
     <div class="meta">
       <p>${esc(FAM[r[6]][0])} · ${esc(PER[r[2]])}</p>
       <p class="when">${esc(span(r[13], r[14]))}</p>
-      <p>${esc((r[4] || 'Unnamed').split(' / ')[0])}, ${esc(F.regions[r[5]])}</p>
+      <p>${esc(locText)}</p>
       ${MEDIA[F.media_types[r[15]]] ? `<p>${esc(MEDIA[F.media_types[r[15]]])}</p>` : ''}
       ${r[18] === 1 ? `<p>AI-classified · ${esc(CONFL[r[19]])} confidence</p>` : ''}
-      <div class="row acts">${link?act('','Open source record','link',link,true):''}</div></div>`;
+      <div class="row acts">${act('data-nav','Open in vector library','vector','/vectors/?q='+encodeURIComponent(r[17]))}${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden = false; dock(); layer.draw();
 }
 // The composition card: the whole composition, one quiet line of facts, and pictogram actions.

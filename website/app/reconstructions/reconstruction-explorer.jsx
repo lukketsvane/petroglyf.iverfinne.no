@@ -72,6 +72,7 @@ const SLIDERS = [
 export default function ReconstructionExplorer({sources}) {
   const params=useSearchParams();
   const wanted=params.get('source');
+  const wantedVariant=params.get('variant');
   const fallback=sources.find(s=>s.source_id==='wikimedia_122019441')||sources[0];
   const pick=id=>sources.find(s=>s.source_id===id);
   const initial=pick(wanted)||fallback;
@@ -120,14 +121,15 @@ export default function ReconstructionExplorer({sources}) {
     if(s){
       if(replacedInvalid.current===s.source_id){replacedInvalid.current='';return;}
       setNotice('');
-      if(s.source_id!==sourceId)show(s,params.get('variant'));
+      const targetVariant=s.variants.some(x=>x.id===wantedVariant)?wantedVariant:defaultVariant(s);
+      if(s.source_id!==sourceId||targetVariant!==variantId)show(s,wantedVariant);
       return;
     }
     replacedInvalid.current=fallback.source_id;
     setNotice('Unknown source “'+wanted+'”; showing '+fallback.site+'.');
     if(sourceId!==fallback.source_id)show(fallback);
     sync(fallback);
-  },[wanted]);
+  },[wanted,wantedVariant]);
   useEffect(()=>{
     const box=list.current,el=box?.querySelector('[aria-pressed="true"]');
     if(!el)return;
