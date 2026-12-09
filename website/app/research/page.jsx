@@ -127,6 +127,34 @@ export default function Page() {
       };
     });
 
+  const chunkCache=new Map();
+  const svgOf=side=>{
+    const cIdx=side.chunkIdx;
+    if(!Number.isInteger(cIdx))return null;
+    if(!chunkCache.has(cIdx)){
+      const file=vectorIndex.chunks?.[cIdx]?.file;
+      chunkCache.set(cIdx,file?readGz('public','vector-data',file):{});
+    }
+    return chunkCache.get(cIdx)[side.id]||null;
+  };
+  const cross2=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);
+  const solidity=d=>{
+    const subs=String(d).split(/(?=M)/).map(s=>(s.match(/-?\d*\.?\d+/g)||[]).map(Number)).map(n=>{const pts=[];for(let i=0;i+1<n.length;i+=2)pts.push([n[i],n[i+1]]);return pts;}).filter(p=>p.length>=3);
+    if(!subs.length)return 0;
+    const area=pts=>Math.abs(pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
+    const all=subs.flat().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const hull=[];
+    for(const p of all){while(hull.length>=2&&cross2(hull[hull.length-2],hull[hull.length-1],p)<=0)hull.pop();hull.push(p);}
+    const lower=hull.length+1;
+    for(let i=all.length-2;i>=0;i--){const p=all[i];while(hull.length>=lower&&cross2(hull[hull.length-2],hull[hull.length-1],p)<=0)hull.pop();hull.push(p);}
+    hull.pop();
+    const hullArea=area(hull);
+    if(!hullArea)return 0;
+    return Math.max(...subs.map(area))/hullArea;
+  };
+  const isBlob=side=>{const s=svgOf(side);return !s||solidity(s[1])>0.9;};
+  const usable=matchRows.filter(p=>!(isBlob(p.a)&&isBlob(p.b)));
+  const classified=p=>p.a.family!=='scene_or_unclassified'||p.b.family!=='scene_or_unclassified';
   const chosen=[];
   const picked=new Set();
   const addPair=pair=>{
@@ -136,35 +164,20 @@ export default function Page() {
     chosen.push(pair);
     return true;
   };
-  const crossPairs=matchRows.filter(p=>p.crossCountry);
-  const samePairs=matchRows.filter(p=>!p.crossCountry);
   const pairCountryCounts=new Map();
-  for(const p of crossPairs){
-    if(chosen.length>=24)break;
-    const ck=[p.a.countryCode,p.b.countryCode].sort().join('-');
-    const seen=pairCountryCounts.get(ck)||0;
-    if(seen<2&&addPair(p))pairCountryCounts.set(ck,seen+1);
-  }
-  for(const p of crossPairs){
-    if(chosen.length>=24)break;
-    addPair(p);
-  }
-  for(const p of samePairs){
-    if(chosen.length>=24)break;
-    addPair(p);
+  for(const tier of [usable.filter(classified),usable.filter(p=>!classified(p))]){
+    const cross=tier.filter(p=>p.crossCountry),same=tier.filter(p=>!p.crossCountry);
+    for(const p of cross){
+      if(chosen.length>=24)break;
+      const ck=[p.a.countryCode,p.b.countryCode].sort().join('-');
+      const seen=pairCountryCounts.get(ck)||0;
+      if(seen<2&&addPair(p))pairCountryCounts.set(ck,seen+1);
+    }
+    for(const p of cross)addPair(p);
+    for(const p of same)addPair(p);
   }
   chosen.sort((a,b)=>a.rank-b.rank);
 
-  const chunkCache=new Map();
-  for(const pair of chosen){
-    for(const side of [pair.a,pair.b]){
-      const cIdx=side.chunkIdx;
-      if(Number.isInteger(cIdx)&&!chunkCache.has(cIdx)){
-        const chunkMeta=vectorIndex.chunks?.[cIdx];
-        if(chunkMeta?.file)chunkCache.set(cIdx,readGz('public','vector-data',chunkMeta.file));
-      }
-    }
-  }
   const toSvgTuple=raw=>[Array.isArray(raw[0])?raw[0].join(' '):String(raw[0]),String(raw[1]),normalizeFillRule(raw[2])];
   const similarityPairs=chosen.map(pair=>{
     const svgA=chunkCache.get(pair.a.chunkIdx)?.[pair.a.id];
