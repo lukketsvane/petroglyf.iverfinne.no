@@ -26,7 +26,7 @@ export const metadata = {
 // A native-feeling app frame: exactly one screen, no page zoom, colours behind the status bar.
 export const viewport = {
   width: 'device-width', initialScale: 1, maximumScale: 1, minimumScale: 1, userScalable: false, viewportFit: 'cover',
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f7f7f5' }, { media: '(prefers-color-scheme: dark)', color: '#181c1e' }],
+  themeColor: '#000', colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }) {

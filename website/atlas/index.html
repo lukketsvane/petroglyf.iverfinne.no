@@ -8,11 +8,11 @@
    PICTURE: coordinate-anchored source compositions; a crowded site becomes a contact sheet of its panels.
    COLOUR and TYPE: granite land, slate sea, five motif-family inks; Inter.
    LAYOUT: full-bleed map, one glass panel at the bottom (type chips + time range), one card on tap. */
-:root{color-scheme:light dark;
---sea:light-dark(#cfd9dc,#121a1e);--land:light-dark(#f3f1ec,#24272a);--near:light-dark(#e7e5e0,#1c1f21);--coast:light-dark(#a3adb0,#3d4448);
---ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#9aa3a8);--glass:light-dark(rgba(250,250,248,.86),rgba(28,31,34,.84));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
+:root{color-scheme:dark;
+--sea:light-dark(#cfd9dc,#000);--land:light-dark(#f3f1ec,#151515);--near:light-dark(#e7e5e0,#000);--coast:light-dark(#a3adb0,#333);
+--ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#9aa3a8);--glass:light-dark(rgba(250,250,248,.86),rgba(0,0,0,.72));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
 --f0:light-dark(#6b6f75,#a7acb2);--f1:light-dark(#1f5fa8,#6aa8ff);--f2:light-dark(#0b7f78,#3fd0c2);--f3:light-dark(#b3361c,#ff7a55);--f4:light-dark(#a8740a,#f2b632)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
@@ -194,7 +194,7 @@ tokens();
 
 const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:3.5, maxZoom:19, zoomSnap:0, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, zoomAnimation:false, maxBounds:[[50,-12],[74,44]], maxBoundsViscosity:.9});
 map.createPane('land').style.zIndex = 250;
-const styleLand = f => ({pane:'land', color:C.coast, weight:f.properties.n ? .7 : .45, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
+const styleLand = f => ({pane:'land', color:C.coast, stroke:!!f.properties.n, weight:.7, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
 let land = null;
 const siteMode=$('siteMode'),siteCount=$('siteCount');
 const modes=[0,1,2,4,8,15],savedMode=Number(store.get('ha.siteMode',1));

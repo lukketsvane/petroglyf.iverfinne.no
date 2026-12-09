@@ -1,4 +1,4 @@
-.pg-research{height:100%;overflow:auto;color:var(--pg-ink);background:light-dark(#fafaf8,#111315);user-select:text;-webkit-user-select:text;line-height:1.5}
+.pg-research{height:100%;overflow:auto;color:var(--pg-ink);background:light-dark(#fafaf8,#000);user-select:text;-webkit-user-select:text;line-height:1.5}
 .pr-wrap{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:clamp(20px,5vw,64px)}
 .pg-research a{color:inherit;text-decoration:none}
 .pg-research a:hover,.pg-research a:focus-visible{text-decoration:underline}

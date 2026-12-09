@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Petroglyf | Form Explorer</title>
 <style>
-:root{color-scheme:light dark;--paper:#fff;--ink:#111;--muted:#777;--glass:#f7f7f7ed;--fill:#e7e7e7;--edge:#ddd;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-@media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#eee;--muted:#999;--glass:#252525ed;--fill:#393939;--edge:#444}}
+:root{color-scheme:dark;--paper:#000;--ink:#eee;--muted:#999;--glass:rgba(0,0,0,.72);--fill:#1a1a1a;--edge:#2a2a2a;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior:none}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}canvas:active{cursor:grabbing}
 button,select,a{font:inherit;color:inherit}button,select{border:0;background:var(--fill);min-height:34px;padding:0 11px;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -29,10 +29,7 @@ button,select,.icon{min-height:44px;touch-action:manipulation}
 #status{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
 @media(max-width:450px){.row select{font-size:16px;max-width:120px;padding:0 5px}.family{font-size:11px;padding:0 6px}.panel{padding:5px;gap:2px}.row{gap:3px}.icon{width:44px;height:44px}}
 /* The same family palette as the geographic atlas. */
-:root{--f0:#6b6f75;--f1:#1f5fa8;--f2:#0b7f78;--f3:#b3361c;--f4:#a8740a}
-@media(prefers-color-scheme:dark){:root{--f0:#a7acb2;--f1:#6aa8ff;--f2:#3fd0c2;--f3:#ff7a55;--f4:#f2b632}}
-:root[data-theme=light]{color-scheme:light;--paper:#fff;--ink:#111;--muted:#777;--glass:#f7f7f7ed;--fill:#e7e7e7;--edge:#ddd;--f0:#6b6f75;--f1:#1f5fa8;--f2:#0b7f78;--f3:#b3361c;--f4:#a8740a}
-:root[data-theme=dark]{color-scheme:dark;--paper:#151515;--ink:#eee;--muted:#999;--glass:#252525ed;--fill:#393939;--edge:#444;--f0:#a7acb2;--f1:#6aa8ff;--f2:#3fd0c2;--f3:#ff7a55;--f4:#f2b632}
+:root{--f0:#a7acb2;--f1:#6aa8ff;--f2:#3fd0c2;--f3:#ff7a55;--f4:#f2b632}
 .family{color:var(--family-ink);font-weight:600}
 .family[aria-pressed=false]{opacity:.46}
 .family small{font-weight:400}
@@ -102,7 +99,7 @@ const inTime=a=>a.r[14]>=from&&a.r[13]<=to;
 const search=$('formSearch');
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 let terms=[];
-const inScope=a=>(!scope||scope.has(a.r[17]))&&terms.every(t=>a.search.includes(t));
+const inScope=a=>(a.b!=null||scope||terms.length||$('arrange').value!=='best')&&(!scope||scope.has(a.r[17]))&&terms.every(t=>a.search.includes(t));
 function setSearch(value){
  search.value=value;terms=normalize(value).split(' ').filter(Boolean);
 }
@@ -113,9 +110,9 @@ function writeLink(){
 const cell=104,span=84,assets=new Map(),pointers=new Map();
 // Arrangements: columns follow the first measure, each column is ordered by the second.
 const sim=k=>a=>a.m[k]??0;
-const ARRANGE={similarity:['similarity',sim(7),sim(8)],date:['date',dim.date[1],sim(8)],place:['place',dim.longitude[1],a=>-a.r[0]],family:['family',dim.family[1],sim(8)],shape:['shape',dim.ratio[1],dim.density[1]]};
+const ARRANGE={best:['best',a=>a.b??1e6,a=>a.b??1e6],similarity:['similarity',sim(7),sim(8)],date:['date',dim.date[1],sim(8)],place:['place',dim.longitude[1],a=>-a.r[0]],family:['family',dim.family[1],sim(8)],shape:['shape',dim.ratio[1],dim.density[1]]};
 $('arrange').innerHTML=Object.entries(ARRANGE).map(([k,d])=>'<option value="'+k+'">'+d[0]+'</option>').join('');
-const kept=session.get(AXES,'similarity');$('arrange').value=Object.hasOwn(ARRANGE,kept)?kept:'similarity';
+const kept=session.get(AXES,'best');$('arrange').value=Object.hasOwn(ARRANGE,kept)?kept:'best';
 const usableH=()=>Math.max(80,H-$('panel').offsetHeight-22);
 const center=()=>({x:W/2,y:usableH()/2});
 function saveCamera(){if(scope||terms.length||!loaded||!items.length)return;const c=center();session.set(CAMKEY,{z:cam.z,u:(c.x-cam.x)/cam.z,v:(c.y-cam.y)/cam.z})}
@@ -254,7 +251,7 @@ search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTi
  if(!terms.length)saveCamera();setSearch(search.value);filters();arrange(!terms.length);if(terms.length)fit();writeLink();
 },120)});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;active[f]=!active[f];share();filters();arrange();writeLink()});
-$('arrange').addEventListener('change',()=>{session.set(AXES,$('arrange').value);arrange();writeLink()});$('fit').addEventListener('click',fit);
+$('arrange').addEventListener('change',()=>{session.set(AXES,$('arrange').value);filters();arrange();writeLink()});$('fit').addEventListener('click',fit);
 $('dateFilter').addEventListener('click',()=>{from=-9000;to=0;share();filters();arrange();writeLink()});
 addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent||!e.data)return;
  if(e.data.type==='ha:scope'){
@@ -275,11 +272,11 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
 addEventListener('pagehide',saveCamera);
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[])]).then(([f,m,excluded,review,lite])=>{
+Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[]),get('best-figures.json').catch(()=>({order:[]}))]).then(([f,m,excluded,review,lite,best])=>{
  F=f;const junk=f.motif_classes.indexOf('non_motif_artifact');
  if(m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
  for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
- all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||'',search:normalize([r[4],f.regions[r[5]],FAM[r[6]],f.families[r[6]],f.motif_classes[r[7]],r[17]].join(' '))}]);byIndex=[];for(const a of all)byIndex[a.i]=a;
+ all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||'',search:normalize([r[4],f.regions[r[5]],FAM[r[6]],f.families[r[6]],f.motif_classes[r[7]],r[17]].join(' '))}]);byIndex=[];for(const a of all)byIndex[a.i]=a;const rank=new Map(best.order.map((id,k)=>[id,k]));for(const a of all)if(rank.has(a.r[17]))a.b=rank.get(a.r[17]);
  filters();arrange(true);loaded=true;saveCamera();if(embedded)parent.postMessage({type:'ha:ready'},location.origin);
 }).catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
 })();

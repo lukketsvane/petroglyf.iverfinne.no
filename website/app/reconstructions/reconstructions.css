@@ -1,5 +1,5 @@
 /* Reconstruction explorer: one screen inside .pg-page; only the source list scrolls. */
-.rx{--paper:light-dark(#f9f8f5,#15191b);--ink:light-dark(#171a1b,#eef1f2);--muted:light-dark(#62696d,#a1a9ae);--line:light-dark(#dddcd7,#343a3d);--hover:light-dark(#efeee9,#252a2d);--glass:light-dark(rgba(249,248,245,.92),rgba(21,25,27,.92));--hit:36px;
+.rx{--paper:light-dark(#f9f8f5,#000);--ink:light-dark(#171a1b,#eef1f2);--muted:light-dark(#62696d,#a1a9ae);--line:light-dark(#dddcd7,#262626);--hover:light-dark(#efeee9,#141414);--glass:light-dark(rgba(249,248,245,.92),rgba(0,0,0,.88));--hit:36px;
 height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--paper);color:var(--ink);font-size:13px;line-height:1.35;overflow:hidden}
 .rx *,.rx *::before,.rx *::after{box-sizing:border-box}
 .rx a{color:inherit}
@@ -59,11 +59,11 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:236px minma
   .relief-sliders input{flex:1;width:auto;min-width:0}
 }
 .rx-geometry{position:relative;min-width:0;min-height:0;overflow:hidden;display:grid;place-items:stretch}
-.rx-canvas[data-mode=tracing] .rx-geometry{background:light-dark(#fff,#111416)}
+.rx-canvas[data-mode=tracing] .rx-geometry{background:light-dark(#fff,#000)}
 .rx .tracing-display{width:100%;height:100%;min-height:0;padding:12px}
 .rx .tracing-measure{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .rx-status{place-self:center;margin:0;padding:16px;color:var(--muted);font-size:12px;text-align:center}
-@media(prefers-color-scheme:dark){.rx .tracing-display{filter:invert(1) hue-rotate(180deg)}}
+.rx .tracing-display{filter:invert(1) hue-rotate(180deg)}
 
 /* Relief surface (rendered by relief-surface.jsx) */
 .rx .relief-stage{position:relative;min-width:0;min-height:0;background:#353733;overflow:hidden}
