@@ -747,3 +747,11 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **30,080** single-`<path>` tracings across **50** collections and **234** gzipped chunks.
 - Rebuilt `website/public/vector-data/metadata.json.gz` (`275,302 B` gzipped, `30,080/30,080` items matched, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
 - Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and `node tests/research-site.mjs` (**PASS**).
+
+## 2026-12-10 / Rolling Checkpoint 3: Swarm 50k wave batch 2 (33,193 vectors)
+
+- Promoted and appended 5 verifier-approved supplement waves (`+3,113` single-`<path>` SVGs, `0` ID/geometry collisions, `0` CC/credit policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - `brandberg-amis-wave1` (`494` NA tracings, Pager 1989 AP1), `kalbak-tash-kubarev-wave4` (`759` RU tracings, Kubarev 2011), `namforsen-2011-wave3` (`674` SE tracings, Larsson & Broström 2011), `chile-hurtado-wave1` (`455` CL tracings, Ballereau & Niemeyer 1999), and `brandberg-amis-wave2` (`731` NA tracings, Pager 1989 AP1).
+  - Live `website/public/vector-data/index.json` total: **33,193** single-`<path>` tracings across **55** collections and **239** gzipped chunks.
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`297,004 B` gzipped, `33,193/33,193` items matched, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and `node tests/research-site.mjs` (**PASS**).
