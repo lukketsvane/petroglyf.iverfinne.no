@@ -800,3 +800,16 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **65,477** single-`<path>` tracings across **109** collections and **293** gzipped chunks (`+9,193` across `15` verified waves since `56,284`).
 - Rebuilt `website/public/vector-data/metadata.json.gz` (`589,268 B` gzipped, `65,477/65,477` items matched, `44` countries, `307` regions, `3,620` sites, `5` families, `81` classes, `93` periods, `15` techniques, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
 - Verified committed `database/` unit tests (**137/137 PASS, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and committed `website/tests/research-site.mjs` assertions (lines 1–133 PASS including `65,477` metadata parity/policy; uncommitted line 140 similarity manifest check expects untouched `56,284` snapshot).
+
+## 2026-12-10 / Final Checkpoint 9: Swarm 70k+ milestone wrap-up (74,129 vectors)
+
+- Promoted and appended the final 15 verifier-approved supplement waves (`+8,652` single-`<path>` SVGs, `0` ID/geometry collisions, `0` policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - Nordic, Kola & Atlantic (`+1,751`): `norway-classics-nb-wave1` (`272` NO), `kola-kanozero-chalmn-wave1` (`479` RU), `kanozero-kamennyi7-wave2` (`386` RU), `aspeberget-moyano-2025-wave1` (`471` SE), and `scotland-pictish-wave1` (`143` GB/IM).
+  - Alpine & Franco-Cantabrian Europe (`+1,088`): `mont-bego-wave2` (`379` FR), `valcamonica-wave3` (`424` IT), and `franco-cantabria-wave1` (`285` FR/ES).
+  - Siberia & Altai (`+1,629`): `siberia-transbaikalia-wave1` (`712` RU) and `altai-kyzyl-kel-wave1` (`917` RU).
+  - Africa (`+2,111`): `brandberg-umuab-karoab-wave1` (`954` NA) and `brandberg-naib-nw-wave1` (`1,157` NA).
+  - Australia (`+1,465`): `australia-regional-pilbara-sa-nt-wave1` (`853` AU) and `australia-sa-museum-wave1` (`612` AU).
+  - Americas (`+608`): `north-america-wave5` (`608` US).
+  - Live `website/public/vector-data/index.json` total: **74,129** single-`<path>` tracings across **124** collections and **308** gzipped chunks (`+17,845` across `30` verified waves in Checkpoints 7–9 above `56,284`; `+45,718` across `75` verified waves total across the full swarm).
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`651,525 B` gzipped, `74,129/74,129` items matched, `45` countries, `325` regions, `3,967` sites, `5` families, `93` classes, `104` periods, `18` techniques, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified committed `database/` unit tests (**137/137 PASS, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), `node tests/reconstruction-view.mjs` (**17/17 PASS**), and committed `website/tests/research-site.mjs` assertions (lines 1–133 PASS including `74,129` metadata parity/policy; uncommitted line 140 similarity manifest check expects untouched `56,284` snapshot).
