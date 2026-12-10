@@ -771,3 +771,16 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **40,303** single-`<path>` tracings across **65** collections and **249** gzipped chunks.
 - Rebuilt `website/public/vector-data/metadata.json.gz` (`348,998 B` gzipped, `40,303/40,303` items matched, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
 - Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and `node tests/research-site.mjs` (**PASS**).
+
+## 2026-12-10 / Final Checkpoint 6: Swarm 50k milestone surpassed (55,644 vectors)
+
+- Promoted and appended the final 26 verifier-approved supplement waves (`+15,341` single-`<path>` SVGs, `0` ID/geometry collisions, `0` CC/credit policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - Nordic & Karelia (`+3,855`): `shfa-hi-wave1` (`491`), `shfa-hi-wave3` (`318`), `shfa-hi-wave4` (`332`), `shfa-hi-wave5` (`149`), `shfa-hi-wave6` (`414`), `baltzer-1911-wave1` (`910`), `baltzer-1911-wave2` (`713`), and `onega-wave1` (`528`).
+  - Upper Indus / MANP (`+4,172`): `manp-indus-wave5` (`789`), `manp-indus-wave6` (`882`), `manp-indus-wave7` (`688`), `manp-indus-wave8` (`1,053`), and `manp-indus-wave9` (`760`).
+  - India & Siberia (`+2,759`): `india-neumayer-wave1` (`921`), `india-neumayer-wave2` (`920`), `siberia-amur-sikachi-wave1` (`290`), and `siberia-lena-shishkino-wave1` (`628`).
+  - Alpine Europe (`+1,278`): `valcamonica-wave1` (`703`) and `valcamonica-wave2` (`575`).
+  - Americas (`+1,812`): `nepena-andes-wave1` (`331`), `andes-peru-wave1` (`775`), and `mallery-1893-wave4` (`706`).
+  - Africa & Australia (`+1,465`): `australia-mootwingee-gtvs-wave1` (`705`), `egypt-winkler-1938-wave1` (`123`), `stow-1930-wave4` (`106`), and `brandberg-southern-wave1` (`531`).
+  - Live `website/public/vector-data/index.json` total: **55,644** single-`<path>` tracings across **91** collections and **275** gzipped chunks (`+27,873` across `45` verified waves since `27,771`).
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`455,266 B` gzipped, `55,644/55,644` items matched, `34` countries, `254` regions, `3,074` sites, `5` families, `81` classes, `75` periods, `12` techniques, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), `node tests/research-site.mjs` (**PASS**), and `node tests/reconstruction-view.mjs` (**17/17 PASS**).
