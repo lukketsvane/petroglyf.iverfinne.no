@@ -739,3 +739,11 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **27,771** single-`<path>` tracings across **46** collections and **230** gzipped chunks.
 - Integrated rich vector metadata (`database/scripts/build_vector_rich_metadata.py`, `42` backfilled `database/research/tracing-sources/*.json` files + 6 new wave manifests, `database/research/results/vector-metadata-audit.json`) into `website/public/vector-data/metadata.json.gz` (`260,965 B` gzipped, `27,771/27,771` items matched, `31` countries, `221` regions, `2,341` sites, `5` families, `64` classes, `46` periods, `7` techniques, `0` policy hits), plus `website/app/vectors/` rich cards/filters/search/download and `gum-tree-valley-lorblanchet-2018.{csv,survey.json}` inventory (`catalog.sqlite3`: `251` `external_sources`, `56,075` `source_observations`).
 - Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), `node tests/research-site.mjs` (**PASS**), and `node tests/reconstruction-view.mjs` (**17/17 PASS**).
+
+## 2026-12-10 / Rolling Checkpoint 2: Swarm 50k wave batch 1 (30,080 vectors)
+
+- Promoted and appended 4 verifier-approved supplement waves (`+2,309` single-`<path>` SVGs, `0` ID/geometry collisions, `0` CC/credit policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - `namforsen-2011-wave1` (`576` SE tracings, Larsson & Broström 2011), `kalbak-tash-kubarev-wave3` (`484` RU tracings, Kubarev 2011), `pilbara-depuch-murujuga-wave1` (`641` AU tracings, McCarthy 1961 & Lorblanchet 2018), and `namforsen-2011-wave2` (`608` SE tracings, Larsson & Broström 2011).
+  - Live `website/public/vector-data/index.json` total: **30,080** single-`<path>` tracings across **50** collections and **234** gzipped chunks.
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`275,302 B` gzipped, `30,080/30,080` items matched, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified `database/` unit tests (**137 ran, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and `node tests/research-site.mjs` (**PASS**).
