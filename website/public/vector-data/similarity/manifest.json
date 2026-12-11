@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "total": 89955,
+  "ids_sha256": "51c72cc12e776ed8c4bb9689151c53baae27ffb7cdfa8f4fa627aa76a51c162c",
+  "pca_dim": 128,
+  "web_dim": 64,
+  "nn_k": 12,
+  "shard_size": 1024,
+  "shards": [
+    {
+      "file": "nn-000.json.gz",
+      "offset": 0,
+      "count": 1024
+    },
+    {
+      "file": "nn-001.json.gz",
+      "offset": 1024,
+      "count": 1024
+    },
+    {
+      "file": "nn-002.json.gz",
+      "offset": 2048,
+      "count": 1024
+    },
+    {
+      "file": "nn-003.json.gz",
+      "offset": 3072,
+      "count": 1024
+    },
+    {
+      "file": "nn-004.json.gz",
+      "offset": 4096,
+      "count": 1024
+    },
+    {
+      "file": "nn-005.json.gz",
+      "offset": 5120,
+      "count": 1024
+    },
+    {
+      "file": "nn-006.json.gz",
+      "offset": 6144,
+      "count": 1024
+    },
+    {
+      "file": "nn-007.json.gz",
+      "offset": 7168,
+      "count": 1024
+    },
+    {
+      "file": "nn-008.json.gz",
+      "offset": 8192,
+      "count": 1024
+    },
+    {
+      "file": "nn-009.json.gz",
+      "offset": 9216,
+      "count": 1024
+    },
+    {
+      "file": "nn-010.json.gz",
+      "offset": 10240,
+      "count": 1024
+    },
+    {
+      "file": "nn-011.json.gz",
+      "offset": 11264,
+      "count": 1024
+    },
+    {
+      "file": "nn-012.json.gz",
+      "offset": 12288,
+      "count": 1024
+    },
+    {
+      "file": "nn-013.json.gz",
+      "offset": 13312,
+      "count": 1024
+    },
+    {
+      "file": "nn-014.json.gz",
+      "offset": 14336,
+      "count": 1024
+    },
+    {
+      "file": "nn-015.json.gz",
+      "offset": 15360,
+      "count": 1024
+    },
+    {
+      "file": "nn-016.json.gz",
+      "offset": 16384,
+      "count": 1024
+    },
+    {
+      "file": "nn-017.json.gz",
+      "offset": 17408,
+      "count": 1024
+    },
+    {
+      "file": "nn-018.json.gz",
+      "offset": 18432,
+      "count": 1024
+    },
+    {
+      "file": "nn-019.json.gz",
+      "offset": 19456,
+      "count": 1024
+    },
+    {
+      "file": "nn-020.json.gz",
+      "offset": 20480,
+      "count": 1024
+    },
+    {
+      "file": "nn-021.json.gz",
+      "offset": 21504,
+      "count": 1024
+    },
+    {
+      "file": "nn-022.json.gz",
+      "offset": 22528,
+      "count": 1024
+    },
+    {
+      "file": "nn-023.json.gz",
+      "offset": 23552,
+      "count": 1024
+    },
+    {
+      "file": "nn-024.json.gz",
+      "offset": 24576,
+      "count": 1024
+    },
+    {
+      "file": "nn-025.json.gz",
+      "offset": 25600,
+      "count": 1024
+    },
+    {
+      "file": "nn-026.json.gz",
+      "offset": 26624,
+      "count": 1024
+    },
+    {
+      "file": "nn-027.json.gz",
+      "offset": 27648,
+      "count": 1024
+    },
+    {
+      "file": "nn-028.json.gz",
+      "offset": 28672,
+      "count": 1024
+    },
+    {
+      "file": "nn-029.json.gz",
+      "offset": 29696,
+      "count": 1024
+    },
+    {
+      "file": "nn-030.json.gz",
+      "offset": 30720,
+      "count": 1024
+    },
+    {
+      "file": "nn-031.json.gz",
+      "offset": 31744,
+      "count": 1024
+    },
+    {
+      "file": "nn-032.json.gz",
+      "offset": 32768,
+      "count": 1024
+    },
+    {
+      "file": "nn-033.json.gz",
+      "offset": 33792,
+      "count": 1024
+    },
+    {
+      "file": "nn-034.json.gz",
+      "offset": 34816,
+      "count": 1024
+    },
+    {
+      "file": "nn-035.json.gz",
+      "offset": 35840,
+      "count": 1024
+    },
+    {
+      "file": "nn-036.json.gz",
+      "offset": 36864,
+      "count": 1024
+    },
+    {
+      "file": "nn-037.json.gz",
+      "offset": 37888,
+      "count": 1024
+    },
+    {
+      "file": "nn-038.json.gz",
+      "offset": 38912,
+      "count": 1024
+    },
+    {
+      "file": "nn-039.json.gz",
+      "offset": 39936,
+      "count": 1024
+    },
+    {
+      "file": "nn-040.json.gz",
+      "offset": 40960,
+      "count": 1024
+    },
+    {
+      "file": "nn-041.json.gz",
+      "offset": 41984,
+      "count": 1024
+    },
+    {
+      "file": "nn-042.json.gz",
+      "offset": 43008,
+      "count": 1024
+    },
+    {
+      "file": "nn-043.json.gz",
+      "offset": 44032,
+      "count": 1024
+    },
+    {
+      "file": "nn-044.json.gz",
+      "offset": 45056,
+      "count": 1024
+    },
+    {
+      "file": "nn-045.json.gz",
+      "offset": 46080,
+      "count": 1024
+    },
+    {
+      "file": "nn-046.json.gz",
+      "offset": 47104,
+      "count": 1024
+    },
+    {
+      "file": "nn-047.json.gz",
+      "offset": 48128,
+      "count": 1024
+    },
+    {
+      "file": "nn-048.json.gz",
+      "offset": 49152,
+      "count": 1024
+    },
+    {
+      "file": "nn-049.json.gz",
+      "offset": 50176,
+      "count": 1024
+    },
+    {
+      "file": "nn-050.json.gz",
+      "offset": 51200,
+      "count": 1024
+    },
+    {
+      "file": "nn-051.json.gz",
+      "offset": 52224,
+      "count": 1024
+    },
+    {
+      "file": "nn-052.json.gz",
+      "offset": 53248,
+      "count": 1024
+    },
+    {
+      "file": "nn-053.json.gz",
+      "offset": 54272,
+      "count": 1024
+    },
+    {
+      "file": "nn-054.json.gz",
+      "offset": 55296,
+      "count": 1024
+    },
+    {
+      "file": "nn-055.json.gz",
+      "offset": 56320,
+      "count": 1024
+    },
+    {
+      "file": "nn-056.json.gz",
+      "offset": 57344,
+      "count": 1024
+    },
+    {
+      "file": "nn-057.json.gz",
+      "offset": 58368,
+      "count": 1024
+    },
+    {
+      "file": "nn-058.json.gz",
+      "offset": 59392,
+      "count": 1024
+    },
+    {
+      "file": "nn-059.json.gz",
+      "offset": 60416,
+      "count": 1024
+    },
+    {
+      "file": "nn-060.json.gz",
+      "offset": 61440,
+      "count": 1024
+    },
+    {
+      "file": "nn-061.json.gz",
+      "offset": 62464,
+      "count": 1024
+    },
+    {
+      "file": "nn-062.json.gz",
+      "offset": 63488,
+      "count": 1024
+    },
+    {
+      "file": "nn-063.json.gz",
+      "offset": 64512,
+      "count": 1024
+    },
+    {
+      "file": "nn-064.json.gz",
+      "offset": 65536,
+      "count": 1024
+    },
+    {
+      "file": "nn-065.json.gz",
+      "offset": 66560,
+      "count": 1024
+    },
+    {
+      "file": "nn-066.json.gz",
+      "offset": 67584,
+      "count": 1024
+    },
+    {
+      "file": "nn-067.json.gz",
+      "offset": 68608,
+      "count": 1024
+    },
+    {
+      "file": "nn-068.json.gz",
+      "offset": 69632,
+      "count": 1024
+    },
+    {
+      "file": "nn-069.json.gz",
+      "offset": 70656,
+      "count": 1024
+    },
+    {
+      "file": "nn-070.json.gz",
+      "offset": 71680,
+      "count": 1024
+    },
+    {
+      "file": "nn-071.json.gz",
+      "offset": 72704,
+      "count": 1024
+    },
+    {
+      "file": "nn-072.json.gz",
+      "offset": 73728,
+      "count": 1024
+    },
+    {
+      "file": "nn-073.json.gz",
+      "offset": 74752,
+      "count": 1024
+    },
+    {
+      "file": "nn-074.json.gz",
+      "offset": 75776,
+      "count": 1024
+    },
+    {
+      "file": "nn-075.json.gz",
+      "offset": 76800,
+      "count": 1024
+    },
+    {
+      "file": "nn-076.json.gz",
+      "offset": 77824,
+      "count": 1024
+    },
+    {
+      "file": "nn-077.json.gz",
+      "offset": 78848,
+      "count": 1024
+    },
+    {
+      "file": "nn-078.json.gz",
+      "offset": 79872,
+      "count": 1024
+    },
+    {
+      "file": "nn-079.json.gz",
+      "offset": 80896,
+      "count": 1024
+    },
+    {
+      "file": "nn-080.json.gz",
+      "offset": 81920,
+      "count": 1024
+    },
+    {
+      "file": "nn-081.json.gz",
+      "offset": 82944,
+      "count": 1024
+    },
+    {
+      "file": "nn-082.json.gz",
+      "offset": 83968,
+      "count": 1024
+    },
+    {
+      "file": "nn-083.json.gz",
+      "offset": 84992,
+      "count": 1024
+    },
+    {
+      "file": "nn-084.json.gz",
+      "offset": 86016,
+      "count": 1024
+    },
+    {
+      "file": "nn-085.json.gz",
+      "offset": 87040,
+      "count": 1024
+    },
+    {
+      "file": "nn-086.json.gz",
+      "offset": 88064,
+      "count": 1024
+    },
+    {
+      "file": "nn-087.json.gz",
+      "offset": 89088,
+      "count": 867
+    }
+  ],
+  "embeddings": {
+    "file": "embeddings-64d-int8.bin.gz",
+    "dtype": "int8",
+    "dim": 64,
+    "count": 89955,
+    "scale": 127
+  },
+  "pca_model": {
+    "file": "pca-64d.json.gz",
+    "input_dim": 2094,
+    "dim": 64
+  }
+}

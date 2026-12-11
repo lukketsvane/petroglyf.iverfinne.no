@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 
@@ -129,5 +130,33 @@ for(const id of Object.keys(review)){
   assert.equal(vectorMeta.families[row[3]],'scene_or_unclassified','review figure family mismatch in vectorMeta: '+id);
   assert.equal(vectorMeta.classes[row[4]],'unclassified_motif','review figure class mismatch in vectorMeta: '+id);
 }
+
+// Web similarity manifest alignment & policy cleanliness
+assert(existsSync('public/vector-data/similarity/manifest.json'),'missing public/vector-data/similarity/manifest.json');
+assert(existsSync('out/vector-data/similarity/manifest.json'),'missing out/vector-data/similarity/manifest.json');
+const simManifestRaw=readFileSync('public/vector-data/similarity/manifest.json','utf8');
+const simManifest=JSON.parse(simManifestRaw);
+assert.equal(simManifest.version,1,'unexpected similarity manifest version');
+assert.equal(simManifest.total,vectorIndex.total,'similarity manifest total mismatch vs index.json');
+const expectedIdsSha=createHash('sha256').update(vectorIndex.records.map(r=>r[0]).join('\n')).digest('hex');
+assert.equal(simManifest.ids_sha256,expectedIdsSha,'similarity manifest ids_sha256 mismatch vs index.json');
+assert(existsSync('public/vector-data/similarity/'+simManifest.embeddings.file),'missing embeddings file');
+assert(existsSync('public/vector-data/similarity/'+simManifest.pca_model.file),'missing pca_model file');
+assert(existsSync('out/vector-data/similarity/'+simManifest.embeddings.file),'missing exported embeddings file');
+assert(existsSync('out/vector-data/similarity/'+simManifest.pca_model.file),'missing exported pca_model file');
+assert(!policyPattern.test(simManifestRaw)&&!/europeana/i.test(simManifestRaw),'policy string in similarity/manifest.json');
+const pcaText=gunzipSync(readFileSync('public/vector-data/similarity/'+simManifest.pca_model.file)).toString('utf8');
+assert(!policyPattern.test(pcaText)&&!/europeana/i.test(pcaText),'policy string in similarity pca model');
+let shardRows=0;
+for(const shard of simManifest.shards){
+  const pubShard='public/vector-data/similarity/'+shard.file;
+  const outShard='out/vector-data/similarity/'+shard.file;
+  assert(existsSync(pubShard),'missing similarity shard '+shard.file);
+  assert(existsSync(outShard),'missing exported similarity shard '+shard.file);
+  const shardText=gunzipSync(readFileSync(pubShard)).toString('utf8');
+  assert(!policyPattern.test(shardText)&&!/europeana/i.test(shardText),'policy string in similarity shard '+shard.file);
+  shardRows+=shard.count;
+}
+assert.equal(shardRows,simManifest.total,'similarity shard row sum mismatch');
 
 console.log('PASS: research navigation, build-time counts, findings, vector similarity and linked assets');

@@ -120,6 +120,9 @@ export default function Page() {
       return {
         rank:m.rank??(idx+1),
         sim:m.combined_sim??m.cosine_sim??0,
+        cosine:typeof m.cosine_sim==='number'?m.cosine_sim:null,
+        softIou:typeof m.soft_iou==='number'?m.soft_iou:null,
+        chamfer:typeof m.chamfer_sim==='number'?m.chamfer_sim:null,
         crossCountry,
         families:a.family===b.family?[a.family]:[a.family,b.family],
         a,
@@ -186,6 +189,9 @@ export default function Page() {
     return {
       rank:pair.rank,
       sim:pair.sim,
+      cosine:pair.cosine,
+      softIou:pair.softIou,
+      chamfer:pair.chamfer,
       crossCountry:pair.crossCountry,
       families:pair.families,
       a:{id:pair.a.id,site:pair.a.site,country:pair.a.country,family:pair.a.family,familyLabel:pair.a.familyLabel,motifClass:pair.a.motifClass,group:pair.a.group,svg:toSvgTuple(svgA)},

@@ -55,7 +55,10 @@ export default function Shell({ atlas, children }) {
     return () => { for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.removeEventListener(type, stop, opts); };
   }, []);
   useEffect(() => {
-    if (onAtlas) setBooted(true);
+    if (onAtlas) {
+      setBooted(true);
+      document.title = section === 'forms' ? 'Petroglyf | Form Explorer' : 'Petroglyf | Rock Art Atlas';
+    }
     document.documentElement.dataset.view = section || '';
     // The map engine reads this on boot and reacts to later route changes.
     window.petroglyfRoute = { mode: section, search: location.search };
@@ -81,11 +84,12 @@ export default function Shell({ atlas, children }) {
     setHrefs(next);
   };
   return <>
+    {!onAtlas && <a className="pg-skip" href="#pg-main">Skip to content</a>}
     <nav className="pg-bar" ref={bar} aria-label="Atlas views" onScroll={e => { const el = e.currentTarget; el.dataset.moreLeft = el.scrollLeft > 2 ? 'true' : 'false'; el.dataset.moreRight = el.scrollWidth - el.clientWidth - el.scrollLeft > 2 ? 'true' : 'false'; }}>
       {TABS.map(([name, href]) => <Link key={name} href={hrefs[name] || href} prefetch={false} onClick={e => leave(e, name)}
         aria-current={section === name ? 'page' : undefined}>{name}</Link>)}
     </nav>
     <div className="pg-atlas" data-active={onAtlas}>{booted && atlas}</div>
-    {!onAtlas && <div className="pg-page">{children}</div>}
+    {!onAtlas && <div className="pg-page" id="pg-main" tabIndex={-1}>{children}</div>}
   </>;
 }

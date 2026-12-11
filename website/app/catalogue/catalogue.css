@@ -8,6 +8,10 @@
 .catalogue-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin:26px 0 12px}
 .catalogue-controls label{display:grid;gap:5px;flex:1 1 170px;min-width:0;font-size:.875rem}
 .catalogue-controls a{align-self:center}
+.catalogue-search-wrap{display:flex;align-items:stretch;gap:6px;min-width:0}
+.catalogue-search-wrap input{flex:1 1 auto;min-width:0}
+.catalogue-search-clear{flex:0 0 auto;font-size:.8125rem;white-space:nowrap}
+.catalogue-filter-summary{margin:0 0 12px;font-size:.875rem;color:var(--pg-muted);font-variant-numeric:tabular-nums}
 .catalogue select,.catalogue input,.catalogue button{box-sizing:border-box;min-height:44px;padding:7px 10px;border:1px solid light-dark(#cccac4,#3a3a3a);border-radius:4px;background:light-dark(#fff,#0f0f0f);color:inherit;font:inherit}
 .catalogue select,.catalogue input{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 .catalogue button{cursor:pointer}

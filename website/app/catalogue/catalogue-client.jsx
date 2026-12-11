@@ -18,7 +18,7 @@ async function fetchJson(url, signal) {
   return response.json();
 }
 
-const sortModes = new Set(['count', 'class']);
+const sortModes = new Set(['count', 'class', 'id']);
 const csvCell = value => {
   const text = value == null ? '' : String(value);
   return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
@@ -147,23 +147,31 @@ export default function Catalogue({manifest}) {
       : '');
 
   const search = query.trim().toLocaleLowerCase();
+  const searchIndex = useMemo(
+    () => (rows ? rows.map(([id, cls]) => (cls ? `${id} ${cls}` : id).toLocaleLowerCase()) : null),
+    [rows]
+  );
   const filtered = useMemo(() => {
     if (!rows) return undefined;
     if (!search && !activeClassification) return rows;
-    return rows.filter(([id, cls]) => {
-      if (activeClassification === '__classified__' && !cls) return false;
-      if (activeClassification === '__unclassified__' && cls) return false;
-      if (activeClassification && activeClassification !== '__classified__' && activeClassification !== '__unclassified__' && cls !== activeClassification) return false;
-      if (!search) return true;
-      return id.toLocaleLowerCase().includes(search) ||
-        (cls ? cls.toLocaleLowerCase().includes(search) : false);
-    });
-  }, [rows, search, activeClassification]);
+    const out = [];
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const cls = row[1];
+      if (activeClassification === '__classified__' && !cls) continue;
+      if (activeClassification === '__unclassified__' && cls) continue;
+      if (activeClassification && activeClassification !== '__classified__' && activeClassification !== '__unclassified__' && cls !== activeClassification) continue;
+      if (search && !searchIndex[i].includes(search)) continue;
+      out.push(row);
+    }
+    return out;
+  }, [rows, searchIndex, search, activeClassification]);
 
   const sorted = useMemo(() => {
     if (!filtered || !sort) return filtered;
     const copy = filtered.slice();
     if (sort === 'count') copy.sort((a, b) => (b[2] ?? -1) - (a[2] ?? -1));
+    else if (sort === 'id') copy.sort((a, b) => a[0].localeCompare(b[0]));
     else copy.sort((a, b) => (!a[1] - !b[1]) || (a[1] || '').localeCompare(b[1] || ''));
     return copy;
   }, [filtered, sort]);
@@ -251,11 +259,17 @@ export default function Catalogue({manifest}) {
           </select>
         </label>}
         <label htmlFor="catalogue-search">Search by ID or classification
-          <input id="catalogue-search" type="search" value={query} autoComplete="off"
-            spellCheck={false} onChange={event => {
-              setQuery(event.target.value);
+          <span className="catalogue-search-wrap">
+            <input id="catalogue-search" type="search" value={query} autoComplete="off"
+              spellCheck={false} onChange={event => {
+                setQuery(event.target.value);
+                setPage(0);
+              }}/>
+            {query && <button type="button" className="catalogue-search-clear" aria-label="Clear search" onClick={() => {
+              setQuery('');
               setPage(0);
-            }}/>
+            }}>Clear</button>}
+          </span>
         </label>
         <label htmlFor="catalogue-sort">Sort
           <select id="catalogue-sort" value={sort} onChange={event => {
@@ -263,12 +277,21 @@ export default function Catalogue({manifest}) {
             setPage(0);
           }}>
             <option value="">Default order</option>
+            <option value="id">Public ID A–Z</option>
             <option value="count">Highest count first</option>
             <option value="class">Classification A–Z</option>
           </select>
         </label>
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
+      {filtered && <p className="catalogue-filter-summary" role="status">
+        {hasFilters
+          ? `${format.format(filtered.length)} of ${format.format(rows.length)} matching records`
+          : `${format.format(rows.length)} records in ${category.label ?? label(kind)}`}
+        {activeClassification ? ` · class: ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
+        {query.trim() ? ` · query: "${query.trim()}"` : ''}
+        {sort ? ` · sorted by ${sort === 'id' ? 'Public ID A–Z' : sort === 'count' ? 'Reported count' : 'Classification A–Z'}` : ''}
+      </p>}
       {rows === undefined && <p role="status">Loading records…</p>}
       {rows === null && <div className="catalogue-alert" role="alert">
         <p>The category could not be loaded.</p>
@@ -282,7 +305,11 @@ export default function Catalogue({manifest}) {
         </div> : <>
           <div className="catalogue-table-wrap">
             <table aria-label={category.label ?? label(kind)}>
-              <thead><tr><th scope="col">Public ID</th><th scope="col">Classification</th><th scope="col">Reported count</th></tr></thead>
+              <thead><tr>
+                <th scope="col" aria-sort={sort === 'id' ? 'ascending' : 'none'}>Public ID</th>
+                <th scope="col" aria-sort={sort === 'class' ? 'ascending' : 'none'}>Classification</th>
+                <th scope="col" aria-sort={sort === 'count' ? 'descending' : 'none'}>Reported count</th>
+              </tr></thead>
               <tbody>{(sorted ?? filtered).slice(start, start + pageSize).map(([id, cls, count]) =>
                 <tr key={id}><td><code>{id}</code></td><td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}</td><td>{count ?? '—'}</td></tr>
               )}</tbody>

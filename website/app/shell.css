@@ -16,8 +16,11 @@ body{position:fixed;inset:0;background:light-dark(#f9f8f5,#000);font-family:Inte
 .pg-bar a[aria-current=page]{color:var(--pg-ink);font-weight:600}
 .pg-bar a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--pg-ink);border-radius:1px}
 .pg-bar a:focus-visible{outline:2px solid var(--pg-ink);outline-offset:-4px}
+.pg-skip{position:fixed;z-index:5002;top:-100px;left:8px;padding:8px 14px;background:var(--pg-ink);color:light-dark(#f9f8f5,#000);font-size:13px;font-weight:600;text-decoration:none;border-radius:4px}
+.pg-skip:focus,.pg-skip:focus-visible{top:calc(env(safe-area-inset-top) + 4px);outline:2px solid var(--pg-ink);outline-offset:2px}
 .pg-atlas[data-active=false]{display:none}
 .pg-page{position:fixed;left:0;right:0;bottom:0;top:var(--pg-top);box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;animation:pg-in .16s ease-out}
+.pg-page:focus{outline:none}
 @keyframes pg-in{from{opacity:0}to{opacity:1}}
 @media(max-width:380px){.pg-bar{font-size:13px;gap:0}.pg-bar a{padding:0 8px}.pg-bar a[aria-current=page]::after{left:8px;right:8px}}
 @media(max-width:560px){

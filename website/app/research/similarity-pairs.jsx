@@ -77,17 +77,24 @@ export default function SimilarityPairs({pairs}) {
     <div className="pr-pairs-grid">
       {visible.map(pair => <article key={pair.a.id + '--' + pair.b.id} className="pr-pair-card">
         <header className="pr-pair-meta">
-          <span className="pr-pair-rank">#{pair.rank} · {(pair.sim * 100).toFixed(1)}% match</span>
+          <span className="pr-pair-rank">#{pair.rank} · Combined {(pair.sim * 100).toFixed(1)}%</span>
           <span className="pr-pair-scope">
             {pair.crossCountry && pair.a.country && pair.b.country
               ? pair.a.country + ' ↔ ' + pair.b.country
               : (pair.a.country || pair.b.country || 'Cross-collection')}
           </span>
         </header>
+        {(typeof pair.cosine === 'number' || typeof pair.softIou === 'number' || typeof pair.chamfer === 'number') && (
+          <div className="pr-pair-scores" aria-label="Similarity breakdown">
+            {typeof pair.cosine === 'number' && <span>Cosine <strong>{(pair.cosine * 100).toFixed(1)}%</strong></span>}
+            {typeof pair.softIou === 'number' && <span>Soft-IoU <strong>{(pair.softIou * 100).toFixed(1)}%</strong></span>}
+            {typeof pair.chamfer === 'number' && <span>Chamfer <strong>{(pair.chamfer * 100).toFixed(1)}%</strong></span>}
+          </div>
+        )}
         <div className="pr-pair-sides">
           {[pair.a, pair.b].map((side, idx) => <Link
             key={side.id + '-' + idx}
-            href={'/vectors/?q=' + encodeURIComponent(side.id)}
+            href={'/vectors/?q=' + encodeURIComponent(side.id) + '&inspect=' + encodeURIComponent(side.id)}
             prefetch={false}
             className="pr-pair-side"
           >

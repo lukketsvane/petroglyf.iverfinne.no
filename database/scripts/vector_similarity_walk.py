@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -14,7 +15,7 @@ import re
 import shutil
 import time
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -22,12 +23,26 @@ _FONTFORGE_BIN = r"C:\Program Files\FontForgeBuilds\bin"
 if os.path.isdir(_FONTFORGE_BIN) and _FONTFORGE_BIN not in os.environ.get("PATH", ""):
     os.environ["PATH"] = _FONTFORGE_BIN + os.pathsep + os.environ.get("PATH", "")
 
-import cairocffi
+try:
+    import cairocffi
+except (ImportError, OSError):
+    cairocffi = None
+
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 from scipy.ndimage import distance_transform_edt, gaussian_filter, label as nd_label
+from scipy.spatial import ConvexHull
 from sklearn.decomposition import PCA
+
+
+def _require_cairo() -> Any:
+    if cairocffi is None:
+        raise RuntimeError(
+            "cairocffi (libcairo2) is required for SVG rasterization; "
+            "on Windows prepend C:\\Program Files\\FontForgeBuilds\\bin to PATH."
+        )
+    return cairocffi
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -431,6 +446,9 @@ def replay_ops_to_cairo(ctx: cairocffi.Context, ops: list[tuple[str, list[float]
         prev_cmd = cmd
 
 
+_HU_YS_64, _HU_XS_64 = np.mgrid[0:64, 0:64]
+
+
 def _hu_log_moments(img: np.ndarray) -> np.ndarray:
     """Compute the 7 Hu log-moments from a 2D foreground array."""
     m = img.astype(np.float64)
@@ -439,23 +457,28 @@ def _hu_log_moments(img: np.ndarray) -> np.ndarray:
         return np.zeros(7, dtype=np.float32)
 
     h, w = m.shape
-    ys, xs = np.mgrid[0:h, 0:w]
+    if h == 64 and w == 64:
+        ys, xs = _HU_YS_64, _HU_XS_64
+    else:
+        ys, xs = np.mgrid[0:h, 0:w]
     cx = (xs * m).sum() / m00
     cy = (ys * m).sum() / m00
     dx = xs - cx
     dy = ys - cy
+    dx2 = dx * dx
+    dy2 = dy * dy
+    dx3 = dx2 * dx
+    dy3 = dy2 * dy
 
-    def eta(p: int, q: int) -> float:
-        mu = ((dx ** p) * (dy ** q) * m).sum()
-        return float(mu / (m00 ** (1.0 + 0.5 * (p + q))))
-
-    n20 = eta(2, 0)
-    n02 = eta(0, 2)
-    n11 = eta(1, 1)
-    n30 = eta(3, 0)
-    n12 = eta(1, 2)
-    n21 = eta(2, 1)
-    n03 = eta(0, 3)
+    inv_m00_2 = 1.0 / (m00 * m00)
+    inv_m00_25 = 1.0 / (m00 ** 2.5)
+    n20 = float((dx2 * m).sum() * inv_m00_2)
+    n02 = float((dy2 * m).sum() * inv_m00_2)
+    n11 = float((dx * dy * m).sum() * inv_m00_2)
+    n30 = float((dx3 * m).sum() * inv_m00_25)
+    n12 = float((dx * dy2 * m).sum() * inv_m00_25)
+    n21 = float((dx2 * dy * m).sum() * inv_m00_25)
+    n03 = float((dy3 * m).sum() * inv_m00_25)
 
     h1 = n20 + n02
     h2 = (n20 - n02) ** 2 + 4.0 * n11 ** 2
@@ -485,24 +508,38 @@ _FG_STRUCT = np.ones((3, 3), dtype=int)
 _BG_STRUCT = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=int)
 
 
-def _extract_single(item: tuple[int, str, str, str]) -> tuple[
-    int, bytes, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray
-]:
-    """Worker: rasterize one SVG path normalized by tight ink bbox and extract all features."""
-    idx, viewbox, d, fill_rule = item
+def _rasterize_to_alpha64(viewbox: str, d: str, fill_rule: str) -> tuple[np.ndarray, float, float]:
+    """Rasterize one SVG path normalized by tight ink bbox into a 64x64 uint8 alpha mask."""
+    cairo = _require_cairo()
     ops = tokenize_svg_path(d)
+    if not ops:
+        raise ValueError("Empty or invalid SVG path data")
 
     # Pass 1: tight ink bounding box in path coordinate space
-    probe_surf = cairocffi.ImageSurface(cairocffi.FORMAT_A8, 1, 1)
-    probe_ctx = cairocffi.Context(probe_surf)
+    probe_surf = cairo.ImageSurface(cairo.FORMAT_A8, 1, 1)
+    probe_ctx = cairo.Context(probe_surf)
     probe_ctx.set_fill_rule(
-        cairocffi.FILL_RULE_EVEN_ODD if fill_rule == "evenodd" else cairocffi.FILL_RULE_WINDING
+        cairo.FILL_RULE_EVEN_ODD if fill_rule == "evenodd" else cairo.FILL_RULE_WINDING
     )
     replay_ops_to_cairo(probe_ctx, ops)
     x1, y1, x2, y2 = probe_ctx.fill_extents()
 
     if not (math.isfinite(x1) and math.isfinite(y1) and math.isfinite(x2) and math.isfinite(y2)) or x2 <= x1 or y2 <= y1:
-        vb = [float(v) for v in viewbox.split()]
+        vb: list[float] | None = None
+        try:
+            if isinstance(viewbox, (list, tuple)) and len(viewbox) >= 4:
+                cand = [float(v) for v in viewbox[:4]]
+            elif isinstance(viewbox, str):
+                parts = viewbox.replace(",", " ").split()
+                cand = [float(v) for v in parts[:4]] if len(parts) >= 4 else []
+            else:
+                cand = []
+            if len(cand) == 4 and all(math.isfinite(v) for v in cand) and cand[2] > 0.0 and cand[3] > 0.0:
+                vb = cand
+        except (TypeError, ValueError):
+            vb = None
+        if vb is None:
+            vb = [0.0, 0.0, 100.0, 100.0]
         x1, y1, x2, y2 = vb[0], vb[1], vb[0] + vb[2], vb[1] + vb[3]
 
     ink_w = max(x2 - x1, 1e-6)
@@ -514,10 +551,10 @@ def _extract_single(item: tuple[int, str, str, str]) -> tuple[
     tx = size * 0.5 - scale * 0.5 * (x1 + x2)
     ty = size * 0.5 - scale * 0.5 * (y1 + y2)
 
-    surf64 = cairocffi.ImageSurface(cairocffi.FORMAT_A8, size, size)
-    ctx64 = cairocffi.Context(surf64)
+    surf64 = cairo.ImageSurface(cairo.FORMAT_A8, size, size)
+    ctx64 = cairo.Context(surf64)
     ctx64.set_fill_rule(
-        cairocffi.FILL_RULE_EVEN_ODD if fill_rule == "evenodd" else cairocffi.FILL_RULE_WINDING
+        cairo.FILL_RULE_EVEN_ODD if fill_rule == "evenodd" else cairo.FILL_RULE_WINDING
     )
     ctx64.translate(tx, ty)
     ctx64.scale(scale, scale)
@@ -537,6 +574,15 @@ def _extract_single(item: tuple[int, str, str, str]) -> tuple[
         ctx64.fill()
         alpha64 = np.frombuffer(surf64.get_data(), dtype=np.uint8).reshape(size, stride)[:, :size].copy()
 
+    return alpha64, ink_w, ink_h
+
+
+def _extract_features_from_alpha64(
+    alpha64: np.ndarray, ink_w: float, ink_h: float, idx: int = 0
+) -> tuple[bytes, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Extract binary mask, soft64, sil32, signed_chamfer32, mask32, and 46-D desc from alpha64."""
+    size = 64
+    scale = (size * 0.80) / max(ink_w, ink_h)
     mask64 = alpha64 >= 128
     if int(mask64.sum()) == 0:
         thresh = max(1, int(alpha64.max()) // 2)
@@ -595,7 +641,181 @@ def _extract_single(item: tuple[int, str, str, str]) -> tuple[
             proj_v,
         ]
     )
-    return idx, packed_mask64, soft64_u8, sil32, signed_chamfer32, mask32.reshape(-1).astype(np.uint8), desc
+    return packed_mask64, soft64_u8, sil32, signed_chamfer32, mask32.reshape(-1).astype(np.uint8), desc
+
+
+def _extract_single(item: tuple[int, str, str, str]) -> tuple[
+    int, bytes, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray
+]:
+    """Worker: rasterize one SVG path normalized by tight ink bbox and extract all features."""
+    idx, viewbox, d, fill_rule = item
+    alpha64, ink_w, ink_h = _rasterize_to_alpha64(viewbox, d, fill_rule)
+    packed_mask64, soft64_u8, sil32, signed_chamfer32, mask32_flat, desc = _extract_features_from_alpha64(
+        alpha64, ink_w, ink_h, idx=idx
+    )
+    return idx, packed_mask64, soft64_u8, sil32, signed_chamfer32, mask32_flat, desc
+
+
+def _extract_batch(
+    items: list[tuple[int, str, str, str]],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Batched worker to minimize Windows ProcessPoolExecutor IPC overhead."""
+    m = len(items)
+    idxs = np.empty(m, dtype=np.int32)
+    soft64_u8 = np.empty((m, 4096), dtype=np.uint8)
+    sil32 = np.empty((m, 1024), dtype=np.float32)
+    signed_chamfer32 = np.empty((m, 1024), dtype=np.float32)
+    mask32_u8 = np.empty((m, 1024), dtype=np.uint8)
+    desc = np.empty((m, 46), dtype=np.float32)
+    for k, (idx, vb, d, fr) in enumerate(items):
+        alpha64, ink_w, ink_h = _rasterize_to_alpha64(vb, d, fr)
+        _, s64, sl32, sc32, m32, dvec = _extract_features_from_alpha64(alpha64, ink_w, ink_h, idx=idx)
+        idxs[k] = idx
+        soft64_u8[k] = s64
+        sil32[k] = sl32
+        signed_chamfer32[k] = sc32
+        mask32_u8[k] = m32
+        desc[k] = dvec
+    return idxs, soft64_u8, sil32, signed_chamfer32, mask32_u8, desc
+
+
+COUNTRY_NAME_TO_ISO: dict[str, str] = {
+    "ALGERIA": "DZ", "ARGENTINA": "AR", "ARMENIA": "AM", "AUSTRALIA": "AU",
+    "AUSTRIA": "AT", "AZERBAIJAN": "AZ", "BOLIVIA": "BO", "BOTSWANA": "BW",
+    "BRAZIL": "BR", "CANADA": "CA", "CHAD": "TD", "CHILE": "CL", "CHINA": "CN",
+    "COLOMBIA": "CO", "CUBA": "CU", "DENMARK": "DK", "DOMINICAN REPUBLIC": "DO",
+    "ECUADOR": "EC", "EGYPT": "EG", "ETHIOPIA": "ET", "FINLAND": "FI",
+    "FRANCE": "FR", "GEORGIA": "GE", "GERMANY": "DE", "GREECE": "GR",
+    "GUYANA": "GY", "INDIA": "IN", "INDONESIA": "ID", "IRAN": "IR",
+    "IRELAND": "IE", "ISRAEL": "IL", "ITALY": "IT", "JAPAN": "JP",
+    "JORDAN": "JO", "KAZAKHSTAN": "KZ", "KENYA": "KE", "KOREA": "KR",
+    "SOUTH KOREA": "KR", "KYRGYZSTAN": "KG", "LIBYA": "LY", "MALI": "ML",
+    "MAURITANIA": "MR", "MEXICO": "MX", "MONGOLIA": "MN", "MOROCCO": "MA",
+    "NAMIBIA": "NA", "NEW CALEDONIA": "NC", "NEW ZEALAND": "NZ", "NIGER": "NE",
+    "NORWAY": "NO", "OMAN": "OM", "PAKISTAN": "PK", "PAPUA NEW GUINEA": "PG",
+    "PERU": "PE", "POLAND": "PL", "PORTUGAL": "PT", "PUERTO RICO": "PR",
+    "RUSSIA": "RU", "RUSSIAN FEDERATION": "RU", "SAUDI ARABIA": "SA",
+    "SCOTLAND": "GB", "SOUTH AFRICA": "ZA", "SPAIN": "ES", "SUDAN": "SD",
+    "SURINAME": "SR", "SWEDEN": "SE", "SWITZERLAND": "CH", "TAJIKISTAN": "TJ",
+    "TANZANIA": "TZ", "TUNISIA": "TN", "TURKEY": "TR", "UK": "GB",
+    "UNITED KINGDOM": "GB", "UNITED STATES": "US", "USA": "US", "URUGUAY": "UY",
+    "UZBEKISTAN": "UZ", "VANUATU": "VU", "VENEZUELA": "VE", "ZIMBABWE": "ZW",
+    "EASTER ISLAND": "CL", "RAPA NUI": "CL", "HAWAII": "US",
+}
+
+ISO_TO_CONTINENT: dict[str, str] = {
+    # Europe
+    "AT": "Europe", "BE": "Europe", "BG": "Europe", "CH": "Europe", "CZ": "Europe",
+    "DE": "Europe", "DK": "Europe", "EE": "Europe", "ES": "Europe", "FI": "Europe",
+    "FR": "Europe", "GB": "Europe", "GR": "Europe", "HR": "Europe", "HU": "Europe",
+    "IE": "Europe", "IS": "Europe", "IT": "Europe", "LT": "Europe", "LV": "Europe",
+    "NL": "Europe", "NO": "Europe", "PL": "Europe", "PT": "Europe", "RO": "Europe",
+    "RS": "Europe", "SE": "Europe", "SI": "Europe", "SK": "Europe", "UA": "Europe",
+    # Africa
+    "AO": "Africa", "BF": "Africa", "BW": "Africa", "CD": "Africa", "CM": "Africa",
+    "DZ": "Africa", "EG": "Africa", "ER": "Africa", "ET": "Africa", "GA": "Africa",
+    "GH": "Africa", "KE": "Africa", "LS": "Africa", "LY": "Africa", "MA": "Africa",
+    "ML": "Africa", "MR": "Africa", "MW": "Africa", "MZ": "Africa", "NA": "Africa",
+    "NE": "Africa", "NG": "Africa", "SD": "Africa", "SN": "Africa", "SO": "Africa",
+    "SZ": "Africa", "TD": "Africa", "TN": "Africa", "TZ": "Africa", "UG": "Africa",
+    "ZA": "Africa", "ZM": "Africa", "ZW": "Africa",
+    # Asia
+    "AF": "Asia", "AM": "Asia", "AZ": "Asia", "CN": "Asia", "GE": "Asia",
+    "ID": "Asia", "IL": "Asia", "IN": "Asia", "IQ": "Asia", "IR": "Asia",
+    "JO": "Asia", "JP": "Asia", "KG": "Asia", "KH": "Asia", "KP": "Asia",
+    "KR": "Asia", "KZ": "Asia", "LA": "Asia", "LB": "Asia", "LK": "Asia",
+    "MM": "Asia", "MN": "Asia", "MY": "Asia", "NP": "Asia", "OM": "Asia",
+    "PH": "Asia", "PK": "Asia", "SA": "Asia", "SY": "Asia", "TH": "Asia",
+    "TJ": "Asia", "TM": "Asia", "TR": "Asia", "TW": "Asia", "UZ": "Asia",
+    "VN": "Asia", "YE": "Asia",
+    # North America & Caribbean
+    "BZ": "North America", "CA": "North America", "CR": "North America",
+    "CU": "North America", "DO": "North America", "GT": "North America",
+    "HN": "North America", "HT": "North America", "JM": "North America",
+    "MX": "North America", "NI": "North America", "PA": "North America",
+    "PR": "North America", "SV": "North America", "US": "North America",
+    # South America
+    "AR": "South America", "BO": "South America", "BR": "South America",
+    "CL": "South America", "CO": "South America", "EC": "South America",
+    "GF": "South America", "GY": "South America", "PE": "South America",
+    "PY": "South America", "SR": "South America", "UY": "South America",
+    "VE": "South America",
+    # Oceania
+    "AU": "Oceania", "FJ": "Oceania", "FM": "Oceania", "NC": "Oceania",
+    "NZ": "Oceania", "PF": "Oceania", "PG": "Oceania", "SB": "Oceania",
+    "TO": "Oceania", "VU": "Oceania", "WS": "Oceania",
+}
+
+
+def _normalize_country_code(raw: str | None) -> str:
+    if not raw:
+        return ""
+    s = str(raw).strip()
+    if not s or s.upper() == "NON_NORDIC":
+        return ""
+    up = s.upper()
+    if re.fullmatch(r"[A-Z]{2}", up):
+        return "GB" if up == "UK" else up
+    return COUNTRY_NAME_TO_ISO.get(up, "")
+
+
+def _infer_continent(country_iso: str, group: str = "", site: str = "") -> str:
+    if not country_iso:
+        return ""
+    if country_iso == "RU":
+        txt = f"{group} {site}".lower()
+        if any(k in txt for k in ("onega", "whitesea", "white sea", "karelia", "kanozero", "zalavruga", "besov", "dagestan", "caucasus")):
+            return "Europe"
+        return "Asia"
+    if country_iso == "CL":
+        txt = f"{group} {site}".lower()
+        if any(k in txt for k in ("rapa-nui", "rapa nui", "easter", "orongo", "lavachery")):
+            return "Oceania"
+        return "South America"
+    if country_iso == "US":
+        txt = f"{group} {site}".lower()
+        if any(k in txt for k in ("hawaii", "puako", "oahu", "maui", "kauai")):
+            return "Oceania"
+        return "North America"
+    return ISO_TO_CONTINENT.get(country_iso, "")
+
+
+def _compute_solidity_from_mask32(mask32_flat: np.ndarray) -> float:
+    """Return 2D convex-hull solidity in (0, 1] for a flattened 32x32 binary mask."""
+    pts = np.argwhere(mask32_flat.reshape(32, 32) > 0)
+    area = float(len(pts))
+    if area < 4.0:
+        return 1.0
+    try:
+        hull = ConvexHull(pts)
+        # In 2D scipy.spatial.ConvexHull: volume = area, area = perimeter.
+        hull_area = float(hull.volume) + 0.5 * float(hull.area) + 1.0
+        return float(min(1.0, area / max(hull_area, 1.0)))
+    except Exception:
+        return 1.0
+
+
+def _is_near_convex_blob(mask32_flat: np.ndarray, desc_row: np.ndarray) -> bool:
+    """Return True for simple near-convex solid blobs (dots, cupmarks, filled ovals, bars)."""
+    canvas_fill = float(desc_row[1])
+    bbox_fill = float(desc_row[2])
+    compactness = float(desc_row[3])
+    n_fg = float(desc_row[4])
+    hole_count = float(desc_row[5])
+    if canvas_fill < 0.02:
+        return True
+    if n_fg <= 1.0 and hole_count <= 0.0:
+        if compactness >= 0.60 and bbox_fill >= 0.62:
+            return True
+        if _compute_solidity_from_mask32(mask32_flat) >= 0.84:
+            return True
+    return False
+
+
+def _item_content_hash(rec_id: str, vb: str, d: str, fr: str) -> int:
+    """Deterministic 64-bit content hash for incremental raster cache reuse."""
+    digest = hashlib.blake2b(f"{rec_id}\0{vb}\0{d}\0{fr}".encode("utf-8"), digest_size=8).digest()
+    return int.from_bytes(digest, "little", signed=False)
 
 
 def _infer_country_from_id_or_group(rec_id: str, group: str) -> str:
@@ -688,31 +908,33 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
     chunks_meta = idx_data["chunks"]
     records = idx_data["records"]
 
-    # Read figures.parquet
-    tbl = pq.read_table(
-        FIGURES_PARQUET,
-        columns=["figure_id", "motif_family", "motif_class", "country", "site_panel_id", "site", "source_id"],
-    )
-    pq_cols = tbl.to_pydict()
+    # Read figures.parquet when present (absent in lightweight CI checkouts)
     pq_map: dict[str, dict[str, Any]] = {}
-    for i, fid in enumerate(pq_cols["figure_id"]):
-        pq_map[fid] = {
-            "motif_family": pq_cols["motif_family"][i],
-            "motif_class": pq_cols["motif_class"][i],
-            "country": pq_cols["country"][i],
-            "site_panel_id": pq_cols["site_panel_id"][i],
-            "site": pq_cols["site"][i],
-            "source_id": pq_cols["source_id"][i],
-        }
+    if FIGURES_PARQUET.exists():
+        tbl = pq.read_table(
+            FIGURES_PARQUET,
+            columns=["figure_id", "motif_family", "motif_class", "country", "site_panel_id", "site", "source_id"],
+        )
+        pq_cols = tbl.to_pydict()
+        for i, fid in enumerate(pq_cols["figure_id"]):
+            pq_map[fid] = {
+                "motif_family": pq_cols["motif_family"][i],
+                "motif_class": pq_cols["motif_class"][i],
+                "country": pq_cols["country"][i],
+                "site_panel_id": pq_cols["site_panel_id"][i],
+                "site": pq_cols["site"][i],
+                "source_id": pq_cols["source_id"][i],
+            }
 
     # Read tracing-sources/*.json
     ts_map: dict[str, dict[str, Any]] = {}
-    for fn in sorted(TRACING_SOURCES_DIR.glob("*.json")):
-        data = json.loads(fn.read_text(encoding="utf-8"))
-        if isinstance(data, list):
-            for entry in data:
-                if isinstance(entry, dict) and "id" in entry:
-                    ts_map[entry["id"]] = entry
+    if TRACING_SOURCES_DIR.exists():
+        for fn in sorted(TRACING_SOURCES_DIR.glob("*.json")):
+            data = json.loads(fn.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                for entry in data:
+                    if isinstance(entry, dict) and "id" in entry:
+                        ts_map[entry["id"]] = entry
 
     # Live web metadata (country/family/class by id) as fallback for non-parquet records
     vmeta_items: dict[str, list[Any]] = {}
@@ -782,12 +1004,13 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
         cat = _infer_category(rec_id, label, group, pq_row, ts_row)
         vm_country = _vm(rec_id, 0, "countries")
         country = (
-            (vm_country if re.fullmatch(r"[A-Z]{2}", vm_country) else None)
-            or (pq_row.get("country") if pq_row else None)
-            or (ts_row.get("country") if ts_row else None)
-            or _infer_country_from_id_or_group(rec_id, group)
+            _normalize_country_code(vm_country)
+            or _normalize_country_code(pq_row.get("country") if pq_row else None)
+            or _normalize_country_code(ts_row.get("country") if ts_row else None)
+            or _normalize_country_code(_infer_country_from_id_or_group(rec_id, group))
         )
         site_key = _infer_site_key(rec_id, group, pq_row, ts_row)
+        continent = _infer_continent(country, group, site_key)
         motif_family = (pq_row.get("motif_family") if pq_row else None) or ""
         motif_class = (pq_row.get("motif_class") if pq_row else None) or ""
 
@@ -799,7 +1022,8 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
                 "category": cat,
                 "motif_family": motif_family,
                 "motif_class": motif_class,
-                "country": str(country or ""),
+                "country": country,
+                "continent": continent,
                 "site_panel_id": site_key,
                 "is_supplement": group not in BASE_GROUPS,
             }
@@ -815,24 +1039,55 @@ def _l2_normalize(arr: np.ndarray) -> np.ndarray:
     return (arr / norms).astype(np.float32)
 
 
+def build_embedding_with_state(
+    sil32: np.ndarray, signed_chamfer32: np.ndarray, desc: np.ndarray, n_components: int = 128, seed: int = 42
+) -> tuple[np.ndarray, np.ndarray, dict[str, np.ndarray]]:
+    """Build L2-normalized 128-dim PCA composite embedding, 64-dim int8 web embedding, and PCA state."""
+    n = sil32.shape[0]
+    composite = np.empty((n, 2094), dtype=np.float32)
+
+    norms1 = np.maximum(np.linalg.norm(sil32, axis=1, keepdims=True), 1e-8)
+    np.divide(sil32, norms1, out=composite[:, :1024])
+
+    norms2 = np.maximum(np.linalg.norm(signed_chamfer32, axis=1, keepdims=True), 1e-8)
+    np.divide(signed_chamfer32, norms2, out=composite[:, 1024:2048])
+    composite[:, 1024:2048] *= 0.8
+
+    mean = desc.mean(axis=0, keepdims=True)
+    std = np.maximum(desc.std(axis=0, keepdims=True), 1e-6)
+    desc_z = np.clip((desc - mean) / std, -5.0, 5.0).astype(np.float32, copy=False)
+    norms3 = np.maximum(np.linalg.norm(desc_z, axis=1, keepdims=True), 1e-8)
+    np.divide(desc_z, norms3, out=composite[:, 2048:])
+    composite[:, 2048:] *= 0.6
+
+    k = min(n_components, composite.shape[0] - 1, composite.shape[1])
+    pca = PCA(n_components=k, svd_solver="randomized", random_state=seed)
+    proj = pca.fit_transform(composite).astype(np.float32)
+    del composite
+    emb_128d = _l2_normalize(proj)
+
+    web_dim = min(64, k)
+    emb_64d_f32 = _l2_normalize(emb_128d[:, :web_dim])
+    emb_64d_int8 = np.rint(np.clip(emb_64d_f32 * 127.0, -127.0, 127.0)).astype(np.int8)
+    evr = pca.explained_variance_ratio_.astype(np.float32)
+    pca_state: dict[str, np.ndarray] = {
+        "desc_mean": mean.reshape(-1).astype(np.float32),
+        "desc_std": std.reshape(-1).astype(np.float32),
+        "pca_mean": pca.mean_.astype(np.float32),
+        "components_64": pca.components_[:web_dim].astype(np.float32),
+        "explained_variance_ratio": evr,
+        "evr_128": np.float32(evr.sum()),
+        "evr_64": np.float32(evr[:web_dim].sum()),
+    }
+    return emb_128d, emb_64d_int8, pca_state
+
+
 def build_embedding(
     sil32: np.ndarray, signed_chamfer32: np.ndarray, desc: np.ndarray, n_components: int = 128, seed: int = 42
 ) -> tuple[np.ndarray, float]:
     """Build L2-normalized 128-dim PCA composite embedding."""
-    b1 = _l2_normalize(sil32) * 1.0
-    b2 = _l2_normalize(signed_chamfer32) * 0.8
-
-    mean = desc.mean(axis=0, keepdims=True)
-    std = np.maximum(desc.std(axis=0, keepdims=True), 1e-6)
-    desc_z = np.clip((desc - mean) / std, -5.0, 5.0)
-    b3 = _l2_normalize(desc_z) * 0.6
-
-    composite = np.hstack([b1, b2, b3]).astype(np.float32)
-    k = min(n_components, composite.shape[0] - 1, composite.shape[1])
-    pca = PCA(n_components=k, svd_solver="randomized", random_state=seed)
-    proj = pca.fit_transform(composite).astype(np.float32)
-    emb = _l2_normalize(proj)
-    return emb, float(pca.explained_variance_ratio_.sum())
+    emb, _, pca_state = build_embedding_with_state(sil32, signed_chamfer32, desc, n_components=n_components, seed=seed)
+    return emb, float(pca_state["evr_128"])
 
 
 def compute_reranked_neighbors(
@@ -843,19 +1098,21 @@ def compute_reranked_neighbors(
     cand_k: int = 50,
     keep_k: int = 15,
     batch_size: int = 512,
+    workers: int = 1,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Exact chunked NxN cosine top-50 search followed by combined re-ranking."""
+    """Exact chunked NxN cosine top-50 search followed by fast uint8/int32 + Chamfer re-ranking."""
     n = emb.shape[0]
     k_cand = min(cand_k, n - 1)
     k_keep = min(keep_k, k_cand)
 
-    # Precompute Chamfer matrices
+    # Precompute Chamfer & soft64 sums
     edt_out = np.maximum(signed_chamfer32, 0.0) * 8.0
     edt_in = np.maximum(-signed_chamfer32, 0.0) * 8.0
     m32_f = mask32_u8.astype(np.float32)
     area_fg = np.maximum(m32_f.sum(axis=1), 1.0)
     area_bg = np.maximum(1024.0 - area_fg, 1.0)
     edt_in_sum = edt_in.sum(axis=1)
+    soft64_sum = soft64_u8.sum(axis=1, dtype=np.int32)
 
     top50_idx = np.empty((n, k_cand), dtype=np.int32)
     nn_idx = np.empty((n, k_keep), dtype=np.int32)
@@ -864,33 +1121,38 @@ def compute_reranked_neighbors(
     nn_siou = np.empty((n, k_keep), dtype=np.float32)
     nn_chamf = np.empty((n, k_keep), dtype=np.float32)
 
-    for i0 in range(0, n, batch_size):
-        i1 = min(n, i0 + batch_size)
-        sims = emb[i0:i1] @ emb.T
-        for r in range(i1 - i0):
-            sims[r, i0 + r] = -np.inf
+    n_threads = max(1, min(workers, 8))
+    emb_t = emb.T
 
-        part = np.argpartition(-sims, kth=k_cand - 1, axis=1)[:, :k_cand]
-        row_idx = np.arange(i1 - i0)[:, None]
-        part_sims = sims[row_idx, part]
+    def _argpart_and_rerank_slice(i0: int, r0: int, r1: int, sims_chunk: np.ndarray) -> None:
+        # Multithreaded argpartition + BLAS-lock-free Chamfer/soft-IoU rerank
+        b_sub = r1 - r0
+        part = np.argpartition(sims_chunk, kth=n - k_cand, axis=1)[:, -k_cand:]
+        row_idx = np.arange(b_sub)[:, None]
+        part_sims = sims_chunk[row_idx, part]
         order = np.argsort(-part_sims, axis=1)
-        cands_batch = part[row_idx, order]
-        cos_batch = part_sims[row_idx, order]
-        top50_idx[i0:i1] = cands_batch
+        cands_sub = part[row_idx, order].astype(np.int32, copy=False)
+        cos_sub = part_sims[row_idx, order]
+        top50_idx[i0 + r0 : i0 + r1] = cands_sub
 
-        for r in range(i1 - i0):
-            qi = i0 + r
-            cands = cands_batch[r]
-            cos_v = cos_batch[r]
+        for local_r in range(b_sub):
+            qi = i0 + r0 + local_r
+            cands = cands_sub[local_r]
+            cos_v = cos_sub[local_r]
 
-            q64 = soft64_u8[qi].astype(np.float32)
-            c64 = soft64_u8[cands].astype(np.float32)
-            siou_v = np.minimum(q64, c64).sum(axis=1) / np.maximum(np.maximum(q64, c64).sum(axis=1), 1e-6)
+            q64 = soft64_u8[qi]
+            c64 = soft64_u8[cands]
+            inter = np.minimum(q64, c64).sum(axis=1, dtype=np.int32)
+            union = soft64_sum[qi] + soft64_sum[cands] - inter
+            siou_v = (inter / np.maximum(union, 1)).astype(np.float32)
 
-            d_fg_q_to_c = (edt_out[cands] @ m32_f[qi]) / area_fg[qi]
-            d_fg_c_to_q = (m32_f[cands] @ edt_out[qi]) / area_fg[cands]
-            d_bg_q_to_c = (edt_in_sum[cands] - (edt_in[cands] @ m32_f[qi])) / area_bg[qi]
-            d_bg_c_to_q = (edt_in_sum[qi] - (m32_f[cands] @ edt_in[qi])) / area_bg[cands]
+            mr = m32_f[qi]
+            eo = edt_out[qi]
+            ei = edt_in[qi]
+            d_fg_q_to_c = (edt_out[cands] * mr).sum(axis=1) / area_fg[qi]
+            d_fg_c_to_q = (m32_f[cands] * eo).sum(axis=1) / area_fg[cands]
+            d_bg_q_to_c = (edt_in_sum[cands] - (edt_in[cands] * mr).sum(axis=1)) / area_bg[qi]
+            d_bg_c_to_q = (edt_in_sum[qi] - (m32_f[cands] * ei).sum(axis=1)) / area_bg[cands]
             d_sym = 0.7 * 0.5 * (d_fg_q_to_c + d_fg_c_to_q) + 0.3 * 0.5 * (d_bg_q_to_c + d_bg_c_to_q)
             chamf_v = np.exp(-d_sym / 1.5).astype(np.float32)
 
@@ -902,6 +1164,32 @@ def compute_reranked_neighbors(
             nn_cos[qi] = cos_v[rerank]
             nn_siou[qi] = siou_v[rerank]
             nn_chamf[qi] = chamf_v[rerank]
+
+    pool = ThreadPoolExecutor(max_workers=n_threads) if (n_threads > 1 and n >= 1000) else None
+    t_nn0 = time.perf_counter()
+    try:
+        for i0 in range(0, n, batch_size):
+            i1 = min(n, i0 + batch_size)
+            b = i1 - i0
+            sims = emb[i0:i1] @ emb_t
+            sims[np.arange(b), np.arange(i0, i1)] = -np.inf
+
+            if pool is not None and b >= n_threads * 4:
+                step = (b + n_threads - 1) // n_threads
+                futs = [
+                    pool.submit(_argpart_and_rerank_slice, i0, r0, min(b, r0 + step), sims[r0 : min(b, r0 + step)])
+                    for r0 in range(0, b, step)
+                ]
+                for f in futs:
+                    f.result()
+            else:
+                _argpart_and_rerank_slice(i0, 0, b, sims)
+            del sims
+            if n >= 10000 and (i1 == n or (i1 % 16384) < batch_size):
+                print(f"[nn] {i1}/{n} ({time.perf_counter() - t_nn0:.1f}s)", flush=True)
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True)
 
     return top50_idx, nn_idx, nn_comb, nn_cos, nn_siou, nn_chamf
 
@@ -951,12 +1239,16 @@ def build_smooth_walk(
         centroid /= c_norm
     start_local = int(np.argmax(sub_emb @ centroid))
 
-    # Greedy nearest-neighbor tour
+    # Greedy nearest-neighbor tour with shrinking active-unvisited pool for fast 100k+ fallbacks
     visited = np.zeros(m, dtype=bool)
     tour = np.empty(m, dtype=np.int32)
     cur = start_local
     tour[0] = cur
     visited[cur] = True
+
+    active_idx = np.arange(m, dtype=np.int32)
+    active_emb = sub_emb
+    next_compact_at = max(512, m // 4)
 
     for step in range(1, m):
         nxt = -1
@@ -966,9 +1258,18 @@ def build_smooth_walk(
                     nxt = c
                     break
         if nxt == -1:
-            sims = sub_emb @ sub_emb[cur]
-            sims[visited] = -np.inf
-            nxt = int(np.argmax(sims))
+            if step >= next_compact_at and len(active_idx) > 256:
+                active_idx = np.flatnonzero(~visited).astype(np.int32)
+                active_emb = sub_emb[active_idx]
+                rem = len(active_idx)
+                next_compact_at = step + max(256, rem // 2)
+            sims = active_emb @ sub_emb[cur]
+            if len(active_idx) == m:
+                sims[visited] = -np.inf
+                nxt = int(np.argmax(sims))
+            else:
+                sims[visited[active_idx]] = -np.inf
+                nxt = int(active_idx[int(np.argmax(sims))])
         tour[step] = nxt
         visited[nxt] = True
         cur = nxt
@@ -1114,63 +1415,379 @@ def select_highlight_indices(meta_rows: list[dict[str, Any]], target: int = 450,
     return np.array(sorted(chosen), dtype=np.int32)
 
 
-def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_dir: Path) -> None:
+def select_cross_corpus_matches(
+    cross_candidates: list[tuple[float, int, int, float, float, float]],
+    meta_rows: list[dict[str, Any]],
+    mask32_u8: np.ndarray,
+    desc: np.ndarray,
+    target: int = 200,
+) -> list[dict[str, Any]]:
+    """Select top non-duplicate, non-blob cross-corpus matches prioritizing multi-continent parallels."""
+    cross_candidates_sorted = sorted(cross_candidates, key=lambda x: -x[0])
+    blob_cache: dict[int, bool] = {}
+
+    def is_blob(idx: int) -> bool:
+        val = blob_cache.get(idx)
+        if val is None:
+            val = _is_near_convex_blob(mask32_u8[idx], desc[idx])
+            blob_cache[idx] = val
+        return val
+
+    seen_pairs: set[tuple[int, int]] = set()
+    seen_site_pairs: set[tuple[str, str]] = set()
+    seen_ids: set[int] = set()
+    country_pair_counts: Counter[tuple[str, str]] = Counter()
+    continent_pair_counts: Counter[tuple[str, str]] = Counter()
+    chosen: list[dict[str, Any]] = []
+
+    def try_add(
+        comb: float,
+        i: int,
+        j: int,
+        cosv: float,
+        siou: float,
+        chmv: float,
+        *,
+        require_unique_id: bool = True,
+        require_non_blob: bool = True,
+        max_per_country_pair: int | None = None,
+        max_per_continent_pair: int | None = None,
+    ) -> bool:
+        if len(chosen) >= target:
+            return False
+        pair = (i, j) if i < j else (j, i)
+        if pair in seen_pairs:
+            return False
+        if require_unique_id and (i in seen_ids or j in seen_ids):
+            return False
+        sa = meta_rows[i]["site_panel_id"]
+        sb = meta_rows[j]["site_panel_id"]
+        spair = (sa, sb) if sa <= sb else (sb, sa)
+        if spair in seen_site_pairs:
+            return False
+        if require_non_blob and (is_blob(i) or is_blob(j)):
+            return False
+
+        ma, mb = meta_rows[i], meta_rows[j]
+        ca, cb = ma.get("country", ""), mb.get("country", "")
+        ka, kb = ma.get("continent", ""), mb.get("continent", "")
+        cpair = (ca, cb) if ca <= cb else (cb, ca)
+        kpair = (ka, kb) if ka <= kb else (kb, ka)
+
+        if max_per_country_pair is not None and ca and cb:
+            if country_pair_counts[cpair] >= max_per_country_pair:
+                return False
+        if max_per_continent_pair is not None and ka and kb:
+            if continent_pair_counts[kpair] >= max_per_continent_pair:
+                return False
+
+        seen_pairs.add(pair)
+        seen_site_pairs.add(spair)
+        seen_ids.add(i)
+        seen_ids.add(j)
+        if ca and cb:
+            country_pair_counts[cpair] += 1
+        if ka and kb:
+            continent_pair_counts[kpair] += 1
+
+        chosen.append(
+            {
+                "rank": 0,
+                "id_a": ma["id"],
+                "group_a": ma["group"],
+                "label_a": ma["label"],
+                "category_a": ma["category"],
+                "country_a": ca,
+                "continent_a": ka,
+                "site_a": ma["site_panel_id"],
+                "id_b": mb["id"],
+                "group_b": mb["group"],
+                "label_b": mb["label"],
+                "category_b": mb["category"],
+                "country_b": cb,
+                "continent_b": kb,
+                "site_b": mb["site_panel_id"],
+                "is_cross_country": bool(ca and cb and ca != cb),
+                "is_cross_continent": bool(ka and kb and ka != kb),
+                "combined_sim": round(comb, 6),
+                "cosine_sim": round(cosv, 6),
+                "soft_iou": round(siou, 6),
+                "chamfer_sim": round(chmv, 6),
+            }
+        )
+        return True
+
+    def _has_classified(i: int, j: int) -> bool:
+        return meta_rows[i]["category"] != "unclassified" or meta_rows[j]["category"] != "unclassified"
+
+    def _both_classified(i: int, j: int) -> bool:
+        return meta_rows[i]["category"] != "unclassified" and meta_rows[j]["category"] != "unclassified"
+
+    def _is_xcont(i: int, j: int) -> bool:
+        ka, kb = meta_rows[i].get("continent", ""), meta_rows[j].get("continent", "")
+        ca, cb = meta_rows[i].get("country", ""), meta_rows[j].get("country", "")
+        return bool(ka and kb and ka != kb and ca and cb and ca != cb)
+
+    def _is_xctry(i: int, j: int) -> bool:
+        ca, cb = meta_rows[i].get("country", ""), meta_rows[j].get("country", "")
+        return bool(ca and cb and ca != cb)
+
+    # Tier 1a: Multi-continent parallels where both motifs are classified (diversity-capped)
+    t1_target = int(target * 0.65)
+    for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+        if len(chosen) >= t1_target:
+            break
+        if _is_xcont(i, j) and _both_classified(i, j):
+            try_add(comb, i, j, cosv, siou, chmv, max_per_country_pair=3, max_per_continent_pair=18)
+
+    # Tier 1b: Multi-continent parallels (at least one classified, then any non-blob)
+    for pred in (_has_classified, lambda _i, _j: True):
+        for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+            if len(chosen) >= t1_target:
+                break
+            if _is_xcont(i, j) and pred(i, j):
+                try_add(comb, i, j, cosv, siou, chmv, max_per_country_pair=4, max_per_continent_pair=24)
+
+    # Tier 2: Cross-country parallels (same or different continent, diversity-capped)
+    for pred in (_both_classified, _has_classified, lambda _i, _j: True):
+        for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+            if len(chosen) >= target:
+                break
+            if _is_xctry(i, j) and pred(i, j):
+                try_add(comb, i, j, cosv, siou, chmv, max_per_country_pair=5)
+
+    # Tier 3: Remaining cross-country without country-pair cap, then cross-group non-blobs
+    for pred in (_is_xctry, lambda _i, _j: True):
+        for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+            if len(chosen) >= target:
+                break
+            if pred(i, j):
+                try_add(comb, i, j, cosv, siou, chmv)
+
+    # Tier 4: Fallback for tiny/synthetic corpora (relax unique-id, then non-blob)
+    if len(chosen) < target:
+        for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+            if len(chosen) >= target:
+                break
+            try_add(comb, i, j, cosv, siou, chmv, require_unique_id=False, require_non_blob=True)
+    if len(chosen) < target:
+        for comb, i, j, cosv, siou, chmv in cross_candidates_sorted:
+            if len(chosen) >= target:
+                break
+            try_add(comb, i, j, cosv, siou, chmv, require_unique_id=False, require_non_blob=False)
+
+    # Rank final selection cleanly: multi-continent & cross-country high-similarity first
+    chosen.sort(
+        key=lambda m: (
+            -int(m["is_cross_continent"]),
+            -int(m["is_cross_country"]),
+            -m["combined_sim"],
+        )
+    )
+    for rank_i, item in enumerate(chosen, start=1):
+        item["rank"] = rank_i
+    return chosen
+
+
+def _load_or_rasterize_features(
+    meta_rows: list[dict[str, Any]],
+    svg_items: list[tuple[str, str, str]],
+    ids_sha256: str,
+    cache_path: Path,
+    workers: int,
+    save_cache: bool,
+    seed_cache: Path | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Rasterize SVGs with exact-corpus AND incremental per-item content-hash cache reuse."""
+    t1 = time.perf_counter()
+    n = len(meta_rows)
+    item_hashes = np.array(
+        [_item_content_hash(meta_rows[i]["id"], vb, d, fr) for i, (vb, d, fr) in enumerate(svg_items)],
+        dtype=np.uint64,
+    )
+
+    candidate_caches: list[Path] = []
+    if cache_path.exists():
+        candidate_caches.append(cache_path)
+    if seed_cache is not None and seed_cache.exists() and seed_cache.resolve() != cache_path.resolve():
+        candidate_caches.append(seed_cache)
+
+    # Fast exact-corpus cache hit
+    for cp in candidate_caches:
+        try:
+            with np.load(cp, allow_pickle=False) as cz:
+                if str(cz["ids_sha256"].item()) == ids_sha256 and cz["sil32"].shape[0] == n:
+                    soft64_u8 = cz["soft64_u8"]
+                    sil32 = cz["sil32"]
+                    signed_chamfer32 = cz["signed_chamfer32"]
+                    mask32_u8 = cz["mask32_u8"]
+                    desc = cz["desc"]
+                    print(f"[raster] loaded exact cached features for {n} vectors from {cp.name} in {time.perf_counter() - t1:.2f}s")
+                    return soft64_u8, sil32, signed_chamfer32, mask32_u8, desc
+        except Exception:
+            pass
+
+    soft64_u8 = np.empty((n, 4096), dtype=np.uint8)
+    sil32 = np.empty((n, 1024), dtype=np.float32)
+    signed_chamfer32 = np.empty((n, 1024), dtype=np.float32)
+    mask32_u8 = np.empty((n, 1024), dtype=np.uint8)
+    desc = np.empty((n, 46), dtype=np.float32)
+    filled = np.zeros(n, dtype=bool)
+    reused_total = 0
+
+    # Incremental per-item reuse from any cache containing item_hashes
+    for cp in candidate_caches:
+        if filled.all():
+            break
+        try:
+            with np.load(cp, allow_pickle=False) as cz:
+                if "item_hashes" not in cz:
+                    continue
+                old_hashes = cz["item_hashes"]
+                h2old = {int(h): idx for idx, h in enumerate(old_hashes.tolist())}
+                dst_idxs: list[int] = []
+                src_idxs: list[int] = []
+                for i in range(n):
+                    if filled[i]:
+                        continue
+                    old_i = h2old.get(int(item_hashes[i]))
+                    if old_i is not None:
+                        dst_idxs.append(i)
+                        src_idxs.append(old_i)
+                if dst_idxs:
+                    dst_arr = np.array(dst_idxs, dtype=np.int32)
+                    src_arr = np.array(src_idxs, dtype=np.int32)
+                    soft64_u8[dst_arr] = cz["soft64_u8"][src_arr]
+                    sil32[dst_arr] = cz["sil32"][src_arr]
+                    signed_chamfer32[dst_arr] = cz["signed_chamfer32"][src_arr]
+                    mask32_u8[dst_arr] = cz["mask32_u8"][src_arr]
+                    desc[dst_arr] = cz["desc"][src_arr]
+                    filled[dst_arr] = True
+                    reused_total += len(dst_idxs)
+                    print(
+                        f"[raster] incrementally reused {len(dst_idxs)}/{n} cached vectors "
+                        f"from {cp} in {time.perf_counter() - t1:.2f}s"
+                    )
+        except Exception:
+            continue
+
+    missing_indices = np.flatnonzero(~filled).tolist()
+    n_miss = len(missing_indices)
+    if n_miss > 0:
+        tasks = [(i, svg_items[i][0], svg_items[i][1], svg_items[i][2]) for i in missing_indices]
+        if workers > 1 and n_miss >= 100:
+            batch_size = max(128, min(512, n_miss // max(1, workers * 4)))
+            batches = [tasks[i0 : i0 + batch_size] for i0 in range(0, n_miss, batch_size)]
+            done_cnt = 0
+            with ProcessPoolExecutor(max_workers=workers) as ex:
+                for idxs, s64, sl32, sc32, m32, dvec in ex.map(_extract_batch, batches):
+                    soft64_u8[idxs] = s64
+                    sil32[idxs] = sl32
+                    signed_chamfer32[idxs] = sc32
+                    mask32_u8[idxs] = m32
+                    desc[idxs] = dvec
+                    done_cnt += len(idxs)
+                    if done_cnt % 4000 < batch_size or done_cnt == n_miss:
+                        print(f"[raster] {done_cnt}/{n_miss} new ({reused_total} cached, {time.perf_counter() - t1:.1f}s)")
+        else:
+            for t in tasks:
+                idx, _, s64, sl32, sc32, m32, dvec = _extract_single(t)
+                soft64_u8[idx] = s64
+                sil32[idx] = sl32
+                signed_chamfer32[idx] = sc32
+                mask32_u8[idx] = m32
+                desc[idx] = dvec
+
+    assert not np.isnan(sil32).any() and not np.isnan(signed_chamfer32).any() and not np.isnan(desc).any()
+    assert (mask32_u8.sum(axis=1) > 0).all()
+    if save_cache:
+        np.savez(
+            cache_path,
+            ids_sha256=np.array(ids_sha256),
+            item_hashes=item_hashes,
+            soft64_u8=soft64_u8,
+            sil32=sil32,
+            signed_chamfer32=signed_chamfer32,
+            mask32_u8=mask32_u8,
+            desc=desc,
+        )
+    print(
+        f"[raster] ready {n} vectors ({n_miss} rasterized, {reused_total} reused) "
+        f"in {time.perf_counter() - t1:.2f}s (0 NaNs, 0 empty masks)"
+    )
+    return soft64_u8, sil32, signed_chamfer32, mask32_u8, desc
+
+
+def run_pipeline(
+    limit: int,
+    workers: int,
+    seed: int,
+    local_dir: Path,
+    results_dir: Path,
+    export_web: bool = False,
+    seed_cache: Path | None = None,
+    out_web_dir: Path | None = None,
+) -> None:
+    _require_cairo()
     t0 = time.perf_counter()
     local_dir.mkdir(parents=True, exist_ok=True)
     results_dir.mkdir(parents=True, exist_ok=True)
 
     meta_rows, svg_items = load_corpus(limit=limit, seed=seed)
     n = len(meta_rows)
+    ids_sha256 = hashlib.sha256("\n".join(r["id"] for r in meta_rows).encode("utf-8")).hexdigest()
     print(f"[load] loaded {n} vectors in {time.perf_counter() - t0:.2f}s")
 
-    # Multiprocessing rasterization & feature extraction
-    t1 = time.perf_counter()
-    tasks = [(i, vb, d, fr) for i, (vb, d, fr) in enumerate(svg_items)]
-    packed_masks = [b""] * n
-    soft64_u8 = np.empty((n, 4096), dtype=np.uint8)
-    sil32 = np.empty((n, 1024), dtype=np.float32)
-    signed_chamfer32 = np.empty((n, 1024), dtype=np.float32)
-    mask32_u8 = np.empty((n, 1024), dtype=np.uint8)
-    desc = np.empty((n, 46), dtype=np.float32)
+    # Multiprocessing rasterization & feature extraction (with exact + incremental per-item cache)
+    cache_path = local_dir / "raster_cache.npz"
+    soft64_u8, sil32, signed_chamfer32, mask32_u8, desc = _load_or_rasterize_features(
+        meta_rows=meta_rows,
+        svg_items=svg_items,
+        ids_sha256=ids_sha256,
+        cache_path=cache_path,
+        workers=workers,
+        save_cache=(limit == 0),
+        seed_cache=seed_cache,
+    )
+    del svg_items
 
-    chunksize = max(16, min(128, n // max(1, workers * 4)))
-    if workers > 1 and n >= 100:
-        with ProcessPoolExecutor(max_workers=workers) as ex:
-            for idx, pm, s64, sl32, sc32, m32, dvec in ex.map(_extract_single, tasks, chunksize=chunksize):
-                packed_masks[idx] = pm
-                soft64_u8[idx] = s64
-                sil32[idx] = sl32
-                signed_chamfer32[idx] = sc32
-                mask32_u8[idx] = m32
-                desc[idx] = dvec
-    else:
-        for t in tasks:
-            idx, pm, s64, sl32, sc32, m32, dvec = _extract_single(t)
-            packed_masks[idx] = pm
-            soft64_u8[idx] = s64
-            sil32[idx] = sl32
-            signed_chamfer32[idx] = sc32
-            mask32_u8[idx] = m32
-            desc[idx] = dvec
-
-    assert not np.isnan(sil32).any() and not np.isnan(signed_chamfer32).any() and not np.isnan(desc).any()
-    assert (mask32_u8.sum(axis=1) > 0).all()
-    print(f"[raster] rasterized {n} vectors in {time.perf_counter() - t1:.2f}s (0 NaNs, 0 empty masks)")
-
-    # Build 128-dim PCA composite embedding
+    # Build 128-dim PCA composite embedding + 64-dim web projection state
     t2 = time.perf_counter()
-    emb, evr_sum = build_embedding(sil32, signed_chamfer32, desc, n_components=128, seed=seed)
+    emb, emb_64d_int8, pca_state = build_embedding_with_state(
+        sil32, signed_chamfer32, desc, n_components=128, seed=seed
+    )
+    del sil32
+    evr_sum = float(pca_state["evr_128"])
+    evr64_sum = float(pca_state["evr_64"])
     assert not np.isnan(emb).any()
-    print(f"[embed] {emb.shape} embedding built in {time.perf_counter() - t2:.2f}s (EVR={evr_sum:.4f})")
+    np.save(local_dir / "emb_128d.npy", emb)
+    np.save(local_dir / "emb_64d_int8.npy", emb_64d_int8)
+    np.savez_compressed(local_dir / "pca_64d_state.npz", **pca_state)
+    print(
+        f"[embed] {emb.shape} embedding built in {time.perf_counter() - t2:.2f}s "
+        f"(EVR128={evr_sum:.4f}, EVR64={evr64_sum:.4f})"
+    )
 
     # Exact NxN cosine + top-50 re-ranking
     t3 = time.perf_counter()
     top50_idx, nn_idx, nn_comb, nn_cos, nn_siou, nn_chamf = compute_reranked_neighbors(
-        emb, soft64_u8, signed_chamfer32, mask32_u8, cand_k=50, keep_k=15, batch_size=512
+        emb, soft64_u8, signed_chamfer32, mask32_u8, cand_k=50, keep_k=15, batch_size=512, workers=workers
+    )
+    del soft64_u8, signed_chamfer32
+    k_web = min(12, nn_idx.shape[1])
+    np.savez_compressed(
+        local_dir / "nn_top12.npz",
+        nn_idx=nn_idx[:, :k_web],
+        nn_comb=nn_comb[:, :k_web],
+        nn_cos=nn_cos[:, :k_web],
+        nn_siou=nn_siou[:, :k_web],
+        nn_chamf=nn_chamf[:, :k_web],
+        ids=np.array([r["id"] for r in meta_rows]),
+        categories=np.array([r["category"] for r in meta_rows]),
     )
     print(f"[nn] exact search + top-50 rerank finished in {time.perf_counter() - t3:.2f}s")
 
-    # Save nearest_neighbors_all.parquet
+    # Save nearest_neighbors_all.parquet + collect cross-wave near-duplicates (>=0.985 cos or >=0.96 soft-IoU)
     k_keep = nn_idx.shape[1]
     out_id: list[str] = []
     out_rank: list[int] = []
@@ -1208,10 +1825,13 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
             out_chamf.append(chmv)
             out_cross.append(is_cross)
 
-            if siou >= 0.96:
+            hit_siou = siou >= 0.96
+            hit_xwave_cos = is_cross and cosv >= 0.985
+            if hit_siou or hit_xwave_cos:
                 a, b = (i, j) if i < j else (j, i)
+                reason = "both" if (hit_siou and hit_xwave_cos) else ("soft_iou>=0.96" if hit_siou else "cross_wave_cos>=0.985")
                 prev = near_dup_map.get((a, b))
-                if prev is None or siou > prev["soft_iou"]:
+                if prev is None or cosv > prev["cosine_sim"] or siou > prev["soft_iou"]:
                     near_dup_map[(a, b)] = {
                         "id_a": meta_rows[a]["id"],
                         "group_a": meta_rows[a]["group"],
@@ -1228,6 +1848,7 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
                         "cosine_sim": round(cosv, 6),
                         "chamfer_sim": round(chmv, 6),
                         "is_cross_group": meta_rows[a]["group"] != meta_rows[b]["group"],
+                        "flag_reason": reason,
                     }
             elif is_cross:
                 cross_candidates.append((comb, i, j, cosv, siou, chmv))
@@ -1246,91 +1867,11 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
         }
     )
     pq.write_table(nn_table, local_dir / "nearest_neighbors_all.parquet", compression="zstd")
+    del out_id, out_rank, out_nb_id, out_nb_grp, out_comb, out_cos, out_siou, out_chamf, out_cross, nn_table
 
-    # Cross-corpus matches (top 200 non-duplicate cross-group, deduplicated by pair & source/site)
-    cross_candidates.sort(key=lambda x: -x[0])
-    seen_pairs: set[tuple[int, int]] = set()
-    seen_site_pairs: set[tuple[str, str]] = set()
-    seen_ids: set[int] = set()
-    cross_matches: list[dict[str, Any]] = []
-
-    for comb, i, j, cosv, siou, chmv in cross_candidates:
-        pair = (i, j) if i < j else (j, i)
-        if pair in seen_pairs:
-            continue
-        if i in seen_ids or j in seen_ids:
-            continue
-        sa = meta_rows[i]["site_panel_id"]
-        sb = meta_rows[j]["site_panel_id"]
-        spair = (sa, sb) if sa <= sb else (sb, sa)
-        if spair in seen_site_pairs:
-            continue
-        seen_pairs.add(pair)
-        seen_site_pairs.add(spair)
-        seen_ids.add(i)
-        seen_ids.add(j)
-        ma, mb = meta_rows[i], meta_rows[j]
-        cross_matches.append(
-            {
-                "rank": len(cross_matches) + 1,
-                "id_a": ma["id"],
-                "group_a": ma["group"],
-                "label_a": ma["label"],
-                "category_a": ma["category"],
-                "country_a": ma["country"],
-                "site_a": ma["site_panel_id"],
-                "id_b": mb["id"],
-                "group_b": mb["group"],
-                "label_b": mb["label"],
-                "category_b": mb["category"],
-                "country_b": mb["country"],
-                "site_b": mb["site_panel_id"],
-                "combined_sim": round(comb, 6),
-                "cosine_sim": round(cosv, 6),
-                "soft_iou": round(siou, 6),
-                "chamfer_sim": round(chmv, 6),
-            }
-        )
-        if len(cross_matches) >= 200:
-            break
-
-    # If strict unique-id + unique-site-pair yielded < 200 (e.g. small smoke test), relax unique-id
-    if len(cross_matches) < 200:
-        for comb, i, j, cosv, siou, chmv in cross_candidates:
-            pair = (i, j) if i < j else (j, i)
-            if pair in seen_pairs:
-                continue
-            sa = meta_rows[i]["site_panel_id"]
-            sb = meta_rows[j]["site_panel_id"]
-            spair = (sa, sb) if sa <= sb else (sb, sa)
-            if spair in seen_site_pairs:
-                continue
-            seen_pairs.add(pair)
-            seen_site_pairs.add(spair)
-            ma, mb = meta_rows[i], meta_rows[j]
-            cross_matches.append(
-                {
-                    "rank": len(cross_matches) + 1,
-                    "id_a": ma["id"],
-                    "group_a": ma["group"],
-                    "label_a": ma["label"],
-                    "category_a": ma["category"],
-                    "country_a": ma["country"],
-                    "site_a": ma["site_panel_id"],
-                    "id_b": mb["id"],
-                    "group_b": mb["group"],
-                    "label_b": mb["label"],
-                    "category_b": mb["category"],
-                    "country_b": mb["country"],
-                    "site_b": mb["site_panel_id"],
-                    "combined_sim": round(comb, 6),
-                    "cosine_sim": round(cosv, 6),
-                    "soft_iou": round(siou, 6),
-                    "chamfer_sim": round(chmv, 6),
-                }
-            )
-            if len(cross_matches) >= 200:
-                break
+    # Clean cross-corpus matches: exclude near-duplicates & near-convex blobs, highlight multi-continent parallels
+    cross_matches = select_cross_corpus_matches(cross_candidates, meta_rows, mask32_u8, desc, target=200)
+    del cross_candidates, mask32_u8, desc
 
     (results_dir / "cross_corpus_matches.json").write_text(
         json.dumps(cross_matches, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -1341,11 +1882,14 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
         "combined_sim", "cosine_sim", "soft_iou", "chamfer_sim",
     ]
     with (results_dir / "cross_corpus_matches.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=csv_fields)
+        writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(cross_matches)
 
-    near_dups = sorted(near_dup_map.values(), key=lambda x: (-x["soft_iou"], -x["combined_sim"]))
+    near_dups = sorted(
+        near_dup_map.values(),
+        key=lambda x: (-int(x["is_cross_group"]), -x["cosine_sim"], -x["soft_iou"]),
+    )
     (results_dir / "near_duplicates.json").write_text(
         json.dumps(near_dups, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -1365,7 +1909,9 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
     walks_out: dict[str, Any] = {}
     walk_metrics: dict[str, Any] = {}
     for wname, idxs in walk_specs:
-        res = build_smooth_walk(idxs, emb, top50_global=top50_idx, window=250, max_passes=4)
+        passes_for_walk = 2 if len(idxs) > 10000 else 4
+        win_for_walk = 200 if len(idxs) > 30000 else 250
+        res = build_smooth_walk(idxs, emb, top50_global=top50_idx, window=win_for_walk, max_passes=passes_for_walk)
         ids_ordered = [meta_rows[int(g)]["id"] for g in res["order_indices"]]
         walks_out[wname] = {
             "name": wname,
@@ -1407,6 +1953,7 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
         "top_countries": dict(country_counts.most_common(25)),
         "embedding_dim": int(emb.shape[1]),
         "pca_explained_variance_ratio_sum": round(evr_sum, 6),
+        "pca_64_explained_variance_ratio_sum": round(evr64_sum, 6),
         "empty_masks": 0,
         "nan_count": 0,
         "top1_mean_combined_sim": round(float(nn_comb[:, 0].mean()), 6),
@@ -1415,23 +1962,43 @@ def run_pipeline(limit: int, workers: int, seed: int, local_dir: Path, results_d
         "top1_mean_chamfer_sim": round(float(nn_chamf[:, 0].mean()), 6),
         "top1_cross_group_count": int((np.array([meta_rows[int(nn_idx[i, 0])]["group"] != meta_rows[i]["group"] for i in range(n)])).sum()),
         "near_duplicate_pairs_count": len(near_dups),
+        "near_duplicate_cross_group_count": sum(1 for d in near_dups if d["is_cross_group"]),
         "cross_corpus_matches_count": len(cross_matches),
+        "cross_country_matches_count": sum(1 for m in cross_matches if m.get("is_cross_country")),
+        "cross_continent_matches_count": sum(1 for m in cross_matches if m.get("is_cross_continent")),
         "walks": walk_metrics,
         "runtime_seconds": round(time.perf_counter() - t0, 2),
     }
     (results_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"[done] total={n} runtime={summary['runtime_seconds']}s near_dups={len(near_dups)} cross={len(cross_matches)}")
+    print(
+        f"[done] total={n} runtime={summary['runtime_seconds']}s "
+        f"near_dups={len(near_dups)} (xgroup={summary['near_duplicate_cross_group_count']}) "
+        f"cross={len(cross_matches)} (xctry={summary['cross_country_matches_count']}, "
+        f"xcont={summary['cross_continent_matches_count']})"
+    )
     for wn, wm in walk_metrics.items():
         print(
             f"  walk {wn:25s}: n={wm['count']:5d} base={wm['baseline_mean_adj_sim']:.4f} "
             f"greedy={wm['greedy_mean_adj_sim']:.4f} opt={wm['optimized_mean_adj_sim']:.4f}"
         )
 
+    if export_web:
+        import sys
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import export_web_similarity
+        if out_web_dir is not None:
+            export_web_similarity.export_web_artifacts(local_dir=local_dir, similarity_dir=out_web_dir)
+        else:
+            export_web_similarity.export_web_artifacts(local_dir=local_dir)
+
 
 def run_svg_parser_unit_test() -> None:
     """Verify SVG path tokenizer & Cairo renderer on all 20 commands + both fill rules."""
+    _require_cairo()
     test_paths = [
         ("evenodd", "M 10 10 L 90 10 90 90 10 90 Z M 30 30 H 70 V 70 H 30 z"),
         ("nonzero", "M 10 10 l 80 0 v 80 h -80 z m 20 20 h 40 v 40 h -40 z"),
@@ -1457,14 +2024,26 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=max(1, min(8, os.cpu_count() or 4)), help="Worker processes")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--keep-smoke", action="store_true", help="Keep smoke-test output files")
+    parser.add_argument("--export-web", action="store_true", help="Export web similarity artifacts after pipeline")
+    parser.add_argument("--local-dir", type=Path, default=DEFAULT_LOCAL_DIR, help="Local artifacts & cache directory")
+    parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR, help="Research results output directory")
+    parser.add_argument("--out-web-dir", type=Path, default=None, help="Optional override for web similarity output dir")
+    parser.add_argument("--seed-cache", type=Path, default=None, help="Optional existing raster_cache.npz for incremental reuse")
     args = parser.parse_args()
 
     run_svg_parser_unit_test()
 
     if args.smoke_test:
-        smoke_local = DEFAULT_LOCAL_DIR / "_smoke_test"
-        smoke_res = DEFAULT_RESULTS_DIR / "_smoke_test"
-        run_pipeline(limit=500, workers=args.workers, seed=args.seed, local_dir=smoke_local, results_dir=smoke_res)
+        smoke_local = args.local_dir / "_smoke_test"
+        smoke_res = args.results_dir / "_smoke_test"
+        run_pipeline(
+            limit=500,
+            workers=args.workers,
+            seed=args.seed,
+            local_dir=smoke_local,
+            results_dir=smoke_res,
+            export_web=False,
+        )
         if not args.keep_smoke:
             shutil.rmtree(smoke_local, ignore_errors=True)
             shutil.rmtree(smoke_res, ignore_errors=True)
@@ -1474,8 +2053,11 @@ def main() -> None:
             limit=args.limit,
             workers=args.workers,
             seed=args.seed,
-            local_dir=DEFAULT_LOCAL_DIR,
-            results_dir=DEFAULT_RESULTS_DIR,
+            local_dir=args.local_dir,
+            results_dir=args.results_dir,
+            export_web=args.export_web,
+            seed_cache=args.seed_cache,
+            out_web_dir=args.out_web_dir,
         )
 
 
