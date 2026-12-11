@@ -171,12 +171,14 @@ function readFormLink(search){
  S.a=year('from',-9000);S.b=Math.max(S.a,year('to',0));A.value=S.a;B.value=S.b;
  formSort=formSort||'similarity';sendState();renderChips();hist();refresh();
 }
+const isMobile = matchMedia('(pointer:coarse)').matches || Math.min(screen.width || 999, screen.height || 999) <= 768 || /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const mapDpr = () => Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2);
 function switchMode(mode,scope=null){wanted=mode==='forms'?'forms':'map';wantedScope=scope;
- if(wanted==='forms'){loadForms();sendState();if(frameReady)frame.contentWindow.postMessage({type:'ha:scope',ids:wantedScope,query:formQuery,sort:formSort},location.origin)}
+ if(wanted==='forms'){clearTiles();loadForms();sendState();if(frameReady)frame.contentWindow.postMessage({type:'ha:scope',ids:wantedScope,query:formQuery,sort:formSort},location.origin)}
  const show=wanted==='forms'&&frameReady;
  document.body.classList.toggle('forms',show);frame.inert=!show;frame.setAttribute('aria-hidden',String(!show));
  if(show){frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);frame.focus()}
- else if(wanted==='map'){map.invalidateSize({pan:false,animate:false});layer.requestDraw()}
+ else if(wanted==='map'){if(frameReady)frame.contentWindow.postMessage({type:'ha:deactivate'},location.origin);map.invalidateSize({pan:false,animate:false});layer.requestDraw()}
 }
 // Shell contract: route(section, search). 'forms' consumes the pending scope; 'map' shows the map and
 // applies a '?scene=<id>' (or '?figure=<id>') focus, once the data is there.
@@ -203,17 +205,46 @@ const tokens = () => { const g = v => { probe.style.color = `var(${v})`; return 
   C = {land:g('--land'), near:g('--near'), coast:g('--coast'), fam:FAM.map(f => g(f[1])), ink2:g('--ink2'), ink:g('--ink')}; S.theme++; };
 tokens();
 
-const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:3.5, maxZoom:19, zoomSnap:0, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, zoomAnimation:false, maxBounds:[[50,-12],[74,44]], maxBoundsViscosity:.9});
+const map = L.map('map', {zoomControl:false, attributionControl:false, minZoom:1.2, maxZoom:19, zoomSnap:0, zoomDelta:.5, wheelPxPerZoomLevel:90, preferCanvas:true, zoomAnimation:false, maxBounds:[[-85,-180],[85,180]], maxBoundsViscosity:.7, worldCopyJump:true});
 map.createPane('land').style.zIndex = 250;
-const styleLand = f => ({pane:'land', color:C.coast, stroke:!!f.properties.n, weight:.7, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
+const styleLand = f => ({pane:'land', color:C.coast, stroke:true, weight:.7, fillColor:f.properties.n ? C.land : C.near, fillOpacity:1});
 let land = null;
 const siteMode=$('siteMode'),siteCount=$('siteCount');
 const modes=[0,1,2,4,8,15],savedMode=Number(store.get('ha.siteMode',1));
 siteMode.value=String(modes.includes(savedMode)?savedMode:1);
 S.register=[];S.siteSel=null;S.siteHit=[];
+S.globalSites=[];S.globalSel=null;S.globalHit=[];
 const siteVisible=r=>Boolean(r[6]&Number(siteMode.value))&&(S.a===-9000&&S.b===0||Number.isFinite(r[7])&&Number.isFinite(r[8])&&r[8]>=S.a&&r[7]<=S.b);
+const globalSiteVisible=r=>{
+  let famOn=false;for(let f=0;f<5;f++)if(S.fam[f]&&(r[6]&(1<<f))){famOn=true;break}
+  if(!famOn)return false;
+  if(S.a===-9000&&S.b===0)return true;
+  if(!Number.isFinite(r[7])||!Number.isFinite(r[8]))return true;
+  return r[8]>=S.a&&r[7]<=S.b;
+};
 function registerCount(){siteCount.textContent=Number(siteMode.value)?nf.format(S.register.filter(a=>siteVisible(a.r)).length):''}
 siteMode.addEventListener('change',()=>{store.set('ha.siteMode',Number(siteMode.value));registerCount();refresh()});
+function paintGlobalSites(ctx,m,sz,dpr,z,blocked){
+  if(!S.globalSites.length)return;
+  const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin()),scale=m.getZoomScale(z,0);
+  const hit=[],cells=new Set(),gap=z<4?4:z<7?5:6;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle=C.ink;
+  for(const a of S.globalSites){
+    if(!globalSiteVisible(a.r))continue;
+    const x=a.x*scale-origin.x,y=a.y*scale-origin.y;
+    const radius=Math.max(1.8,Math.min(7.5,(1.6+Math.log10(a.r[5]+1)*1.35)*(z<3?.85:1)));
+    if(x<-radius||y<-radius||x>sz.x+radius||y>sz.y+radius||blocked(x,y,radius+1))continue;
+    const key=Math.floor(x/gap)+','+Math.floor(y/gap);
+    if(cells.has(key))continue;cells.add(key);
+    ctx.globalAlpha=a.r[5]>=50?.78:.55;
+    ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+    hit.push({x,y,r:a.r,radius});
+  }
+  ctx.globalAlpha=1;S.globalHit=hit;
+  if(S.globalSel){const a=S.globalSel,x=a.x*scale-origin.x,y=a.y*scale-origin.y;if(blocked(x,y,10))return;ctx.beginPath();ctx.arc(x,y,7.5,0,Math.PI*2);ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.stroke()}
+}
+function pickGlobalSite(cp){let best=null,distance=18**2;for(const h of S.globalHit){const d=(h.x-cp.x)**2+(h.y-cp.y)**2;if(d<distance){distance=d;best=h.r}}return best}
 function paintSites(ctx,m,sz,dpr,z,blocked){
   const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin()),scale=m.getZoomScale(z,0),radius=Math.max(.9,Math.min(2,.9+(z-4)*.15));
   const hit=[],cells=new Set(),gap=Math.max(2,radius*1.25);
@@ -349,18 +380,19 @@ function paintComp(ctx,c,x,y,T,k){
   ctx.globalAlpha=1;
 }
 const tiles=new Map();let tilePx=0,tileGen='';
-const TILE_CAP=12e6;
+const TILE_CAP=isMobile?3e6:12e6;
+function clearTiles(){for(const old of tiles.values()){old.width=0;old.height=0}tiles.clear();tilePx=0}
 function drawTile(ctx,c,x,y,T,dpr){
   const dev=T*dpr;
   if(dev>300){paintComp(ctx,c,x,y,T,dpr);return}
-  const gen=S.ver+'|'+S.pathGen+'|'+S.theme+'|'+dpr;if(gen!==tileGen){tiles.clear();tilePx=0;tileGen=gen}
+  const gen=S.ver+'|'+S.pathGen+'|'+S.theme+'|'+dpr;if(gen!==tileGen){clearTiles();tileGen=gen}
   const b=Math.max(8,Math.ceil(2**(Math.ceil(Math.log2(dev)*4)/4))),key=c.k*512+b;
   let cv=tiles.get(key);
   if(cv){tiles.delete(key);tiles.set(key,cv)}
   else{
     cv=document.createElement('canvas');cv.width=cv.height=b;paintComp(cv.getContext('2d'),c,0,0,b/dpr,dpr);
     tiles.set(key,cv);tilePx+=b*b;
-    for(const [k2,old] of tiles){if(tilePx<=TILE_CAP)break;tiles.delete(k2);tilePx-=old.width*old.height}
+    for(const [k2,old] of tiles){if(tilePx<=TILE_CAP)break;tiles.delete(k2);tilePx-=old.width*old.height;old.width=0;old.height=0}
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(cv,x,y,T,T);
 }
@@ -384,7 +416,7 @@ const Glyphs = L.Layer.extend({
   requestDraw(){if(!this._c||this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.draw()})},
   draw(){
     if (!S.F||!this._map) return;
-    const m = this._map, sz = m.getSize(), dpr = Math.min(devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
+    const m = this._map, sz = m.getSize(), dpr = mapDpr(), c = this._c, z = m.getZoom();
     const cw=Math.round(sz.x*dpr),ch=Math.round(sz.y*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0,0]));
     const ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height);
@@ -393,6 +425,7 @@ const Glyphs = L.Layer.extend({
     const covered=(x,y,w,h)=>rect&&x+w+8>rect.left-base.left&&x-8<rect.right-base.left&&y+h+8>rect.top-base.top&&y-8<rect.bottom-base.top;
     const blocked=(x,y,r)=>covered(x-r,y-r,2*r,2*r);
     paintSites(ctx,m,sz,dpr,z,blocked);
+    paintGlobalSites(ctx,m,sz,dpr,z,blocked);
     const lay=layoutAt(m,z),g=lay.g,sc=g/100,rows=S.F.rows,items=[];this._layout=lay;
     const origin=m.containerPointToLayerPoint([0,0]).add(m.getPixelOrigin());
     for(const p of lay.positions){
@@ -438,13 +471,14 @@ map.on('click',e=>{if(!card.hidden)return closeCard();const h=pick(e.containerPo
     if(h.comp!=null)return openComp(S.comps[h.comp]);
     if(p.kind==='point'&&p.ids.length===1)return openCard(p.ids[0]);
     return openLoc(p)}
+  const g=pickGlobalSite(e.containerPoint);if(g)return openGlobalSite(g);
   const r=pickSite(e.containerPoint);r?openSite(r):closeCard()});
 if (!matchMedia('(pointer:coarse)').matches) { let q = false;
-  map.on('mousemove', e => { if (q) return; q = true; requestAnimationFrame(() => { q = false; map.getContainer().style.cursor = pick(e.containerPoint)||pickSite(e.containerPoint)?'pointer':''; }); }); }
+  map.on('mousemove', e => { if (q) return; q = true; requestAnimationFrame(() => { q = false; map.getContainer().style.cursor = pick(e.containerPoint)||pickGlobalSite(e.containerPoint)||pickSite(e.containerPoint)?'pointer':''; }); }); }
 
 const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
-const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.compSel=null;S.locSel=null};
+const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.globalSel=null;S.compSel=null;S.locSel=null};
 function openCard(i){
   S.need?.([i],()=>S.sel===i&&openCard(i));
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
@@ -505,6 +539,15 @@ function paintThumbs(){
     for(;k<list.length&&performance.now()-t<8;k++){const cv=list[k],size=cv.clientWidth||52;cv.width=cv.height=Math.round(size*dpr);paintComp(cv.getContext('2d'),S.comps[+cv.parentElement.dataset.comp],0,0,size,dpr)}
     if(k<list.length)requestAnimationFrame(step)};
   step();
+}
+function openGlobalSite(r){
+  setCard('site');S.globalSel=S.globalSites.find(a=>a.r===r);
+  const title=r[3]||r[4]||r[2]||'Rock-art site';
+  const place=[r[4],r[2]].filter(Boolean).join(', ');
+  const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
+  const query=r[3]||r[4]||r[2]||'';
+  card.innerHTML=`<div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(r[5])} ${r[5]===1?'motif':'motifs'} · ${esc(when)}${place?' · '+esc(place):''}</p><div class="row acts">${query?act('data-nav','Open in vector library','vector','/vectors/?q='+encodeURIComponent(query)):''}</div></div>`;
+  card.hidden=false;dock();layer.draw();
 }
 function openSite(r){
   setCard('site');S.siteSel=S.register.find(a=>a.r===r);
@@ -601,7 +644,7 @@ track.addEventListener('pointerdown',e=>{if(e.target===A||e.target===B)return;co
 track.addEventListener('pointermove',e=>{if(rangeDrag){rangeDrag.value=trackYear(e);onRange({target:rangeDrag})}});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(event,()=>{rangeDrag=null});
 function hist(){
-  const cv = $('hist'), w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1; if (!w || !S.F) return;
+  const cv = $('hist'), w = cv.clientWidth, h = cv.clientHeight, dpr = mapDpr(); if (!w || !S.F) return;
   cv.width = w * dpr; cv.height = h * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   const N = 90, bins = Array.from({length:N}, () => [0,0,0,0,0]);
   S.F.rows.forEach((r, i) => { if (!drawn(i) || !S.fam[r[6]]) return; const a = Math.max(0, Math.floor((r[13] + 9000) / 100)), b = Math.min(N - 1, Math.floor((Math.min(r[14], -1) + 9000) / 100)), wgt = 1 / (b - a + 1);
@@ -614,7 +657,7 @@ function hist(){
 }
 // Any change to what is visible (filters, newly loaded tracings) gets a new version: layouts and tiles follow it.
 let rq = false; const refresh = () => { S.ver++; if (rq) return; rq = true; requestAnimationFrame(() => { rq = false;
-  if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r))closeCard();
+  if(S.sel!=null&&!visible(S.sel)||S.siteSel&&!siteVisible(S.siteSel.r)||S.globalSel&&!globalSiteVisible(S.globalSel.r))closeCard();
   else if(S.compSel!=null){prep();const c=S.comps[S.compSel];c.vis.length?openComp(c):closeCard()}
   else if(S.locSel)openLoc(S.locSel);
   else layer.draw();
@@ -622,7 +665,7 @@ let rq = false; const refresh = () => { S.ver++; if (rq) return; rq = true; requ
 
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const topInset=()=>document.querySelector('.pg-bar')?.offsetHeight||0;
-const fit = (anim = true) => map.fitBounds([[54.6, 4.6],[71.2, 31.2]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
+const fit = (anim = true) => map.fitBounds([[-52, -165],[72, 175]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
 $('fit').addEventListener('click',()=>fit());
 const restyle = () => { if(frameReady)frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);tokens(); if (land) land.setStyle(styleLand); hist(); if(S.locSel&&!card.hidden)paintThumbs(); layer.draw(); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
@@ -642,11 +685,14 @@ const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.st
 // Registered sites are context, not needed to draw the tracings: they load alongside without holding the map back.
 get('/reconstructions/sources.json').then(ids=>{S.relief=new Set(ids);if(S.compSel!=null)openComp(S.comps[S.compSel])}).catch(()=>{});
 const registerReady=get('/register.json').then(register=>{S.register=register.rows.map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});registerCount();layer.requestDraw()}).catch(err=>{console.error(err)});
-Promise.all([get('/outline.json'), get('/figures.json'), get('/excluded-figures.json'),get('/review-figures.json'),get('/scenes.json').catch(err=>{console.error(err);return {scenes:[]}})]).then(([outline, F, excluded, review, scenes]) => {
+get('/global-sites.json').then(gs=>{S.globalSites=(gs.rows||[]).map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});layer.requestDraw()}).catch(err=>{console.error(err)});
+const coreData=Promise.all([get('/figures.json'), get('/excluded-figures.json'), get('/review-figures.json')]).then(([F, excluded, review]) => {
   for(const r of F.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=F.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
+  return {F, excluded, review};
+});
+window.petroglyfSharedData = coreData;
+Promise.all([get('/outline.json'), coreData, get('/scenes.json').catch(err=>{console.error(err);return {scenes:[]}})]).then(([outline, {F, excluded, review}, scenes]) => {
   S.excluded = new Set(Object.keys(excluded));
-  const ru = outline.features.find(f => f.properties.c === 'RU');
-  if (ru) ru.geometry.coordinates = ru.geometry.coordinates.filter(p => !(p[0].length === 5 && p[0].every(([x,y]) => y > 70.9 && y < 71.4 && (x === 1.5 || x === 33.5))));
   land = L.geoJSON(outline, {pane:'land', interactive:false, style:styleLand}).addTo(map);
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   buildPlaces(F, Array.isArray(scenes.scenes)?scenes.scenes:[]);

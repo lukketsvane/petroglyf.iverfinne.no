@@ -98,8 +98,11 @@ const share=()=>{const state={fam:active.slice(),a:from,b:to};session.set(SHARED
 const inTime=a=>a.r[14]>=from&&a.r[13]<=to;
 const search=$('formSearch');
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const isMobile=matchMedia('(pointer:coarse)').matches||Math.min(screen.width||999,screen.height||999)<=768||/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const MAX_CANVAS_PX=isMobile?1200000:8000000,MAX_SPRITES=isMobile?0:256,MAX_LP=isMobile?450:1800,HI_RES_G=isMobile?220:140,MAX_HI_SHARDS=isMobile?2:6,MAX_INFLIGHT=isMobile?1:2;
 let terms=[];
-const inScope=a=>(a.b!=null||scope||terms.length||$('arrange').value!=='best')&&(!scope||scope.has(a.r[17]))&&terms.every(t=>a.search.includes(t));
+const searchOf=a=>a.search??(a.search=normalize([a.r[4],F.regions[a.r[5]],FAM[a.r[6]],F.families[a.r[6]],F.motif_classes[a.r[7]],a.r[17]].join(' ')));
+const inScope=a=>(a.b!=null||scope||terms.length||$('arrange').value!=='best')&&(!scope||scope.has(a.r[17]))&&terms.every(t=>searchOf(a).includes(t));
 function setSearch(value){
  search.value=value;terms=normalize(value).split(' ').filter(Boolean);
 }
@@ -107,7 +110,9 @@ function writeLink(){
  if(!embedded||scope)return;
  parent.postMessage({type:'ha:formLink',query:search.value.trim(),sort:$('arrange').value,state:{fam:active,a:from,b:to}},location.origin);
 }
-const cell=104,span=84,assets=new Map(),pointers=new Map();
+const cell=104,span=84,assets=new Map(),lpCache=new Map(),pointers=new Map();
+function clearAssets(){for(const c of assets.values()){c.width=0;c.height=0}assets.clear()}
+function clearPaths(){for(const a of lpCache.values())a.lp=null;lpCache.clear()}
 // Arrangements: columns follow the first measure, each column is ordered by the second.
 const sim=k=>a=>a.m[k]??0;
 const ARRANGE={best:['best',a=>a.b??1e6,a=>a.b??1e6],similarity:['similarity',sim(7),sim(8)],date:['date',dim.date[1],sim(8)],place:['place',dim.longitude[1],a=>-a.r[0]],family:['family',dim.family[1],sim(8)],shape:['shape',dim.ratio[1],dim.density[1]]};
@@ -139,10 +144,20 @@ function arrange(first=false){
 function fit(){stopMomentum();if(!all.length)return;const h=usableH();const z=Math.max(.015,Math.min(2,(W-24)/(columns*cell),(h-24)/(rows*cell)));cam={x:(W-columns*cell*z)/2,y:(h-rows*cell*z)/2,z};render()}
 let cameraSaveTimer=0;function queueCameraSave(){if(!cameraSaveTimer)cameraSaveTimer=setTimeout(()=>{cameraSaveTimer=0;saveCamera()},120)}
 function render(){constrain();if(!dirty){dirty=true;requestAnimationFrame(()=>{draw();queueCameraSave()})}}
-const shape=a=>a.path||a.lp||(a.lite?a.lp=new Path2D(a.lite):null);
+function shape(a){
+ if(a.path)return a.path;
+ if(a.lp){lpCache.delete(a.i);lpCache.set(a.i,a);return a.lp}
+ if(!a.lite)return null;
+ try{a.lp=new Path2D(a.lite)}catch{a.lite='';return null}
+ lpCache.set(a.i,a);
+ if(lpCache.size>MAX_LP){const [k,old]=lpCache.entries().next().value;lpCache.delete(k);old.lp=null}
+ return a.lp;
+}
 function sprite(a,ink,n=48){
- const key=n+ink+':'+a.i+(a.path?'':'~');if(assets.has(key))return assets.get(key);
- const c=document.createElement('canvas');c.width=c.height=n;const s=c.getContext('2d');s.setTransform(n/100,0,0,n/100,0,0);s.fillStyle=ink;s.fill(shape(a),'evenodd');if(assets.size>12000)assets.delete(assets.keys().next().value);assets.set(key,c);return c;
+ const key=n+ink+':'+a.i+(a.path?'':'~');const hit=assets.get(key);if(hit){assets.delete(key);assets.set(key,hit);return hit}
+ const c=document.createElement('canvas');c.width=c.height=n;const s=c.getContext('2d');s.setTransform(n/100,0,0,n/100,0,0);s.fillStyle=ink;s.fill(shape(a),'evenodd');
+ if(assets.size>=MAX_SPRITES){const [k,old]=assets.entries().next().value;assets.delete(k);old.width=0;old.height=0}
+ assets.set(key,c);return c;
 }
 function draw(){
  dirty=false;const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),paper=css.getPropertyValue('--paper').trim();
@@ -150,7 +165,7 @@ function draw(){
  const colors=Array.from({length:5},(_,f)=>css.getPropertyValue('--f'+f).trim()||ink);const {x,y,z}=cam,c=cell*z,g=span*z;if(!items.length)return;
  const c0=Math.max(0,Math.floor(-x/c)),c1=Math.min(columns-1,Math.floor((W-x)/c)),r0=Math.max(0,Math.floor(-y/c)),r1=Math.min(rows-1,Math.floor((H-y)/c));
  // Overview: one square per form, one fill per motif colour.
- if(g<4){
+ if(g<(isMobile?8:4)){
   const d=Math.max(1,g*.6),marks=colors.map(()=>new Path2D()),faint=colors.map(()=>new Path2D());
   for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){const a=items[j]?.[k];if(!a)continue;(sel&&sel!==a?faint:marks)[a.r[6]].rect(x+(j+.5)*c-d/2,y+(k+.5)*c-d/2,d,d)}
   colors.forEach((col,f)=>{ctx.fillStyle=col;ctx.globalAlpha=.22;ctx.fill(faint[f]);ctx.globalAlpha=1;ctx.fill(marks[f])});
@@ -160,18 +175,39 @@ function draw(){
  for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){
   const a=items[j]?.[k];if(!a)continue;const color=colors[a.r[6]]||ink;const left=x+(j+.5)*c-g/2,top=y+(k+.5)*c-g/2;
   ctx.globalAlpha=sel&&sel!==a?.22:1;
-  if(!a.path&&g>=40)want.add(Math.floor(a.i/1000));
+  if(!a.path&&g>=HI_RES_G)want.add(Math.floor(a.i/1000));
   const sh=shape(a);
   if(!sh){if(color!==last){ctx.fillStyle=last=color}const d=Math.max(1,g*.45);ctx.fillRect(left+(g-d)/2,top+(g-d)/2,d,d)}
-  else if(g<25)ctx.drawImage(sprite(a,color,g<12?20:48),left,top,g,g);
+  else if(MAX_SPRITES>0&&g<25)ctx.drawImage(sprite(a,color,g<12?20:48),left,top,g,g);
   else{if(color!==last){ctx.fillStyle=last=color}ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(sh,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
  }
- ctx.globalAlpha=1;for(const p of want)page(p);want.clear();
+ ctx.globalAlpha=1;if(want.size){for(const p of want)queuePage(p);want.clear()}
 }
-// Every form starts as a light silhouette; its full tracing arrives by page (1,000 figures) once it is drawn large.
-const want=new Set(),pages=[];let byIndex=[];
-function page(p){if(pages[p])return;pages[p]=get('thumbs-'+p+'.json').then(list=>{list.forEach((d,k)=>{const a=byIndex[p*1000+k];if(a&&d)a.path=new Path2D(d)});render()}).catch(e=>console.error(e))}
-function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
+// Every form starts as a light silhouette; full tracings arrive on demand only when zoomed in close, with bounded concurrency and LRU eviction.
+const want=new Set(),shardLru=new Map(),shardQueue=[];let inFlight=0,byIndex=[];
+function evictShards(){
+ while(shardLru.size>MAX_HI_SHARDS){
+  const [p,list]=shardLru.entries().next().value;shardLru.delete(p);
+  for(const a of list)a.path=null;
+ }
+}
+function queuePage(p){
+ if(shardLru.has(p)){const v=shardLru.get(p);shardLru.delete(p);shardLru.set(p,v);return}
+ if(shardQueue.includes(p))return;
+ shardQueue.push(p);pumpPages();
+}
+function pumpPages(){
+ while(inFlight<MAX_INFLIGHT&&shardQueue.length){
+  const p=shardQueue.shift();if(shardLru.has(p))continue;
+  inFlight++;
+  get('thumbs-'+p+'.json').then(list=>{
+   const touched=[];
+   list.forEach((d,k)=>{const a=byIndex[p*1000+k];if(a&&d){try{a.path=new Path2D(d);touched.push(a)}catch{}}});
+   shardLru.set(p,touched);evictShards();render();
+  }).catch(e=>console.error(e)).finally(()=>{inFlight--;pumpPages()});
+ }
+}
+function resize(){const old=center();W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;let d=Math.min(devicePixelRatio||1,isMobile?1.5:2);if(W*H*d*d>MAX_CANVAS_PX)d=Math.max(1,Math.sqrt(MAX_CANVAS_PX/(W*H)));D=d;cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c=center();cam.x+=c.x-old.x;cam.y+=c.y-old.y;render()}
 function zoom(x,y,f){const z=Math.max(.015,Math.min(12,cam.z*f)),ratio=z/cam.z;cam.x=x-(x-cam.x)*ratio;cam.y=y-(y-cam.y)*ratio;cam.z=z;render()}
 let moved=false,down=null,velocity={x:0,y:0,t:0},momentum=0,lastTap=null;
 const point=e=>({x:e.clientX,y:e.clientY});
@@ -269,18 +305,27 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
   }
  }
  if(e.data.type==='ha:activate'){if(e.data.theme==='dark'||e.data.theme==='light')document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme;resize();render()}
+ if(e.data.type==='ha:deactivate'){clearAssets();clearPaths();for(const list of shardLru.values())for(const a of list)a.path=null;shardLru.clear();shardQueue.length=0}
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state,n=validFam(v.fam),a=Number.isFinite(v.a)?v.a:-9000,b=Number.isFinite(v.b)?v.b:0;
   const changed=n.some((v,i)=>v!==active[i])||a!==from||b!==to;active=n;from=a;to=b;session.set(SHARED,{fam:active,a:from,b:to});if(loaded&&changed){filters();arrange()}}
 });
 addEventListener('pagehide',saveCamera);
-addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{assets.clear();render()});new MutationObserver(()=>{assets.clear();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
+addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{clearAssets();render()});new MutationObserver(()=>{clearAssets();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
-Promise.all([get('figures.json'),get('shape-metrics.json'),get('excluded-figures.json'),get('review-figures.json'),get('forms-lite.json').catch(()=>[]),get('best-figures.json').catch(()=>({order:[]}))]).then(([f,m,excluded,review,lite,best])=>{
+(async()=>{
+ const sharedData=embedded&&parent.petroglyfSharedData?await parent.petroglyfSharedData.catch(()=>null):null;
+ const f=sharedData?.F||await get('figures.json');
+ const excluded=sharedData?.excluded||await get('excluded-figures.json');
+ const review=sharedData?.review||await get('review-figures.json');
+ const best=await get('best-figures.json').catch(()=>({order:[]}));
+ const m=await get('shape-metrics.json');
+ const lite=await get('forms-lite.json').catch(()=>[]);
  F=f;const junk=f.motif_classes.indexOf('non_motif_artifact');
  if(m.rows.length!==f.rows.length)throw Error('Dataset length mismatch');
- for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
- all=f.rows.flatMap((r,i)=>r[7]===junk||Object.hasOwn(excluded,r[17])?[]:[{r,i,m:m.rows[i],path:null,lite:lite[i]||'',search:normalize([r[4],f.regions[r[5]],FAM[r[6]],f.families[r[6]],f.motif_classes[r[7]],r[17]].join(' '))}]);byIndex=[];for(const a of all)byIndex[a.i]=a;const rank=new Map(best.order.map((id,k)=>[id,k]));for(const a of all)if(rank.has(a.r[17]))a.b=rank.get(a.r[17]);
+ if(!sharedData)for(const r of f.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=f.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
+ all=[];for(let i=0;i<f.rows.length;i++){const r=f.rows[i];if(r[7]===junk||Object.hasOwn(excluded,r[17]))continue;all.push({r,i,m:m.rows[i],path:null,lp:null,lite:lite[i]||'',search:null})}
+ byIndex=[];for(const a of all)byIndex[a.i]=a;const rank=new Map(best.order.map((id,k)=>[id,k]));for(const a of all)if(rank.has(a.r[17]))a.b=rank.get(a.r[17]);
  filters();arrange(true);loaded=true;saveCamera();if(embedded)parent.postMessage({type:'ha:ready'},location.origin);
-}).catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
+})().catch(e=>{console.error(e);$('status').textContent='Could not load forms'});
 })();
 </script></body></html>
