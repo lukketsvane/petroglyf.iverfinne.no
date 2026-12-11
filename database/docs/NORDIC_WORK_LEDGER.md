@@ -823,3 +823,15 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **80,370** single-`<path>` tracings across **133** collections and **317** gzipped chunks (preserving all concurrent uncommitted waves and similarity v4 files untouched).
 - Rebuilt `website/public/vector-data/metadata.json.gz` (`693,694 B` gzipped, `80,370/80,370` items matched, `46` countries, `328` regions, `4,217` sites, `5` families, `94` classes, `106` periods, `19` techniques, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
 - Verified committed `database/` unit tests (**137/137 PASS, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), `node tests/reconstruction-view.mjs` (**17/17 PASS**), and `website/tests/research-site.mjs` metadata parity/policy assertions up to line 139 (`80,370/80,370`, `policy_hits: 0`; line 140 similarity manifest check expects untouched `56,284` snapshot).
+
+
+## 2026-12-11 / Rolling Checkpoint 11: Multi-region waves & Tamil Nadu / Ireland expansion (83,971 vectors)
+
+- Promoted and appended 16 verifier-approved supplement waves (`+3,601` single-`<path>` SVGs, `0` ID/geometry collisions, `0` policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - South Asia & Near East/Ladakh (`+1,169`): `south-asia-tamil-nadu-2026-wave1` (`1,080` IN), `near-east-ladakh-arabia-oa-wave1` (`76` IN/IR/SA), and `upper-indus-vernier-ladakh-wave1` (`13` IN).
+  - Atlantic Europe (`+832`): `ireland-megalithic-1984-wave1` (`832` IE, Brennan 1984 *The Stars and the Stones*).
+  - Siberia, Ural, Altai & Caucasus (`+1,225`): `siberia-devlet-2011-wave1` (`466` RU), `caucasus-dagestan-1976-wave1` (`187` RU), `ural-pisanitsa-2011-wave1` (`140` RU), `siberia-zaika-angara-2012-wave1` (`122` RU), `siberia-ulug-khem-1990-wave1` (`99` RU), `siberia-boyarskaya-1976-wave1` (`84` RU), `altai-kubarev-1992-wave1` (`71` RU), `siberia-esin-chariots-2012-wave1` (`38` RU), and `siberia-chukotka-pegtymel-wave1` (`18` RU).
+  - Oceania & Andes (`+375`): `oceania-batch2-wave1` (`155` AU/NC), `andes-boman-strube-wave1` (`135` AR/CL), and `australia-arnhem-spearthrowers-wave1` (`85` AU).
+  - Live `website/public/vector-data/index.json` total: **83,971** single-`<path>` tracings across **149** collections and **333** gzipped chunks (preserving all concurrent uncommitted waves and similarity v4 files untouched).
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`720,717 B` gzipped, `83,971/83,971` items matched, `51` countries, `349` regions, `4,780` sites, `6` families, `95` classes, `119` periods, `26` techniques, `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified committed `database/` unit tests (**137/137 PASS, 0 errors, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), and `node tests/reconstruction-view.mjs` (**17/17 PASS**).
