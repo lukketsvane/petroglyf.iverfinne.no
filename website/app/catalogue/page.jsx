@@ -12,7 +12,6 @@ export default function Page() {
   }
   return <main className="catalogue">
     <div className="catalogue-content">
-      <h1>Catalogue</h1>
       <Catalogue manifest={manifest}/>
     </div>
   </main>;

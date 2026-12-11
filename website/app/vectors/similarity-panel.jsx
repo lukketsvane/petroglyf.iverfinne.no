@@ -226,9 +226,7 @@ export default function SimilarityPanel({
                   <div className="vector-sim-card-body">
                     <strong>{nbTitle}</strong>
                     <span className="vector-sim-card-meta">
-                      {[nbMeta?.site && nbMeta.site !== nbTitle ? nbMeta.site : '', nbCountry, nbGroup]
-                        .filter(Boolean)
-                        .join(' · ')}
+                      {nbCountry || nbGroup}
                     </span>
                     <div className="vector-sim-scores" aria-label="Similarity scores">
                       <span>{`Combined ${pct(item.combined)}`}</span>

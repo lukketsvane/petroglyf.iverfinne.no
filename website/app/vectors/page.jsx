@@ -12,7 +12,6 @@ export default function Page() {
     throw new Error('Invalid vector index');
   }
   return <main className="catalogue"><div className="catalogue-content vector-content">
-    <h1>Download vectors</h1>
     <Vectors index={index}/>
   </div></main>;
 }

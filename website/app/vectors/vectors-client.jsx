@@ -175,59 +175,61 @@ function countSubPaths(pathD) {
   return matches ? matches.length : 0;
 }
 
-function formatCardTitle(id, rawLabel, meta, groupKey) {
-  const label = (rawLabel || '').trim();
-  const siteLabel = meta?.site || '';
-  const classLabel = meta?.motifClass && !isGenericLabel(meta.motifClass)
-    ? humanizeToken(meta.motifClass)
-    : '';
-  if (groupKey !== 'figures' && !isGenericLabel(label) && label.toLocaleLowerCase() !== classLabel.toLocaleLowerCase()) {
-    if (siteLabel && !label.toLocaleLowerCase().includes(siteLabel.toLocaleLowerCase()) && label.length < 48) {
-      return `${siteLabel} — ${label}`;
-    }
-    return label;
-  }
-  if (siteLabel && classLabel) return `${siteLabel} — ${classLabel}`;
-  if (siteLabel) return !isGenericLabel(label) ? `${siteLabel} — ${label}` : siteLabel;
-  return classLabel || (!isGenericLabel(label) ? label : '') || label || id;
+function cleanPlaceName(raw) {
+  if (!raw) return '';
+  const cleaned = String(raw).trim()
+    .replace(/\s*\((?:[^()]*\b(?:18\d\d|19\d\d|20\d\d|p\.\s*\d+|pp\.\s*\d+|pdf|fig\.|figs\.|pl\.|plate|tafel|tab\.|vol\.|part\s+[ivx]+)\b[^()]*)\)\s*$/gi, '')
+    .replace(/^(.+?)\s+\/\s+[^/]+\b\d+:\d+\s*$/u, '$1')
+    .replace(/\s*\([^()]{28,}\)\s*$/, '')
+    .trim();
+  return cleaned || String(raw).trim();
 }
 
-function buildMetaBadges(meta, title) {
-  if (!meta) return [];
-  const badges = [];
-  const inTitle = text => Boolean(text && title && title.toLocaleLowerCase().includes(text.toLocaleLowerCase()));
-  const countryText = formatCountry(meta.country);
-  if (countryText && !inTitle(countryText)) {
-    badges.push({text: countryText, filterKind: 'country', filterValue: meta.country});
-  }
-  if (meta.region && meta.region !== countryText && meta.region !== meta.site && !inTitle(meta.region)) {
-    badges.push({text: meta.region, filterKind: null, filterValue: ''});
-  }
-  const dateText = formatDateRange(meta.dateFrom, meta.dateTo);
-  const periodText = humanizeToken(meta.period);
-  if (periodText && dateText && !periodText.includes(dateText)) {
-    badges.push({text: `${periodText} (${dateText})`, filterKind: null, filterValue: ''});
-  } else if (periodText || dateText) {
-    badges.push({text: periodText || dateText, filterKind: null, filterValue: ''});
-  }
-  const clsText = !isGenericLabel(meta.motifClass) ? humanizeToken(meta.motifClass) : '';
-  const famText = !isGenericLabel(meta.family) ? formatFamily(meta.family) : '';
-  if (clsText && !inTitle(clsText)) {
-    if (!EXCLUDED_CLASSES.has(meta.motifClass)) {
-      badges.push({text: clsText, filterKind: 'class', filterValue: meta.motifClass});
-    } else {
-      badges.push({text: clsText, filterKind: 'query', filterValue: clsText});
-    }
-  } else if (famText && !inTitle(famText)) {
-    badges.push({text: famText, filterKind: 'family', filterValue: meta.family});
-  }
-  if (meta.technique) {
-    badges.push({text: humanizeToken(meta.technique), filterKind: 'tech', filterValue: meta.technique});
-  }
-  if (meta.locator && !inTitle(meta.locator)) {
-    badges.push({text: meta.locator, filterKind: null, filterValue: ''});
-  }
-  return badges;
+function cleanFallbackLabel(raw) {
+  if (!raw) return '';
+  return String(raw).trim()
+    .replace(/\s*\[[^\]]*\]\s*/g, ' ')
+    .replace(/\s*\((?:[^()]*\b(?:18\d\d|19\d\d|20\d\d|p\.\s*\d+|pdf|fig\.|figs\.|pl\.|plate|tafel|tab\.|shfa_|unimus:)[^()]*)\)\s*/gi, ' ')
+    .replace(/[,;—-]?\s*(?:pdf\s*)?p\.\s*\d+(?:[,;\s]+m(?:otif)?\s*[#c]?\d+)?\s*$/i, '')
+    .replace(/[,;—-]?\s*(?:motif|monochrome tracing)\s*[#c]?\d+\s*$/i, '')
+    .replace(/\s+#\d+\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatCardTitle(id, rawLabel, meta) {
+  const rawSite = meta?.site || '';
+  const site = cleanPlaceName(rawSite);
+  const country = formatCountry(meta?.country);
+  if (site && !/^plate\s+\d+$/i.test(site)) return site;
+  if (site && country) return `${country} — ${site}`;
+  const region = cleanPlaceName(meta?.region || '').split(' — ')[0].trim();
+  if (region) return region;
+  const cleanedLabel = cleanFallbackLabel(rawLabel);
+  if (cleanedLabel && !isGenericLabel(cleanedLabel)) return cleanedLabel;
+  const classLabel = meta?.motifClass && !isGenericLabel(meta.motifClass)
+    ? humanizeToken(meta.motifClass).replace(/^quadruped other$/i, 'Quadruped')
+    : '';
+  return site || classLabel || country || id;
+}
+
+function formatCardSubtitle(meta, title) {
+  if (!meta) return '';
+  const parts = [];
+  const lowerTitle = (title || '').toLocaleLowerCase();
+  const country = formatCountry(meta.country);
+  if (country && !lowerTitle.includes(country.toLocaleLowerCase())) parts.push(country);
+
+  const clsRaw = !isGenericLabel(meta.motifClass) ? humanizeToken(meta.motifClass).replace(/^quadruped other$/i, 'Quadruped') : '';
+  const famRaw = !isGenericLabel(meta.family) ? formatFamily(meta.family) : '';
+  const periodRaw = meta.period ? humanizeToken(meta.period).replace(/\s*\([^()]*\)\s*/g, '').trim() : '';
+  const regionRaw = meta.region ? cleanPlaceName(meta.region).replace(/\s*\([^()]*\)\s*/g, '').split(' — ')[0].trim() : '';
+
+  const detail = [clsRaw, famRaw, periodRaw, regionRaw].find(
+    v => v && v.toLocaleLowerCase() !== country.toLocaleLowerCase() && !lowerTitle.includes(v.toLocaleLowerCase())
+  );
+  if (detail) parts.push(detail.charAt(0).toUpperCase() + detail.slice(1));
+  return parts.join(' · ');
 }
 
 function sortVectorRecords(records, sort, metadata, similarityScores) {
@@ -319,14 +321,11 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
   };
 
   const statusText = total
-    ? `Page ${format.format(page + 1)} of ${format.format(pageCount)} · ${format.format(start + 1)}–${format.format(Math.min(start + pageSize, total))} of ${format.format(total)}`
+    ? `${format.format(start + 1)}–${format.format(Math.min(start + pageSize, total))} of ${format.format(total)}`
     : 'No matching vectors';
 
   return <div className="catalogue-pagination" role="group" aria-label="Vector pages">
-    <div className="catalogue-pagination-nav">
-      {pageCount > 1 && <button type="button" disabled={page === 0} onClick={e => goTo(0, e.currentTarget)}>First</button>}
-      <button type="button" disabled={page === 0} onClick={e => goTo(page - 1, e.currentTarget)}>Previous</button>
-    </div>
+    <button type="button" disabled={page === 0} onClick={e => goTo(page - 1, e.currentTarget)} aria-label="Previous page">‹ Prev</button>
     <p role={announce ? 'status' : undefined}>{statusText}</p>
     {pageCount > 1 && <form className="catalogue-jump" onSubmit={e => {
       e.preventDefault();
@@ -334,16 +333,13 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
       if (Number.isFinite(parsed)) goTo(parsed - 1, e.currentTarget);
       else setJump(String(page + 1));
     }}>
-      <label htmlFor={`${idPrefix}-jump`}>Page
+      <label htmlFor={`${idPrefix}-jump`}><span className="catalogue-sr-only">Page</span>
         <input id={`${idPrefix}-jump`} type="number" min={1} max={pageCount} inputMode="numeric"
           value={jump} onChange={e => setJump(e.target.value)} aria-label="Jump to page"/>
       </label>
-      <button type="submit">Go</button>
+      <span className="catalogue-jump-total">/ {format.format(pageCount)}</span>
     </form>}
-    <div className="catalogue-pagination-nav">
-      <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(page + 1, e.currentTarget)}>Next</button>
-      {pageCount > 1 && <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(pageCount - 1, e.currentTarget)}>Last</button>}
-    </div>
+    <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(page + 1, e.currentTarget)} aria-label="Next page">Next ›</button>
   </div>;
 }
 
@@ -369,6 +365,7 @@ export default function Vectors({index}) {
   const [pivotHistory, setPivotHistory] = useState([]);
   const [inspectorTheme, setInspectorTheme] = useState('dark');
   const [sketchOpen, setSketchOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const [neighborRecords, setNeighborRecords] = useState([]);
   const [sketchRecords, setSketchRecords] = useState([]);
@@ -951,28 +948,40 @@ export default function Vectors({index}) {
     ? formatCardTitle(similarRecord[0], similarRecord[1], similarMeta, similarRecord[2])
     : activeSimilar;
 
+  const activeFilterCount = [group, activeCountry, activeFamily, activeClass, activeTech, activeScope, activeSort].filter(Boolean).length;
+
   return <>
-    <p className="catalogue-coverage"><strong>{`${format.format(index.total)} published vectors`}</strong>{` · ${format.format(coreCount)} core + ${format.format(supplementTotal)} additional tracings across ${format.format(supplements.length)} supplement archives.`}</p>
-    <div className="vector-downloads">
-      <div className="vector-downloads-bar">
-        <a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
-          rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>
-          {`Core ZIP (${format.format(coreCount)})`}
-        </a>
-        <a href={base + 'metadata.json.gz'} download="petroglyf-vector-metadata.json.gz">
-          Download rich metadata (JSON.GZ)
-        </a>
-        {selectedGroup?.archive && <a href={selectedGroup.archive.url} download>
-          {`${selectedGroup.archive.label} ZIP`}
-        </a>}
+    <div className="vector-topbar">
+      <div className="vector-heading">
+        <h1>Vectors</h1>
+        <span className="vector-count">{`${format.format(index.total)} published vectors`}</span>
+      </div>
+      <div className="vector-topbar-actions">
         <details className="vector-archives">
-          <summary>{`${format.format(supplements.length)} supplement archives (${format.format(supplementTotal)})`}</summary>
-          <ul className="vector-archive-list">
-            {supplements.map(item => <li key={item.key}>
-              <a href={item.archive.url} download>{item.archive.label}</a>
-              <span>{format.format(item.count)}</span>
-            </li>)}
-          </ul>
+          <summary>Archives</summary>
+          <div className="vector-archives-body">
+            <p className="vector-archives-lead">
+              {`${format.format(coreCount)} core vectors + ${format.format(supplementTotal)} additional tracings across ${format.format(supplements.length)} supplement archives.`}
+            </p>
+            <div className="vector-archives-primary">
+              <a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
+                rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>
+                {`Core collection ZIP (${format.format(coreCount)})`}
+              </a>
+              <a href={base + 'metadata.json.gz'} download="petroglyf-vector-metadata.json.gz">
+                Download rich metadata (JSON.GZ)
+              </a>
+              {selectedGroup?.archive && <a href={selectedGroup.archive.url} download>
+                {`${selectedGroup.archive.label} (ZIP)`}
+              </a>}
+            </div>
+            <ul className="vector-archive-list">
+              {supplements.map(item => <li key={item.key}>
+                <a href={item.archive.url} download>{item.archive.label}</a>
+                <span>{format.format(item.count)}</span>
+              </li>)}
+            </ul>
+          </div>
         </details>
         <button type="button" className="vector-sketch-launch" onClick={() => setSketchOpen(true)}>
           Sketch / SVG
@@ -980,61 +989,66 @@ export default function Vectors({index}) {
       </div>
     </div>
     <div className="catalogue-controls">
-      <label htmlFor="vector-search"><span className="catalogue-sr-only">Search by site, motif, or ID</span>
+      <label htmlFor="vector-search" className="vector-search-field"><span className="catalogue-sr-only">Search by site, motif, or ID</span>
         <input id="vector-search" type="search" value={query} placeholder="Search site, motif, or ID…" onChange={event => { setQuery(event.target.value); setPage(0); }}/>
       </label>
-      <label htmlFor="vector-group"><span className="catalogue-sr-only">Collection</span>
-        <select id="vector-group" value={group} onChange={event => { setGroup(event.target.value); setPage(0); }}>
-          <option value="">All collections ({format.format(index.total)})</option>
-          {index.groups.map(item => <option key={item.key} value={item.key}>{item.label} ({format.format(item.count)})</option>)}
-        </select>
-      </label>
-      <label htmlFor="vector-country"><span className="catalogue-sr-only">Country</span>
-        <select id="vector-country" value={activeCountry} disabled={!metadata}
-          onChange={event => { setCountry(event.target.value); setPage(0); }}>
-          <option value="">{metadata ? 'All countries' : (metaStatus === 'error' ? 'Unavailable' : 'Loading countries…')}</option>
-          {countryOptions.map(([code, count]) => <option key={code} value={code}>{formatCountry(code, {forSelect: true})} ({format.format(count)})</option>)}
-        </select>
-      </label>
-      <label htmlFor="vector-family"><span className="catalogue-sr-only">Motif family</span>
-        <select id="vector-family" value={activeFamily} disabled={!metadata}
-          onChange={event => { setFamily(event.target.value); setPage(0); }}>
-          <option value="">{metadata ? 'All families' : (metaStatus === 'error' ? 'Unavailable' : 'Loading families…')}</option>
-          {familyOptions.map(([fam, count]) => <option key={fam} value={fam}>{formatFamily(fam)} ({format.format(count)})</option>)}
-        </select>
-      </label>
-      <label htmlFor="vector-class"><span className="catalogue-sr-only">Motif class</span>
-        <select id="vector-class" value={activeClass} disabled={!metadata}
-          onChange={event => { setMotifClass(event.target.value); setPage(0); }}>
-          <option value="">{metadata ? 'All classes' : (metaStatus === 'error' ? 'Unavailable' : 'Loading classes…')}</option>
-          {classOptions.map(([cls, count]) => <option key={cls} value={cls}>{humanizeToken(cls)} ({format.format(count)})</option>)}
-        </select>
-      </label>
-      <label htmlFor="vector-tech"><span className="catalogue-sr-only">Technique</span>
-        <select id="vector-tech" value={activeTech} disabled={!metadata}
-          onChange={event => { setTech(event.target.value); setPage(0); }}>
-          <option value="">{metadata ? 'All techniques' : (metaStatus === 'error' ? 'Unavailable' : 'Loading techniques…')}</option>
-          {techOptions.map(([t, count]) => <option key={t} value={t}>{humanizeToken(t)} ({format.format(count)})</option>)}
-        </select>
-      </label>
-      <label htmlFor="vector-scope"><span className="catalogue-sr-only">Coverage</span>
-        <select id="vector-scope" value={activeScope} disabled={!metadata}
-          onChange={event => { setScope(event.target.value); setPage(0); }}>
-          <option value="">{metadata ? 'All records' : (metaStatus === 'error' ? 'Unavailable' : 'Loading coverage…')}</option>
-          <option value="coords">{`Georeferenced (${format.format(coordsCount)})`}</option>
-          <option value="dated">{`Dated (${format.format(datedCount)})`}</option>
-        </select>
-      </label>
-      <label htmlFor="vector-sort"><span className="catalogue-sr-only">Sort</span>
-        <select id="vector-sort" value={activeSort} onChange={event => { setSort(event.target.value); setPage(0); }}>
-          <option value="">Collection order</option>
-          {activeSimilar && <option value="similar">Similarity</option>}
-          <option value="site" disabled={!metadata}>Site A–Z</option>
-          <option value="oldest" disabled={!metadata}>Oldest first</option>
-          <option value="newest" disabled={!metadata}>Newest first</option>
-        </select>
-      </label>
-      {hasFilters && <button type="button" className="catalogue-clear" onClick={clearFilters}>Clear filters</button>}
+      <button type="button" className="vector-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(v => !v)}>
+        {activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'}
+      </button>
+      {hasFilters && <button type="button" className="catalogue-clear" onClick={clearFilters}>Clear</button>}
+      <div className="vector-filter-drawer" data-open={filtersOpen ? 'true' : 'false'}>
+        <label htmlFor="vector-group"><span className="catalogue-sr-only">Collection</span>
+          <select id="vector-group" value={group} onChange={event => { setGroup(event.target.value); setPage(0); }}>
+            <option value="">All collections ({format.format(index.total)})</option>
+            {index.groups.map(item => <option key={item.key} value={item.key}>{item.label} ({format.format(item.count)})</option>)}
+          </select>
+        </label>
+        <label htmlFor="vector-country"><span className="catalogue-sr-only">Country</span>
+          <select id="vector-country" value={activeCountry} disabled={!metadata}
+            onChange={event => { setCountry(event.target.value); setPage(0); }}>
+            <option value="">{metadata ? 'All countries' : (metaStatus === 'error' ? 'Unavailable' : 'Loading countries…')}</option>
+            {countryOptions.map(([code, count]) => <option key={code} value={code}>{formatCountry(code, {forSelect: true})} ({format.format(count)})</option>)}
+          </select>
+        </label>
+        <label htmlFor="vector-family"><span className="catalogue-sr-only">Motif family</span>
+          <select id="vector-family" value={activeFamily} disabled={!metadata}
+            onChange={event => { setFamily(event.target.value); setPage(0); }}>
+            <option value="">{metadata ? 'All families' : (metaStatus === 'error' ? 'Unavailable' : 'Loading families…')}</option>
+            {familyOptions.map(([fam, count]) => <option key={fam} value={fam}>{formatFamily(fam)} ({format.format(count)})</option>)}
+          </select>
+        </label>
+        <label htmlFor="vector-class"><span className="catalogue-sr-only">Motif class</span>
+          <select id="vector-class" value={activeClass} disabled={!metadata}
+            onChange={event => { setMotifClass(event.target.value); setPage(0); }}>
+            <option value="">{metadata ? 'All classes' : (metaStatus === 'error' ? 'Unavailable' : 'Loading classes…')}</option>
+            {classOptions.map(([cls, count]) => <option key={cls} value={cls}>{humanizeToken(cls)} ({format.format(count)})</option>)}
+          </select>
+        </label>
+        <label htmlFor="vector-tech"><span className="catalogue-sr-only">Technique</span>
+          <select id="vector-tech" value={activeTech} disabled={!metadata}
+            onChange={event => { setTech(event.target.value); setPage(0); }}>
+            <option value="">{metadata ? 'All techniques' : (metaStatus === 'error' ? 'Unavailable' : 'Loading techniques…')}</option>
+            {techOptions.map(([t, count]) => <option key={t} value={t}>{humanizeToken(t)} ({format.format(count)})</option>)}
+          </select>
+        </label>
+        <label htmlFor="vector-scope"><span className="catalogue-sr-only">Coverage</span>
+          <select id="vector-scope" value={activeScope} disabled={!metadata}
+            onChange={event => { setScope(event.target.value); setPage(0); }}>
+            <option value="">{metadata ? 'All records' : (metaStatus === 'error' ? 'Unavailable' : 'Loading coverage…')}</option>
+            <option value="coords">{`Georeferenced (${format.format(coordsCount)})`}</option>
+            <option value="dated">{`Dated (${format.format(datedCount)})`}</option>
+          </select>
+        </label>
+        <label htmlFor="vector-sort"><span className="catalogue-sr-only">Sort</span>
+          <select id="vector-sort" value={activeSort} onChange={event => { setSort(event.target.value); setPage(0); }}>
+            <option value="">Collection order</option>
+            {activeSimilar && <option value="similar">Similarity</option>}
+            <option value="site" disabled={!metadata}>Site A–Z</option>
+            <option value="oldest" disabled={!metadata}>Oldest first</option>
+            <option value="newest" disabled={!metadata}>Newest first</option>
+          </select>
+        </label>
+      </div>
     </div>
     {notice && (
       <div className="catalogue-alert vector-notice" role="status">
@@ -1067,49 +1081,37 @@ export default function Vectors({index}) {
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div> : <>
         <ul className="vector-grid">
-          {visible.map(([id, label, key, chunk]) => {
+          {visible.map(([id, label, , chunk]) => {
             const chunkKey = String(chunk);
             const data = cache.current[chunkKey]?.[id] ?? geometry[id];
             const isFailed = !data && failedSet.has(chunkKey);
-            const isCopied = copiedKey === `svg:${id}`;
             const meta = resolveMeta(metadata, id);
-            const title = formatCardTitle(id, label, meta, key);
-            const badges = buildMetaBadges(meta, title);
+            const title = formatCardTitle(id, label, meta);
+            const subtitle = formatCardSubtitle(meta, title);
             const simScore = similarityScores?.get(id);
             return <li key={id}>
-              {data ? <button type="button" className="vector-preview-btn" onClick={event => openInspector(id, event.currentTarget)}
-                aria-label={`Inspect vector: ${title}`}>
-                <svg viewBox={Array.isArray(data[0]) ? data[0].join(' ') : data[0]} role="img" aria-hidden="true">
-                  <path d={data[1]} fillRule={normalizeFillRule(data[2])}/>
-                </svg>
-              </button> : <div className="vector-placeholder" role="status">{isFailed ? 'Preview unavailable' : 'Loading preview…'}</div>}
-              <div className="vector-card-head">
-                <h2>{title}</h2>
-                {typeof simScore === 'number' && Number.isFinite(simScore) && (
-                  <span className="vector-sim-badge" title="Cosine morphological similarity">
-                    {`${Math.round(Math.max(0, Math.min(1, simScore)) * 100)}%`}
-                  </span>
-                )}
-              </div>
-              {badges.length > 0 && <div className="vector-meta" aria-label="Metadata">
-                {badges.slice(0, 3).map((badge, idx) => {
-                  if (!badge.filterKind) return <span key={`${idx}-${badge.text}`}>{badge.text}</span>;
-                  const pressed = (badge.filterKind === 'country' && activeCountry === badge.filterValue)
-                    || (badge.filterKind === 'family' && activeFamily === badge.filterValue)
-                    || (badge.filterKind === 'tech' && activeTech === badge.filterValue)
-                    || (badge.filterKind === 'class' && activeClass === badge.filterValue)
-                    || (badge.filterKind === 'query' && search === badge.filterValue.toLocaleLowerCase());
-                  return <button key={`${idx}-${badge.text}`} type="button" className="vector-chip"
-                    aria-pressed={pressed} onClick={() => handleChipClick(badge)}
-                    title={`Filter by ${badge.text}`}>{badge.text}</button>;
-                })}
-              </div>}
-              <div className="vector-actions">
-                <button type="button" disabled={!data} onClick={() => download(id, data)} aria-label={`Download SVG: ${title}`}>SVG</button>
-                <button type="button" disabled={!data} onClick={() => handleCopy(`svg:${id}`, buildSvgMarkup(data))}
-                  aria-label={`${isCopied ? 'Copied SVG' : 'Copy SVG'}: ${title}`}>{isCopied ? 'Copied' : 'Copy SVG'}</button>
-                {key === 'figures' && <Link className="vector-map-link" href={'/?figure=' + encodeURIComponent(id)} prefetch={false} aria-label={`Show on map: ${title}`}>Map</Link>}
-              </div>
+              <button
+                type="button"
+                className="vector-card-btn"
+                onClick={event => openInspector(id, event.currentTarget)}
+                aria-label={`Inspect ${title}${subtitle ? ` (${subtitle})` : ''}`}
+                title={title}
+              >
+                <span className="vector-thumb">
+                  {data ? <svg viewBox={Array.isArray(data[0]) ? data[0].join(' ') : data[0]} role="img" aria-hidden="true">
+                    <path d={data[1]} fillRule={normalizeFillRule(data[2])}/>
+                  </svg> : <span className="vector-placeholder" role="status">{isFailed ? 'Unavailable' : '…'}</span>}
+                  {typeof simScore === 'number' && Number.isFinite(simScore) && (
+                    <span className="vector-sim-badge" title="Cosine morphological similarity">
+                      {`${Math.round(Math.max(0, Math.min(1, simScore)) * 100)}%`}
+                    </span>
+                  )}
+                </span>
+                <span className="vector-caption">
+                  <h2>{title}</h2>
+                  {subtitle && <span className="vector-sub">{subtitle}</span>}
+                </span>
+              </button>
             </li>;
           })}
         </ul>

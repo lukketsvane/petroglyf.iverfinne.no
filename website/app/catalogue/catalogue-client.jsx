@@ -39,14 +39,11 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
   };
 
   const statusText = total
-    ? `Page ${format.format(page + 1)} of ${format.format(pageCount)} · ${format.format(start + 1)}–${format.format(Math.min(start + pageSize, total))} of ${format.format(total)}`
+    ? `${format.format(start + 1)}–${format.format(Math.min(start + pageSize, total))} of ${format.format(total)}`
     : 'No matching records';
 
   return <div className="catalogue-pagination" aria-label="Record pages" role="group">
-    <div className="catalogue-pagination-nav">
-      {pageCount > 1 && <button type="button" disabled={page === 0} onClick={e => goTo(0, e.currentTarget)}>First</button>}
-      <button type="button" disabled={page === 0} onClick={e => goTo(page - 1, e.currentTarget)}>Previous</button>
-    </div>
+    <button type="button" disabled={page === 0} onClick={e => goTo(page - 1, e.currentTarget)} aria-label="Previous page">‹ Prev</button>
     <p role={announce ? 'status' : undefined}>{statusText}</p>
     {pageCount > 1 && <form className="catalogue-jump" onSubmit={e => {
       e.preventDefault();
@@ -54,16 +51,13 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
       if (Number.isFinite(parsed)) goTo(parsed - 1, e.currentTarget);
       else setJump(String(page + 1));
     }}>
-      <label htmlFor={`${idPrefix}-jump`}>Page
+      <label htmlFor={`${idPrefix}-jump`}><span className="catalogue-sr-only">Page</span>
         <input id={`${idPrefix}-jump`} type="number" min={1} max={pageCount} inputMode="numeric"
           value={jump} onChange={e => setJump(e.target.value)} aria-label="Jump to page"/>
       </label>
-      <button type="submit">Go</button>
+      <span className="catalogue-jump-total">/ {format.format(pageCount)}</span>
     </form>}
-    <div className="catalogue-pagination-nav">
-      <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(page + 1, e.currentTarget)}>Next</button>
-      {pageCount > 1 && <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(pageCount - 1, e.currentTarget)}>Last</button>}
-    </div>
+    <button type="button" disabled={page >= pageCount - 1} onClick={e => goTo(page + 1, e.currentTarget)} aria-label="Next page">Next ›</button>
   </div>;
 }
 
@@ -218,15 +212,22 @@ export default function Catalogue({manifest}) {
   };
 
   return <>
-    <p className="catalogue-coverage">
-      <strong>{format.format(manifest.total)} public records</strong>{' · '}
-      {format.format(manifest.under_review)} under review. Each row represents a source observation.
-    </p>
-    <div className="catalogue-downloads">
-      <a href={base + 'catalogue.csv'} download>Complete CSV</a>
-      {category && <a href={fileUrl(category.file)} download>Category JSON</a>}
-      <Link href="/vectors/" prefetch={false}>Browse vectors</Link>
-      {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
+    <div className="catalogue-topbar">
+      <div className="catalogue-heading">
+        <h1>Catalogue</h1>
+        <span className="catalogue-count">{`${format.format(manifest.total)} records`}</span>
+      </div>
+      <div className="catalogue-topbar-actions">
+        <Link href="/vectors/" prefetch={false} className="catalogue-top-link">Vectors</Link>
+        <details className="catalogue-downloads-menu">
+          <summary>Downloads</summary>
+          <div className="catalogue-downloads-list">
+            <a href={base + 'catalogue.csv'} download>Complete catalogue (CSV)</a>
+            {category && <a href={fileUrl(category.file)} download>Current category (JSON)</a>}
+            {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
+          </div>
+        </details>
+      </div>
     </div>
     {category && <>
       <div className="catalogue-controls">
@@ -257,7 +258,7 @@ export default function Catalogue({manifest}) {
             </option>)}
           </select>
         </label>}
-        <label htmlFor="catalogue-search"><span className="catalogue-sr-only">Search by ID or classification</span>
+        <label htmlFor="catalogue-search" className="catalogue-search-field"><span className="catalogue-sr-only">Search by ID or classification</span>
           <span className="catalogue-search-wrap">
             <input id="catalogue-search" type="search" value={query} placeholder="Search ID or class…" autoComplete="off"
               spellCheck={false} onChange={event => {
@@ -283,10 +284,8 @@ export default function Catalogue({manifest}) {
         </label>
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
-      {filtered && <p className="catalogue-filter-summary" role="status">
-        {hasFilters
-          ? `${format.format(filtered.length)} of ${format.format(rows.length)} matching records`
-          : `${format.format(rows.length)} records in ${category.label ?? label(kind)}`}
+      {filtered && hasFilters && <p className="catalogue-filter-summary" role="status">
+        {`${format.format(filtered.length)} of ${format.format(rows.length)} matching records`}
         {activeClassification ? ` · class: ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
         {query.trim() ? ` · query: "${query.trim()}"` : ''}
         {sort ? ` · sorted by ${sort === 'id' ? 'Public ID A–Z' : sort === 'count' ? 'Reported count' : 'Classification A–Z'}` : ''}

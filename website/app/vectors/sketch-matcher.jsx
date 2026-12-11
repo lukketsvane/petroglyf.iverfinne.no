@@ -414,9 +414,7 @@ export default function SketchMatcher({
                         <div className="vector-sim-card-body">
                           <strong>{title}</strong>
                           <span className="vector-sim-card-meta">
-                            {[meta?.site && meta.site !== title ? meta.site : '', countryLabel, groupLabel]
-                              .filter(Boolean)
-                              .join(' · ')}
+                            {countryLabel || groupLabel}
                           </span>
                           <div className="vector-sim-scores">
                             <span>{`Match ${Math.round(Math.max(0, Math.min(1, score)) * 100)}%`}</span>

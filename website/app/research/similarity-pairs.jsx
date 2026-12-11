@@ -92,26 +92,31 @@ export default function SimilarityPairs({pairs}) {
           </div>
         )}
         <div className="pr-pair-sides">
-          {[pair.a, pair.b].map((side, idx) => <Link
-            key={side.id + '-' + idx}
-            href={'/vectors/?q=' + encodeURIComponent(side.id) + '&inspect=' + encodeURIComponent(side.id)}
-            prefetch={false}
-            className="pr-pair-side"
-          >
-            <span className="pr-pair-svg">
-              <svg viewBox={side.svg[0]} role="img" aria-label={side.familyLabel + (side.site ? ' from ' + side.site : '')}>
-                <path d={side.svg[1]} fill="currentColor" fillRule={side.svg[2]} />
-              </svg>
-            </span>
-            <span className="pr-pair-info">
-              <strong>{side.familyLabel}{side.motifClass ? ' · ' + side.motifClass : ''}</strong>
-              {side.site && <span className="pr-pair-site">{side.site}</span>}
-              <span className="pr-pair-sub">
-                {[side.country, side.group].filter(Boolean).join(' · ')}
+          {[pair.a, pair.b].map((side, idx) => {
+            const cleanSite = side.site
+              ? side.site
+                .replace(/\s*\([^()]*\b(?:18\d\d|19\d\d|20\d\d|p\.\s*\d+)\b[^()]*\)\s*$/i, '')
+                .replace(/^(.+?)\s+\/\s+[^/]+\b\d+:\d+\s*$/u, '$1')
+                .trim()
+              : '';
+            return <Link
+              key={side.id + '-' + idx}
+              href={'/vectors/?q=' + encodeURIComponent(side.id) + '&inspect=' + encodeURIComponent(side.id)}
+              prefetch={false}
+              className="pr-pair-side"
+            >
+              <span className="pr-pair-svg">
+                <svg viewBox={side.svg[0]} role="img" aria-label={side.familyLabel + (cleanSite ? ' from ' + cleanSite : '')}>
+                  <path d={side.svg[1]} fill="currentColor" fillRule={side.svg[2]} />
+                </svg>
               </span>
-              <code>{side.id}</code>
-            </span>
-          </Link>)}
+              <span className="pr-pair-info">
+                <strong>{side.familyLabel}{side.motifClass ? ' · ' + side.motifClass : ''}</strong>
+                {cleanSite && <span className="pr-pair-site">{cleanSite}</span>}
+                {side.country && <span className="pr-pair-sub">{side.country}</span>}
+              </span>
+            </Link>;
+          })}
         </div>
       </article>)}
     </div>
