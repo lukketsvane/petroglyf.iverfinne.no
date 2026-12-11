@@ -1,0 +1,298 @@
+import gzip
+import hashlib
+import json
+import math
+import re
+import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
+SUPPLEMENTS_DIR = REPO_ROOT / "website" / "public" / "vector-supplements"
+EXCLUSIONS_PATH = (
+    REPO_ROOT / "database" / ".local" / "swarm-dataset-v2" / "quality-auditor" / "confirmed_exclusions.json"
+)
+
+MIN_EXPECTED_TOTAL = 84264
+EXPECTED_FIGURES_COUNT = 19625
+EXPECTED_ARCHIVE_COUNT = 20302
+MIN_EXPECTED_GROUPS_COUNT = 150
+MIN_EXPECTED_CHUNKS_COUNT = 278
+MAX_METADATA_GZIP_BYTES = 1_500_000
+
+PROMOTED_WAVES = {
+    "central-asia-sher1980-wave1": {
+        "count": 253,
+        "sha256": "cddd9057f39dea064325128f7e9d58a02af307267d9f7c549981755a2f1a81ea",
+    },
+    "fezzan-ekade-ektab-1937-wave1": {
+        "count": 152,
+        "sha256": "c41cf839a71dd675fad78d0d5051e37f058868defb1c8fc067fecfa37047cbcb",
+    },
+    "na-schaafsma-1963-wave1": {
+        "count": 266,
+        "sha256": "91d80cc0234b90ecfc40aea395b3a4abdb580d1246ca1c543fa285fab9bed2ad",
+    },
+}
+
+POLICY_RE = re.compile(
+    r"creative\s*commons|\bcc\s*by\b|\bcc0\b|public\s+domain|contributor:|licen[cs]|attribution|credit|europeana",
+    re.I,
+)
+DISALLOWED_SVG_ATTRS = ("transform", "style", "mask", "clip-path", "filter")
+SVG_NS = "{http://www.w3.org/2000/svg}"
+
+
+def _extract_svg_geometry(svg_bytes: bytes) -> list[str]:
+    root = ET.fromstring(svg_bytes)
+    nodes = list(root)
+    appearance = [root]
+    if len(nodes) == 1 and nodes[0].tag == f"{SVG_NS}g":
+        appearance.append(nodes[0])
+        nodes = list(nodes[0])
+    if len(nodes) != 1 or nodes[0].tag != f"{SVG_NS}path":
+        raise AssertionError("Expected a single-<path> SVG")
+    path = nodes[0]
+    for node in (*appearance, path):
+        for attr in DISALLOWED_SVG_ATTRS:
+            if node.get(attr) is not None:
+                raise AssertionError(f"Disallowed SVG attribute {attr!r}")
+    fill_rule = path.get("fill-rule", "nonzero")
+    if fill_rule != "evenodd":
+        raise AssertionError(f"Expected fill-rule='evenodd', got {fill_rule!r}")
+    return [root.attrib["viewBox"], path.attrib["d"], fill_rule]
+
+
+class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
+    @classmethod
+    def _load_index(cls) -> dict:
+        return json.loads((VECTOR_DATA_DIR / "index.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def _load_metadata(cls) -> dict:
+        gz_bytes = (VECTOR_DATA_DIR / "metadata.json.gz").read_bytes()
+        return json.loads(gzip.decompress(gz_bytes).decode("utf-8"))
+
+    def test_index_json_consistency(self):
+        index = self._load_index()
+        records = index["records"]
+        groups = index["groups"]
+        chunks = index["chunks"]
+
+        total = index["total"]
+        self.assertGreaterEqual(total, MIN_EXPECTED_TOTAL)
+        self.assertEqual(index["archive_count"], EXPECTED_ARCHIVE_COUNT)
+        self.assertEqual(len(records), total)
+        self.assertGreaterEqual(len(groups), MIN_EXPECTED_GROUPS_COUNT)
+        self.assertGreaterEqual(len(chunks), MIN_EXPECTED_CHUNKS_COUNT)
+        self.assertEqual(sum(g["count"] for g in groups), total)
+        self.assertEqual(sum(c["count"] for c in chunks), total)
+
+        ids = [r[0] for r in records]
+        self.assertEqual(len(set(ids)), total, "Duplicate IDs found in index.json")
+
+        groups_by_key = {g["key"]: g for g in groups}
+        self.assertIn("figures", groups_by_key)
+        self.assertEqual(groups_by_key["figures"]["count"], EXPECTED_FIGURES_COUNT)
+        for wave_key, spec in PROMOTED_WAVES.items():
+            self.assertIn(wave_key, groups_by_key)
+            self.assertEqual(groups_by_key[wave_key]["count"], spec["count"])
+
+        chunk_counts_from_records = [0] * len(chunks)
+        for _rec_id, _label, _group, chunk_idx in records:
+            self.assertGreaterEqual(chunk_idx, 0)
+            self.assertLess(chunk_idx, len(chunks))
+            chunk_counts_from_records[chunk_idx] += 1
+        self.assertEqual(chunk_counts_from_records, [c["count"] for c in chunks])
+
+    def test_promoted_wave_zips_and_geometries(self):
+        index = self._load_index()
+        groups_by_key = {g["key"]: g for g in index["groups"]}
+        promoted_geoms = {}
+        promoted_d_to_ids: dict[str, list[str]] = {}
+
+        for wave_key, spec in PROMOTED_WAVES.items():
+            zip_path = SUPPLEMENTS_DIR / f"{wave_key}.zip"
+            self.assertTrue(zip_path.is_file(), f"Missing companion ZIP: {zip_path}")
+
+            disk_sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+            self.assertEqual(disk_sha, spec["sha256"], f"ZIP SHA-256 mismatch for {wave_key}")
+
+            archive_meta = groups_by_key[wave_key].get("archive")
+            self.assertIsNotNone(archive_meta, f"Missing archive metadata for {wave_key}")
+            self.assertEqual(archive_meta["url"], f"/vector-supplements/{wave_key}.zip")
+            self.assertEqual(archive_meta["sha256"], spec["sha256"])
+            self.assertEqual(archive_meta["count"], spec["count"])
+            self.assertEqual(archive_meta["panels"], 0)
+
+            zip_geoms = {}
+            with zipfile.ZipFile(zip_path) as zf:
+                names = zf.namelist()
+                self.assertEqual(sum(n.startswith("panels/") for n in names), 0)
+                svg_names = [n for n in names if n.endswith(".svg")]
+                self.assertEqual(len(svg_names), spec["count"])
+                for name in svg_names:
+                    motif_id = Path(name).stem
+                    self.assertNotIn(motif_id, zip_geoms)
+                    zip_geoms[motif_id] = _extract_svg_geometry(zf.read(name))
+
+            shard_path = VECTOR_DATA_DIR / f"supplement-{wave_key}.json.gz"
+            self.assertTrue(shard_path.is_file(), f"Missing shard: {shard_path}")
+            shard_data = json.loads(gzip.decompress(shard_path.read_bytes()).decode("utf-8"))
+            self.assertEqual(len(shard_data), spec["count"])
+            self.assertEqual(set(shard_data.keys()), set(zip_geoms.keys()))
+            for motif_id, geom in zip_geoms.items():
+                self.assertEqual(shard_data[motif_id], geom, f"Geometry mismatch for {motif_id}")
+                self.assertNotIn(motif_id, promoted_geoms, f"Duplicate promoted ID: {motif_id}")
+                promoted_geoms[motif_id] = geom
+                promoted_d_to_ids.setdefault(geom[1], []).append(motif_id)
+
+        self.assertEqual(len(promoted_geoms), sum(s["count"] for s in PROMOTED_WAVES.values()))
+        self.assertTrue(
+            all(len(v) == 1 for v in promoted_d_to_ids.values()),
+            "Geometry collision within promoted waves",
+        )
+
+        # Verify 0 ID and geometry collisions against all other live shards
+        promoted_shards = {f"supplement-{k}.json.gz" for k in PROMOTED_WAVES}
+        for chunk in index["chunks"]:
+            if chunk["file"] in promoted_shards:
+                continue
+            shard = json.loads(gzip.decompress((VECTOR_DATA_DIR / chunk["file"]).read_bytes()).decode("utf-8"))
+            for existing_id, geom in shard.items():
+                self.assertNotIn(existing_id, promoted_geoms, f"ID collision with {chunk['file']}: {existing_id}")
+                self.assertNotIn(geom[1], promoted_d_to_ids, f"Geometry collision with {existing_id} in {chunk['file']}")
+
+    def test_confirmed_exclusions_absent(self):
+        self.assertTrue(EXCLUSIONS_PATH.is_file(), f"Missing exclusions file: {EXCLUSIONS_PATH}")
+        payload = json.loads(EXCLUSIONS_PATH.read_text(encoding="utf-8"))
+        excluded_ids = {item["id"] for item in payload["confirmed_non_motif_exclusions"]}
+        self.assertEqual(len(excluded_ids), 31)
+
+        index = self._load_index()
+        index_ids = {r[0] for r in index["records"]}
+        self.assertEqual(index_ids & excluded_ids, set(), "Excluded IDs still in index.json")
+
+        for shard_path in sorted(VECTOR_DATA_DIR.glob("*.json.gz")):
+            if shard_path.name == "metadata.json.gz":
+                continue
+            shard_data = json.loads(gzip.decompress(shard_path.read_bytes()).decode("utf-8"))
+            if isinstance(shard_data, dict):
+                overlap = set(shard_data.keys()) & excluded_ids
+                self.assertEqual(overlap, set(), f"Excluded IDs still in {shard_path.name}: {overlap}")
+
+        metadata = self._load_metadata()
+        self.assertEqual(set(metadata["items"].keys()) & excluded_ids, set(), "Excluded IDs still in metadata.json.gz")
+
+    def test_metadata_enrichment_policy_and_spot_checks(self):
+        index = self._load_index()
+        total = index["total"]
+        meta_path = VECTOR_DATA_DIR / "metadata.json.gz"
+        self.assertTrue(meta_path.is_file(), f"Missing {meta_path}")
+        self.assertLess(meta_path.stat().st_size, MAX_METADATA_GZIP_BYTES)
+
+        meta = self._load_metadata()
+        self.assertEqual(meta["version"], 1)
+        self.assertGreaterEqual(meta["total"], MIN_EXPECTED_TOTAL)
+        self.assertEqual(meta["total"], total)
+        items = meta["items"]
+        self.assertEqual(len(items), total)
+        self.assertEqual(set(items.keys()), {r[0] for r in index["records"]})
+
+        # 0 POLICY_RE hits across index labels, metadata dictionaries, and locators
+        for rec_id, label, _group, _chunk_idx in index["records"]:
+            self.assertIsNone(POLICY_RE.search(label), f"Policy hit in index label for {rec_id}: {label!r}")
+
+        for dict_name in ("countries", "regions", "sites", "families", "classes", "periods", "techniques"):
+            for val in meta[dict_name]:
+                self.assertIsNone(POLICY_RE.search(val), f"Policy hit in {dict_name}: {val!r}")
+
+        for rec_id, row in items.items():
+            country_i, region_i, site_i, family_i, class_i, period_i, tech_i, d_from, d_to, _lat, _lon, locator = row
+            self.assertGreater(country_i, 0, f"Empty country for {rec_id}")
+            self.assertGreater(family_i, 0, f"Empty family for {rec_id}")
+            self.assertGreater(class_i, 0, f"Empty motif_class for {rec_id}")
+            self.assertGreater(region_i, 0, f"Empty region for {rec_id}")
+            self.assertGreater(site_i, 0, f"Empty site for {rec_id}")
+            self.assertGreater(period_i, 0, f"Empty period for {rec_id}")
+            self.assertGreater(tech_i, 0, f"Empty technique for {rec_id}")
+            if d_from is not None and d_to is not None:
+                self.assertLessEqual(d_from, d_to, f"Inverted date range for {rec_id}: {d_from} > {d_to}")
+            if locator:
+                self.assertIsNone(POLICY_RE.search(locator), f"Policy hit in locator for {rec_id}: {locator!r}")
+
+        def decode(rec_id: str) -> dict:
+            r = items[rec_id]
+            return {
+                "country": meta["countries"][r[0]],
+                "region": meta["regions"][r[1]],
+                "site": meta["sites"][r[2]],
+                "family": meta["families"][r[3]],
+                "motif_class": meta["classes"][r[4]],
+                "period": meta["periods"][r[5]],
+                "technique": meta["techniques"][r[6]],
+                "date_from": r[7],
+                "date_to": r[8],
+                "lat": r[9],
+                "lon": r[10],
+                "locator": r[11],
+            }
+
+        # Spot-checks across all 3 promoted waves
+        ca = decode("ca-sher1980-p082-01")
+        self.assertEqual((ca["country"], ca["family"], ca["motif_class"]), ("TJ", "human", "anthropomorph"))
+        self.assertEqual((ca["date_from"], ca["date_to"]), (-8000, -4000))
+        self.assertAlmostEqual(ca["lat"], 38.0167, places=4)
+        self.assertAlmostEqual(ca["lon"], 73.95, places=4)
+        self.assertIn("Fig. 18", ca["locator"])
+
+        fez = decode("ekade-1937-p005-05")
+        self.assertEqual((fez["country"], fez["family"], fez["motif_class"]), ("DZ", "animal", "camel"))
+        self.assertEqual((fez["date_from"], fez["date_to"]), (-1000, 1900))
+        self.assertAlmostEqual(fez["lat"], 25.5, places=4)
+        self.assertAlmostEqual(fez["lon"], 9.5, places=4)
+        self.assertIn("Fig. 6-12", fez["locator"])
+
+        na = decode("schaafsma1963-fig03-01")
+        self.assertEqual((na["country"], na["family"], na["motif_class"]), ("US", "human", "anthropomorph"))
+        self.assertEqual((na["date_from"], na["date_to"]), (700, 1050))
+        self.assertAlmostEqual(na["lat"], 36.8012, places=4)
+        self.assertAlmostEqual(na["lon"], -107.6415, places=4)
+        self.assertIn("Schaafsma", na["locator"])
+
+        # Spot-checks on enriched figures locators and country fixes
+        self.assertEqual(decode("hr_001e9016dc21_001")["locator"], "Askeladden:285553")
+        self.assertEqual(decode("hr_009a563ccc28_000")["locator"], "L1935:5803 (Ådals-Liden 193:1)")
+        self.assertEqual(decode("global-scand-wellcome-m0015074-upper-whale-elks")["country"], "NO/SE")
+        self.assertEqual(decode("global-scand-wellcome-m0015074-lower-reindeer-group")["country"], "NO/SE")
+
+    def test_similarity_manifest_alignment(self):
+        index = self._load_index()
+        sim_dir = VECTOR_DATA_DIR / "similarity"
+        manifest_path = sim_dir / "manifest.json"
+        self.assertTrue(manifest_path.is_file(), f"Missing {manifest_path}")
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        total = index["total"]
+        self.assertEqual(manifest["version"], 1)
+        self.assertGreaterEqual(manifest["total"], MIN_EXPECTED_TOTAL)
+        self.assertEqual(manifest["total"], total)
+
+        expected_sha = hashlib.sha256(
+            "\n".join(str(r[0]) for r in index["records"]).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(manifest["ids_sha256"], expected_sha)
+
+        shard_size = int(manifest["shard_size"])
+        self.assertEqual(len(manifest["shards"]), math.ceil(total / shard_size))
+        self.assertEqual(sum(int(s["count"]) for s in manifest["shards"]), total)
+        self.assertTrue((sim_dir / manifest["embeddings"]["file"]).is_file())
+        self.assertTrue((sim_dir / manifest["pca_model"]["file"]).is_file())
+        for shard_entry in manifest["shards"]:
+            self.assertTrue((sim_dir / shard_entry["file"]).is_file(), f"Missing similarity shard: {shard_entry['file']}")
+
+
+if __name__ == "__main__":
+    unittest.main()
