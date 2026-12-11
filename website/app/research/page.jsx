@@ -238,7 +238,7 @@ export default function Page() {
       <header className="pr-intro">
         <h1>Petroglyf</h1>
         <p>A research atlas of rock-art forms, their archaeological contexts and the structures they share.</p>
-        <span className="pr-note">Beginning in the Nordic countries.</span>
+        <span className="pr-note">{countryCounts.size} countries · {vectorIndex.groups.length} collections · {number(vectorIndex.total)} verified vector tracings.</span>
       </header>
       <div className="pr-counts" aria-label="Current web catalogue">
         {metrics.map(([key,value,label,href])=><Link key={key} href={href} prefetch={false}><strong data-count={key}>{number(value)}</strong><span>{label}</span></Link>)}
@@ -301,8 +301,10 @@ export default function Page() {
               {topCountries.map(c=>{
                 const share=vectorIndex.total?((c.count/vectorIndex.total)*100):0;
                 return <li key={c.code}>
-                  <span className="pr-cov-row"><span>{c.name}</span><span>{number(c.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
-                  <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                  <Link href={'/vectors/?country='+encodeURIComponent(c.code)} prefetch={false} className="pr-cov-link">
+                    <span className="pr-cov-row"><span>{c.name}</span><span>{number(c.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
+                    <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                  </Link>
                 </li>;
               })}
             </ul>
@@ -313,8 +315,10 @@ export default function Page() {
               {topTechniques.map(t=>{
                 const share=vectorIndex.total?((t.count/vectorIndex.total)*100):0;
                 return <li key={t.key}>
-                  <span className="pr-cov-row"><span>{t.name}</span><span>{number(t.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
-                  <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                  <Link href={'/vectors/?tech='+encodeURIComponent(t.key)} prefetch={false} className="pr-cov-link">
+                    <span className="pr-cov-row"><span>{t.name}</span><span>{number(t.count)} <small>({share<0.1?'<0.1':share.toFixed(1)}%)</small></span></span>
+                    <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,share)+'%'}}/></span>
+                  </Link>
                 </li>;
               })}
               {unspecifiedTechniques>0&&<li className="pr-cov-muted">

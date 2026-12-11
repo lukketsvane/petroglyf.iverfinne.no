@@ -1144,17 +1144,30 @@ export default function Vectors({index}) {
         </div>
         <div className="vector-inspector-grid">
           <div className="vector-inspector-stage">
-            <div className="vector-theme-toggle" role="group" aria-label="Preview background">
-              <button type="button" aria-pressed={inspectorTheme === 'dark'} onClick={() => setInspectorTheme('dark')}>Dark</button>
-              <button type="button" aria-pressed={inspectorTheme === 'paper'} onClick={() => setInspectorTheme('paper')}>Paper</button>
-            </div>
             <div className={`vector-inspector-preview is-${inspectorTheme}`}>
+              <div className="vector-theme-toggle" role="group" aria-label="Preview background">
+                <button type="button" aria-pressed={inspectorTheme === 'dark'} onClick={() => setInspectorTheme('dark')}>Dark</button>
+                <button type="button" aria-pressed={inspectorTheme === 'paper'} onClick={() => setInspectorTheme('paper')}>Paper</button>
+              </div>
               {inspectedData ? <svg viewBox={Array.isArray(inspectedData[0]) ? inspectedData[0].join(' ') : inspectedData[0]} role="img" aria-label={inspectedTitle}>
                 <path d={inspectedData[1]} fillRule={normalizeFillRule(inspectedData[2])}/>
               </svg> : <div className="vector-placeholder" role="status">{failedSet.has(String(inspectedRecord[3])) ? 'Preview unavailable' : 'Loading preview…'}</div>}
             </div>
           </div>
           <div className="vector-inspector-details">
+            <div className="vector-inspector-actions">
+              <button type="button" disabled={!inspectedData} onClick={() => download(inspectedRecord[0], inspectedData)}>Download SVG</button>
+              <button type="button" disabled={!inspectedData} onClick={() => handleCopy(`svg:${inspectedRecord[0]}`, buildSvgMarkup(inspectedData))}>
+                {copiedKey === `svg:${inspectedRecord[0]}` ? 'Copied' : 'Copy SVG'}
+              </button>
+              <button type="button" onClick={() => handleCopy(`id:${inspectedRecord[0]}`, inspectedRecord[0])}>
+                {copiedKey === `id:${inspectedRecord[0]}` ? 'Copied ID' : 'Copy ID'}
+              </button>
+              {inspectedRecord[2] === 'figures' && <>
+                <Link className="vector-action-link" href={'/?figure=' + encodeURIComponent(inspectedRecord[0])} prefetch={false}>Show on map</Link>
+                <Link className="vector-action-link" href={'/view/?q=' + encodeURIComponent(inspectedRecord[0])} prefetch={false}>Explore in Forms</Link>
+              </>}
+            </div>
             <dl className="vector-inspector-meta">
               {inspectedMetaRows.map(([term, val]) => <div key={term}>
                 <dt>{term}</dt>
@@ -1185,19 +1198,6 @@ export default function Vectors({index}) {
                 </dd>
               </div>)}
             </dl>
-            <div className="vector-inspector-actions">
-              <button type="button" disabled={!inspectedData} onClick={() => download(inspectedRecord[0], inspectedData)}>Download SVG</button>
-              <button type="button" disabled={!inspectedData} onClick={() => handleCopy(`svg:${inspectedRecord[0]}`, buildSvgMarkup(inspectedData))}>
-                {copiedKey === `svg:${inspectedRecord[0]}` ? 'Copied' : 'Copy SVG'}
-              </button>
-              <button type="button" onClick={() => handleCopy(`id:${inspectedRecord[0]}`, inspectedRecord[0])}>
-                {copiedKey === `id:${inspectedRecord[0]}` ? 'Copied ID' : 'Copy ID'}
-              </button>
-              {inspectedRecord[2] === 'figures' && <>
-                <Link className="vector-action-link" href={'/?figure=' + encodeURIComponent(inspectedRecord[0])} prefetch={false}>Show on map</Link>
-                <Link className="vector-action-link" href={'/view/?q=' + encodeURIComponent(inspectedRecord[0])} prefetch={false}>Explore in Forms</Link>
-              </>}
-            </div>
           </div>
         </div>
         <SimilarityPanel

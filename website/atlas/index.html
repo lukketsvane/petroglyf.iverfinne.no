@@ -40,10 +40,13 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .rng input::-webkit-slider-runnable-track{height:14px;background:none}
 .rng input::-moz-range-track{background:none}
 #info{display:none;min-width:0;flex:1;color:var(--ink)}#info p{margin:0;font-size:12px;line-height:1.35;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#info p:first-child{font-size:14px;font-weight:600;color:var(--ink)}
-#acts{display:none;margin:0}.docked #acts{display:flex}.docked #chips{display:none}
-.docked #info{display:block}.docked #siteMode,.docked #siteCount{display:none}
+#acts{display:none;margin:0;gap:4px}.docked #acts{display:flex}.docked #chips{display:none}
+.docked #info{display:block}.docked #siteMode,.docked #siteCount,.docked #timeBtn,.docked .grow{display:none}
+#closeCard{display:none}.docked #closeCard{display:inline-grid}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
 .card{position:fixed;left:50%;transform:translateX(-50%);width:min(460px,calc(100vw - 16px));bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--ph,76px) + 8px);padding:9px 10px;border:1px solid var(--edge);border-radius:8px;z-index:1002;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.card:not(.comp):not(.loc):not(.site){width:max-content;grid-template-columns:auto;padding:8px;gap:0}
+.card.site{display:none}
 .card[hidden]{display:none}
 .fig{width:96px;height:96px;display:grid;place-items:center}
 .fig svg{width:84px;height:84px}
@@ -96,13 +99,13 @@ body{position:fixed;inset:0}
 #formsFrame{position:fixed;left:0;top:var(--pg-top,0px);width:100%;height:calc(100% - var(--pg-top,0px));border:0;z-index:2000;opacity:0;visibility:hidden;pointer-events:none;background:var(--sea);transition:opacity .18s ease,visibility 0s linear .18s}
 body.forms #formsFrame{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease}
 body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
-@media(max-width:600px){.panel{width:calc(100vw - 16px);padding:5px 6px;gap:4px}.chips{width:100%;justify-content:space-between;gap:3px}.chip{flex:1 1 0;justify-content:center;height:36px;min-height:36px;padding:0 6px;font-size:12px}.chip svg{width:16px;height:16px}.ib{width:36px;height:36px;min-width:36px;min-height:36px}.register-controls{width:100%}.register-controls select{height:36px;min-height:36px}.card{max-height:calc(100dvh - var(--ph,84px) - 52px);overflow:auto;grid-template-columns:76px minmax(0,1fr);gap:8px}.fig{width:76px;height:76px}.fig svg{width:68px;height:68px}.card.comp,.card.loc{grid-template-columns:1fr}.card.comp .fig{width:auto;height:clamp(88px,19vh,160px)}.card.comp .fig svg{width:100%;height:100%}.row .ib{width:36px;height:36px}}
+@media(max-width:600px){.panel{width:calc(100vw - 16px);padding:5px 6px;gap:4px}.chips{width:100%;justify-content:space-between;gap:3px}.chip{flex:1 1 0;justify-content:center;height:36px;min-height:36px;padding:0 6px;font-size:12px}.chip svg{width:16px;height:16px}.ib{width:36px;height:36px;min-width:36px;min-height:36px}.register-controls{width:100%}.register-controls select{height:36px;min-height:36px}.card{max-height:calc(100dvh - var(--ph,84px) - 52px);overflow:auto;grid-template-columns:76px minmax(0,1fr);gap:8px}.card:not(.comp):not(.loc):not(.site){grid-template-columns:auto;gap:0}.fig{width:76px;height:76px}.fig svg{width:68px;height:68px}.card.comp,.card.loc{grid-template-columns:1fr}.card.comp .fig{width:auto;height:clamp(88px,19vh,160px)}.card.comp .fig svg{width:100%;height:100%}.row .ib{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){#formsFrame{transition:none!important}}
 </style></head><body>
 <div id="map" role="application" aria-label="Map of recorded rock art compositions"></div>
 <div class="panel glass" id="panel">
-  <div class="chips" id="chips" role="group" aria-label="Motif type"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div>
-  <div class="register-controls"><div id="info" aria-live="polite"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="timeBtn" aria-label="Toggle date range" title="Date range" aria-expanded="false" aria-controls="timeRange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+  <div class="chips" id="chips" role="group" aria-label="Motif type"></div>
+  <div class="register-controls"><div id="info" aria-live="polite"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="timeBtn" aria-label="Toggle date range" title="Date range" aria-expanded="false" aria-controls="timeRange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button><button class="ib" type="button" id="closeCard" aria-label="Close selection" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
   <div class="time" id="timeRange">
     <div class="rng"><canvas id="hist" aria-hidden="true"></canvas>
       <input id="a" type="range" min="-9000" max="0" step="100" value="-9000" aria-label="From year">
@@ -545,7 +548,7 @@ function paintThumbs(){
 function openGlobalSite(r){
   setCard('site');S.globalSel=S.globalSites.find(a=>a.r===r);
   const title=r[3]||r[4]||r[2]||'Rock-art site';
-  const place=[r[4],r[2]].filter(Boolean).join(', ');
+  const place=r[4]?(r[2]?`${r[4]} (${r[2]})`:r[4]):(r[2]||'');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const query=r[3]||r[4]||r[2]||'';
   card.innerHTML=`<div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(r[5])} ${r[5]===1?'motif':'motifs'} · ${esc(when)}${place?' · '+esc(place):''}</p><div class="row acts">${query?act('data-nav','Open in vector library','vector','/vectors/?q='+encodeURIComponent(query)):''}</div></div>`;
@@ -560,7 +563,7 @@ function openSite(r){
   card.hidden=false;dock();layer.draw();
 }
 // A card shows only the drawing: its actions replace the motif chips and its text replaces the site selector.
-function dock(){const ps=[...card.querySelectorAll('.meta > p')],a=card.querySelector('.row.acts');$('info').innerHTML=ps.map(p=>p.outerHTML).join('');ps.forEach(p=>p.remove());$('acts').innerHTML=a?a.innerHTML:'';a?.remove();$('panel').classList.toggle('docked',ps.length>0||!!a)}
+function dock(){const ps=[...card.querySelectorAll('.meta > p')],a=card.querySelector('.row.acts');$('info').innerHTML=ps.map(p=>p.outerHTML).join('');ps.forEach(p=>p.remove());$('acts').innerHTML=a?a.innerHTML:'';a?.remove();const m=card.querySelector('.meta');if(m&&!m.children.length)m.remove();$('panel').classList.toggle('docked',ps.length>0||!!a)}
 function closeCard(){card.hidden=true;setCard('');$('info').innerHTML='';$('acts').innerHTML='';$('panel').classList.remove('docked');layer.draw()}
 
 /* Camera moves that the person asks for: zoom to a composition or into a stack. The target zoom is the
@@ -667,6 +670,7 @@ let rq = false; const refresh = () => { S.ver++; if (rq) return; rq = true; requ
 
 const timeBtn = $('timeBtn');
 timeBtn.addEventListener('click', () => { const open = $('panel').classList.toggle('show-time'); timeBtn.setAttribute('aria-expanded', String(open)); if (open) requestAnimationFrame(hist); });
+$('closeCard').addEventListener('click', closeCard);
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const topInset=()=>document.querySelector('.pg-bar')?.offsetHeight||0;
 const fit = (anim = true) => map.fitBounds([[-52, -165],[72, 175]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
