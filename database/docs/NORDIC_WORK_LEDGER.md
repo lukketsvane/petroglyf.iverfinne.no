@@ -854,3 +854,13 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Web similarity & sketch matcher (`website/public/vector-data/similarity/`, `website/app/vectors/similarity-engine.mjs`, `similarity-panel.jsx`, `sketch-matcher.jsx`): `88` NN shards (`max_shard = 122,959 B`), `embeddings-64d-int8.bin.gz = 4,345,583 B` (`48.31 B/vec`), `pca-64d.json.gz = 240,065 B`, average browser `rankByVector` **8.96 ms**.
 - Synced remaining working-tree assets (`central-asia-sher1980-wave1`, `fezzan-ekade-ektab-1937-wave1`, `na-schaafsma-1963-wave1`, `paths-*.json.gz`, and `website/app/*` UI updates) into `main`.
 - Verified 100% PASS across all suites: `evaluate_similarity.py` (**PASS**), `database/` unit tests (**165/165 PASS, 7 skipped**), `website` `npm.cmd run build` (**54/54** static pages), `node tests/research-site.mjs` (**PASS**), `node tests/similarity.mjs` (**PASS**, 0 console/page errors), and `node tests/reconstruction-view.mjs` (**17/17 PASS**).
+
+## 2026-12-11 / Rolling Checkpoint 13: Sprint to 100k batch 1 (94,934 vectors)
+
+- Promoted and appended 5 verifier-approved supplement waves (`+4,979` single-`<path>` SVGs, `0` ID/geometry collisions, `0` policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - Armenia / Syunik (`+1,301`): `armenia-syunik-wave5` (`882` AM) and `armenia-syunik-wave6` (`419` AM; Karakhanyan & Safyan 1970).
+  - Australia / Pilbara (`+1,173`): `australia-port-hedland-wave1` (`1,173` AU, McCarthy 1962 Port Hedland).
+  - North America / Owens Valley (`+2,505`): `owens-valley-werlhof1965-wave1` (`1,129` US) and `owens-valley-werlhof1965-wave2` (`1,376` US; von Werlhof 1965 UCAS 65).
+  - Live `website/public/vector-data/index.json` total: **94,934** single-`<path>` tracings across **163** collections and **347** gzipped chunks.
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`785,396 B` gzipped, `94,934/94,934` items matched, `47` countries, `354` regions, `5,377` sites, `5` families, `82` classes, `110` periods, `7` techniques, `94,783` dated [99.84%], `91,188` geocoded [96.05%], `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
+- Verified `database/` unit tests (**148/148 PASS**, incl. 137 committed + 11 `test_metadata_normalization.py`, `7 skipped`; `npm run build` and similarity refresh deferred to Checkpoint 14 at 100,000+).
