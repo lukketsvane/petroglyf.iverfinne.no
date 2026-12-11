@@ -219,19 +219,18 @@ export default function Catalogue({manifest}) {
 
   return <>
     <p className="catalogue-coverage">
-      <strong>{format.format(manifest.total)} public records.</strong>{' '}
-      {format.format(manifest.under_review)} records are under review.
-      Each row represents a source observation.
+      <strong>{format.format(manifest.total)} public records</strong>{' · '}
+      {format.format(manifest.under_review)} under review. Each row represents a source observation.
     </p>
     <div className="catalogue-downloads">
-      <a href={base + 'catalogue.csv'} download>Download complete catalogue (CSV)</a>
-      {category && <a href={fileUrl(category.file)} download>Download category (JSON)</a>}
-      <Link href="/vectors/" prefetch={false}>Browse published vectors (SVG)</Link>
+      <a href={base + 'catalogue.csv'} download>Complete CSV</a>
+      {category && <a href={fileUrl(category.file)} download>Category JSON</a>}
+      <Link href="/vectors/" prefetch={false}>Browse vectors</Link>
       {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
     </div>
     {category && <>
       <div className="catalogue-controls">
-        <label htmlFor="catalogue-category">Category
+        <label htmlFor="catalogue-category"><span className="catalogue-sr-only">Category</span>
           <select id="catalogue-category" value={kind} onChange={event => {
             setKind(event.target.value);
             setClassification('');
@@ -243,7 +242,7 @@ export default function Catalogue({manifest}) {
             </option>)}
           </select>
         </label>
-        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification">Classification
+        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification"><span className="catalogue-sr-only">Classification</span>
           <select id="catalogue-classification" value={activeClassification} onChange={event => {
             setClassification(event.target.value);
             setPage(0);
@@ -258,9 +257,9 @@ export default function Catalogue({manifest}) {
             </option>)}
           </select>
         </label>}
-        <label htmlFor="catalogue-search">Search by ID or classification
+        <label htmlFor="catalogue-search"><span className="catalogue-sr-only">Search by ID or classification</span>
           <span className="catalogue-search-wrap">
-            <input id="catalogue-search" type="search" value={query} autoComplete="off"
+            <input id="catalogue-search" type="search" value={query} placeholder="Search ID or class…" autoComplete="off"
               spellCheck={false} onChange={event => {
                 setQuery(event.target.value);
                 setPage(0);
@@ -271,7 +270,7 @@ export default function Catalogue({manifest}) {
             }}>Clear</button>}
           </span>
         </label>
-        <label htmlFor="catalogue-sort">Sort
+        <label htmlFor="catalogue-sort"><span className="catalogue-sr-only">Sort</span>
           <select id="catalogue-sort" value={sort} onChange={event => {
             setSort(event.target.value);
             setPage(0);

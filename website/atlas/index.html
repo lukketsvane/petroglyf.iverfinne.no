@@ -18,17 +18,20 @@ html,body{height:100%;margin:0}
 body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #map{position:fixed;inset:0;background:var(--sea)}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:0;}
-.panel{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(880px,calc(100vw - 20px));padding:10px 12px 12px;z-index:1001}
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.chip svg{width:20px;height:20px;flex:none}
+.panel{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);padding:5px 7px;border:1px solid var(--edge);border-radius:8px;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.panel.show-time{width:min(640px,calc(100vw - 16px))}
+.chips{display:flex;flex-wrap:nowrap;gap:4px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px 0 6px;border:0;border-radius:4px;background:var(--fill);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.chip svg{width:17px;height:17px;flex:none}
 .chip small{color:var(--ink2);font-variant-numeric:tabular-nums}
 .chip[aria-pressed=false]{opacity:.38}
 .chip:focus-visible,.ib:focus-visible,input:focus-visible,.thumbs button:focus-visible{outline:2px solid var(--f1);outline-offset:2px}
-.ib{width:36px;height:36px;border:0;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;text-decoration:none}
-.ib svg{width:18px;height:18px}
+.ib{width:32px;height:32px;border:0;border-radius:4px;background:var(--fill);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;text-decoration:none}
+.ib svg{width:16px;height:16px}
 .grow{flex:1}
-.register-controls{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink2);font-size:12px}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;padding:6px 10px;min-height:34px;max-width:70%;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr}.time{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
+.register-controls{display:flex;align-items:center;gap:5px;margin-top:0;color:var(--ink2);font-size:12px;flex:1 1 auto;min-width:0}.register-controls select{font:inherit;color:var(--ink);background:var(--fill);border:0;border-radius:4px;padding:0 8px;height:32px;min-height:32px;max-width:150px;cursor:pointer}.register-controls output{font-variant-numeric:tabular-nums}.card.site{grid-template-columns:1fr}.time{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr);gap:2px 8px;align-items:center;margin-top:2px}
+.panel:not(.show-time) .time{display:none}
+#timeBtn[aria-expanded=true]{background:rgba(255,255,255,.18)}
 .rng{position:relative;height:40px}
 .rng canvas{position:absolute;inset:0 0 14px;width:100%;height:26px}
 .rng input{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;height:14px;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
@@ -40,11 +43,10 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 #acts{display:none;margin:0}.docked #acts{display:flex}.docked #chips{display:none}
 .docked #info{display:block}.docked #siteMode,.docked #siteCount{display:none}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-2px}
-.card{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 20px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ph,140px) + 10px);padding:12px;z-index:1002;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px}
-.card.glass{background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{position:fixed;left:50%;transform:translateX(-50%);width:min(460px,calc(100vw - 16px));bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--ph,76px) + 8px);padding:9px 10px;border:1px solid var(--edge);border-radius:8px;z-index:1002;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
 .card[hidden]{display:none}
-.fig{width:132px;height:132px;display:grid;place-items:center}
-.fig svg{width:116px;height:116px}
+.fig{width:96px;height:96px;display:grid;place-items:center}
+.fig svg{width:84px;height:84px}
 .meta p{margin:0;color:var(--ink);font-size:13px}
 .meta .when{color:var(--ink);font-weight:600;font-size:14px;margin:6px 0 2px}
 .meta .name{font-weight:600;font-size:14px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -53,7 +55,7 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .row a{color:var(--f1);font-size:13px;text-decoration:none}
 .acts .ib{color:var(--ink)}.acts .ib svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card.comp,.card.loc{grid-template-columns:1fr;gap:6px}
-.card.comp .fig{width:auto;height:clamp(112px,25vh,240px);padding-right:40px}
+.card.comp .fig{width:auto;height:clamp(88px,20vh,180px);padding-right:32px}
 .card.comp .fig svg{width:100%;height:100%}
 .card.comp .meta,.card.loc .meta{padding-right:0}
 .card.loc{padding-right:56px}
@@ -76,32 +78,32 @@ body{background:var(--sea);color:var(--ink);font:15px/1.35 Inter,system-ui,-appl
 .leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
 .leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
 canvas.glyphs{pointer-events:none}
-@media(max-width:600px){.chip{height:34px;padding:0 10px 0 6px;font-size:13px}.chip .lbl{display:none}.card{grid-template-columns:96px minmax(0,1fr)}.fig{width:96px;height:96px}.fig svg{width:84px;height:84px}}
+@media(max-width:600px){.chip .lbl{display:none}}
 @media(prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none}.boot::after{transition:none}}
 
 /* Full-screen, safe-area aware atlas shell. Keep both cameras mounted. */
 html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0}
 #map{touch-action:none}
-.panel,.card{max-width:calc(100% - max(20px,env(safe-area-inset-left) + env(safe-area-inset-right)))}
-.chip,.ib{min-height:44px;touch-action:manipulation}
-.ib{min-width:44px}
-.rng{height:48px;touch-action:none}
-.rng canvas{height:25px}
-.rng input{height:28px}
-.rng input::-webkit-slider-thumb{width:28px;height:28px}
-.rng input::-moz-range-thumb{width:26px;height:26px}
+.panel,.card{max-width:calc(100% - max(16px,env(safe-area-inset-left) + env(safe-area-inset-right)))}
+.chip,.ib{min-height:32px;touch-action:manipulation}
+.ib{min-width:32px}
+.rng{height:44px;touch-action:none}
+.rng canvas{height:24px}
+.rng input{height:26px}
+.rng input::-webkit-slider-thumb{width:24px;height:24px}
+.rng input::-moz-range-thumb{width:22px;height:22px}
 #formsFrame{position:fixed;left:0;top:var(--pg-top,0px);width:100%;height:calc(100% - var(--pg-top,0px));border:0;z-index:2000;opacity:0;visibility:hidden;pointer-events:none;background:var(--sea);transition:opacity .18s ease,visibility 0s linear .18s}
 body.forms #formsFrame{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease}
 body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
-@media(max-width:600px){.panel{padding:7px 9px 9px}.chips{gap:4px}.chip{height:44px;padding:0 9px 0 5px;font-size:12px}.chip svg{width:18px;height:18px}.ib{width:44px;height:44px}.card{max-height:calc(100dvh - var(--ph,140px) - 65px);overflow:auto}.card.comp,.card.loc{grid-template-columns:1fr}.card.comp .fig{width:auto;height:clamp(104px,22vh,200px)}.card.comp .fig svg{width:100%;height:100%}.row .ib{width:44px;height:44px}}
+@media(max-width:600px){.panel{width:calc(100vw - 16px);padding:5px 6px;gap:4px}.chips{width:100%;justify-content:space-between;gap:3px}.chip{flex:1 1 0;justify-content:center;height:36px;min-height:36px;padding:0 6px;font-size:12px}.chip svg{width:16px;height:16px}.ib{width:36px;height:36px;min-width:36px;min-height:36px}.register-controls{width:100%}.register-controls select{height:36px;min-height:36px}.card{max-height:calc(100dvh - var(--ph,84px) - 52px);overflow:auto;grid-template-columns:76px minmax(0,1fr);gap:8px}.fig{width:76px;height:76px}.fig svg{width:68px;height:68px}.card.comp,.card.loc{grid-template-columns:1fr}.card.comp .fig{width:auto;height:clamp(88px,19vh,160px)}.card.comp .fig svg{width:100%;height:100%}.row .ib{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){#formsFrame{transition:none!important}}
 </style></head><body>
 <div id="map" role="application" aria-label="Map of recorded rock art compositions"></div>
 <div class="panel glass" id="panel">
   <div class="chips" id="chips" role="group" aria-label="Motif type"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div>
-  <div class="register-controls"><div id="info" aria-live="polite"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
-  <div class="time">
+  <div class="register-controls"><div id="info" aria-live="polite"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="timeBtn" aria-label="Toggle date range" title="Date range" aria-expanded="false" aria-controls="timeRange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+  <div class="time" id="timeRange">
     <div class="rng"><canvas id="hist" aria-hidden="true"></canvas>
       <input id="a" type="range" min="-9000" max="0" step="100" value="-9000" aria-label="From year">
       <input id="b" type="range" min="-9000" max="0" step="100" value="0" aria-label="To year"></div>
@@ -663,6 +665,8 @@ let rq = false; const refresh = () => { S.ver++; if (rq) return; rq = true; requ
   else layer.draw();
   registerCount(); }); };
 
+const timeBtn = $('timeBtn');
+timeBtn.addEventListener('click', () => { const open = $('panel').classList.toggle('show-time'); timeBtn.setAttribute('aria-expanded', String(open)); if (open) requestAnimationFrame(hist); });
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const topInset=()=>document.querySelector('.pg-bar')?.offsetHeight||0;
 const fit = (anim = true) => map.fitBounds([[-52, -165],[72, 175]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});

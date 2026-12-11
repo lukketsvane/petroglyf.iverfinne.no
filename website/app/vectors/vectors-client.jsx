@@ -952,73 +952,72 @@ export default function Vectors({index}) {
     : activeSimilar;
 
   return <>
-    <p className="catalogue-coverage"><strong>{`${format.format(index.total)} published vectors across ${format.format(index.groups.length)} collections.`}</strong>{' '}
-      {`The core archive includes ${format.format(coreCount)} vectors, and ${format.format(supplementTotal)} additional tracings are packaged in the ${format.format(supplements.length)} supplement archives below. Download or copy any tracing as a single-path SVG with its original viewBox and fill rule.`}</p>
+    <p className="catalogue-coverage"><strong>{`${format.format(index.total)} published vectors`}</strong>{` · ${format.format(coreCount)} core + ${format.format(supplementTotal)} additional tracings across ${format.format(supplements.length)} supplement archives.`}</p>
     <div className="vector-downloads">
       <div className="vector-downloads-bar">
         <a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
           rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>
-          {`Download core collection: ${format.format(coreCount)} of ${format.format(index.total)} vectors (ZIP)`}
+          {`Core ZIP (${format.format(coreCount)})`}
         </a>
         <a href={base + 'metadata.json.gz'} download="petroglyf-vector-metadata.json.gz">
           Download rich metadata (JSON.GZ)
         </a>
         {selectedGroup?.archive && <a href={selectedGroup.archive.url} download>
-          {`Download selected: ${selectedGroup.archive.label} (ZIP)`}
+          {`${selectedGroup.archive.label} ZIP`}
         </a>}
+        <details className="vector-archives">
+          <summary>{`${format.format(supplements.length)} supplement archives (${format.format(supplementTotal)})`}</summary>
+          <ul className="vector-archive-list">
+            {supplements.map(item => <li key={item.key}>
+              <a href={item.archive.url} download>{item.archive.label}</a>
+              <span>{format.format(item.count)}</span>
+            </li>)}
+          </ul>
+        </details>
         <button type="button" className="vector-sketch-launch" onClick={() => setSketchOpen(true)}>
-          Match by sketch / SVG
+          Sketch / SVG
         </button>
       </div>
-      <details className="vector-archives">
-        <summary>{`Supplement collection ZIPs (${format.format(supplements.length)} archives · ${format.format(supplementTotal)} tracings)`}</summary>
-        <ul className="vector-archive-list">
-          {supplements.map(item => <li key={item.key}>
-            <a href={item.archive.url} download>{item.archive.label}</a>
-            <span>{format.format(item.count)}</span>
-          </li>)}
-        </ul>
-      </details>
     </div>
     <div className="catalogue-controls">
-      <label htmlFor="vector-search">Search by site, motif, or ID
-        <input id="vector-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}/>
+      <label htmlFor="vector-search"><span className="catalogue-sr-only">Search by site, motif, or ID</span>
+        <input id="vector-search" type="search" value={query} placeholder="Search site, motif, or ID…" onChange={event => { setQuery(event.target.value); setPage(0); }}/>
       </label>
-      <label htmlFor="vector-group">Collection
+      <label htmlFor="vector-group"><span className="catalogue-sr-only">Collection</span>
         <select id="vector-group" value={group} onChange={event => { setGroup(event.target.value); setPage(0); }}>
           <option value="">All collections ({format.format(index.total)})</option>
           {index.groups.map(item => <option key={item.key} value={item.key}>{item.label} ({format.format(item.count)})</option>)}
         </select>
       </label>
-      <label htmlFor="vector-country">Country
+      <label htmlFor="vector-country"><span className="catalogue-sr-only">Country</span>
         <select id="vector-country" value={activeCountry} disabled={!metadata}
           onChange={event => { setCountry(event.target.value); setPage(0); }}>
           <option value="">{metadata ? 'All countries' : (metaStatus === 'error' ? 'Unavailable' : 'Loading countries…')}</option>
           {countryOptions.map(([code, count]) => <option key={code} value={code}>{formatCountry(code, {forSelect: true})} ({format.format(count)})</option>)}
         </select>
       </label>
-      <label htmlFor="vector-family">Motif family
+      <label htmlFor="vector-family"><span className="catalogue-sr-only">Motif family</span>
         <select id="vector-family" value={activeFamily} disabled={!metadata}
           onChange={event => { setFamily(event.target.value); setPage(0); }}>
           <option value="">{metadata ? 'All families' : (metaStatus === 'error' ? 'Unavailable' : 'Loading families…')}</option>
           {familyOptions.map(([fam, count]) => <option key={fam} value={fam}>{formatFamily(fam)} ({format.format(count)})</option>)}
         </select>
       </label>
-      <label htmlFor="vector-class">Motif class
+      <label htmlFor="vector-class"><span className="catalogue-sr-only">Motif class</span>
         <select id="vector-class" value={activeClass} disabled={!metadata}
           onChange={event => { setMotifClass(event.target.value); setPage(0); }}>
           <option value="">{metadata ? 'All classes' : (metaStatus === 'error' ? 'Unavailable' : 'Loading classes…')}</option>
           {classOptions.map(([cls, count]) => <option key={cls} value={cls}>{humanizeToken(cls)} ({format.format(count)})</option>)}
         </select>
       </label>
-      <label htmlFor="vector-tech">Technique
+      <label htmlFor="vector-tech"><span className="catalogue-sr-only">Technique</span>
         <select id="vector-tech" value={activeTech} disabled={!metadata}
           onChange={event => { setTech(event.target.value); setPage(0); }}>
           <option value="">{metadata ? 'All techniques' : (metaStatus === 'error' ? 'Unavailable' : 'Loading techniques…')}</option>
           {techOptions.map(([t, count]) => <option key={t} value={t}>{humanizeToken(t)} ({format.format(count)})</option>)}
         </select>
       </label>
-      <label htmlFor="vector-scope">Coverage
+      <label htmlFor="vector-scope"><span className="catalogue-sr-only">Coverage</span>
         <select id="vector-scope" value={activeScope} disabled={!metadata}
           onChange={event => { setScope(event.target.value); setPage(0); }}>
           <option value="">{metadata ? 'All records' : (metaStatus === 'error' ? 'Unavailable' : 'Loading coverage…')}</option>
@@ -1026,7 +1025,7 @@ export default function Vectors({index}) {
           <option value="dated">{`Dated (${format.format(datedCount)})`}</option>
         </select>
       </label>
-      <label htmlFor="vector-sort">Sort
+      <label htmlFor="vector-sort"><span className="catalogue-sr-only">Sort</span>
         <select id="vector-sort" value={activeSort} onChange={event => { setSort(event.target.value); setPage(0); }}>
           <option value="">Collection order</option>
           {activeSimilar && <option value="similar">Similarity</option>}
@@ -1093,7 +1092,7 @@ export default function Vectors({index}) {
                 )}
               </div>
               {badges.length > 0 && <div className="vector-meta" aria-label="Metadata">
-                {badges.map((badge, idx) => {
+                {badges.slice(0, 3).map((badge, idx) => {
                   if (!badge.filterKind) return <span key={`${idx}-${badge.text}`}>{badge.text}</span>;
                   const pressed = (badge.filterKind === 'country' && activeCountry === badge.filterValue)
                     || (badge.filterKind === 'family' && activeFamily === badge.filterValue)
@@ -1105,10 +1104,8 @@ export default function Vectors({index}) {
                     title={`Filter by ${badge.text}`}>{badge.text}</button>;
                 })}
               </div>}
-              <code>{id}</code>
               <div className="vector-actions">
-                <button type="button" disabled={!data} onClick={event => openInspector(id, event.currentTarget)} aria-label={`Inspect: ${title}`}>Inspect</button>
-                <button type="button" disabled={!data} onClick={() => download(id, data)} aria-label={`Download SVG: ${title}`}>Download SVG</button>
+                <button type="button" disabled={!data} onClick={() => download(id, data)} aria-label={`Download SVG: ${title}`}>SVG</button>
                 <button type="button" disabled={!data} onClick={() => handleCopy(`svg:${id}`, buildSvgMarkup(data))}
                   aria-label={`${isCopied ? 'Copied SVG' : 'Copy SVG'}: ${title}`}>{isCopied ? 'Copied' : 'Copy SVG'}</button>
                 {key === 'figures' && <Link className="vector-map-link" href={'/?figure=' + encodeURIComponent(id)} prefetch={false} aria-label={`Show on map: ${title}`}>Map</Link>}

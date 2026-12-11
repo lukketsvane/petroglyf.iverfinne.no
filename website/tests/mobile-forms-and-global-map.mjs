@@ -139,6 +139,8 @@ try {
     let lit = 0;
     for (let i = 0; i < img.length; i += 16) if (img[i] > 20 || img[i+1] > 20 || img[i+2] > 20) lit++;
     const res = fw.performance.getEntriesByType('resource').map(e => ({ name: e.name, bytes: e.transferSize || e.encodedBodySize || 0 }));
+    const panelRect = fw.document.querySelector('#panel').getBoundingClientRect();
+    const barRect = document.querySelector('.pg-bar').getBoundingClientRect();
     return {
       canvasW: cv.width,
       canvasH: cv.height,
@@ -146,6 +148,8 @@ try {
       canvasCount: fw.document.querySelectorAll('canvas').length,
       domNodes: fw.document.querySelectorAll('*').length,
       litPixels: lit,
+      panelH: Math.round(panelRect.height),
+      barH: Math.round(barRect.height),
       resources: res,
       thumbsFetched: res.filter(r => /thumbs-\\d+\\.json/.test(r.name)).length,
       figuresFetchedByFrame: res.filter(r => r.name.endsWith('/figures.json')).length,
@@ -158,12 +162,16 @@ try {
     canvasCount: formsMetrics.canvasCount,
     domNodes: formsMetrics.domNodes,
     litPixels: formsMetrics.litPixels,
+    panelH: formsMetrics.panelH,
+    barH: formsMetrics.barH,
     thumbsFetched: formsMetrics.thumbsFetched,
     figuresFetchedByFrame: formsMetrics.figuresFetchedByFrame,
     frameMB: (formsMetrics.frameBytes / 1024 / 1024).toFixed(2) + ' MB',
     newRequests: requests.size - reqsBeforeForms,
   });
 
+  assert(formsMetrics.barH <= 40, `Top bar too tall on mobile: ${formsMetrics.barH}px`);
+  assert(formsMetrics.panelH < 92, `Mobile Forms panel too tall: ${formsMetrics.panelH}px`);
   assert.equal(formsMetrics.thumbsFetched, 0, 'Forms must NOT eagerly fetch thumbs-*.json shards on initial mobile open');
   assert.equal(formsMetrics.figuresFetchedByFrame, 0, 'Embedded Forms should reuse parent figures.json without duplicate fetch');
   assert(formsMetrics.canvasPx <= 1_200_000, `Mobile Forms canvas too large: ${formsMetrics.canvasPx} px`);
@@ -178,6 +186,10 @@ try {
   await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");
   await until("!document.body.classList.contains('forms')", 100);
   await sleep(300);
+
+  const mobileMapPanelH = await ev("Math.round(document.querySelector('#panel').getBoundingClientRect().height)");
+  console.log('Mobile Map panel height:', mobileMapPanelH);
+  assert(mobileMapPanelH < 90, `Mobile Map panel too tall: ${mobileMapPanelH}px`);
 
   const mapConfig = await ev(`(() => {
     const m = window.__testMap;
@@ -242,11 +254,15 @@ try {
   await sleep(300);
   const worldDesktopZoom = await ev("window.__testMap.getZoom()");
   assert(worldDesktopZoom <= 3.5, `Desktop world fit zoom too tight: ${worldDesktopZoom}`);
+  const desktopMapPanelH = await ev("Math.round(document.querySelector('#panel').getBoundingClientRect().height)");
+  console.log('Desktop Map panel height:', desktopMapPanelH);
+  assert(desktopMapPanelH < 60, `Desktop Map panel too tall: ${desktopMapPanelH}px`);
   await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");
   await until("document.body.classList.contains('forms')", 100);
   await sleep(300);
-  const desktopForms = await ev(`(() => { const cv = ${f}.document.querySelector('#grid'); return { w: cv.width, h: cv.height, px: cv.width * cv.height }; })()`);
+  const desktopForms = await ev(`(() => { const cv = ${f}.document.querySelector('#grid'); const p = ${f}.document.querySelector('#panel').getBoundingClientRect(); return { w: cv.width, h: cv.height, px: cv.width * cv.height, panelH: Math.round(p.height) }; })()`);
   console.log('Desktop Forms canvas:', desktopForms);
+  assert(desktopForms.panelH < 56, `Desktop Forms panel too tall: ${desktopForms.panelH}px`);
   assert(desktopForms.w >= 1280 && desktopForms.px <= 8_000_000, 'Desktop Forms canvas bounds check failed');
 
   assert.equal(pageErrors.length, 0, 'Page errors: ' + JSON.stringify(pageErrors));
