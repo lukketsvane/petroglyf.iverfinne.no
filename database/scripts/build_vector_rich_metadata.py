@@ -423,6 +423,8 @@ DEFAULT_PERIOD_DATES = {
     "Neolithic – Eneolithic": {"date_from": -4500, "date_to": -2000},
     "Copper to Early Bronze Age (Mont Bego rock engraving tradition)": {"date_from": -3300, "date_to": -1800},
     "Neolithic to Iron Age (Valcamonica rock engraving tradition)": {"date_from": -5000, "date_to": -16},
+    "Neolithic to Iron Age (Alpine & Western European rock art)": {"date_from": -5000, "date_to": -16},
+    "Neolithic to Iron Age (Valcamonica & Alpine rock art)": {"date_from": -5000, "date_to": -16},
     "Iron Age (Camunian Style IV2, late 7th–mid 5th c. BCE)": {"date_from": -625, "date_to": -450},
     "Epipaleolithic to Neolithic (Iberian Levantine rock art)": {"date_from": -8000, "date_to": -3000},
     "Upper Paleolithic (Magdalenian)": {"date_from": -17000, "date_to": -11000},

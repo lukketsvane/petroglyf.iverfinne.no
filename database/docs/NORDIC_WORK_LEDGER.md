@@ -864,3 +864,14 @@ The linked ChatGPT project conversation was not readable through the connected b
   - Live `website/public/vector-data/index.json` total: **94,934** single-`<path>` tracings across **163** collections and **347** gzipped chunks.
 - Rebuilt `website/public/vector-data/metadata.json.gz` (`785,396 B` gzipped, `94,934/94,934` items matched, `47` countries, `354` regions, `5,377` sites, `5` families, `82` classes, `110` periods, `7` techniques, `94,783` dated [99.84%], `91,188` geocoded [96.05%], `0` policy hits) and `database/research/results/vector-metadata-audit.json`.
 - Verified `database/` unit tests (**148/148 PASS**, incl. 137 committed + 11 `test_metadata_normalization.py`, `7 skipped`; `npm run build` and similarity refresh deferred to Checkpoint 14 at 100,000+).
+
+## 2026-12-11 / Checkpoint 14: 100,000+ validated petroglyph tracings milestone surpassed (100,274 vectors)
+
+- Promoted and appended 7 verifier-approved supplement waves (`+5,340` single-`<path>` SVGs, `0` ID/geometry collisions, `0` policy hits) into `website/public/vector-data/index.json`, `website/public/vector-supplements/`, and `database/research/tracing-sources/`:
+  - Pacific & Australia (`+1,764`): `pacific-vanuatu-melanesia-wave1` (`1,242` VU, Wilson 2002 ANU PhD Vol. 2) and `australia-qld-sa-pilbara-wave2` (`522` AU, Princess Charlotte Bay / Musgrave Ranges / Port Hedland).
+  - North America (`+1,543`): `nevada-lagomarsino-1958-wave1` (`464` US, Baumhoff/Heizer/Elsasser 1958 UCAS 43) and `mallery-1886-1893-wave5` (`1,079` US, Mallery 1886/1893 BAE).
+  - Armenia / Geghama (`+1,022`): `armenia-geghama-1971-wave1` (`1,022` AM, Martirosyan & Israelyan 1971 Vol. 1).
+  - Alpine & Western Europe (`+1,011`): `valcamonica-wave5` (`576` IT/FR/ES, *Studi Camuni* 13 & *BCSP* 1–18) and `valcamonica-wave6` (`435` IT, CCSP *Archivi* & *Studi Camuni* 9).
+  - Live `website/public/vector-data/index.json` total: **100,274** single-`<path>` tracings across **170** collections and **354** gzipped chunks.
+- Rebuilt `website/public/vector-data/metadata.json.gz` (`814,181 B` gzipped, `100,274/100,274` items matched, `48` ISO countries, `372` regions, `5,539` sites, `5` families, `82` classes, `112` periods, `7` techniques, `100,123` dated [99.85%], `96,528` geocoded [96.26%], `0` policy hits) and `database/research/results/vector-metadata-audit.json` (added 2 Alpine/Valcamonica period fallback ranges in `build_vector_rich_metadata.py`).
+- Verified `database/` unit tests (**148/148 PASS**, incl. 137 committed + 11 `test_metadata_normalization.py`, `7 skipped`); handed off to `@similarity-engineer` for the full 100,274-vector similarity & web sketch-matcher refresh.
