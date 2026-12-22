@@ -1,0 +1,46 @@
+{
+  "nrhe_scotland_rock_art": {
+    "survey": "NRHE",
+    "source": "Historic Environment Scotland, National Record of the Historic Environment",
+    "terms": "Contains Historic Environment Scotland data licensed under the Open Government Licence v3.0.",
+    "scope": "Site entries classified as cup marked, cup and ring marked or Pictish symbol stones. Source uncertainties and compound classifications are retained.",
+    "url": "https://inspire.hes.scot/AtomService/DATA/Canmore_Points.zip",
+    "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "records": 3200,
+    "inputs": {
+      "Canmore_Points.zip": "d0ca4b4d827ad7ac8b1210d66ee5cbb48c42402e49d4a8a43f41c2a84bd6727b"
+    },
+    "inventory_sha256": "bc3a8df8bdcfc153afa9b0343764e8ac6d2598a4b2285544dcc25df198dad5a8"
+  },
+  "era_public_panels": {
+    "survey": "ERA",
+    "source": "England's Rock Art, Archaeology Data Service, doi:10.5284/1138794. Northumberland and Durham County Councils, Ilkley Archaeology Group and Newcastle University. English Heritage funded NADRAP.",
+    "terms": "ADS Terms of Use and Access. Research and education. Do not sell the material. The derived ERA contribution is in the public domain. The original investigators bear no responsibility for subsequent analysis.",
+    "scope": "Public panel versions with at least one positive reported category.",
+    "url": "https://doi.org/10.5284/1138794",
+    "terms_url": "https://archaeologydataservice.ac.uk/about/policies/use-access-to-data/ads-terms-of-use-and-access/",
+    "records": 1856,
+    "inputs": {
+      "ERA_PANELS.csv": "7f6921039b2e9fd9b3e979150d19d4d44540b167fa992890d69f9dc9323edb07",
+      "ERA_MOTIFS.csv": "d3e131a577a17dab483c45adc0489d5d87075e85b62b1068f7d257b6965027a0",
+      "ERA_MOTIF_TYPES.csv": "04f2de09674e88b879380fa016e1e15321d9a8d30c1462404061f6453cf16179",
+      "ERA_SPATIAL.csv": "19669d352251043a89492719ea838666504dcb749cb55135afeb9eff4fd352a5",
+      "ERA_PROPERTIES.csv": "f6a457fc6f348655b94f114989edf45c223015bb6028c03f63d2871c11fc2124",
+      "ERA_PANEL_TYPES.csv": "cd0772500cfdd622f3a2fc414d8cb14599ccefaeadd100f4bf5db135bd60977a"
+    },
+    "inventory_sha256": "8a4661408e1abfd5bdca81bbc801e9fdfdf13ef34660e4055cd33ecd6c4c7dce"
+  },
+  "scrap_study_panels": {
+    "survey": "ScRAP",
+    "source": "Barnett et al. (2024), A multiscalar methodology for holistic analysis of prehistoric rock carvings in Scotland, supplementary file 2, doi:10.1186/s40494-024-01183-8.",
+    "terms": "Source article terms apply. Only survey facts and reported counts are included.",
+    "scope": "Study panels with positive counts after excluding modern damage, erasure and unspecified variants.",
+    "url": "https://doi.org/10.1186/s40494-024-01183-8",
+    "terms_url": "https://www.nature.com/articles/s40494-024-01183-8",
+    "records": 887,
+    "inputs": {
+      "MCA_Motifs_Data.csv": "dbd466f3f2d3f9114076f346e2d6d3cb0b4d77fe222997039b864e514d54b62d"
+    },
+    "inventory_sha256": "2767bacaf13eda3af78ebb83e815c9a0aa59ebafafcd955a9d5763d13bbda377"
+  }
+}

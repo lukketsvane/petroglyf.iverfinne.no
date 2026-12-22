@@ -15,6 +15,7 @@ from zipfile import ZipFile
 
 from .ingest import path_geometry
 from . import ardales
+from . import britain
 from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
@@ -39,6 +40,7 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    **britain.SOURCES,
     "twyfelfontein_kinahan_2005": (
         "rock_art_surface",
         "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
@@ -510,7 +512,10 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 
 def inputs(archive):
     base = archive / "metadata/source-observations"
+    yield from britain.inventories()
     for source_id, (_, _, _, names) in SOURCES.items():
+        if source_id in britain.SOURCES:
+            continue
         if source_id in numbered_surveys.SOURCES:
             yield source_id, numbered_surveys.inventory(source_id)
             continue
@@ -2726,6 +2731,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            **dict.fromkeys(britain.SOURCES, britain.observations),
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "cardiel_strobel_guichon_2018": cardiel_strobel_panels,
             "twyfelfontein_kinahan_2005": twyfelfontein_kinahan_panels,

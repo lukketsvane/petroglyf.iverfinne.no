@@ -10,6 +10,7 @@ from secrets import token_bytes
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import britain
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, connect_readonly, require, verify_inputs
 
 
@@ -84,7 +85,10 @@ def export(db, key, output=None, parquet=None):
             under_review += 1
             continue
         require(status == 'unique', 'Unexpected catalogue identity status')
-        identifier = digest(key, json.dumps([source, record], separators=(',', ':')).encode(), 'sha256')[:16].hex()
+        if source in britain.SOURCES:
+            identifier = britain.public_id(source, record)
+        else:
+            identifier = digest(key, json.dumps([source, record], separators=(',', ':')).encode(), 'sha256')[:16].hex()
         require(identifier not in ids, 'Duplicate public observation identity')
         ids.add(identifier)
         observed[kind] += 1
@@ -95,7 +99,12 @@ def export(db, key, output=None, parquet=None):
         WHERE identity_status = 'unique' GROUP BY record_kind
     '''))
     require(bool(ids) and observed == expected, 'Incomplete public catalogue')
-    manifest = {'schema': 1, 'total': len(ids), 'under_review': under_review, 'kinds': []}
+    return write_outputs(groups, under_review, output, parquet)
+
+
+def write_outputs(groups, under_review, output=None, parquet=None):
+    total = sum(len(rows) for rows in groups.values())
+    manifest = {'schema': 1, 'total': total, 'under_review': under_review, 'kinds': []}
     for kind, label in KINDS.items():
         if groups[kind]:
             groups[kind].sort()
