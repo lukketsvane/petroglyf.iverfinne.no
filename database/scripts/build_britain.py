@@ -1,4 +1,4 @@
-"""Derive coordinate-free UK inventories from the HES, ERA, ScRAP and HED downloads."""
+"""Derive coordinate-free UK inventories from the HES, ScRAP and HED downloads."""
 import argparse
 from collections import defaultdict
 from hashlib import sha256
@@ -61,28 +61,6 @@ def categories(rows, label):
     return {k: json.dumps(sorted(v), ensure_ascii=False, separators=(',', ':')) for k, v in panels.items()}
 
 
-def english_panels(files):
-    def index(table, key='PANEL_ID'):
-        rows = list(survey.csv_rows(files['ERA_' + table + '.csv']))
-        lookup = {row[key]: row for row in rows}
-        if len(lookup) != len(rows):
-            raise ValueError(f'Repeated {key} in {table}')
-        return lookup
-    motifs = categories(survey.era(files), 'motif_type')
-    areas, properties = index('SPATIAL'), index('PROPERTIES')
-    types = index('PANEL_TYPES', 'PANEL_TYPE_ID')
-    for code, row in index('PANELS').items():
-        key = row['ERA_ID'].strip()
-        if row['IS_PUBLIC'] != '1' or key not in motifs:
-            continue
-        region = areas[code]['COUNTY'].strip()
-        kind = properties[code]['PANEL_TYPE_ID']
-        yield (key, code, row['PANEL_NAME'].strip(), row['PANEL_NUMBER'].strip(), region,
-               types[kind]['NAME'] if kind else '', '', motifs.pop(key))
-    if motifs:
-        raise ValueError('Missing ERA panel for reported categories')
-
-
 def scottish_panels(files):
     motifs = categories(survey.scrap(files), 'motif_type')
     for row in survey.csv_rows(files['MCA_Motifs_Data.csv']):
@@ -94,7 +72,7 @@ def scottish_panels(files):
         raise ValueError('Missing ScRAP panel for reported categories')
 
 
-def build(nrhe, era, scrap, nismr, output):
+def build(nrhe, scrap, nismr, output):
     metadata = {}
 
     def save(source, label, citation, terms, scope, files, rows):
@@ -117,15 +95,6 @@ def build(nrhe, era, scrap, nismr, output):
          'Site entries classified as cup marked, cup and ring marked or Pictish symbol stones. '
          'Source uncertainties and compound classifications are retained.',
          {'Canmore_Points.zip': data}, sites(data, gb.NRHE))
-    files = {name: (era / name).read_bytes() for name in (*survey.SOURCES['era'][3], 'ERA_SPATIAL.csv',
-                                                         'ERA_PROPERTIES.csv', 'ERA_PANEL_TYPES.csv')}
-    save(gb.ERA, 'ERA', "England's Rock Art, Archaeology Data Service, doi:10.5284/1138794. "
-         'Northumberland and Durham County Councils, Ilkley Archaeology Group and Newcastle University. '
-         'English Heritage funded NADRAP.',
-         'ADS Terms of Use and Access. Research and education. Do not sell the material. '
-         'The derived ERA contribution is in the public domain. The original investigators bear no responsibility '
-         'for subsequent analysis.', 'Public panel versions with at least one positive reported category.',
-         files, english_panels(files))
     with ZipFile(scrap) as archive:
         files = {'MCA_Motifs_Data.csv': archive.read('MCA_Motifs_Data.csv')}
     save(gb.SCRAP, 'ScRAP', 'Barnett et al. (2024), A multiscalar methodology for holistic analysis of '
@@ -148,7 +117,6 @@ def build(nrhe, era, scrap, nismr, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('nrhe', type=Path, help='Canmore_Points.zip')
-    parser.add_argument('era', type=Path, help='Folder of ERA database CSVs')
     parser.add_argument('scrap', type=Path, help='Supplementary file 2 ZIP')
     parser.add_argument('nismr', type=Path, help='HED sites-monuments-record.zip')
     parser.add_argument('--output', type=Path, default=gb.DIRECTORY)

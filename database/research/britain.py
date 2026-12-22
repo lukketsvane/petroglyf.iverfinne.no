@@ -19,7 +19,7 @@ SOURCES = {
            ('nrhe-scotland-rock-art.csv',)),
     ERA: ('rock_art_surface', 'https://doi.org/10.5284/1138794',
           'https://archaeologydataservice.ac.uk/about/policies/use-access-to-data/ads-terms-of-use-and-access/',
-          ('era-public-panels.csv',)),
+          ('ERA_PANELS.csv', 'ERA_MOTIFS.csv', 'ERA_MOTIF_TYPES.csv')),
     SCRAP: ('rock_art_surface', 'https://doi.org/10.1186/s40494-024-01183-8',
             'https://www.nature.com/articles/s40494-024-01183-8', ('scrap-study-panels.csv',)),
     NISMR: ('rock_art_site', 'https://www.communities-ni.gov.uk/publications/historic-environment-digital-datasets',
@@ -37,7 +37,10 @@ def public_id(source, record):
 
 
 def inventories():
-    for source, (_, _, _, (name,)) in SOURCES.items():
+    for source, (_, _, _, names) in SOURCES.items():
+        if source == ERA:
+            continue
+        name, = names
         yield source, {name: (DIRECTORY / name).read_bytes().replace(b'\r\n', b'\n')}
 
 
@@ -63,12 +66,12 @@ def observations(files):
             if site != record or not ROCK_ART.search(row['type']) or row['motifs'] or row['number']:
                 raise ValueError(f'Invalid NRHE site: {record}')
         else:
-            if (source == ERA and (site or not code.isdecimal())) or (source == SCRAP and code != record):
+            if code != record:
                 raise ValueError(f'Invalid British panel identity: {record}')
             pairs = json.loads(row['motifs'])
             if (not isinstance(pairs, list) or not pairs
                     or any(not isinstance(p, list) or len(p) != 3 or not isinstance(p[1], str) or not p[1].strip()
-                           or not isinstance(p[0], str) or (source == ERA and not p[0].isdecimal())
+                           or not isinstance(p[0], str)
                            or type(p[2]) is not int or p[2] < 1 for p in pairs)
                     or len({p[0] or p[1] for p in pairs}) != len(pairs)):
                 raise ValueError(f'Invalid reported categories: {record}')
@@ -76,11 +79,9 @@ def observations(files):
         codes.add(code)
         attrs = {k: row[k] or None for k in ('name', 'number', 'region', 'type', 'canmore_id')}
         attrs['country'] = 'GB'
-        attrs['nation'] = {ERA: 'England', NISMR: 'Northern Ireland'}.get(source, 'Scotland')
+        attrs['nation'] = 'Northern Ireland' if source == NISMR else 'Scotland'
         if source == NRHE:
             attrs['record_url'] = f'https://www.trove.scot/place/{record}'
-        if source == ERA:
-            attrs['panel_id'] = code
         yield record, code, site or '', 'unique', None, json.dumps(attrs, ensure_ascii=False, sort_keys=True)
     if not seen:
         raise ValueError(f'Empty British survey: {name}')

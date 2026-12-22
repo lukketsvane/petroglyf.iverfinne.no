@@ -20,10 +20,10 @@ class BritishSurveys(unittest.TestCase):
             source_observations.apply(db, dict(britain.inventories()))
             results = db.execute('SELECT source_id, count(*), count(reported_count) FROM source_observations GROUP BY 1')
             self.assertEqual({source: (n, totals) for source, n, totals in results}, {
-                britain.NRHE: (3200, 0), britain.ERA: (1856, 0), britain.SCRAP: (887, 0), britain.NISMR: (45, 0)})
+                britain.NRHE: (3200, 0), britain.SCRAP: (887, 0), britain.NISMR: (45, 0)})
             bundle = root / 'britain.zip'
             keys = britain.public_bundle(bundle)
-            self.assertEqual(len(keys), 5988)
+            self.assertEqual(len(keys), 4132)
             with ZipFile(bundle) as z:
                 records, counts = (list(csv.DictReader(io.StringIO(z.read(f).decode())))
                                    for f in ('records.csv', 'panel-counts.csv'))
@@ -33,11 +33,10 @@ class BritishSurveys(unittest.TestCase):
             parents = [r['site_observation_id'] for r in records if r['site_observation_id']]
             self.assertEqual((len(parents), len(set(parents))), (856, 826))
             self.assertLessEqual(set(parents), sites)
-            self.assertEqual(len(counts), 9947)
+            self.assertEqual(len(counts), 4432)
             self.assertEqual({c['panel_observation_id'] for c in counts}, keys - sites)
             self.assertTrue(all(int(c['reported_count']) > 0 for c in counts))
-            self.assertEqual({c['category_code'] for c in counts if c['reported_category'] == 'Chevron'
-                              and c['panel_observation_id'] == britain.public_id(britain.ERA, '1056')}, {'28', '89'})
+            self.assertEqual({r['nation'] for r in records}, {'Scotland', 'Northern Ireland'})
             self.assertIn('WHITEHILL – FAIFLEY ROCKS', {r['name'] for r in records})
             self.assertTrue({'csi test', 'pytest', ''}.isdisjoint({r['name'] for r in records}))
             self.assertEqual(public_catalogue.export(db, b'x' * 32, root)['total'], len(keys))
@@ -50,7 +49,7 @@ class BritishSurveys(unittest.TestCase):
             groups = defaultdict(list)
             groups['individual_motif'] = [('a' * 32, 'Ship', 1)]
             public_catalogue.write_outputs(groups, 2, root)
-            self.assertEqual(append(root), {'added': 5988, 'total': 5989})
+            self.assertEqual(append(root), {'added': 4132, 'total': 4133})
             before = {p.name: sha256(p.read_bytes()).digest() for p in root.iterdir()}
             self.assertEqual(append(root)['added'], 0)
             self.assertEqual({p.name: sha256(p.read_bytes()).digest() for p in root.iterdir()}, before)
@@ -59,6 +58,16 @@ class BritishSurveys(unittest.TestCase):
             (root / 'rock_art_site.json').write_text('[]')
             with self.assertRaisesRegex(ValueError, 'Conflicting'):
                 append(root)
+
+    def test_english_panels_are_counted_once_from_private_inputs_only(self):
+        files = {
+            'ERA_PANELS.csv': b'PANEL_ID,ERA_ID,IS_PUBLIC,VERSION\n12,1,1,1\n13,2,0,1\n14,3,1,1\n',
+            'ERA_MOTIFS.csv': b'PANEL_ID,MOTIF_TYPE_ID,VALUE\n12,1,5\n12,2,2\n13,1,1\n14,1,0\n',
+            'ERA_MOTIF_TYPES.csv': b'MOTIF_TYPE_ID,NAME\n1,Cup\n2,Ring\n',
+        }
+        panels = list(source_observations.era_panels(files))
+        self.assertEqual([row[:5] for row in panels], [('1', '12', '', 'unique', None)])
+        self.assertNotIn(britain.ERA, dict(britain.inventories()))
 
     def test_rejects_duplicate_ids_unrelated_sites_and_zero_counts(self):
         for source, files in britain.inventories():

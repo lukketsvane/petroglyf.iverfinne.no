@@ -515,6 +515,10 @@ def inputs(archive):
     yield from britain.inventories()
     for source_id, (_, _, _, names) in SOURCES.items():
         if source_id in britain.SOURCES:
+            if source_id == britain.ERA:
+                paths = [base / 'era' / name for name in names]
+                if all(path.is_file() for path in paths):
+                    yield source_id, {path.name: path.read_bytes() for path in paths}
             continue
         if source_id in numbered_surveys.SOURCES:
             yield source_id, numbered_surveys.inventory(source_id)
@@ -827,6 +831,17 @@ def era(files):
         })
     if not declared:
         raise ValueError("No public positive ERA motif counts")
+
+
+def era_panels(files):
+    panels = {}
+    for _, _, parent, _, _, attributes in era(files):
+        record = json.loads(attributes)
+        code = record['panel_id']
+        if panels.setdefault(parent, code) != code:
+            raise ValueError(f'Inconsistent public ERA versions: {parent}')
+    for parent, code in sorted(panels.items()):
+        yield parent, code, '', 'unique', None, canonical({'country': 'GB', 'nation': 'England'})
 
 
 def moyano(files):
@@ -2732,6 +2747,7 @@ def apply(db, sources):
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
             **dict.fromkeys(britain.SOURCES, britain.observations),
+            britain.ERA: era_panels,
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "cardiel_strobel_guichon_2018": cardiel_strobel_panels,
             "twyfelfontein_kinahan_2005": twyfelfontein_kinahan_panels,

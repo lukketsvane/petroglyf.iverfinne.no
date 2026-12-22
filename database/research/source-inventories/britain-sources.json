@@ -12,24 +12,6 @@
     },
     "inventory_sha256": "bc3a8df8bdcfc153afa9b0343764e8ac6d2598a4b2285544dcc25df198dad5a8"
   },
-  "era_public_panels": {
-    "survey": "ERA",
-    "source": "England's Rock Art, Archaeology Data Service, doi:10.5284/1138794. Northumberland and Durham County Councils, Ilkley Archaeology Group and Newcastle University. English Heritage funded NADRAP.",
-    "terms": "ADS Terms of Use and Access. Research and education. Do not sell the material. The derived ERA contribution is in the public domain. The original investigators bear no responsibility for subsequent analysis.",
-    "scope": "Public panel versions with at least one positive reported category.",
-    "url": "https://doi.org/10.5284/1138794",
-    "terms_url": "https://archaeologydataservice.ac.uk/about/policies/use-access-to-data/ads-terms-of-use-and-access/",
-    "records": 1856,
-    "inputs": {
-      "ERA_PANELS.csv": "7f6921039b2e9fd9b3e979150d19d4d44540b167fa992890d69f9dc9323edb07",
-      "ERA_MOTIFS.csv": "d3e131a577a17dab483c45adc0489d5d87075e85b62b1068f7d257b6965027a0",
-      "ERA_MOTIF_TYPES.csv": "04f2de09674e88b879380fa016e1e15321d9a8d30c1462404061f6453cf16179",
-      "ERA_SPATIAL.csv": "19669d352251043a89492719ea838666504dcb749cb55135afeb9eff4fd352a5",
-      "ERA_PROPERTIES.csv": "f6a457fc6f348655b94f114989edf45c223015bb6028c03f63d2871c11fc2124",
-      "ERA_PANEL_TYPES.csv": "cd0772500cfdd622f3a2fc414d8cb14599ccefaeadd100f4bf5db135bd60977a"
-    },
-    "inventory_sha256": "8a4661408e1abfd5bdca81bbc801e9fdfdf13ef34660e4055cd33ecd6c4c7dce"
-  },
   "scrap_study_panels": {
     "survey": "ScRAP",
     "source": "Barnett et al. (2024), A multiscalar methodology for holistic analysis of prehistoric rock carvings in Scotland, supplementary file 2, doi:10.1186/s40494-024-01183-8.",

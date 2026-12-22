@@ -223,7 +223,7 @@ export default function Catalogue({manifest}) {
           <summary>Downloads</summary>
           <div className="catalogue-downloads-list">
             <a href={base + 'catalogue.csv'} download>Complete catalogue (CSV)</a>
-            <a href={base + 'britain.zip'} download>UK sites, panels and counts (ZIP)</a>
+            <a href={base + 'britain.zip'} download>Scotland and Northern Ireland (ZIP)</a>
             {category && <a href={fileUrl(category.file)} download>Current category (JSON)</a>}
             {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
           </div>
