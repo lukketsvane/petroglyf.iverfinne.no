@@ -964,6 +964,10 @@ export default function Vectors({index}) {
               {`${format.format(coreCount)} core vectors + ${format.format(supplementTotal)} additional tracings across ${format.format(supplements.length)} supplement archives.`}
             </p>
             <div className="vector-archives-primary">
+              <a href={base + 'tracings.zip'} download="petroglyf-tracings.zip">
+                {`All ${format.format(index.total)} SVGs (ZIP)`}
+              </a>
+              <a href={base + 'tracings.zip.sha256'} download>SHA-256 checksum</a>
               <a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
                 rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>
                 {`Core collection ZIP (${format.format(coreCount)})`}

@@ -7,13 +7,11 @@ import gzip
 from hashlib import sha256
 from io import StringIO
 import json
-import math
 from pathlib import Path
-import re
 from shutil import copyfile
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -22,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research import bohuslan, public_catalogue
 from research.catalog import ATLAS, read_json, require, sha256 as file_hash
 from scripts.build_vector_rich_metadata import METADATA_KEYS
-from scripts.export_vector_library import PATH_CHARS
+from scripts.vector_archive import svg, write_archive
 
 
 PUBLIC = ATLAS.parent / 'public'
@@ -117,48 +115,23 @@ def check_swedish_links(out):
         seen.add(trace)
 
 
-def svg(box, path, rule):
-    coords = [float(v) for v in box.split()]
-    require(len(coords) == 4 and all(map(math.isfinite, coords)) and min(coords[2:]) > 0, 'Invalid SVG bounds')
-    require(path.lstrip().startswith(('M', 'm')) and PATH_CHARS.fullmatch(path) and rule in ('nonzero', 'evenodd'),
-            'Unexpected path data')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">'
-            f'<path fill-rule="{rule}" d="{path}"/></svg>' + '\n').encode()
-
-
 def vector_tables(source, out):
-    index = read_json(source / 'index.json')
     metadata = json.loads(gzip.decompress((source / 'metadata.json.gz').read_bytes()))
-    pending = defaultdict(dict)
-    ids, groups = [], Counter()
-    for key, label, group, chunk in index['records']:
-        require(all(re.fullmatch('[A-Za-z0-9_.-]+', v) and v not in {'.', '..'} for v in (key, group)),
-                'Unsafe SVG name')
-        ids.append(key)
-        pending[chunk][key] = label, group
-        groups[group] += 1
-    require(len(ids) == len(set(ids)) == index['total'] == metadata['total'] and set(ids) == metadata['items'].keys(),
-            'Mismatched tracing IDs')
-    require(groups == {g['key']: g['count'] for g in index['groups']} and
-            set(pending) == set(range(len(index['chunks']))), 'Invalid collection or chunk counts')
-    with (ZipFile(out / 'tracings.zip', 'w') as bundle,
-          pq.ParquetWriter(out / 'tracings.parquet', GEOMETRY, compression='zstd') as writer):
-        for pos, desc in enumerate(index['chunks']):
-            name = desc['file']
-            require(re.fullmatch(r'[a-zA-Z0-9_.-]+\.json\.gz', name), 'Invalid tracing shard name')
-            shard = json.loads(gzip.decompress((source / name).read_bytes()))
-            require(shard.keys() == pending[pos].keys() and len(shard) == desc['count'], 'Unaligned tracing shard')
+    pending = metadata['items']
+    with pq.ParquetWriter(out / 'tracings.parquet', GEOMETRY, compression='zstd') as writer:
+        def save(records):
             rows = []
-            for key, (label, group) in pending.pop(pos).items():
-                box, path, rule = shard[key]
-                data = svg(box, path, rule)
-                bundle.writestr(ZipInfo(f'{group}/{key}.svg'), data, compress_type=ZIP_DEFLATED)
-                meta = metadata['items'][key]
+            for key, label, group, box, path, rule, digest in records:
+                require(key in pending, 'Mismatched tracing IDs')
+                meta = pending.pop(key)
                 fields = {field: metadata[table][i] for field, table, i in zip(FIELDS, METADATA_KEYS, meta[:7], strict=True)}
                 rows.append(dict(id=key, label=label, collection=group, **fields, date_from=meta[7], date_to=meta[8],
-                                 view_box=box, path_d=path, fill_rule=rule, svg_sha256=sha256(data).hexdigest()))
+                                 view_box=box, path_d=path, fill_rule=rule, svg_sha256=digest))
             writer.write_table(pa.Table.from_pylist(rows, schema=GEOMETRY))
-    return dict(groups)
+
+        groups = write_archive(source, out / 'tracings.zip', save)
+    require(not pending and sum(groups.values()) == metadata['total'], 'Mismatched tracing IDs')
+    return groups
 
 
 def check_vectors(out, counts):

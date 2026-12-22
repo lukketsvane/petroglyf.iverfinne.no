@@ -43,6 +43,11 @@ assert(existsSync('out/vectors/index.html'),'missing exported vectors page');
 const vectorsHtml=readFileSync('out/vectors/index.html','utf8');
 assert(vectorsHtml.includes(number(vectorIndex.total)+' published vectors'),'missing formatted vector total on /vectors/');
 assert(vectorsHtml.includes('<details class="vector-archives"'),'missing collapsible supplement archive list');
+assert(vectorsHtml.includes('href="/vector-data/tracings.zip"'), 'missing complete gallery download');
+const svgArchive = readFileSync('out/vector-data/tracings.zip');
+assert.equal(svgArchive.readUInt32LE(0), 0x04034b50);
+assert.equal(readFileSync('out/vector-data/tracings.zip.sha256','ascii').trim(),
+  createHash('sha256').update(svgArchive).digest('hex')+'  tracings.zip');
 for(const path of ['index.html','view/index.html','reconstructions/index.html','vectors/index.html','research/index.html']){
   const pageHtml=readFileSync('out/'+path,'utf8');
   assert(pageHtml.includes('href="/research/"'),'missing research navigation: '+path);

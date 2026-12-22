@@ -13,6 +13,11 @@ import zipfile
 
 import pyarrow.parquet as pq
 
+if __package__:
+    from .vector_archive import PATH_CHARS
+else:
+    from vector_archive import PATH_CHARS
+
 
 GROUPS = {
     "figures": "Archive tracings",
@@ -20,7 +25,6 @@ GROUPS = {
     "illustrations": "Reviewed historical illustrations",
 }
 WAVES = ("wave5_reviewed", "wave5_additional_reviewed", "wave5_americas_reviewed")
-PATH_CHARS = re.compile(r"[MmZzLlHhVvCcSsQqTtAa0-9eE+.,\s-]+")
 
 
 def json_bytes(value):
