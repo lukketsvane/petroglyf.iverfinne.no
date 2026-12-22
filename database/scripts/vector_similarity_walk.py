@@ -1882,7 +1882,7 @@ def run_pipeline(
         "combined_sim", "cosine_sim", "soft_iou", "chamfer_sim",
     ]
     with (results_dir / "cross_corpus_matches.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore")
+        writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(cross_matches)
 

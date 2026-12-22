@@ -79,9 +79,13 @@ def append(library, manifest, companion, companion_sha256, group, label, archive
     if overlap:
         if overlap != pending.keys():
             raise ValueError('Partially conflicting supplement IDs')
+        checked_chunks = {}
         for identity in overlap:
             row = records[identity]
-            chunk = json.loads(gzip.decompress((library / index['chunks'][row[3]]['file']).read_bytes()))
+            if row[3] not in checked_chunks:
+                path = library / index['chunks'][row[3]]['file']
+                checked_chunks[row[3]] = json.loads(gzip.decompress(path.read_bytes()))
+            chunk = checked_chunks[row[3]]
             if row[1:3] != [labels[identity], group] or chunk[identity] != pending[identity]:
                 raise ValueError(f'Conflicting vector ID: {identity}')
         existing_group = next(g for g in index['groups'] if g['key'] == group)

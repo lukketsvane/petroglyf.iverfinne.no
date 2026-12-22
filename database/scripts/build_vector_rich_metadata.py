@@ -1503,32 +1503,34 @@ def build_metadata():
         "techniques": techniques.values,
         "items": items,
     }
+    return write_metadata(payload, coverage, VECTOR_DATA_DIR, AUDIT_PATH)
+
+
+METADATA_KEYS = ("countries", "regions", "sites", "families", "classes", "periods", "techniques")
+
+
+def write_metadata(payload, coverage, directory, audit_path):
+    items = payload["items"]
+    if len(items) != payload["total"]:
+        raise ValueError("Mismatched metadata row count")
     raw_bytes = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     gz_bytes = gzip.compress(raw_bytes, compresslevel=9, mtime=0)
     if len(gz_bytes) >= MAX_GZIP_BYTES:
         raise ValueError(f"metadata.json.gz too large: {len(gz_bytes)} >= {MAX_GZIP_BYTES}")
 
-    out_path = VECTOR_DATA_DIR / "metadata.json.gz"
+    out_path = directory / "metadata.json.gz"
     tmp_path = out_path.with_suffix(".json.gz.tmp")
     tmp_path.write_bytes(gz_bytes)
     tmp_path.replace(out_path)
 
     audit = {
         "version": 1,
-        "total": index["total"],
+        "total": payload["total"],
         "items_count": len(items),
         "raw_bytes": len(raw_bytes),
         "gzip_bytes": len(gz_bytes),
         "policy_hits": 0,
-        "dictionary_counts": {
-            "countries": len(countries.values) - 1,
-            "regions": len(regions.values) - 1,
-            "sites": len(sites.values) - 1,
-            "families": len(families.values) - 1,
-            "classes": len(classes.values) - 1,
-            "periods": len(periods.values) - 1,
-            "techniques": len(techniques.values) - 1,
-        },
+        "dictionary_counts": {key: len(payload[key]) - 1 for key in METADATA_KEYS},
         "field_nonempty_counts": {
             "country": sum(1 for v in items.values() if v[0] > 0),
             "region": sum(1 for v in items.values() if v[1] > 0),
@@ -1544,8 +1546,8 @@ def build_metadata():
         },
         "coverage": dict(sorted(coverage.items())),
     }
-    AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    AUDIT_PATH.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    audit_path.parent.mkdir(parents=True, exist_ok=True)
+    audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return audit
 
 

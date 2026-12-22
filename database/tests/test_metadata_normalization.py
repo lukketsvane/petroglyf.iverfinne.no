@@ -394,16 +394,32 @@ class LiveMetadataBundleTests(unittest.TestCase):
             self.assertEqual(gab["country"], "AU")
             self.assertEqual(gab["date_from"], -28000)
 
-        # Chronological coverage >= 99% (only genuinely 'Unknown' period records remain undated)
-        dated_both = sum(1 for row in self.meta["items"].values() if row[7] is not None and row[8] is not None)
-        self.assertGreaterEqual(dated_both / self.meta["total"], 0.99)
+        # The published corpus has 100,123 date pairs and 151 undated entries.
+        # Survey illustration years are not archaeological dates.
+        missing = set()
         for rec_id, row in self.meta["items"].items():
             if row[7] is None or row[8] is None:
+                missing.add(rec_id)
                 self.assertEqual(
                     self.meta["periods"][row[5]],
                     "Unknown",
                     f"Undated non-Unknown record {rec_id}: period={self.meta['periods'][row[5]]!r}",
                 )
+        self.assertGreaterEqual(self.meta["total"] - len(missing), 100123)
+        sources = REPO_ROOT / "database" / "research" / "tracing-sources"
+        for group in {row[2] for row in self.index["records"] if row[0] in missing}:
+            manifest = sources / f"{group}.json"
+            if not manifest.is_file():
+                continue
+            for record in json.loads(manifest.read_bytes()):
+                if record.get("mask_iou") != 1 or record.get("period") != "Unknown":
+                    continue
+                rec_id = record["id"]
+                self.assertTrue(record["source_id"] and record["source_locator"])
+                self.assertEqual([record["date_from"], record["date_to"]], [None, None])
+                self.assertEqual(self.meta["items"][rec_id][7:9], [None, None])
+                missing.remove(rec_id)
+        self.assertLessEqual(len(missing), 151)
 
 
 if __name__ == "__main__":
