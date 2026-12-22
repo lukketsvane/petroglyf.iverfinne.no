@@ -18,6 +18,7 @@ from . import ardales
 from . import bohuslan
 from . import britain
 from . import ireland
+from . import sweden
 from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
@@ -45,6 +46,7 @@ SOURCES = {
     **bohuslan.SOURCES,
     **britain.SOURCES,
     **ireland.SOURCES,
+    **sweden.SOURCES,
     "twyfelfontein_kinahan_2005": (
         "rock_art_surface",
         "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
@@ -493,7 +495,7 @@ SCHEMA = """
 CREATE TABLE external_sources (
     source_id TEXT PRIMARY KEY NOT NULL,
     record_kind TEXT NOT NULL CHECK(record_kind IN (
-        'individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock','rock_art_site','rock_art_zone','rock_art_document'
+        'individual_motif','panel_motif_count','rock_art_surface','rock_art_scene','rock_art_rock','rock_art_site','rock_art_zone','rock_art_document','site_motif_presence'
     )),
     source_url TEXT NOT NULL,
     terms_url TEXT NOT NULL,
@@ -519,8 +521,9 @@ def inputs(archive):
     yield from britain.inventories()
     yield from bohuslan.inventories()
     yield from ireland.inventories()
+    yield from sweden.inventories()
     for source_id, (_, _, _, names) in SOURCES.items():
-        if source_id in bohuslan.SOURCES or source_id in ireland.SOURCES:
+        if source_id in bohuslan.SOURCES or source_id in ireland.SOURCES or source_id in sweden.SOURCES:
             continue
         if source_id in britain.SOURCES:
             if source_id == britain.ERA:
@@ -2757,6 +2760,7 @@ def apply(db, sources):
             bohuslan.SOURCE: bohuslan.observations,
             **dict.fromkeys(britain.SOURCES, britain.observations),
             **dict.fromkeys(ireland.SOURCES, ireland.observations),
+            **dict.fromkeys(sweden.SOURCES, sweden.observations),
             britain.ERA: era_panels,
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "cardiel_strobel_guichon_2018": cardiel_strobel_panels,

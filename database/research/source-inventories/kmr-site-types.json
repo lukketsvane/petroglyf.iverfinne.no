@@ -1,0 +1,216 @@
+{
+  "categories": {
+    "Avlång fördjupning": {
+      "key": "elongated_depression",
+      "label": "Elongated depression"
+    },
+    "Cirkelfigur": {
+      "key": "circle",
+      "label": "Circular figure"
+    },
+    "Djurfigur": {
+      "key": "animal",
+      "label": "Animal figure"
+    },
+    "Fiskfigur": {
+      "key": "fish",
+      "label": "Fish"
+    },
+    "Fotsula": {
+      "key": "footprint",
+      "label": "Footprint"
+    },
+    "Färgfält": {
+      "key": "colour_patch",
+      "label": "Patch of colour"
+    },
+    "Fågelfigur": {
+      "key": "bird",
+      "label": "Bird"
+    },
+    "Människofigur": {
+      "key": "human",
+      "label": "Human figure"
+    },
+    "Obestämbar figur": {
+      "key": "undetermined",
+      "label": "Unidentified figure"
+    },
+    "Plöjare/årderfigur": {
+      "key": "plough",
+      "label": "Ploughman or ard"
+    },
+    "Ramfigur": {
+      "key": "frame",
+      "label": "Frame figure"
+    },
+    "Redskapsfigur": {
+      "key": "tool",
+      "label": "Tool"
+    },
+    "Rännformig fördjupning": {
+      "key": "channel_depression",
+      "label": "Channel-shaped depression"
+    },
+    "Skeppsfigur": {
+      "key": "ship",
+      "label": "Ship"
+    },
+    "Skålgrop/älvkvarn": {
+      "key": "cup_mark",
+      "label": "Cup mark"
+    },
+    "Slipad, oval fördjupning": {
+      "key": "ground_oval_depression",
+      "label": "Ground oval depression"
+    },
+    "Slipränna": {
+      "key": "grinding_groove",
+      "label": "Grinding groove"
+    },
+    "Slipyta": {
+      "key": "grinding_surface",
+      "label": "Grinding surface"
+    },
+    "Spårstämpel": {
+      "key": "track",
+      "label": "Track mark"
+    },
+    "Trädfigur": {
+      "key": "tree",
+      "label": "Tree"
+    },
+    "Vagnsfigur": {
+      "key": "cart",
+      "label": "Cart"
+    },
+    "Vapenfigur": {
+      "key": "weapon",
+      "label": "Weapon"
+    },
+    "Övrig bestämbar figur": {
+      "key": "other_identifiable",
+      "label": "Other identifiable figure"
+    }
+  },
+  "category_field": "egenskap.typ=Figurtyp",
+  "conditions": {
+    "Ej skadad": "Undamaged",
+    "Grov skada": "Severe damage",
+    "Okänd": "Unknown",
+    "Ringa åverkan": "Minor damage",
+    "Åverkan": "Damaged"
+  },
+  "criteria": {
+    "aktualitetstatus": "Bekräftad i fält",
+    "antikvariskbedomning": "Fornlämning",
+    "except_skadestatus": "Förstörd",
+    "map_match": [
+      "register_number",
+      "parent_uuid",
+      "site_label",
+      "record_type"
+    ]
+  },
+  "cup_profiles": 3712,
+  "cup_profiles_sha256": "14f1245b48f728fdc4cb4dc8144b159d37fb725e7380a37ed52485c5f2937080",
+  "description_flags": {
+    "missing": "No description",
+    "no_flag": "No warning detected",
+    "quality_warning": "Quality warning in description",
+    "question_mark": "Question mark in description"
+  },
+  "field": "egenskap.varde",
+  "frequencies": {
+    "category": {
+      "animal": 675,
+      "bird": 46,
+      "cart": 75,
+      "channel_depression": 719,
+      "circle": 734,
+      "colour_patch": 27,
+      "cup_mark": 17358,
+      "elongated_depression": 473,
+      "fish": 5,
+      "footprint": 637,
+      "frame": 48,
+      "grinding_groove": 896,
+      "grinding_surface": 616,
+      "ground_oval_depression": 2,
+      "human": 898,
+      "other_identifiable": 514,
+      "plough": 12,
+      "ship": 2301,
+      "tool": 19,
+      "track": 26,
+      "tree": 30,
+      "undetermined": 1308,
+      "weapon": 76
+    },
+    "condition": {
+      "Ej skadad": 11432,
+      "Grov skada": 9,
+      "Okänd": 15621,
+      "Ringa åverkan": 44,
+      "Åverkan": 389
+    },
+    "county": {
+      "Blekinge": 375,
+      "Dalarna": 15,
+      "Gotland": 1342,
+      "Gävleborg": 12,
+      "Halland": 496,
+      "Jämtland": 89,
+      "Jönköping": 55,
+      "Kalmar": 1627,
+      "Kronoberg": 625,
+      "Norrbotten": 4,
+      "Skåne": 1984,
+      "Stockholm": 1783,
+      "Södermanland": 965,
+      "Uppsala": 3113,
+      "Värmland": 87,
+      "Västerbotten": 32,
+      "Västernorrland": 36,
+      "Västmanland": 2073,
+      "Västra Götaland": 11041,
+      "Örebro": 12,
+      "Östergötland": 1729
+    },
+    "description_flag": {
+      "missing": 35,
+      "no_flag": 13470,
+      "quality_warning": 12709,
+      "question_mark": 1281
+    },
+    "record_type": {
+      "Hällmålning": 142,
+      "Hällristning": 27353
+    }
+  },
+  "inventory_sha256": "45fec81f3cfc6cbf68ef1027d475be61b541b70a46621e1acc5181a4431ce8ad",
+  "join": "egenskap.lamning_uuid=lamning.uuid, ingaendelamning_id NULL",
+  "kind": "site_motif_presence",
+  "last_modified": "2026-12-22T05:02:44Z",
+  "observations": 27495,
+  "omitted": {
+    "not_classed_as_ancient_monument": 1604,
+    "not_confirmed_in_field": 492,
+    "not_on_map": 3,
+    "other_site_type": 3
+  },
+  "public_sha256": "df46822a46fd091ce068c784dab5b04e8d3e8780e7af45c97518c397d0127a4c",
+  "schema": 1,
+  "scope": "register_site",
+  "site_types": {
+    "Hällmålning": "Rock painting",
+    "Hällristning": "Rock carving"
+  },
+  "sites": 19510,
+  "source": "kmr_site_feature_types",
+  "source_sha256": "65d66ed848161e567825e031a8c5bae53c070d72f438f6f0a5a29e438a286cf9",
+  "terms": "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+  "unit": "One recorded site and feature type. No number of carvings is given. A single site can have several types. Only explicit codes are included. A missing code does not indicate absence.",
+  "url": "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg",
+  "warnings": "A description flag applies to the prose field. The registered type is recorded independently. No prose is used to infer a type."
+}

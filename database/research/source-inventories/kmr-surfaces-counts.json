@@ -1,0 +1,212 @@
+{
+  "counts": {
+    "by_category": {
+      "animal": 6,
+      "channel": 35,
+      "channel_depression": 2,
+      "circle": 1,
+      "cup_mark": 131,
+      "elongated_depression": 12,
+      "footprint": 21,
+      "frame": 1,
+      "grinding_groove": 27,
+      "grinding_surface": 9,
+      "human": 13,
+      "ring": 6,
+      "ship": 70,
+      "track": 1,
+      "undetermined": 7
+    },
+    "by_scope": {
+      "named_surface": 161,
+      "register_site": 181
+    },
+    "inventory_sha256": "280b9ecbd45ae6f5922b32c6b84ec4cdd91cdd9d068012cd1540e1b314cd7982",
+    "kind": "panel_motif_count",
+    "rows": 342,
+    "sites": 222,
+    "source": "kmr_feature_counts",
+    "terms": {
+      "1": {
+        "category": "elongated_depression",
+        "label": "Elongated depression",
+        "site_category": "elongated_depression",
+        "word": "avlånga fördjupningar"
+      },
+      "10": {
+        "category": "human",
+        "label": "Human figure",
+        "site_category": "human",
+        "word": "människor"
+      },
+      "11": {
+        "category": "undetermined",
+        "label": "Unidentified figure",
+        "site_category": "undetermined",
+        "word": "obestämbara figurer"
+      },
+      "12": {
+        "category": "frame",
+        "label": "Frame figure",
+        "site_category": "frame",
+        "word": "ramfigurer"
+      },
+      "13": {
+        "category": "ring",
+        "label": "Ring",
+        "site_category": "circle",
+        "word": "ringar"
+      },
+      "14": {
+        "category": "ring",
+        "label": "Ring",
+        "site_category": "circle",
+        "word": "ringfigurer"
+      },
+      "15": {
+        "category": "channel_depression",
+        "label": "Channel-shaped depression",
+        "site_category": "channel_depression",
+        "word": "rännformiga fördjupningar"
+      },
+      "16": {
+        "category": "channel",
+        "label": "Channel",
+        "site_category": "channel_depression",
+        "word": "rännor"
+      },
+      "17": {
+        "category": "ship",
+        "label": "Ship",
+        "site_category": "ship",
+        "word": "skepp"
+      },
+      "18": {
+        "category": "ship",
+        "label": "Ship",
+        "site_category": "ship",
+        "word": "skeppsfigurer"
+      },
+      "19": {
+        "category": "cup_mark",
+        "label": "Cup mark",
+        "site_category": "cup_mark",
+        "word": "skålgropar"
+      },
+      "2": {
+        "category": "circle",
+        "label": "Circular figure",
+        "site_category": "circle",
+        "word": "cirkelfigurer"
+      },
+      "20": {
+        "category": "grinding_groove",
+        "label": "Grinding groove",
+        "site_category": "grinding_groove",
+        "word": "sliprännor"
+      },
+      "21": {
+        "category": "grinding_surface",
+        "label": "Grinding surface",
+        "site_category": "grinding_surface",
+        "word": "slipytor"
+      },
+      "22": {
+        "category": "track",
+        "label": "Track mark",
+        "site_category": "track",
+        "word": "spårstämplar"
+      },
+      "23": {
+        "category": "cart",
+        "label": "Cart",
+        "site_category": "cart",
+        "word": "vagnar"
+      },
+      "24": {
+        "category": "cart",
+        "label": "Cart",
+        "site_category": "cart",
+        "word": "vagnsfigurer"
+      },
+      "25": {
+        "category": "cup_mark",
+        "label": "Cup mark",
+        "site_category": "cup_mark",
+        "word": "älvkvarnar"
+      },
+      "3": {
+        "category": "circle",
+        "label": "Circular figure",
+        "site_category": "circle",
+        "word": "cirklar"
+      },
+      "4": {
+        "category": "animal",
+        "label": "Animal figure",
+        "site_category": "animal",
+        "word": "djur"
+      },
+      "5": {
+        "category": "animal",
+        "label": "Animal figure",
+        "site_category": "animal",
+        "word": "djurfigurer"
+      },
+      "6": {
+        "category": "footprint",
+        "label": "Footprint",
+        "site_category": "footprint",
+        "word": "fotsulefigurer"
+      },
+      "7": {
+        "category": "footprint",
+        "label": "Footprint",
+        "site_category": "footprint",
+        "word": "fotsulor"
+      },
+      "8": {
+        "category": "bird",
+        "label": "Bird",
+        "site_category": "bird",
+        "word": "fågelfigurer"
+      },
+      "9": {
+        "category": "human",
+        "label": "Human figure",
+        "site_category": "human",
+        "word": "människofigurer"
+      }
+    },
+    "unit": "A directly reported plural quantity for one category at a single site or one explicitly named surface. Numeric quantities are never expanded to individual motifs. A count can concern a narrower category than its associated site type."
+  },
+  "criteria": [
+    "Exact join to the checked site type inventory, field-confirmed rock carving and ancient monument.",
+    "No description warning, question mark or selected indications of uncertainty, modern alteration or destruction.",
+    "No named surfaces already reported by the Bohuslän count survey on the same labelled site.",
+    "No site-wide cup counts, no counts at sites matching prior Bohuslän inventory labels or report 16 register numbers.",
+    "Source statements identify recorded units. Physical overlap between different registers remains possible."
+  ],
+  "excluded": {
+    "counts_prior_bohuslan_coverage": 206,
+    "counts_prior_named_records": 5,
+    "surfaces_prior_named_records": 4
+  },
+  "field": "lamning.beskrivning",
+  "offsets": "Zero-based Unicode code points with exclusive end.",
+  "schema": 1,
+  "source_sha256": "65d66ed848161e567825e031a8c5bae53c070d72f438f6f0a5a29e438a286cf9",
+  "surfaces": {
+    "dimensions": 230,
+    "inventory_sha256": "391dab8149b08f87cc97c3631955f8e7985d1482277c7fc0a9e2b071c01c5a45",
+    "kind": "rock_art_surface",
+    "rows": 363,
+    "scale": "Pairs in the surface heading are given in original order, converted from metres to millimetres. Block dimensions and missing units are excluded.",
+    "scope": "named_surface",
+    "sites": 116,
+    "source": "kmr_named_surfaces",
+    "unit": "Each row names a distinct rock-art surface in a site description. Only complete, explicitly labelled sequences matching the reported total are included."
+  },
+  "terms": "https://www.raa.se/hitta-information/oppna-data/riksantikvarieambetets-oppna-data/",
+  "url": "https://pub.raa.se/nedladdning/datauttag/lamningar_v1/l%C3%A4mningar_sverige.gpkg"
+}

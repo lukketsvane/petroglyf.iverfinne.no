@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research import bohuslan, britain, ireland, public_catalogue as catalogue, source_observations
+from research import bohuslan, britain, ireland, public_catalogue as catalogue, source_observations, sweden
 
 
 def append(output, survey=britain):
@@ -67,7 +67,7 @@ def append(output, survey=britain):
 
 
 if __name__ == '__main__':
-    surveys = {'britain': britain, 'bohuslan': bohuslan, 'ireland': ireland}
+    surveys = {'britain': britain, 'bohuslan': bohuslan, 'ireland': ireland, 'sweden': sweden}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--survey', choices=surveys, default='britain')
     print(json.dumps(append(catalogue.ATLAS.parent / 'public' / 'catalogue-data', surveys[parser.parse_args().survey])))

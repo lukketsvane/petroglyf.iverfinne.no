@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "total": 173663,
+  "total": 201863,
   "under_review": 595,
   "kinds": [
     {
@@ -24,7 +24,7 @@
     {
       "kind": "rock_art_surface",
       "label": "Panels and surfaces",
-      "count": 11710,
+      "count": 12073,
       "file": "rock_art_surface.json"
     },
     {
@@ -42,7 +42,7 @@
     {
       "kind": "panel_motif_count",
       "label": "Motif-count observations",
-      "count": 17208,
+      "count": 17550,
       "file": "panel_motif_count.json"
     },
     {
@@ -50,6 +50,12 @@
       "label": "Archive documentation",
       "count": 22449,
       "file": "rock_art_document.json"
+    },
+    {
+      "kind": "site_motif_presence",
+      "label": "Recorded motif types at sites",
+      "count": 27495,
+      "file": "site_motif_presence.json"
     }
   ]
 }
