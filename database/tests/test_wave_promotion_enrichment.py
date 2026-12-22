@@ -11,7 +11,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
 SUPPLEMENTS_DIR = REPO_ROOT / "website" / "public" / "vector-supplements"
-EXCLUSIONS_PATH = (
+EXCLUSIONS_PATH = Path(__file__).with_name("fixtures") / "confirmed_exclusions.json"
+PRIVATE_EXCLUSIONS_PATH = (
     REPO_ROOT / "database" / ".local" / "swarm-dataset-v2" / "quality-auditor" / "confirmed_exclusions.json"
 )
 
@@ -170,6 +171,9 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         payload = json.loads(EXCLUSIONS_PATH.read_text(encoding="utf-8"))
         excluded_ids = {item["id"] for item in payload["confirmed_non_motif_exclusions"]}
         self.assertEqual(len(excluded_ids), 31)
+        if PRIVATE_EXCLUSIONS_PATH.is_file():
+            original = json.loads(PRIVATE_EXCLUSIONS_PATH.read_text(encoding="utf-8"))
+            self.assertEqual(excluded_ids, {item["id"] for item in original["confirmed_non_motif_exclusions"]})
 
         index = self._load_index()
         index_ids = {r[0] for r in index["records"]}
