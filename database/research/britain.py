@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 
 NRHE = 'nrhe_scotland_rock_art'
+BUNDLE = 'britain.zip'
 ERA = 'era_public_panels'
 SCRAP = 'scrap_study_panels'
 NISMR = 'northern_ireland_smr'
@@ -177,4 +178,19 @@ def public_bundle(path):
         for name, data in [('records.csv', csv_data(records)), ('panel-counts.csv', csv_data(counts)),
                            ('metadata.json', (json.dumps(meta, ensure_ascii=False, indent=2) + '\n').encode())]:
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+    reported = {}
+    for panel, _, category, amount in counts[1:]:
+        reported.setdefault(panel, []).append([category, amount])
+    linked = {}
+    for key, _, _, _, _, _, _, parent, *_ in records[1:]:
+        if parent:
+            linked[parent] = linked.get(parent, 0) + 1
+    index = []
+    for key, kind, nation, region, name, number, description, parent, survey, welsh, period in records[1:]:
+        detail = dict(name=name, name_cy=welsh, region=region, number=number, survey=survey, record_kind=kind,
+                      source_type=description, recorded_period=period, site_observation_id=parent,
+                      panel_counts=reported.get(key, []), linked_panels=linked.get(key, 0))
+        index.append([key, nation, None, detail])
+    index.sort(key=lambda r: (r[3]['name'].casefold(), r[0]))
+    path.with_suffix('.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return ids

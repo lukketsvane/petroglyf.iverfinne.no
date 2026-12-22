@@ -32,6 +32,22 @@ def _make_holed_two_component_alpha() -> np.ndarray:
 
 
 class VectorSimilarityUnitTests(unittest.TestCase):
+    def test_segment_reversals_keep_closed_walk_scores(self):
+        rng = np.random.default_rng(23)
+        emb = rng.normal(size=(720, 32)).astype(np.float32)
+        emb /= np.linalg.norm(emb, axis=1, keepdims=True)
+        candidates = np.argsort(-(emb @ emb.T), axis=1)[:, 1:21]
+        for n in (37, 615):
+            subset = rng.choice(len(emb), n, replace=False)
+            walk = vsw.build_smooth_walk(subset, emb, candidates, window=55)
+            order = np.array(walk["order_indices"])
+            self.assertCountEqual(order, subset)
+            self.assertGreater(walk["optimized_mean_adj_sim"], walk["greedy_mean_adj_sim"])
+            ordered = emb[order]
+            expected = (ordered * np.roll(ordered, -1, axis=0)).sum(axis=1)
+            np.testing.assert_allclose(walk["step_sims"], expected, atol=0.0000051)
+            self.assertAlmostEqual(walk["optimized_mean_adj_sim"], float(expected.mean()), places=5)
+
     def test_extract_features_from_alpha64_topology_and_projections(self):
         alpha = _make_holed_two_component_alpha()
         packed, soft64, sil32, signed_chamfer32, mask32, desc = vsw._extract_features_from_alpha64(

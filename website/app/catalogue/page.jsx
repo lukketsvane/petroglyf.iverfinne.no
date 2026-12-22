@@ -10,9 +10,16 @@ export default function Page() {
   if (manifest.schema !== 1 || manifest.total !== manifest.kinds.reduce((total, category) => total + category.count, 0)) {
     throw new Error('Invalid catalogue manifest');
   }
+  const surveys = [
+    {kind: 'uk', label: 'UK sites and panels', file: 'britain.json'},
+    {kind: 'bohuslan', label: 'Bohuslän counts', file: 'bohuslan.json'}
+  ].map(view => {
+    const records = JSON.parse(readFileSync(join(process.cwd(), 'public', 'catalogue-data', view.file), 'utf8'));
+    return {...view, count: records.length};
+  });
   return <main className="catalogue">
     <div className="catalogue-content">
-      <Catalogue manifest={manifest}/>
+      <Catalogue manifest={manifest} surveys={surveys}/>
     </div>
   </main>;
 }

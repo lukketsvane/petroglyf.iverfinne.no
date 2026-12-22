@@ -15,6 +15,7 @@ from zipfile import ZipFile
 
 from .ingest import path_geometry
 from . import ardales
+from . import bohuslan
 from . import britain
 from . import kmr_motif_counts
 from . import toro_muerto
@@ -40,6 +41,7 @@ BEAST_TECHNIQUES = {
 
 
 SOURCES = {
+    **bohuslan.SOURCES,
     **britain.SOURCES,
     "twyfelfontein_kinahan_2005": (
         "rock_art_surface",
@@ -513,7 +515,10 @@ CREATE INDEX source_observations_parent ON source_observations(source_id, parent
 def inputs(archive):
     base = archive / "metadata/source-observations"
     yield from britain.inventories()
+    yield from bohuslan.inventories()
     for source_id, (_, _, _, names) in SOURCES.items():
+        if source_id in bohuslan.SOURCES:
+            continue
         if source_id in britain.SOURCES:
             if source_id == britain.ERA:
                 paths = [base / 'era' / name for name in names]
@@ -2746,6 +2751,7 @@ def apply(db, sources):
         db.execute("INSERT INTO external_sources VALUES (?,?,?,?,?)",
                    (source_id, record_kind, source_url, terms_url, canonical(checksums[source_id])))
         load = {
+            bohuslan.SOURCE: bohuslan.observations,
             **dict.fromkeys(britain.SOURCES, britain.observations),
             britain.ERA: era_panels,
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),

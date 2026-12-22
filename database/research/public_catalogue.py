@@ -10,7 +10,7 @@ from secrets import token_bytes
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from . import britain
+from . import bohuslan, britain
 from .catalog import ARCHIVE, ATLAS, DATABASE, ROOT, connect_readonly, require, verify_inputs
 
 
@@ -68,13 +68,23 @@ def catalogue_key(path):
     return key
 
 
+def public_row(source, record, classification, count, key=None):
+    if source == bohuslan.SOURCE:
+        return bohuslan.public_id(source, record), bohuslan.LABELS[classification], count
+    if source in britain.SOURCES:
+        return britain.public_id(source, record), None, count
+    require(key is not None, 'Missing historical catalogue key')
+    identifier = digest(key, json.dumps([source, record], separators=(',', ':')).encode(), 'sha256')[:16].hex()
+    return identifier, MOTIFS.get(classification), count
+
+
 def export(db, key, output=None, parquet=None):
     rows = db.execute('''
         SELECT source_id, record_id, record_kind, identity_status, reported_count,
-               CASE WHEN record_kind = 'individual_motif' OR source_id = 'kmr_cup_mark_counts'
+               CASE WHEN record_kind = 'individual_motif' OR source_id IN ('kmr_cup_mark_counts', ?)
                     THEN json_extract(attributes, '$.motif_class') END
         FROM source_observations JOIN external_sources USING (source_id)
-    ''')
+    ''', (bohuslan.SOURCE,))
     groups = defaultdict(list)
     observed = Counter()
     ids = set()
@@ -85,14 +95,12 @@ def export(db, key, output=None, parquet=None):
             under_review += 1
             continue
         require(status == 'unique', 'Unexpected catalogue identity status')
-        if source in britain.SOURCES:
-            identifier = britain.public_id(source, record)
-        else:
-            identifier = digest(key, json.dumps([source, record], separators=(',', ':')).encode(), 'sha256')[:16].hex()
+        row = public_row(source, record, classification, count, key)
+        identifier = row[0]
         require(identifier not in ids, 'Duplicate public observation identity')
         ids.add(identifier)
         observed[kind] += 1
-        groups[kind].append((identifier, MOTIFS.get(classification), count))
+        groups[kind].append(row)
 
     expected = dict(db.execute('''
         SELECT record_kind, count(*) FROM source_observations JOIN external_sources USING (source_id)
@@ -136,7 +144,8 @@ def validate_table(table):
     require(len(ids) == len(set(ids)) and all(value and len(value) == 32 and all(c in '0123456789abcdef' for c in value) for value in ids),
             'Invalid public catalogue IDs')
     require(set(table['record_kind'].to_pylist()) <= KINDS.keys(), 'Unexpected public catalogue record kind')
-    require(set(table['classification'].to_pylist()) <= ({None} | set(MOTIFS.values())), 'Unexpected public catalogue classification')
+    labels = {None, *MOTIFS.values(), *bohuslan.LABELS.values()}
+    require(set(table['classification'].to_pylist()) <= labels, 'Unexpected public catalogue classification')
     require(all(count is None or count > 0 for count in table['reported_count'].to_pylist()), 'Invalid public catalogue reported count')
 
 

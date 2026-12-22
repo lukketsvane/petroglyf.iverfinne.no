@@ -1335,13 +1335,10 @@ def build_smooth_walk(
             if best_j != -1:
                 tour[i + 1 : best_j + 1] = tour[i + 1 : best_j + 1][::-1]
                 pos_of[tour[i + 1 : best_j + 1]] = np.arange(i + 1, best_j + 1, dtype=np.int32)
-                # Update cached adj_sims at the modified endpoints i and best_j (and slice inside)
-                tour_emb[i + 1 : best_j + 1] = sub_emb[tour[i + 1 : best_j + 1]]
-                adj_sims[i] = float(np.dot(sub_emb[tour[i]], sub_emb[tour[i + 1]]))
-                adj_sims[i + 1 : best_j] = np.sum(
-                    tour_emb[i + 1 : best_j] * tour_emb[i + 2 : best_j + 1], axis=1
-                )
-                adj_sims[best_j] = float(np.dot(sub_emb[tour[best_j]], sub_emb[tour[(best_j + 1) % m]]))
+                # Reversing a segment preserves every interior edge's cosine similarity.
+                adj_sims[i + 1 : best_j] = adj_sims[i + 1 : best_j][::-1]
+                adj_sims[i] = np.sum(sub_emb[tour[i]] * sub_emb[tour[i + 1]])
+                adj_sims[best_j] = np.sum(sub_emb[tour[best_j]] * sub_emb[tour[(best_j + 1) % m]])
                 improved = True
 
         if not improved:

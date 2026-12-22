@@ -61,7 +61,52 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
   </div>;
 }
 
-export default function Catalogue({manifest}) {
+function SurveyEntry({id, data, onSite}) {
+  const panel = data.record_kind === 'rock_art_surface';
+  const group = data.site_observation_id || (data.linked_panels ? id : null);
+  const kind = panel ? 'Panel' : 'Site';
+  return <div className="catalogue-entry">
+    <strong>{data.name}{panel && data.number ? ' · ' + data.number : ''}</strong>
+    {data.name_cy && data.name_cy !== data.name && <span lang="cy">{data.name_cy}</span>}
+    {data.survey
+      ? <span>{[data.region, kind, data.survey, data.recorded_period].filter(Boolean).join(' · ')}</span>
+      : <span>{label(data.scope)}</span>}
+    {data.source_type && <span>{data.source_type.replace(/^PANEL_SUB_TYPE_/, '').replaceAll('_', ' ')}</span>}
+    {group && <button type="button" onClick={() => onSite(group)}>
+      {panel ? 'View linked site and panels' : 'View site with linked panels (' + data.linked_panels + ')'}
+    </button>}
+    <code>{id}</code>
+  </div>;
+}
+
+const cupLabels = new Map([
+  ['MINI CUP (?2CM)', 'Mini cup (under 2 cm)'],
+  ['LARGE CUP (?6CM) / DISC', 'Large cup (over 6 cm) / disc'],
+  ['LARGE OVAL CUP (?6CM LENGTH)', 'Large oval cup']
+]);
+
+function SurveyDetails({data}) {
+  if (data.tracings?.length) return <details>
+    <summary>{format.format(data.tracings.length)} linked {data.tracings.length === 1 ? 'tracing' : 'tracings'}</summary>
+    <div className="catalogue-traces">{data.tracings.map((key, i) =>
+      <Link key={key} prefetch={false} href={'/vectors/?inspect=' + encodeURIComponent(key)}
+        aria-label={data.name + ' tracing ' + (i + 1)}>{i + 1}</Link>
+    )}</div>
+  </details>;
+  if (data.panel_counts?.length) return <details>
+    <summary>Survey counts ({data.panel_counts.length})</summary>
+    <dl>{data.panel_counts.map(([name, count], i) =>
+      <div key={i}><dt title={name}>{cupLabels.get(name) ?? label(name.toLowerCase())}</dt><dd>{count}</dd></div>
+    )}</dl>
+  </details>;
+  return null;
+}
+
+function normalizeSearch(value) {
+  return value.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+export default function Catalogue({manifest, surveys}) {
   const defaultKind = manifest.kinds[0]?.kind ?? '';
   const [kind, setKind] = useState(defaultKind);
   const [result, setResult] = useState(null);
@@ -72,7 +117,10 @@ export default function Catalogue({manifest}) {
   const [retry, setRetry] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
 
-  const kindSet = useMemo(() => new Set(manifest.kinds.map(item => item.kind)), [manifest.kinds]);
+  const categories = useMemo(() => [...manifest.kinds, ...surveys], [manifest, surveys]);
+  const kindSet = useMemo(() => new Set(categories.map(item => item.kind)), [categories]);
+  const uk = kind === 'uk';
+  const survey = uk || kind === 'bohuslan';
 
   useEffect(() => {
     const applyFromUrl = () => {
@@ -89,7 +137,7 @@ export default function Catalogue({manifest}) {
       });
       setQuery(nextQuery);
       const rawSort = params.get('sort') ?? '';
-      setSort(sortModes.has(rawSort) ? rawSort : '');
+      setSort(sortModes.has(rawSort) && !(nextKind === 'uk' && rawSort === 'count') ? rawSort : '');
       setClassification(nextClassification);
       setPage(nextPage);
       setUrlReady(true);
@@ -99,7 +147,7 @@ export default function Catalogue({manifest}) {
     return () => window.removeEventListener('popstate', applyFromUrl);
   }, [kindSet, defaultKind]);
 
-  const category = manifest.kinds.find(item => item.kind === kind);
+  const category = categories.find(item => item.kind === kind);
   useEffect(() => {
     if (!category) return;
     const request = new AbortController();
@@ -140,9 +188,11 @@ export default function Catalogue({manifest}) {
       ? classification
       : '');
 
-  const search = query.trim().toLocaleLowerCase();
+  const search = normalizeSearch(query.trim());
   const searchIndex = useMemo(
-    () => (rows ? rows.map(([id, cls]) => (cls ? `${id} ${cls}` : id).toLocaleLowerCase()) : null),
+    () => (rows ? rows.map(([id, cls, , detail]) => normalizeSearch(
+      [id, cls, ...(detail ? Object.values(detail).flat(2) : [])].join(' ')
+    )) : null),
     [rows]
   );
   const filtered = useMemo(() => {
@@ -172,8 +222,12 @@ export default function Catalogue({manifest}) {
 
   const exportCsv = () => {
     if (!filtered) return;
-    const lines = ['public_id,category,classification,reported_count'];
-    for (const [id, cls, count] of (sorted ?? filtered)) lines.push([id, kind, cls, count].map(csvCell).join(','));
+    const fields = survey && rows.length ? Object.keys(rows[0][3]) : [];
+    const lines = [['public_id', 'category', uk ? 'nation' : 'classification', 'reported_count', ...fields].join(',')];
+    for (const [id, cls, count, detail] of (sorted ?? filtered)) {
+      const extra = fields.map(field => Array.isArray(detail[field]) ? JSON.stringify(detail[field]) : detail[field]);
+      lines.push([id, kind, cls, count, ...extra].map(csvCell).join(','));
+    }
     const url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}));
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -204,6 +258,12 @@ export default function Catalogue({manifest}) {
   }, [urlReady, kind, defaultKind, query, activeClassification, sort, page, safePage, filtered]);
 
   const hasFilters = Boolean(query || activeClassification || sort);
+  const showSite = id => {
+    setClassification('');
+    setQuery(id);
+    setPage(0);
+    document.querySelector('.catalogue')?.scrollTo({top: 0});
+  };
   const clearFilters = () => {
     setQuery('');
     setSort('');
@@ -224,6 +284,7 @@ export default function Catalogue({manifest}) {
           <div className="catalogue-downloads-list">
             <a href={base + 'catalogue.csv'} download>Complete catalogue (CSV)</a>
             <a href={base + 'britain.zip'} download>UK sites and panels (ZIP)</a>
+            <a href={base + 'bohuslan.zip'} download>Bohuslän counts and tracing links (ZIP)</a>
             {category && <a href={fileUrl(category.file)} download>Current category (JSON)</a>}
             {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
           </div>
@@ -235,6 +296,7 @@ export default function Catalogue({manifest}) {
         <label htmlFor="catalogue-category"><span className="catalogue-sr-only">Category</span>
           <select id="catalogue-category" value={kind} onChange={event => {
             setKind(event.target.value);
+            if (event.target.value === 'uk' && sort === 'count') setSort('');
             setClassification('');
             setResult(null);
             setPage(0);
@@ -242,9 +304,14 @@ export default function Catalogue({manifest}) {
             {manifest.kinds.map(item => <option key={item.kind} value={item.kind}>
               {item.label ?? label(item.kind)} ({format.format(item.count)})
             </option>)}
+            <optgroup label="Survey views">
+              {surveys.map(item => <option key={item.kind} value={item.kind}>
+                {item.label} ({format.format(item.count)})
+              </option>)}
+            </optgroup>
           </select>
         </label>
-        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification"><span className="catalogue-sr-only">Classification</span>
+        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification"><span className="catalogue-sr-only">{uk ? 'Nation' : 'Classification'}</span>
           <select id="catalogue-classification" value={activeClassification} onChange={event => {
             setClassification(event.target.value);
             setPage(0);
@@ -259,9 +326,9 @@ export default function Catalogue({manifest}) {
             </option>)}
           </select>
         </label>}
-        <label htmlFor="catalogue-search" className="catalogue-search-field"><span className="catalogue-sr-only">Search by ID or classification</span>
+        <label htmlFor="catalogue-search" className="catalogue-search-field"><span className="catalogue-sr-only">{survey ? 'Search place, survey or ID' : 'Search by ID or classification'}</span>
           <span className="catalogue-search-wrap">
-            <input id="catalogue-search" type="search" value={query} placeholder="Search ID or class…" autoComplete="off"
+            <input id="catalogue-search" type="search" value={query} placeholder={survey ? 'Search place, type or ID…' : 'Search ID or class…'} autoComplete="off"
               spellCheck={false} onChange={event => {
                 setQuery(event.target.value);
                 setPage(0);
@@ -279,17 +346,20 @@ export default function Catalogue({manifest}) {
           }}>
             <option value="">Default order</option>
             <option value="id">Public ID A–Z</option>
-            <option value="count">Highest count first</option>
-            <option value="class">Classification A–Z</option>
+            {!uk && <option value="count">Highest count first</option>}
+            <option value="class">{uk ? 'Nation A–Z' : 'Classification A–Z'}</option>
           </select>
         </label>
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
+      {survey && <p className="catalogue-filter-summary">{uk
+        ? 'Register entries and survey panels can describe the same stone. Panel counts can overlap.'
+        : 'A survey entry can span several surfaces. Linked tracings are examples included in the reported count.'}</p>}
       {filtered && hasFilters && <p className="catalogue-filter-summary" role="status">
         {`${format.format(filtered.length)} of ${format.format(rows.length)} matching records`}
-        {activeClassification ? ` · class: ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
+        {activeClassification ? ` · ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
         {query.trim() ? ` · query: "${query.trim()}"` : ''}
-        {sort ? ` · sorted by ${sort === 'id' ? 'Public ID A–Z' : sort === 'count' ? 'Reported count' : 'Classification A–Z'}` : ''}
+        {sort ? ` · sorted by ${sort === 'id' ? 'Public ID A–Z' : sort === 'count' ? 'Reported count' : uk ? 'Nation A–Z' : 'Classification A–Z'}` : ''}
       </p>}
       {rows === undefined && <p role="status">Loading records…</p>}
       {rows === null && <div className="catalogue-alert" role="alert">
@@ -303,14 +373,20 @@ export default function Catalogue({manifest}) {
           {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
         </div> : <>
           <div className="catalogue-table-wrap">
-            <table aria-label={category.label ?? label(kind)}>
+            <table className={survey ? 'catalogue-survey' : undefined} aria-label={category.label ?? label(kind)}>
               <thead><tr>
-                <th scope="col" aria-sort={sort === 'id' ? 'ascending' : 'none'}>Public ID</th>
-                <th scope="col" aria-sort={sort === 'class' ? 'ascending' : 'none'}>Classification</th>
-                <th scope="col" aria-sort={sort === 'count' ? 'descending' : 'none'}>Reported count</th>
+                <th scope="col" aria-sort={sort === 'id' ? 'ascending' : 'none'}>{survey ? 'Place and public ID' : 'Public ID'}</th>
+                <th scope="col" aria-sort={sort === 'class' ? 'ascending' : 'none'}>{uk ? 'Nation' : 'Classification'}</th>
+                {!uk && <th scope="col" aria-sort={sort === 'count' ? 'descending' : 'none'}>Reported count</th>}
               </tr></thead>
-              <tbody>{(sorted ?? filtered).slice(start, start + pageSize).map(([id, cls, count]) =>
-                <tr key={id}><td><code>{id}</code></td><td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}</td><td>{count ?? '—'}</td></tr>
+              <tbody>{(sorted ?? filtered).slice(start, start + pageSize).map(([id, cls, count, detail]) =>
+                <tr key={id}>
+                  <td>{detail ? <SurveyEntry id={id} data={detail} onSite={showSite}/> : <code>{id}</code>}</td>
+                  <td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}
+                    {detail && <SurveyDetails data={detail}/>}
+                  </td>
+                  {!uk && <td>{count ?? '—'}</td>}
+                </tr>
               )}</tbody>
             </table>
           </div>

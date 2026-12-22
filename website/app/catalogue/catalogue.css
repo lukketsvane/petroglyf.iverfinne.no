@@ -48,3 +48,19 @@
   :not(.vector-content)>.catalogue-controls>.catalogue-search-field{grid-column:1 / -1}
 }
 @media(pointer:coarse){.catalogue select,.catalogue input,.catalogue button,.catalogue-top-link,.catalogue-downloads-menu summary{min-height:34px}}
+.catalogue .catalogue-survey{min-width:0}
+.catalogue-survey th:first-child{width:49%}
+.catalogue-survey th:first-child:nth-last-child(2){width:60%}
+.catalogue-survey th:nth-child(2),.catalogue-survey td:nth-child(2){width:auto;text-align:left;white-space:normal}
+.catalogue-entry{display:grid;gap:3px}
+.catalogue-entry code,.catalogue-entry span{font-size:.75rem;color:var(--pg-muted)}
+.catalogue-entry code{overflow-wrap:anywhere;white-space:normal}
+.catalogue .catalogue-entry button{padding:2px 0;border:none;min-height:28px;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left;justify-self:start}
+.catalogue-survey details{margin:6px 0 0}
+.catalogue-survey summary{cursor:pointer}
+.catalogue-survey dl{margin:4px 0;font-size:.75rem}
+.catalogue-survey dl div{display:flex;justify-content:space-between;gap:5px;padding:3px 0}
+.catalogue-survey dd{margin:0;font-variant-numeric:tabular-nums}
+.catalogue-traces{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.catalogue-traces a{min-width:28px;min-height:28px;display:grid;place-items:center}
+@media(max-width:560px){.catalogue .catalogue-survey{font-size:.75rem}.catalogue .catalogue-survey th:last-child{white-space:normal}.catalogue-survey .catalogue-tag{max-width:100%;overflow-wrap:anywhere;white-space:normal}}

@@ -32,6 +32,12 @@ class BritishSurveys(unittest.TestCase):
             self.assertEqual(sum(s['records'] for s in info['surveys']), len(records))
             self.assertTrue(next(s for s in info['surveys'] if s['survey'] == 'NHLE')['sub_licences'])
             self.assertEqual({r['observation_id'] for r in records}, keys)
+            view = json.loads((root / 'britain.json').read_bytes())
+            self.assertEqual(len(view), len(records))
+            self.assertEqual({row[0] for row in view}, keys)
+            self.assertEqual(sum(row[3]['linked_panels'] for row in view), 856)
+            self.assertEqual(sum(len(row[3]['panel_counts']) for row in view), len(counts))
+            self.assertEqual({row[3]['name_cy'] for row in view}, {r['name_cy'] for r in records})
             self.assertFalse({'longitude', 'latitude', 'canmore_id', 'easting', 'northing'} & records[0].keys())
             sites = {r['observation_id'] for r in records if r['record_kind'] == 'rock_art_site'}
             parents = [r['site_observation_id'] for r in records if r['site_observation_id']]

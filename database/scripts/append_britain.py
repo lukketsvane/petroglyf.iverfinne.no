@@ -1,4 +1,5 @@
-"""Append public British survey records without re-keying historical observations."""
+"""Append a public survey without re-keying historical observations."""
+import argparse
 from collections import defaultdict
 from contextlib import closing
 import csv
@@ -9,10 +10,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research import britain, public_catalogue as catalogue, source_observations
+from research import bohuslan, britain, public_catalogue as catalogue, source_observations
 
 
-def append(output):
+def append(output, survey=britain):
     manifest = json.loads((output / 'manifest.json').read_bytes())
     groups = defaultdict(list)
     existing = set()
@@ -36,25 +37,27 @@ def append(output):
 
     with TemporaryDirectory(dir=output.parent) as path, closing(sqlite3.connect(':memory:')) as db:
         stage = Path(path)
-        source_observations.apply(db, dict(britain.inventories()))
-        pending = britain.public_bundle(stage / 'britain.zip')
+        source_observations.apply(db, dict(survey.inventories()))
+        pending = survey.public_bundle(stage / survey.BUNDLE)
         by_survey = defaultdict(set)
         seen = set()
-        query = 'SELECT source_id, record_id, record_kind FROM source_observations JOIN external_sources USING(source_id)'
+        query = """SELECT source_id, record_id, record_kind, json_extract(attributes, '$.motif_class'),
+                          reported_count, identity_status
+                   FROM source_observations JOIN external_sources USING(source_id)"""
         lookup = {key: (kind, label, count) for kind, group in groups.items() for key, label, count in group}
-        for source, record, kind in db.execute(query):
-            key = britain.public_id(source, record)
+        for source, record, kind, classification, count, status in db.execute(query):
+            key, label, count = catalogue.public_row(source, record, classification, count)
             by_survey[source].add(key)
-            if key in seen or key in existing and lookup[key] != (kind, None, None):
-                raise ValueError('Conflicting British survey identity')
+            if status != 'unique' or key in seen or key in existing and lookup[key] != (kind, label, count):
+                raise ValueError('Conflicting survey identity')
             seen.add(key)
             if key not in existing:
-                groups[kind].append((key, None, None))
+                groups[kind].append((key, label, count))
         if seen != pending:
-            raise ValueError('British catalogue and survey bundle differ')
-        for survey, identities in by_survey.items():
+            raise ValueError('Catalogue and survey bundle differ')
+        for source, identities in by_survey.items():
             if existing & identities and not identities <= existing:
-                raise ValueError(f'Partial overlap with {survey}')
+                raise ValueError(f'Partial overlap with {source}')
         updated = catalogue.write_outputs(groups, manifest['under_review'], stage)
         for file in sorted(stage.iterdir(), key=lambda p: p.name == 'manifest.json'):
             dest = output / file.name
@@ -64,4 +67,7 @@ def append(output):
 
 
 if __name__ == '__main__':
-    print(json.dumps(append(catalogue.ATLAS.parent / 'public' / 'catalogue-data')))
+    surveys = {'britain': britain, 'bohuslan': bohuslan}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--survey', choices=surveys, default='britain')
+    print(json.dumps(append(catalogue.ATLAS.parent / 'public' / 'catalogue-data', surveys[parser.parse_args().survey])))
