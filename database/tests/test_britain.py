@@ -20,13 +20,17 @@ class BritishSurveys(unittest.TestCase):
             source_observations.apply(db, dict(britain.inventories()))
             results = db.execute('SELECT source_id, count(*), count(reported_count) FROM source_observations GROUP BY 1')
             self.assertEqual({source: (n, totals) for source, n, totals in results}, {
-                britain.NRHE: (3200, 0), britain.SCRAP: (887, 0), britain.NISMR: (45, 0)})
+                britain.NRHE: (3200, 0), britain.SCRAP: (887, 0), britain.NISMR: (45, 0),
+                britain.NHLE: (462, 0), britain.CADW: (9, 0), britain.NMRW: (10, 0)})
             bundle = root / 'britain.zip'
             keys = britain.public_bundle(bundle)
-            self.assertEqual(len(keys), 4132)
+            self.assertEqual(len(keys), 4613)
             with ZipFile(bundle) as z:
+                info = json.loads(z.read('metadata.json'))
                 records, counts = (list(csv.DictReader(io.StringIO(z.read(f).decode())))
                                    for f in ('records.csv', 'panel-counts.csv'))
+            self.assertEqual(sum(s['records'] for s in info['surveys']), len(records))
+            self.assertTrue(next(s for s in info['surveys'] if s['survey'] == 'NHLE')['sub_licences'])
             self.assertEqual({r['observation_id'] for r in records}, keys)
             self.assertFalse({'longitude', 'latitude', 'canmore_id', 'easting', 'northing'} & records[0].keys())
             sites = {r['observation_id'] for r in records if r['record_kind'] == 'rock_art_site'}
@@ -36,7 +40,12 @@ class BritishSurveys(unittest.TestCase):
             self.assertEqual(len(counts), 4432)
             self.assertEqual({c['panel_observation_id'] for c in counts}, keys - sites)
             self.assertTrue(all(int(c['reported_count']) > 0 for c in counts))
-            self.assertEqual({r['nation'] for r in records}, {'Scotland', 'Northern Ireland'})
+            self.assertEqual({r['nation'] for r in records}, {'Scotland', 'Northern Ireland', 'England', 'Wales'})
+            self.assertEqual(sum(r['nation'] == 'England' for r in records), 462)
+            self.assertEqual(sum(r['nation'] == 'Wales' for r in records), 19)
+            self.assertTrue(all(not r['site_observation_id'] for r in records if r['nation'] != 'Scotland'))
+            self.assertEqual({r['survey'] for r in records if 'Maen Cattwg' in r['name']}, {'NMRW', 'Cadw'})
+            self.assertIn('Siambr Gladdu Cist Cerrig & Carreg Gafn-Nod', {r['name_cy'] for r in records})
             self.assertIn('WHITEHILL – FAIFLEY ROCKS', {r['name'] for r in records})
             self.assertTrue({'csi test', 'pytest', ''}.isdisjoint({r['name'] for r in records}))
             self.assertEqual(public_catalogue.export(db, b'x' * 32, root)['total'], len(keys))
@@ -49,7 +58,7 @@ class BritishSurveys(unittest.TestCase):
             groups = defaultdict(list)
             groups['individual_motif'] = [('a' * 32, 'Ship', 1)]
             public_catalogue.write_outputs(groups, 2, root)
-            self.assertEqual(append(root), {'added': 4132, 'total': 4133})
+            self.assertEqual(append(root), {'added': 4613, 'total': 4614})
             before = {p.name: sha256(p.read_bytes()).digest() for p in root.iterdir()}
             self.assertEqual(append(root)['added'], 0)
             self.assertEqual({p.name: sha256(p.read_bytes()).digest() for p in root.iterdir()}, before)
@@ -73,7 +82,7 @@ class BritishSurveys(unittest.TestCase):
         for source, files in britain.inventories():
             name, = files
             header, row = list(csv.reader(io.StringIO(files[name].decode())))[:2]
-            for bad in ([row, row], [[*row[:2], 'FARMSTEAD', *row[3:5], 'FARMSTEAD', *row[6:]]] if source in (britain.NRHE, britain.NISMR)
+            for bad in ([row, row], [[*row[:2], 'FARMSTEAD', *row[3:5], 'FARMSTEAD', *row[6:]]] if source != britain.SCRAP
                         else [[*row[:-1], '[["1","Cup",0]]']]):
                 with self.subTest(source=source), self.assertRaises(ValueError):
                     list(britain.observations({name: britain.csv_data([header, *bad])}))

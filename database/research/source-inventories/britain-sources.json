@@ -37,5 +37,73 @@
       "https://www.communities-ni.gov.uk/sites/default/files/2026-12/sites-monuments-record.zip": "86a1e324de11443d84cd62b2522613c1f2090e12edd5cca8fbe5de6a9679c787"
     },
     "inventory_sha256": "50e029da138914bb99f3fa5cd1ac933216e7751374a5afdabd6cbcae2e89a9ae"
+  },
+  "nhle_scheduled_rock_art": {
+    "survey": "NHLE",
+    "source": "Historic England, National Heritage List for England, Scheduled Monuments (layer 6) and Historic Environment Record boundaries (layer 2).",
+    "terms": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.",
+    "sub_licences": "The same requirement for an attribution statement must be contained in any sub-licences of the Historic England Data that you grant, together with a requirement that any further sub-licences do the same.",
+    "scope": "329 titles identify cups or rock art and 130 identify carved or incised rock. Three further designations have explicit cup marks or rock art in the official Details. Each record represents one designation, including groups. The evidence phrase is extracted from the title. The region is the Historic Environment Record area containing the supplied reference point. No period is inferred.",
+    "records": 462,
+    "url": "https://www.arcgis.com/home/item.html?id=767f279327a24845bf47dfe5eae9862b",
+    "terms_url": "https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/",
+    "inputs": {
+      "georef-0.json": "b65711cbd1f467e913779f3b9c5b823b6213339d1ea459616dfe47a7f368bfa2",
+      "georef-160.json": "3244b71dcd991b6c41c8a326e4d3b9111a6933224d9a4d0b078cf8b4710d59a5",
+      "georef-320.json": "715337c7ff010c2875fe8ec989501d6334b25db4b7c4b16790609597a8ead031",
+      "he-her-full.json": "a71bf6e2a6f983126812b2108e6afe09ffe6f7415dadf8d7a36093eef366e05f",
+      "nhle-00000.json": "b9ed07361bd23a12d3f5b0e4e1634da169828f794caf585a1a2a6237143defaf",
+      "nhle-02000.json": "13f6937f3d4140cd70378193ca73081dbda4a9376bde2dc1d7d7d4c52252a74e",
+      "nhle-04000.json": "6f95b09274f198191260274d96d3ba08cb0f4aa7b56d8af95456c9c5a4d82644",
+      "nhle-06000.json": "66fb7573ef077b2db269934f5537667d46a9cdc7751d76b73c26db1c317c1cc1",
+      "nhle-08000.json": "59bc822c1246929ef3cb01fc52c7822c6e43e68481e9432ed6a47da91986062f",
+      "nhle-10000.json": "e057afc22dfd2db654feaaaf97a1dd73c6caa0912d26b0ac6ecf98093a7093aa",
+      "nhle-1002946.html": "673410dcd9d577668f5c678dbce45e946b8a614fd458d61bf55cad460b0fb394",
+      "nhle-1004620.html": "3ec1ce69ad9b2ab44cc015e684605b2c2c31fcdfa6a5148ea3e69d159d6d0d24",
+      "nhle-1006537.html": "be4d76b0a45bcafe28f280ba9fd373e181ed2ff0d6a0d4cfa52feb146a4150fd",
+      "nhle-1009702.html": "079762eeca9500d182f4fec438194cdea2b8a6f71e8e5c352aa9a6bcff1c402f",
+      "nhle-1010730.html": "bca59be97f5595187beade5bf7ccb4557a9e6c47ea4e05ad2783ce750cbdf93c",
+      "nhle-1012011.html": "a657201cfbfb0c981e175bf1bef58b3b0b95ab148a4e1c79a282029816725271",
+      "nhle-1012824.html": "6dea5b40985ceb9741c7b247d011ab952732406965047fbb2f105b450291bcef",
+      "nhle-1013944.html": "0321daf6b5b36bdf83fdd174a91b3ca512c3a118dd5b63132094d62bfcfd58b3",
+      "nhle-1014969.html": "c86886b7896cc462127115693dfce388e6d767d93a3cc9bc091f78762cd19517",
+      "nhle-1017408.html": "2aafc6938c9d70063ffbf8ac2f619fc309959b7b8ab0dbd7d30c4ed6ff55560d",
+      "nhle-1017421.html": "ca2bea552fbec73b112f8cbd6f55e402c67c3a0c1fcd31dfaa483e0a34deff73",
+      "nhle-1018250.html": "5f7347f7c4577a7817f922f5899e34ce080e17dd902179e89d59a24043d5a542",
+      "nhle-12000.json": "f72093ade26434c22879d6114e7debbfbf04adda24a9ccc298d8fc562edeed41",
+      "nhle-14000.json": "54686c22cd63eeff8159e82247a394be6555f9f5103b1c56507cd78a69a8d70b",
+      "nhle-1417671.html": "7f3b62a7b6fb4f37fd72c6ce4e23609ef9626bf9483d1a206e74ad4328341d0d",
+      "nhle-16000.json": "b44c8d0d2c170d74f6bf6c12db938f7b461730ebc38414cf975be858ffe346c7",
+      "nhle-18000.json": "4639ee3831eedc78b2fc1adabc7d8b265fa4887d39380f5d8ca42d1ac42f4796",
+      "nhle-20000.json": "2833297e07ee1997708a9503ae6821fe121ef59069b0667660f6e224827472e5"
+    },
+    "inventory_sha256": "5d4a7951cb82c953677611cfd6e400227ccce3cdf5900da09c93e107cf5d5b28"
+  },
+  "cadw_scheduled_rock_art": {
+    "survey": "Cadw",
+    "source": "Welsh Government, Cadw, Scheduled Monuments.",
+    "terms": "Designated Historic Asset GIS Data, The Welsh Historic Environment Service (Cadw), 22 December 2026, licensed under the Open Government Licence http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "scope": "Prehistoric or Bronze Age designations naming cup marks or prehistoric rock art. Includes two compound designations. The public reference is the SAM number and the internal RecordNumber links to the report.",
+    "records": 9,
+    "url": "https://datamap.gov.wales/layers/inspire-wg:Cadw_SAM",
+    "terms_url": "https://datamap.gov.wales/layers/inspire-wg:Cadw_SAM",
+    "inputs": {
+      "cadw-sample.html": "8e6447ed4968319bbe708b7f03b0fda292e0d867d6660bf82afc64392d56181c",
+      "cadw-wfs.csv": "df99a4c56701ab5d1593408d8e3abd4b757557fdbf1259346441f8416604e6e7"
+    },
+    "inventory_sha256": "0dddbc88df91b437e5e420ccd4ae5253ec65a6f7c806a8f6716213b48062bd95"
+  },
+  "nmrw_cup_marked_stones": {
+    "survey": "NMRW",
+    "source": "Royal Commission on the Ancient and Historical Monuments of Wales, National Monuments Record of Wales, Heritage Assets (Terrestrial), 4 December 2026.",
+    "terms": "This site data is from the National Monuments Record of Wales (NMRW), produced by the Royal Commission on the Ancient and Historical Monuments of Wales (RCAHMW). © Crown Database Right: RCAHMW, licensed under the Open Government Licence 3.0. Derived from information compiled by RCAHMW and/or Crown copyright.",
+    "scope": "Exact CUP MARKED STONE classification, including one combined record and one of unknown date. The downloaded site data carries OGL 3.0 in the layer metadata. Coflein general terms refer to an older OGL 2.0. Archive images and other materials are outside this selection.",
+    "records": 10,
+    "url": "https://datamap.gov.wales/layers/geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng",
+    "terms_url": "https://datamap.gov.wales/layers/geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng",
+    "inputs": {
+      "coflein-index.csv": "81f108935e83f2afe50bf40d52fd44da0c2956fab9ec94b6c4e5f16c11f68a23"
+    },
+    "inventory_sha256": "687d3b71a68b1f62b9a4d8cbc8ac8c5492d56dbd1fa23b9a481786e505b49260"
   }
 }
