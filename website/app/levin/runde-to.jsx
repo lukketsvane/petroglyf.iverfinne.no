@@ -47,23 +47,23 @@ export function Engelstrup() {
     <figure className="lv-figure lv-overlay">
       <svg viewBox="0 0 690 405" role="img" aria-labelledby="overlay-title overlay-desc">
         <title id="overlay-title">Two readings of the Engelstrup hull</title>
-        <desc id="overlay-desc">Above, three landmarks around the hull and a fourth held in reserve. Below, a solid white line for the drawing and a dashed grey line for the rubbing show the two centrelines superimposed. Vertical lines mark the middle half where we measured the discrepancy.</desc>
-        <rect width="690" height="405" fill="#000"/>
-        <g fontFamily="system-ui, sans-serif" fontSize="16" fill="#eee">
+        <desc id="overlay-desc">Above, three landmarks around the hull and a fourth held in reserve. Below, a solid line for the drawing and a dashed grey line for the rubbing show the two centrelines superimposed. Vertical lines mark the middle half where we measured the discrepancy.</desc>
+        <rect width="690" height="405" fill="var(--paper)"/>
+        <g fontFamily="system-ui, sans-serif" fontSize="16" fill="var(--ink)">
           <text x="20" y="30">Landmarks around the upper boat</text>
           <g transform="translate(-20 16) scale(.33)">
-            <polyline points={points(pilot.graphic)} fill="none" stroke="white" strokeWidth="6"/>
-            {pilot.landmarks.map(([name, [x,y]], i) => <circle key={name} cx={x} cy={y} r="13" fill={i === pilot.check_landmark ? '#000' : '#aaa'} stroke={i === pilot.check_landmark ? 'white' : '#aaa'} strokeWidth="4"/>)}
+            <polyline points={points(pilot.graphic)} fill="none" stroke="var(--ink)" strokeWidth="6"/>
+            {pilot.landmarks.map(([name, [x,y]], i) => <circle key={name} cx={x} cy={y} r="13" fill={i === pilot.check_landmark ? 'var(--paper)' : 'var(--guide)'} stroke={i === pilot.check_landmark ? 'var(--ink)' : 'var(--guide)'} strokeWidth="4"/>)}
           </g>
-          <circle cx="331" cy="89" r="4.5" fill="#aaa"/><text x="345" y="95">Three landmarks aligned the sheets</text>
-          <circle cx="331" cy="123" r="4.5" fill="none" stroke="white"/><text x="345" y="129">One landmark kept as a check</text>
-          <path d="M20 211H670" stroke="#555"/>
-          <path d="M20 237h27" stroke="white" strokeWidth="3"/><text x="55" y="242">Drawing</text>
-          <path d="M151 237h27" stroke="#aaa" strokeDasharray="6 3" strokeWidth="3"/><text x="185" y="242">Rubbing</text>
+          <circle cx="331" cy="89" r="4.5" fill="var(--guide)"/><text x="345" y="95">Three landmarks aligned the sheets</text>
+          <circle cx="331" cy="123" r="4.5" fill="none" stroke="var(--ink)"/><text x="345" y="129">One landmark kept as a check</text>
+          <path d="M20 211H670" stroke="var(--rule)"/>
+          <path d="M20 237h27" stroke="var(--ink)" strokeWidth="3"/><text x="55" y="242">Drawing</text>
+          <path d="M151 237h27" stroke="var(--guide)" strokeDasharray="6 3" strokeWidth="3"/><text x="185" y="242">Rubbing</text>
           <g transform="translate(-230 -48)">
-            {[413,739].map(x => <path key={x} d={`M${x} 356v79`} stroke="#888" strokeDasharray="2 4"/>)}
-            <polyline points={points(pilot.graphic)} fill="none" stroke="white" strokeWidth="3" strokeLinejoin="round"/>
-            <polyline points={points(pilot.aligned)} fill="none" stroke="#aaa" strokeWidth="3" strokeDasharray="7 3" strokeLinejoin="round"/>
+            {[413,739].map(x => <path key={x} d={`M${x} 356v79`} stroke="var(--guide)" strokeDasharray="2 4"/>)}
+            <polyline points={points(pilot.graphic)} fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round"/>
+            <polyline points={points(pilot.aligned)} fill="none" stroke="var(--guide)" strokeWidth="3" strokeDasharray="7 3" strokeLinejoin="round"/>
           </g>
           <text x="346" y="395" textAnchor="middle">Measured over the middle half</text>
         </g>

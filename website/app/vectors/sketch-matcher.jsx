@@ -101,10 +101,7 @@ export default function SketchMatcher({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.clearRect(0, 0, 192, 192);
-    ctx.fillStyle = '#0b0b0c';
-    ctx.fillRect(0, 0, 192, 192);
-    ctx.strokeStyle = '#eef0f1';
-    ctx.fillStyle = '#eef0f1';
+    ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (const s of list) {
@@ -127,7 +124,11 @@ export default function SketchMatcher({
   useEffect(() => {
     if (!open) return;
     closeBtnRef.current?.focus();
-    redrawCanvas(strokesRef.current);
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const repaint = () => redrawCanvas(strokesRef.current);
+    repaint();
+    theme.addEventListener('change', repaint);
+    return () => theme.removeEventListener('change', repaint);
   }, [open, redrawCanvas]);
 
   useEffect(() => {

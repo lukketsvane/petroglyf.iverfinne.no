@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Petroglyf | Form Explorer</title>
 <style>
-:root{color-scheme:dark;--paper:#070809;--ink:#eef0f1;--muted:#b5b8bb;--glass:rgba(14,15,17,.92);--fill:#212224;--edge:rgba(255,255,255,.18);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:light dark;--paper:#f9f8f5;--ink:#14181a;--muted:light-dark(#535b5f,#b5b8bb);--glass:light-dark(rgba(250,250,248,.95),rgba(14,15,17,.92));--fill:light-dark(#e8e8e5,#212224);--edge:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.18));font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;height:100dvh;position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior:none}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}canvas:active{cursor:grabbing}
@@ -18,7 +18,8 @@ button,select,a{font:inherit;color:inherit}button,select{border:0;background:var
 #dateFilter[hidden]{display:none}
 @media(pointer:coarse){.row select,#formSearch{font-size:16px}}
 /* The same family palette as the geographic atlas. */
-:root{--f0:#fff;--f1:#fff;--f2:#fff;--f3:#fff;--f4:#fff}
+:root{--f0:#171b1c;--f1:var(--f0);--f2:var(--f0);--f3:var(--f0);--f4:var(--f0)}
+@media(prefers-color-scheme:dark){:root{--paper:#070809;--ink:#eef0f1;--f0:#fff}}
 .family{color:var(--family-ink);font-weight:600}
 .family[aria-pressed=false]{opacity:.46}
 .family small{font-weight:400}
@@ -45,14 +46,14 @@ button,select,a{font:inherit;color:inherit}button,select{border:0;background:var
 @media(max-width:600px){#formSearch{flex-basis:100%;height:34px}}
 #formSearch:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .panel:not(.searching) #formSearch,#formSearch[hidden]{display:none}
-#searchToggle[aria-expanded=true]{background:rgba(255,255,255,.18)}
+#searchToggle[aria-expanded=true]{background:light-dark(#d9dad7,rgba(255,255,255,.18))}
 .panel{border-radius:11px;box-shadow:0 3px 16px rgba(0,0,0,.26)}
 button,select,#formSearch{border-radius:6px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff987e;outline-offset:-2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pg-accent,#9f341d);outline-offset:-2px}
 .family{text-transform:capitalize}
-.family[aria-pressed=false]{background:transparent;box-shadow:inset 0 0 0 1px var(--edge);color:#a1a3a5;opacity:1}
-.family[aria-pressed=false] small{color:#909399}
-button:hover{background:#323337}
+.family[aria-pressed=false]{background:transparent;box-shadow:inset 0 0 0 1px var(--edge);color:light-dark(#535b5f,#a1a3a5);opacity:1}
+.family[aria-pressed=false] small{color:light-dark(#5d6569,#999ca2)}
+button:hover{background:light-dark(#dcdddb,#323337)}
 @media(min-width:601px){button,select,.icon,.family,#formSearch{min-height:38px}.icon{width:38px}.family{font-size:13px}}
 </style></head><body>
 <canvas id="grid" aria-label="Pannable atlas of rock art forms"></canvas>
@@ -319,13 +320,13 @@ addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.sourc
    if(loaded){if(sel)pick(null);items=[];cam={x:0,y:0,z:1};filters();arrange(!scope&&!query);if(query)fit()}
   }
  }
- if(e.data.type==='ha:activate'){if(e.data.theme==='dark'||e.data.theme==='light')document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme;resize();render()}
+ if(e.data.type==='ha:activate'){resize();render()}
  if(e.data.type==='ha:deactivate'){clearAssets();clearPaths();for(const list of shardLru.values())for(const a of list)a.path=null;shardLru.clear();shardQueue.length=0}
  if(e.data.type==='ha:state'&&e.data.state){const v=e.data.state,n=validFam(v.fam),a=Number.isFinite(v.a)?v.a:-9000,b=Number.isFinite(v.b)?v.b:0;
   const changed=n.some((v,i)=>v!==active[i])||a!==from||b!==to;active=n;from=a;to=b;session.set(SHARED,{fam:active,a:from,b:to});if(loaded&&changed){filters();arrange()}}
 });
 addEventListener('pagehide',saveCamera);
-addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{clearAssets();render()});new MutationObserver(()=>{clearAssets();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});resize();
+addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{clearAssets();render()});resize();
 const get=u=>fetch('../'+u).then(r=>{if(!r.ok)throw Error(u+': '+r.status);return r.json()});
 (async()=>{
  const [sharedData,best,m,lite]=await Promise.all([

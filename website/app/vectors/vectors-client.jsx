@@ -2,6 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
+import ukSiteLinks from '../../public/catalogue-data/britain-links.json';
 import SimilarityPanel from './similarity-panel';
 import SketchMatcher from './sketch-matcher';
 import {englishCaption, englishCollection, englishPlace, englishRegion, formatDateRange, isValidDate} from './english-labels.mjs';
@@ -14,6 +15,9 @@ import {
 } from './similarity-engine.mjs';
 
 const base = '/vector-data/';
+const ukDrawings = new Map(ukSiteLinks);
+const ukSiteOf = new Map(ukSiteLinks.flatMap(([site, ids]) => ids.map(id => [id, site])));
+const ukSiteUrl = site => '/catalogue/?kind=uk&q=' + encodeURIComponent(site);
 const pageSize = 24;
 const format = new Intl.NumberFormat('en');
 const collator = new Intl.Collator('en', {sensitivity: 'base'});
@@ -360,11 +364,12 @@ async function prepareSearch(records, metadata, signal) {
   return terms;
 }
 
-function filterVectorRecords(records, {group, country, family, tech, motifClass, scope, search, metadata, searchIndex}) {
-  if (!group && !country && !family && !tech && !motifClass && !scope && !search) return records;
+function filterVectorRecords(records, {group, ukSite, country, family, tech, motifClass, scope, search, metadata, searchIndex}) {
+  if (!group && !ukSite && !country && !family && !tech && !motifClass && !scope && !search) return records;
   if (search && !searchIndex) return [];
   return records.filter(([id, , key], i) => {
     if (group && key !== group) return false;
+    if (ukSite && ukSiteOf.get(id) !== ukSite) return false;
     if (country || family || tech || motifClass || scope) {
       const meta = resolveMeta(metadata, id);
       if (country && (!meta || meta.country !== country)) return false;
@@ -420,6 +425,7 @@ export default function Vectors({summary}) {
   const metaStatus = metadata ? 'ready' : metaError ? 'error' : 'loading';
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
+  const [ukSite, setUkSite] = useState('');
   const [country, setCountry] = useState('');
   const [family, setFamily] = useState('');
   const [tech, setTech] = useState('');
@@ -438,7 +444,7 @@ export default function Vectors({summary}) {
   const [layouts, setLayouts] = useState(null);
   const [viewTogether, setViewTogether] = useState(false);
   const [pivotHistory, setPivotHistory] = useState([]);
-  const [inspectorTheme, setInspectorTheme] = useState('dark');
+  const [inspectorTheme, setInspectorTheme] = useState(null);
   const [sketchOpen, setSketchOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [notice, setNotice] = useState('');
@@ -578,6 +584,7 @@ export default function Vectors({summary}) {
 
       setQuery(nextQuery);
       setGroup(nextGroup);
+      setUkSite(params.get('ukSite') ?? '');
       setCountry(nextCountry);
       setFamily(nextFamily);
       setTech(nextTech);
@@ -600,6 +607,10 @@ export default function Vectors({summary}) {
   useEffect(() => {
     if (!loadedIndex || !urlReady) return;
     const warnings = [];
+    if (ukSite && !ukDrawings.has(ukSite)) {
+      warnings.push('This UK site has no linked drawings. The site filter was removed.');
+      setUkSite('');
+    }
     if (similarId && !recordMap.has(similarId)) {
       warnings.push(`Similar target "${similarId}" was not found.`);
       setSimilarId('');
@@ -611,8 +622,14 @@ export default function Vectors({summary}) {
       setViewTogether(false);
     }
     if (warnings.length) setNotice(warnings.join(' '));
-  }, [loadedIndex, urlReady, similarId, inspectedId, recordMap]);
+  }, [loadedIndex, urlReady, similarId, inspectedId, ukSite, recordMap]);
 
+  const activeUkSite = ukDrawings.has(ukSite) ? ukSite : '';
+  const ukSiteLabel = useMemo(() => {
+    if (!activeUkSite || !metadata) return '';
+    const places = ukDrawings.get(activeUkSite).map(id => englishPlace(resolveMeta(metadata, id)?.site));
+    return [...new Set(places.filter(Boolean))].join(' · ');
+  }, [activeUkSite, metadata]);
   const activeCountry = metadata && !countrySet.has(country) ? '' : country;
   const activeFamily = metadata && !familySet.has(family) ? '' : family;
   const activeTech = metadata && !techSet.has(tech) ? '' : tech;
@@ -681,6 +698,7 @@ export default function Vectors({summary}) {
 
   const filtered = useMemo(() => filterVectorRecords(index.records, {
     group,
+    ukSite: activeUkSite,
     country: metadata ? activeCountry : '',
     family: metadata ? activeFamily : '',
     tech: metadata ? activeTech : '',
@@ -689,18 +707,17 @@ export default function Vectors({summary}) {
     search,
     metadata,
     searchIndex
-  }), [index.records, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, metadata, searchIndex]);
+  }), [index.records, group, activeUkSite, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, metadata, searchIndex]);
 
+  const hasSelection = Boolean(group || activeUkSite || activeCountry || activeFamily || activeTech || activeClass || activeScope || search);
   const allowedIndices = useMemo(() => {
-    if (!sketchOpen || (!group && !activeCountry && !activeFamily && !activeTech && !activeClass && !activeScope && !search)) {
-      return null;
-    }
+    if (!sketchOpen || !hasSelection) return null;
     const out = new Int32Array(filtered.length);
     for (let i = 0; i < filtered.length; i++) {
       out[i] = recordIndexMap.get(filtered[i][0]) ?? -1;
     }
     return out;
-  }, [sketchOpen, filtered, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, recordIndexMap]);
+  }, [sketchOpen, filtered, hasSelection, recordIndexMap]);
 
   const sorted = useMemo(
     () => sortVectorRecords(filtered, activeSort, metadata, similarityScores),
@@ -713,11 +730,12 @@ export default function Vectors({summary}) {
   useEffect(() => {
     if (waiting) return;
     const params = new URLSearchParams(window.location.search);
-    for (const key of ['q', 'group', 'country', 'family', 'tech', 'class', 'scope', 'sort', 'similar', 'inspect', 'layout', 'page']) {
+    for (const key of ['q', 'group', 'ukSite', 'country', 'family', 'tech', 'class', 'scope', 'sort', 'similar', 'inspect', 'layout', 'page']) {
       params.delete(key);
     }
     if (query) params.set('q', query);
     if (group) params.set('group', group);
+    if (activeUkSite) params.set('ukSite', activeUkSite);
     if (activeCountry) params.set('country', activeCountry);
     if (activeFamily) params.set('family', activeFamily);
     if (activeTech) params.set('tech', activeTech);
@@ -732,11 +750,19 @@ export default function Vectors({summary}) {
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [waiting, query, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
+  }, [waiting, query, group, activeUkSite, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
 
   const visible = waiting ? [] : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize);
   const inspectedRecord = inspectedId && metaStatus !== 'loading' ? recordMap.get(inspectedId) || null : null;
   const isInspectorOpen = Boolean(inspectedRecord);
+  useEffect(() => {
+    if (!isInspectorOpen) return;
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const followDevice = () => setInspectorTheme(dark.matches ? 'dark' : 'paper');
+    followDevice();
+    dark.addEventListener('change', followDevice);
+    return () => dark.removeEventListener('change', followDevice);
+  }, [isInspectorOpen]);
   const layout = layouts?.get(inspectedId);
   const showLayout = viewTogether && Boolean(layout);
 
@@ -930,12 +956,11 @@ export default function Vectors({summary}) {
     ? index.archive
     : base + String(index.archive || '').replace(/^\/?vector-data\//, '');
 
-  const hasFilters = Boolean(
-    query || group || activeCountry || activeFamily || activeTech || activeClass || activeScope || activeSort || activeSimilar
-  );
+  const hasFilters = Boolean(query || hasSelection || activeSort || activeSimilar);
   const clearFilters = () => {
     setQuery('');
     setGroup('');
+    setUkSite('');
     setCountry('');
     setFamily('');
     setTech('');
@@ -999,8 +1024,10 @@ export default function Vectors({summary}) {
     ].filter(Boolean).join(' · ')
     : '';
 
+  const inspectedUkSite = ukSiteOf.get(inspectedId);
   const inspectedMetaRows = inspectedRecord ? [
     ['Site', englishPlace(inspectedMeta?.site)],
+    ['UK catalogue', inspectedUkSite && <Link href={ukSiteUrl(inspectedUkSite)} prefetch={false}>Related site record <span aria-hidden="true">→</span></Link>],
     ['Region', englishRegion(inspectedMeta?.region)],
     ['Country', inspectedCountry],
     ['Motif class', inspectedMeta?.motifClass ? humanizeToken(inspectedMeta.motifClass) : ''],
@@ -1022,7 +1049,7 @@ export default function Vectors({summary}) {
     ? formatCardTitle(similarRecord[0], similarRecord[1], similarMeta, similarRecord[2])
     : activeSimilar;
 
-  const activeFilterCount = [group, activeCountry, activeFamily, activeClass, activeTech, activeScope, activeSort].filter(Boolean).length;
+  const activeFilterCount = [group, activeUkSite, activeCountry, activeFamily, activeClass, activeTech, activeScope, activeSort].filter(Boolean).length;
 
   return <>
     <div className="vector-topbar">
@@ -1129,6 +1156,18 @@ export default function Vectors({summary}) {
         </label>
       </div>
     </div>
+    {activeUkSite && <div className="vector-site-filter" role="group" aria-label="UK site filter">
+      <div>
+        <strong>{ukSiteLabel || 'UK site drawings'}</strong>
+        <span>Drawings from this place may show different surfaces.</span>
+      </div>
+      <Link href={ukSiteUrl(activeUkSite)} prefetch={false}>View site record <span aria-hidden="true">→</span></Link>
+      <button type="button" aria-label="Remove UK site filter" title="Remove UK site filter" onClick={() => {
+        setUkSite('');
+        setPage(0);
+        document.getElementById('vector-search')?.focus({preventScroll: true});
+      }}>×</button>
+    </div>}
     {notice && (
       <div className="catalogue-alert vector-notice" role="status">
         <p>{notice}</p>
@@ -1240,7 +1279,7 @@ export default function Vectors({summary}) {
         </div>
         <div className="vector-inspector-grid">
           <div className="vector-inspector-stage">
-            <div className={`vector-inspector-preview is-${inspectorTheme}`}>
+            <div className={'vector-inspector-preview' + (inspectorTheme ? ' is-' + inspectorTheme : '')}>
               <div className="vector-theme-toggle" role="group" aria-label="Preview background">
                 <button type="button" aria-pressed={inspectorTheme === 'dark'} onClick={() => setInspectorTheme('dark')}>Dark</button>
                 <button type="button" aria-pressed={inspectorTheme === 'paper'} onClick={() => setInspectorTheme('paper')}>Paper</button>
@@ -1352,7 +1391,7 @@ export default function Vectors({summary}) {
       index={index}
       metadata={metadata}
       allowedIndices={allowedIndices}
-      hasActiveFilters={Boolean(group || activeCountry || activeFamily || activeTech || activeClass || activeScope || search)}
+      hasActiveFilters={hasSelection}
       groupMap={groupMap}
       getGeometry={getGeometry}
       resolveMeta={resolveMeta}

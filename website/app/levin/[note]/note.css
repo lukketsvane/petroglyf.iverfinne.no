@@ -21,14 +21,14 @@
 .lv-note h2 { font-size: clamp(29px, 3.2vw, 40px); }
 .lv-note h1 + h2 { margin-top: 0; color: var(--secondary); font: inherit; letter-spacing: 0; }
 .lv-note h3 { font: 400 clamp(25px, 3vw, 34px)/1.12 Georgia, serif; letter-spacing: -.03em; }
-.lv-note article a { color: #ffa38f; }
-.lv-note code { color: #d6d6d6; font-size: .88em; }
+.lv-note article a { color: var(--pg-accent); }
+.lv-note code { color: var(--ink); font-size: .88em; }
 .lv-note ul { padding-left: 1.25em; }
 .lv-note li { margin: .6em 0; }
 .lv-note img { display: block; height: auto; width: 100%; margin: 28px 0; }
 .lv-note table { width: 100%; margin: 22px 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; font-size: .92em; line-height: 1.45; }
 .lv-note th, .lv-note td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.lv-note th { background: #18191b; font-weight: 600; }
+.lv-note th { background: var(--band); font-weight: 600; }
 .lv-note :is(th, td):first-child { width: 27%; }
 @media(max-width:520px) {
   .lv-note th, .lv-note td { padding: 10px 5px; }

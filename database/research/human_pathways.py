@@ -162,7 +162,7 @@ def main():
                     draw.text((x+109,y+53),'>',font=font,fill='#666')
             draw.line((left,y+tile-1,w-20,y+tile-1),fill='#272727')
     im.save(PUBLIC/'human-pathways.png')
-    style='html{color-scheme:dark}body{background:#101010;color:#eee;font:14px system-ui;margin:0}main{max-width:1400px;margin:auto;padding:24px}h1{font-size:26px;font-weight:400;letter-spacing:-.04em}p,small{color:#aaa;line-height:1.5}section{border-top:1px solid #444;margin:20px 0;padding:12px 0}.row{display:flex;align-items:center;gap:8px;overflow-x:auto}.tile{flex:0 0 100px;text-align:center}.tile img{width:100px;height:100px;display:block}.arrow{color:#666}.tag{min-width:25px;color:#aaa}a{color:inherit}header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}'
+    style='html{color-scheme:light dark}body{background:light-dark(#f9f8f5,#101010);color:light-dark(#16191b,#eee);font:14px system-ui;margin:0}main{max-width:1400px;margin:auto;padding:24px}h1{font-size:26px;font-weight:400;letter-spacing:-.04em}p,small{color:light-dark(#535351,#aaa);line-height:1.5}section{border-top:1px solid light-dark(#c8c8c7,#444);margin:20px 0;padding:12px 0}.row{display:flex;align-items:center;gap:8px;overflow-x:auto}.tile{flex:0 0 100px;text-align:center}.tile img{width:100px;height:100px;display:block}.arrow{color:light-dark(#555,#999)}.tag{min-width:25px;color:light-dark(#535351,#aaa)}a{color:inherit}header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}@media(prefers-color-scheme:light){img{filter:invert(1)}}'
     # Store only the necessary displayed traced pixels as transparent PNG data URIs.
     import base64,io
     thumbs={}

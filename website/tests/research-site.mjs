@@ -8,6 +8,16 @@ import {imageLayouts, layoutMarkup} from '../app/vectors/image-layout.mjs';
 const policyPatternPage=/\b(?:creative\s+commons|cc\s*by(?:\s*-?[a-z0-9.]+)*|cc0|contributor\s*:|licen[cs]e[ds]?|attribution)\b/i;
 const read = path => JSON.parse(readFileSync(path,'utf8'));
 const html=readFileSync('out/research/index.html','utf8');
+for (const path of ['', 'view/', 'forms-frame/', 'catalogue/', 'vectors/', 'research/', 'reconstructions/', 'levin/', 'levin/report/']) {
+  const page=readFileSync('out/'+path+'index.html','utf8');
+  assert(page.includes('name="color-scheme" content="light dark"'), 'Missing device colour scheme on /'+path);
+  for (const scheme of ['dark', 'light']) {
+    assert(page.includes('media="(prefers-color-scheme: '+scheme+')"'), 'Missing browser theme on /'+path);
+  }
+}
+for (const path of ['structural-atlas','human-morphospace','human-pathways','form-grammar','morphology','topology-test']) {
+  assert(readFileSync('out/'+path+'.html','utf8').includes('color-scheme:light dark'),path);
+}
 const number=n=>n.toLocaleString('en-US');
 const vectorIndex=read('public/vector-data/index.json');
 const counts={forms:read('atlas/figures.json').rows.length,register:read('atlas/register.json').rows.length,scenes:read('atlas/scenes.json').scenes.length,vectors:vectorIndex.total};

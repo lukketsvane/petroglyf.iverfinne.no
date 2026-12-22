@@ -2,11 +2,34 @@
 
 import {useEffect, useMemo, useState} from 'react';
 import Link from 'next/link';
+import ukSiteLinks from '../../public/catalogue-data/britain-links.json';
 
 const base = '/catalogue-data/';
 const pageSize = 50;
 const format = new Intl.NumberFormat('en');
 const label = kind => kind.replace(/[_-]+/g, ' ').replace(/^./, first => first.toUpperCase());
+const drawingsBySite = new Map(ukSiteLinks);
+const scopes = {
+  uk: {linked: 'With drawings'},
+  sweden: {
+    presence: 'Site features', measured: 'All cup measurements', cup_group: 'Measured cup groups',
+    single_cup: 'Measured single cups', surface: 'Named surfaces', surface_size: 'Surfaces with dimensions',
+    counts: 'All reported counts', register_site: 'Site counts', named_surface: 'Surface counts'
+  }
+};
+
+function swedishScopes(data) {
+  switch (data.record_kind ?? 'site_motif_presence') {
+    case 'site_motif_presence':
+      return data.diameter_min_mm == null ? ['presence'] : ['presence', 'measured', data.scope];
+    case 'rock_art_surface':
+      return data.first_mm == null ? ['surface'] : ['surface', 'surface_size'];
+    case 'panel_motif_count':
+      return ['counts', data.scope];
+    default:
+      return [];
+  }
+}
 
 function fileUrl(file) {
   return base + file.replace(/^\/?catalogue-data\//, '');
@@ -19,8 +42,9 @@ async function fetchJson(url, signal) {
 }
 
 function validSort(kind, mode) {
-  if (mode === 'place') return ['uk', 'ireland', 'bohuslan'].includes(kind);
-  if (mode === 'diameter') return kind === 'ireland';
+  if (mode === 'place') return ['uk', 'ireland', 'bohuslan', 'sweden'].includes(kind);
+  if (mode === 'diameter') return kind === 'ireland' || kind === 'sweden';
+  if (mode === 'depth') return kind === 'sweden';
   if (mode === 'count') return kind !== 'uk';
   return mode === 'class' || mode === 'id';
 }
@@ -73,7 +97,20 @@ function description(value) {
     word => word.replace(/\b[a-z]/g, c => c.toUpperCase())).replace(/^[a-z]/, c => c.toUpperCase());
 }
 
-function SurveyEntry({id, data, onSite}) {
+function SurveyEntry({id, data, onSite, siteRecords}) {
+  if (data.register_id) return <div className="catalogue-entry">
+    <strong>{data.name}</strong>
+    <span>{data.parish.replace(/ socken$/, '')} parish · {data.municipality} municipality · {data.county} County</span>
+    <span>{data.site_type} · {data.condition === 'Unknown' ? 'Condition unknown' : data.condition}</span>
+    {data.description_status !== 'No warning detected' && <span>{data.description_status}</span>}
+    <Link href={'/?register=' + encodeURIComponent(data.register_id)} prefetch={false}>
+      Map · {data.register_id} <span aria-hidden="true">→</span>
+    </Link>
+    {siteRecords > 1 && <button type="button" onClick={() => onSite(data.register_id)}>
+      View all site records ({siteRecords})
+    </button>}
+    <code>{id}</code>
+  </div>;
   if (data.panel_id) return <div className="catalogue-entry">
     <strong>County {data.name}</strong>
     <span>{data.scope === 'measured_motif' ? 'Measured motif' : 'Reported group'}</span>
@@ -89,6 +126,7 @@ function SurveyEntry({id, data, onSite}) {
   </div>;
   const panel = data.record_kind === 'rock_art_surface';
   const group = data.site_observation_id || (data.linked_panels ? id : null);
+  const drawings = drawingsBySite.get(id)?.length;
   const kind = panel ? 'Panel' : 'Site';
   return <div className="catalogue-entry">
     <strong>{data.name}{panel && data.number ? ' · ' + data.number : ''}</strong>
@@ -102,6 +140,10 @@ function SurveyEntry({id, data, onSite}) {
     {group && <button type="button" onClick={() => onSite(group)}>
       {panel ? 'View linked site and panels' : 'View site with linked panels (' + data.linked_panels + ')'}
     </button>}
+    {drawings && <Link href={'/vectors/?ukSite=' + id} prefetch={false}
+      aria-label={`View ${drawings} ${drawings === 1 ? 'drawing' : 'drawings'} from ${data.name}`}>
+      View {drawings} {drawings === 1 ? 'drawing' : 'drawings'} <span aria-hidden="true">→</span>
+    </Link>}
     <code>{id}</code>
   </div>;
 }
@@ -176,6 +218,60 @@ function SiteDetails({data}) {
   </>;
 }
 
+function millimetres(low, high) {
+  return (low === high ? low : low + '–' + high) + ' mm';
+}
+
+function SwedenNote({scope, stats}) {
+  if (scope === 'surface' || scope === 'surface_size') return <>
+    Each row identifies one named surface. Dimensions follow the order in the source. The site total includes all its named surfaces.
+  </>;
+  if (['counts', 'register_site', 'named_surface'].includes(scope)) return <>
+    A count covers one feature type at a site or on a named surface. The linked site feature may use a broader term. Counts can overlap.
+  </>;
+  if (['measured', 'cup_group', 'single_cup'].includes(scope)) return <>
+    A cup group’s largest diameter and greatest depth may come from different cups. Sorting uses the upper end of each range.
+  </>;
+  return <>
+    Feature records show which types occur at {format.format(stats.siteRecords.size)} sites. {format.format(stats.scopeRows.measured.size)} rows include cup measurements.
+    {' '}Named surfaces and reported counts describe these same sites. Counts can overlap.
+  </>;
+}
+
+function SwedishDetails({id, data, count, linkedReports, onSite, selection}) {
+  const [type] = swedishScopes(data);
+  if (type === 'counts') return <div className="catalogue-swedish">
+    <strong>{data.scope === 'named_surface' ? 'Surface ' + data.surface_label : 'Site'} · reported count</strong>
+    <b className="catalogue-quantity">{format.format(count)}</b>
+    {data.feature_observation_id !== selection && <button type="button" onClick={() => onSite(data.feature_observation_id)}>
+      Site feature and counts
+    </button>}
+    {data.surface_observation_id && data.surface_observation_id !== selection &&
+      <button type="button" onClick={() => onSite(data.surface_observation_id)}>
+        Surface {data.surface_label} and counts
+      </button>}
+  </div>;
+  return <div className="catalogue-swedish">
+    {type === 'surface' ? <>
+      <strong>Surface {data.surface_label}</strong>
+      <span>One of {data.declared_surfaces} surfaces at this site</span>
+      {data.first_mm != null && data.second_mm != null && <span>
+        {data.precision === 'approximate' ? 'About ' : ''}
+        {format.format(data.first_mm)} × {format.format(data.second_mm)} mm
+      </span>}
+    </> : data.diameter_min_mm != null ? <>
+      <strong>{data.scope === 'single_cup' ? 'Single cup' : 'Cup group'}</strong>
+      <dl>
+        <div><dt>Diameter</dt><dd>{millimetres(data.diameter_min_mm, data.diameter_max_mm)}</dd></div>
+        <div><dt>Depth</dt><dd>{millimetres(data.depth_min_mm, data.depth_max_mm)}</dd></div>
+      </dl>
+    </> : <span>Recorded at this site</span>}
+    {linkedReports && id !== selection && <button type="button" onClick={() => onSite(id)}>
+      View linked {linkedReports === 1 ? 'count' : 'counts'} ({linkedReports})
+    </button>}
+  </div>;
+}
+
 function SurveyDetails({data}) {
   if (data.rock_dimensions?.length || data.cup_reports?.length) return <SiteDetails data={data}/>;
   if (data.tracings?.length) return <details>
@@ -214,6 +310,7 @@ export default function Catalogue({manifest, surveys}) {
   const [result, setResult] = useState(null);
   const [query, setQuery] = useState('');
   const [classification, setClassification] = useState('');
+  const [scope, setScope] = useState('');
   const [sort, setSort] = useState('');
   const [page, setPage] = useState(0);
   const [retry, setRetry] = useState(0);
@@ -223,7 +320,15 @@ export default function Catalogue({manifest, surveys}) {
   const kindSet = useMemo(() => new Set(categories.map(item => item.kind)), [categories]);
   const uk = kind === 'uk';
   const irish = kind === 'ireland';
-  const survey = uk || irish || kind === 'bohuslan';
+  const swedish = kind === 'sweden';
+  const survey = uk || irish || swedish || kind === 'bohuslan';
+  const countColumn = !uk && !swedish;
+  const classificationLabel = uk ? 'Nation' : swedish ? 'Feature' : 'Classification';
+  const sortLabels = {
+    place: 'Place A–Z', id: 'Public ID A–Z', count: 'Highest count first',
+    diameter: swedish ? 'Largest cup diameter first' : 'Largest diameter first',
+    depth: 'Greatest cup depth first', class: classificationLabel + ' A–Z'
+  };
 
   useEffect(() => {
     const applyFromUrl = () => {
@@ -241,6 +346,8 @@ export default function Catalogue({manifest, surveys}) {
       setQuery(nextQuery);
       const rawSort = params.get('sort') ?? '';
       setSort(validSort(nextKind, rawSort) ? rawSort : '');
+      const rawScope = params.get('scope') ?? '';
+      setScope(Object.hasOwn(scopes[nextKind] ?? {}, rawScope) ? rawScope : '');
       setClassification(nextClassification);
       setPage(nextPage);
       setUrlReady(true);
@@ -264,11 +371,23 @@ export default function Catalogue({manifest, surveys}) {
 
   const rows = result?.kind === kind ? result.rows : undefined;
   const classStats = useMemo(() => {
-    if (!rows) return {options: [], set: new Set(), classifiedCount: 0, unclassifiedCount: 0};
     const counts = new Map();
+    const siteRecords = new Map();
+    const linkedReports = new Map();
+    const scopeRows = Object.fromEntries(Object.keys(scopes[kind] ?? {}).map(key => [key, new Set()]));
     let classifiedCount = 0;
     let unclassifiedCount = 0;
-    for (const [, cls] of rows) {
+    for (const [id, cls, , detail] of rows ?? []) {
+      if (kind === 'uk' && drawingsBySite.has(id)) scopeRows.linked.add(id);
+      if (kind === 'sweden') {
+        siteRecords.set(detail.register_id, (siteRecords.get(detail.register_id) ?? 0) + 1);
+        for (const key of swedishScopes(detail)) scopeRows[key].add(id);
+        if (detail.record_kind === 'panel_motif_count') {
+          for (const key of [detail.feature_observation_id, detail.surface_observation_id]) {
+            if (key) linkedReports.set(key, (linkedReports.get(key) ?? 0) + 1);
+          }
+        }
+      }
       if (cls) {
         classifiedCount++;
         counts.set(cls, (counts.get(cls) || 0) + 1);
@@ -279,11 +398,14 @@ export default function Catalogue({manifest, surveys}) {
     const options = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     return {
       options,
+      siteRecords,
+      linkedReports,
+      scopeRows,
       set: new Set(options.map(([k]) => k)),
       classifiedCount,
       unclassifiedCount
     };
-  }, [rows]);
+  }, [rows, kind]);
 
   const activeClassification = !rows
     ? classification
@@ -292,16 +414,20 @@ export default function Catalogue({manifest, surveys}) {
       : '');
 
   const search = normalizeSearch(query.trim());
+  const registerQuery = swedish && /^(raa:)?l\d{4}:\d+$/.test(search)
+    ? search.replace(/^(raa:)?l/, 'raa:L') : '';
+  const observationQuery = swedish && /^[0-9a-f]{32}$/.test(search) ? search : '';
+  const needsTextSearch = Boolean(search && !registerQuery && !observationQuery);
   const searchIndex = useMemo(
-    () => (rows ? rows.map(([id, cls, , detail]) => normalizeSearch(
+    () => (rows && needsTextSearch ? rows.map(([id, cls, , detail]) => normalizeSearch(
       [id, cls, ...(detail ? Object.values(detail).flat(2).flatMap(v =>
         v && typeof v === 'object' ? Object.values(v) : v) : [])].join(' ')
     )) : null),
-    [rows]
+    [rows, needsTextSearch]
   );
   const filtered = useMemo(() => {
     if (!rows) return undefined;
-    if (!search && !activeClassification) return rows;
+    if (!search && !activeClassification && !scope) return rows;
     const out = [];
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
@@ -309,17 +435,24 @@ export default function Catalogue({manifest, surveys}) {
       if (activeClassification === '__classified__' && !cls) continue;
       if (activeClassification === '__unclassified__' && cls) continue;
       if (activeClassification && activeClassification !== '__classified__' && activeClassification !== '__unclassified__' && cls !== activeClassification) continue;
-      if (search && !searchIndex[i].includes(search)) continue;
+      if (scope && !classStats.scopeRows[scope].has(row[0])) continue;
+      if (registerQuery && row[3].register_id !== registerQuery) continue;
+      if (observationQuery && row[0] !== observationQuery && row[3].feature_observation_id !== observationQuery &&
+        row[3].surface_observation_id !== observationQuery) continue;
+      if (searchIndex && !searchIndex[i].includes(search)) continue;
       out.push(row);
     }
     return out;
-  }, [rows, searchIndex, search, activeClassification]);
+  }, [rows, searchIndex, search, registerQuery, observationQuery, activeClassification, scope, classStats]);
 
   const sorted = useMemo(() => {
     if (!filtered || !sort) return filtered;
     const copy = filtered.slice();
     if (sort === 'count') copy.sort((a, b) => (b[2] ?? -1) - (a[2] ?? -1));
-    else if (sort === 'diameter') copy.sort((a, b) => (b[3]?.diameter_mm ?? -1) - (a[3]?.diameter_mm ?? -1));
+    else if (sort === 'diameter' || sort === 'depth') {
+      const field = swedish ? sort + '_max_mm' : 'diameter_mm';
+      copy.sort((a, b) => (b[3][field] ?? -1) - (a[3][field] ?? -1));
+    }
     else if (sort === 'place') {
       const byPlace = new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
       copy.sort((a, b) => byPlace.compare(a[3].name, b[3].name));
@@ -327,11 +460,12 @@ export default function Catalogue({manifest, surveys}) {
     else if (sort === 'id') copy.sort((a, b) => a[0].localeCompare(b[0]));
     else copy.sort((a, b) => (!a[1] - !b[1]) || (a[1] || '').localeCompare(b[1] || ''));
     return copy;
-  }, [filtered, sort]);
+  }, [filtered, sort, swedish]);
 
   const exportCsv = () => {
     if (!filtered) return;
-    const fields = survey && rows.length ? Object.keys(rows[0][3]) : [];
+    // Swedish features, surfaces and reports have different columns.
+    const fields = survey ? [...new Set(rows.flatMap(row => Object.keys(row[3])))] : [];
     const lines = [['public_id', 'category', uk ? 'nation' : 'classification', 'reported_count', ...fields].join(',')];
     for (const [id, cls, count, detail] of (sorted ?? filtered)) {
       const extra = fields.map(field => Array.isArray(detail[field]) ? JSON.stringify(detail[field]) : detail[field]);
@@ -357,6 +491,7 @@ export default function Catalogue({manifest, surveys}) {
     if (kind && kind !== defaultKind) params.set('kind', kind);
     if (query) params.set('q', query);
     if (activeClassification) params.set('class', activeClassification);
+    if (scope) params.set('scope', scope);
     if (sort) params.set('sort', sort);
     const pageToSync = filtered ? safePage : page;
     if (pageToSync > 0) params.set('page', String(pageToSync + 1));
@@ -364,9 +499,9 @@ export default function Catalogue({manifest, surveys}) {
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(window.history.state, '', next);
-  }, [urlReady, kind, defaultKind, query, activeClassification, sort, page, safePage, filtered]);
+  }, [urlReady, kind, defaultKind, query, activeClassification, scope, sort, page, safePage, filtered]);
 
-  const hasFilters = Boolean(query || activeClassification || sort);
+  const hasFilters = Boolean(query || activeClassification || scope || sort);
   const chooseCategory = next => {
     if (next === kind) return;
     setKind(next);
@@ -375,12 +510,14 @@ export default function Catalogue({manifest, surveys}) {
   };
   const showSite = id => {
     setClassification('');
+    setScope('');
     setQuery(id);
     setPage(0);
     document.querySelector('.catalogue')?.scrollTo({top: 0});
   };
   const clearFilters = () => {
     setQuery('');
+    setScope('');
     setSort('');
     setClassification('');
     setPage(0);
@@ -393,14 +530,18 @@ export default function Catalogue({manifest, surveys}) {
         <span className="catalogue-count">{`${format.format(manifest.total)} records`}</span>
       </div>
       <div className="catalogue-topbar-actions">
-        <Link href={uk ? '/vectors/?country=GB' : irish ? '/vectors/?country=IE' : '/vectors/'} prefetch={false} className="catalogue-top-link">{uk ? 'UK drawings' : irish ? 'Irish drawings' : 'Vectors'}</Link>
+        <Link href={uk ? '/vectors/?country=GB' : irish ? '/vectors/?country=IE' : swedish ? '/vectors/?country=SE' : '/vectors/'} prefetch={false} className="catalogue-top-link">
+          {uk ? 'UK drawings' : irish ? 'Irish drawings' : swedish ? 'Swedish drawings' : 'Vectors'}
+        </Link>
         <details className="catalogue-downloads-menu">
           <summary>Downloads</summary>
           <div className="catalogue-downloads-list">
             <a href={base + 'catalogue.csv'} download>Complete catalogue (CSV)</a>
             <a href={base + 'britain.zip'} download>UK sites and panels (ZIP)</a>
+            <a href={base + 'britain-links.csv'} download>UK sites and drawing links (CSV)</a>
             <a href={base + 'ireland.zip'} download>Irish motifs and measurements (ZIP)</a>
             <a href={base + 'bohuslan.zip'} download>Bohuslän counts and tracing links (ZIP)</a>
+            <a href={base + 'sweden.zip'} download>Swedish features, cup sizes, surfaces and counts (ZIP)</a>
             {category && <a href={fileUrl(category.file)} download>Current category (JSON)</a>}
             {filtered && <button type="button" className="catalogue-export" onClick={exportCsv}>Export filtered CSV</button>}
           </div>
@@ -412,10 +553,10 @@ export default function Catalogue({manifest, surveys}) {
         <button type="button" aria-pressed={!survey} onClick={() => chooseCategory(defaultKind)}>By category</button>
         {surveys.map(({kind: key, label: name, count}) =>
           <button key={key} type="button" aria-pressed={kind === key} aria-label={name} onClick={() => chooseCategory(key)}>
-            {{uk: 'UK', ireland: 'Ireland', bohuslan: 'Bohuslän'}[key]} <span>{format.format(count)}</span>
+            {{uk: 'UK', ireland: 'Ireland', bohuslan: 'Bohuslän', sweden: 'Sweden'}[key]} <span>{format.format(count)}</span>
           </button>)}
       </div>
-      <div className="catalogue-controls">
+      <div className={scopes[kind] ? 'catalogue-controls catalogue-scoped' : 'catalogue-controls'}>
         <label htmlFor="catalogue-category"><span className="catalogue-sr-only">Category</span>
           <select id="catalogue-category" value={kind} onChange={event => {
             chooseCategory(event.target.value);
@@ -430,12 +571,12 @@ export default function Catalogue({manifest, surveys}) {
             </optgroup>
           </select>
         </label>
-        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification"><span className="catalogue-sr-only">{uk ? 'Nation' : 'Classification'}</span>
+        {rows && classStats.options.length > 0 && <label htmlFor="catalogue-classification"><span className="catalogue-sr-only">{classificationLabel}</span>
           <select id="catalogue-classification" value={activeClassification} onChange={event => {
             setClassification(event.target.value);
             setPage(0);
           }}>
-            <option value="">All records ({format.format(rows.length)})</option>
+            <option value="">{uk ? 'All nations' : swedish ? 'All features' : 'All records'} ({format.format(rows.length)})</option>
             {classStats.unclassifiedCount > 0 && <>
               <option value="__classified__">Classified only ({format.format(classStats.classifiedCount)})</option>
               <option value="__unclassified__">Unclassified only ({format.format(classStats.unclassifiedCount)})</option>
@@ -445,9 +586,20 @@ export default function Catalogue({manifest, surveys}) {
             </option>)}
           </select>
         </label>}
-        <label htmlFor="catalogue-search" className="catalogue-search-field"><span className="catalogue-sr-only">{survey ? 'Search place, survey or ID' : 'Search by ID or classification'}</span>
+        {rows && scopes[kind] && <label htmlFor="catalogue-scope">
+          <span className="catalogue-sr-only">{uk ? 'Drawing links' : 'Record type or measurement'}</span>
+          <select id="catalogue-scope" value={scope} onChange={event => {
+            setScope(event.target.value);
+            setPage(0);
+          }}>
+            <option value="">{uk ? 'All sites and panels' : 'All record types'}</option>
+            {Object.entries(scopes[kind]).map(([value, name]) =>
+              <option key={value} value={value}>{name} ({format.format(classStats.scopeRows[value].size)})</option>)}
+          </select>
+        </label>}
+        <label htmlFor="catalogue-search" className="catalogue-search-field"><span className="catalogue-sr-only">{swedish ? 'Search place, feature or register ID' : survey ? 'Search place, survey or ID' : 'Search by ID or classification'}</span>
           <span className="catalogue-search-wrap">
-            <input id="catalogue-search" type="search" value={query} placeholder={survey ? 'Search place, type or ID…' : 'Search ID or class…'} autoComplete="off"
+            <input id="catalogue-search" type="search" value={query} placeholder={swedish ? 'Place, feature or register ID…' : survey ? 'Search place, type or ID…' : 'Search ID or class…'} autoComplete="off"
               spellCheck={false} onChange={event => {
                 setQuery(event.target.value);
                 setPage(0);
@@ -464,24 +616,23 @@ export default function Catalogue({manifest, surveys}) {
             setPage(0);
           }}>
             <option value="">Default order</option>
-            {survey && <option value="place">Place A–Z</option>}
-            <option value="id">Public ID A–Z</option>
-            {!uk && <option value="count">Highest count first</option>}
-            {irish && <option value="diameter">Largest diameter first</option>}
-            <option value="class">{uk ? 'Nation A–Z' : 'Classification A–Z'}</option>
+            {Object.entries(sortLabels).filter(([mode]) => validSort(kind, mode)).map(([mode, name]) =>
+              <option key={mode} value={mode}>{name}</option>)}
           </select>
         </label>
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
       {survey && <p className="catalogue-filter-summary">{uk
-        ? 'Register entries and survey panels can describe the same stone. Cup reports may describe only part of a rock. Counts can overlap.'
+        ? 'Site and panel records can overlap. Cup reports may cover only part of a rock. Drawings link to the same site and may show a different panel or motif.'
         : irish ? 'Diameter covers the entire motif. A reported group may cover only part of a panel. Most measured motifs are from Kerry.'
+        : swedish ? rows && <SwedenNote scope={scope} stats={classStats}/>
         : 'A survey entry can span several surfaces. Linked tracings are examples included in the reported count.'}</p>}
       {filtered && hasFilters && <p className="catalogue-filter-summary" role="status">
         {`${format.format(filtered.length)} of ${format.format(rows.length)} matching records`}
         {activeClassification ? ` · ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
+        {scope ? ` · ${scopes[kind][scope]}` : ''}
         {query.trim() ? ` · “${query.trim()}”` : ''}
-        {sort ? ` · sorted by ${sort === 'place' ? 'Place A–Z' : sort === 'id' ? 'Public ID A–Z' : sort === 'count' ? 'Reported count' : sort === 'diameter' ? 'Diameter' : uk ? 'Nation A–Z' : 'Classification A–Z'}` : ''}
+        {sort ? ` · ${sortLabels[sort]}` : ''}
       </p>}
       {rows === undefined && <p role="status">Loading records…</p>}
       {rows === null && <div className="catalogue-alert" role="alert">
@@ -498,16 +649,18 @@ export default function Catalogue({manifest, surveys}) {
             <table className={survey ? 'catalogue-survey' : undefined} aria-label={category.label ?? label(kind)}>
               <thead><tr>
                 <th scope="col" aria-sort={sort === 'id' || sort === 'place' ? 'ascending' : 'none'}>{survey ? 'Place and public ID' : 'Public ID'}</th>
-                <th scope="col" aria-sort={sort === 'class' ? 'ascending' : 'none'}>{uk ? 'Nation' : 'Classification'}</th>
-                {!uk && <th scope="col" aria-sort={sort === 'count' ? 'descending' : 'none'}><span className="catalogue-reported">Reported </span>count</th>}
+                <th scope="col" aria-sort={sort === 'class' ? 'ascending' : swedish && ['diameter', 'depth', 'count'].includes(sort) ? 'descending' : 'none'}>{swedish ? 'Feature or surface' : classificationLabel}</th>
+                {countColumn && <th scope="col" aria-sort={sort === 'count' ? 'descending' : 'none'}><span className="catalogue-reported">Reported </span>count</th>}
               </tr></thead>
               <tbody>{(sorted ?? filtered).slice(start, start + pageSize).map(([id, cls, count, detail]) =>
                 <tr key={id}>
-                  <td>{detail ? <SurveyEntry id={id} data={detail} onSite={showSite}/> : <code>{id}</code>}</td>
+                  <td>{detail ? <SurveyEntry id={id} data={detail} onSite={showSite}
+                    siteRecords={swedish && (!registerQuery || activeClassification || scope) ? classStats.siteRecords.get(detail.register_id) : 0}/> : <code>{id}</code>}</td>
                   <td>{cls ? <button type="button" className="catalogue-tag" aria-pressed={activeClassification === cls} onClick={() => { setClassification(prev => prev === cls ? '' : cls); setPage(0); }}>{cls}</button> : '—'}
-                    {detail && <SurveyDetails data={detail}/>}
+                    {swedish ? <SwedishDetails id={id} data={detail} count={count} linkedReports={classStats.linkedReports.get(id)}
+                      onSite={showSite} selection={activeClassification || scope ? '' : observationQuery}/> : detail && <SurveyDetails data={detail}/>}
                   </td>
-                  {!uk && <td>{count == null ? '—' : format.format(count)}</td>}
+                  {countColumn && <td>{count == null ? '—' : format.format(count)}</td>}
                 </tr>
               )}</tbody>
             </table>

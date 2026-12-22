@@ -49,12 +49,12 @@ export default function Kopiprove() {
       <svg viewBox="0 0 600 135" role="img" aria-labelledby="kjol-tittel kjol-tekst">
         <title id="kjol-tittel">Three possible starting shapes for the copying chain</title>
         <desc id="kjol-tekst">The dashed line shows the original keel and the solid line shows the selected starting shape. The grey band marks the middle 40% of the span.</desc>
-        <rect width="600" height="135" fill="#000"/>
-        <rect x="188" y="27" width="224" height="101" fill="#191919"/>
-        <text x="300" y="19" fill="#ccc" textAnchor="middle" fontSize="16">Middle 40%</text>
+        <rect width="600" height="135" fill="var(--paper)"/>
+        <rect x="188" y="27" width="224" height="101" fill="var(--band)"/>
+        <text x="300" y="19" fill="var(--secondary)" textAnchor="middle" fontSize="16">Middle 40%</text>
         {variants.map(({id, amplitude}) => <polyline key={id} className={'lv-bend lv-bend-' + id}
-          points={diagramPoints(amplitude)} fill="none" stroke="white" strokeWidth="3" strokeLinejoin="round"/>)}
-        <polyline points={diagramPoints(0)} fill="none" stroke="#888" strokeWidth="1.5" strokeDasharray="6 4"/>
+          points={diagramPoints(amplitude)} fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round"/>)}
+        <polyline points={diagramPoints(0)} fill="none" stroke="var(--guide)" strokeWidth="1.5" strokeDasharray="6 4"/>
       </svg>
       <figcaption>The dashed line shows the keel as we traced it. The solid line shows the starting shape you chose. The largest shift up or down is 4% of the distance between the ends of the keel.</figcaption>
     </figure>

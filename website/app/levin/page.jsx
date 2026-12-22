@@ -10,7 +10,6 @@ export const metadata = {
   title: 'Petroglyphs as minds | Petroglyf',
   description: 'Can the shape of a ship guide the next cut? We compare two records of the same ship and ask what happens when someone copies a bent keel.',
 };
-export const viewport = { themeColor: '#000000' };
 
 const hull = 'new-boat-hull';
 const crew = kalnes.elements.filter(e => /^new-occupant-\d+$/.test(e.id));

@@ -302,6 +302,9 @@ export default function Page() {
         <div className="pr-downloads">
           <Link href="/catalogue/?kind=uk" prefetch={false}>UK sites and panels</Link>
           <Link href="/vectors/?country=GB" prefetch={false}>UK drawings</Link>
+          <Link href="/catalogue/?kind=uk&scope=linked" prefetch={false}>UK sites with drawings</Link>
+          <Link href="/catalogue/?kind=sweden" prefetch={false}>Swedish sites</Link>
+          <Link href="/catalogue/?kind=sweden&scope=measured" prefetch={false}>Swedish cup marks</Link>
           <Link href="/catalogue/?kind=ireland" prefetch={false}>Irish measurements</Link>
           <Link href="/catalogue/?kind=bohuslan" prefetch={false}>Bohuslän survey</Link>
         </div>

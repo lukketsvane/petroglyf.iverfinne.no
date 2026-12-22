@@ -32,22 +32,22 @@ export default function KantlesarVal({examples, initial, x}) {
         <title id="lv-kant-t">{fullTitle}</title>
         <desc id="lv-kant-d">Two predictions span the gap from 25% to 75% of the ship’s length. At the midpoint, the dashed curve predicts an offset of {pct(learned[10])} and the dotted straight line predicts {pct(chord[10])}. {show ? 'The measured offset at the midpoint is ' + pct(y[11]) + '.' : 'The recorded edge is visible only outside the gap.'}</desc>
         <text x="48" y="19">Edge offset (% of span)</text>
-        <rect x={xPixel(.25)} width={xPixel(.75)-xPixel(.25)} y="28" height="166" fill="#202020"/>
+        <rect x={xPixel(.25)} width={xPixel(.75)-xPixel(.25)} y="28" height="166" fill="var(--band)"/>
         {[-8, -4, 0, 4].map(tick => <g key={tick}>
-          <line x1="45" x2="570" y1={yPixel(tick)} y2={yPixel(tick)} stroke="#484848" strokeWidth=".8"/>
+          <line x1="45" x2="570" y1={yPixel(tick)} y2={yPixel(tick)} stroke="var(--rule)" strokeWidth=".8"/>
           <text x="38" y={yPixel(tick)+5} textAnchor="end">{String(tick).replace('-', '−')}</text>
         </g>)}
         {[.20,.25,.5,.75,.80].map(tick => <text key={tick} x={xPixel(tick)} y="210" textAnchor="middle">{Math.round(100*tick)}</text>)}
         <text x="308" y="235" textAnchor="middle">Position along the ship (% of span)</text>
         <g fill="none" strokeLinejoin="round">
-          <polyline points={path(mid, chord)} stroke="#b8b8b8" strokeWidth="2.5" strokeDasharray="1 5" strokeLinecap="round"/>
-          <polyline points={path(mid, learned)} stroke="#eee" strokeWidth="2.5" strokeDasharray="10 5"/>
-          <polyline points={path(x.slice(0, 2), y.slice(0, 2))} stroke="white" strokeWidth="2.5"/>
-          <polyline points={path(x.slice(-2), y.slice(-2))} stroke="white" strokeWidth="2.5"/>
-          {show && <polyline points={path(mid, y.slice(1, -1))} stroke="white" strokeWidth="1.6"/>}
+          <polyline points={path(mid, chord)} stroke="var(--guide)" strokeWidth="2.5" strokeDasharray="1 5" strokeLinecap="round"/>
+          <polyline points={path(mid, learned)} stroke="var(--ink)" strokeWidth="2.5" strokeDasharray="10 5"/>
+          <polyline points={path(x.slice(0, 2), y.slice(0, 2))} stroke="var(--ink)" strokeWidth="2.5"/>
+          <polyline points={path(x.slice(-2), y.slice(-2))} stroke="var(--ink)" strokeWidth="2.5"/>
+          {show && <polyline points={path(mid, y.slice(1, -1))} stroke="var(--ink)" strokeWidth="1.6"/>}
         </g>
         {x.map((xi, i) => (i < 2 || i >= x.length - 2 || show) &&
-          <circle key={xi} cx={xPixel(xi)} cy={yPixel(y[i])} r="3" fill="white" stroke="#111" strokeWidth=".7"/>)}
+          <circle key={xi} cx={xPixel(xi)} cy={yPixel(y[i])} r="3" fill="var(--ink)" stroke="var(--paper)" strokeWidth=".7"/>)}
       </svg>
       <figcaption>For each panel we show the ship closest to the median difference in error between the predictions. Positive offsets point downwards, towards the recorded viewing position. The vertical scale is exaggerated.</figcaption>
     </figure>

@@ -1,4 +1,4 @@
-.catalogue{height:100%;overflow:auto;color:var(--pg-ink);background:#080a0c}
+.catalogue{height:100%;overflow:auto;color:var(--pg-ink);background:light-dark(#f9f8f5,#080a0c)}
 .catalogue-content{max-width:1280px;box-sizing:border-box;margin:auto;padding:clamp(10px,2.4vw,32px)}
 .catalogue h1{margin:0;font-size:clamp(20px,2.5vw,30px);line-height:1.14;letter-spacing:-.036em;font-weight:570}
 .catalogue a{color:inherit;text-underline-offset:.2em}
@@ -10,14 +10,14 @@
 .catalogue-downloads-menu{position:relative}
 .catalogue-downloads-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;box-sizing:border-box;border:1px solid light-dark(#cccac4,#36393c);border-radius:7px;background:var(--pg-surface);font-size:.8125rem;white-space:nowrap;user-select:none}
 .catalogue-downloads-menu summary::-webkit-details-marker{display:none}
-.catalogue-downloads-list{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;gap:8px;min-width:210px;padding:10px;border:1px solid light-dark(#cccac4,#333);border-radius:6px;background:light-dark(#f9f8f5,#111);box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:.8125rem}
+.catalogue-downloads-list{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;gap:8px;min-width:210px;padding:10px;border:1px solid light-dark(#cccac4,#333);border-radius:6px;background:light-dark(#f9f8f5,#111);box-shadow:0 12px 32px light-dark(rgba(50,44,35,.15),rgba(0,0,0,.45));font-size:.8125rem}
 .catalogue-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
 .catalogue-controls label{display:flex;flex-direction:column;flex:1 1 135px;min-width:0;font-size:.8125rem}
 .catalogue-controls a{align-self:center}
 .catalogue-search-wrap{display:flex;align-items:stretch;gap:4px;min-width:0}
 .catalogue-search-wrap input{flex:1 1 auto;min-width:0}
 .catalogue-search-clear{flex:0 0 auto;font-size:.75rem;white-space:nowrap}
-.catalogue-filter-summary{margin:8px 0;font-size:.8125rem;line-height:1.5;color:var(--pg-muted);font-variant-numeric:tabular-nums}
+.catalogue-filter-summary{margin:8px 0;font-size:.8125rem;line-height:1.5;color:var(--pg-muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .catalogue select,.catalogue input,.catalogue button{box-sizing:border-box;min-height:38px;padding:6px 10px;border:1px solid light-dark(#cccac4,#36393c);border-radius:7px;background:var(--pg-surface);color:inherit;font:inherit;font-size:.8125rem}
 .catalogue select,.catalogue input{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 .catalogue button{cursor:pointer}
@@ -40,12 +40,14 @@
 .catalogue th:last-child{width:18%}
 .catalogue th:last-child,.catalogue td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .catalogue .catalogue-tag{min-height:27px;padding:4px 8px;border-radius:5px;font-size:.78rem;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.catalogue .catalogue-tag[aria-pressed="true"]{background:var(--pg-accent);color:#140c09}
-.catalogue code{font-size:.76rem;color:#bec3c7;user-select:text;-webkit-user-select:text}
+.catalogue .catalogue-tag[aria-pressed="true"]{background:var(--pg-accent);color:light-dark(#fff,#140c09)}
+.catalogue code{font-size:.76rem;color:light-dark(#485256,#bec3c7);user-select:text;-webkit-user-select:text}
 @media(max-width:560px){.catalogue-jump{display:none}}
 @media(max-width:680px){
   .catalogue-content:not(.vector-content)>.catalogue-controls{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .catalogue-content:not(.vector-content)>.catalogue-controls>:is(label[for=catalogue-category],.catalogue-search-field,button){grid-column:1 / -1}
+  .catalogue-content:not(.vector-content)>.catalogue-scoped>button{grid-column:auto}
+  .catalogue-scoped label[for=catalogue-sort]:last-child{grid-column:1 / -1}
 }
 @media(pointer:coarse){.catalogue select,.catalogue input,.catalogue button,.catalogue-top-link,.catalogue-downloads-menu summary{min-height:34px}}
 .catalogue .catalogue-survey{min-width:0}
@@ -55,12 +57,20 @@
 .catalogue-entry{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;line-height:1.45}
 .catalogue-entry code,.catalogue-entry span{font-size:.75rem;color:var(--pg-muted)}
 .catalogue-entry code{overflow-wrap:anywhere;white-space:normal}
-.catalogue .catalogue-entry button{padding:2px 0;border:none;min-height:28px;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left;justify-self:start}
+.catalogue :is(.catalogue-entry,.catalogue-swedish) button{padding:2px 0;border:none;min-height:28px;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left;justify-self:start;color:var(--pg-accent)}
+.catalogue .catalogue-entry a{justify-self:start;min-height:28px;align-content:center;color:var(--pg-accent);font-weight:530}
+.catalogue-entry a span{color:inherit}
 .catalogue-survey details{margin:6px 0 0}
 .catalogue-survey summary{cursor:pointer}
 .catalogue-survey dl{margin:4px 0;font-size:.75rem}
 .catalogue-survey dl div{display:flex;justify-content:space-between;gap:5px;padding:3px 0}
 .catalogue-survey dd{margin:0;font-variant-numeric:tabular-nums}
+.catalogue-swedish{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:7px;font-size:.75rem}
+.catalogue-swedish dt,.catalogue-swedish>span:first-child{color:var(--pg-muted)}
+.catalogue-swedish dd{white-space:nowrap}
+.catalogue-swedish dl{max-width:185px}
+.catalogue .catalogue-swedish dl div{flex-wrap:wrap;row-gap:0;border-top:1px solid var(--pg-edge)}
+.catalogue-quantity{font-size:1.16rem;line-height:1.35}
 .catalogue-survey .catalogue-features div{display:block;padding:4px 0}
 .catalogue-features dt{color:var(--pg-muted);margin-bottom:2px}
 @media(max-width:560px){.catalogue-entry code{max-width:16ch;font-size:.68rem}.catalogue-heading{flex-wrap:wrap;gap:2px 6px}}
@@ -74,11 +84,11 @@
 .catalogue-switch button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;background:currentColor;height:2px}
 .catalogue-switch span{font-size:12px;margin-left:4px;color:var(--pg-muted);font-weight:400;font-variant-numeric:tabular-nums}
 .catalogue-switch button:hover{color:var(--pg-ink)}
-.catalogue :is(.catalogue-top-link,summary):hover,.catalogue button:not(:disabled):hover{border-color:#757b80}
-.catalogue :is(.catalogue-downloads-list a,.catalogue-entry button,.catalogue-survey summary,.catalogue-traces a){color:var(--pg-accent)}
-.catalogue input::placeholder{color:#a3a7ab;opacity:1}
-.catalogue tbody tr:hover{background:rgba(255,255,255,.025)}
-.catalogue th{position:relative;background:#15181a;font-weight:550;color:#c7cbce;vertical-align:middle;font-size:.8125rem}
+.catalogue :is(.catalogue-top-link,summary):hover,.catalogue button:not(:disabled):hover{border-color:light-dark(#909596,#757b80)}
+.catalogue :is(.catalogue-downloads-list a,.catalogue-survey summary,.catalogue-traces a){color:var(--pg-accent)}
+.catalogue input::placeholder{color:light-dark(#62696e,#a3a7ab);opacity:1}
+.catalogue tbody tr:hover{background:light-dark(rgba(0,0,0,.025),rgba(255,255,255,.025))}
+.catalogue th{position:relative;background:light-dark(#edece6,#15181a);font-weight:550;color:light-dark(#384146,#c7cbce);vertical-align:middle;font-size:.8125rem}
 .catalogue th:last-child::first-letter{text-transform:uppercase}
 .catalogue th:first-child{border-top-left-radius:7px}
 .catalogue th:last-child{border-top-right-radius:7px}
@@ -106,9 +116,9 @@
   .catalogue .catalogue-filter-summary{font-size:12px}
   .catalogue .catalogue-downloads-list a{padding-block:10px}
 }
+@media(max-width:560px){.catalogue-switch span{display:none}}
 @media(max-width:400px){
   .catalogue-top-link,.catalogue-downloads-menu summary{padding-inline:7px}
-  .catalogue-switch span{display:none}
   .catalogue th{font-size:12px}
   .catalogue .catalogue-tag{font-size:12px;padding:4px 6px}
   .catalogue-entry strong{font-size:.8rem}
@@ -116,6 +126,7 @@
 }
 @media(max-width:359px){
   .catalogue h1{font-size:18px}
+  .catalogue-switch button{font-size:11px;padding-inline:1px}
   .catalogue-count{font-size:11px}
   .catalogue-top-link,.catalogue-downloads-menu summary{padding-inline:5px;font-size:11px}
   .catalogue .catalogue-survey th:first-child{width:41%}

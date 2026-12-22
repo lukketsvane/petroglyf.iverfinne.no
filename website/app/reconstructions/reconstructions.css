@@ -18,7 +18,7 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:clamp(204px
 .rx-sources{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 8px 0;scrollbar-width:thin}
 .rx-sources button{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:5px 6px;border:0;background:none;text-align:left;cursor:pointer;color:var(--muted);touch-action:manipulation}
 .rx-sources button:hover{background:var(--hover);color:var(--ink)}
-.rx-sources button[aria-pressed=true]{background:#321f1b;color:#ffb098;font-weight:570}
+.rx-sources button[aria-pressed=true]{background:light-dark(#f8e4dd,#321f1b);color:var(--pg-accent);font-weight:570}
 .rx-site{min-width:0;overflow-wrap:anywhere}
 .rx-none{margin:8px;color:var(--muted)}
 
@@ -63,13 +63,13 @@ height:100%;box-sizing:border-box;display:grid;grid-template-columns:clamp(204px
 .rx .tracing-display{width:100%;height:100%;min-height:0;padding:12px}
 .rx .tracing-measure{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .rx-status{place-self:center;margin:0;padding:16px;color:var(--muted);font-size:12px;text-align:center}
-.rx .tracing-display{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){.rx .tracing-display{filter:invert(1) hue-rotate(180deg)}}
 
 /* Relief surface (rendered by relief-surface.jsx) */
 .rx .relief-stage{position:relative;min-width:0;min-height:0;background:#353733;overflow:hidden}
 .rx .relief-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .rx .relief-stage canvas:active{cursor:grabbing}
-.rx .relief-message{position:absolute;color:#f2f0e9;background:#20221ee0;font-size:11px;padding:5px 8px;pointer-events:none}
+.rx .relief-message{position:absolute;color:var(--ink);background:var(--glass);font-size:11px;padding:5px 8px;pointer-events:none}
 .rx .relief-message{left:50%;top:50%;transform:translate(-50%,-50%)}
 
 /* Footer: compact floating corner actions pill */

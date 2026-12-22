@@ -70,9 +70,17 @@ const after=await mapcam();assert(Math.abs(after.zoom-m.zoom)<.001&&Math.abs(aft
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(250);
 const c3=await gridcam();assert(Math.abs(c2.z-c3.z)<.001&&Math.abs(c2.u-c3.u)<.01&&Math.abs(c2.v-c3.v)<.01,'grid camera reset');
 console.log('both camera states retained, filter retained');
-const palette=await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())");assert.deepEqual(palette,['#fff','#fff','#fff','#fff','#fff']);console.log('dark palette',palette);
-await ev("document.documentElement.dataset.theme='light'");await sleep(150);
-assert.deepEqual(await ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())"),['#fff','#fff','#fff','#fff','#fff'],'the atlas is dark-only');
+const formPalette = () => ev("Array.from({length:5},(_,i)=>getComputedStyle("+f+".document.documentElement).getPropertyValue('--f'+i).trim())");
+assert.deepEqual(await formPalette(),Array(5).fill('#fff'));
+for (const value of ['light','dark']) {
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value}]});
+  const expected = value === 'dark' ? '#fff' : '#171b1c';
+  await until("getComputedStyle("+f+".document.documentElement).getPropertyValue('--f0').trim()==='"+expected+"'");
+  assert.deepEqual(await formPalette(),Array(5).fill(expected));
+  const cam=await gridcam();
+  assert(Math.abs(cam.z-c3.z)<.001&&Math.abs(cam.u-c3.u)<.01&&Math.abs(cam.v-c3.v)<.01,'theme changed the forms camera');
+}
+console.log('both themes follow the device without resetting the camera');
 await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('#a').value=-4000;document.querySelector('#a').dispatchEvent(new Event('input'))");
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(200);

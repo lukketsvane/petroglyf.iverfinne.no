@@ -20,13 +20,17 @@ export const metadata = {
     description,
     images: ['/icons/icon-512.png'],
   },
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true },
   formatDetection: { telephone: false },
 };
 // A native-feeling app frame: exactly one screen, colours behind the status bar.
 export const viewport = {
   width: 'device-width', initialScale: 1, viewportFit: 'cover',
-  themeColor: '#000', colorScheme: 'dark',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f9f8f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0d0e' },
+  ],
 };
 
 export default function RootLayout({ children }) {

@@ -8,10 +8,10 @@
    PICTURE: coordinate-anchored source compositions; a crowded site becomes a contact sheet of its panels.
    COLOUR and TYPE: granite land, slate sea, five motif-family inks; Inter.
    LAYOUT: full-bleed map, one glass panel at the bottom (type chips + time range), one card on tap. */
-:root{color-scheme:dark;
+:root{color-scheme:light dark;
 --sea:light-dark(#cfd9dc,#080b0e);--land:light-dark(#f3f1ec,#202426);--near:light-dark(#e7e5e0,#131719);--coast:light-dark(#a3adb0,#484c4e);
 --ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#b5b8bb);--glass:light-dark(rgba(250,250,248,.86),rgba(14,15,17,.92));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.15));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
---f0:#fff;--f1:#fff;--f2:#fff;--f3:#fff;--f4:#fff}
+--f0:light-dark(#171b1c,#fff);--f1:var(--f0);--f2:var(--f0);--f3:var(--f0);--f4:var(--f0)}
 
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -104,11 +104,11 @@ body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
 #mapTools{position:fixed;z-index:1004;top:calc(var(--pg-top,0px) + 16px);left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 #mapTools>*{pointer-events:auto}
 body.forms #mapTools,html[data-view="forms"] #mapTools,html[data-view="forms"] #panel,html[data-view="forms"] #card{display:none}
-html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms…";position:fixed;inset:0;z-index:1010;display:grid;place-items:center;background:#060708;color:var(--ink2);font-size:14px}
+html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms…";position:fixed;inset:0;z-index:1010;display:grid;place-items:center;background:light-dark(#f9f8f5,#060708);color:var(--ink2);font-size:14px}
 #mapTools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
 #mapTools button{cursor:pointer;color:inherit;border:0;padding:0;background:none;width:40px;height:40px}
 #mapTools button:disabled{opacity:.35;cursor:default}
-#mapTools .glass,.panel{border:1px solid rgba(255,255,255,.18);border-radius:11px;box-shadow:0 3px 16px rgba(0,0,0,.26)}
+#mapTools .glass,.panel{border:1px solid var(--edge);border-radius:11px;box-shadow:0 3px 16px rgba(0,0,0,.26)}
 #mapTools button:focus-visible,#mapTools .place-box:focus-within,.chip:focus-visible,.ib:focus-visible,.register-controls select:focus-visible{outline:2px solid var(--pg-accent,#ff987e);outline-offset:2px}
 #placeSearch{width:min(340px,calc(100% - 54px))}
 .place-box{display:flex;align-items:center;gap:10px;padding:0 0 0 13px;color:var(--ink2)}
@@ -132,14 +132,15 @@ html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms
 .chip{font-weight:500}
 .chip small{font-size:11px;font-weight:400}
 .chip svg{width:24px;height:24px}
-.chip[aria-pressed=false]{opacity:1;color:#a1a3a5;background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
+.chip[aria-pressed=false]{opacity:1;color:light-dark(#535b5f,#a1a3a5);background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
 .chip[aria-pressed=false] svg{opacity:.42}
-.chip[aria-pressed=false] small{color:#909399}
+.chip[aria-pressed=false] small{color:light-dark(#5d6569,#999ca2)}
 .ib{width:38px}
-.chip:hover,.ib:hover{background:rgba(255,255,255,.15)}
+.chip:hover,.ib:hover{background:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.15))}
 #info p{white-space:normal;overflow-wrap:anywhere}
 #info p:first-child{color:var(--ink)}
 #info p+p{margin-top:2px}
+#acts .site-link{display:inline-flex;align-items:center;min-height:38px;color:var(--pg-accent);font-weight:550;text-underline-offset:3px;padding:0 6px}
 #timeBtn[aria-expanded=true],#timeBtn[data-filtered=true]{color:var(--pg-accent,#ff987e);background:rgba(255,152,126,.15)}
 .date-ends{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;margin:0 2px;font-variant-numeric:tabular-nums}
 .date-ends button{background:transparent;border:none;cursor:pointer;font:inherit;color:var(--pg-accent,#ff987e);min-height:30px}
@@ -293,7 +294,7 @@ function switchMode(mode,scope=null){wanted=mode==='forms'?'forms':'map';wantedS
  if(wanted==='forms'){clearTiles();loadForms();sendState();if(frameReady)frame.contentWindow.postMessage({type:'ha:scope',ids:wantedScope,query:formQuery,sort:formSort},location.origin)}
  const show=wanted==='forms'&&frameReady;
  document.body.classList.toggle('forms',show);frame.inert=!show;frame.setAttribute('aria-hidden',String(!show));
- if(show){frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);frame.focus()}
+ if(show){frame.contentWindow.postMessage({type:'ha:activate'},location.origin);frame.focus()}
  else if(wanted==='map'){if(frameReady)frame.contentWindow.postMessage({type:'ha:deactivate'},location.origin);map.invalidateSize({pan:false,animate:false});layer.requestDraw()}
 }
 // Shell contract: route(section, search). 'forms' consumes the pending scope; 'map' shows the map and
@@ -698,6 +699,23 @@ function openGlobalSite(r){
   card.innerHTML=`<div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(r[5])} ${r[5]===1?'motif':'motifs'} · ${esc(when)}${place?' · '+esc(place):''}</p><div class="row acts">${query?act('data-nav','Open in vector library','vector','/vectors/?q='+encodeURIComponent(query)):''}</div></div>`;
   card.hidden=false;dock();layer.draw();
 }
+let swedishTypes;
+async function showTypes(r){
+  try{
+    swedishTypes??=get('/catalogue-data/sweden-map.json');
+    const types=(await swedishTypes)[r[3]];
+    if(!types?.length||S.siteSel?.r!==r)return;
+    const line=document.createElement('p');
+    line.textContent=types.join(' · ');
+    $('info').append(line);
+    const link=document.createElement('a');
+    link.className='site-link';
+    link.dataset.nav='';
+    link.href='/catalogue/?kind=sweden&q='+encodeURIComponent(r[3]);
+    link.textContent='View site records →';
+    $('acts').append(link);
+  }catch{swedishTypes=null}
+}
 function openSite(r){
   setCard('site');S.siteSel=S.register.find(a=>a.r===r);
   const kinds=[[1,'Registered carving site'],[2,'cup mark'],[4,'rock paintings'],[8,'Unclassified register record']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' · ');
@@ -705,6 +723,7 @@ function openSite(r){
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
   card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([registerLabel(r[4]),regionLabel(r[5]),countryLabel(r[2])].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p></div>';
   card.hidden=false;dock();layer.draw();
+  if(r[3]?.startsWith('raa:'))showTypes(r);
 }
 // A card shows only the drawing: its actions replace the motif chips and its text replaces the site selector.
 function dock(){const ps=[...card.querySelectorAll('.meta > p')],a=card.querySelector('.row.acts');$('info').innerHTML=ps.map(p=>p.outerHTML).join('');ps.forEach(p=>p.remove());$('acts').innerHTML=a?a.innerHTML:'';a?.remove();const m=card.querySelector('.meta');if(m&&!m.children.length)m.remove();$('panel').classList.toggle('docked',ps.length>0||!!a)}
@@ -743,13 +762,18 @@ function reveal(c){
   S.a=-9000;S.b=0;A.value=S.a;B.value=S.b;store.set('ha.fam',S.fam.map(Number));sendState();renderChips();hist();refresh();prep();
 }
 function wantFocus(search){
-  const q=new URLSearchParams(search||''),scene=q.get('scene'),figure=q.get('figure');
-  if(!scene&&!figure)return;pendingFocus={scene,figure};if(S.ready)applyFocus();
+  const q=new URLSearchParams(search||''),scene=q.get('scene'),figure=q.get('figure'),register=q.get('register');
+  if(!scene&&!figure&&!register)return;pendingFocus={scene,figure,register};if(S.ready)applyFocus();
 }
 function applyFocus(){
   const f=pendingFocus;pendingFocus=null;if(!f)return;
   // Strip the query so that returning to the map tab does not focus again.
   if(location.search&&routeMode()==='map')history.replaceState(null,'','/');
+  if(f.register){
+    const site=S.register.find(s=>s.r[3]===f.register);
+    if(site)focusRegister(site.r);
+    return;
+  }
   let c=f.scene?S.comps.find(x=>x.scene?.id===f.scene):null;
   if(!c&&f.figure){const i=S.F.rows.findIndex(r=>r[17]===f.figure);if(i>=0)c=S.comps[S.compOf[i]]}
   if(!c||!c.ids.some(drawn))return;
@@ -830,9 +854,8 @@ const ro = new ResizeObserver(() => { document.documentElement.style.setProperty
 const topInset=()=>document.querySelector('.pg-bar')?.offsetHeight||0;
 const fit = (anim = true) => map.fitBounds([[-52, -165],[72, 175]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
 $('fit').addEventListener('click',()=>{closeCard();query.value='';$('placeClear').hidden=true;fit()});
-const restyle = () => { if(frameReady)frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);tokens(); if (land) land.setStyle(styleLand); hist(); if(S.locSel&&!card.hidden)paintThumbs(); layer.draw(); };
+const restyle = () => { tokens(); if (land) land.setStyle(styleLand); hist(); if(S.locSel&&!card.hidden)paintThumbs(); layer.draw(); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
-new MutationObserver(restyle).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 renderChips();const savedCamera=session.get(MAPCAM,null);
 if(savedCamera&&Array.isArray(savedCamera.center)&&savedCamera.center.length===2&&savedCamera.center.every(Number.isFinite)&&Number.isFinite(savedCamera.zoom))map.setView(savedCamera.center,savedCamera.zoom,{animate:false});else fit(false);
 function saveMap(){const c=map.getCenter();session.set(MAPCAM,{center:[c.lat,c.lng],zoom:map.getZoom()})}
@@ -846,6 +869,7 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ø
 const collections=[
   ['UK sites and panels','Catalogue','/catalogue/?kind=uk','united kingdom britain england scotland wales northern ireland'],
   ['UK drawings','Vectors','/vectors/?country=GB','united kingdom britain gb'],
+  ['Swedish sites','Types and measurements','/catalogue/?kind=sweden','sweden nordic cup marks'],
   ['Bohuslän, Sweden','Counts and tracings','/catalogue/?kind=bohuslan','nordic'],
   ['Ireland','Motif measurements','/catalogue/?kind=ireland','irish'],
   ['Norway','Vectors','/vectors/?country=NO','nordic'],
@@ -908,6 +932,13 @@ function showPlaces(){
 function hidePlaces(){
   menu.hidden=true;query.setAttribute('aria-expanded','false');highlightPlace(-1);
 }
+function focusRegister(r){
+  query.value=registerLabel(r[4])||r[3];$('placeClear').hidden=false;
+  map.setView([r[0],r[1]],12,{animate:false});
+  if(!(Number(siteMode.value)&r[6]))siteMode.value='15';
+  if(!siteVisible(r))resetYears();
+  registerCount();openSite(r);
+}
 function choosePlace(i){
   const item=results[i];if(!item)return;
   query.blur();hidePlaces();
@@ -921,19 +952,14 @@ function choosePlace(i){
     openLoc({loc:loc.k,cs:cs.map(c=>c.k)});
     return;
   }
-  const r=register||global;
-  map.setView([r[0],r[1]],register?12:8,{animate:false});
-  if(register){
-    if(!(Number(siteMode.value)&r[6]))siteMode.value='15';
-    if(!siteVisible(r))resetYears();
-    registerCount();openSite(r);
-  }else{
-    if(!globalSiteVisible(r)){
-      S.fam=S.fam.map((on,i)=>on||Boolean(r[6]&(1<<i)));
-      if(!globalSiteVisible(r))resetYears();else{sendState();renderChips();hist();refresh()}
-    }
-    openGlobalSite(r);
+  if(register)return focusRegister(register);
+  const r=global;
+  map.setView([r[0],r[1]],8,{animate:false});
+  if(!globalSiteVisible(r)){
+    S.fam=S.fam.map((on,i)=>on||Boolean(r[6]&(1<<i)));
+    if(!globalSiteVisible(r))resetYears();else{sendState();renderChips();hist();refresh()}
   }
+  openGlobalSite(r);
 }
 const sizeMenu=()=>{if(window.visualViewport)menu.style.setProperty('--place-height',visualViewport.height+'px')};
 window.visualViewport?.addEventListener('resize',sizeMenu);
