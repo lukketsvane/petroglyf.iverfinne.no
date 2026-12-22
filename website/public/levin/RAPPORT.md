@@ -1,95 +1,95 @@
-# Helleristingar som sinn
+# Petroglyphs as minds
 
-## Stoda etter runde 2, 2. desember 2026
+## Findings after round 2, 2 December 2026
 
-To rundar er køyrde. Manuskriptet oppgjev at null og krav vart skrivne før kvar runde i `preregistrering.json` og `preregistrering-2.json`, av same forfattar på analysedagen. Tala er attgjevne frå rapporten. Dei to resultatfilene, `helleristingar-som-sinn-resultat.json` og `helleristingar-som-sinn-resultat-runde2.json`, og registreringane ligg ikkje som vedlegg i PDF-en. [Les det opphavlege manuskriptet med ni figurar](helleristingar-som-sinn.pdf).
+We completed two rounds. The manuscript states that the same author recorded the null model and criteria before each round, on the day of analysis, in `preregistrering.json` and `preregistrering-2.json`. The figures below come from the report. The PDF does not include the two results files, `helleristingar-som-sinn-resultat.json` and `helleristingar-som-sinn-resultat-runde2.json`, or the registrations as attachments. [Read the manuscript with nine figures in English](helleristingar-som-sinn.pdf).
 
-I seinare, utforskande analysar har me prøvd føreseiing på [174 skipsomriss](https://petroglyf.iverfinne.no/levin/#skipskant), samanlikna [to medium på Engelstrup](https://petroglyf.iverfinne.no/levin/#engelstrup) og følgt [dei same skipspara gjennom to registreringar](https://petroglyf.iverfinne.no/levin/#registratorpar). Kopiar etter ei påført forstyrring står att å samle inn. [Forsøksplan](kopiprove.md).
+In later exploratory analyses we tested predictions on [174 ship outlines](https://petroglyf.iverfinne.no/levin/#skipskant), compared [two media at Engelstrup](https://petroglyf.iverfinne.no/levin/#engelstrup) and followed [the same pairs of ships across two records](https://petroglyf.iverfinne.no/levin/#registratorpar). We have yet to collect copies made after an imposed disturbance. [Experiment plan](kopiprove.md).
 
-![Figur 33. Kjegla til skipsforma](figurar/33-kjegla-til-skipsforma.png)
+![Figure 33. The light cone of the ship form](figurar/33-kjegla-til-skipsforma.png)
 
-Skipsforma held proporsjonen sin. Retninga held ho ikkje. Akse og kjøl ned er ei felles ramme på flata. Berg eller ståstad kan forklare innrettinga.
+The ship form maintains its proportions. Its direction varies. Elongated marks on a surface share a common axis, and ships tend to lie keel down. The rock or the viewing position could explain the alignment.
 
-| Prøve | Stode |
+| Test | Finding |
 |---|---|
-| 1 Rom | Bestått. Med naboar berre frå andre lokalitetar er naboavstanden 0,876 av nullverdien. |
-| 2 Setpunkt på flata | Svakt og ikkje stadfest. Rho er 0,03 i frottasje og 3D (p = 0,052) og 0,06 i kalkering. |
-| 3 Middel | Bestått. Utan duplikat er b = 0,080 for proporsjon og 0,186 for strek. |
-| 4 Reparasjon | Ikkje testa i ekte berarar. |
-| 5 Økonomi | Bestått. Med foldar per lokalitet er marginen 0,212. |
-| 6 Binding | Skip ligg parallelt (0,60). Ramma er felles for avlange merke. Me fann ingen sams retning for den tunge enden. |
-| 7 Opphav | Ikkje testa. |
+| 1 Shape space | Passed. With neighbours restricted to other sites, the neighbour distance is 0.876 of the null value. |
+| 2 Set point on the surface | Weak and unconfirmed. Rho is 0.03 in rubbings and 3D records (p = 0.052) and 0.06 in tracings. |
+| 3 Means | Passed. After removing duplicates, b = 0.080 for proportion and 0.186 for stroke width. |
+| 4 Repair | Untested in actual bearers. |
+| 5 Economy | Passed. With folds by site, the margin is 0.212. |
+| 6 Alignment | Ships lie parallel (0.60). Other elongated marks share this frame of reference. We found no common direction for the heavier end. |
+| 7 Origin | Untested. |
 
-### Same teikning to gonger
+### The same drawing twice
 
-![Figur 29. Same teikning to gonger](figurar/29-same-teikning-to-gonger.png)
+![Figure 29. The same drawing twice](figurar/29-same-teikning-to-gonger.png)
 
-335 arkpar er same teikning i to skanningar eller utsnitt. Same krav gav 0 treff mellom ulike lokalitetar. 280 av 3 849 ark er difor overflødige, og 6 % av skipsfigurane ligg på dei. Rom, økonomi og middel held utan dei.
+We found 335 pairs of sheets showing the same drawing in two scans or crops. The same criteria gave 0 matches across sites. This made 280 of 3,849 sheets redundant. They contain 6% of the ship figures. The results for shape space, economy and means hold without them.
 
-Det automatiske søket fann 0 sikre gjentak av same figur i 522 arkpar på tvers av medium. Frottasje og 3D ligg som opptil 24 flak per ark. Me kunne difor ikkje måle registratorvariansen i runde 2. Formtestar mellom lokalitetar står opne.
+The automated search found 0 reliable repetitions of the same figure across 522 pairs of sheets in different media. Rubbings and 3D records consist of up to 24 patches per sheet. We therefore could not measure variation between recorders in round 2. Tests of form across sites remain open.
 
-### Binding på flata
+### Alignment on the surface
 
-![Figur 30. Binding utan registrator](figurar/30-binding-utan-registrator.png)
+![Figure 30. Alignment after accounting for the recorder](figurar/30-binding-utan-registrator.png)
 
-Runde 1 samanlikna med figurar stokka mellom ark. Den nullen fangar korleis registratoren har lagt arket. Tilfeldig retning gjev 0. På same ark gav skip 0,60 [0,51, 0,69] i kalkering og 0,40 [0,23, 0,59] i reine frottasje- og 3D-figurar (189 par). Menneske gav 0,76, alle avlange merke 0,16 og runde klumpar 0,07 [−0,05, 0,21].
+Round 1 compared figures shuffled across sheets. That null model picks up how the recorder oriented the sheet. Random orientation gives 0. On the same sheet, ships scored 0.60 [0.51, 0.69] in tracings and 0.40 [0.23, 0.59] in well-defined figures from rubbings and 3D records (189 pairs). Human figures scored 0.76, all elongated marks 0.16 and round blobs 0.07 [−0.05, 0.21].
 
-Firbeinte bestod det registrerte kravet (skilde par 0,11 mot 0,03 stokka, 143 ark). Dei ligg på nivå med alle avlange merke. Menneske bestod ikkje (0,57 mot 0,56, p = 0,32). Fotsole (17 ark) og steinalderbåt (8 ark) har for få ark.
+Quadrupeds met the registered criterion (separated pairs 0.11 against 0.03 shuffled, 143 sheets). Their score is comparable to that for all elongated marks. Human figures failed the test (0.57 against 0.56, p = 0.32). Soles of feet (17 sheets) and Stone Age boats (8 sheets) have too few sheets.
 
-Ved lik elongasjon ligg skip mot skip på 0,64 og skip mot anna avlangt merke på 0,54. To kontrollar slo feil. Den negative kontrollen brukte arkmerkelappar og var ikkje rein. Plansjane frå Vingen synte svakare innretting enn stokka (0,43 mot 0,48). Spådomen var sterkare innretting.
+At equal elongation, ship–ship pairs scored 0.64 and ships paired with other elongated marks scored 0.54. Two controls failed. The negative control used sheet-level labels and included other material. The plates from Vingen showed weaker alignment than the shuffled control (0.43 against 0.48). We had predicted stronger alignment.
 
-### Rekkjevidd på flata
+### Reach across the surface
 
-![Figur 31. Rekkjevidd på flata](figurar/31-rekkjevidd-paa-flata.png)
+![Figure 31. Reach across the surface](figurar/31-rekkjevidd-paa-flata.png)
 
-Det registrerte kravet galdt frottasje og 3D og vart oppfylt: b = −0,038 [−0,056, −0,020] per dobling av avstanden. Dommen er trekt. Figurane der er teksturflak. Medianen er 4 til 5 bitar per figur, og berre ein firedel er reine. I kalkering er b = −0,018 [−0,057, 0,017] for skip og −0,039 [−0,056, −0,023] for alle avlange merke. For skip er fallet uavgjort.
+Rubbings and 3D records met the registered criterion of a decline, with b = −0.038 [−0.056, −0.020] per doubling of distance. We have withdrawn that conclusion. The figures in these media are patches of texture, with a median of 4 to 5 pieces per figure. Only a quarter are well defined. In tracings, b = −0.018 [−0.057, 0.017] for ships and −0.039 [−0.056, −0.023] for all elongated marks. The decline for ships remains uncertain.
 
-### Retning
+### Direction
 
-![Figur 32. Retninga er fri](figurar/32-retninga-er-fri.png)
+![Figure 32. Direction varies freely](figurar/32-retninga-er-fri.png)
 
-Kiraliteten toler at arket blir dreia så lenge det ikkje er spegla. 50,4 % [47,9, 52,8] av 1 648 skip har tung ende til høgre. På same ark er 51,1 % av para like, mot 49,9 % stokka (p = 0,17). Ingen avstandsklasse, frå same ark til over 100 km, ligg over tilfeldig. Kjølen peikar same veg på arket i kalkering (R 0,71 mot 0,34). I frottasje og 3D er opp og ned ikkje lesbart (0,34 mot 0,34).
+Chirality survives rotation of the sheet provided the sheet is never reflected. Of 1,648 ships, 50.4% [47.9, 52.8] have their heavier end on the right. On the same sheet, 51.1% of pairs point the same way, against 49.9% after shuffling (p = 0.17). No distance class, from the same sheet to over 100 km, exceeds chance. In tracings the keels point the same way on the sheet (R 0.71 against 0.34). In rubbings and 3D records we cannot distinguish up from down (0.34 against 0.34).
 
-### Setpunkt på flata i direkte avtrykk
+### A set point on the surface in direct impressions
 
-Median rho var 0,034 [0,000, 0,102] på 89 ark, p = 0,052. Kravet vart ikkje oppfylt. I kalkering var rho 0,063 (p = 0,004, sekundær prøve).
+Median rho was 0.034 [0.000, 0.102] on 89 sheets, p = 0.052. This fell short of the criterion. In tracings, rho was 0.063 (p = 0.004, secondary test).
 
-### Rettingar og atterhald
+### Corrections and limitations
 
-* Test 6 i fyrste runde målte arkretning. Tala var 0,96 mot 0,75. Kontrollen i frottasje og 3D (0,93 mot 0,69) kvilte på teksturflak.
-* Mennesketalet (0,92 mot 0,81) kom av at arkiv var blanda. Innan SHFA var det 0,57 mot 0,56 for skilde par.
-* Skip ligg parallelt på same flate, i kalkering og i reine direkte figurar. Kva som held dei parallelle, skil ikkje dataa.
-* Rapporten oppgjev sju primære testar og seks Holm-justerte p-verdiar: firbeinte 0,004, felles ned 0,004, rekkjevidd 0,048, fotsole 0,08, setpunkt 0,16 og like retningar 0,35.
-* Tung ende var lik i 97 % av prøvene etter tilfeldig dreiing og støy og i 6 av 7 duplikatpar. Me har enno ikkje prøvd om tung ende svarar til framstamnen.
-* Duplikatsøket kravde minst fire felles figurar. Små ark slepp unna. Andre versjon av utvalet av skipsliknande spor slepper inn klumpar. Kalkeringar kan vere samansette plansjar.
-* Runde klumpar, skip mot andre avlange merke og par side om side vart analyserte etter registreringa.
+* Test 6 in round 1 measured sheet orientation. The scores were 0.96 against 0.75. The control using rubbings and 3D records (0.93 against 0.69) relied on texture patches.
+* The result for human figures (0.92 against 0.81) reflected a mixture of archives. Within SHFA the figures were 0.57 against 0.56 for separated pairs.
+* Ships lie parallel on the same surface in tracings and in well-defined figures from direct records. The data cannot distinguish what keeps them parallel.
+* The report lists seven primary tests and six Holm-adjusted p-values. These are 0.004 for quadrupeds, 0.004 for a shared downward direction, 0.048 for reach, 0.08 for soles of feet, 0.16 for the set point and 0.35 for matching directions.
+* The heavier end stayed the same in 97% of trials with random rotation and noise and in 6 of 7 duplicate pairs. We have yet to test whether the heavier end corresponds to the bow.
+* The duplicate search required at least four shared figures. It misses small sheets. The second selection of ship-like traces admits blobs. Tracings can be composite plates.
+* We analysed round blobs, ships paired with other elongated marks and side-by-side pairs after registration.
 
-## Runde 1, lesen med rettingane over
+## Round 1 in light of these corrections
 
-Fem testar vart køyrde på skipskalkeringar med opptil 1 894 skipsliknande spor. Menneskefigurar var kontroll. Krava vart skrivne 2. desember 2026 kl. 19.13 UTC. Figur 22 syner lesemåten og dei tre rivalane. Figur 23 syner stoda etter fyrste runde.
+We ran five tests on ship tracings with up to 1,894 ship-like traces. Human figures served as controls. The criteria were recorded on 2 December 2026 at 19:13 UTC. Figure 22 shows the interpretation and the three competing explanations. Figure 23 shows the results after round 1.
 
-**Test 1. Rom.** Spora klumpar seg i formrommet. Avstanden til femte næraste nabo var 0,87 av avstanden når aksane vart stokka kvar for seg. For menneske var han 0,89 og for alle skjerma skip 0,77. Observert avstand låg under alle 200 stokkingane (figur 28).
+**Test 1. Shape space.** The traces cluster in shape space. The distance to the fifth-nearest neighbour was 0.87 of the distance after shuffling each axis independently. For human figures it was 0.89 and for all screened ships 0.77. The observed distance was below all 200 shuffles (Figure 28).
 
-**Test 2. Setpunkt på bergflata.** Naboar på same ark likna knapt meir enn fjerne figurar på arket. Median rho var 0,02 [−0,07, 0,14], p = 0,126, på 124 ark med 1 627 par. Intervallet var for breitt til å utelukke ein svak effekt (figur 28).
+**Test 2. Set point on the rock surface.** Neighbours on a sheet were barely more alike than distant figures on the same sheet. Median rho was 0.02 [−0.07, 0.14], p = 0.126, across 124 sheets with 1,627 pairs. The interval was too wide to rule out a weak effect (Figure 28).
 
-**Test 3. Middel.** På same ark heldt proporsjonen seg når figuren voks. For skip var b = 0,08 [0,03, 0,13], for menneske −0,01 [−0,08, 0,06]. For strekbreidd var b = 0,18 [0,14, 0,22] der 0 tyder fast reiskap og 1 ein skalert figur. Detaljen voks med b = 0,42 [0,38, 0,46]. Utvalet omfatta 474 ark med 1 487 skip og 297 ark med 1 003 menneske (figur 24).
+**Test 3. Means.** Within a sheet, proportion remained stable as figures grew. For ships b = 0.08 [0.03, 0.13], and for human figures −0.01 [−0.08, 0.06]. For stroke width b = 0.18 [0.14, 0.22], where 0 means a fixed tool and 1 a scaled figure. Detail increased with b = 0.42 [0.38, 0.46]. The sample included 474 sheets with 1,487 ships and 297 sheets with 1,003 human figures (Figure 24).
 
-**Test 5. Økonomi.** Eit minne på 32 aksar henta 0,61 av eit tilbakehalde skip, 0,40 av same blekk stokka og 0,20 av ein menneskefigur. Marginen var 0,21 for skip og 0,29 for menneske i fem falder (figur 26).
+**Test 5. Economy.** A memory with 32 axes recovered 0.61 of a held-out ship, 0.40 of the same ink shuffled and 0.20 of a human figure. Across five folds the margin was 0.21 for ships and 0.29 for human figures (Figure 26).
 
-**Test 6. Binding.** Hovudutvalet var valt i nedteikna retning og var alt vassrett (0,98 mot 0,97 stokka). Med same klyngemalar på akseretta spor var median R 0,96 mot 0,75 stokka (156 ark, p = 0,0005). I direkte avtrykk var han 0,93 mot 0,69 (94 ark). For par som stod lenger frå kvarandre enn si eiga lengd var tala 0,68 mot 0,54 i kalkering og 0,67 mot 0,46 i direkte avtrykk. For menneske var tala 0,92 mot 0,81. Desse tala frå figur 25 er historiske. Sjå rettingane over.
+**Test 6. Alignment.** The main sample was selected in the recorded orientation and was already horizontal (0.98 against 0.97 shuffled). Applying the same cluster templates to axis-aligned traces gave a median R of 0.96 against 0.75 shuffled (156 sheets, p = 0.0005). Direct impressions gave 0.93 against 0.69 (94 sheets). For pairs separated by more than their own length, the scores were 0.68 against 0.54 in tracings and 0.67 against 0.46 in direct impressions. Human figures scored 0.92 against 0.81. These figures from Figure 25 describe the earlier analysis. See the corrections above.
 
-**Fotavtrykk.** 6 306 skipsspor låg i 17 regionar, 59 distrikt, 264 felt og 654 flater. Einingane var høgst 100, 10, 1 og 0,1 km breie. Den største regionen heldt 76 %. Høgdene i figur 27 er dateringsmalar. Me bruker dei ikkje som alder på einskilde ristingar.
+**Footprint.** The 6,306 ship traces lay in 17 regions, 59 districts, 264 panels and 654 surfaces. These units were at most 100, 10, 1 and 0.1 km wide respectively. The largest region contained 76%. The heights in Figure 27 represent dating templates. We avoid using them as ages for individual carvings.
 
-**Tolkinga då.** Fyrste rapport kalla proporsjon, komprimering og innretting «setpunkt og binding, altså termostatnivå». Etter kontrollane i runde 2 står det framleis ope om ei forstyrra form vert retta. Ingen av rundane viste reparasjon eller læring i ekte berarar.
+**Interpretation at the time.** The first report called proportion, compression and alignment “a set point and coupling, hence thermostat-level behaviour”. After the controls in round 2, whether a disturbed form is corrected remains open. Neither round demonstrated repair or learning in actual bearers.
 
-**Atterhald.** Motivklassane vart sette per ark. 17 av 40 formklynger vart valde som skipsliknande etter synfaring av medoidane. 99 % av skipa kom frå eitt arkiv. Miniatyrane er forenkla. Strekbreidda i store figurar er difor ei øvre grense.
+**Limitations.** Motif classes were assigned per sheet. We selected 17 of 40 shape clusters as ship-like after inspecting their medoids. One archive supplied 99% of the ships. The thumbnails are simplified, so stroke width in large figures is an upper bound.
 
-## Opne prøver etter runde 2
+## Open tests after round 2
 
-Etter manuskriptet prøvde me også om Aspeberget-bogen kunne overførast til resten av Bohuslän. Regionkartet mangla den registrerte synsretninga. Av 37 kjende skip vart berre 15 orienterte innanfor 45° av fasiten. På den kanten me kunne velje geometrisk, gav bogen 1,30 % feil mot 1,23 % for ei rett line, målt på 257 skip frå 94 andre felt. Då me i etterkant valde treningskantane etter same geometriske regel, auka feilen til 1,58 %. Ei direkte prøve av den sjåarvende kanten står open. [Geografisk prøve og analysefiler](https://petroglyf.iverfinne.no/levin/#andre-felt).
+After the manuscript we also tested whether the Aspeberget curve transferred to the rest of Bohuslän. The regional map lacked the recorded viewing direction. Of 37 known ships, only 15 were oriented within 45° of the recorded direction. For the edge we could choose geometrically, the curve gave an error of 1.30% against 1.23% for a straight line, measured on 257 ships from 94 other panels. When we subsequently chose the training edges by the same geometric rule, the error rose to 1.58%. A direct test of the viewer-facing edge remains open. [Geographic test and analysis files](https://petroglyf.iverfinne.no/levin/#andre-felt).
 
-1. Legg arkbilete oppå kvarandre og teikn same figur i to medium. Samanlikn uavhengige registratorar.
-2. Merk sprekkene og stripene i berget som eige lag og prøv om skipa følgjer dei.
-3. Merk framstamnen for hand på 100 skip og samanlikn med den tunge enden.
-4. Prøv reparasjon i kopikjeder gjennom menneske og KI-modellar.
-5. Prøv opphav når samanliknbare ikkje-nordiske spor er vektoriserte.
+1. Overlay images of sheets and trace the same figure in two media. Compare independent recorders.
+2. Map cracks and striations in the rock as a separate layer and test whether the ships follow them.
+3. Mark the bow by hand on 100 ships and compare it with the heavier end.
+4. Test repair in chains of copies made by people and AI models.
+5. Test origin once comparable traces from outside the Nordic region have been vectorised.

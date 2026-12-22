@@ -9,8 +9,8 @@
    COLOUR and TYPE: granite land, slate sea, five motif-family inks; Inter.
    LAYOUT: full-bleed map, one glass panel at the bottom (type chips + time range), one card on tap. */
 :root{color-scheme:dark;
---sea:light-dark(#cfd9dc,#000);--land:light-dark(#f3f1ec,#151515);--near:light-dark(#e7e5e0,#000);--coast:light-dark(#a3adb0,#333);
---ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#9a9a9a);--glass:light-dark(rgba(250,250,248,.86),rgba(0,0,0,.72));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
+--sea:light-dark(#cfd9dc,#080b0e);--land:light-dark(#f3f1ec,#202426);--near:light-dark(#e7e5e0,#131719);--coast:light-dark(#a3adb0,#484c4e);
+--ink:light-dark(#14181a,#eef0f1);--ink2:light-dark(#5d6569,#b5b8bb);--glass:light-dark(rgba(250,250,248,.86),rgba(14,15,17,.92));--edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.15));--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));
 --f0:#fff;--f1:#fff;--f2:#fff;--f3:#fff;--f4:#fff}
 
 *{box-sizing:border-box;min-width:0}
@@ -101,16 +101,112 @@ body.forms #formsFrame{opacity:1;visibility:visible;pointer-events:auto;transiti
 body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
 @media(max-width:600px){.panel{width:calc(100vw - 16px);padding:5px 6px;gap:4px}.chips{width:100%;justify-content:space-between;gap:3px}.chip{flex:1 1 0;justify-content:center;height:36px;min-height:36px;padding:0 6px;font-size:12px}.chip svg{width:16px;height:16px}.ib{width:36px;height:36px;min-width:36px;min-height:36px}.register-controls{width:100%}.register-controls select{height:36px;min-height:36px}.card{max-height:calc(100dvh - var(--ph,84px) - 52px);overflow:auto;grid-template-columns:76px minmax(0,1fr);gap:8px}.card:not(.comp):not(.loc):not(.site){grid-template-columns:auto;gap:0}.fig{width:76px;height:76px}.fig svg{width:68px;height:68px}.card.comp,.card.loc{grid-template-columns:1fr}.card.comp .fig{width:auto;height:clamp(88px,19vh,160px)}.card.comp .fig svg{width:100%;height:100%}.row .ib{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){#formsFrame{transition:none!important}}
+#mapTools{position:fixed;z-index:1004;top:calc(var(--pg-top,0px) + 16px);left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+#mapTools>*{pointer-events:auto}
+body.forms #mapTools,html[data-view="forms"] #mapTools,html[data-view="forms"] #panel,html[data-view="forms"] #card{display:none}
+html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms…";position:fixed;inset:0;z-index:1010;display:grid;place-items:center;background:#060708;color:var(--ink2);font-size:14px}
+#mapTools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
+#mapTools button{cursor:pointer;color:inherit;border:0;padding:0;background:none;width:40px;height:40px}
+#mapTools button:disabled{opacity:.35;cursor:default}
+#mapTools .glass,.panel{border:1px solid rgba(255,255,255,.18);border-radius:11px;box-shadow:0 3px 16px rgba(0,0,0,.26)}
+#mapTools button:focus-visible,#mapTools .place-box:focus-within,.chip:focus-visible,.ib:focus-visible,.register-controls select:focus-visible{outline:2px solid var(--pg-accent,#ff987e);outline-offset:2px}
+#placeSearch{width:min(340px,calc(100% - 54px))}
+.place-box{display:flex;align-items:center;gap:10px;padding:0 0 0 13px;color:var(--ink2)}
+.place-box kbd{margin-right:11px;font:13px system-ui;border:1px solid var(--edge);padding:1px 6px;border-radius:4px}
+#placeQuery{appearance:none;-webkit-appearance:none;min-width:0;flex:1;font:inherit;font-size:14px;color:var(--ink);height:42px;padding:0;border:none;outline:none;background:none}
+#placeQuery::placeholder{color:var(--ink2);opacity:1}
+#placeQuery::-webkit-search-cancel-button{display:none}
+#placeQuery:not(:placeholder-shown)+kbd{display:none}
+#placeMenu{margin-top:7px;max-height:min(490px,calc(var(--place-height,100dvh) - var(--pg-top,0px) - 90px));overflow:auto;overscroll-behavior:contain;padding:5px;scrollbar-width:thin}
+#placeStatus{font-size:12px;color:var(--ink2);padding:6px 9px}
+#placeList [role=option]{cursor:pointer;position:relative;display:grid;gap:3px;padding:9px 28px 9px 10px;font-size:14px;overflow-wrap:anywhere;border-radius:7px}
+#placeList [aria-selected=true],#placeList [role=option]:hover,#mapTools button:not(:disabled):hover{background:var(--fill);color:var(--pg-accent,#ff987e)}
+#placeList small{font-size:12px;color:var(--ink2)}
+#placeList b{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:400;color:var(--pg-accent,#ff987e)}
+.map-zoom{display:grid;overflow:hidden}
+.map-zoom button{display:grid;place-items:center}
+#mapTools .map-zoom button+button{border-top:1px solid var(--edge)}
+#mapTools .map-zoom button:focus-visible{outline-offset:-3px}
+.panel{padding:7px;gap:6px 8px}
+.chip,.ib,.register-controls select{height:38px;border-radius:6px}
+.chip{font-weight:500}
+.chip small{font-size:11px;font-weight:400}
+.chip svg{width:24px;height:24px}
+.chip[aria-pressed=false]{opacity:1;color:#a1a3a5;background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
+.chip[aria-pressed=false] svg{opacity:.42}
+.chip[aria-pressed=false] small{color:#909399}
+.ib{width:38px}
+.chip:hover,.ib:hover{background:rgba(255,255,255,.15)}
+#info p{white-space:normal;overflow-wrap:anywhere}
+#info p:first-child{color:var(--ink)}
+#info p+p{margin-top:2px}
+#timeBtn[aria-expanded=true],#timeBtn[data-filtered=true]{color:var(--pg-accent,#ff987e);background:rgba(255,152,126,.15)}
+.date-ends{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;margin:0 2px;font-variant-numeric:tabular-nums}
+.date-ends button{background:transparent;border:none;cursor:pointer;font:inherit;color:var(--pg-accent,#ff987e);min-height:30px}
+.date-ends button:disabled{color:var(--ink2);cursor:default}
+.rng input:focus-visible{outline:none}
+.rng input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--pg-accent,#ff987e);outline-offset:1px}
+.rng input:focus-visible::-moz-range-thumb{outline:2px solid var(--pg-accent,#ff987e);outline-offset:1px}
+@media(max-width:1050px){
+  .panel:not(.docked){width:min(655px,calc(100vw - 16px))}
+  .chips{width:100%}.chip{flex:auto;justify-content:center}
+  .register-controls{width:100%}
+}
+@media(max-width:680px){
+  #mapTools{top:calc(var(--pg-top,0px) + 10px);left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right))}
+  .place-box kbd{display:none}
+  .panel{padding:4px;gap:4px}
+  .register-controls select,.ib{height:36px;min-height:36px}
+  .chip{flex:1 1 0;flex-direction:column;height:38px;gap:1px;padding:2px 1px}
+  .chip .lbl{display:block;font-size:clamp(10px,3vw,13px)}
+  .chip svg{display:none}
+  .register-controls select{max-width:min(46%,164px)}
+  .docked{width:calc(100vw - 16px)}
+  .docked .register-controls{flex-wrap:wrap}
+  .docked #info{flex-basis:calc(100% - 86px)}
+  .docked #acts:empty{display:none}
+  .docked #acts:not(:empty){order:2;flex-basis:100%;justify-content:flex-start}
+  .card{max-height:calc(100dvh - var(--ph,100px) - var(--pg-top,40px) - 90px)}
+}
+@media(max-height:490px){
+  #mapTools{top:calc(var(--pg-top,0px) + 6px)}
+  .map-zoom{display:flex}
+  #mapTools .map-zoom button+button{border-left:1px solid var(--edge);border-top:0}
+  .card{max-height:calc(100dvh - var(--ph,90px) - var(--pg-top,40px) - 80px);overflow:auto}
+}
+.card[aria-busy=true]::after,.card[data-error]::after{content:"Loading drawings…";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;text-align:center;padding:6px;color:var(--ink);background:var(--glass);border-radius:7px;pointer-events:none}
+.card[data-error]::after{content:"Drawing unavailable. Select again to retry."}
+.card.glass{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.boot.err{z-index:1012}
 </style></head><body>
 <div id="map" role="application" aria-label="Map of recorded rock art compositions"></div>
+<div id="mapTools">
+  <div id="placeSearch" role="search">
+    <div class="place-box glass">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <input type="search" role="combobox" id="placeQuery" autocomplete="off" spellcheck="false" placeholder="Find a place or site ID" aria-label="Find a place or site ID" aria-expanded="false" aria-autocomplete="list" aria-controls="placeList" aria-keyshortcuts="/" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" id="placeClear" aria-label="Clear place search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+    </div>
+    <div id="placeMenu" class="glass" hidden>
+      <div id="placeStatus" role="status"></div>
+      <div id="placeList" role="listbox" aria-label="Places and collections"></div>
+    </div>
+  </div>
+  <div class="map-zoom glass">
+    <button type="button" id="mapIn" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" id="mapOut" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+</div>
 <div class="panel glass" id="panel">
   <div class="chips" id="chips" role="group" aria-label="Motif type"></div>
-  <div class="register-controls"><div id="info" aria-live="polite"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div><select id="siteMode" aria-label="Registered sites"><option value="1">carving sites</option><option value="2">cup marks</option><option value="4">rock paintings</option><option value="8">unclassified</option><option value="15">all sites</option><option value="0">sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="timeBtn" aria-label="Toggle date range" title="Date range" aria-expanded="false" aria-controls="timeRange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button><button class="ib" type="button" id="closeCard" aria-label="Close selection" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+  <div class="register-controls"><div id="info" aria-live="polite"></div><div class="row acts" id="acts" role="group" aria-label="Actions"></div><select id="siteMode" aria-label="Registered sites"><option value="1">Carving sites</option><option value="2">Cup marks</option><option value="4">Rock paintings</option><option value="8">Unclassified</option><option value="15">All sites</option><option value="0">Sites off</option></select><output id="siteCount" aria-live="polite"></output><span class="grow"></span><button class="ib" type="button" id="timeBtn" aria-label="Toggle date range" title="Date range" aria-expanded="false" aria-controls="timeRange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button><button class="ib" type="button" id="closeCard" aria-label="Close selection" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><button class="ib" type="button" id="fit" aria-label="Fit map to overview" title="Fit map to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
   <div class="time" id="timeRange">
+    <div class="date-ends"><output id="chosenYears" aria-label="Selected dates"></output><button type="button" id="dateReset">Reset dates</button></div>
     <div class="rng"><canvas id="hist" aria-hidden="true"></canvas>
       <input id="a" type="range" min="-9000" max="0" step="100" value="-9000" aria-label="From year">
       <input id="b" type="range" min="-9000" max="0" step="100" value="0" aria-label="To year"></div>
-    <div class="axis"><span>9,000 BCE</span><span>6000</span><span>3000</span><span>BCE/CE</span></div>
+    <div class="axis"><span>9,000 BCE</span><span>6,000</span><span>3,000</span><span>BCE/CE</span></div>
   </div>
 </div>
 <div class="card glass" id="card" hidden aria-live="polite"></div>
@@ -121,23 +217,38 @@ body.forms #panel,body.forms #card{visibility:hidden;pointer-events:none}
 {
 const $ = id => document.getElementById(id);
 const FAM = [['Unclassified / fragment','--f0'],['Human','--f1'],['Boat','--f2'],['Animal','--f3'],['Symbol','--f4']];
-const SHORT = ['unclassified','human','boat','animal','symbol'];
+const SHORT = ['Fragment','Human','Boat','Animal','Symbol'];
 const ORDER = [3,1,2,4,0];
 const CONFL = ['', 'low', 'medium', 'high'];
 const PER = ['Hunter-gatherer rock art, Stone Age','Agrarian rock art, Bronze Age','Mixed periods','Undated'];
 const MEDIA = {bw_tracing:'tracing',rubbing_frottage:'rubbing',rti_3d:'RTI / 3D'};
 const nf = new Intl.NumberFormat('en-GB');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cleanRegion = s => {
-  if (!s) return '';
-  let t = String(s).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!t) return '';
-  const words = [];
-  for (const w of t.split(' ')) if (!words.some(x => x.toLowerCase() === w.toLowerCase())) words.push(w);
-  const low = words.map(w => w.toLowerCase());
-  if (low.includes('sverige') && low.includes('sweden')) return 'Sweden';
-  return words.join(' ');
-};
+const siteLabel = s => (s || 'Unnamed site')
+  .replace(/^Enligt AB Flygtrafik Bengtsfors: "Tanum Vitlycke hällristn\. vid stugan Bohuslän"\.$/,'Tanum Vitlycke, rock carving by the cottage, Bohuslän')
+  .replace(/^Hällristning - avritning\s+/, 'Rock carving drawing, ').replace(' baksidan', ' (reverse)').replace('(ursprungligen ', '(originally ')
+  .replace(/ häll(\d+)/g, ' panel $1').replace(/\(del (\d+)\)/g, '(part $1)').replace(/\bnr\s*(?=\d)/g, 'no. ')
+  .replace(/\blok(\d+)_fig(\d+)/g, 'site $1, figure $2').replace('Bru sogn, Kinn pgd.', 'Bru Parish, Kinn parish district');
+const regionLabel = s => (s || '').replace(/https?:\/\/\S+/g, '').trim().replace('Sverige Sweden Sverige', 'Sweden').replace(/s? län\b/g, ' County')
+  .replace(/^Land: Sverige, Län: (.+?), Kommun: (.+?), Socken: (.+?), Ort: (.+)$/, '$4, $3 Parish, $2 Municipality, $1 County, Sweden');
+const registerLabel = s => siteLabel(s)
+  .replace(/\bgruppe\b/gi,'Group').replace(/\b(K\d+|[IVX]+) og (K\d+|[IVX]+)\b/g,'$1 and $2').replace(/\bsocken\b/g,'Parish')
+  .replace(/\b(mindre )?felt med bergkunst\b/gi,(_,small)=>small?'Small rock art area':'Rock art area')
+  .replace(/\bfelt\b/gi,'Area').replace(/\b(?:lokalitet|lok\.?)\s*(?=\d|[IVX]+\b)/gi,'Site ')
+  .replace(/\bbergkunstlokalitet\b/gi,'Rock art site').replace(/\bbergkunst\b/gi,'Rock art')
+  .replace(/\bhelleristnings(?:felt|område)\b/gi,'Rock carving area').replace(/\bhelleristninger\b/gi,'Rock carvings')
+  .replace(/\bhelleristn?ing\b/gi,'Rock carving').replace(/ristning på berg/gi,'Rock carving')
+  .replace(/\bskålgrops?felt\b/gi,'Cup mark area').replace(/\bskålgroplokalitet\b/gi,'Cup mark site')
+  .replace(/\b(?:skålgrops?stein|gropstein|skålgopstein|skålsten)\b/gi,'Cup-marked stone').replace(/\bskålgropberg\b/gi,'Cup-marked rock')
+  .replace(/\bskål?grop[ae]r\b/gi,'Cup marks').replace(/\bskålgrop\b/gi,'Cup mark').replace(/\bmulig (?=Cup|Rock)/gi,'Possible ')
+  .replace(/\bstein blokk (\d+)/gi,'Stone block $1').replace(/\bstein (?=no\. |\d)/gi,'Stone ')
+  .replace(/\b(opprinnelig|dagens|ny) plassering\b/gi,(_,kind)=>({opprinnelig:'Original',dagens:'Current',ny:'New'})[kind.toLowerCase()]+' location')
+  .replace('Fetts funnkartet nr. 1 - Lausfunn', 'Fett’s find map no. 1 - Stray find').replace('funnstad gropastein','cup-marked stone findspot')
+  .replace('Site 14 v/ Fosse i KVamsdalen','Site 14 near Fosse in KVamsdalen')
+  .replace(/\bfunnsted\b/gi,'Findspot').replace('lokalisering ca ', 'location c. ').replace(/(Cup-marked stone) ved /g,'$1 at ')
+  .replace(/(Cup marks|Cup mark area|Cup-marked stone) i /g,'$1 in ').replace('Avkreftet kulturminne (tidl. Cup-marked stone)', 'Heritage designation ruled out (formerly classified as a cup-marked stone)');
+const countries = new Intl.DisplayNames('en', {type:'region'});
+const countryLabel = code => /^[A-Z]{2}$/.test(code) ? countries.of(code) : '';
 const yr = y => y < 0 ? nf.format(-y) + ' BCE' : y === 0 ? 'BCE/CE' : nf.format(y) + ' CE';
 const span = (a, b) => a < 0 && b < 0 ? `${nf.format(-a)}–${nf.format(-b)} BCE` : `${yr(a)}–${yr(b)}`;
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -296,7 +407,7 @@ function buildPlaces(F,scenes){
     let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
     for(const [,s,tx,ty] of members){x0=Math.min(x0,tx+4*s);y0=Math.min(y0,ty+4*s);x1=Math.max(x1,tx+96*s);y1=Math.max(y1,ty+96*s)}
     const r0=F.rows[members[0][0]];
-    const c={k:comps.length,scene,members,ids:members.map(m=>m[0]),box:[x0,y0,x1,y1],loc:place(r0),name:(scene?scene.site:r0[4]||'Unnamed').split(' / ')[0]};
+    const c={k:comps.length,scene,members,ids:members.map(m=>m[0]),box:[x0,y0,x1,y1],loc:place(r0),name:siteLabel(scene?scene.site:r0[4]).split(' / ')[0]};
     for(const i of c.ids)own[i]=c.k;comps.push(c);c.loc.comps.push(c);
   };
   for(const sc of scenes){
@@ -308,10 +419,27 @@ function buildPlaces(F,scenes){
   F.rows.forEach((r,i)=>{if(own[i]<0)add(null,[[i,1,0,0]])});
   const coll=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
   [...comps].sort((a,b)=>coll.compare(a.name,b.name)||coll.compare(a.scene?.site||'',b.scene?.site||'')||a.k-b.k).forEach((c,k)=>c.rank=k);
+  const distance=new Float64Array(locs.length),order=new Int32Array(Math.max(0,locs.length-1));
+  const compare=(a,b)=>distance[a]-distance[b]||a-b;
   for(const L of locs){
     L.comps.sort((a,b)=>a.rank-b.rank);
-    const d=[];for(const K of locs)if(K!==L)d.push([cheb(K,L),K.k]);d.sort((a,b)=>a[0]-b[0]);
-    const kept=d.slice(0,NB);L.nb=Int32Array.from(kept,v=>v[1]);L.nd=Float64Array.from(kept,v=>v[0]);L.far=d.length>NB;
+    let n=0;
+    for(const K of locs)if(K!==L){distance[K.k]=cheb(K,L);order[n++]=K.k}
+    // Partition before sorting. Only the closest NB places are used by the map.
+    let lo=0,hi=n-1;
+    while(lo<hi&&hi>=NB){
+      const pivot=order[(lo+hi)>>1];
+      let i=lo,j=hi;
+      while(i<=j){
+        while(compare(order[i],pivot)<0)i++;
+        while(compare(order[j],pivot)>0)j--;
+        if(i<=j){const tmp=order[i];order[i++]=order[j];order[j--]=tmp}
+      }
+      if(j>=NB-1)hi=j;
+      else if(i<NB)lo=i;
+      else break;
+    }
+    L.nb=order.slice(0,NB).sort(compare);L.nd=Float64Array.from(L.nb,k=>distance[k]);L.far=n>NB;
   }
   S.locs=locs;S.comps=comps;S.compOf=own;
 }
@@ -375,10 +503,14 @@ function tileAt(p,lx,ly){const T=p.T,r=Math.floor(ly/T);if(r<0||r>=p.rows)return
 
 // Tiles: a land-coloured ground with a faint edge, then every member placed by its own transform.
 // Members hidden by the filters stay faintly in place so each composition remains whole.
+function pathFor(i){
+  if(!S.paths[i]&&S.preview?.[i])S.paths[i]=new Path2D(S.preview[i]);
+  return S.paths[i];
+}
 function paintComp(ctx,c,x,y,T,k){
   const [bx0,by0,bx1,by1]=c.box,bw=bx1-bx0,bh=by1-by0,pad=Math.max(1,T*.05)/2+Math.max(1.5,T*.07),s=(T-2*pad)/Math.max(bw,bh),dx=x+(T-bw*s)/2-bx0*s,dy=y+(T-bh*s)/2-by0*s,rows=S.F.rows;
   for(const pass of [0,1])for(const [i,ms,tx,ty] of c.members){
-    const p=S.paths[i];if(!p||!drawn(i))continue;const on=visible(i);if(on!==!!pass)continue;
+    const p=pathFor(i);if(!p||!drawn(i))continue;const on=visible(i);if(on!==!!pass)continue;
     const f=s*ms*k;ctx.setTransform(f,0,0,f,k*(dx+s*tx),k*(dy+s*ty));
     ctx.fillStyle=on?C.fam[rows[i][6]]:C.ink2;ctx.globalAlpha=on?1:.22;ctx.fill(p,'evenodd');
   }
@@ -451,7 +583,7 @@ const Glyphs = L.Layer.extend({
         if(blocked(x,y,g/2+1))continue;
         const i=p.i;
         if(p.ids.length>1)paintCluster(ctx,p,x,y,g,dpr,rows);
-        else if(z>=9){ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));ctx.fillStyle=C.fam[rows[i][6]];if(S.paths[i])ctx.fill(S.paths[i],'evenodd')}
+        else if(z>=9){ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(x-g/2),dpr*(y-g/2));ctx.fillStyle=C.fam[rows[i][6]];const path=pathFor(i);if(path)ctx.fill(path,'evenodd')}
         else{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.fam[rows[i][6]];ctx.beginPath();ctx.arc(x,y,Math.max(1.6,g*.32),0,Math.PI*2);ctx.fill()}
       }
     }
@@ -483,13 +615,13 @@ if (!matchMedia('(pointer:coarse)').matches) { let q = false;
 
 const card = $('card');
 const svgOf = (i, col) => S.F.thumbs[i] ? `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path fill="${col}" fill-rule="evenodd" d="${esc(S.F.thumbs[i])}"/></svg>` : '';
-const setCard=kind=>{card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.globalSel=null;S.compSel=null;S.locSel=null};
+const setCard=kind=>{card.removeAttribute('aria-busy');card.removeAttribute('data-error');card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.globalSel=null;S.compSel=null;S.locSel=null};
 function openCard(i){
-  S.need?.([i],()=>S.sel===i&&openCard(i));
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
   S.sel = i;
+  S.need?.([i],()=>S.sel===i,()=>openCard(i));
   const link = r[12] ? (F.url_prefixes[r[11]] || '') + r[12] : '';
-  const locText = [(r[4] || 'Unnamed').split(' / ')[0], cleanRegion(F.regions[r[5]])].filter(Boolean).join(', ');
+  const locText = [siteLabel(r[4]).split(' / ')[0], regionLabel(F.regions[r[5]])].filter(Boolean).join(', ');
   card.innerHTML = `<div class="fig">${svgOf(i, `var(${FAM[r[6]][1]})`)}</div>
     <div class="meta">
       <p>${esc(FAM[r[6]][0])} · ${esc(PER[r[2]])}</p>
@@ -512,15 +644,15 @@ function compSvg(c){
 }
 function openComp(c){
   if(!c)return closeCard();
-  S.need?.(c.ids,()=>S.compSel===c.k&&openComp(c));
   if(!c.scene)return openCard(c.ids.find(visible)??c.ids[0]);
   setCard('comp');S.compSel=c.k;card.dataset.scene=c.scene.id;
+  S.need?.(c.ids,()=>S.compSel===c.k,()=>openComp(c));
   const F=S.F,sc=c.scene,n=c.ids.length,arch=sc.archived_regions||n;
   let from=Infinity,to=-Infinity;for(const i of c.ids){from=Math.min(from,F.rows[i][13]);to=Math.max(to,F.rows[i][14])}
-  const facts=[sc.country==='NON_NORDIC'?'':sc.country,arch>n?`${nf.format(n)} of ${nf.format(arch)} regions`:`${nf.format(n)} region${n===1?'':'s'}`,sc.kind==='candidate_composition'?'candidate, not approved':'partial source',Number.isFinite(from)?span(from,to):''].filter(Boolean).join(' · ');
+  const facts=[countryLabel(sc.country),arch>n?`${nf.format(n)} of ${nf.format(arch)} regions`:`${nf.format(n)} region${n===1?'':'s'}`,sc.kind==='candidate_composition'?'candidate, not approved':'partial source',Number.isFinite(from)?span(from,to):''].filter(Boolean).join(' · ');
   const link=/^https?:\/\//.test(sc.source_url||'')?sc.source_url:'';
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
-    <div class="meta"><p class="name" title="${esc(sc.site)}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
+    <div class="meta"><p class="name" title="${esc(siteLabel(sc.site))}">${esc(c.name)}</p><p class="q">${esc(facts)}</p>
       <div class="row acts">${S.relief?.has(sc.source_id)?act('data-nav','Relief reconstruction','scene','/reconstructions/?source='+encodeURIComponent(sc.source_id)):''}${act('data-explore','Explore these forms','forms')}${act('data-zoom','Zoom to composition','zoom')}${link?act('','Open source record','link',link,true):''}</div></div>`;
   card.hidden=false;dock();layer.draw();
 }
@@ -533,10 +665,20 @@ function openLoc(p){
   const ids=cs.flatMap(k=>S.comps[k].vis),names=new Map();
   for(const k of cs){const nm=S.comps[k].name.split(' — ')[0];names.set(nm,(names.get(nm)||0)+1)}
   const title=[...names].sort((a,b)=>b[1]-a[1])[0][0]+(names.size>1?` +${names.size-1}`:'');
-  card.innerHTML=`<div class="thumbs">${cs.map(k=>`<button type="button" data-comp="${k}" aria-label="${esc(S.comps[k].name)}" title="${esc(S.comps[k].name)}"><canvas></canvas></button>`).join('')}</div>
+  card.innerHTML=`<div class="thumbs" role="group" aria-label="Composition previews. Choose one for the detailed tracing.">${cs.map(k=>`<button type="button" data-comp="${k}" aria-label="${esc(siteLabel(S.comps[k].scene?.site||S.comps[k].name))}" title="${esc(siteLabel(S.comps[k].scene?.site||S.comps[k].name))}"><canvas></canvas></button>`).join('')}</div>
     <div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(cs.length)} compositions · ${nf.format(ids.length)} traced regions</p>
       <div class="row acts">${act('data-zoom','Zoom in to these compositions','zoom')}${act('data-explore','Explore these forms','forms')}</div></div>`;
-  card.hidden=false;dock();layer.draw();paintThumbs();
+  card.hidden=false;dock();layer.draw();
+  const selected=S.locSel;
+  if(S.preview)paintThumbs();
+  else{
+    card.setAttribute('aria-busy','true');
+    loadPreviews().then(()=>{
+      if(S.locSel!==selected)return;
+      card.removeAttribute('aria-busy');
+      if(S.preview)paintThumbs();else card.dataset.error='true';
+    });
+  }
 }
 function paintThumbs(){
   const dpr=Math.min(devicePixelRatio||1,2.5),list=[...card.querySelectorAll('.thumbs canvas')];let k=0;
@@ -547,8 +689,10 @@ function paintThumbs(){
 }
 function openGlobalSite(r){
   setCard('site');S.globalSel=S.globalSites.find(a=>a.r===r);
-  const title=r[3]||r[4]||r[2]||'Rock-art site';
-  const place=r[4]?(r[2]?`${r[4]} (${r[2]})`:r[4]):(r[2]||'');
+  const region=regionLabel(r[4]),country=countryLabel(r[2]);
+  const title=r[3]&&r[3]!==r[4]?siteLabel(r[3]):region||country||'Rock art site';
+  const area=region!==title?region:'';
+  const place=[area,area===country||area.endsWith(', '+country)?'':country].filter(Boolean).join(', ')+(r[2]?` (${r[2]})`:'');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const query=r[3]||r[4]||r[2]||'';
   card.innerHTML=`<div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(r[5])} ${r[5]===1?'motif':'motifs'} · ${esc(when)}${place?' · '+esc(place):''}</p><div class="row acts">${query?act('data-nav','Open in vector library','vector','/vectors/?q='+encodeURIComponent(query)):''}</div></div>`;
@@ -559,7 +703,7 @@ function openSite(r){
   const kinds=[[1,'Registered carving site'],[2,'cup mark'],[4,'rock paintings'],[8,'Unclassified register record']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' · ');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'undated';
   const precision=(r[10]==='panel_exact'?'Reported panel position':'Site centroid')+(Number.isFinite(r[9])?' · '+nf.format(r[9])+' m reported precision':'');
-  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([r[4],r[5],r[2]].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p></div>';
+  card.innerHTML='<div class="meta"><p>'+esc(kinds)+'</p><p class="when">'+esc(when)+'</p><p>'+esc([registerLabel(r[4]),regionLabel(r[5]),countryLabel(r[2])].filter(Boolean).join(', '))+'</p><p>'+esc(precision)+'</p></div>';
   card.hidden=false;dock();layer.draw();
 }
 // A card shows only the drawing: its actions replace the motif chips and its text replaces the site selector.
@@ -625,13 +769,14 @@ const onCard = e => {
   }
 };
 card.addEventListener('click',onCard);$('acts').addEventListener('click',onCard);
-addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+addEventListener('keydown', e => { if (e.key === 'Escape'&&location.pathname==='/') closeCard(); });
 
 const chips = $('chips');
 function renderChips(){
   const cnt = [0,0,0,0,0]; if (S.F) S.F.rows.forEach((r, i) => { if (drawn(i) && r[14] >= S.a && r[13] <= S.b) cnt[r[6]]++; });
-  chips.innerHTML = ORDER.map(f => `<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}" title="${esc(FAM[f][0])}"><svg viewBox="-4 -4 108 108" aria-hidden="true">${S.icon?.[f] ? `<path fill="var(${FAM[f][1]})" fill-rule="evenodd" d="${esc(S.icon[f])}"/>` : `<circle cx="50" cy="50" r="40" fill="var(${FAM[f][1]})"/>`}</svg><span class="lbl">${SHORT[f]}</span><small>${nf.format(cnt[f])}</small></button>`).join('')
-    ;
+  const focused=chips.contains(document.activeElement)?document.activeElement.dataset.f:null;
+  chips.innerHTML=ORDER.map(f=>`<button class="chip" type="button" data-f="${f}" aria-pressed="${S.fam[f]}" aria-label="${esc(FAM[f][0])}, ${nf.format(cnt[f])}" title="${esc(FAM[f][0])}"><svg aria-hidden="true"><use href="/icons/motifs.svg#${familyKeys[f]}"/></svg><span class="lbl">${SHORT[f]}</span><small>${nf.format(cnt[f])}</small></button>`).join('');
+  if(focused!=null)chips.querySelector('[data-f="'+focused+'"]')?.focus({preventScroll:true});
 }
 chips.addEventListener('click', e => {
   const b = e.target.closest('[data-f]'); if (!b) return; const f = +b.dataset.f;
@@ -648,7 +793,17 @@ function trackYear(e){const r=track.getBoundingClientRect();return Math.max(-900
 track.addEventListener('pointerdown',e=>{if(e.target===A||e.target===B)return;const v=trackYear(e);rangeDrag=Math.abs(v-S.a)<=Math.abs(v-S.b)?A:B;rangeDrag.value=v;onRange({target:rangeDrag});track.setPointerCapture(e.pointerId)});
 track.addEventListener('pointermove',e=>{if(rangeDrag){rangeDrag.value=trackYear(e);onRange({target:rangeDrag})}});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(event,()=>{rangeDrag=null});
+function resetYears(){
+  A.value=-9000;B.value=0;onRange();
+}
+$('dateReset').addEventListener('click',resetYears);
 function hist(){
+  const filtered=S.a!==-9000||S.b!==0;
+  $('dateReset').disabled=!filtered;
+  $('chosenYears').textContent=span(S.a,S.b);
+  $('timeBtn').dataset.filtered=String(filtered);
+  $('timeBtn').title=filtered?'Date range · '+span(S.a,S.b):'Date range';
+  A.setAttribute('aria-valuetext',yr(S.a));B.setAttribute('aria-valuetext',yr(S.b));
   const cv = $('hist'), w = cv.clientWidth, h = cv.clientHeight, dpr = mapDpr(); if (!w || !S.F) return;
   cv.width = w * dpr; cv.height = h * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   const N = 90, bins = Array.from({length:N}, () => [0,0,0,0,0]);
@@ -674,7 +829,7 @@ $('closeCard').addEventListener('click', closeCard);
 const ro = new ResizeObserver(() => { document.documentElement.style.setProperty('--ph', $('panel').offsetHeight + 'px'); hist(); }); ro.observe($('panel'));
 const topInset=()=>document.querySelector('.pg-bar')?.offsetHeight||0;
 const fit = (anim = true) => map.fitBounds([[-52, -165],[72, 175]], {paddingTopLeft:[10,10+topInset()], paddingBottomRight:[10, $('panel').offsetHeight + 20], animate:anim});
-$('fit').addEventListener('click',()=>fit());
+$('fit').addEventListener('click',()=>{closeCard();query.value='';$('placeClear').hidden=true;fit()});
 const restyle = () => { if(frameReady)frame.contentWindow.postMessage({type:'ha:activate',theme:document.documentElement.dataset.theme||''},location.origin);tokens(); if (land) land.setStyle(styleLand); hist(); if(S.locSel&&!card.hidden)paintThumbs(); layer.draw(); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
 new MutationObserver(restyle).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
@@ -686,6 +841,131 @@ const mapResize=()=>map.invalidateSize({pan:false,animate:false});addEventListen
 if(wanted==='forms'){readFormLink(location.search);loadForms()}else wantFocus(location.search);
 addEventListener('popstate',()=>{if(routeMode()==='forms'&&wanted==='forms'){readFormLink(location.search);switchMode('forms')}});
 
+const searchBox=$('placeSearch'),query=$('placeQuery'),menu=$('placeMenu'),list=$('placeList');
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const collections=[
+  ['UK sites and panels','Catalogue','/catalogue/?kind=uk','united kingdom britain england scotland wales northern ireland'],
+  ['UK drawings','Vectors','/vectors/?country=GB','united kingdom britain gb'],
+  ['Bohuslän, Sweden','Counts and tracings','/catalogue/?kind=bohuslan','nordic'],
+  ['Ireland','Motif measurements','/catalogue/?kind=ireland','irish'],
+  ['Norway','Vectors','/vectors/?country=NO','nordic'],
+  ['Sweden','Vectors','/vectors/?country=SE','nordic'],
+  ['Denmark','Vectors','/vectors/?country=DK','nordic']
+].map(([name,detail,href,alias])=>({name,detail,href,key:fold(name+' '+alias)}));
+let places=null,results=[],highlight=-1;
+function placeIndex(){
+  const rows=[];
+  const add=(name,detail,alias,target)=>{
+    if(!name)return;
+    rows.push({name,detail,target,label:fold(name),key:fold(name+' '+detail+' '+alias)});
+  };
+  for(const loc of S.locs){
+    const cs=loc.comps.filter(c=>c.ids.some(drawn));
+    if(!cs.length)continue;
+    const r=S.F.rows[cs[0].ids.find(drawn)],region=regionLabel(S.F.regions[r[5]]);
+    const names=[...new Set(cs.map(c=>siteLabel(c.scene?.site||S.F.rows[c.ids[0]][4])))];
+    add(names[0],[region.replace(/\s*\([^)]*\)\s*—.*$/,''),countryLabel(S.F.countries[r[3]]),nf.format(cs.length)+(cs.length===1?' composition':' compositions')].filter(Boolean).join(' · '),
+      region+' '+names.join(' ')+' '+cs.map(c=>c.scene?.site||'').join(' '),{loc,cs});
+  }
+  for(const {r} of S.globalSites)add(siteLabel(r[3]||r[4]),[countryLabel(r[2]),nf.format(r[5])+(r[5]===1?' motif':' motifs')].filter(Boolean).join(' · '),r[4]||'',{global:r});
+  for(const {r} of S.register)add(registerLabel(r[4]),[regionLabel(r[5]),countryLabel(r[2]),r[3]].filter(Boolean).join(' · '),r[4]||'',{register:r});
+  return rows;
+}
+function highlightPlace(i){
+  if(highlight>=0)list.children[highlight]?.setAttribute('aria-selected','false');
+  highlight=i;
+  if(i<0){query.removeAttribute('aria-activedescendant');return}
+  const option=list.children[i];
+  option.setAttribute('aria-selected','true');
+  query.setAttribute('aria-activedescendant',option.id);
+  option.scrollIntoView({block:'nearest'});
+}
+function showPlaces(){
+  if(document.activeElement!==query)return;
+  const raw=query.value.trim(),q=fold(raw);
+  const terms=q.split(' '),matches=row=>terms.every(term=>row.key.includes(term));
+  results=collections.filter(matches);
+  let count=0;
+  if(q){
+    if(S.ready){
+      places??=placeIndex();
+      const ranked=[[],[],[],[]];
+      for(const row of places)if(matches(row)){
+        count++;
+        const bucket=ranked[row.label===q?0:row.label.startsWith(q)?1:row.label.includes(q)?2:3];
+        if(bucket.length<8)bucket.push(row);
+      }
+      results.push(...ranked.flat().slice(0,8));
+    }
+    results.push({name:'Search all drawings',detail:raw,href:'/vectors/?q='+encodeURIComponent(raw)});
+    results.push({name:'Search UK sites and panels',detail:raw,href:'/catalogue/?kind=uk&q='+encodeURIComponent(raw)});
+  }
+  $('placeStatus').textContent=!q?'Browse collections':!S.ready?'Loading map records…':count>8?'Showing 8 of '+nf.format(count)+' map matches':count===1?'1 map match':count?count+' map matches':'No matching map records';
+  $('placeClear').hidden=!query.value;
+  list.innerHTML=results.map((item,i)=>'<div role="option" aria-selected="false" id="place-'+i+'" data-index="'+i+'"><span>'+esc(item.name)+'</span><small>'+esc(item.detail)+'</small>'+(item.href?'<b aria-hidden="true">→</b>':'')+'</div>').join('');
+  highlightPlace(-1);menu.hidden=false;menu.scrollTop=0;query.setAttribute('aria-expanded','true');
+}
+function hidePlaces(){
+  menu.hidden=true;query.setAttribute('aria-expanded','false');highlightPlace(-1);
+}
+function choosePlace(i){
+  const item=results[i];if(!item)return;
+  query.blur();hidePlaces();
+  if(item.href)return go(item.href);
+  query.value=item.name;$('placeClear').hidden=false;
+  const {loc,cs,global,register}=item.target;
+  closeCard();
+  if(loc){
+    reveal(cs[0]);
+    map.setView(loc.ll,11,{animate:false});
+    openLoc({loc:loc.k,cs:cs.map(c=>c.k)});
+    return;
+  }
+  const r=register||global;
+  map.setView([r[0],r[1]],register?12:8,{animate:false});
+  if(register){
+    if(!(Number(siteMode.value)&r[6]))siteMode.value='15';
+    if(!siteVisible(r))resetYears();
+    registerCount();openSite(r);
+  }else{
+    if(!globalSiteVisible(r)){
+      S.fam=S.fam.map((on,i)=>on||Boolean(r[6]&(1<<i)));
+      if(!globalSiteVisible(r))resetYears();else{sendState();renderChips();hist();refresh()}
+    }
+    openGlobalSite(r);
+  }
+}
+const sizeMenu=()=>{if(window.visualViewport)menu.style.setProperty('--place-height',visualViewport.height+'px')};
+window.visualViewport?.addEventListener('resize',sizeMenu);
+query.addEventListener('focus',()=>{sizeMenu();showPlaces()});
+query.addEventListener('click',showPlaces);
+query.addEventListener('input',showPlaces);
+query.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();query.blur();hidePlaces();return}
+  if(!['Enter','ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();
+  if(menu.hidden)showPlaces();
+  if(e.key==='Enter')choosePlace(Math.max(highlight,0));
+  else highlightPlace(highlight<0?(e.key==='ArrowDown'?0:results.length-1):(highlight+(e.key==='ArrowDown'?1:-1)+results.length)%results.length);
+});
+searchBox.addEventListener('focusout',e=>{if(!searchBox.contains(e.relatedTarget))hidePlaces()});
+list.addEventListener('mousedown',e=>e.preventDefault());
+list.addEventListener('click',e=>{const el=e.target.closest('[data-index]');if(el)choosePlace(+el.dataset.index)});
+$('placeClear').addEventListener('click',()=>{query.value='';query.focus();showPlaces()});
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&location.pathname==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target!==query){
+    e.preventDefault();query.focus();query.select();
+  }
+});
+$('mapIn').addEventListener('click',()=>map.zoomIn(1));
+$('mapOut').addEventListener('click',()=>map.zoomOut(1));
+function zoomButtons(){
+  $('mapOut').disabled=map.getZoom()<=map.getMinZoom();
+  $('mapIn').disabled=map.getZoom()>=map.getMaxZoom();
+}
+map.on('zoomend',zoomButtons);zoomButtons();
+
 const boot=$('boot');
 const bootStep=k=>{boot.style.setProperty('--p',(6+k*11.75)+'%');boot.setAttribute('aria-valuenow',String(k))};
 const bootFail=msg=>{boot.className='boot err';boot.setAttribute('role','alert');boot.removeAttribute('aria-valuenow');boot.textContent=msg};
@@ -693,7 +973,15 @@ const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.st
 // Registered sites are context, not needed to draw the tracings: they load alongside without holding the map back.
 get('/reconstructions/sources.json').then(ids=>{S.relief=new Set(ids);if(S.compSel!=null)openComp(S.comps[S.compSel])}).catch(()=>{});
 const registerReady=get('/register.json').then(register=>{S.register=register.rows.map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});registerCount();layer.requestDraw()}).catch(err=>{console.error(err)});
-get('/global-sites.json').then(gs=>{S.globalSites=(gs.rows||[]).map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});layer.requestDraw()}).catch(err=>{console.error(err)});
+get('/global-sites.json').then(gs=>{S.globalSites=(gs.rows||[]).map(r=>{const p=map.project([r[0],r[1]],0);return {r,x:p.x,y:p.y}});places=null;showPlaces();layer.requestDraw()}).catch(err=>{console.error(err)});
+// The forms grid and small map tiles use the same simplified paths.
+let previews;
+function loadPreviews(){
+  return previews??=get('/forms-lite.json').then(list=>{
+    S.preview=list;S.pathGen++;layer.requestDraw();return list;
+  }).catch(err=>{previews=null;console.error(err);return []});
+}
+window.petroglyfFormPreviews=loadPreviews;
 const coreData=Promise.all([get('/figures.json'), get('/excluded-figures.json'), get('/review-figures.json')]).then(([F, excluded, review]) => {
   for(const r of F.rows)if(Object.hasOwn(review,r[17])){r[6]=0;r[7]=F.motif_classes.indexOf('unclassified_motif');r[18]=0;r[19]=0}
   return {F, excluded, review};
@@ -705,23 +993,41 @@ Promise.all([get('/outline.json'), coreData, get('/scenes.json').catch(err=>{con
   S.F = F; F.thumbs = new Array(F.rows.length); S.junk = F.motif_classes.indexOf('non_motif_artifact');
   buildPlaces(F, Array.isArray(scenes.scenes)?scenes.scenes:[]);
   layer.addTo(map); renderChips(); hist(); bootStep(0);
-  // Tracings load by area: each page holds 1,000 figures sorted by place, fetched once its area is in view
-  // at composition zoom, or when a card needs it. The overview needs no tracings at all.
-  const count=Math.ceil(F.rows.length/1000),boxes=[],pending=new Array(count);
-  for(let p=0;p<count;p++){let s=90,w=180,n=-90,e=-180;for(let i=p*1000;i<Math.min(F.rows.length,(p+1)*1000);i++){const r=F.rows[i];s=Math.min(s,r[0]);n=Math.max(n,r[0]);w=Math.min(w,r[1]);e=Math.max(e,r[1])}boxes.push([s,w,n,e])}
-  const page=p=>pending[p]||(pending[p]=get(`/thumbs-${p}.json`).then(list=>{
-    list.forEach((d,k)=>{const i=p*1000+k;if(d){F.thumbs[i]=d;try{S.paths[i]=new Path2D(d)}catch{}}});
-    if(!S.icon)S.icon={};
-    for(const f of ORDER)if(!S.icon[f]){const k=list.findIndex((d,k)=>d&&drawn(p*1000+k)&&F.rows[p*1000+k][6]===f&&d.length>200);if(k>=0)S.icon[f]=list[k]}
-    S.pathGen++;renderChips();layer.requestDraw();
-  }).catch(err=>console.error(err)));
-  S.need=(ids,then)=>{const ps=[...new Set(ids.filter(i=>!F.thumbs[i]).map(i=>Math.floor(i/1000)))].filter(p=>!pending[p]);if(ps.length)Promise.all(ps.map(page)).then(then)};
-  const inView=()=>{if(map.getZoom()<ZSTACK-.5)return;const v=map.getBounds().pad(.3);
-    boxes.forEach(([s,w,n,e],p)=>{if(n>=v.getSouth()&&s<=v.getNorth()&&e>=v.getWest()&&w<=v.getEast())page(p)})};
+  const pending=[],loaded=new Set();
+  const page=p=>pending[p]??=get('/thumbs-'+p+'.json').then(list=>{
+    list.forEach((d,k)=>{
+      if(!d)return;
+      const i=p*1000+k;F.thumbs[i]=d;S.paths[i]=new Path2D(d);
+    });
+    loaded.add(p);S.pathGen++;layer.requestDraw();
+    if(S.locSel)paintThumbs();
+    return true;
+  }).catch(err=>{pending[p]=null;console.error(err);return false});
+  S.need=(ids,current,redraw)=>{
+    const required=[...new Set(ids.map(i=>Math.floor(i/1000)))].filter(p=>!loaded.has(p));
+    if(!required.length)return;
+    card.setAttribute('aria-busy','true');
+    Promise.all(required.map(page)).then(done=>{
+      if(!current())return;
+      card.removeAttribute('aria-busy');
+      if(done.every(Boolean))redraw();else card.dataset.error='true';
+    });
+  };
+  const inView=()=>{
+    const z=map.getZoom();
+    if(z<ZSTACK-.5)return;
+    const bounds=map.getBounds().pad(.2);
+    const here=S.locs.filter(loc=>bounds.contains(loc.ll));
+    if(!here.length)return;
+    loadPreviews();
+    if(z<13)return;
+    for(const loc of here)for(const c of loc.comps)if(c.ids.some(visible)){
+      for(const i of c.ids)page(Math.floor(i/1000));
+    }
+  };
   map.on('moveend zoomend',inView);inView();
-  const pages=[];
-  Promise.all(pages).then(()=>registerReady).then(()=>{
-    boot.hidden=true;S.ready=true;applyFocus();
+  registerReady.then(()=>{
+    boot.hidden=true;S.ready=true;applyFocus();showPlaces();
   }).catch(err=>{console.error(err);bootFail('Some tracings could not be loaded')});
 }).catch(err => { console.error(err); bootFail('Map data could not be loaded'); });
 }

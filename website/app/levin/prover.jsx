@@ -5,32 +5,32 @@ import transfer from '../../../database/research/results/levin-transfer.json';
 import specificity from '../../../database/research/results/levin-specificity.json';
 
 const repo = 'https://github.com/lukketsvane/petroglyf.iverfinne.no/blob/main/database/research/';
-const fmt = n => n.toFixed(2).replace('.', ',').replace('-', '−');
+const fmt = n => n.toFixed(2).replace('-', '−');
 
 export function Skipskant() {
   const {panel_weighted_errors: error, gains, flow, n_panels: panels} = gap;
   return <section className="lv-round" id="skipskant" aria-labelledby="kant-title">
-    <h2 id="kant-title">Kan me teikne den løynde skipskanten?</h2>
-    <p>Me skjulte midtpartiet av {flow.included} skipsomriss på Aspeberget. For kvart av dei {panels} felta fekk modellen lære bogen frå dei andre {panels-1}. Så fekk han sjå kvar det manglande stykket byrja og slutta.</p>
+    <h2 id="kant-title">Can we draw the hidden edge of a ship?</h2>
+    <p>We hid the middle section of {flow.included} ship outlines at Aspeberget. For each of the {panels} panels, the model learned the curve from the other {panels-1}. We then gave it the two endpoints of the missing section.</p>
     <Kantlesar/>
-    <p>Bogen slo den rette lina på {gains.chord.positive_panels} av {panels} felt. Med kvart felt vekta likt fall feilen frå {fmt(error.chord)} % til {fmt(error.template)} % av skipsspennet. Om ein ristar ville ha retta ein skadd båt mot denne forma, krev ei eiga prøve.</p>
-    <details className="lv-round-details"><summary>Sjå resultatet for kvart av dei tolv felta</summary>
+    <p>The curve beat the straight line on {gains.chord.positive_panels} of {panels} panels. With equal weight per panel, the error fell from {fmt(error.chord)}% to {fmt(error.template)}% of the ship’s span. Whether a carver would restore a damaged boat to this shape calls for a separate test.</p>
+    <details className="lv-round-details"><summary>See the results for each of the twelve panels</summary>
     <figure className="lv-figure lv-result-plate">
-      <a href="/levin/figurar/loynd-skipskant.svg"><img src="/levin/figurar/loynd-skipskant.svg" width="720" height="780" alt="Eit utelate skipsomriss og gevinsten over ei rett line på kvart av dei tolv felta." loading="lazy"/></a>
-      <figcaption>Med lik vekt på kvart felt var feilen <strong>{fmt(error.template)} %</strong> av det vassrette spennet med den lærte bogen. Ei rett line gav {fmt(error.chord)} % og ei kurve som følgde hellinga ved endane gav {fmt(error.smooth)} %.</figcaption>
+      <a href="/levin/figurar/loynd-skipskant.svg"><img src="/levin/figurar/loynd-skipskant.svg" width="720" height="780" alt="One ship outline held out for testing and the gain over a straight line on each of twelve panels." loading="lazy"/></a>
+      <figcaption>With equal weight per panel, the error for the learned curve was <strong>{fmt(error.template)}%</strong> of the horizontal span. A straight line gave {fmt(error.chord)}% and a curve following the slopes at the endpoints gave {fmt(error.smooth)}%.</figcaption>
     </figure>
     </details>
-    <details className="lv-round-details"><summary>Må bogen kome frå eit skip?</summary>
-      <p>Me para kvart treningsskip med eit anna motiv frå same felt, med liknande breidd og langstrekt form ved dei synlege endane. Det gav 44 par på fem treningsfelt. Av dei 44 kontrollmotiva var 35 dyr. For {specificity.supported_ships} skip hadde me nok slike par på andre felt til å prøve begge malane.</p>
-      <figure className="lv-figure lv-result-plate"><a href="/levin/figurar/kontrollmotiv.svg"><img loading="lazy" src="/levin/figurar/kontrollmotiv.svg" alt="Malen frå skip og den rette lina har nesten same feil. Malen frå andre motiv har større feil."/></a>
-        <figcaption>Med lik vekt per prøvefelt gav skipsmalen {fmt(specificity.panel_weighted_error_pct.ship)} % feil, ei rett line {fmt(specificity.panel_weighted_error_pct.chord)} % og malen frå andre motiv {fmt(specificity.panel_weighted_error_pct.nonship)} %. Det store utslaget kjem av at kontrollmotiva passar dårleg. Fordelen over ei rett line er berre {fmt(specificity.panel_weighted_error_pct.chord-specificity.panel_weighted_error_pct.ship)} prosentpoeng.</figcaption>
+    <details className="lv-round-details"><summary>Does the curve have to come from a ship?</summary>
+      <p>We paired each training ship with a different motif on the same panel, matching width and elongation at the visible ends. This yielded 44 pairs on five training panels. Of the 44 control motifs, 35 were animals. For {specificity.supported_ships} ships we had enough pairs on other panels to test both templates.</p>
+      <figure className="lv-figure lv-result-plate"><a href="/levin/figurar/kontrollmotiv.svg"><img loading="lazy" src="/levin/figurar/kontrollmotiv.svg" alt="The ship template and the straight line have almost identical errors. The template from other motifs has a larger error."/></a>
+        <figcaption>With equal weight per test panel, the ship template gave an error of {fmt(specificity.panel_weighted_error_pct.ship)}%, a straight line {fmt(specificity.panel_weighted_error_pct.chord)}% and the template from other motifs {fmt(specificity.panel_weighted_error_pct.nonship)}%. The large difference reflects how poorly the control motifs fit. The gain over a straight line was only {fmt(specificity.panel_weighted_error_pct.chord-specificity.panel_weighted_error_pct.ship)} percentage points.</figcaption>
       </figure>
-      <p><a href={repo+'levin_specificity_plan.json'}>Analyseplan</a> · <a href={repo+'levin_specificity.py'}>Utrekning</a> · <a href={repo+'results/levin-specificity.json'}>Par og resultat</a></p>
+      <p><a href={repo+'levin_specificity_plan.json'}>Analysis plan</a> · <a href={repo+'levin_specificity.py'}>Calculations</a> · <a href={repo+'results/levin-specificity.json'}>Pairs and results</a></p>
     </details>
-    <details className="lv-round-details"><summary>Utval, kontrollar og etterprøving</summary>
-      <p>Av {flow.ships} skipsomriss tok me ut {flow.partial_or_other_depiction} som ikkje var registrerte som fullstendige og {flow.known_or_possible_update} med kjend eller mogleg omarbeiding. Kanten er den ytste delen av omrisset mot den katalogførte sjåaren. Retninga og spennet til heile omrisset var kjende på førehand.</p>
-      <p>Me målte høgdefeilen i 19 skjulte snitt, tok kvadratrota av den gjennomsnittlege kvadratfeilen per skip og gav kvart felt lik vekt. Fem felt har berre eitt skip kvar. Dei tre modellane fekk same grensepunkt. Kurvekontrollen fekk òg hellinga like utanfor dei. Analyseplanen vart skriven lokalt før skåringa på eit arkiv me kjende frå før.</p>
-      <p><a href={repo+'levin_gap_plan.json'}>Analyseplan</a> · <a href={repo+'levin_gap.py'}>Utrekning</a> · <a href={repo+'results/levin-gap.json'}>Resultat per skip</a> · <a href="https://doi.org/10.5281/zenodo.22644490">Kartdata</a></p>
+    <details className="lv-round-details"><summary>Sample, controls and replication</summary>
+      <p>Of {flow.ships} ship outlines, we excluded {flow.partial_or_other_depiction} that lacked a record of completeness and {flow.known_or_possible_update} with known or possible reworking. We defined the edge as the outermost part of the outline facing the recorded viewing position. We knew the orientation and span of the full outline in advance.</p>
+      <p>We measured vertical error at 19 hidden cross-sections and calculated the root mean square error for each ship. We gave each panel equal weight. Five panels contain just one ship each. All three models used the same endpoints. The local curve also used the slopes just outside the gap. We wrote the analysis plan locally before scoring, using an archive we already knew.</p>
+      <p><a href={repo+'levin_gap_plan.json'}>Analysis plan</a> · <a href={repo+'levin_gap.py'}>Calculations</a> · <a href={repo+'results/levin-gap.json'}>Results by ship</a> · <a href="https://doi.org/10.5281/zenodo.22644490">Map data</a></p>
     </details>
   </section>;
 }
@@ -39,18 +39,18 @@ export function YtreProve() {
   const {primary, calibration, five_km: distant} = transfer;
   const same = transfer.same_geometry_diagnostic;
   return <section className="lv-round" id="andre-felt" aria-labelledby="ytre-tittel">
-    <h2 id="ytre-tittel">Held bogen utanfor Aspeberget?</h2>
-    <p>Her mangla ei opplysning som den fyrste prøva bygde på. Kartet over resten av Bohuslän seier ikkje kva side av skipet sjåaren stod på. Me prøvde å finne sida ved å velje den jamnaste av dei to synlege kantane.</p>
-    <p>På {calibration.flow.included} kjende skip fann regelen den registrerte retninga innanfor 45° berre {calibration.correct} gonger. Dermed kunne me ikkje gjenta prøva av den sjåarvende kanten utanfor Aspeberget.</p>
-    <p>Me kunne likevel prøve ein annan påstand. På <strong>{primary.ships} skip frå {primary.panels} andre felt</strong> fekk me {fmt(primary.rms.template)} % feil då me brukte Aspeberget-bogen på den geometrisk valde kanten. Ei rett line gav {fmt(primary.rms.chord)} %. Bogen vann på {primary.positive_panels.chord} av {primary.panels} felt.</p>
+    <h2 id="ytre-tittel">Does the curve work beyond Aspeberget?</h2>
+    <p>The map of the rest of Bohuslän lacks a key piece of information from the first test. It does not say which side of the ship the viewer stood on. We tried to infer this by choosing the smoother of the two visible edges.</p>
+    <p>On {calibration.flow.included} ships with a known viewing direction, the rule came within 45° of that direction only {calibration.correct} times. That meant we could not repeat the test of the viewer-facing edge outside Aspeberget.</p>
+    <p>We could still test a different claim. For <strong>{primary.ships} ships from {primary.panels} other panels</strong> the error was {fmt(primary.rms.template)}% when we applied the Aspeberget curve to the edge chosen by geometry. A straight line gave {fmt(primary.rms.chord)}%. The curve won on {primary.positive_panels.chord} of {primary.panels} panels.</p>
     <figure className="lv-figure lv-result-plate">
-      <a href="/levin/figurar/andre-felt.svg"><img width="720" height="560" src="/levin/figurar/andre-felt.svg" alt="Feil på 94 felt utanfor Aspeberget. Den opphavlege bogen slo ei rett line på 41 felt. Bogen frå geometrisk valde treningskantar vann på 12." loading="lazy"/></a>
-      <figcaption>I ein etterkontroll valde me kant på same geometriske vis både ved trening og prøving. Då gav bogen frå {same.train_flow.included} skip på {Object.keys(same.train_panel_counts).length} treningsfelt {fmt(same.primary.rms.template)} % feil. Han kom nærare enn lina på {same.primary.positive_panels.chord} av {primary.panels} felt.</figcaption>
+      <a href="/levin/figurar/andre-felt.svg"><img width="720" height="560" src="/levin/figurar/andre-felt.svg" alt="Errors on 94 panels beyond Aspeberget. The original curve beat a straight line on 41 panels. The curve learned from edges chosen by geometry won on 12." loading="lazy"/></a>
+      <figcaption>In a follow-up check, we used the same geometric rule to choose edges for training and testing. The curve learned from {same.train_flow.included} ships on {Object.keys(same.train_panel_counts).length} training panels gave an error of {fmt(same.primary.rms.template)}%. It came closer than the straight line on {same.primary.positive_panels.chord} of {primary.panels} panels.</figcaption>
     </figure>
-    <details className="lv-round-details"><summary>Utval og kontroll av retninga</summary>
-      <p>Me heldt dei 95 kjende Aspeberget-skipa utanfor den regionale prøva. Av 746 oppføringar vart dessutan 40 med merknader, 74 nær treningsområdet og 280 med for lågt forhold mellom lengd og breidd tekne ut. Bogen frå dei tolv opphavlege felta var fastlagd før skåringa.</p>
-      <p>Me hadde kravd minst 40 skip med kjend retning og minst 75 % rette svar med lik vekt per felt. Me fekk {calibration.flow.included} skip og {Math.round(100*calibration.by_panel_accuracy)} %. Avgrensa til meir enn fem kilometer frå treningsskipa gav bogen {fmt(distant.rms.template)} % feil mot {fmt(distant.rms.chord)} % for lina. Avstanden gjeld stadene i arkivet. Han måler ikkje kor langt ei retting kunne nå.</p>
-      <p><a href={repo+'levin_transfer_plan.json'}>Analyseplan</a> · <a href={repo+'levin_transfer.py'}>Utrekning</a> · <a href={repo+'results/levin-transfer.json'}>Retningar og feil per skip</a> · <a href="/levin/maalingar.json">Last ned alle målingane</a></p>
+    <details className="lv-round-details"><summary>Sample and direction checks</summary>
+      <p>We excluded the 95 known Aspeberget ships from the regional test. Of 746 records, we also excluded 40 with annotations, 74 near the training area and 280 with too low a length-to-width ratio. We fixed the curve from the twelve original panels before scoring.</p>
+      <p>We required at least 40 ships with known directions and at least 75% correct with equal weight per panel. We had {calibration.flow.included} ships and reached {Math.round(100*calibration.by_panel_accuracy)}%. More than five kilometres from the training ships, the curve gave an error of {fmt(distant.rms.template)}%, compared with {fmt(distant.rms.chord)}% for the line. This distance separates sites in the archive. The reach of a correction is still unknown.</p>
+      <p><a href={repo+'levin_transfer_plan.json'}>Analysis plan</a> · <a href={repo+'levin_transfer.py'}>Calculations</a> · <a href={repo+'results/levin-transfer.json'}>Directions and errors by ship</a> · <a href="/levin/maalingar.json">Download all measurements</a></p>
     </details>
   </section>;
 }
@@ -58,16 +58,16 @@ export function YtreProve() {
 export function Registratorpar() {
   const [tossene, tanum] = records.sites;
   return <section className="lv-round" id="registratorpar" aria-labelledby="reg-title">
-    <h2 id="reg-title">To lag teikna av dei same skipa</h2>
-    <p>På Tossene 114:1 fann me att eit skipspar på to ark. Ein ring ved stamnen, ein figur over båten og tre groper kjenneteiknar den same gruppa. Når me legg den eine kjølen vassrett på kvart ark, kan me samanlikne hellinga til den andre.</p>
+    <h2 id="reg-title">Two teams traced the same ships</h2>
+    <p>At Tossene 114:1 we identified the same pair of ships on two sheets. A ring by the stem, a figure above the boat and three cup marks identify the group. Setting one keel horizontal on each sheet lets us compare the slope of the other.</p>
     <figure className="lv-figure lv-result-plate">
-      <a href="/levin/figurar/registratorpar.svg"><img src="/levin/figurar/registratorpar.svg" alt="Kjølprofilar frå fire ark. På Tossene endrar hellinga forteikn mellom arka. På Tanum er ho nær den same." loading="lazy"/></a>
-      <figcaption><strong>Tossene 114:1.</strong> Vinkelen gjekk frå {fmt(tossene.sheets[0].signed_angle_deg)}° i 1969 til +{fmt(tossene.sheets[1].signed_angle_deg)}° i 2002. På <strong>Tanum 450:1</strong> var skilnaden berre {fmt(tanum.change_deg)}° mellom 1971 og 2016.</figcaption>
+      <a href="/levin/figurar/registratorpar.svg"><img src="/levin/figurar/registratorpar.svg" alt="Keel profiles from four sheets. At Tossene the slope changes sign between sheets. At Tanum it stays almost the same." loading="lazy"/></a>
+      <figcaption><strong>Tossene 114:1.</strong> The angle changed from {fmt(tossene.sheets[0].signed_angle_deg)}° in 1969 to +{fmt(tossene.sheets[1].signed_angle_deg)}° in 2002. At <strong>Tanum 450:1</strong> the difference was only {fmt(tanum.change_deg)}° between 1971 and 2016.</figcaption>
     </figure>
-    <p>Ei stipla skiljeline mellom skipa på det eldste Tossene-arket gjer plasseringa på papiret til ei mogleg forklaring. Å dreie heile arket kan ikkje forklare skilnaden. To medvite valde felt viser kor ulikt utslaget kan vere. Dei gjev oss enno ikkje eit mål på kor vanleg det er.</p>
-    <details className="lv-round-details"><summary>Korleis me kontrollerte vinkelen</summary>
-      <p>Me las kjølkanten i originalbileta og endra terskelen for blekk, tetting av små hol og lengda på stykket som vart målt. Vinkelen på Tossene skifta forteikn i alle 27 oppsetta. Registrator, år og arkunderlag skiftar saman. Me veit heller ikkje om det seinare laget såg det fyrste arket.</p>
-      <p><a href={repo+'results/levin-registratorpar.json'}>Ark, koordinatar og vinkelmål</a> · <a href={repo+'levin_registratorpar.py'}>Utrekning</a></p>
+    <p>A dashed dividing line between the ships on the older Tossene sheet suggests that their placement on paper could explain the difference. Rotating the entire sheet cannot account for it. We chose these two panels deliberately to show how widely the results can vary. They tell us little about how often this happens.</p>
+    <details className="lv-round-details"><summary>How we checked the angle</summary>
+      <p>We traced the keel edge in the original images and varied the ink threshold, the filling of small gaps and the length of the measured section. The angle at Tossene changed sign in all 27 configurations. The recorder, year and sheet material all changed together. We also do not know whether the second team saw the first sheet.</p>
+      <p><a href={repo+'results/levin-registratorpar.json'}>Sheets, coordinates and angles</a> · <a href={repo+'levin_registratorpar.py'}>Calculations</a></p>
     </details>
   </section>;
 }

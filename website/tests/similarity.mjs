@@ -722,7 +722,7 @@ try {
   const formattedTotal = formatNum(vectorIndex.total);
   const formattedGroups = String(vectorIndex.groups.length);
   assert.equal(researchCheck.vecCount, formattedTotal);
-  assert(researchCheck.simHeading.includes(`${formattedTotal} verified vectors`), `Missing verified vectors heading: ${researchCheck.simHeading}`);
+  assert(researchCheck.simHeading.includes(`${formattedTotal} published vectors`), `Missing published vectors heading: ${researchCheck.simHeading}`);
   assert(researchCheck.simHeading.includes(`${formattedGroups} collections`), `Missing collection count in heading: ${researchCheck.simHeading}`);
   assert(researchCheck.scoresCount > 0, 'Expected .pr-pair-scores elements');
   assert(researchCheck.firstScores.includes('Cosine') && researchCheck.firstScores.includes('Soft-IoU') && researchCheck.firstScores.includes('Chamfer'),

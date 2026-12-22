@@ -2,13 +2,13 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="561.6pt" viewBox="0 0 518.4 561.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <title>Å spå ein løynd skipskant</title>
+ <title>Predicting a hidden ship edge</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:title>Å spå ein løynd skipskant</dc:title>
-    <dc:description>Eit målt døme frå Tanum 12:1 og resultata for alle dei tolv prøvefelta.</dc:description>
+    <dc:title>Predicting a hidden ship edge</dc:title>
+    <dc:description>A measured example from Tanum 12:1 and results for all twelve test panels.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -124,7 +124,7 @@ L 0 3.5
      </g>
     </g>
     <g id="text_8">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="285.12" y="228.514594" transform="rotate(-0 285.12 228.514594)">Plass langs figuren (% av spennet)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="285.12" y="228.514594" transform="rotate(-0 285.12 228.514594)">Position along figure (% of span)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -164,8 +164,8 @@ L -3.5 0
      </g>
     </g>
     <g id="text_12">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #dedede" transform="translate(37.772395 217.63125) rotate(-90)">Kanthøgd frå venstre grensepunkt</text>
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #dedede" transform="translate(48.574152 174.675234) rotate(-90)">(% av spennet)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #dedede" transform="translate(37.772395 217.63125) rotate(-90)">Edge height from left endpoint</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #dedede" transform="translate(48.574152 174.675234) rotate(-90)">(% of span)</text>
     </g>
    </g>
    <g id="line2d_11">
@@ -325,7 +325,7 @@ L 93.929152 70.207008
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="100.729152" y="73.182008" transform="rotate(-0 100.729152 73.182008)">Registrert kant</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="100.729152" y="73.182008" transform="rotate(-0 100.729152 73.182008)">Recorded edge</text>
     </g>
     <g id="line2d_16">
      <path d="M 175.668605 70.207008 
@@ -334,7 +334,7 @@ L 196.068605 70.207008
 " style="fill: none; stroke-dasharray: 10.2,3.4; stroke-dashoffset: 0; stroke: #dadada; stroke-width: 1.7"/>
     </g>
     <g id="text_14">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="202.868605" y="73.182008" transform="rotate(-0 202.868605 73.182008)">Boge frå andre felt</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="202.868605" y="73.182008" transform="rotate(-0 202.868605 73.182008)">Other panels</text>
     </g>
     <g id="line2d_17">
      <path d="M 294.67259 70.207008 
@@ -343,7 +343,7 @@ L 315.072589 70.207008
 " style="fill: none; stroke-dasharray: 1.7,2.55; stroke-dashoffset: 0; stroke: #bbbbbb; stroke-width: 1.7"/>
     </g>
     <g id="text_15">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="321.87259" y="73.182008" transform="rotate(-0 321.87259 73.182008)">Rett line</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="321.87259" y="73.182008" transform="rotate(-0 321.87259 73.182008)">Line</text>
     </g>
     <g id="line2d_18">
      <path d="M 369.233527 70.207008 
@@ -352,7 +352,7 @@ L 389.633527 70.207008
 " style="fill: none; stroke-dasharray: 8.5,3.4,1.7,3.4; stroke-dashoffset: 0; stroke: #a8a8a8; stroke-width: 1.7"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="396.433527" y="73.182008" transform="rotate(-0 396.433527 73.182008)">Lokal kurve</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="396.433527" y="73.182008" transform="rotate(-0 396.433527 73.182008)">Local curve</text>
     </g>
    </g>
   </g>
@@ -373,7 +373,7 @@ z
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="133.841455" y="516.090008" transform="rotate(-0 133.841455 516.090008)">−1,5</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="133.841455" y="516.090008" transform="rotate(-0 133.841455 516.090008)">−1.5</text>
      </g>
     </g>
     <g id="xtick_9">
@@ -393,7 +393,7 @@ z
       </g>
      </g>
      <g id="text_19">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="248.517818" y="516.090008" transform="rotate(-0 248.517818 516.090008)">−0,5</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="248.517818" y="516.090008" transform="rotate(-0 248.517818 516.090008)">−0.5</text>
      </g>
     </g>
     <g id="xtick_11">
@@ -413,7 +413,7 @@ z
       </g>
      </g>
      <g id="text_21">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="363.194182" y="516.090008" transform="rotate(-0 363.194182 516.090008)">0,5</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="363.194182" y="516.090008" transform="rotate(-0 363.194182 516.090008)">0.5</text>
      </g>
     </g>
     <g id="xtick_13">
@@ -433,11 +433,11 @@ z
       </g>
      </g>
      <g id="text_23">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="477.870545" y="516.090008" transform="rotate(-0 477.870545 516.090008)">1,5</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="477.870545" y="516.090008" transform="rotate(-0 477.870545 516.090008)">1.5</text>
      </g>
     </g>
     <g id="text_24">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="305.856" y="530.033719" transform="rotate(-0 305.856 530.033719)">Mindre feil med bogen frå andre felt (prosentpoeng av spennet)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dedede" x="305.856" y="530.033719" transform="rotate(-0 305.856 530.033719)">Error reduction using other panels (percentage points of span)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
@@ -516,7 +516,7 @@ z
     <g id="ytick_16">
      <g id="line2d_38"/>
      <g id="text_37">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #dedede" x="109.64" y="496.909644" transform="rotate(-0 109.64 496.909644)">Alle felt, lik vekt</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #dedede" x="109.64" y="496.909644" transform="rotate(-0 109.64 496.909644)">All, equal weight</text>
      </g>
     </g>
    </g>
@@ -597,7 +597,7 @@ z
      </g>
     </g>
     <g id="text_38">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="140.05568" y="298.518392" transform="rotate(-0 140.05568 298.518392)">Mot rett line</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="140.05568" y="298.518392" transform="rotate(-0 140.05568 298.518392)">Versus line</text>
     </g>
     <g id="PathCollection_4">
      <g>
@@ -605,27 +605,27 @@ z
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="232.667164" y="298.518392" transform="rotate(-0 232.667164 298.518392)">Mot lokal kurve</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="232.667164" y="298.518392" transform="rotate(-0 232.667164 298.518392)">Versus local curve</text>
     </g>
    </g>
   </g>
   <g id="text_40">
-   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="31.1389" transform="rotate(-0 36.288 31.1389)">Å spå ein løynd skipskant</text>
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="31.1389" transform="rotate(-0 36.288 31.1389)">Predicting a hidden ship edge</text>
   </g>
   <g id="text_41">
-   <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="44.3664" transform="rotate(-0 36.288 44.3664)">A   Ein båt på Tanum 12:1</text>
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="44.3664" transform="rotate(-0 36.288 44.3664)">A   One boat at Tanum 12:1</text>
   </g>
   <g id="text_42">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d4d4d4" x="36.288" y="58.968" transform="rotate(-0 36.288 58.968)">Det grå feltet var skjult då dei tre føreseiingane vart laga.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d4d4d4" x="36.288" y="58.968" transform="rotate(-0 36.288 58.968)">The grey band was hidden for all three predictions.</text>
   </g>
   <g id="text_43">
-   <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="264.5136" transform="rotate(-0 36.288 264.5136)">B   Kva vinn me på å bruke dei andre felta?</text>
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36.288" y="264.5136" transform="rotate(-0 36.288 264.5136)">B   How much do the other panels help?</text>
   </g>
   <g id="text_44">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d4d4d4" x="36.288" y="279.1152" transform="rotate(-0 36.288 279.1152)">Til høgre for null har bogen frå andre felt mindre feil. Tal på skip står i parentes.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d4d4d4" x="36.288" y="279.1152" transform="rotate(-0 36.288 279.1152)">Right of zero, the curve from other panels has less error. Ship counts are in brackets.</text>
   </g>
   <g id="text_45">
-   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c9c9c9" x="36.288" y="549.8064" transform="rotate(-0 36.288 549.8064)">Døme f451a92f84. Felt og båt er valde etter medianfordelen mot rett line.</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c9c9c9" x="36.288" y="549.8064" transform="rotate(-0 36.288 549.8064)">Example f451a92f84. Panel and boat chosen by median gain over a straight line.</text>
   </g>
  </g>
  <defs>

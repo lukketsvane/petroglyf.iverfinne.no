@@ -7,8 +7,8 @@ import Kopiprove from './kopiprove';
 import './levin.css';
 
 export const metadata = {
-  title: 'Helleristingar som sinn | Petroglyf',
-  description: 'Kan ei skipsform styre det neste hogget? Me samanliknar to avteikningar av same skip og spør kva som skjer når ein bøygd kjøl vert kopiert.',
+  title: 'Petroglyphs as minds | Petroglyf',
+  description: 'Can the shape of a ship guide the next cut? We compare two records of the same ship and ask what happens when someone copies a bent keel.',
 };
 export const viewport = { themeColor: '#000000' };
 
@@ -19,44 +19,44 @@ function Trace({element}) {
 }
 
 export default function Page() {
-  return <main className="lv-page" lang="nn">
+  return <main className="lv-page" lang="en">
     <article className="lv-sheet">
       <header className="lv-hero">
         <div>
-          <Link className="lv-back" href="/research/" prefetch={false}>← Forsking</Link>
-          <h1>Helleristingar som sinn</h1>
-          <p className="lv-lead">Kvar legg ristaren det neste hogget om ei sprekk kjem i vegen for kjølen? Streken kan ta ein omveg og skipet likevel få dei same proporsjonane. Med Michael Levin spør me om skipsforma kan halde på eit mål gjennom hendene som ristar henne.</p>
+          <Link className="lv-back" href="/research/" prefetch={false}>← Research</Link>
+          <h1>Petroglyphs as minds</h1>
+          <p className="lv-lead">A crack in the rock cuts across the line of a keel. Where does the carver make the next cut? The line could take a detour and the ship could still keep its proportions. Drawing on Michael Levin’s work, we ask whether the form of a ship can pursue a goal through the hands that carve it.</p>
         </div>
         <figure className="lv-figure lv-engel-hero">
-          <a href="#engelstrup" aria-label="Samanlikn dei to arka frå Engelstrup"><img src="/levin/figurar/engelstrup-grafikk.webp" alt="To skip med mannskapsstrekar. Under det største skroget står to menneskefigurar med ein ring mellom seg." width="880" height="690" fetchPriority="high"/></a>
-          <figcaption><strong>Engelstrup, Sjælland.</strong> På den øvste båten kan me følgje same kjøl frå ei avteikning til eit avtrykk av berget.</figcaption>
+          <a href="#engelstrup" aria-label="Compare the two records from Engelstrup"><img src="/levin/figurar/engelstrup-grafikk.webp" alt="Two ships with strokes marking their crews. Two human figures stand below the larger hull with a ring between them." width="880" height="690" fetchPriority="high"/></a>
+          <figcaption><strong>Engelstrup, Sjælland.</strong> Follow the keel of the upper ship from a drawing to a rubbing of the rock.</figcaption>
         </figure>
       </header>
       <section className="lv-method" id="resultat" aria-labelledby="metode">
-        <h2 id="metode">Korleis kan me sjå ei retting?</h2>
-        <p>Fyrst skjuler me ein bit av eit skipsomriss. Kan forma på andre skip fortelje oss kvar den manglande streken ligg? Så legg me ulike ark av same risting oppå kvarandre for å sjå kor mykje av streken som kjem frå avteikninga.</p>
+        <h2 id="metode">How could we spot a correction?</h2>
+        <p>First we hide part of a ship’s outline. Can the shapes of other ships tell us where the missing line runs? Then we overlay two records of the same carving to see how much of the line’s shape depends on the person who drew it.</p>
         <div className="lv-protocol">
           <div>
-            <p>Den avgjerande prøva står att. Me vil bøye den same kjølen opp og ned og la ein tredje variant vere uendra. Menneske og KI får kvar sine kopikjeder. Kvar kopist ser berre førre teikning.</p>
-            <p>Er den opphavlege krumminga eit <strong>setpunkt</strong>, bør begge bøyane nærme seg henne meir i eit heilt skip enn når strekane kring kjølen er stokka. Den uendra kjølen bør halde seg stabil.</p>
-            <p><a href="#kopiprove">Prøv bøyen på Engelstrup-kjølen</a> · <a href="/levin/kopiprove.md">Forsøksplan</a></p>
+            <p>The decisive test still lies ahead. We plan to bend the same keel upwards in one drawing and downwards in another, leaving a third unchanged. People and AI systems will make separate chains of copies. Each copyist will see only the previous drawing.</p>
+            <p>If the original curvature acts as a <strong>set point</strong>, both bends should move closer to it when the surrounding strokes form a complete ship than when we shuffle them. The unchanged keel should remain stable.</p>
+            <p><a href="#kopiprove">Try bending the Engelstrup keel</a> · <a href="/levin/kopiprove.md">Experiment plan</a></p>
           </div>
           <figure className="lv-figure lv-protocol-figure">
-            <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Tre utgåver av Engelstrup-kjølen med same endepunkt. Han er bøygd opp, uendra eller bøygd ned." loading="lazy"/>
-            <figcaption>Tredje kopi står open i alle tre kjedene. Ingen kopiar er samla inn.</figcaption>
+            <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Three versions of the Engelstrup keel share the same endpoints. One bends up, one stays unchanged and one bends down." loading="lazy"/>
+            <figcaption>The question marks show where the third copy in each chain will go. We have yet to collect any copies.</figcaption>
           </figure>
         </div>
-        <p>Hos Levin viser ei <strong>kognitiv lyskjegle</strong> kor langt måla til ein agent rekk i rom og tid. På berg treng me både eit avvik og eit seinare svar før me kan setje kilometer eller år på ei retting. <a href="/levin/lyskjegle.md">Les om målet, beraren og rekkjevidda</a>.</p>
-        <details className="lv-round-details"><summary>Sjå forma, setpunktet og dei tre rivalane</summary>
-          <p>Den uendra kjølen viser kor mykje kopiane driv av seg sjølve. Stokka strekar rundt den same kjølen viser kor mykje kopisten glattar ut når skipsforma er broten opp. To lesarar måler kvar kopi kvar for seg. På berget kan både underlaget og registratoren ha forma streken me ser.</p>
+        <p>Levin’s <strong>cognitive light cone</strong> describes how far an agent’s goals extend through space and time. Before we can measure the reach of a correction in kilometres or years, we need to see both a deviation in the rock and a later response. <a href="/levin/lyskjegle.md">Read about the goal, its bearer and its reach</a>.</p>
+        <details className="lv-round-details"><summary>Explore the set point and three competing explanations</summary>
+          <p>The unchanged keel shows how much copies drift on their own. Shuffling the surrounding strokes shows how much a copyist smooths the same keel when the ship is hard to recognise. Two readers will measure each copy independently. On the rock, both the surface and the person recording the carving may have shaped the line we see.</p>
           <figure className="lv-figure lv-protocol-figure">
-            <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="Fotavtrykket er målt frå midtpunktet til skipsspora. Rekkjevidda til ei retting står open." loading="lazy"/>
-            <figcaption>90 % av dei 6 306 skipsspora ligg innanfor 341 km frå midtpunktet. Kor langt ei retting rekk mellom hender, stader eller tider, står ope.</figcaption>
+            <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="The footprint is measured from the centre of the distribution of ship traces. The reach of a correction remains unknown." loading="lazy"/>
+            <figcaption>90% of the 6,306 ship traces lie within 341 km of their centre. How far a correction can travel across hands, places or time remains an open question.</figcaption>
           </figure>
-          <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Tre lesemåtar av ristinga, ei mogleg løkke for retting og rivalane drift, avgrensing og registrering." loading="lazy"/></a>
-            <figcaption>Figur 1 i manuskriptet, figur 22 i prosjektet. Pilene viser korleis ei retting kan gå føre seg dersom forma har eit setpunkt.</figcaption>
+          <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Three ways to interpret a carving, a possible feedback loop and three alternatives involving drift, physical constraints and the recording process." loading="lazy"/></a>
+            <figcaption>Figure 1 in the manuscript and Figure 22 in the project. The arrows show how a correction might work if the form has a set point.</figcaption>
           </figure>
-          <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin om lyskjegla, figur 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, del to</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
+          <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin on the light cone, Figure 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, part two</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>
         </details>
       </section>
       <Skipskant/>
@@ -65,25 +65,25 @@ export default function Page() {
       <Registratorpar/>
       <Kopiprove/>
       <ReportNotes/>
-      <header className="lv-supplement"><h2>Andre undersøkingar</h2>
-        <p>På Kalnes og i Bohuslän undersøkte me hoggfølgje, overhogging og plassering av mannskap. Desse målingane høyrer til eigne studiar.</p>
+      <header className="lv-supplement"><h2>Related studies</h2>
+        <p>At Kalnes and in Bohuslän we studied the order of cuts, overlapping carvings and the placement of crews. These measurements come from separate studies.</p>
       </header>
       <section className="lv-study" aria-labelledby="lv-boat-title">
         <div className="lv-copy">
-          <h2 id="lv-boat-title">Kvar ville du sett mannskapet?</h2>
-          <p>I <i>Ingressing Minds</i> spør Levin korleis same mønster kan ta ulik fysisk form. Vår hypotese er at føtene følgjer relinga, også der skroget bøyer av.</p>
-          <p><strong>Slik prøver me det.</strong> På andre felt der me veit at skroget kom først, måler me avstanden frå føtene til relinga. Ligg føtene like nær ei rett line mellom endane av relinga, blir hypotesen svakare.</p>
+          <h2 id="lv-boat-title">Where would you put the crew?</h2>
+          <p>In <i>Ingressing Minds</i>, Levin asks how the same pattern can take different physical forms. Our hypothesis is that the crew’s feet follow the gunwale, the upper edge of the hull, even where it bends.</p>
+          <p><strong>How to test it.</strong> On other panels where we know the hull came first, we measure the distance from the feet to the gunwale. If the feet lie just as close to a straight line joining its ends, the hypothesis loses support.</p>
         </div>
         <figure className="lv-figure lv-boat">
           <input className="lv-toggle" type="checkbox" id="lv-crew" aria-controls="lv-boat-diagram"/>
-          <label htmlFor="lv-crew"><span className="lv-switch" aria-hidden="true"/>Vis mannskapet</label>
+          <label htmlFor="lv-crew"><span className="lv-switch" aria-hidden="true"/>Show the crew</label>
           <svg id="lv-boat-diagram" viewBox="95 87 1300 560" role="img" aria-labelledby="boat-title boat-desc">
-            <title id="boat-title">Båten frå Kalnes 1</title>
-            <desc id="boat-desc">Utsnitt frå avteikninga. Brytaren viser fem mannskapsfigurar på dei registrerte plassane sine langs skroget.</desc>
+            <title id="boat-title">The boat at Kalnes 1</title>
+            <desc id="boat-desc">Detail of the drawing. The switch reveals five crew figures in their recorded positions along the hull.</desc>
             <g className="lv-hull"><Trace element={kalnes.elements.find(e => e.id === hull)}/></g>
             <g className="lv-crew">{crew.map(e => <Trace key={e.id} element={e}/>)}</g>
           </svg>
-          <figcaption><strong>Kalnes 1, Østfold.</strong> Skrog og mannskap frå same avteikning. Hoggfølgja er uviss.</figcaption>
+          <figcaption><strong>Kalnes 1, Østfold.</strong> Hull and crew from the same drawing. The order of carving is uncertain.</figcaption>
         </figure>
       </section>
       <Findings/>

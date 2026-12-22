@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Petroglyf-visualisering</title>
+<title>Petroglyf | Music visualizer</title>
 <style>
 /* VOICE: a stage with no chrome; the music and the carvings are the whole interface
    IDEA: the catalogue's 19,000 carvings surfacing on the beat: one figure, a whole rock panel, or a god in rings
@@ -31,9 +31,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </style>
 </head>
 <body>
-<canvas id="v" aria-label="Petroglyfer som skifter i takt med musikken. Trykk for å velge lydfil."></canvas>
+<canvas id="v" aria-label="Petroglyphs move in time with the music. Tap to choose an audio file or pause playback."></canvas>
 <div id="sp" hidden></div>
-<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple tabindex="-1">
+<input id="file" aria-label="Choose audio files" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple tabindex="-1">
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 {

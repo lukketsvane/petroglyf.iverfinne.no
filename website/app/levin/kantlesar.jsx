@@ -9,7 +9,7 @@ function nearestMedian(items, score, key) {
 }
 
 export default function Kantlesar() {
-  const panels = Object.keys(data.folds).sort((a, b) => a.localeCompare(b, 'nn', { numeric: true }));
+  const panels = Object.keys(data.folds).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const initial = nearestMedian(panels, p => data.folds[p].gain_chord, p => p);
   const examples = panels.map(panel => {
     const fold = data.folds[panel];

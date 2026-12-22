@@ -1,34 +1,44 @@
 /* Persistent frame shared by every view: one tab row, no page scroll. */
-:root{color-scheme:dark;--pg-bar:36px;--pg-top:calc(var(--pg-bar) + env(safe-area-inset-top));
---pg-ink:light-dark(#14181a,#eef0f1);--pg-muted:light-dark(#5d6569,#9a9a9a);--pg-glass:light-dark(rgba(250,250,248,.86),rgba(0,0,0,.72));--pg-edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09))}
+:root{color-scheme:dark;--pg-bar:56px;--pg-accent:#ff987e;--pg-surface:#151617;--pg-top:calc(var(--pg-bar) + env(safe-area-inset-top));
+--pg-ink:light-dark(#14181a,#eef0f1);--pg-muted:light-dark(#5d6569,#b2b4b5);--pg-glass:light-dark(rgba(250,250,248,.86),rgba(12,13,14,.95));--pg-edge:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.14))}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-/* No page zoom or page scroll anywhere: views own their gestures (map, canvases), lists only pan. */
-html{touch-action:pan-x pan-y;background:light-dark(#f7f7f5,#000);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html{background:light-dark(#f7f7f5,#000);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pg-atlas,.pg-bar,button,summary{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 button,a,select,input,label,summary{touch-action:manipulation}
 .pg-page,.pg-page *{overscroll-behavior:contain}
-@media(pointer:coarse){:root{--pg-bar:38px}input,select,textarea{font-size:16px!important}}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
 body{position:fixed;inset:0;background:light-dark(#f9f8f5,#000);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-.pg-bar{position:fixed;z-index:5000;top:0;left:0;right:0;height:var(--pg-top);box-sizing:border-box;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));display:flex;align-items:stretch;gap:2px;background:var(--pg-glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--pg-edge);font-size:13px;line-height:1}
-.pg-bar a{display:flex;align-items:center;padding:0 9px;color:var(--pg-muted);text-decoration:none;white-space:nowrap;touch-action:manipulation;position:relative}
-.pg-bar a:hover{color:var(--pg-ink)}
-.pg-bar a[aria-current=page]{color:var(--pg-ink);font-weight:600}
-.pg-bar a[aria-current=page]::after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:2px;background:var(--pg-ink);border-radius:1px}
-.pg-bar a:focus-visible{outline:2px solid var(--pg-ink);outline-offset:-4px}
+.pg-bar{position:fixed;z-index:5000;inset:0 0 auto;height:var(--pg-top);box-sizing:border-box;padding:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));display:flex;align-items:stretch;gap:4px;background:var(--pg-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--pg-edge);font:500 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pg-name{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.035em;font-size:20px;color:var(--pg-ink);padding-right:clamp(20px,3vw,60px)}
+.pg-name img{border-radius:7px}
+.pg-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 clamp(8px,1vw,22px);color:var(--pg-muted);text-decoration:none;white-space:nowrap;position:relative}
+.pg-bar a svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.pg-bar a:hover{color:var(--pg-ink);background:rgba(255,255,255,.04)}
+.pg-bar a[aria-current=page]{color:var(--pg-accent)}
+.pg-bar a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;background:currentColor;border-radius:2px 2px 0 0}
+.pg-bar a:focus-visible{outline:2px solid var(--pg-accent);outline-offset:-4px}
+.pg-short{display:none}
 .pg-skip{position:fixed;z-index:5002;top:-100px;left:8px;padding:8px 14px;background:var(--pg-ink);color:light-dark(#f9f8f5,#000);font-size:13px;font-weight:600;text-decoration:none;border-radius:4px}
 .pg-skip:focus,.pg-skip:focus-visible{top:calc(env(safe-area-inset-top) + 4px);outline:2px solid var(--pg-ink);outline-offset:2px}
 .pg-atlas[data-active=false]{display:none}
 .pg-page{position:fixed;left:0;right:0;bottom:0;top:var(--pg-top);box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;animation:pg-in .16s ease-out}
 .pg-page:focus{outline:none}
 @keyframes pg-in{from{opacity:0}to{opacity:1}}
-@media(max-width:380px){.pg-bar{font-size:12px;gap:0}.pg-bar a{padding:0 7px}.pg-bar a[aria-current=page]::after{left:7px;right:7px}}
-@media(max-width:560px){
-  .pg-bar{overflow-x:auto;scrollbar-width:none}
-  .pg-bar::-webkit-scrollbar{display:none}
-  .pg-bar a{flex-shrink:0}
-  .pg-bar[data-more-left="true"]::before,.pg-bar[data-more-right="true"]::after{content:"";position:fixed;z-index:5001;top:env(safe-area-inset-top);height:calc(var(--pg-bar) - 1px);pointer-events:none}
-  .pg-bar[data-more-left="true"]::before{left:0;width:20px;background:linear-gradient(270deg,transparent,var(--pg-glass) 75%)}
-  .pg-bar[data-more-right="true"]::after{right:0;width:28px;background:linear-gradient(90deg,transparent,var(--pg-glass) 75%)}
+@media(max-width:940px){
+  .pg-short{display:inline}.pg-long{display:none}
+  .pg-bar{gap:0;font-size:13px;justify-content:space-between}
+  .pg-bar a{gap:5px}
+  .pg-name{padding:0}
 }
+@media(max-width:775px){
+  :root{--pg-bar:40px}
+  .pg-bar{display:grid;grid-template-columns:.8fr .94fr .9fr 1.21fr 1fr 1.14fr;font-size:clamp(10px,2.98vw,13px);padding-inline:max(3px,env(safe-area-inset-left)) max(3px,env(safe-area-inset-right))}
+  .pg-name{display:none}
+  .pg-bar a{gap:5px;padding:0;letter-spacing:-.01em}
+  .pg-bar a svg{width:16px;height:16px}
+  .pg-bar a[aria-current=page]::after{left:7px;right:7px}
+}
+@media(max-width:560px){.pg-bar a svg{display:none}}
+@media(max-height:490px) and (min-width:776px){:root{--pg-bar:40px}}
 @media(prefers-reduced-motion:reduce){.pg-page{animation:none}}

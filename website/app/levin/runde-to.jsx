@@ -2,86 +2,86 @@ import pilot from '../../../database/research/results/levin-engelstrup.json';
 import Arklesar from './arklesar';
 
 const figures = {
-  29: ['29-same-teikning-to-gonger.png', 937, 'Same teikning to gonger', '335 arkpar viser same teikning. Me tok ut 280 av 3 849 ark. Rom, middel og økonomi heldt.'],
-  30: ['30-binding-utan-registrator.png', 1050, 'Kva held skipa parallelle?', 'Parallellitet ved lik lengd i høve til breidd: 0,64 for to skip og 0,54 for eit skip og eit anna avlangt merke. Berg og ståstad er framleis moglege forklaringar.'],
-  31: ['31-rekkjevidd-paa-flata.png', 867, 'Kor langt rekk innrettinga?', 'For skip i kalkering er stigningstalet −0,018 per dobling av avstanden. Intervallet frå −0,057 til 0,017 rommar både fall og auke.'],
-  32: ['32-retninga-er-fri.png', 1050, 'Kva veg vender den tunge enden?', 'Av 1 648 skip har 50,4 % tung ende til høgre. På same ark vender 51,1 % av para likt. Omstokking gav 49,9 %.'],
-  33: ['33-kjegla-til-skipsforma.png', 900, 'Kjegla til skipsforma etter to rundar', 'Proporsjonen held seg når skipet veks. Naboar på same flate liknar berre svakt. Me har enno ikkje målt kor langt ei retting av forma rekk.'],
+  29: ['29-same-teikning-to-gonger.png', 937, 'The same drawing twice', 'We found 335 pairs of sheets showing the same drawing and removed 280 of 3,849 sheets. The results for shape space, means and economy held.'],
+  30: ['30-binding-utan-registrator.png', 1050, 'What keeps ships parallel?', 'At matched aspect ratios, parallelism was 0.64 for two ships and 0.54 for a ship paired with another elongated mark. The rock and the viewing position remain possible explanations.'],
+  31: ['31-rekkjevidd-paa-flata.png', 867, 'How far does alignment extend?', 'For ships in tracings, the slope was −0.018 per doubling of distance. The interval from −0.057 to 0.017 allows for either a decrease or an increase.'],
+  32: ['32-retninga-er-fri.png', 1050, 'Which way does the heavier end point?', 'Of 1,648 ships, 50.4% have the heavier end on the right. On the same sheet, 51.1% of pairs point the same way. Shuffling gave 49.9%.'],
+  33: ['33-kjegla-til-skipsforma.png', 900, 'The ship form’s light cone after two rounds', 'Ships keep their proportions as they grow. Neighbours on the same surface show only a slight resemblance. We have yet to measure how far a correction to the form can reach.'],
 };
 
 export function ReportFigure({number}) {
   const [file, height, title, caption] = figures[number];
   const url = '/levin/figurar/' + file;
   return <figure className="lv-figure lv-original">
-    <a href={url} aria-label={'Opne figur ' + number + ' i full storleik: ' + title}>
+    <a href={url} aria-label={'Open Figure ' + number + ' at full size, ' + title}>
       <img src={url} width="1200" height={height} loading={number === 33 ? 'eager' : 'lazy'} alt={title}/>
     </a>
-    <figcaption><strong>Figur {number}.</strong> {caption}</figcaption>
+    <figcaption><strong>Figure {number}.</strong> {caption}</figcaption>
   </figure>;
 }
 
 export function ReportNotes() {
-  return <aside className="lv-round" aria-label="Rapport og figurar">
-    <p><a href="/levin/helleristingar-som-sinn.pdf">Les manuskriptet frå 2. desember 2026 (PDF, 11 sider)</a></p>
-    <p>Manuskriptet tolkar den stabile proporsjonen som eit teikn på regulering. Ei faktisk retting etter ei forstyrring er framleis ei uprøvd føreseiing. Dei to registreringane av analysekrava vart ifølgje manuskriptet skrivne av same forfattar på analysedagen. Resultatfilene og registreringane er omtalte, men følgjer ikkje med PDF-en.</p>
-    <details className="lv-round-details"><summary>Figur 33 og kontrollane frå runde 2</summary>
+  return <aside className="lv-round" aria-label="Report and figures">
+    <p><a href="/levin/helleristingar-som-sinn.pdf">Read the manuscript dated 2 December 2026 (PDF, 11 pages)</a></p>
+    <p>The manuscript interprets stable proportions as a sign of regulation. Whether the form recovers after a disturbance remains an untested prediction. The manuscript states that the same author recorded both sets of analysis criteria on the day of analysis. The PDF describes the results files and registrations without including them.</p>
+    <details className="lv-round-details"><summary>Figure 33 and the controls from round 2</summary>
       <ReportFigure number={33}/>
-      <p>I fyrste runde vart figurane stokka mellom ark. Den kontrollen fanga opp korleis arket låg. Frottasje og 3D gav dessutan opptil 24 teksturflak per ark. I kontrollen med reine figurar kravde me høgst fire bitar og minst 85 % av blekket i den største.</p>
+      <p>In the first round we shuffled figures between sheets. This control picked up how the sheets were oriented. Rubbings and 3D records also yielded up to 24 patches of surface texture per sheet. For the control using well-defined figures, we allowed at most four pieces and required the largest to contain at least 85% of the ink.</p>
       <div className="lv-plates">{[29, 30, 31, 32].map(n => <ReportFigure key={n} number={n}/>)}</div>
     </details>
-    <a href="/levin/RAPPORT.md">Les rapporten frå begge rundane</a>
+    <a href="/levin/RAPPORT.md">Read the report on both rounds</a>
   </aside>;
 }
 
-const number = value => value.toFixed(2).replace('.', ',');
+const number = value => value.toFixed(2);
 const points = rows => rows.map(([x,y]) => x + ',' + y).join(' ');
 
 export function Engelstrup() {
   const limits = pilot.rms_pct_by_omitted_landmark;
   const primary = pilot.chord_control.fits.find(row => row.omitted_landmark === pilot.check_landmark);
   return <section className="lv-round lv-pilot" id="engelstrup" aria-labelledby="pilot-title">
-    <h2 id="pilot-title">Same båt i to medium</h2>
-    <p>Det automatiske søket fann ingen sikre treff i 522 arkpar. På originalarka frå Engelstrup kunne me kjenne att den øvste båten ved hjelp av to runde merke over skroget og ein ring under det.</p>
+    <h2 id="pilot-title">One boat in two media</h2>
+    <p>An automated search found no reliable matches in 522 pairs of sheets. On the original sheets from Engelstrup, two round marks above the hull and a ring below it helped us identify the upper boat.</p>
     <Arklesar/>
-    <details className="lv-round-details"><summary>Sjå dei tre merka og dei to avlesne kjøllinene</summary>
+    <details className="lv-round-details"><summary>See the three landmarks and the two keel traces</summary>
     <figure className="lv-figure lv-overlay">
       <svg viewBox="0 0 690 405" role="img" aria-labelledby="overlay-title overlay-desc">
-        <title id="overlay-title">To avlesingar av skroget på Engelstrup</title>
-        <desc id="overlay-desc">Øvst ser me tre merke kring skroget og eit fjerde merke som vart halde utanfor. Under ligg midtlinene oppå kvarandre. Kvit heil line viser grafikk. Grå stipla line viser frottasje. Loddrette strekar avgrensar den midtre halvdelen der avviket er målt.</desc>
+        <title id="overlay-title">Two readings of the Engelstrup hull</title>
+        <desc id="overlay-desc">Above, three landmarks around the hull and a fourth held in reserve. Below, a solid white line for the drawing and a dashed grey line for the rubbing show the two centrelines superimposed. Vertical lines mark the middle half where we measured the discrepancy.</desc>
         <rect width="690" height="405" fill="#000"/>
         <g fontFamily="system-ui, sans-serif" fontSize="16" fill="#eee">
-          <text x="20" y="30">Merka kring den øvste båten</text>
+          <text x="20" y="30">Landmarks around the upper boat</text>
           <g transform="translate(-20 16) scale(.33)">
             <polyline points={points(pilot.graphic)} fill="none" stroke="white" strokeWidth="6"/>
             {pilot.landmarks.map(([name, [x,y]], i) => <circle key={name} cx={x} cy={y} r="13" fill={i === pilot.check_landmark ? '#000' : '#aaa'} stroke={i === pilot.check_landmark ? 'white' : '#aaa'} strokeWidth="4"/>)}
           </g>
-          <circle cx="331" cy="89" r="4.5" fill="#aaa"/><text x="345" y="95">Tre merke la arka på plass</text>
-          <circle cx="331" cy="123" r="4.5" fill="none" stroke="white"/><text x="345" y="129">Eitt merke vart halde utanfor</text>
+          <circle cx="331" cy="89" r="4.5" fill="#aaa"/><text x="345" y="95">Three landmarks aligned the sheets</text>
+          <circle cx="331" cy="123" r="4.5" fill="none" stroke="white"/><text x="345" y="129">One landmark kept as a check</text>
           <path d="M20 211H670" stroke="#555"/>
-          <path d="M20 237h27" stroke="white" strokeWidth="3"/><text x="55" y="242">Grafikk</text>
-          <path d="M151 237h27" stroke="#aaa" strokeDasharray="6 3" strokeWidth="3"/><text x="185" y="242">Frottasje</text>
+          <path d="M20 237h27" stroke="white" strokeWidth="3"/><text x="55" y="242">Drawing</text>
+          <path d="M151 237h27" stroke="#aaa" strokeDasharray="6 3" strokeWidth="3"/><text x="185" y="242">Rubbing</text>
           <g transform="translate(-230 -48)">
             {[413,739].map(x => <path key={x} d={`M${x} 356v79`} stroke="#888" strokeDasharray="2 4"/>)}
             <polyline points={points(pilot.graphic)} fill="none" stroke="white" strokeWidth="3" strokeLinejoin="round"/>
             <polyline points={points(pilot.aligned)} fill="none" stroke="#aaa" strokeWidth="3" strokeDasharray="7 3" strokeLinejoin="round"/>
           </g>
-          <text x="346" y="395" textAnchor="middle">Målt på midtre halvdel</text>
+          <text x="346" y="395" textAnchor="middle">Measured over the middle half</text>
         </g>
       </svg>
-      <figcaption><strong>Engelstrup, Sjælland.</strong> Me teikna midtlina i skroget på kvart ark for seg. Avviket på midtpartiet var {number(pilot.hull_rms_pct)} % av det vassrette spennet mellom kjølendane. Båten var halden utanfor tilpassinga.</figcaption>
+      <figcaption><strong>Engelstrup, Sjælland.</strong> We traced the hull’s centreline separately on each sheet. The difference across the middle section was {number(pilot.hull_rms_pct)}% of the horizontal span between the ends of the keel. We excluded the boat itself when aligning the sheets.</figcaption>
     </figure>
     </details>
-    <p>Me la arka på plass med tre merke utanfor båten. På midtre halvdel av kjølen var avviket mellom dei to midtlinene {number(pilot.hull_rms_pct)} % av det vassrette spennet mellom kjølendane.</p>
-    <p>Eit fjerde merke, hovudet på figuren til venstre for ringen, bomma med {number(pilot.check_landmark_error_pct)} % etter tilpassinga. Begge arka står på same registrator i 2002. Eitt slikt par kan vise korleis eitt skrog er attgjeve i to medium. Det kan enno ikkje gje oss variasjonen mellom registratorar.</p>
+    <p>We aligned the sheets using three landmarks outside the boat. Across the middle half of the keel, the two centrelines differed by {number(pilot.hull_rms_pct)}% of the horizontal span between the ends of the keel.</p>
+    <p>A fourth landmark, the head of the figure to the left of the ring, was off by {number(pilot.check_landmark_error_pct)}% after alignment. The same person recorded both sheets in 2002. This pair shows how one hull appears in two media. We need more records to estimate variation between observers.</p>
     <figure className="lv-figure lv-result-plate">
-      <a href="/levin/figurar/engelstrup-rett-line.svg"><img src="/levin/figurar/engelstrup-rett-line.svg" width="720" height="300" loading="lazy" alt="Fordelen ved å følgje kjølen skiftar frå minus 0,11 til pluss 0,27 prosentpoeng når me byter kontrollmerke."/></a>
-      <figcaption>Ei rett line mellom dei same to grensepunkta i frottasjen gav {number(primary.chord_rms_pct)} % skrogavvik mot {number(primary.trace_rms_pct)} % for den avteikna kjølen. Med eitt av dei fire vala av kontrollmerke kom den rette lina nærare. Den fine krumminga er difor meir uviss enn plasseringa av skroget.</figcaption>
+      <a href="/levin/figurar/engelstrup-rett-line.svg"><img src="/levin/figurar/engelstrup-rett-line.svg" width="720" height="300" loading="lazy" alt="The advantage of following the keel ranges from −0.11 to +0.27 percentage points depending on which landmark we hold out."/></a>
+      <figcaption>A straight line joining the same two boundary points in the rubbing gave a hull discrepancy of {number(primary.chord_rms_pct)}%, compared with {number(primary.trace_rms_pct)}% for the traced keel. The straight line came closer for one of the four choices of control landmark. This leaves more uncertainty about the fine curvature than about the position of the hull.</figcaption>
     </figure>
-    <details className="lv-round-details"><summary>Slik målte me avviket</summary>
-      <p>Éin lesar valde paret etter visuell kontroll og las begge arka. Tre merke utanfor båten gav flytting, dreiing og éin sams målestokk. Me målte den loddrette skilnaden ved 101 jamt fordelte snitt gjennom midtpartiet og tok kvadratrota av gjennomsnittet av dei kvadrerte skilnadene. Eininga er prosent av vassrett spenn mellom kjølendane i grafikken.</p>
-      <p>Då me bytte på kva for eitt av dei fire merka me heldt utanfor, låg skrogavviket mellom {number(Math.min(...limits))} og {number(Math.max(...limits))} %. Dette er ei utforskande måling av eitt arkpar, gjord etter runde 2.</p>
-      <p>Samanlikninga med ei rett line vart lagd til etter at me såg kor nær dei to skroga låg. Dei 101 snitta er avlesingar av éin båt. Dei fire tilpassingane bruker dei same arka.</p>
-      <a href="/levin/maalingar.json">Hent punkt og utrekning for Engelstrup (JSON)</a>
+    <details className="lv-round-details"><summary>How we measured the discrepancy</summary>
+      <p>One reader selected the pair by visual inspection and traced both sheets. Three landmarks outside the boat determined the translation, rotation and a single scale factor. We measured vertical differences at 101 equally spaced cross-sections through the middle of the hull. We report the root mean square difference as a percentage of the horizontal keel span in the drawing.</p>
+      <p>When we held out each of the four landmarks in turn, the hull discrepancy ranged from {number(Math.min(...limits))} to {number(Math.max(...limits))}%. We made this exploratory measurement on one pair of sheets after round 2.</p>
+      <p>We added the straight-line comparison after seeing how closely the two hulls matched. The 101 cross-sections all come from one boat. All four alignments use the same sheets.</p>
+      <a href="/levin/maalingar.json">Download the Engelstrup coordinates and calculations (JSON)</a>
     </details>
   </section>;
 }

@@ -4,6 +4,11 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import ReliefSurface from './relief-surface';
+import {englishPlace} from '../vectors/english-labels.mjs';
+
+const siteName = name => englishPlace(name).replace(/\(del (\d+)\)/g,'(part $1)')
+  .replace('Bru sogn, Kinn pgd.', 'Bru Parish, Kinn parish district').replace(' baksidan', ' (reverse)');
+const searchText = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ø','o').replaceAll('æ','ae');
 
 const escapeXml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const candidateLabel = v => v.kind==='candidate_composition'?'Catalogue tracing':v.status==='unresolved_ink'?'Unresolved ink':v.name.startsWith('ALTERNATE |')?'Alternate partition':v.name.includes('ALTERNATE')?'Manual alternative':v.name.startsWith('PARTS')?'Independent parts':'Candidate composition';
@@ -101,7 +106,7 @@ export default function ReconstructionExplorer({sources}) {
   const scene=source.scene;
   const figma=variant?.figma_url||source.figma_url;
   const notes=useMemo(()=>publicNotes(source.notes),[source.notes]);
-  const filtered=useMemo(()=>{const q=query.toLowerCase().trim();return sources.filter(s=>[s.site,s.source_id].some(v=>v.toLowerCase().includes(q)));},[sources,query]);
+  const filtered=useMemo(()=>{const q=searchText(query.trim());return q?sources.filter(s=>[s.site,siteName(s.site),s.source_id].some(v=>searchText(v).includes(q))):sources;},[sources,query]);
 
   const show=(s,v)=>{
     setSourceId(s.source_id);
@@ -126,7 +131,7 @@ export default function ReconstructionExplorer({sources}) {
       return;
     }
     replacedInvalid.current=fallback.source_id;
-    setNotice('Unknown source “'+wanted+'”; showing '+fallback.site+'.');
+    setNotice('Unknown source “'+wanted+'”. Showing '+siteName(fallback.site)+'.');
     if(sourceId!==fallback.source_id)show(fallback);
     sync(fallback);
   },[wanted,wantedVariant]);
@@ -172,7 +177,7 @@ export default function ReconstructionExplorer({sources}) {
       <span className="rx-count" role="status">{query.trim()?filtered.length+' / '+sources.length:sources.length} sources</span>
       <div className="rx-sources" ref={list}>
         {filtered.map(s=><button key={s.source_id} data-source={s.source_id} aria-pressed={s.source_id===sourceId} title={s.source_id} onClick={()=>selectSource(s)}>
-          <span className="rx-site">{s.site}</span>
+          <span className="rx-site">{siteName(s.site)}</span>
         </button>)}
         {!filtered.length&&<p className="rx-none">No match</p>}
       </div>
@@ -181,7 +186,7 @@ export default function ReconstructionExplorer({sources}) {
       <header className="rx-head">
         <div className="rx-title">
           <p className="rx-kicker" title={CAVEAT_FULL}>{variant?.kind==='candidate_composition'?'Catalogue candidate · partial tracing · not archaeologically verified':CAVEAT}</p>
-          <h1 data-source={source.source_id}>{source.site}</h1>
+          <h1 data-source={source.source_id}>{siteName(source.site)}</h1>
           {notice&&<p className="rx-notice" role="status">{notice}</p>}
         </div>
         {scene&&<nav className="rx-nav" aria-label="Same composition elsewhere">

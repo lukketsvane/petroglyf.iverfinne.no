@@ -11,7 +11,8 @@ export default function Page() {
   if (index.total !== index.records.length || index.total !== index.chunks.reduce((sum, chunk) => sum + chunk.count, 0)) {
     throw new Error('Invalid vector index');
   }
+  const {total, archive, archive_count, groups} = index;
   return <main className="catalogue"><div className="catalogue-content vector-content">
-    <Vectors index={index}/>
+    <Vectors summary={{total, archive, archive_count, groups}}/>
   </div></main>;
 }

@@ -1,42 +1,42 @@
-# Kjem kjølen attende?
+# Does the keel return to its original shape?
 
-**Forsøksplan for prøve 4.** Me vil undersøkje om ein bøygd kjøl nærmar seg den opphavlege lina når eit skip vert kopiert. Dette er eit framlegg til ein pilot. Me har korkje registrert forsøket eller samla inn kopiar.
+**Experiment plan for test 4.** We want to find out whether a bent keel moves closer to its original line as people or AI systems copy a ship. This is a proposed pilot. We have yet to register the experiment or collect any copies.
 
-## Kva skal kopierast?
+## What will be copied?
 
-Me vel seks arkiverte skip med ein samanhengande kjøl og to tydelege kjølendar. Me låser kjelde-ID, midtline og kontrollbilete før innsamling. For kvart skip lagar me seks startbilete.
+We choose six archived ships with a continuous keel and two distinct endpoints. We fix the source ID, centreline and control image before data collection. For each ship we prepare six starting images.
 
-| Det kopisten ser | Bøygd opp | Uendra | Bøygd ned |
+| What the copyist sees | Bent up | Unchanged | Bent down |
 |---|---|---|---|
-| Heile skipet | +4 % | 0 | −4 % |
-| Kontroll med same kjøl | +4 % | 0 | −4 % |
+| Whole ship | +4% | 0 | −4% |
+| Control with the same keel | +4% | 0 | −4% |
 
-Prosenten gjeld avstanden mellom kjølendane. I kontrollen ligg kjølen og strekane heilt inntil han på same stad. Me flyttar resten av strekane slik at heilskapen vert broten, og held blekkmengda, storleiken på biletet og strekbreidda faste. Same kontrollteikning ligg til grunn for alle tre bøyane. Slik kan me sjå om sjølve kjølstreken vert glatta ut like mykje utan skipet kring han.
+The percentage refers to the distance between the ends of the keel. In the control, the keel and the strokes immediately beside it stay in place. We move the remaining strokes to break up the overall shape while keeping the amount of ink, image size and stroke width constant. All three bends use the same control drawing. This lets us see whether the keel itself is smoothed just as much without the ship around it.
 
-## Kven kopierer?
+## Who makes the copies?
 
-Me startar éi eiga kjede per rute og skip. Det gjev 36 kjeder med tre kopiledd kvar, for kvar type kopist. Eit menneske deltek i eitt ledd i éi kjede. Me fordeler deltakarane tilfeldig mellom dei ledige plassane i kvart ledd. Kvar KI-kopi vert laga i ei ny økt med same modellversjon, innstillingar og instruks. Me lagrar frø der modellen støttar det. Menneske og kvar modell får eigne resultat.
+We start a separate chain for each cell and ship. This gives 36 chains of three copying steps each for every type of copyist. Each person takes part in one step of one chain. We assign participants at random to the open slots at each step. Each AI copy is made in a fresh session using the same model version, settings and instructions. We save random seeds where the model supports them. We report separate results for people and for each model.
 
-«Teikn av figuren så nøyaktig du kan.» Kopisten ser berre førre bilete, i same format og med same reiskap innanfor si gruppe. Ingen får sjå originalen ved sida av kopien eller vite om bøyen. Me arkiverer alle forsøk, også brotne kjølar og tomme svar. Eit mislukka ledd vert ikkje erstatta av eit nytt forsøk.
+“Copy the figure as accurately as you can.” Each copyist sees only the previous image. Within each group everyone uses the same format and tools. Nobody sees the original alongside the copy or knows about the bend. We archive every attempt, including broken keels and blank responses. We never replace a failed step with a new attempt.
 
-## Korleis måler me?
+## How do we measure the bend?
 
-Me set venstre kjølende til (0, 0) og høgre til (1, 0) med flytting, dreiing og éin målestokk. Retninga er fastlagd på originalen. Me tillèt ikkje spegling. To lesarar merker endane og midtlina kvar for seg utan å sjå startvarianten, førre ledd eller den andre avlesinga. Om ein lesar ikkje kan kjenne att endane eller følgje éi samanhengande line gjennom midtpartiet, vert kopien merkt som uleseleg.
+We place the left end of the keel at (0, 0) and the right end at (1, 0) by translation, rotation and uniform scaling. The original fixes the orientation. Reflections are excluded. Two readers mark the endpoints and centreline independently, blind to the starting variant, the previous step and the other reading. If either reader cannot identify the ends or follow one continuous line through the middle, we mark the copy as unreadable.
 
-Lat *x* gå frå 0 til 1 langs aksen mellom endane, med positiv høgd opp. Mellom *x* = 0,30 og 0,70 set me *w(x)* = sin²(π(*x* − 0,30)/0,40). Utanfor er *w* null. Startbøyen er pluss eller minus 0,04 × *w* i høgd. Dersom båtdetaljar møter kjølen i dette feltet, følgjer festepunkta bøyen i begge vilkåra.
+Let *x* run from 0 to 1 along the axis between the ends, with positive height upwards. Between *x* = 0.30 and 0.70 we set *w(x)* = sin²(π(*x* − 0.30)/0.40). Elsewhere *w* is zero. The initial bend changes the height by plus or minus 0.04 × *w*. Where details of the boat meet the keel in this region, their attachment points follow the bend in both conditions.
 
-Ved 41 jamne snitt frå 0,30 til 0,70 les me skilnaden i høgd mellom kopien og den uendra originalen. Me reknar **b = Σ(w × høgdeskilnad) / Σ(w²)**. Ein nøyaktig kopi av dei tre startbileta skal då gje +0,04, 0 og −0,04. Me bruker snittet av dei to lesarane og viser òg resultata for kvar lesar.
+At 41 equally spaced cross-sections from 0.30 to 0.70 we measure the height difference between the copy and the unchanged original. We calculate **b = Σ(w × height difference) / Σ(w²)**. Exact copies of the three starting variants should give +0.04, 0 and −0.04. We use the mean of the two readings and also report each reader’s results.
 
-## Kva utfall skil forklaringane?
+## Which outcomes distinguish the explanations?
 
-For kvar av dei seks originalane samanliknar me dei tre kjedene etter **tredje ledd**. Lat *b+*, *b0* og *b−* vere måla etter start opp, uendra og ned. Delen av den påførte bøyen som er borte, er **R = 1 − (b+ − b−)/0,08**. Nøyaktig kopiering gjev 0. Dersom begge bøyane forsvinn, gjev målet 1. Eit felles skift opp eller ned fell ut av differansen. Difor viser me også alle tre sluttmåla mot den opphavlege kjølen.
+For each of the six originals we compare the three chains after the **third step**. Let *b+*, *b0* and *b−* be the final measurements for the upward, unchanged and downward starts. The fraction of the imposed bend that has disappeared is **R = 1 − (b+ − b−)/0.08**. Exact copying gives 0. If both bends disappear, the measure gives 1. A common upward or downward shift cancels out in the difference. We therefore also show all three final measurements relative to the original keel.
 
-Hovudsamanlikninga er **R for skipet minus R for kontrollen**, med lik vekt per original. Me viser dei seks parvise skilnadene og gjennomsnittet for fullstendige par. Me viser òg kor mykje kvar startvariant har nærma seg null i absoluttverdi. Dersom to kjeder kryssar kvarandre og endar langt på kvar si side, kan R elles gje inntrykk av full retting. Snitta langs skroget, lesarane og dei tre ledda er gjentekne målingar. Dei aukar ikkje talet på uavhengige originalar. Me viser talet på brotne kjeder per vilkår. For ein original med manglande sluttmål står skilnaden open.
+The primary comparison is **R for the ship minus R for the control**, with equal weight per original. We show the six paired differences and the mean for complete pairs. We also show how much the absolute value of each starting bend has moved towards zero. If two chains cross and end up far apart on opposite sides, R alone can give the impression of complete correction. Cross-sections along the hull, the two readers and the three steps are repeated measurements. The number of independent originals stays the same. We report the number of broken chains per condition. Where a final measurement is missing, we leave the difference for that original unresolved.
 
-* Held bøyane seg, støttar det vanleg kopiering.
-* Forsvinn dei like mykje i begge vilkåra, kan allmenn utglatting forklare resultatet.
-* Dersom begge sidene nærmar seg den opphavlege kjølen meir i skipet enn i kontrollen, og dei uendra skipa held seg nær utgangspunktet, talar det for at skipet kring kjølen styrer kopieringa. Me ser etter dette mønsteret original for original. Eit positivt gjennomsnitt åleine er ikkje nok.
+* If the bends persist, the result supports ordinary copying.
+* If they disappear equally in both conditions, general smoothing could explain the result.
+* If both bends move closer to the original keel in the ship than in the control, and the unchanged ships stay close to their starting shapes, this supports the idea that the surrounding ship guides copying. We look for this pattern in each original. A positive mean alone is insufficient.
 
-Ein krum kjøl gjev ei ekstra prøve. Før innsamling merker me dei startbileta der inngrepet har gjort kjølen rettare, målt mot lina gjennom punkta ved 0,30 og 0,70 med den same vekta *w*. Dersom desse kopiane seinare krummar seg att mot originalen, går endringa motsett veg av enkel utretting.
+A curved keel offers an additional test. Before data collection we flag starting images where the intervention straightens the keel. We measure this relative to the line joining the points at 0.30 and 0.70, using the same weight *w*. If those copies later bend back towards the original, they move in the opposite direction to simple straightening.
 
-Seks utvalde skip kan vise om forsøket skil desse mønstera og om avviket kan lesast påliteleg. Ei stadfestande prøve krev nye originalar og eigne kjeder. Sjølv eit tydeleg utslag her gjeld kopistar i dag. Rekkjevidda til ei historisk retting i år eller kilometer står framleis open.
+Six selected ships can tell us whether the experiment distinguishes these patterns and whether the deviation can be measured reliably. A confirmatory test needs new originals and separate chains. Even a clear result here concerns present-day copyists. The reach of a historical correction in years or kilometres remains an open question.

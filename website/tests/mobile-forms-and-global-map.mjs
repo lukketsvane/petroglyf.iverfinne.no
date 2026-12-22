@@ -124,6 +124,18 @@ try {
   await until("!!document.querySelector('#boot')?.hidden", 150);
   await until("!!window.__testMap", 50);
 
+  const navigation = await ev("Array.from(document.querySelectorAll('.pg-bar a'),a=>[a.getBoundingClientRect().left,a.getBoundingClientRect().right,a.textContent])");
+  assert.equal(navigation.length,6);
+  assert(navigation.every(([left,right])=>left >= 0 && right <= 390),'All navigation links must fit the phone screen');
+  const placeSearch = async value => ev("(()=>{const input=document.getElementById('placeQuery');input.focus();input.value="+JSON.stringify(value)+";input.dispatchEvent(new Event('input'));return document.getElementById('placeList').innerText})()");
+  assert((await placeSearch('')).includes('UK sites and panels'));
+  assert((await placeSearch('Bohuslan')).includes('Bohuslän'));
+  const registerId = JSON.parse(readFileSync(join(outDir, 'register.json'),'utf8')).rows[0][3];
+  assert((await placeSearch(registerId)).includes(registerId));
+  await ev("document.getElementById('placeQuery').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
+  assert(await ev("document.getElementById('placeMenu').hidden"));
+  await ev("document.getElementById('placeQuery').value='';document.getElementById('placeQuery').focus();document.getElementById('placeQuery').blur()");
+
   const reqsBeforeForms = requests.size;
   await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");
   await until("document.body.classList.contains('forms')", 150);
@@ -244,6 +256,20 @@ try {
   assert(cardInfo.href.startsWith('/vectors/?q='), 'Expected vector library link on global site card');
   assert(!/\b(creative commons|cc by|cc0|licen[cs]e|attribution)\b/i.test(cardInfo.info), 'Policy violation in site card');
   await ev("dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");
+
+  const drawingRequests = () => [...requests.values()].filter(r => /\/thumbs-\d+\.json$/.test(r.url)).length;
+  const beforeSearch = drawingRequests();
+  assert((await placeSearch('Vitlycke')).includes('Vitlycke'));
+  await ev("for(const key of ['ArrowDown','Enter']) document.getElementById('placeQuery').dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}))");
+  await until(`Array.from(document.querySelectorAll('#card .thumbs canvas')).some(c =>
+    c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0))`, 100);
+  assert.equal(drawingRequests(), beforeSearch, 'Previewing a group fetched full drawings');
+  assert.equal([...requests.values()].filter(r=>r.url.endsWith('/forms-lite.json')).length, 1, 'The map and Forms must share previews');
+  await ev("document.querySelector('#card .thumbs button').click()");
+  await until("document.querySelector('#card:not([aria-busy=true]) .fig svg path') !== null", 100);
+  assert(drawingRequests() > beforeSearch, 'The selected drawing did not load');
+  await ev("document.getElementById('closeCard').click()");
+  console.log('PASS: map previews reuse Forms data and selected compositions load full paths');
 
   // =========================================================================
   // 3. DESKTOP VIEWPORT (1280x800, DPR=2): Forms + World Map sanity check

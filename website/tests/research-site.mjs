@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {englishPlace, englishRegion, englishCaption, formatDateRange, isValidDate} from '../app/vectors/english-labels.mjs';
 import {imageLayouts, layoutMarkup} from '../app/vectors/image-layout.mjs';
 
 const policyPatternPage=/\b(?:creative\s+commons|cc\s*by(?:\s*-?[a-z0-9.]+)*|cc0|contributor\s*:|licen[cs]e[ds]?|attribution)\b/i;
@@ -64,6 +65,31 @@ for(const path of ['index.html','view/index.html','reconstructions/index.html','
   assert(pageHtml.includes('href="/research/"'),'missing research navigation: '+path);
   assert(pageHtml.includes('href="/vectors/"'),'missing vectors navigation: '+path);
 }
+
+for (const route of ['', 'view/', 'forms-frame/', 'reconstructions/', 'catalogue/', 'vectors/', 'research/', 'levin/', 'glyf/']) {
+  const page = readFileSync('out/' + route + 'index.html', 'utf8');
+  assert(page.includes('<html lang="en">'), 'Expected English HTML for /' + route);
+}
+const article = readFileSync('out/levin/index.html','utf8');
+assert(article.includes('Petroglyphs as minds') && !article.includes('Helleristingar som sinn'));
+assert(html.includes('href="/levin/"') && html.includes('href="/levin/helleristingar-som-sinn.pdf"'));
+assert(existsSync('out/levin/helleristingar-som-sinn.pdf'));
+assert(html.includes('href="/catalogue/?kind=uk"') && html.includes('href="/vectors/?country=GB"'));
+for (const id of ['allen-1883-388-2-1524-605','wood-martin-1887-332-2-1113-2232','nordin-1911-155-1-231-673']) {
+  assert(html.includes('href="/vectors/?inspect='+id+'&amp;layout=1"') && placementIndex.has(id));
+}
+assert(!vectorsHtml.includes(vectorIndex.records.at(-1)[0]), 'The vector gallery must fetch the index separately');
+assert.equal(englishPlace('Aspeberget Tanum baksidan'), 'Aspeberget Tanum (reverse side)');
+assert.equal(englishRegion('Västra Götalands län (Bohuslän)'), 'Västra Götaland County (Bohuslän)');
+assert.equal(englishCaption('Foto etter kalkering.'), 'Photograph of a tracing.');
+assert.equal(formatDateRange(-35000,-10000), '35,000 BCE–10,000 BCE');
+assert.equal(formatDateRange(-9000,-500), '9,000 BCE–500 BCE');
+assert.equal(formatDateRange(-10000,1788), '10,000 BCE–1788 CE');
+assert.equal(formatDateRange(0,1500), 'BCE/CE boundary to 1500 CE');
+assert.equal(formatDateRange(1501,1800), '1501 CE–1800 CE');
+assert.equal(formatDateRange(null,null), '');
+assert.equal(formatDateRange(-9999,1200), 'Up to 1200 CE');
+assert.equal(isValidDate(-99999),false);
 
 // Shell & page Links disable static-export RSC prefetching
 for(const file of ['app/shell.jsx','app/research/page.jsx','app/research/similarity-pairs.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
@@ -128,6 +154,8 @@ assert(vectorsHtml.includes(number(supplements.length)+' supplement archives'),'
 assert(existsSync('public/vector-data/metadata.json.gz'),'missing public/vector-data/metadata.json.gz');
 assert(existsSync('out/vector-data/metadata.json.gz'),'missing out/vector-data/metadata.json.gz');
 const vectorMeta=JSON.parse(gunzipSync(readFileSync('public/vector-data/metadata.json.gz')).toString('utf8'));
+const regions=new Set(Object.values(vectorMeta.items).map(row=>vectorMeta.countries[row[0]]).filter(code=>/^[A-Z]{2}$/.test(code)));
+assert(html.replaceAll('<!-- -->','').includes('<h2>The atlas</h2><span>'+regions.size+' countries and territories'),'Count only individual regions in atlas coverage');
 assert.equal(vectorMeta.version,1,'unexpected metadata version');
 assert.equal(vectorMeta.total,vectorIndex.total,'metadata total mismatch vs index.json');
 assert.equal(Object.keys(vectorMeta.items).length,vectorIndex.total,'metadata items length mismatch vs index.json');

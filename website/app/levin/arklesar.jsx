@@ -17,9 +17,9 @@ export default function Arklesar() {
   return <figure className="lv-figure lv-arklesar">
     <div className="lv-ark-toolbar">
       <span>Engelstrup, 2002</span>
-      <label><input type="checkbox" checked={detail} onChange={event => setDetail(event.target.checked)}/> Forstørr det øvste skipet</label>
+      <label><input type="checkbox" checked={detail} onChange={event => setDetail(event.target.checked)}/> Zoom in on the upper ship</label>
     </div>
-    <svg viewBox={[x,y,width,height].join(' ')} role="img" aria-label={detail ? 'Det øvste skipet på to ark frå Engelstrup' : 'Heile motivgruppa på to ark frå Engelstrup'}>
+    <svg viewBox={[x,y,width,height].join(' ')} role="img" aria-label={detail ? 'The upper ship in two records from Engelstrup' : 'The full group of motifs in two records from Engelstrup'}>
       <defs><clipPath id={clip}><rect x={x} y={y} width={boundary-x} height={height}/></clipPath></defs>
       <image href={plates+'frottasje.webp'} width="880" height="690"/>
       <image href={plates+'grafikk.webp'} width="880" height="690" clipPath={'url(#'+clip+')'}/>
@@ -29,14 +29,14 @@ export default function Arklesar() {
       </g>}
     </svg>
     <label className="lv-ark-range">
-      <span>Grafikk til venstre</span><span>Frottasje til høgre</span>
+      <span>Drawing on the left</span><span>Rubbing on the right</span>
       <input type="range" min="0" max="100" step="1" value={position}
         onChange={event => setPosition(Number(event.target.value))}
-        aria-label="Flytt skiljet mellom arka" aria-valuetext={position+' prosent grafikk, '+(100-position)+' prosent frottasje'}/>
+        aria-label="Move the divider between the two records" aria-valuetext={position+'% drawing, '+(100-position)+'% rubbing'}/>
     </label>
-    <figcaption>Flytt skiljet og følg den same kjølen frå ark til ark. Tre merke utanfor båten avgjer korleis arka ligg. Hovudet til venstre for ringen er halde av som kontroll.</figcaption>
-    <details className="lv-round-details"><summary>Om arkbileta</summary>
-      <p>Me har gjort arka grå, dreia og skalert frottasjen og skore ut same del av motivgruppa frå begge. Nettbiletet av frottasjen har 32 gråtonar. Målingane byggjer på originalarka. <a href="https://shfa.dh.gu.se/image/135079">Grafikk i SHFA</a> · <a href="https://shfa.dh.gu.se/image/134602">Frottasje i SHFA</a></p>
+    <figcaption>Move the divider to follow the same keel from one sheet to the other. Three landmarks outside the boat determine the alignment. We kept the head to the left of the ring as a check.</figcaption>
+    <details className="lv-round-details"><summary>About the images</summary>
+      <p>We converted both sheets to greyscale, rotated and scaled the rubbing, then cropped both images to the same area. The online rubbing uses 32 shades of grey. We took measurements from the original sheets. <a href="https://shfa.dh.gu.se/image/135079">Drawing in SHFA</a> · <a href="https://shfa.dh.gu.se/image/134602">Rubbing in SHFA</a></p>
     </details>
   </figure>;
 }

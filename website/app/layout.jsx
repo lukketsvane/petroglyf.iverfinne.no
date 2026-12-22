@@ -23,9 +23,9 @@ export const metadata = {
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent' },
   formatDetection: { telephone: false },
 };
-// A native-feeling app frame: exactly one screen, no page zoom, colours behind the status bar.
+// A native-feeling app frame: exactly one screen, colours behind the status bar.
 export const viewport = {
-  width: 'device-width', initialScale: 1, maximumScale: 1, minimumScale: 1, userScalable: false, viewportFit: 'cover',
+  width: 'device-width', initialScale: 1, viewportFit: 'cover',
   themeColor: '#000', colorScheme: 'dark',
 };
 

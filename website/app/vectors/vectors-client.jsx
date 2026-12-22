@@ -4,6 +4,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import SimilarityPanel from './similarity-panel';
 import SketchMatcher from './sketch-matcher';
+import {englishCaption, englishCollection, englishPlace, englishRegion, formatDateRange, isValidDate} from './english-labels.mjs';
 import {imageLayouts, layoutMarkup} from './image-layout.mjs';
 import {
   DEFAULT_SIMILARITY_BASE,
@@ -35,8 +36,45 @@ const FAMILY_LABELS = {
   scene_or_unclassified: 'Unclassified'
 };
 
+const pendingFiles = new Map();
+
+async function fetchVectorFile(file, retry) {
+  const response = await fetch(base + file, {cache: retry ? 'reload' : 'default'});
+  if (!response.ok) throw new Error('Vector data unavailable');
+  if (file === 'index.json') return response.json();
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const body = bytes[0] === 0x1f && bytes[1] === 0x8b
+    ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
+    : new Response(bytes);
+  return body.json();
+}
+
+function useVectorFile(file, total) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    if (!pendingFiles.has(file)) {
+      pendingFiles.set(file, fetchVectorFile(file, attempt).finally(() => pendingFiles.delete(file)));
+    }
+    pendingFiles.get(file).then(value => {
+      if (!active) return;
+      const valid = file === 'index.json'
+        ? Array.isArray(value?.records) && value.records.length === total && Array.isArray(value.chunks)
+        : value?.version === 1 && value.items
+          && ['countries', 'regions', 'sites', 'families', 'classes', 'periods', 'techniques'].every(key => Array.isArray(value[key]));
+      if (valid && value.total === total) setData(value);
+      else setError(true);
+    }).catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [file, total, attempt]);
+  return {data, error, retry: () => { setError(false); setAttempt(n => n + 1); }};
+}
+
 function formatCountry(code, {forSelect = false} = {}) {
   if (!code) return '';
+  if (code === 'NO/SE') return 'Norway / Sweden';
   if (code === 'NON_NORDIC') return forSelect ? 'Other / non-Nordic' : '';
   if (/^[A-Z]{2}$/.test(code) && regionNames) {
     try {
@@ -141,25 +179,12 @@ function resolveMeta(metadata, id) {
   };
 }
 
-function isValidDate(value) {
-  return typeof value === 'number' && Number.isFinite(value) && value > -9000;
-}
-
 function hasValidCoords(meta) {
   return Boolean(meta && typeof meta.lat === 'number' && Number.isFinite(meta.lat) && typeof meta.lon === 'number' && Number.isFinite(meta.lon));
 }
 
 function hasValidDating(meta) {
   return Boolean(meta && (isValidDate(meta.dateFrom) || isValidDate(meta.dateTo)));
-}
-
-function formatDateRange(dateFrom, dateTo) {
-  const validFrom = isValidDate(dateFrom);
-  const validTo = isValidDate(dateTo);
-  if (!validFrom && !validTo) return '';
-  const fmtYear = y => (y < 0 ? `${format.format(Math.abs(y))} BCE` : `${format.format(y)} CE`);
-  if (validFrom && validTo && dateFrom !== dateTo) return `${fmtYear(dateFrom)}–${fmtYear(dateTo)}`;
-  return fmtYear(validFrom ? dateFrom : dateTo);
 }
 
 function formatCoordinates(lat, lon) {
@@ -203,14 +228,13 @@ function cleanFallbackLabel(raw) {
 }
 
 function formatCardTitle(id, rawLabel, meta) {
-  const rawSite = meta?.site || '';
-  const site = cleanPlaceName(rawSite);
+  const site = cleanPlaceName(englishPlace(meta?.site));
   const country = formatCountry(meta?.country);
   if (site && !/^plate\s+\d+$/i.test(site)) return site;
   if (site && country) return `${country} — ${site}`;
-  const region = cleanPlaceName(meta?.region || '').split(' — ')[0].trim();
+  const region = cleanPlaceName(englishRegion(meta?.region)).split(' — ')[0].trim();
   if (region) return region;
-  const cleanedLabel = cleanFallbackLabel(rawLabel);
+  const cleanedLabel = cleanFallbackLabel(englishCaption(rawLabel));
   if (cleanedLabel && !isGenericLabel(cleanedLabel)) return cleanedLabel;
   const classLabel = meta?.motifClass && !isGenericLabel(meta.motifClass)
     ? humanizeToken(meta.motifClass).replace(/^quadruped other$/i, 'Quadruped')
@@ -228,7 +252,7 @@ function formatCardSubtitle(meta, title) {
   const clsRaw = !isGenericLabel(meta.motifClass) ? humanizeToken(meta.motifClass).replace(/^quadruped other$/i, 'Quadruped') : '';
   const famRaw = !isGenericLabel(meta.family) ? formatFamily(meta.family) : '';
   const periodRaw = meta.period ? humanizeToken(meta.period).replace(/\s*\([^()]*\)\s*/g, '').trim() : '';
-  const regionRaw = meta.region ? cleanPlaceName(meta.region).replace(/\s*\([^()]*\)\s*/g, '').split(' — ')[0].trim() : '';
+  const regionRaw = meta.region ? cleanPlaceName(englishRegion(meta.region)).replace(/\s*\([^()]*\)\s*/g, '').split(' — ')[0].trim() : '';
 
   const detail = [clsRaw, famRaw, periodRaw, regionRaw].find(
     v => v && v.toLocaleLowerCase() !== country.toLocaleLowerCase() && !lowerTitle.includes(v.toLocaleLowerCase())
@@ -294,9 +318,52 @@ function sortVectorRecords(records, sort, metadata, similarityScores) {
   return records;
 }
 
+function foldSearch(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ø/g, 'o').replace(/æ/g, 'ae');
+}
+
+async function prepareSearch(records, metadata, signal) {
+  const alias = (value, display) => display !== value ? display : '';
+  const sites = metadata?.sites.map(value => alias(value, englishPlace(value)));
+  const regions = metadata?.regions.map(value => alias(value, englishRegion(value)));
+  const countries = metadata?.countries.map(value => formatCountry(value));
+  const families = metadata?.families.map(value => formatFamily(value));
+  const humanized = new Map();
+  for (const values of [metadata?.classes, metadata?.families, metadata?.periods, metadata?.techniques]) {
+    for (const value of values || []) humanized.set(value, humanizeToken(value));
+  }
+  const terms = new Array(records.length);
+  let start = performance.now();
+  for (let i = 0; i < records.length; i++) {
+    if (i % 512 === 0 && performance.now() - start > 8) {
+      if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
+      else await new Promise(resolve => setTimeout(resolve, 0));
+      if (signal.aborted) return;
+      start = performance.now();
+    }
+    const [id, label] = records[i];
+    const row = metadata?.items[id];
+    const meta = resolveMeta(metadata, id);
+    const parts = [id, label];
+    if (meta) {
+      parts.push(
+        meta.site, meta.region, meta.country, countries[row[0]],
+        meta.motifClass, humanized.get(meta.motifClass),
+        meta.family, families[row[3]], humanized.get(meta.family),
+        meta.period, humanized.get(meta.period), meta.technique, humanized.get(meta.technique),
+        meta.locator, sites[row[2]], regions[row[1]]
+      );
+    }
+    if (!meta?.site && !meta?.region) parts.push(alias(label, englishCaption(label)));
+    terms[i] = foldSearch(parts.filter(Boolean).join(' '));
+  }
+  return terms;
+}
+
 function filterVectorRecords(records, {group, country, family, tech, motifClass, scope, search, metadata, searchIndex}) {
   if (!group && !country && !family && !tech && !motifClass && !scope && !search) return records;
-  return records.filter(([id, label, key]) => {
+  if (search && !searchIndex) return [];
+  return records.filter(([id, , key], i) => {
     if (group && key !== group) return false;
     if (country || family || tech || motifClass || scope) {
       const meta = resolveMeta(metadata, id);
@@ -307,10 +374,7 @@ function filterVectorRecords(records, {group, country, family, tech, motifClass,
       if (scope === 'coords' && !hasValidCoords(meta)) return false;
       if (scope === 'dated' && !hasValidDating(meta)) return false;
     }
-    if (!search) return true;
-    const text = searchIndex.get(id);
-    if (text !== undefined) return text.includes(search);
-    return `${id} ${label || ''}`.toLocaleLowerCase().includes(search);
+    return !search || searchIndex[i].includes(search);
   });
 }
 
@@ -348,7 +412,12 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
   </div>;
 }
 
-export default function Vectors({index}) {
+export default function Vectors({summary}) {
+  const {data: loadedIndex, error: indexError, retry: retryIndex} = useVectorFile('index.json', summary.total);
+  const {data: loadedMetadata, error: metaError, retry: retryMetadata} = useVectorFile('metadata.json.gz', summary.total);
+  const index = useMemo(() => loadedIndex || {...summary, records: [], chunks: []}, [loadedIndex, summary]);
+  const metadata = loadedIndex ? loadedMetadata : null;
+  const metaStatus = metadata ? 'ready' : metaError ? 'error' : 'loading';
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
   const [country, setCountry] = useState('');
@@ -360,8 +429,7 @@ export default function Vectors({index}) {
   const [similarId, setSimilarId] = useState('');
   const [page, setPage] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
-  const [metadata, setMetadata] = useState(null);
-  const [metaStatus, setMetaStatus] = useState('loading');
+  const [preparedSearch, setPreparedSearch] = useState(null);
   const [geometry, setGeometry] = useState({});
   const [failed, setFailed] = useState([]);
   const [retry, setRetry] = useState(0);
@@ -384,65 +452,33 @@ export default function Vectors({index}) {
   const lastTriggerRef = useRef(null);
   const closeBtnRef = useRef(null);
 
-  const groupSet = useMemo(() => new Set(index.groups.map(item => item.key)), [index.groups]);
-  const groupMap = useMemo(() => new Map(index.groups.map(item => [item.key, item])), [index.groups]);
-  const recordMap = useMemo(() => new Map(index.records.map(row => [row[0], row])), [index.records]);
-  const recordIndexMap = useMemo(() => new Map(index.records.map((row, idx) => [row[0], idx])), [index.records]);
-  const supplements = useMemo(() => index.groups.filter(item => item.archive), [index.groups]);
+  const groups = useMemo(() => summary.groups.map(englishCollection), [summary.groups]);
+  const groupSet = useMemo(() => new Set(groups.map(item => item.key)), [groups]);
+  const groupMap = useMemo(() => new Map(groups.map(item => [item.key, item])), [groups]);
+  const {recordMap, recordIndexMap} = useMemo(() => {
+    const recordMap = new Map();
+    const recordIndexMap = new Map();
+    index.records.forEach((row, i) => {
+      recordMap.set(row[0], row);
+      recordIndexMap.set(row[0], i);
+    });
+    return {recordMap, recordIndexMap};
+  }, [index.records]);
+  const supplements = useMemo(() => groups.filter(item => item.archive), [groups]);
   const supplementTotal = useMemo(() => supplements.reduce((sum, item) => sum + item.count, 0), [supplements]);
   const selectedGroup = useMemo(() => groupMap.get(group) || null, [groupMap, group]);
 
+  const search = foldSearch(query.trim());
+  const searchIndex = preparedSearch?.metadata === metadata ? preparedSearch.terms : null;
+  const needsSearch = Boolean(loadedIndex && search && !searchIndex && metaStatus !== 'loading');
   useEffect(() => {
+    if (!needsSearch) return;
     const controller = new AbortController();
-    (async () => {
-      try {
-        const response = await fetch(base + 'metadata.json.gz', {signal: controller.signal});
-        if (!response.ok) throw new Error('Vector metadata request failed');
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        const body = bytes[0] === 0x1f && bytes[1] === 0x8b
-          ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
-          : new Response(bytes);
-        const parsed = await body.json();
-        if (!controller.signal.aborted && parsed?.version === 1 && parsed?.items) {
-          setMetadata(parsed);
-          setMetaStatus('ready');
-        } else if (!controller.signal.aborted) {
-          setMetaStatus('error');
-        }
-      } catch {
-        if (!controller.signal.aborted) setMetaStatus('error');
-      }
-    })();
+    prepareSearch(index.records, metadata, controller.signal).then(terms => {
+      if (!controller.signal.aborted) setPreparedSearch({metadata, terms});
+    });
     return () => controller.abort();
-  }, []);
-
-  const searchIndex = useMemo(() => {
-    const map = new Map();
-    for (const [id, label] of index.records) {
-      const meta = resolveMeta(metadata, id);
-      const parts = [id, label];
-      if (meta) {
-        parts.push(
-          meta.site,
-          meta.region,
-          meta.country,
-          formatCountry(meta.country),
-          meta.motifClass,
-          humanizeToken(meta.motifClass),
-          meta.family,
-          formatFamily(meta.family),
-          humanizeToken(meta.family),
-          meta.period,
-          humanizeToken(meta.period),
-          meta.technique,
-          humanizeToken(meta.technique),
-          meta.locator
-        );
-      }
-      map.set(id, parts.filter(Boolean).join(' ').toLocaleLowerCase());
-    }
-    return map;
-  }, [index.records, metadata]);
+  }, [needsSearch, index.records, metadata]);
 
   const {
     countryOptions,
@@ -530,27 +566,8 @@ export default function Vectors({index}) {
       const rawInspect = params.get('inspect') ?? '';
       const rawSort = params.get('sort') ?? '';
 
-      const warnings = [];
-      let nextSimilar = '';
-      if (rawSimilar) {
-        if (recordMap.has(rawSimilar)) {
-          nextSimilar = rawSimilar;
-        } else {
-          warnings.push(`Similar target "${rawSimilar}" was not found.`);
-        }
-      }
-
-      let nextInspect = null;
-      if (rawInspect) {
-        if (recordMap.has(rawInspect)) {
-          nextInspect = rawInspect;
-        } else {
-          warnings.push(`Vector "${rawInspect}" was not found.`);
-        }
-      }
-
       let nextSort = SORT_OPTIONS.has(rawSort) ? rawSort : '';
-      if (nextSimilar) {
+      if (rawSimilar) {
         if (!nextSort || nextSort === 'similar') nextSort = 'similar';
       } else if (nextSort === 'similar') {
         nextSort = '';
@@ -566,30 +583,50 @@ export default function Vectors({index}) {
       setTech(nextTech);
       setMotifClass(nextClass);
       setScope(nextScope);
-      setSimilarId(nextSimilar);
+      setSimilarId(rawSimilar);
       setSort(nextSort);
-      setInspectedId(nextInspect);
-      setViewTogether(Boolean(nextInspect) && params.get('layout') === '1');
+      setInspectedId(rawInspect || null);
+      setViewTogether(Boolean(rawInspect) && params.get('layout') === '1');
       setPivotHistory([]);
       setPage(nextPage);
-      setNotice(warnings.join(' '));
+      setNotice('');
       setUrlReady(true);
     };
     applyFromUrl();
     window.addEventListener('popstate', applyFromUrl);
     return () => window.removeEventListener('popstate', applyFromUrl);
-  }, [groupSet, recordMap]);
+  }, [groupSet]);
 
-  const activeCountry = metadata ? (countrySet.has(country) ? country : '') : (metaStatus === 'error' ? '' : country);
-  const activeFamily = metadata ? (familySet.has(family) ? family : '') : (metaStatus === 'error' ? '' : family);
-  const activeTech = metadata ? (techSet.has(tech) ? tech : '') : (metaStatus === 'error' ? '' : tech);
-  const activeClass = metadata ? (classSet.has(motifClass) ? motifClass : '') : (metaStatus === 'error' ? '' : motifClass);
+  useEffect(() => {
+    if (!loadedIndex || !urlReady) return;
+    const warnings = [];
+    if (similarId && !recordMap.has(similarId)) {
+      warnings.push(`Similar target "${similarId}" was not found.`);
+      setSimilarId('');
+      setSort(prev => prev === 'similar' ? '' : prev);
+    }
+    if (inspectedId && !recordMap.has(inspectedId)) {
+      warnings.push(`Vector "${inspectedId}" was not found.`);
+      setInspectedId(null);
+      setViewTogether(false);
+    }
+    if (warnings.length) setNotice(warnings.join(' '));
+  }, [loadedIndex, urlReady, similarId, inspectedId, recordMap]);
+
+  const activeCountry = metadata && !countrySet.has(country) ? '' : country;
+  const activeFamily = metadata && !familySet.has(family) ? '' : family;
+  const activeTech = metadata && !techSet.has(tech) ? '' : tech;
+  const activeClass = metadata && !classSet.has(motifClass) ? '' : motifClass;
   const activeScope = SCOPE_OPTIONS.has(scope) ? scope : '';
   const activeSimilar = similarId && recordMap.has(similarId) ? similarId : '';
   const activeSort = SORT_OPTIONS.has(sort) ? (sort === 'similar' && !activeSimilar ? '' : sort) : '';
-  const waitingMeta = metaStatus === 'loading' && Boolean(
-    activeCountry || activeFamily || activeTech || activeClass || activeScope || activeSort || activeSimilar
+  const needsMetadata = Boolean(
+    activeCountry || activeFamily || activeTech || activeClass || activeScope || (activeSort && activeSort !== 'similar')
   );
+  const blocked = indexError || (metaError && needsMetadata);
+  const loading = !urlReady || !loadedIndex || metaStatus === 'loading' || (search && !searchIndex)
+    || (activeSort === 'similar' && similarityStatus !== 'ready' && similarityStatus !== 'error');
+  const waiting = blocked || loading;
 
   // Compute full-corpus similarity scores when ?similar=<id> is active
   useEffect(() => {
@@ -642,7 +679,6 @@ export default function Vectors({index}) {
     };
   }, [activeSimilar, index, recordIndexMap]);
 
-  const search = query.trim().toLocaleLowerCase();
   const filtered = useMemo(() => filterVectorRecords(index.records, {
     group,
     country: metadata ? activeCountry : '',
@@ -656,7 +692,7 @@ export default function Vectors({index}) {
   }), [index.records, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, metadata, searchIndex]);
 
   const allowedIndices = useMemo(() => {
-    if (!group && !activeCountry && !activeFamily && !activeTech && !activeClass && !activeScope && !search) {
+    if (!sketchOpen || (!group && !activeCountry && !activeFamily && !activeTech && !activeClass && !activeScope && !search)) {
       return null;
     }
     const out = new Int32Array(filtered.length);
@@ -664,7 +700,7 @@ export default function Vectors({index}) {
       out[i] = recordIndexMap.get(filtered[i][0]) ?? -1;
     }
     return out;
-  }, [filtered, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, recordIndexMap]);
+  }, [sketchOpen, filtered, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, search, recordIndexMap]);
 
   const sorted = useMemo(
     () => sortVectorRecords(filtered, activeSort, metadata, similarityScores),
@@ -672,11 +708,14 @@ export default function Vectors({index}) {
   );
 
   const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
-  const safePage = waitingMeta ? page : clampPage(page, pageCount);
+  const safePage = waiting ? page : clampPage(page, pageCount);
 
   useEffect(() => {
-    if (!urlReady) return;
-    const params = new URLSearchParams();
+    if (waiting) return;
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ['q', 'group', 'country', 'family', 'tech', 'class', 'scope', 'sort', 'similar', 'inspect', 'layout', 'page']) {
+      params.delete(key);
+    }
     if (query) params.set('q', query);
     if (group) params.set('group', group);
     if (activeCountry) params.set('country', activeCountry);
@@ -687,17 +726,17 @@ export default function Vectors({index}) {
     if (activeSort) params.set('sort', activeSort);
     if (activeSimilar) params.set('similar', activeSimilar);
     if (inspectedId && recordMap.has(inspectedId)) params.set('inspect', inspectedId);
-    if (inspectedId && viewTogether && (!layouts || layouts.has(inspectedId))) params.set('layout', '1');
+    if (inspectedId && recordMap.has(inspectedId) && viewTogether && (!layouts || layouts.has(inspectedId))) params.set('layout', '1');
     if (safePage > 0) params.set('page', String(safePage + 1));
     const qs = params.toString();
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [urlReady, query, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
+  }, [waiting, query, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
 
-  const visible = waitingMeta ? [] : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize);
-  const inspectedRecord = inspectedId ? recordMap.get(inspectedId) || null : null;
-  const isInspectorOpen = Boolean(inspectedId);
+  const visible = waiting ? [] : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize);
+  const inspectedRecord = inspectedId && metaStatus !== 'loading' ? recordMap.get(inspectedId) || null : null;
+  const isInspectorOpen = Boolean(inspectedRecord);
   const layout = layouts?.get(inspectedId);
   const showLayout = viewTogether && Boolean(layout);
 
@@ -828,7 +867,7 @@ export default function Vectors({index}) {
   }, [isInspectorOpen]);
 
   useEffect(() => {
-    if (!inspectedId) return undefined;
+    if (!isInspectorOpen) return undefined;
     const onKeyDown = event => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -848,7 +887,7 @@ export default function Vectors({index}) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [inspectedId, canPrev, canNext, stepInspector, closeInspector]);
+  }, [isInspectorOpen, canPrev, canNext, stepInspector, closeInspector]);
 
   const getGeometry = useCallback(
     (id, chunk) => cache.current[String(chunk)]?.[id] ?? geometry[id] ?? null,
@@ -961,8 +1000,8 @@ export default function Vectors({index}) {
     : '';
 
   const inspectedMetaRows = inspectedRecord ? [
-    ['Site', inspectedMeta?.site || ''],
-    ['Region', inspectedMeta?.region || ''],
+    ['Site', englishPlace(inspectedMeta?.site)],
+    ['Region', englishRegion(inspectedMeta?.region)],
     ['Country', inspectedCountry],
     ['Motif class', inspectedMeta?.motifClass ? humanizeToken(inspectedMeta.motifClass) : ''],
     ['Motif family', inspectedMeta?.family ? formatFamily(inspectedMeta.family) : ''],
@@ -972,7 +1011,7 @@ export default function Vectors({index}) {
     ['Width', reportedSize?.width ? `${format.format(reportedSize.width)} mm` : ''],
     ['Technique', inspectedMeta?.technique ? humanizeToken(inspectedMeta.technique) : ''],
     ['Coordinates', inspectedCoords],
-    ['Locator', inspectedMeta?.locator || ''],
+    ['Locator', englishCaption(inspectedMeta?.locator)],
     ['Geometry', inspectedSvgStats],
     ['Collection', inspectedGroup?.label || inspectedRecord[2]]
   ].filter(([, value]) => Boolean(value)) : [];
@@ -1023,7 +1062,7 @@ export default function Vectors({index}) {
             </ul>
           </div>
         </details>
-        <button type="button" className="vector-sketch-launch" onClick={() => setSketchOpen(true)}>
+        <button type="button" className="vector-sketch-launch" disabled={waiting} onClick={() => setSketchOpen(true)}>
           Sketch / SVG
         </button>
       </div>
@@ -1040,7 +1079,7 @@ export default function Vectors({index}) {
         <label htmlFor="vector-group"><span className="catalogue-sr-only">Collection</span>
           <select id="vector-group" value={group} onChange={event => { setGroup(event.target.value); setPage(0); }}>
             <option value="">All collections ({format.format(index.total)})</option>
-            {index.groups.map(item => <option key={item.key} value={item.key}>{item.label} ({format.format(item.count)})</option>)}
+            {groups.map(item => <option key={item.key} value={item.key}>{item.label} ({format.format(item.count)})</option>)}
           </select>
         </label>
         <label htmlFor="vector-country"><span className="catalogue-sr-only">Country</span>
@@ -1107,7 +1146,24 @@ export default function Vectors({index}) {
         <button type="button" onClick={clearSimilarity}>Clear similarity</button>
       </div>
     )}
-    {waitingMeta ? <p role="status">Loading vector metadata…</p> : <>
+    {(indexError || metaError) && <div className="catalogue-alert" role="alert">
+      <p>{indexError ? 'The vector list could not be loaded. Downloads are still available.' : 'Vector details and filters could not be loaded.'}</p>
+      <button type="button" onClick={() => {
+        if (indexError) retryIndex();
+        if (metaError) retryMetadata();
+      }}>Retry</button>
+    </div>}
+    {blocked ? null : loading ? <>
+      <p className="vector-loading" role="status">
+        {!loadedIndex ? 'Loading vectors…' : !metadata && !metaError ? 'Loading vector details…' : needsSearch ? 'Searching vectors…' : 'Ranking vectors…'}
+      </p>
+      <div className="vector-grid vector-skeleton" aria-hidden="true">
+        {Array.from({length: pageSize}, (_, i) => <div className="vector-skeleton-card" key={i}>
+          <span className="vector-thumb"/>
+          <span className="vector-caption"/>
+        </div>)}
+      </div>
+    </> : <>
       <Pagination idPrefix="vectors-top" page={safePage} pageCount={pageCount} total={sorted.length} onPageChange={setPage} announce/>
       {failed.length > 0 && <div className="catalogue-alert" role="alert">
         <p>Some previews could not be loaded.</p>
@@ -1219,7 +1275,7 @@ export default function Vectors({index}) {
               </div>
               {showLayout && <>
                 <select aria-label="Selected drawing in image" value={inspectedId} onChange={event => pivotInspector(event.target.value)}>
-                  {layout.items.map(({id}, i) => <option key={id} value={id}>{i + 1}. {recordMap.get(id)[1]}</option>)}
+                  {layout.items.map(({id}, i) => <option key={id} value={id}>{i + 1}. {englishCaption(recordMap.get(id)[1])}</option>)}
                 </select>
                 <p>The box marks the selected drawing. Positions are in source image pixels. One image can combine carvings from several rocks.</p>
               </>}
