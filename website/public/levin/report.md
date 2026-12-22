@@ -1,28 +1,28 @@
 # Petroglyphs as minds
 
-## Findings after round 2, 2 December 2026
+## Second round of tests · 2 December 2026
 
-We completed two rounds. The manuscript states that the same author recorded the null model and criteria before each round, on the day of analysis, in `preregistrering.json` and `preregistrering-2.json`. The figures below come from the report. The PDF does not include the two results files, `helleristingar-som-sinn-resultat.json` and `helleristingar-som-sinn-resultat-runde2.json`, or the registrations as attachments. [Read the manuscript with nine figures in English](helleristingar-som-sinn.pdf).
+Across the drawings we studied, ships kept similar proportions even when their direction varied. Ships tended to lie keel down and to share an axis with other elongated marks on the same surface. The rock itself or the observer’s viewpoint could explain this alignment.
 
-In later exploratory analyses we tested predictions on [174 ship outlines](https://petroglyf.iverfinne.no/levin/#skipskant), compared [two media at Engelstrup](https://petroglyf.iverfinne.no/levin/#engelstrup) and followed [the same pairs of ships across two records](https://petroglyf.iverfinne.no/levin/#registratorpar). We have yet to collect copies made after an imposed disturbance. [Experiment plan](kopiprove.md).
+[Read the manuscript with nine figures (PDF, 11 pages)](petroglyphs-as-minds.pdf).
 
-![Figure 33. The light cone of the ship form](figurar/33-kjegla-til-skipsforma.png)
+In later exploratory analyses we tested predictions on [174 ship outlines](https://petroglyf.iverfinne.no/levin/#skipskant), compared [two media at Engelstrup](https://petroglyf.iverfinne.no/levin/#engelstrup) and followed [the same pairs of ships across two records](https://petroglyf.iverfinne.no/levin/#registratorpar). We have yet to collect copies made after an imposed disturbance. [Experiment plan](experiment-plan.md).
 
-The ship form maintains its proportions. Its direction varies. Elongated marks on a surface share a common axis, and ships tend to lie keel down. The rock or the viewing position could explain the alignment.
+[![Figure 33. The light cone of the ship form](figurar/33-kjegla-til-skipsforma.png)](figurar/33-kjegla-til-skipsforma.png)
 
 | Test | Finding |
 |---|---|
 | 1 Shape space | Passed. With neighbours restricted to other sites, the neighbour distance is 0.876 of the null value. |
 | 2 Set point on the surface | Weak and unconfirmed. Rho is 0.03 in rubbings and 3D records (p = 0.052) and 0.06 in tracings. |
 | 3 Means | Passed. After removing duplicates, b = 0.080 for proportion and 0.186 for stroke width. |
-| 4 Repair | Untested in actual bearers. |
+| 4 Repair | We have yet to test whether copyists correct a change to the keel. |
 | 5 Economy | Passed. With folds by site, the margin is 0.212. |
 | 6 Alignment | Ships lie parallel (0.60). Other elongated marks share this frame of reference. We found no common direction for the heavier end. |
 | 7 Origin | Untested. |
 
 ### The same drawing twice
 
-![Figure 29. The same drawing twice](figurar/29-same-teikning-to-gonger.png)
+[![Figure 29. The same drawing twice](figurar/29-same-teikning-to-gonger.png)](figurar/29-same-teikning-to-gonger.png)
 
 We found 335 pairs of sheets showing the same drawing in two scans or crops. The same criteria gave 0 matches across sites. This made 280 of 3,849 sheets redundant. They contain 6% of the ship figures. The results for shape space, economy and means hold without them.
 
@@ -30,7 +30,7 @@ The automated search found 0 reliable repetitions of the same figure across 522 
 
 ### Alignment on the surface
 
-![Figure 30. Alignment after accounting for the recorder](figurar/30-binding-utan-registrator.png)
+[![Figure 30. Alignment after accounting for the recorder](figurar/30-binding-utan-registrator.png)](figurar/30-binding-utan-registrator.png)
 
 Round 1 compared figures shuffled across sheets. That null model picks up how the recorder oriented the sheet. Random orientation gives 0. On the same sheet, ships scored 0.60 [0.51, 0.69] in tracings and 0.40 [0.23, 0.59] in well-defined figures from rubbings and 3D records (189 pairs). Human figures scored 0.76, all elongated marks 0.16 and round blobs 0.07 [−0.05, 0.21].
 
@@ -40,13 +40,13 @@ At equal elongation, ship–ship pairs scored 0.64 and ships paired with other e
 
 ### Reach across the surface
 
-![Figure 31. Reach across the surface](figurar/31-rekkjevidd-paa-flata.png)
+[![Figure 31. Reach across the surface](figurar/31-rekkjevidd-paa-flata.png)](figurar/31-rekkjevidd-paa-flata.png)
 
 Rubbings and 3D records met the registered criterion of a decline, with b = −0.038 [−0.056, −0.020] per doubling of distance. We have withdrawn that conclusion. The figures in these media are patches of texture, with a median of 4 to 5 pieces per figure. Only a quarter are well defined. In tracings, b = −0.018 [−0.057, 0.017] for ships and −0.039 [−0.056, −0.023] for all elongated marks. The decline for ships remains uncertain.
 
 ### Direction
 
-![Figure 32. Direction varies freely](figurar/32-retninga-er-fri.png)
+[![Figure 32. Direction varies freely](figurar/32-retninga-er-fri.png)](figurar/32-retninga-er-fri.png)
 
 Chirality survives rotation of the sheet provided the sheet is never reflected. Of 1,648 ships, 50.4% [47.9, 52.8] have their heavier end on the right. On the same sheet, 51.1% of pairs point the same way, against 49.9% after shuffling (p = 0.17). No distance class, from the same sheet to over 100 km, exceeds chance. In tracings the keels point the same way on the sheet (R 0.71 against 0.34). In rubbings and 3D records we cannot distinguish up from down (0.34 against 0.34).
 
@@ -93,3 +93,10 @@ After the manuscript we also tested whether the Aspeberget curve transferred to 
 3. Mark the bow by hand on 100 ships and compare it with the heavier end.
 4. Test repair in chains of copies made by people and AI models.
 5. Test origin once comparable traces from outside the Nordic region have been vectorised.
+
+## Analysis records
+
+The manuscript says the same author recorded the null model and criteria before each round, on the day of analysis. The figures here come from the report. The PDF omits the four files listed below.
+
+* Round 1 registration and results — `preregistrering.json` and `helleristingar-som-sinn-resultat.json`
+* Round 2 registration and results — `preregistrering-2.json` and `helleristingar-som-sinn-resultat-runde2.json`

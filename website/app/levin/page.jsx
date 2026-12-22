@@ -39,21 +39,21 @@ export default function Page() {
           <div>
             <p>The decisive test still lies ahead. We plan to bend the same keel upwards in one drawing and downwards in another, leaving a third unchanged. People and AI systems will make separate chains of copies. Each copyist will see only the previous drawing.</p>
             <p>If the original curvature acts as a <strong>set point</strong>, both bends should move closer to it when the surrounding strokes form a complete ship than when we shuffle them. The unchanged keel should remain stable.</p>
-            <p><a href="#kopiprove">Try bending the Engelstrup keel</a> · <a href="/levin/kopiprove.md">Experiment plan</a></p>
+            <p><a href="#kopiprove">Try bending the Engelstrup keel</a> · <a href="/levin/experiment-plan/">Experiment plan</a></p>
           </div>
           <figure className="lv-figure lv-protocol-figure">
             <img src="/levin/figurar/tre-startformer.svg" width="420" height="225" alt="Three versions of the Engelstrup keel share the same endpoints. One bends up, one stays unchanged and one bends down." loading="lazy"/>
             <figcaption>The question marks show where the third copy in each chain will go. We have yet to collect any copies.</figcaption>
           </figure>
         </div>
-        <p>Levin’s <strong>cognitive light cone</strong> describes how far an agent’s goals extend through space and time. Before we can measure the reach of a correction in kilometres or years, we need to see both a deviation in the rock and a later response. <a href="/levin/lyskjegle.md">Read about the goal, its bearer and its reach</a>.</p>
+        <p>Levin’s <strong>cognitive light cone</strong> describes how far an agent’s goals extend through space and time. Before we can measure the reach of a correction in kilometres or years, we need to see both a deviation in the rock and a later response. <a href="/levin/light-cone/">Read about the goal, its bearer and its reach</a>.</p>
         <details className="lv-round-details"><summary>Explore the set point and three competing explanations</summary>
           <p>The unchanged keel shows how much copies drift on their own. Shuffling the surrounding strokes shows how much a copyist smooths the same keel when the ship is hard to recognise. Two readers will measure each copy independently. On the rock, both the surface and the person recording the carving may have shaped the line we see.</p>
           <figure className="lv-figure lv-protocol-figure">
             <img src="/levin/figurar/fotavtrykk-og-retting.svg" width="420" height="172" alt="The footprint is measured from the centre of the distribution of ship traces. The reach of a correction remains unknown." loading="lazy"/>
             <figcaption>90% of the 6,306 ship traces lie within 341 km of their centre. How far a correction can travel across hands, places or time remains an open question.</figcaption>
           </figure>
-          <figure className="lv-figure lv-method-plate"><a href="/levin/helleristingar-som-sinn.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Three ways to interpret a carving, a possible feedback loop and three alternatives involving drift, physical constraints and the recording process." loading="lazy"/></a>
+          <figure className="lv-figure lv-method-plate"><a href="/levin/petroglyphs-as-minds.pdf#page=2"><img src="/levin/figurar/22-forma-er-agenten.png" width="2880" height="2104" alt="Three ways to interpret a carving, a possible feedback loop and three alternatives involving drift, physical constraints and the recording process." loading="lazy"/></a>
             <figcaption>Figure 1 in the manuscript and Figure 22 in the project. The arrows show how a correction might work if the form has a set point.</figcaption>
           </figure>
           <p><a href="https://doi.org/10.3389/fnsys.2022.768201">Levin on the light cone, Figure 4D</a> · <a href="https://doi.org/10.1007/s13752-025-00524-5">Mind Everywhere, part two</a> · <a href="https://doi.org/10.3390/philosophies11050161">Ingressing Minds</a></p>

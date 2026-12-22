@@ -72,8 +72,20 @@ for (const route of ['', 'view/', 'forms-frame/', 'reconstructions/', 'catalogue
 }
 const article = readFileSync('out/levin/index.html','utf8');
 assert(article.includes('Petroglyphs as minds') && !article.includes('Helleristingar som sinn'));
-assert(html.includes('href="/levin/"') && html.includes('href="/levin/helleristingar-som-sinn.pdf"'));
-assert(existsSync('out/levin/helleristingar-som-sinn.pdf'));
+assert(html.includes('href="/levin/"') && html.includes('href="/levin/petroglyphs-as-minds.pdf"'));
+assert(existsSync('out/levin/petroglyphs-as-minds.pdf'));
+for (const note of ['experiment-plan', 'light-cone', 'report']) {
+  const page = readFileSync('out/levin/' + note + '/index.html', 'utf8');
+  assert(article.includes('href="/levin/' + note + '/"'));
+  assert(page.includes('<html lang="en">') && page.includes('<article><h1>'));
+  assert(page.includes('href="/levin/' + note + '.md"') && existsSync('out/levin/' + note + '.md'));
+  if (note !== 'light-cone') assert(page.includes('<table>'), 'Expected a native data table in ' + note);
+  if (note === 'report') {
+    const figures = [...page.matchAll(/<img src="(\/levin\/figurar\/[^"]+\.png)"/g)];
+    assert.equal(figures.length, 5);
+    for (const [,src] of figures) assert(existsSync('out' + src));
+  }
+}
 assert(html.includes('href="/catalogue/?kind=uk"') && html.includes('href="/vectors/?country=GB"'));
 for (const id of ['allen-1883-388-2-1524-605','wood-martin-1887-332-2-1113-2232','nordin-1911-155-1-231-673']) {
   assert(html.includes('href="/vectors/?inspect='+id+'&amp;layout=1"') && placementIndex.has(id));

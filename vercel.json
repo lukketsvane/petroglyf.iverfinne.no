@@ -5,6 +5,10 @@
   "outputDirectory": "website/out",
   "trailingSlash": true,
   "redirects": [
+    {"source": "/levin/helleristingar-som-sinn.pdf", "destination": "/levin/petroglyphs-as-minds.pdf", "permanent": true},
+    {"source": "/levin/RAPPORT.md", "destination": "/levin/report.md", "permanent": true},
+    {"source": "/levin/kopiprove.md", "destination": "/levin/experiment-plan.md", "permanent": true},
+    {"source": "/levin/lyskjegle.md", "destination": "/levin/light-cone.md", "permanent": true},
     {
       "source": "/",
       "has": [

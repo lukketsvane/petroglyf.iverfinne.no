@@ -22,14 +22,14 @@ export function ReportFigure({number}) {
 
 export function ReportNotes() {
   return <aside className="lv-round" aria-label="Report and figures">
-    <p><a href="/levin/helleristingar-som-sinn.pdf">Read the manuscript dated 2 December 2026 (PDF, 11 pages)</a></p>
+    <p><a href="/levin/petroglyphs-as-minds.pdf">Read the manuscript dated 2 December 2026 (PDF, 11 pages)</a></p>
     <p>The manuscript interprets stable proportions as a sign of regulation. Whether the form recovers after a disturbance remains an untested prediction. The manuscript states that the same author recorded both sets of analysis criteria on the day of analysis. The PDF describes the results files and registrations without including them.</p>
     <details className="lv-round-details"><summary>Figure 33 and the controls from round 2</summary>
       <ReportFigure number={33}/>
       <p>In the first round we shuffled figures between sheets. This control picked up how the sheets were oriented. Rubbings and 3D records also yielded up to 24 patches of surface texture per sheet. For the control using well-defined figures, we allowed at most four pieces and required the largest to contain at least 85% of the ink.</p>
       <div className="lv-plates">{[29, 30, 31, 32].map(n => <ReportFigure key={n} number={n}/>)}</div>
     </details>
-    <a href="/levin/RAPPORT.md">Read the report on both rounds</a>
+    <a href="/levin/report/">Read the report on both rounds</a>
   </aside>;
 }
 

@@ -1,0 +1,62 @@
+.lv-note {
+  max-width: 760px;
+  padding: 0 clamp(16px, 5vw, 48px) calc(54px + env(safe-area-inset-bottom));
+  margin: auto;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.lv-note header, .lv-note nav {
+  display: flex;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.lv-note header { justify-content: space-between; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.lv-note nav { margin-top: 40px; flex-direction: column; align-items: start; border-top: 1px solid var(--rule); font-size: 16px; }
+.lv-note :is(header, nav) a { display: inline-flex; align-items: center; min-height: 44px; }
+.lv-note h1 { max-width: none; margin: 34px 0 22px; font-size: clamp(38px, 5.3vw, 64px); line-height: 1.04; }
+.lv-note h2, .lv-note h3 { max-width: none; margin: 40px 0 12px; }
+.lv-note h2 { font-size: clamp(29px, 3.2vw, 40px); }
+.lv-note h1 + h2 { margin-top: 0; color: var(--secondary); font: inherit; letter-spacing: 0; }
+.lv-note h3 { font: 400 clamp(25px, 3vw, 34px)/1.12 Georgia, serif; letter-spacing: -.03em; }
+.lv-note article a { color: #ffa38f; }
+.lv-note code { color: #d6d6d6; font-size: .88em; }
+.lv-note ul { padding-left: 1.25em; }
+.lv-note li { margin: .6em 0; }
+.lv-note img { display: block; height: auto; width: 100%; margin: 28px 0; }
+.lv-note table { width: 100%; margin: 22px 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; font-size: .92em; line-height: 1.45; }
+.lv-note th, .lv-note td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.lv-note th { background: #18191b; font-weight: 600; }
+.lv-note :is(th, td):first-child { width: 27%; }
+@media(max-width:520px) {
+  .lv-note th, .lv-note td { padding: 10px 5px; }
+  .lv-note table:has(th:nth-child(4)) { font-size: clamp(12px, 3.6vw, 15px); }
+}
+
+@media print {
+  @page study-note { margin: 15mm; }
+  html:has(.lv-note) { page: study-note; }
+  html:has(.lv-note), body:has(.lv-note), .pg-page:has(.lv-note), .lv-page:has(.lv-note) {
+    position: static;
+    overflow: visible;
+    height: auto;
+    background: white;
+    color: black;
+    color-scheme: light;
+    animation: none;
+    --secondary: #333;
+    --rule: #999;
+  }
+  body:has(.lv-note) :is(.pg-bar, .pg-skip), .lv-note :is(header, nav) { display: none; }
+  .lv-note { max-width: none; font-size: 11pt; line-height: 1.45; padding: 0; }
+  .lv-note h1 { font-size: 27pt; margin: 0 0 8pt; }
+  .lv-note h2, .lv-note h3 { font-size: 17pt; margin: 16pt 0 6pt; }
+  .lv-note :is(h1, h2, h3) { break-after: avoid; }
+  .lv-note :is(img, tr) { break-inside: avoid; }
+  .lv-note :is(th, td) { padding-block: 5pt; }
+  .lv-note th { background: white; }
+  .lv-note code, .lv-page .lv-note article a { color: black; }
+  .lv-note img { object-fit: contain; max-height: 148mm; margin: 6pt 0; }
+}

@@ -257,7 +257,7 @@ export default function Page() {
           <p>A crack crosses the keel of a ship. Where would you make the next cut? Compare two records of a Danish carving, then try changing the curve of its hull.</p>
           <div className="pr-actions">
             <Link href="/levin/" prefetch={false}>Explore the study <span aria-hidden="true">→</span></Link>
-            <a href="/levin/helleristingar-som-sinn.pdf">Read the PDF · 11 pages</a>
+            <a href="/levin/petroglyphs-as-minds.pdf">Read the PDF · 11 pages</a>
           </div>
         </div>
         <img src="/levin/figurar/engelstrup-grafikk.webp" alt="Two ships, crew marks and human figures at Engelstrup, Denmark."/>

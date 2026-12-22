@@ -58,6 +58,6 @@ export default function Kopiprove() {
       </svg>
       <figcaption>The dashed line shows the keel as we traced it. The solid line shows the starting shape you chose. The largest shift up or down is 4% of the distance between the ends of the keel.</figcaption>
     </figure>
-    <p>In the planned test, each copyist sees only the previous drawing. Does the keel return more readily to its original curvature when the strokes around it still form a ship? <a href="/levin/kopiprove.md">Read the experiment plan</a>.</p>
+    <p>In the planned test, each copyist sees only the previous drawing. Does the keel return more readily to its original curvature when the strokes around it still form a ship? <a href="/levin/experiment-plan/">Read the experiment plan</a>.</p>
   </section>;
 }

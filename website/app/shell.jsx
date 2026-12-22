@@ -23,7 +23,7 @@ const sectionOf = path => {
   if (p.startsWith('/reconstructions')) return 'reconstructions';
   if (p === '/catalogue') return 'catalogue';
   if (p.startsWith('/vectors')) return 'vectors';
-  if (p === '/research' || p === '/levin') return 'research';
+  if (p === '/research' || p === '/levin' || p.startsWith('/levin/')) return 'research';
   return null;
 };
 const remembered = () => { try { return JSON.parse(sessionStorage.getItem(MEMORY)) || {}; } catch { return {}; } };
@@ -59,7 +59,7 @@ export default function Shell({ atlas, children }) {
   // Remember where each tab was left, so returning to it resumes there.
   const leave = (e, name) => {
     if (name === section) {
-      if (trim(pathname) !== '/levin') e.preventDefault();
+      if (section !== 'research' || trim(pathname) === '/research') e.preventDefault();
       return;
     }
     if (!section || section === 'map' || section === 'research') return;
