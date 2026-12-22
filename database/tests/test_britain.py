@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from research import britain, public_catalogue, source_observations
+from research import britain, public_catalogue, source_observations, uk_measurements
 from scripts.append_britain import append
 
 
@@ -27,6 +27,7 @@ class BritishSurveys(unittest.TestCase):
             self.assertEqual(len(keys), 4613)
             with ZipFile(bundle) as z:
                 info = json.loads(z.read('metadata.json'))
+                features = list(csv.DictReader(io.StringIO(z.read('panel-features.csv').decode())))
                 records, counts = (list(csv.DictReader(io.StringIO(z.read(f).decode())))
                                    for f in ('records.csv', 'panel-counts.csv'))
             self.assertEqual(sum(s['records'] for s in info['surveys']), len(records))
@@ -37,6 +38,12 @@ class BritishSurveys(unittest.TestCase):
             self.assertEqual({row[0] for row in view}, keys)
             self.assertEqual(sum(row[3]['linked_panels'] for row in view), 856)
             self.assertEqual(sum(len(row[3]['panel_counts']) for row in view), len(counts))
+            self.assertEqual(sum(len(row[3]['panel_features']) for row in view), len(features))
+            self.assertEqual(len(features), 5379)
+            self.assertEqual(sum(bool(row[3]['reported_rock_type']) for row in view), 433)
+            self.assertEqual(sum(bool(row['reported_rock_type']) for row in records), 433)
+            self.assertEqual(sum(row['reported_protection'] == 'Scheduled' for row in records), 21)
+            self.assertEqual(sorted(int(r['reported_stones']) for r in records if r['reported_stones']), [2, 2, 2, 6])
             self.assertEqual({row[3]['name_cy'] for row in view}, {r['name_cy'] for r in records})
             self.assertFalse({'longitude', 'latitude', 'canmore_id', 'easting', 'northing'} & records[0].keys())
             sites = {r['observation_id'] for r in records if r['record_kind'] == 'rock_art_site'}
@@ -45,6 +52,7 @@ class BritishSurveys(unittest.TestCase):
             self.assertLessEqual(set(parents), sites)
             self.assertEqual(len(counts), 4432)
             self.assertEqual({c['panel_observation_id'] for c in counts}, keys - sites)
+            self.assertEqual({r['panel_observation_id'] for r in features}, keys - sites)
             self.assertTrue(all(int(c['reported_count']) > 0 for c in counts))
             self.assertEqual({r['nation'] for r in records}, {'Scotland', 'Northern Ireland', 'England', 'Wales'})
             self.assertEqual(sum(r['nation'] == 'England' for r in records), 462)
@@ -57,6 +65,42 @@ class BritishSurveys(unittest.TestCase):
             self.assertEqual(public_catalogue.export(db, b'x' * 32, root)['total'], len(keys))
             with (root / 'catalogue.csv').open() as stream:
                 self.assertEqual({r['observation_id'] for r in csv.DictReader(stream)}, keys)
+
+    def test_qualified_statement_units_and_links(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'britain.zip'
+            britain.public_bundle(path)
+            view = {r[0]: r[3] for r in json.loads(path.with_suffix('.json').read_bytes())}
+            tables, sites = {}, set()
+            with ZipFile(path) as z:
+                meta = json.loads(z.read('metadata.json'))
+                for key, columns in uk_measurements.COLUMNS.items():
+                    content = z.read(key.replace('_', '-') + '.csv').decode()
+                    rows = tables[key] = list(csv.DictReader(io.StringIO(content)))
+                    self.assertEqual(tuple(rows[0]), columns)
+                    self.assertEqual(len(rows), meta['site_details'][key])
+                    self.assertEqual(len(rows), sum(len(data[key]) for data in view.values()))
+                    for row in rows:
+                        parent = row['site_observation_id']
+                        sites.add(parent)
+                        self.assertIn(view[parent]['survey'], ('NHLE', 'Cadw'))
+                        item = {k: int(v) if k in uk_measurements.NUMBERS else v for k, v in row.items()
+                                if k != 'site_observation_id' and v}
+                        self.assertIn(item, view[parent][key])
+            self.assertEqual(len(sites), meta['sites_with_details'])
+            self.assertEqual({view[k]['survey'] for k in sites}, {'NHLE', 'Cadw'})
+            reports = tables['cup_reports']
+            self.assertTrue(any(r['qualifier'] == 'alternatives' and (r['low'], r['high']) == ('9', '10')
+                                for r in reports))
+            for r in reports:
+                self.assertEqual(bool(r['reported_count']), r['qualifier'] == 'exact')
+                self.assertEqual(bool(r['estimate']), r['qualifier'] == 'approximate')
+                self.assertEqual(bool(r['low']), r['qualifier'] in ('range', 'alternatives', 'at_least', 'more_than'))
+                self.assertEqual(bool(r['high']), r['qualifier'] in ('range', 'alternatives', 'up_to', 'at_most'))
+            uk_measurements.verify_parents(tables)
+            tables['cup_measurements'][0]['site_observation_id'] = 'a' * 32
+            with self.assertRaisesRegex(ValueError, 'cup_report_id'):
+                uk_measurements.verify_parents(tables)
 
     def test_append_preserves_historical_ids_and_is_idempotent(self):
         with TemporaryDirectory() as tmp:

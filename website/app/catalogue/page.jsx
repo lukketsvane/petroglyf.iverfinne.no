@@ -12,6 +12,7 @@ export default function Page() {
   }
   const surveys = [
     {kind: 'uk', label: 'UK sites and panels', file: 'britain.json'},
+    {kind: 'ireland', label: 'Irish motifs and groups', file: 'ireland.json'},
     {kind: 'bohuslan', label: 'Bohuslän counts', file: 'bohuslan.json'}
   ].map(view => {
     const records = JSON.parse(readFileSync(join(process.cwd(), 'public', 'catalogue-data', view.file), 'utf8'));

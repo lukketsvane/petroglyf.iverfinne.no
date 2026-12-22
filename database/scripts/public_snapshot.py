@@ -17,7 +17,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research import bohuslan, public_catalogue
+from research import bohuslan, ireland, public_catalogue, uk_measurements
 from research.catalog import ATLAS, read_json, require, sha256 as file_hash
 from scripts.build_vector_rich_metadata import METADATA_KEYS
 from scripts.vector_archive import svg, write_archive
@@ -29,8 +29,10 @@ FIELDS = ('country', 'region', 'site', 'family', 'motif_class', 'period', 'techn
 COLUMNS = ['id', 'label', 'collection', *FIELDS, 'view_box', 'path_d', 'fill_rule', 'svg_sha256']
 GEOMETRY = pa.schema([(key, pa.string()) for key in COLUMNS] +
                      [('date_from', pa.int32()), ('date_to', pa.int32())])
-TABLES = ('catalogue', 'tracings', 'britain_records', 'britain_panel_counts', 'bohuslan_counts', 'bohuslan_tracings')
-FILES = {f'{key}.parquet' for key in TABLES} | {'tracings.zip', 'britain.zip', bohuslan.BUNDLE}
+TABLES = ('catalogue', 'tracings', 'britain_records', 'britain_panel_counts', 'britain_panel_features',
+          'bohuslan_counts', 'bohuslan_tracings', 'ireland_observations',
+          *(f'britain_{k}' for k in uk_measurements.COLUMNS))
+FILES = {f'{key}.parquet' for key in TABLES} | {'tracings.zip', 'britain.zip', bohuslan.BUNDLE, ireland.BUNDLE}
 
 
 def public_table(source, destination):
@@ -55,26 +57,89 @@ def public_table(source, destination):
 def british_tables(source, out, catalogue):
     copyfile(source / 'britain.zip', out / 'britain.zip')
     with ZipFile(out / 'britain.zip') as z:
-        require(sorted(z.namelist()) == ['metadata.json', 'panel-counts.csv', 'records.csv'],
-                'Unexpected British survey bundle')
+        members = ['metadata.json', 'panel-counts.csv', 'panel-features.csv', 'records.csv']
+        details = {k: k.replace('_', '-') + '.csv' for k in uk_measurements.COLUMNS}
+        require(sorted(z.namelist()) == sorted([*members, *details.values()]), 'Unexpected British survey bundle')
         info = json.loads(z.read('metadata.json'))
+        panels, sites = set(), set()
         for filename, target, field in [('records.csv', 'britain_records', 'records'),
-                                        ('panel-counts.csv', 'britain_panel_counts', 'count_rows')]:
+                                        ('panel-counts.csv', 'britain_panel_counts', 'count_rows'),
+                                        ('panel-features.csv', 'britain_panel_features', 'feature_rows')]:
             reader = csv.DictReader(StringIO(z.read(filename).decode('utf-8')))
-            schema = pa.schema([(k, pa.int64() if k == 'reported_count' else pa.string()) for k in reader.fieldnames])
+            numeric = ('reported_count', 'reported_stones')
+            schema = pa.schema([(k, pa.int64() if k in numeric else pa.string()) for k in reader.fieldnames])
             rows = []
             for record in reader:
                 if field == 'records':
                     require(catalogue.get(record['observation_id']) == record['record_kind'],
                             'Unlinked British survey record')
+                    if record['record_kind'] == 'rock_art_surface':
+                        panels.add(record['observation_id'])
+                    elif record.get('nation') in ('England', 'Wales'):
+                        sites.add(record['observation_id'])
+                    if record.get('reported_stones'):
+                        record['reported_stones'] = int(record['reported_stones'])
+                        require(record['reported_stones'] > 1 and record['nation'] == 'Northern Ireland',
+                                'Unexpected stone group')
                 else:
-                    require(catalogue.get(record['panel_observation_id']) == 'rock_art_surface',
-                            'Unlinked British survey count')
+                    require(record['panel_observation_id'] in panels, 'Unlinked British panel detail')
+                if field == 'count_rows':
                     record['reported_count'] = int(record['reported_count'])
                     require(record['reported_count'] > 0, 'Invalid survey count')
+                if field == 'feature_rows':
+                    require(record['feature_group'] and record['reported_feature'], 'Invalid panel feature')
                 rows.append({k: v or None for k, v in record.items()})
             require(len(rows) == info[field], 'Incorrect British survey count')
             pq.write_table(pa.Table.from_pylist(rows, schema=schema), out / f'{target}.parquet', compression='zstd')
+        tables, keys = {}, set()
+        for table, filename in details.items():
+            reader = csv.DictReader(StringIO(z.read(filename).decode()))
+            require(tuple(reader.fieldnames) == uk_measurements.COLUMNS[table], 'Unknown site detail columns')
+            schema = pa.schema([(k, pa.int64() if k in uk_measurements.NUMBERS else pa.string())
+                                for k in reader.fieldnames])
+            tables[table] = rows = []
+            for r in reader:
+                require(r['site_observation_id'] in sites and r['record_id'] not in keys, 'Unlinked site detail')
+                keys.add(r['record_id'])
+                rows.append({k: (int(v) if v and k in uk_measurements.NUMBERS else v or None) for k, v in r.items()})
+            require(len(rows) == info['site_details'][table], 'Invalid site detail count')
+            pq.write_table(pa.Table.from_pylist(rows, schema=schema), out / f'britain_{table}.parquet', compression='zstd')
+        uk_measurements.verify_parents(tables)
+
+
+def irish_table(source, out):
+    copyfile(source / ireland.BUNDLE, out / ireland.BUNDLE)
+    with ZipFile(out / ireland.BUNDLE) as z:
+        require(sorted(z.namelist()) == ['metadata.json', 'observations.csv'], 'Unexpected Irish survey bundle')
+        meta = json.loads(z.read('metadata.json'))
+        data = csv.DictReader(StringIO(z.read('observations.csv').decode()))
+        require(tuple(data.fieldnames) == ireland.PUBLIC, 'Unexpected Irish survey columns')
+        rows = list(data)
+    numbers = ('reported_count', *ireland.DIMENSIONS)
+    for row in rows:
+        for field in numbers:
+            row[field] = int(row[field]) if row[field] else None
+    require(len(rows) == meta['records'] and len({row['panel_id'] for row in rows}) == meta['panels'],
+            'Incorrect Irish survey totals')
+    schema = pa.schema([(k, pa.int64() if k in numbers else pa.string()) for k in ireland.PUBLIC])
+    pq.write_table(pa.Table.from_pylist(rows, schema=schema), out / 'ireland_observations.parquet', compression='zstd')
+
+
+def check_irish_links(out, catalogue):
+    rows = pq.read_table(out / 'ireland_observations.parquet').to_pylist()
+    expected = {}
+    for row in rows:
+        key, count = row['observation_id'], row['reported_count']
+        group = row['scope'] == 'explicit_group'
+        require(key not in expected and count and (count > 1 if group else count == 1)
+                and (not any(row[k] is not None for k in ireland.DIMENSIONS) if group
+                     else row['scope'] == 'measured_motif' and row['diameter_mm'] and row['diameter_mm'] > 0),
+                'Incorrect Irish survey unit')
+        kind = 'panel_motif_count' if group else 'individual_motif'
+        expected[key] = (kind, ireland.LABELS[row['reported_category']], count)
+    actual = {key: (kind, label, count) for key, kind, label, count in zip(*catalogue.to_pydict().values(), strict=True)
+              if key in expected}
+    require(expected == actual, 'Unlinked or conflicting Irish observation')
 
 
 def swedish_tables(source, out):
@@ -160,7 +225,9 @@ def validate(out):
         require(file_hash(out / name) == digest, f'Snapshot hash mismatch for {name}')
     counts = {name: pq.read_metadata(out / f'{name}.parquet').num_rows for name in TABLES}
     require(counts == manifest['rows'], 'Snapshot table counts differ')
-    public_catalogue.validate_table(pq.read_table(out / 'catalogue.parquet'))
+    catalogue = pq.read_table(out / 'catalogue.parquet')
+    public_catalogue.validate_table(catalogue)
+    check_irish_links(out, catalogue)
     check_swedish_links(out)
     check_vectors(out, manifest['collections'])
     return manifest
@@ -174,6 +241,7 @@ def build(out, public=PUBLIC):
         stage.mkdir()
         catalogue = public_table(public / 'catalogue-data', stage / 'catalogue.parquet')
         british_tables(public / 'catalogue-data', stage, catalogue)
+        irish_table(public / 'catalogue-data', stage)
         swedish_tables(public / 'catalogue-data', stage)
         groups = vector_tables(public / 'vector-data', stage)
         manifest = {
@@ -182,7 +250,8 @@ def build(out, public=PUBLIC):
             'catalogue_kinds': dict(Counter(catalogue.values())),
             'collections': groups,
             'units': ('Each SVG represents a recorded drawing or outline. Catalogue rows cover multiple units. '
-                      'The two inventories can overlap. British records link to the catalogue by observation ID. '
+                      'The two inventories can overlap. UK and Irish records link to the catalogue by observation ID. '
+                      'Panel features are survey codes. Irish measurements use millimetres. '
                       'Bohuslän counts link to a subset of tracings by ID. Counts can span several surfaces '
                       'and include overlapping categories. Do not add counts to individual records.'),
             'files': {name: file_hash(stage / name) for name in sorted(FILES)},

@@ -1,6 +1,6 @@
 {
-  "total_vectors": 107620,
-  "group_count": 183,
+  "total_vectors": 108574,
+  "group_count": 191,
   "groups": {
     "achnabreck-right-1893": 2,
     "altai-kubarev-1992-wave1": 71,
@@ -13,6 +13,7 @@
     "andes-peru-wave1": 775,
     "andes-south-wave2": 501,
     "arizona-1893": 8,
+    "arizona-tusayan-1892": 18,
     "armenia-geghama-1971-wave1": 1022,
     "armenia-syunik-wave1": 879,
     "armenia-syunik-wave2": 946,
@@ -23,6 +24,7 @@
     "arnhem-gabarnmang-wave1": 879,
     "aspeberget-moyano-2025-wave1": 471,
     "australia-arnhem-spearthrowers-wave1": 85,
+    "australia-campbell-1899": 279,
     "australia-mootwingee-gtvs-wave1": 705,
     "australia-port-hedland-wave1": 1173,
     "australia-qld-sa-pilbara-wave2": 522,
@@ -41,6 +43,7 @@
     "brandberg-southern-wave1": 531,
     "brandberg-southern-wave2": 522,
     "brandberg-umuab-karoab-wave1": 954,
+    "brazil-branner-hartt": 25,
     "britain-cup-rings-1865-1895": 131,
     "britain-scotland-fermanagh-1870-1922": 131,
     "brunius-1868-wave1": 240,
@@ -48,6 +51,7 @@
     "caucasus-dagestan-1976-wave1": 187,
     "central-asia-sher1980-wave1": 253,
     "chile-hurtado-wave1": 455,
+    "denmark-bornholm-vedel": 102,
     "egypt-winkler-1938-wave1": 123,
     "england-ilkley-1879-1896": 108,
     "england-northern-1880-1887": 124,
@@ -127,8 +131,10 @@
     "pilbara-depuch-murujuga-wave1": 641,
     "roughting-linn": 1,
     "scotland-avochie-1906": 71,
+    "scotland-blackshaw-1889": 184,
     "scotland-pictish-wave1": 143,
     "scotland-pictish-wave2": 293,
+    "scotland-strathtay-1922": 179,
     "scotland-stuart-1856": 5,
     "scotland-stuart-1867": 142,
     "shfa-hi-wave1": 491,
@@ -160,6 +166,7 @@
     "siberia-zaika-angara-2012-wave1": 122,
     "simpson-1867-wave2": 65,
     "south-asia-tamil-nadu-2026-wave1": 1080,
+    "spain-pontevedra-1909": 11,
     "steward-1929-wave1": 1208,
     "stiftelsen-bohuslan-wave1": 224,
     "stow-1905": 15,
@@ -171,6 +178,7 @@
     "sweden-askum-plates": 788,
     "sweden-bohuslan-plates-a": 3954,
     "sweden-bohuslan-plates-b": 530,
+    "sweden-orust-lokeberg": 156,
     "sweden-tossene-plates": 1336,
     "table-des-marchands-1867": 1,
     "tate-1865-wave2": 14,
@@ -187,106 +195,106 @@
     "whitesea-ravdonikas-1938-wave1": 477
   },
   "category_counts": {
-    "animal": 28838,
-    "human": 20381,
-    "ship": 8250,
-    "symbol": 26478,
-    "unclassified": 23673
+    "animal": 28941,
+    "human": 20406,
+    "ship": 8267,
+    "symbol": 27142,
+    "unclassified": 23818
   },
   "supplement_category_counts": {
-    "animal": 26586,
-    "human": 18273,
-    "ship": 2930,
-    "symbol": 25739,
-    "unclassified": 14030
+    "animal": 26689,
+    "human": 18298,
+    "ship": 2947,
+    "symbol": 26403,
+    "unclassified": 14175
   },
-  "supplement_total": 87558,
+  "supplement_total": 88512,
   "countries_represented": 47,
   "top_countries": {
-    "SE": 30617,
+    "SE": 30773,
     "RU": 14336,
     "PK": 9497,
     "AM": 8176,
-    "AU": 7273,
+    "AU": 7552,
     "NA": 7211,
-    "US": 7123,
+    "US": 7141,
     "NO": 6551,
     "IT": 3358,
     "IN": 3001,
+    "GB": 1635,
     "FR": 1582,
     "PE": 1391,
-    "GB": 1272,
     "VU": 1242,
-    "ES": 862,
+    "ES": 873,
     "IE": 832,
     "ZA": 501,
+    "BR": 494,
     "CL": 482,
-    "BR": 469,
     "EG": 406,
     "AR": 365,
     "FI": 287,
     "MX": 131,
-    "LY": 123,
-    "KG": 121
+    "DK": 125,
+    "LY": 123
   },
   "embedding_dim": 128,
-  "pca_explained_variance_ratio_sum": 0.972005,
-  "pca_64_explained_variance_ratio_sum": 0.916233,
+  "pca_explained_variance_ratio_sum": 0.971993,
+  "pca_64_explained_variance_ratio_sum": 0.916277,
   "empty_masks": 0,
   "nan_count": 0,
-  "top1_mean_combined_sim": 0.719273,
-  "top1_mean_cosine_sim": 0.829279,
-  "top1_mean_soft_iou": 0.517376,
-  "top1_mean_chamfer_sim": 0.825083,
-  "top1_cross_group_count": 88346,
-  "near_duplicate_pairs_count": 29144,
-  "near_duplicate_cross_group_count": 28252,
+  "top1_mean_combined_sim": 0.719982,
+  "top1_mean_cosine_sim": 0.829902,
+  "top1_mean_soft_iou": 0.518368,
+  "top1_mean_chamfer_sim": 0.825484,
+  "top1_cross_group_count": 89072,
+  "near_duplicate_pairs_count": 30339,
+  "near_duplicate_cross_group_count": 29457,
   "cross_corpus_matches_count": 200,
   "cross_country_matches_count": 200,
-  "cross_continent_matches_count": 163,
+  "cross_continent_matches_count": 165,
   "walks": {
     "entire_corpus": {
-      "count": 107620,
-      "baseline_mean_adj_sim": 0.232027,
-      "greedy_mean_adj_sim": 0.797135,
-      "optimized_mean_adj_sim": 0.798506
+      "count": 108574,
+      "baseline_mean_adj_sim": 0.235135,
+      "greedy_mean_adj_sim": 0.797844,
+      "optimized_mean_adj_sim": 0.799228
     },
     "entire_corpus_highlight": {
       "count": 450,
-      "baseline_mean_adj_sim": 0.031955,
-      "greedy_mean_adj_sim": 0.604985,
-      "optimized_mean_adj_sim": 0.615298
+      "baseline_mean_adj_sim": 0.062357,
+      "greedy_mean_adj_sim": 0.595629,
+      "optimized_mean_adj_sim": 0.605576
     },
     "animals": {
-      "count": 28838,
-      "baseline_mean_adj_sim": 0.178706,
-      "greedy_mean_adj_sim": 0.743089,
-      "optimized_mean_adj_sim": 0.744786
+      "count": 28941,
+      "baseline_mean_adj_sim": 0.179025,
+      "greedy_mean_adj_sim": 0.743099,
+      "optimized_mean_adj_sim": 0.744788
     },
     "ships": {
-      "count": 8250,
-      "baseline_mean_adj_sim": 0.438306,
-      "greedy_mean_adj_sim": 0.819508,
-      "optimized_mean_adj_sim": 0.822462
+      "count": 8267,
+      "baseline_mean_adj_sim": 0.439232,
+      "greedy_mean_adj_sim": 0.819825,
+      "optimized_mean_adj_sim": 0.823049
     },
     "humans": {
-      "count": 20381,
-      "baseline_mean_adj_sim": 0.293058,
-      "greedy_mean_adj_sim": 0.766723,
-      "optimized_mean_adj_sim": 0.768446
+      "count": 20406,
+      "baseline_mean_adj_sim": 0.293765,
+      "greedy_mean_adj_sim": 0.766785,
+      "optimized_mean_adj_sim": 0.768485
     },
     "symbols": {
-      "count": 26478,
-      "baseline_mean_adj_sim": 0.411997,
-      "greedy_mean_adj_sim": 0.809123,
-      "optimized_mean_adj_sim": 0.81093
+      "count": 27142,
+      "baseline_mean_adj_sim": 0.419452,
+      "greedy_mean_adj_sim": 0.811594,
+      "optimized_mean_adj_sim": 0.81333
     },
     "new_global": {
-      "count": 87558,
-      "baseline_mean_adj_sim": 0.231102,
-      "greedy_mean_adj_sim": 0.793285,
-      "optimized_mean_adj_sim": 0.794723
+      "count": 88512,
+      "baseline_mean_adj_sim": 0.234714,
+      "greedy_mean_adj_sim": 0.79412,
+      "optimized_mean_adj_sim": 0.795584
     }
   },
-  "runtime_seconds": 436.55
+  "runtime_seconds": 448.05
 }

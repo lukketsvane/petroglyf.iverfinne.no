@@ -1,0 +1,293 @@
+{
+  "source": "Barnett et al. (2024). A multiscalar methodology for holistic analysis of prehistoric rock carvings in Scotland. Supplementary file 2.",
+  "url": "https://doi.org/10.1186/s40494-024-01183-8",
+  "terms": "https://www.nature.com/articles/s40494-024-01183-8",
+  "file": "https://static-content.springer.com/esm/art%3A10.1186%2Fs40494-024-01183-8/MediaObjects/40494_2024_1183_MOESM2_ESM.zip",
+  "archive_sha256": "935c5b4f23f89d6fe251ea38e2a265bad41cce31ab90fc4224644ed14e0be11e",
+  "inputs": {
+    "MCA_Motifs_Data.csv": "dbd466f3f2d3f9114076f346e2d6d3cb0b4d77fe222997039b864e514d54b62d",
+    "MRPP_Motif_Data.csv": "8952bf95b76c59ca464e41cf290b7ec477636f3c75454eb37764fbd52cb3d450",
+    "MCA_Landscape_and_Motifs_Data.csv": "3b5b416e277e6ede657dfd719b129bacf650ba7258959efd39b635aa2bff7d1c"
+  },
+  "sha256": "0c906c5ad5ed39efee71882be7b449626a1d899db16b442f6d46c010462540a8",
+  "selected": 5379,
+  "panels": 887,
+  "groups": {
+    "Compositional subclasses": 885,
+    "Motif range": 882,
+    "Type of depiction": 1033,
+    "Motif behaviour": 950,
+    "Structural variants": 1629
+  },
+  "omitted": {
+    "nonbinary": 4,
+    "free_text": 17
+  },
+  "method": "Within the 887 published Scottish study panels, include only explicit 1 codes that agree between MCA and MRPP and, when applicable, the combined landscape table. These are parallel representations of the same source, not independent archaeological examinations. Preserve the printed categories except the typo LIMTED corrected to LIMITED. Blank cells, nonbinary data and free-text entries are omitted. There are no counts of incisions here and no new panels. One panel can carry several categories. An absent feature row does not establish physical absence. Column numbers are one-based in MCA_Motifs_Data.csv.",
+  "columns": [
+    {
+      "column": 7,
+      "group": "Type of depiction",
+      "feature": "PLANAR",
+      "header": "Type of depiction - PLANAR"
+    },
+    {
+      "column": 8,
+      "group": "Type of depiction",
+      "feature": "PLASTIC",
+      "header": "Type of depiction - PLASTIC"
+    },
+    {
+      "column": 9,
+      "group": "Type of depiction",
+      "feature": "3D",
+      "header": "Type of depiction - 3D"
+    },
+    {
+      "column": 10,
+      "group": "Compositional subclasses",
+      "feature": "SINGLE",
+      "header": "Compositional subclasses - SINGLE"
+    },
+    {
+      "column": 11,
+      "group": "Compositional subclasses",
+      "feature": "SIMPLE",
+      "header": "Compositional subclasses - SIMPLE"
+    },
+    {
+      "column": 12,
+      "group": "Compositional subclasses",
+      "feature": "CLUSTERED",
+      "header": "Compositional subclasses - CLUSTERED"
+    },
+    {
+      "column": 13,
+      "group": "Compositional subclasses",
+      "feature": "PROMINENT MOTIF",
+      "header": "Compositional subclasses - PROMINENT MOTIF"
+    },
+    {
+      "column": 14,
+      "group": "Compositional subclasses",
+      "feature": "IRREGULAR",
+      "header": "Compositional subclasses - IRREGULAR"
+    },
+    {
+      "column": 15,
+      "group": "Compositional subclasses",
+      "feature": "DISPERSED",
+      "header": "Compositional subclasses - DISPERSED"
+    },
+    {
+      "column": 16,
+      "group": "Compositional subclasses",
+      "feature": "DENSE",
+      "header": "Compositional subclasses - DENSE"
+    },
+    {
+      "column": 17,
+      "group": "Motif range",
+      "feature": "DOMINANT",
+      "header": "Motif range - DOMINANT"
+    },
+    {
+      "column": 18,
+      "group": "Motif range",
+      "feature": "LIMITED",
+      "header": "Motif range - LIMTED"
+    },
+    {
+      "column": 19,
+      "group": "Motif range",
+      "feature": "VARIED",
+      "header": "Motif range - VARIED"
+    },
+    {
+      "column": 210,
+      "group": "Motif behaviour",
+      "feature": "LINEAR ROW OF CUPS (3+)",
+      "header": "Motif behaviour - LINEAR ROW OF CUPS (3+)"
+    },
+    {
+      "column": 211,
+      "group": "Motif behaviour",
+      "feature": "CURVILINEAR ROW OF CUPS (3+)",
+      "header": "Motif behaviour - CURVILINEAR ROW OF CUPS (3+)"
+    },
+    {
+      "column": 212,
+      "group": "Motif behaviour",
+      "feature": "CLUSTER OF CUPS (3+)",
+      "header": "Motif behaviour - CLUSTER OF CUPS (3+)"
+    },
+    {
+      "column": 213,
+      "group": "Motif behaviour",
+      "feature": "CURVILINEAR / LINEAR ROW OF MINI CUPS (3+)",
+      "header": "Motif behaviour - CURVILINEAR / LINEAR ROW OF MINI CUPS (3+)"
+    },
+    {
+      "column": 214,
+      "group": "Motif behaviour",
+      "feature": "CLUSTER OF MINI CUPS (3+)",
+      "header": "Motif behaviour - CLUSTER OF MINI CUPS (3+)"
+    },
+    {
+      "column": 215,
+      "group": "Motif behaviour",
+      "feature": "GENERAL LINEARITY IN COMPOSITION",
+      "header": "Motif behaviour - GENERAL LINEARITY IN COMPOSITION"
+    },
+    {
+      "column": 216,
+      "group": "Motif behaviour",
+      "feature": "GENERAL CONVERGENCE IN COMPOSITION",
+      "header": "Motif behaviour - GENERAL CONVERGENCE IN COMPOSITION"
+    },
+    {
+      "column": 217,
+      "group": "Motif behaviour",
+      "feature": "CONVERGING ENCLOSURES",
+      "header": "Motif behaviour - CONVERGING ENCLOSURES"
+    },
+    {
+      "column": 218,
+      "group": "Motif behaviour",
+      "feature": "RADIAL DIRECTION CONSISTENCY",
+      "header": "Motif behaviour - RADIAL DIRECTION CONSISTENCY"
+    },
+    {
+      "column": 219,
+      "group": "Motif behaviour",
+      "feature": "RADIAL DIRECTION VARIATION",
+      "header": "Motif behaviour - RADIAL DIRECTION VARIATION"
+    },
+    {
+      "column": 220,
+      "group": "Motif behaviour",
+      "feature": "PARALLEL GROOVES LENGTH CONSISTENT",
+      "header": "Motif behaviour - PARALLEL GROOVES LENGTH CONSISTENT"
+    },
+    {
+      "column": 221,
+      "group": "Motif behaviour",
+      "feature": "PARALLEL GROOVES LENGTH VARIATION",
+      "header": "Motif behaviour - PARALLEL GROOVES LENGTH VARIATION"
+    },
+    {
+      "column": 222,
+      "group": "Motif behaviour",
+      "feature": "MOTIFS ENCLOSED",
+      "header": "Motif behaviour - MOTIFS ENCLOSED"
+    },
+    {
+      "column": 223,
+      "group": "Structural variants",
+      "feature": "FISSURE TRUNCATION",
+      "header": "Structural variants - FISSURE TRUNCATION"
+    },
+    {
+      "column": 224,
+      "group": "Structural variants",
+      "feature": "FISSURE AS RADIAL",
+      "header": "Structural variants - FISSURE AS RADIAL"
+    },
+    {
+      "column": 225,
+      "group": "Structural variants",
+      "feature": "FISSURE CONVERGENCE",
+      "header": "Structural variants - FISSURE CONVERGENCE"
+    },
+    {
+      "column": 226,
+      "group": "Structural variants",
+      "feature": "FISSURE ENHANCED",
+      "header": "Structural variants - FISSURE ENHANCED"
+    },
+    {
+      "column": 227,
+      "group": "Structural variants",
+      "feature": "FISSURE DIVIDING OR ENCLOSING",
+      "header": "Structural variants - FISSURE DIVIDING OR ENCLOSING"
+    },
+    {
+      "column": 228,
+      "group": "Structural variants",
+      "feature": "SOLUTION HOLE USED AS / TRANSFORMED INTO CUP",
+      "header": "Structural variants - SOLUTION HOLE USED AS / TRANSFORMED INTO CUP"
+    },
+    {
+      "column": 229,
+      "group": "Structural variants",
+      "feature": "NATURAL DEPRESSION ENCLOSED BY CUPS",
+      "header": "Structural variants - NATURAL DEPRESSION ENCLOSED BY CUPS"
+    },
+    {
+      "column": 230,
+      "group": "Structural variants",
+      "feature": "NATURAL DEPRESSION ENCLOSED BY RING",
+      "header": "Structural variants - NATURAL DEPRESSION ENCLOSED BY RING"
+    },
+    {
+      "column": 231,
+      "group": "Structural variants",
+      "feature": "NATURAL DEPRESSION ENCLOSED BY 2+ RINGS",
+      "header": "Structural variants - NATURAL DEPRESSION ENCLOSED BY 2+ RINGS"
+    },
+    {
+      "column": 232,
+      "group": "Structural variants",
+      "feature": "NATURAL DEPRESSION INTERSECTED BY MOTIF",
+      "header": "Structural variants - NATURAL DEPRESSION INTERSECTED BY MOTIF"
+    },
+    {
+      "column": 233,
+      "group": "Structural variants",
+      "feature": "NATURAL DEPRESSION IN RELATION TO MOTIF",
+      "header": "Structural variants - NATURAL DEPRESSION IN RELATION TO MOTIF"
+    },
+    {
+      "column": 234,
+      "group": "Structural variants",
+      "feature": "CONJOINED MOTIFS",
+      "header": "Structural variants - CONJOINED MOTIFS"
+    },
+    {
+      "column": 235,
+      "group": "Structural variants",
+      "feature": "SUPER-IMPOSITIONS",
+      "header": "Structural variants - SUPER-IMPOSITIONS"
+    },
+    {
+      "column": 236,
+      "group": "Structural variants",
+      "feature": "CUP-AND-RING WITH ADDITIONAL CURVILINEAR GROOVE / ARC",
+      "header": "Structural variants - CUP-AND-RING WITH ADDITIONAL CURVILINEAR GROOVE / ARC"
+    },
+    {
+      "column": 237,
+      "group": "Structural variants",
+      "feature": "INTRICATE GROOVES CONNECTING MOTIFS",
+      "header": "Structural variants - INTRICATE GROOVES CONNECTING MOTIFS"
+    },
+    {
+      "column": 238,
+      "group": "Structural variants",
+      "feature": "PANEL EDGE CONVERGENCE",
+      "header": "Structural variants - PANEL EDGE CONVERGENCE"
+    },
+    {
+      "column": 239,
+      "group": "Structural variants",
+      "feature": "PANEL EDGE MOTIF TRUNCATION",
+      "header": "Structural variants - PANEL EDGE MOTIF TRUNCATION"
+    },
+    {
+      "column": 240,
+      "group": "Structural variants",
+      "feature": "PANEL EDGE COMPOSITIONAL EFFECT",
+      "header": "Structural variants - PANEL EDGE COMPOSITIONAL EFFECT"
+    }
+  ]
+}

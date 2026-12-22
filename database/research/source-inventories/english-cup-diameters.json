@@ -1,0 +1,10 @@
+{
+  "source": "Historic England. National Heritage List for England. Scheduled Monuments. Details.",
+  "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.",
+  "sub_licences": "The same requirement for an attribution statement must be contained in any sub-licences of the Historic England Data that you grant, together with a requirement that any further sub-licences do the same.",
+  "records": 18,
+  "sha256": "7d4859c24dc7729b75e124f09436a7dd47232cced8c130cec28e09294d6555b4",
+  "source_proof_sha256": "2bea29c25db7a74251b1c15d9aea4f12aa848c3eef7ae40ef386a32962590671",
+  "method": "Additional measured cup or ring diameter facts. The subject states which physical feature was measured. The each_width_as_reported case states width across the cup, stored in the diameter field, and depth for each member. For two_central_members_across, diameter_mm is the span reported across two central cups with matching reported depth, recorded as one observation for the pair. For ringed_cup_as_reported the report gives a diameter with a ring count and leaves the dimension endpoints unspecified. The reference distinguishes a group, individual, single member, subset or explicitly printed average. The printed average interval is distinct from the range of observations at the same group. No identities follow from group quantities. Each row links to an existing English motif or local cup-group record. Measurement observations carry no additional motif or site counts."
+}

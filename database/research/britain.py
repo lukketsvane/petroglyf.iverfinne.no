@@ -1,4 +1,5 @@
 """UK survey records. Keep sites, panels and reported categories distinct."""
+from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
 import io
@@ -7,6 +8,8 @@ from pathlib import Path
 import re
 from uuid import NAMESPACE_URL, uuid5
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from . import uk_measurements
 
 
 NRHE = 'nrhe_scotland_rock_art'
@@ -137,12 +140,68 @@ def csv_data(rows):
     return stream.getvalue().encode()
 
 
+def scottish_details():
+    def read(kind, columns):
+        prefix = DIRECTORY / f'scotland-panel-{kind}'
+        proof = json.loads(prefix.with_suffix('.json').read_bytes())
+        raw = prefix.with_suffix('.csv').read_bytes().replace(b'\r\n', b'\n')
+        reader = csv.reader(io.StringIO(raw.decode()))
+        if (sha256(raw).hexdigest() != proof['sha256'] or next(reader) != ['panel_observation_id', *columns]
+                or proof.get('url', proof.get('doi')) != SOURCES[SCRAP][1]):
+            raise ValueError('Invalid Scottish panel evidence')
+        return proof, list(reader)
+
+    study, rows = read('features', ['feature_group', 'reported_feature'])
+    rock, values = read('rock', ['reported_rock_type'])
+    features = defaultdict(list)
+    valid = {(c['group'], c['feature']) for c in study['columns']}
+    for panel, group, feature in rows:
+        if (group, feature) not in valid or (group, feature) in features[panel]:
+            raise ValueError('Unknown or repeated Scottish panel feature')
+        features[panel].append((group, feature))
+    rocks = dict(values)
+    if (len(features) != study['panels'] or len(rows) != study['selected']
+            or Counter(group for _, group, _ in rows) != study['groups']
+            or rock['archive_sha256'] != study['archive_sha256']
+            or len(rocks) != len(values) or len(rocks) != rock['records']
+            or Counter(rocks.values()) != rock['counts'] or not rocks.keys() <= features.keys()):
+        raise ValueError('Incomplete Scottish panel details')
+    return features, rocks
+
+
+def northern_details(register_hash):
+    path = DIRECTORY / 'northern-ireland-context.csv'
+    data = path.read_bytes().replace(b'\r\n', b'\n')
+    proof = json.loads(path.with_suffix('.json').read_bytes())
+    rows = csv.reader(io.StringIO(data.decode()))
+    if (next(rows) != ['site_observation_id', 'reported_site_period', 'reported_protection', 'reported_group',
+                       'reported_stones'] or sha256(data).hexdigest() != proof['sha256']
+            or proof['register_sha256'] != register_hash):
+        raise ValueError('Invalid Northern Ireland register evidence')
+    records = {}
+    for key, period, protection, group, stones in rows:
+        if (key in records or not period or protection not in ('', 'Scheduled')
+                or bool(group) != bool(stones) or stones and int(stones) < 2):
+            raise ValueError('Invalid Northern Ireland register detail')
+        records[key] = (period, protection, group, int(stones) if stones else None)
+    if (len(records) != proof['records'] or sum(bool(v[1]) for v in records.values()) != proof['scheduled']
+            or sum(bool(v[3]) for v in records.values()) != proof['explicit_stone_groups']):
+        raise ValueError('Incomplete Northern Ireland register details')
+    return records
+
+
 def public_bundle(path):
     records = [('observation_id', 'record_kind', 'nation', 'region', 'name', 'number', 'source_type',
-                'site_observation_id', 'survey', 'name_cy', 'recorded_period')]
+                'site_observation_id', 'survey', 'name_cy', 'recorded_period', 'reported_rock_type',
+                'reported_protection', 'reported_group', 'reported_stones')]
     counts = [('panel_observation_id', 'category_code', 'reported_category', 'reported_count')]
+    features, rocks = scottish_details()
+    attributes = [('panel_observation_id', 'feature_group', 'reported_feature')]
+    for panel, pairs in features.items():
+        attributes.extend((panel, group, feature) for group, feature in pairs)
     site_ids, ids = set(), set()
     provenance = json.loads((DIRECTORY / 'britain-sources.json').read_bytes())
+    northern = northern_details(provenance[NISMR]['inventory_sha256'])
     for source, files in inventories():
         kind, _, _, (name,) = SOURCES[source]
         data = files[name]
@@ -159,23 +218,59 @@ def public_bundle(path):
             if source == NRHE:
                 site_ids.add(record)
             parent = public_id(NRHE, site) if source != NRHE and site in site_ids else ''
+            context = (row.get('recorded_period', ''), '', '', None)
+            if source == NISMR:
+                context = northern.pop(key)
+            period, protection, group, stones = context
             records.append((key, kind, json.loads(attrs)['nation'], row['region'], row['name'], row['number'],
-                            row['type'], parent, survey, row.get('name_cy', ''), row.get('recorded_period', '')))
+                            row['type'], parent, survey, row.get('name_cy', ''), period, rocks.get(key, ''),
+                            protection, group, stones))
             for code, category, count in json.loads(row['motifs'] or '[]'):
                 counts.append((key, code, category, count))
         if len(records) - before != provenance[source]['records']:
             raise ValueError(f'British survey record count mismatch: {source}')
+    if set(features) != {panel for panel, *_ in counts[1:]}:
+        raise ValueError('Unlinked Scottish panel details')
+    if northern:
+        raise ValueError('Unlinked Northern Ireland details')
+    registers = {prefix: ({r[0] for r in records[1:] if r[8] == provenance[source]['survey']},
+                          provenance[source]['inventory_sha256'])
+                 for prefix, source in [('english', NHLE), ('welsh', CADW)]}
+    tables = uk_measurements.tables(DIRECTORY, registers)
+    by_site = defaultdict(lambda: defaultdict(list))
+    for table, rows in tables.items():
+        for row in rows:
+            fields = {k: v for k, v in row.items() if v is not None and k != 'site_observation_id'}
+            by_site[row['site_observation_id']][table].append(fields)
     meta = {
         'records': len(records) - 1, 'count_rows': len(counts) - 1,
+        'feature_rows': len(attributes) - 1, 'reported_rock_types': len(rocks),
+        'site_details': {key: len(rows) for key, rows in tables.items()},
+        'sites_with_details': len(by_site),
+        'dimensions': 'English and Welsh support axes follow source order in millimetres. Check the extent field '
+                      'before treating a dimension as the full size. Cup statements can describe subsets of a '
+                      'rock. Only exact quantities use reported_count. The estimate, low and high fields preserve '
+                      'qualified values. Alternatives list two choices. A blank ring field is unknown. A paired '
+                      'depth belongs to the cup described by the reference field. Largest and smallest refer '
+                      'to size. A ringed cup diameter can have unspecified endpoints. Site details describe '
+                      'the existing designations and do not add new catalogue entries.',
         'units': 'One record per register entry or survey panel. Designations can cover groups, and registers '
                  'can describe the same stone. Categories on the same panel can overlap. '
                  'Reported counts already appear in the catalogue and must not be added to its totals. '
-                 'A site link is present only for an exact register ID match.',
+                 'A site link is present only for an exact register ID match. Scottish panel features are '
+                 'positive survey classifications. Missing categories or rock types are unknown. Register '
+                 'periods describe sites or designations. Stone counts describe supports. Missing '
+                 'protection information does not establish that a site lacks protection.',
         'surveys': [{k: p[k] for k in ('survey', 'source', 'terms', 'sub_licences', 'scope', 'records') if k in p}
                     for p in provenance.values()],
     }
     with ZipFile(path, 'w') as archive:
+        for table, rows in tables.items():
+            columns = uk_measurements.COLUMNS[table]
+            data = csv_data([columns, *[tuple(row[k] for k in columns) for row in rows]])
+            archive.writestr(ZipInfo(table.replace('_', '-') + '.csv'), data, compress_type=ZIP_DEFLATED)
         for name, data in [('records.csv', csv_data(records)), ('panel-counts.csv', csv_data(counts)),
+                           ('panel-features.csv', csv_data(attributes)),
                            ('metadata.json', (json.dumps(meta, ensure_ascii=False, indent=2) + '\n').encode())]:
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
     reported = {}
@@ -186,10 +281,14 @@ def public_bundle(path):
         if parent:
             linked[parent] = linked.get(parent, 0) + 1
     index = []
-    for key, kind, nation, region, name, number, description, parent, survey, welsh, period in records[1:]:
+    for (key, kind, nation, region, name, number, description, parent, survey, welsh, period, rock,
+         protection, group, stones) in records[1:]:
         detail = dict(name=name, name_cy=welsh, region=region, number=number, survey=survey, record_kind=kind,
                       source_type=description, recorded_period=period, site_observation_id=parent,
-                      panel_counts=reported.get(key, []), linked_panels=linked.get(key, 0))
+                      panel_counts=reported.get(key, []), linked_panels=linked.get(key, 0),
+                      panel_features=features.get(key, []), reported_rock_type=rock,
+                      reported_protection=protection, reported_group=group, reported_stones=stones)
+        detail.update({table: by_site.get(key, {}).get(table, []) for table in tables})
         index.append([key, nation, None, detail])
     index.sort(key=lambda r: (r[3]['name'].casefold(), r[0]))
     path.with_suffix('.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

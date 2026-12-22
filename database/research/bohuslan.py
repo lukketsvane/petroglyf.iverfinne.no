@@ -30,7 +30,8 @@ CATEGORIES = set("""
 """.split())
 LABELS = {name: name.replace('_', ' ').capitalize() for name in CATEGORIES}
 LABELS.update(human='Human figure', cup_and_ring='Cup and ring', ard='Ard (scratch plough)')
-PLATES = ('sweden-tossene-plates', 'sweden-bohuslan-plates-a', 'sweden-bohuslan-plates-b')
+PLATES = ('sweden-tossene-plates', 'sweden-bohuslan-plates-a', 'sweden-bohuslan-plates-b',
+          'sweden-orust-lokeberg')
 
 
 def inventories():

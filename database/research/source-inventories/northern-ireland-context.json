@@ -1,0 +1,16 @@
+{
+  "source": "Department for Communities, Historic Environment Division, Northern Ireland Sites and Monuments Record, December 2026.",
+  "source_page": "https://www.communities-ni.gov.uk/publications/historic-environment-digital-datasets",
+  "terms": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "input_sha256": {
+    "https://www.communities-ni.gov.uk/sites/default/files/2026-12/sites-monuments-record.zip": "86a1e324de11443d84cd62b2522613c1f2090e12edd5cca8fbe5de6a9679c787",
+    "https://www.communities-ni.gov.uk/sites/default/files/2026-12/scheduled-historic-monument-areas.zip": "50ec21579a071f18814d9c9da3d9725c535a1f1675ef74be40bc80e68440acd8"
+  },
+  "register_sha256": "50e029da138914bb99f3fa5cd1ac933216e7751374a5afdabd6cbcae2e89a9ae",
+  "records": 45,
+  "explicit_stone_groups": 4,
+  "scheduled": 21,
+  "sha256": "53cf4b64f514a5e35deb6756950165f73fd61d2bde4f7c66fab3d3df59597b52",
+  "method": "Each published NISMR identifier is checked against the unique original SMRNo, whitespace-normalised edited heading and general type. All 30 nonzero MONID values are unique. Fifteen zero values are treated as missing. General_Pe is the literal site-level period field, including uncertainty and multiple terms. It cannot date a carving. Positive Protection values are corroborated against the contemporaneous Scheduled Historic Monument Areas layer by county and exact listed SM number, allowing a compound designation. A blank means unreported. Stone-group counts use only explicit plural number words in Edited_Typ, including a findspot. Six decorated stones is preserved as a broad category. No stone or motif identities, dimensions or chronology are inferred."
+}

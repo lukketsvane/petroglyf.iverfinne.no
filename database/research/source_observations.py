@@ -17,6 +17,7 @@ from .ingest import path_geometry
 from . import ardales
 from . import bohuslan
 from . import britain
+from . import ireland
 from . import kmr_motif_counts
 from . import toro_muerto
 from . import nordbornholm
@@ -43,6 +44,7 @@ BEAST_TECHNIQUES = {
 SOURCES = {
     **bohuslan.SOURCES,
     **britain.SOURCES,
+    **ireland.SOURCES,
     "twyfelfontein_kinahan_2005": (
         "rock_art_surface",
         "https://whc.unesco.org/uploads/nominations/1255.pdf#page=136",
@@ -516,8 +518,9 @@ def inputs(archive):
     base = archive / "metadata/source-observations"
     yield from britain.inventories()
     yield from bohuslan.inventories()
+    yield from ireland.inventories()
     for source_id, (_, _, _, names) in SOURCES.items():
-        if source_id in bohuslan.SOURCES:
+        if source_id in bohuslan.SOURCES or source_id in ireland.SOURCES:
             continue
         if source_id in britain.SOURCES:
             if source_id == britain.ERA:
@@ -2753,6 +2756,7 @@ def apply(db, sources):
         load = {
             bohuslan.SOURCE: bohuslan.observations,
             **dict.fromkeys(britain.SOURCES, britain.observations),
+            **dict.fromkeys(ireland.SOURCES, ireland.observations),
             britain.ERA: era_panels,
             **dict.fromkeys(numbered_surveys.SOURCES, numbered_surveys.observations),
             "cardiel_strobel_guichon_2018": cardiel_strobel_panels,
@@ -2815,6 +2819,8 @@ def apply(db, sources):
         }[source_id]
         db.executemany("INSERT INTO source_observations VALUES (?,?,?,?,?,?,?)",
                        ((source_id, *record) for record in load(files)))
+    if ireland.SOURCES.keys() & sources.keys():
+        ireland.verify_links(db, sources)
     if {"kmr_sweden_motifs", "kmr_sweden_non_cup_motifs", "kmr_sweden_written_cup_motifs",
         "kmr_sweden_specialist_motifs", kmr_motif_counts.SOURCE} & sources.keys():
         invalid = db.execute("""

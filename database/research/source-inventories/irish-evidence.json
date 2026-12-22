@@ -1,0 +1,40 @@
+{
+  "source": "National Monuments Service, Department of Housing, Local Government and Heritage. Copyright Government of Ireland.",
+  "retrieval_date": "2026-12-22",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "source_metadata": "https://heritagedata.maps.arcgis.com/sharing/rest/content/items/e31a0f6045c146e5b33cf68a68be12b1?f=json",
+  "scope": "Derived observations from Irish national survey descriptions. Existing NMS identifiers refer to the same parent surfaces as irish_nms. Parent IDs, field offsets, hashes and source classes are internal. No points or site descriptions are included.",
+  "method": "Independent manual selection of stated count phrases and singular named motifs with individual diameters. Zero-based half-open Unicode offsets into WEB_NOTES of rock.json per ENTITY_ID, with extracted phrase ending at phrase_end and evidence ending at field_end. Every selected phrase and measurement also matches the corresponding WebNotes field in the 950-surface register after case and whitespace normalization. The two endpoints carry related versions of a register, not separate field confirmations. Quantities count a stated group, which can be a subset of a panel. Do not sum or expand them. The measured motif inventory excludes statements aggregated across several examples. One category at a parent ID never contributes both a group count and measured motifs. Physical measurements converted to millimetres. Diameter refers to the whole described motif. The cup fields refer only to the cup and are not extra motifs. Explicit rings is populated only when the phrase states the number of rings.",
+  "sources": {
+    "rock.json": {
+      "url": "https://services-eu1.arcgis.com/HyjXgkV6KGMSF3jt/arcgis/rest/services/SMROpenData/FeatureServer/0/query?f=json&where=CLASS_CODE+IN+%28%27ROCA%27%2C%27CUMS%27%2C%27PLRA%27%2C%27PATA%27%2C%27PLCU%27%2C%27PLTA%27%29&outFields=ENTITY_ID%2CCLASS_CODE%2CSMRS%2CCOUNTY%2CMONUMENT_CLASS%2CWEB_NOTES&returnGeometry=false&orderByFields=ENTITY_ID",
+      "sha256": "1a8b2c047ddf0d593ec795b1a92a5167937139111a36be8ef15a9faf2f67c563"
+    },
+    "nms.csv": {
+      "url": "https://heritagedata.maps.arcgis.com/sharing/rest/content/items/c1723d27615347f5aae767c65489de62/data",
+      "sha256": "85d31f0d1933ebf10b99f98fb5e182b218c7469be7c244dcee9be7a2e7924a6e"
+    }
+  },
+  "outputs": {
+    "irish-measured.csv": {
+      "sha256": "ccaa2e7316469fef59d27b1393158c2646890fd1192ce817967b73abf96ad83b",
+      "records": 204,
+      "categories": {
+        "cup_mark": 101,
+        "cup_and_ring": 103
+      },
+      "parents": 119
+    },
+    "irish-groups.csv": {
+      "sha256": "674bb4aafa79b91440b040a418b2f9945bc79b35deedbac7ad898a615263bf2a",
+      "records": 180,
+      "categories": {
+        "cup_mark": 132,
+        "cup_and_ring": 46,
+        "rosette": 1,
+        "spiral": 1
+      },
+      "parents": 159
+    }
+  }
+}
