@@ -42,5 +42,18 @@
       "MCA_Motifs_Data.csv": "dbd466f3f2d3f9114076f346e2d6d3cb0b4d77fe222997039b864e514d54b62d"
     },
     "inventory_sha256": "2767bacaf13eda3af78ebb83e815c9a0aa59ebafafcd955a9d5763d13bbda377"
+  },
+  "northern_ireland_smr": {
+    "survey": "NISMR",
+    "source": "Department for Communities, Historic Environment Division, Northern Ireland Sites and Monuments Record, December 2026.",
+    "terms": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "scope": "SMR entries reporting cup marking in the general or edited type. Includes findspots and unlocated records. The name column gives the edited description. No individual carving counts are inferred.",
+    "url": "https://www.communities-ni.gov.uk/publications/historic-environment-digital-datasets",
+    "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "records": 45,
+    "inputs": {
+      "https://www.communities-ni.gov.uk/sites/default/files/2026-12/sites-monuments-record.zip": "86a1e324de11443d84cd62b2522613c1f2090e12edd5cca8fbe5de6a9679c787"
+    },
+    "inventory_sha256": "50e029da138914bb99f3fa5cd1ac933216e7751374a5afdabd6cbcae2e89a9ae"
   }
 }

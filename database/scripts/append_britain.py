@@ -38,13 +38,13 @@ def append(output):
         stage = Path(path)
         source_observations.apply(db, dict(britain.inventories()))
         pending = britain.public_bundle(stage / 'britain.zip')
-        if existing & pending and not pending <= existing:
-            raise ValueError('Partial overlap with British survey IDs')
+        by_survey = defaultdict(set)
         seen = set()
         query = 'SELECT source_id, record_id, record_kind FROM source_observations JOIN external_sources USING(source_id)'
         lookup = {key: (kind, label, count) for kind, group in groups.items() for key, label, count in group}
         for source, record, kind in db.execute(query):
             key = britain.public_id(source, record)
+            by_survey[source].add(key)
             if key in seen or key in existing and lookup[key] != (kind, None, None):
                 raise ValueError('Conflicting British survey identity')
             seen.add(key)
@@ -52,6 +52,9 @@ def append(output):
                 groups[kind].append((key, None, None))
         if seen != pending:
             raise ValueError('British catalogue and survey bundle differ')
+        for survey, identities in by_survey.items():
+            if existing & identities and not identities <= existing:
+                raise ValueError(f'Partial overlap with {survey}')
         updated = catalogue.write_outputs(groups, manifest['under_review'], stage)
         for file in sorted(stage.iterdir(), key=lambda p: p.name == 'manifest.json'):
             dest = output / file.name

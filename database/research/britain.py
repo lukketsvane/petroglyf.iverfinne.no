@@ -1,4 +1,4 @@
-"""British survey records. Keep sites, panels and reported categories distinct."""
+"""UK survey records. Keep sites, panels and reported categories distinct."""
 import csv
 from hashlib import sha256
 import io
@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 NRHE = 'nrhe_scotland_rock_art'
 ERA = 'era_public_panels'
 SCRAP = 'scrap_study_panels'
+NISMR = 'northern_ireland_smr'
 SOURCES = {
     NRHE: ('rock_art_site', 'https://inspire.hes.scot/AtomService/DATA/Canmore_Points.zip',
            'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
@@ -21,10 +22,14 @@ SOURCES = {
           ('era-public-panels.csv',)),
     SCRAP: ('rock_art_surface', 'https://doi.org/10.1186/s40494-024-01183-8',
             'https://www.nature.com/articles/s40494-024-01183-8', ('scrap-study-panels.csv',)),
+    NISMR: ('rock_art_site', 'https://www.communities-ni.gov.uk/publications/historic-environment-digital-datasets',
+            'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+            ('northern-ireland-smr.csv',)),
 }
 DIRECTORY = Path(__file__).with_name('source-inventories')
 FIELDS = ('id', 'code', 'name', 'number', 'region', 'type', 'canmore_id', 'motifs')
 ROCK_ART = re.compile(r'\b(?:CUP (?:AND RING )?MARKED (?:STONE|ROCK)|PICTISH SYMBOL STONE)\b')
+NI_MARKS = re.compile(r'\bcup[ -](?:(?:and|&)[ -]ring[ -])?marked\b', re.I)
 
 
 def public_id(source, record):
@@ -45,11 +50,16 @@ def observations(files):
     seen, codes = set(), set()
     for row in rows:
         record, code, site = row['id'], row['code'], row['canmore_id']
+        pattern = r'[A-Z]{3}[0-9]{3}:[0-9]{3}' if source == NISMR else '[1-9][0-9]*'
         if (None in row or None in row.values() or not row['name'].strip() or not row['region'].strip()
-                or not re.fullmatch('[1-9][0-9]*', record) or record in seen or not code or code in codes
+                or not re.fullmatch(pattern, record) or record in seen or not code or code in codes
                 or (site and not re.fullmatch('[1-9][0-9]*', site))):
             raise ValueError(f'Invalid or repeated British survey record: {name} {record}')
-        if source == NRHE:
+        if source == NISMR:
+            if (code.replace(' ', '') != record or site or row['motifs'] or row['number']
+                    or not NI_MARKS.search(row['type'] + ' ' + row['name'])):
+                raise ValueError(f'Invalid Northern Ireland SMR record: {record}')
+        elif source == NRHE:
             if site != record or not ROCK_ART.search(row['type']) or row['motifs'] or row['number']:
                 raise ValueError(f'Invalid NRHE site: {record}')
         else:
@@ -66,7 +76,7 @@ def observations(files):
         codes.add(code)
         attrs = {k: row[k] or None for k in ('name', 'number', 'region', 'type', 'canmore_id')}
         attrs['country'] = 'GB'
-        attrs['nation'] = 'England' if source == ERA else 'Scotland'
+        attrs['nation'] = {ERA: 'England', NISMR: 'Northern Ireland'}.get(source, 'Scotland')
         if source == NRHE:
             attrs['record_url'] = f'https://www.trove.scot/place/{record}'
         if source == ERA:

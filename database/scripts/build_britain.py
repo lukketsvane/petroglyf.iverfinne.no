@@ -1,4 +1,4 @@
-"""Derive coordinate-free British inventories from the HES, ERA and ScRAP downloads."""
+"""Derive coordinate-free UK inventories from the HES, ERA, ScRAP and HED downloads."""
 import argparse
 from collections import defaultdict
 from hashlib import sha256
@@ -12,11 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research import britain as gb, source_observations as survey
 
 
-def sites(data):
+def sites(data, source):
     from io import BytesIO
     with ZipFile(BytesIO(data)) as archive:
-        encoding = archive.read('Canmore_Points.cpg').decode().strip()
-        with archive.open('Canmore_Points.dbf') as dbf:
+        scotland = source == gb.NRHE
+        name = 'Canmore_Points' if scotland else 'Sites and Monuments Record/Sites and Monuments Record'
+        encoding = archive.read(name + ('.cpg' if scotland else '.CPG')).decode().strip()
+        with archive.open(name + '.dbf') as dbf:
             header = dbf.read(32)
             n, offset, size = struct.unpack_from('<IHH', header, 4)
             fields = {}
@@ -29,13 +31,20 @@ def sites(data):
                 fields[name] = slice(start, start + field[16])
                 start += field[16]
             if size != start:
-                raise ValueError('NRHE field sizes differ from record length')
+                raise ValueError('DBF field sizes differ from record length')
             dbf.seek(offset)
             for _ in range(n):
                 row = dbf.read(size)
                 if len(row) != size:
-                    raise ValueError('Truncated NRHE database')
+                    raise ValueError('Truncated survey database')
                 if row[:1] == b'*':
+                    continue
+                if not scotland:
+                    code, description, kind, district = (row[fields[k]].decode(encoding).strip()
+                                                          for k in ('SMRNo', 'Edited_Typ', 'General_Ty', 'Council'))
+                    if gb.NI_MARKS.search(kind + ' ' + description):
+                        yield (code.replace(' ', ''), code, ' '.join(description.split()), '',
+                               district, kind, '', '')
                     continue
                 kind = row[fields['SITETYPE']].decode(encoding).strip()
                 if gb.ROCK_ART.search(kind):
@@ -85,12 +94,12 @@ def scottish_panels(files):
         raise ValueError('Missing ScRAP panel for reported categories')
 
 
-def build(nrhe, era, scrap, output):
+def build(nrhe, era, scrap, nismr, output):
     metadata = {}
 
     def save(source, label, citation, terms, scope, files, rows):
         _, url, rights, (name,) = gb.SOURCES[source]
-        records = sorted(rows, key=lambda row: int(row[0]))
+        records = sorted(rows, key=lambda row: row[0] if source == gb.NISMR else int(row[0]))
         data = gb.csv_data([gb.FIELDS, *records])
         list(gb.observations({name: data}))
         metadata[source] = {
@@ -107,7 +116,7 @@ def build(nrhe, era, scrap, output):
          'Contains Historic Environment Scotland data licensed under the Open Government Licence v3.0.',
          'Site entries classified as cup marked, cup and ring marked or Pictish symbol stones. '
          'Source uncertainties and compound classifications are retained.',
-         {'Canmore_Points.zip': data}, sites(data))
+         {'Canmore_Points.zip': data}, sites(data, gb.NRHE))
     files = {name: (era / name).read_bytes() for name in (*survey.SOURCES['era'][3], 'ERA_SPATIAL.csv',
                                                          'ERA_PROPERTIES.csv', 'ERA_PANEL_TYPES.csv')}
     save(gb.ERA, 'ERA', "England's Rock Art, Archaeology Data Service, doi:10.5284/1138794. "
@@ -124,6 +133,14 @@ def build(nrhe, era, scrap, output):
          'Source article terms apply. Only survey facts and reported counts are included.',
          'Study panels with positive counts after excluding modern damage, erasure and unspecified variants.',
          files, scottish_panels(files))
+    data = nismr.read_bytes()
+    save(gb.NISMR, 'NISMR', 'Department for Communities, Historic Environment Division, '
+         'Northern Ireland Sites and Monuments Record, December 2026.',
+         'Contains public sector information licensed under the Open Government Licence v3.0.',
+         'SMR entries reporting cup marking in the general or edited type. Includes findspots and unlocated '
+         'records. The name column gives the edited description. No individual carving counts are inferred.',
+         {'https://www.communities-ni.gov.uk/sites/default/files/2026-12/sites-monuments-record.zip': data},
+         sites(data, gb.NISMR))
     (output / 'britain-sources.json').write_bytes((json.dumps(metadata, indent=2) + '\n').encode())
     return {s: m['records'] for s, m in metadata.items()}
 
@@ -133,5 +150,6 @@ if __name__ == '__main__':
     parser.add_argument('nrhe', type=Path, help='Canmore_Points.zip')
     parser.add_argument('era', type=Path, help='Folder of ERA database CSVs')
     parser.add_argument('scrap', type=Path, help='Supplementary file 2 ZIP')
+    parser.add_argument('nismr', type=Path, help='HED sites-monuments-record.zip')
     parser.add_argument('--output', type=Path, default=gb.DIRECTORY)
     print(json.dumps(build(**vars(parser.parse_args()))))
