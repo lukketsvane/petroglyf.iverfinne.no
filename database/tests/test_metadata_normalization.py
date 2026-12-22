@@ -394,7 +394,7 @@ class LiveMetadataBundleTests(unittest.TestCase):
             self.assertEqual(gab["country"], "AU")
             self.assertEqual(gab["date_from"], -28000)
 
-        # The published corpus has 100,123 date pairs and 151 undated entries.
+        # The original corpus had 100,123 date pairs and 151 undated entries.
         # Survey illustration years are not archaeological dates.
         missing = set()
         for rec_id, row in self.meta["items"].items():
@@ -405,7 +405,15 @@ class LiveMetadataBundleTests(unittest.TestCase):
                     "Unknown",
                     f"Undated non-Unknown record {rec_id}: period={self.meta['periods'][row[5]]!r}",
                 )
-        self.assertGreaterEqual(self.meta["total"] - len(missing), 100123)
+        held = json.loads((REPO_ROOT / "database/research/tracing-holds/raa-images.json").read_bytes())
+        self.assertEqual(len(held), 17)
+        self.assertEqual({r["rights"] for r in held}, {"http://rightsstatements.org/vocab/InC/1.0/"})
+        held_ids = {key for image in held for key in image["ids"]}
+        self.assertEqual(len(held_ids), 53)
+        self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
+        # Arcà records D157 as style XX (undetermined).
+        missing.remove("naquane-naq1-d157")
+        self.assertGreaterEqual(self.meta["total"] - len(missing), 100123 - len(held_ids))
         sources = REPO_ROOT / "database" / "research" / "tracing-sources"
         for group in {row[2] for row in self.index["records"] if row[0] in missing}:
             manifest = sources / f"{group}.json"
@@ -420,6 +428,24 @@ class LiveMetadataBundleTests(unittest.TestCase):
                 self.assertEqual(self.meta["items"][rec_id][7:9], [None, None])
                 missing.remove(rec_id)
         self.assertLessEqual(len(missing), 151)
+
+    def test_naquane_phase_and_size_alignment(self):
+        path = REPO_ROOT / "database/research/tracing-sources/valcamonica-wave1.json"
+        records = json.loads(path.read_bytes())
+        self.assertEqual(len(records), 703)
+        sizes = self.meta["sizes_mm"]
+        self.assertEqual(sum(r["id"] in sizes for r in records), 697)
+        self.assertEqual(sum(r["reported_style"].startswith("VII") for r in records), 19)
+        for rec in records:
+            key = rec["id"]
+            row = self.meta["items"][key]
+            self.assertEqual(sizes.get(key), rec.get("reported_size_mm"))
+            self.assertEqual(self.meta["periods"][row[5]], rec["period"])
+            self.assertEqual(row[7:9], [rec["date_from"], rec["date_to"]])
+            if rec["reported_style"].startswith("VII"):
+                self.assertGreater(row[7], 1500)
+            if rec["reported_style"] == "V1":
+                self.assertEqual(row[7:9], [101, 500])
 
 
 if __name__ == "__main__":

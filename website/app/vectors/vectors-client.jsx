@@ -4,6 +4,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import SimilarityPanel from './similarity-panel';
 import SketchMatcher from './sketch-matcher';
+import {imageLayouts, layoutMarkup} from './image-layout.mjs';
 import {
   DEFAULT_SIMILARITY_BASE,
   extractQueryVectorFromEmbeddings,
@@ -71,7 +72,11 @@ export function buildSvgMarkup([viewBox, pathD, fillRule]) {
 }
 
 function download(id, data) {
-  const url = URL.createObjectURL(new Blob([buildSvgMarkup(data)], {type: 'image/svg+xml'}));
+  saveSvg(id, buildSvgMarkup(data));
+}
+
+function saveSvg(id, markup) {
+  const url = URL.createObjectURL(new Blob([markup], {type: 'image/svg+xml'}));
   const link = document.createElement('a');
   link.href = url;
   link.download = id.replace(/[^a-z0-9._-]/gi, '-') + '.svg';
@@ -362,6 +367,8 @@ export default function Vectors({index}) {
   const [retry, setRetry] = useState(0);
   const [copiedKey, setCopiedKey] = useState(null);
   const [inspectedId, setInspectedId] = useState(null);
+  const [layouts, setLayouts] = useState(null);
+  const [viewTogether, setViewTogether] = useState(false);
   const [pivotHistory, setPivotHistory] = useState([]);
   const [inspectorTheme, setInspectorTheme] = useState('dark');
   const [sketchOpen, setSketchOpen] = useState(false);
@@ -562,6 +569,7 @@ export default function Vectors({index}) {
       setSimilarId(nextSimilar);
       setSort(nextSort);
       setInspectedId(nextInspect);
+      setViewTogether(Boolean(nextInspect) && params.get('layout') === '1');
       setPivotHistory([]);
       setPage(nextPage);
       setNotice(warnings.join(' '));
@@ -679,25 +687,47 @@ export default function Vectors({index}) {
     if (activeSort) params.set('sort', activeSort);
     if (activeSimilar) params.set('similar', activeSimilar);
     if (inspectedId && recordMap.has(inspectedId)) params.set('inspect', inspectedId);
+    if (inspectedId && viewTogether && (!layouts || layouts.has(inspectedId))) params.set('layout', '1');
     if (safePage > 0) params.set('page', String(safePage + 1));
     const qs = params.toString();
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [urlReady, query, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap]);
+  }, [urlReady, query, group, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
 
   const visible = waitingMeta ? [] : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize);
   const inspectedRecord = inspectedId ? recordMap.get(inspectedId) || null : null;
+  const isInspectorOpen = Boolean(inspectedId);
+  const layout = layouts?.get(inspectedId);
+  const showLayout = viewTogether && Boolean(layout);
+
+  useEffect(() => {
+    if (!isInspectorOpen || layouts) return;
+    const controller = new AbortController();
+    fetch(base + 'placements.csv', {signal: controller.signal})
+      .then(response => {
+        if (!response.ok) throw new Error('Image positions unavailable');
+        return response.text();
+      })
+      .then(text => {
+        if (!controller.signal.aborted) setLayouts(imageLayouts(text, recordMap));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setLayouts(new Map());
+      });
+    return () => controller.abort();
+  }, [isInspectorOpen, layouts, recordMap]);
 
   // Eagerly fetch geometry chunks for visible grid items, inspected record, neighbor previews, and sketch matcher results
   const neededChunks = useMemo(() => {
     const keys = new Set();
     for (const row of visible) keys.add(String(row[3]));
     if (inspectedRecord) keys.add(String(inspectedRecord[3]));
+    if (showLayout) for (const item of layout.items) keys.add(String(item.chunk));
     for (const row of neighborRecords) if (row) keys.add(String(row[3]));
     for (const row of sketchRecords) if (row) keys.add(String(row[3]));
     return [...keys].sort((a, b) => Number(a) - Number(b)).join(',');
-  }, [visible, inspectedRecord, neighborRecords, sketchRecords]);
+  }, [visible, inspectedRecord, neighborRecords, sketchRecords, layout, showLayout]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -745,6 +775,7 @@ export default function Vectors({index}) {
 
   const closeInspector = useCallback(() => {
     setInspectedId(null);
+    setViewTogether(false);
     setPivotHistory([]);
     setNeighborRecords([]);
     const trigger = lastTriggerRef.current;
@@ -792,7 +823,6 @@ export default function Vectors({index}) {
     }
   }, [inspectedPos, sorted]);
 
-  const isInspectorOpen = Boolean(inspectedId);
   useEffect(() => {
     if (isInspectorOpen) closeBtnRef.current?.focus();
   }, [isInspectorOpen]);
@@ -842,6 +872,7 @@ export default function Vectors({index}) {
     setSort('similar');
     setPage(0);
     setInspectedId(null);
+    setViewTogether(false);
     setPivotHistory([]);
     setNeighborRecords([]);
     setNotice('');
@@ -906,6 +937,7 @@ export default function Vectors({index}) {
   };
 
   const inspectedIdx = inspectedRecord ? (recordIndexMap.get(inspectedRecord[0]) ?? -1) : -1;
+  const layoutReady = showLayout && layout.items.every(item => getGeometry(item.id, item.chunk));
   const inspectedChunk = inspectedRecord ? String(inspectedRecord[3]) : null;
   const inspectedData = inspectedRecord
     ? (cache.current[inspectedChunk]?.[inspectedRecord[0]] ?? geometry[inspectedRecord[0]] ?? null)
@@ -918,6 +950,7 @@ export default function Vectors({index}) {
   const inspectedCountry = formatCountry(inspectedMeta?.country, {forSelect: true});
   const inspectedCoords = formatCoordinates(inspectedMeta?.lat, inspectedMeta?.lon);
   const inspectedDate = formatDateRange(inspectedMeta?.dateFrom, inspectedMeta?.dateTo);
+  const reportedSize = metadata?.sizes_mm?.[inspectedId];
   const inspectedViewBoxDims = inspectedData ? formatViewBoxDims(inspectedData[0]) : '';
   const inspectedSubPaths = inspectedData ? countSubPaths(inspectedData[1]) : 0;
   const inspectedSvgStats = inspectedData
@@ -935,6 +968,8 @@ export default function Vectors({index}) {
     ['Motif family', inspectedMeta?.family ? formatFamily(inspectedMeta.family) : ''],
     ['Period', inspectedMeta?.period ? humanizeToken(inspectedMeta.period) : ''],
     ['Dating', inspectedDate],
+    ['Height', reportedSize?.height ? `${format.format(reportedSize.height)} mm` : ''],
+    ['Width', reportedSize?.width ? `${format.format(reportedSize.width)} mm` : ''],
     ['Technique', inspectedMeta?.technique ? humanizeToken(inspectedMeta.technique) : ''],
     ['Coordinates', inspectedCoords],
     ['Locator', inspectedMeta?.locator || ''],
@@ -968,6 +1003,7 @@ export default function Vectors({index}) {
                 {`All ${format.format(index.total)} SVGs (ZIP)`}
               </a>
               <a href={base + 'tracings.zip.sha256'} download>SHA-256 checksum</a>
+              <a href={base + 'placements.csv'} download>Image positions in pixels (CSV)</a>
               <a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
                 rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>
                 {`Core collection ZIP (${format.format(coreCount)})`}
@@ -1153,14 +1189,45 @@ export default function Vectors({index}) {
                 <button type="button" aria-pressed={inspectorTheme === 'dark'} onClick={() => setInspectorTheme('dark')}>Dark</button>
                 <button type="button" aria-pressed={inspectorTheme === 'paper'} onClick={() => setInspectorTheme('paper')}>Paper</button>
               </div>
-              {inspectedData ? <svg viewBox={Array.isArray(inspectedData[0]) ? inspectedData[0].join(' ') : inspectedData[0]} role="img" aria-label={inspectedTitle}>
+              {showLayout ? layoutReady ? <svg className="vector-layout" viewBox={layout.viewBox} role="img"
+                aria-label={`${layout.items.length} drawings in the source image. Selected drawing: ${inspectedTitle}`}>
+                {layout.items.map(({id, x, y, width, height, chunk}) => {
+                  const [box, path, rule] = getGeometry(id, chunk);
+                  return <g key={id} className={id === inspectedId ? 'is-selected' : undefined}>
+                    {id === inspectedId && <rect x={x} y={y} width={width} height={height}
+                      fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"/>}
+                    <svg x={x} y={y} width={width} height={height} viewBox={box} fill="currentColor">
+                      <path d={path} fillRule={normalizeFillRule(rule)}/>
+                    </svg>
+                  </g>;
+                })}
+              </svg> : <div className="vector-placeholder" role="status">
+                {layout.items.some(item => failedSet.has(String(item.chunk))) ? 'Layout unavailable' : 'Loading image layout…'}
+              </div> : inspectedData ? <svg viewBox={Array.isArray(inspectedData[0]) ? inspectedData[0].join(' ') : inspectedData[0]} role="img" aria-label={inspectedTitle}>
                 <path d={inspectedData[1]} fillRule={normalizeFillRule(inspectedData[2])}/>
               </svg> : <div className="vector-placeholder" role="status">{failedSet.has(String(inspectedRecord[3])) ? 'Preview unavailable' : 'Loading preview…'}</div>}
             </div>
+            {layout && <div className="vector-layout-tools">
+              <div className="vector-inspector-actions">
+                <button type="button" aria-pressed={showLayout} onClick={() => setViewTogether(!showLayout)}>
+                  {showLayout ? 'Show selected drawing' : `View ${layout.items.length} drawings together`}
+                </button>
+                {showLayout && <button type="button" disabled={!layoutReady}
+                  onClick={() => saveSvg('layout-' + layout.id, layoutMarkup(layout, getGeometry, buildSvgMarkup))}>
+                  Save layout SVG
+                </button>}
+              </div>
+              {showLayout && <>
+                <select aria-label="Selected drawing in image" value={inspectedId} onChange={event => pivotInspector(event.target.value)}>
+                  {layout.items.map(({id}, i) => <option key={id} value={id}>{i + 1}. {recordMap.get(id)[1]}</option>)}
+                </select>
+                <p>The box marks the selected drawing. Positions are in source image pixels. One image can combine carvings from several rocks.</p>
+              </>}
+            </div>}
           </div>
           <div className="vector-inspector-details">
             <div className="vector-inspector-actions">
-              <button type="button" disabled={!inspectedData} onClick={() => download(inspectedRecord[0], inspectedData)}>Download SVG</button>
+              <button type="button" disabled={!inspectedData} onClick={() => download(inspectedRecord[0], inspectedData)}>{showLayout ? 'Save selected SVG' : 'Download SVG'}</button>
               <button type="button" disabled={!inspectedData} onClick={() => handleCopy(`svg:${inspectedRecord[0]}`, buildSvgMarkup(inspectedData))}>
                 {copiedKey === `svg:${inspectedRecord[0]}` ? 'Copied' : 'Copy SVG'}
               </button>

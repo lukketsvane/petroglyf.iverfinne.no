@@ -953,23 +953,35 @@
     "source_locator": "Koch-Grunberg (1907) Sudamerikanische Felszeichnungen, Leaf 38, Abb. 10, Virador, Rio Grande do Sul",
     "source_image_sha256": "10f7729af9fb8385911fd997fd87a687f1c40c75612bcec0740a7ac78027ffe0",
     "crop_xyxy_pixels": [
-      1641,
+      1642,
       520,
-      1875,
+      1885,
       603
     ],
-    "geometry_sha256": "a359fa6ed5fe33bed31eecb6636234632c1fc90682418eedd8be7dff360ee7d2",
+    "geometry_sha256": "18b77fd9185f87caf1d0ce43a548f375cc5eeb2e77b373d5cabdd8d4e25a52e9",
     "mask_iou": 1.0,
     "rights": "Public domain",
     "svg": "global-br-kg1907-virador-fig-01.svg",
-    "svg_sha256": "95ec73ca6d7d19c4386ff41a1ba92041328825b99051c04ed877511bcb8ec319",
+    "svg_sha256": "3e42bf2af7bc48db6bf8b30d6f599d83bdac35b5b5560a101ae87f9e65c66217",
     "site": "Virador, Rio Grande do Sul",
     "region": "Rio Grande do Sul",
     "country": "BR",
     "motif_class": null,
     "period": "pre_columbian_south_america",
     "technique": "engraving",
-    "view_box": "0 0 234 83"
+    "view_box": "0 0 486 166",
+    "source_image_size": [
+      2396,
+      3446
+    ],
+    "previous_svg_sha256": "95ec73ca6d7d19c4386ff41a1ba92041328825b99051c04ed877511bcb8ec319",
+    "source_threshold": 148,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      45
+    ],
+    "mask_sha256": "d962915b63045b16a02db2d37ae4ddbcd51855e1c28768740a9440a2879ed453"
   },
   {
     "id": "global-br-kg1907-virador-fig-02",
@@ -1009,21 +1021,42 @@
     "crop_xyxy_pixels": [
       1543,
       629,
-      1875,
-      765
+      1885,
+      792
     ],
-    "geometry_sha256": "6b150461176d1aa422d3de52a7413a729dd3382664a7fe0ea6478ab5db835725",
+    "geometry_sha256": "3327d300c52ae0fa773de8d8042205ea7a58dd0d725941308d7018a747a6d4f4",
     "mask_iou": 1.0,
     "rights": "Public domain",
     "svg": "global-br-kg1907-virador-fig-03.svg",
-    "svg_sha256": "6adb86a0b66ebdd02e2fecec4c9bb5eeccfdc3414f612a270bf8f841937c47bc",
+    "svg_sha256": "c0879dff79e40345975325cfc63de71675aa0438772b0c73dbd48e0f99c61ac9",
     "site": "Virador, Rio Grande do Sul",
     "region": "Rio Grande do Sul",
     "country": "BR",
     "motif_class": null,
     "period": "pre_columbian_south_america",
     "technique": "engraving",
-    "view_box": "0 0 332 136"
+    "view_box": "0 0 684 326",
+    "source_image_size": [
+      2396,
+      3446
+    ],
+    "previous_svg_sha256": "6adb86a0b66ebdd02e2fecec4c9bb5eeccfdc3414f612a270bf8f841937c47bc",
+    "source_threshold": 148,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      131,
+      133,
+      149,
+      150,
+      174,
+      175,
+      176,
+      186,
+      211,
+      253
+    ],
+    "mask_sha256": "7be9255946f21776c3b18d77986c8f814c3937c303cd5c3e3c1707a748904c8b"
   },
   {
     "id": "global-br-kg1907-virador-fig-04",
@@ -1039,18 +1072,33 @@
       1864,
       817
     ],
-    "geometry_sha256": "aaf19cb3708a2c8e6a7967082db8fcdfdbf3462a12c40f481e9d128a12fef380",
+    "geometry_sha256": "492d96ab5fae9f8e0918687df7564ba063c5bf5d0d7bb36fb68a2f91429be1a1",
     "mask_iou": 1.0,
     "rights": "Public domain",
     "svg": "global-br-kg1907-virador-fig-04.svg",
-    "svg_sha256": "8d920d76b8ec42f8874c7c270d144c6ae546823bdbfcb5ac7c98b33bfdfca02c",
+    "svg_sha256": "4792926d40c815199ff4e76c7e92730753972df5d593e09b941015089be6c217",
     "site": "Virador, Rio Grande do Sul",
     "region": "Rio Grande do Sul",
     "country": "BR",
     "motif_class": null,
     "period": "pre_columbian_south_america",
     "technique": "engraving",
-    "view_box": "0 0 149 67"
+    "view_box": "0 0 298 134",
+    "source_image_size": [
+      2396,
+      3446
+    ],
+    "previous_svg_sha256": "8d920d76b8ec42f8874c7c270d144c6ae546823bdbfcb5ac7c98b33bfdfca02c",
+    "source_threshold": 148,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      213,
+      233,
+      250,
+      251
+    ],
+    "mask_sha256": "dad7df98a71dbef920fb47bb356b11b84e71b4e1a5216563cd774920badfee27"
   },
   {
     "id": "global-br-kg1907-virador-fig-05",
@@ -1118,20 +1166,33 @@
       1499,
       1315,
       1836,
-      1538
+      1535
     ],
-    "geometry_sha256": "645a8abd430a3b804d6e9ee2b96c1b661391c5a776017c3b2be9fb57b2057ca3",
+    "geometry_sha256": "7689cd1ccd230ba59ad730910b0c25cee148f26a7d3ad1d9543e0849d8f54073",
     "mask_iou": 1.0,
     "rights": "Public domain",
     "svg": "global-br-kg1907-virador-fig-07.svg",
-    "svg_sha256": "62ce8bbbbd0101b70a48698f475890ad804a9d61b15ff58d283b579ecc752d71",
+    "svg_sha256": "479fad4b775e417bb0bb6145696df61bb47384756acc51c952fa590145f6cf74",
     "site": "Virador, Rio Grande do Sul",
     "region": "Rio Grande do Sul",
     "country": "BR",
     "motif_class": null,
     "period": "pre_columbian_south_america",
     "technique": "engraving",
-    "view_box": "0 0 337 223"
+    "view_box": "0 0 674 440",
+    "source_image_size": [
+      2396,
+      3446
+    ],
+    "previous_svg_sha256": "62ce8bbbbd0101b70a48698f475890ad804a9d61b15ff58d283b579ecc752d71",
+    "source_threshold": 148,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      577,
+      583
+    ],
+    "mask_sha256": "beb747c8db26f0325e70e2a36ef1f5137044bcf7723f7c49bf22361879e4d8e0"
   },
   {
     "id": "global-br-kg1907-virador-fig-08",
@@ -1142,23 +1203,57 @@
     "source_locator": "Koch-Grunberg (1907) Sudamerikanische Felszeichnungen, Leaf 38, Abb. 10, Virador, Rio Grande do Sul",
     "source_image_sha256": "10f7729af9fb8385911fd997fd87a687f1c40c75612bcec0740a7ac78027ffe0",
     "crop_xyxy_pixels": [
-      1565,
-      1520,
+      1572,
+      1491,
       1836,
       1914
     ],
-    "geometry_sha256": "8081c3429c1d5b18a9c8c02932076a8203aef04965a2ada1a88c4539fcdee764",
+    "geometry_sha256": "48294728c0fb8decee4d69f26814cf93d8f4fdf2b8b68e62f7c6d88da9ad16e3",
     "mask_iou": 1.0,
     "rights": "Public domain",
     "svg": "global-br-kg1907-virador-fig-08.svg",
-    "svg_sha256": "b22a9730216244dd7e9b21c4d6cee94fb601ed49e95daff5a75508b8ff37e800",
+    "svg_sha256": "ac8a1090fe5891487271240dac5f06a2e60222fa6f8e8c0c9741f94f69971498",
     "site": "Virador, Rio Grande do Sul",
     "region": "Rio Grande do Sul",
     "country": "BR",
     "motif_class": null,
     "period": "pre_columbian_south_america",
     "technique": "engraving",
-    "view_box": "0 0 271 394"
+    "view_box": "0 0 528 846",
+    "source_image_size": [
+      2396,
+      3446
+    ],
+    "previous_svg_sha256": "b22a9730216244dd7e9b21c4d6cee94fb601ed49e95daff5a75508b8ff37e800",
+    "source_threshold": 148,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      696,
+      699,
+      714,
+      737,
+      739,
+      750,
+      772,
+      782,
+      810,
+      811,
+      845,
+      848,
+      849,
+      851,
+      852,
+      870,
+      891,
+      906,
+      931,
+      932,
+      964,
+      966,
+      970
+    ],
+    "mask_sha256": "58fa32ed9827fdd0d1e00a42ae5eca2066c4e1162b0b9425b3493b763d888a1a"
   },
   {
     "id": "global-br-kg1907-virador-fig-09",

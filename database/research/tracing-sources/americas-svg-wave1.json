@@ -8,23 +8,40 @@
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      140,
-      230,
-      447,
+      43,
+      158,
+      457,
       994
     ],
-    "geometry_sha256": "457e19297d120c333a862f4ceebbb442f1d772d3fc941b170629d3f2e2082b98",
+    "geometry_sha256": "5829d716e91623eabdad72c249b1c20ee02d9b607338df754f7cf169976f9a43",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig01-anthropomorph.svg",
-    "svg_sha256": "023520aca0e38db200048f447c5ef4bb1144c9115e450bbe24b251edcfda5549",
+    "svg_sha256": "6615736b66fc6838d7bc837fbaa11a861280cb517e1dbdb127be91ac0ffd3f0f",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 307 764"
+    "view_box": "0 0 828 1672",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "023520aca0e38db200048f447c5ef4bb1144c9115e450bbe24b251edcfda5549",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      64,
+      67,
+      69,
+      88,
+      89,
+      195
+    ],
+    "mask_sha256": "696113d80b5ca6a6489097e25f640afb1c37dc5239d503db3921bdc224c545ab"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig02-man",
@@ -35,28 +52,44 @@
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      540,
-      230,
-      633,
+      506,
+      162,
+      666,
       477
     ],
-    "geometry_sha256": "d676d681c26d83db810d4e66cde93f23f448d0897b42752162c089a9fc7d93af",
+    "geometry_sha256": "1560e56c32236694556a06916d28b922a282caad41780d12d3ccc24e58459a17",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig02-man.svg",
-    "svg_sha256": "298743782b44ede18bbbe350837b859855388cf5a4c495a6cb2452dca3f7269b",
+    "svg_sha256": "83bead1832ddeafcc6f50428cbebb65f30cb4d2df45a8711415967c4b813a548",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 93 247"
+    "view_box": "0 0 320 630",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "298743782b44ede18bbbe350837b859855388cf5a4c495a6cb2452dca3f7269b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      66,
+      73,
+      74,
+      78,
+      99
+    ],
+    "mask_sha256": "1f5d57530b2ef4ef107d80144e10390596191ede1eb867d37099c2c27a8f6b5c"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig03-man",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig03-man",
-    "label": "small anthropomorph carving (Fig. 3) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "small anthropomorph (Fig. 3) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -67,18 +100,31 @@
       538,
       359
     ],
-    "geometry_sha256": "090a1f622b3532068fc775849436ee231919971400981abb4c7ad1bc199e264f",
+    "geometry_sha256": "5026fdc801395d3ad354a4a9c1b7a4a6fb656c3f512aeabf07bfd6e1c8d99d63",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig03-man.svg",
-    "svg_sha256": "af05bf97b24b195dccf0cc6d7c6908480cbd158aa55a09cdd15b7004b311a4ca",
+    "svg_sha256": "ed4db6a949b4aefec3bb556764b4f52e2cc7722e62ca69bd0d51dc0e43e8c236",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 61 119"
+    "view_box": "0 0 122 238",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "af05bf97b24b195dccf0cc6d7c6908480cbd158aa55a09cdd15b7004b311a4ca",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      75
+    ],
+    "mask_sha256": "7f841b3de62bdb7a93c3d4954a66c00cfbbc57d93b69390497879b81122b5fd5",
+    "family": "human"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig04-man",
@@ -92,20 +138,33 @@
       412,
       492,
       553,
-      695
+      699
     ],
-    "geometry_sha256": "2fbfed516024dbd4d7a3bc7372118640577f48bdb1f66c5120b5bc6c982912a7",
+    "geometry_sha256": "4cf42c4a60e44da1852031efede7a178f05eb695bc50dbb312e3d81abfe3faed",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig04-man.svg",
-    "svg_sha256": "07d2691a81aeb36540bde044d03971ae1224a259ca9f6615261dd512d3db9071",
+    "svg_sha256": "bd5aa0aba5a841f85c52c94a29522ca78ad3a0ddc906f6f85148a53ee9b23d27",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 141 203"
+    "view_box": "0 0 282 414",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "07d2691a81aeb36540bde044d03971ae1224a259ca9f6615261dd512d3db9071",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      114,
+      144
+    ],
+    "mask_sha256": "f371c5c0ee849a2ea80b6148183e88d5ebda8a6c1e5e9a23b5e46f45b81db382"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig05-figure",
@@ -121,23 +180,35 @@
       627,
       663
     ],
-    "geometry_sha256": "168cbaaf1f3eb0eb9baf7b0e7d9c8ad9af77a346a75346286dea358784bfffe9",
+    "geometry_sha256": "89d79cf5fdeb7cf14b8c5f375cc0ea958a89f253efde85fc5d765c668e86321d",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig05-figure.svg",
-    "svg_sha256": "4215ffcf60735246b83df464dd28026adf7e669f7dc007a52eea596f1f390b02",
+    "svg_sha256": "dfed216160b94e269c92c4e7a806ec979b127c0eedcf4b7e415d8df81dc4c803",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": null,
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 68 139"
+    "view_box": "0 0 136 278",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "4215ffcf60735246b83df464dd28026adf7e669f7dc007a52eea596f1f390b02",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      118
+    ],
+    "mask_sha256": "f1286fadf5c6a7ccc4d0680899b95a44e2d8b51a3a40e002818683df117a2b6d"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig06-shield",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig06-shield",
-    "label": "barred oval shield carving (Fig. 6) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "shield with twenty indentations (Fig. 6) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -148,23 +219,56 @@
       663,
       875
     ],
-    "geometry_sha256": "cfd948ff91fbe7a41a28bba621fbf004f640e957ba7df530ca0459c7487afae1",
+    "geometry_sha256": "d4598d145a9aad0e874e2e38d5eb6c3b374a9d33076fa7df2f2a626fe0c119b8",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig06-shield.svg",
-    "svg_sha256": "1d61ddf75f7df197c85da89e9361072fa9bfdfd59b8bc50f49bdb76d14391035",
+    "svg_sha256": "91a48c1133439ee98bf34b4199cf3d46c3ab465f95db60729cc94bf18e1d4a26",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "shield",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 306 134"
+    "view_box": "0 0 612 268",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "1d61ddf75f7df197c85da89e9361072fa9bfdfd59b8bc50f49bdb76d14391035",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      155,
+      160,
+      161,
+      163,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      172,
+      173,
+      174,
+      176,
+      177,
+      178,
+      180,
+      182,
+      183,
+      184,
+      185
+    ],
+    "mask_sha256": "f60429f09edcfce7f6ed652ccabe9be733209ef5cba05083fd9062c1ac2c8cdd",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig07-spear",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig07-spear",
-    "label": "barbed spear carving (Fig. 7) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible eel (Fig. 7) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -175,72 +279,111 @@
       727,
       885
     ],
-    "geometry_sha256": "3b8eba684fbc33a72160bd8ea3dc1fa52e5761f3a47d62f82379b81f559a5806",
+    "geometry_sha256": "c1cbe1cfa83feccef15552eb883814e5bd7d76b8d5041ff843303108c083bb49",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig07-spear.svg",
-    "svg_sha256": "0b5e57cbfcf0e1bdde3dede36bd014e9e5d8b5841112515f8ed1fb00e8a72371",
+    "svg_sha256": "beedc33aefed5e60ca5c3554673a77a7b2eebe51bb970ac4f847a6b5f44f711a",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "spear",
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 53 277"
+    "view_box": "0 0 106 554",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "0b5e57cbfcf0e1bdde3dede36bd014e9e5d8b5841112515f8ed1fb00e8a72371",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      135
+    ],
+    "mask_sha256": "aed1e7aa78a85062a6a6c686d5736edaf98965ece2bba11483b68f0f8fcf088c",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig08-figure",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig08-figure",
-    "label": "elongated carving (Fig. 8) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible eel (Fig. 8) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       660,
-      230,
+      155,
       741,
       570
     ],
-    "geometry_sha256": "fa38d9512c556e621edc590fbba6d4f6537c13682800a0d1010bdfb1d5347a35",
+    "geometry_sha256": "8615aabac100f68e830291288e118cf2a5d22cf5d244aad65909f547e74791ce",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig08-figure.svg",
-    "svg_sha256": "c10c5292cdef6e2cbfa3702c28d2a4f879de4c2b107aaa08d642ec40b751fa6e",
+    "svg_sha256": "88e035285e49250344e5fd4a17af671574e2afcc59292ddbd6823d39bef80664",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 81 340"
+    "view_box": "0 0 162 830",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "c10c5292cdef6e2cbfa3702c28d2a4f879de4c2b107aaa08d642ec40b751fa6e",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      60
+    ],
+    "mask_sha256": "f07a3e7ba6687eff02400d01317dca9b0c97612bdd46b04fe9566ef4f4e6c6fa",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig09-figure",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig09-figure",
-    "label": "elongated carving (Fig. 9) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible eel (Fig. 9) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       754,
-      230,
+      156,
       863,
       530
     ],
-    "geometry_sha256": "33a05b80e10a8f05f83d3e5a8c112d9401b46d566744eb505331d24461ac9d85",
+    "geometry_sha256": "bbc597238ebfabe0b863b6bcf53ddbb2399fbf01944727ee7e0d37b35c74710b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig09-figure.svg",
-    "svg_sha256": "6270c4d18a8b60e401111bd389b22136618dd830c76daa5a085b8e3044e9444a",
+    "svg_sha256": "3e9a6b6f001654b4b83f1cd466e56c2ebf36fdc67460141481507353b1f25c37",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 109 300"
+    "view_box": "0 0 218 748",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "6270c4d18a8b60e401111bd389b22136618dd830c76daa5a085b8e3044e9444a",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      62
+    ],
+    "mask_sha256": "b3b4bffc94a323df2adc85676c649f4926158c0d7edae30b0fca9f5bb0d3636c",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig10-fish",
@@ -252,22 +395,34 @@
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       867,
-      230,
+      165,
       977,
       451
     ],
-    "geometry_sha256": "c1765f33e339c2610abc306b21e2124e75f2f8c4ae6835faf3e84eda85c4cd4c",
+    "geometry_sha256": "3300b0e161ceb4ccce312fe65120afb0dbbae6f756fea495d76dfe0c78e53cc6",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig10-fish.svg",
-    "svg_sha256": "7799a2a1742bf596245968c3eca2fb440bb693c4a8103a0bea9a1018fd471a4b",
+    "svg_sha256": "35646e6e9b42bdf53ccdf46fca958176e0a1d20dc4685c087926d480f8536ba6",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 110 221"
+    "view_box": "0 0 220 572",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "7799a2a1742bf596245968c3eca2fb440bb693c4a8103a0bea9a1018fd471a4b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      68
+    ],
+    "mask_sha256": "5dc83b06ae4bf98dc01ca37ba592055cc686f47f7218f7319fe56d44c3157d93"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig11-fish",
@@ -283,18 +438,30 @@
       982,
       683
     ],
-    "geometry_sha256": "0161554a0b6d766dda7c5b161b7d8aa687b91e5e214a23e8c48131fb2a613f18",
+    "geometry_sha256": "6ce87162a22fa4677e3bbe565153aeaaad01ad289da89d61ff77369e9240377b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig11-fish.svg",
-    "svg_sha256": "b9466661d5d1f2c93cd541e3655efbda0f48b2af0a6c6293f967223fcad1f3d2",
+    "svg_sha256": "907981cf7f6c82448eeaa659a76df6d23db9105299a3917ee1d8767e3941104e",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 105 216"
+    "view_box": "0 0 210 432",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b9466661d5d1f2c93cd541e3655efbda0f48b2af0a6c6293f967223fcad1f3d2",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      111
+    ],
+    "mask_sha256": "06df0c0a0a6873509541878d2fbfc36b9f5ffd0174e987db6c4048cf6e04cab7"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig12-fish",
@@ -310,18 +477,30 @@
       866,
       857
     ],
-    "geometry_sha256": "1f454551f3b481b048f8798e55ebe27a751f0be475397af882939401e9476e73",
+    "geometry_sha256": "909d64f3db35b4013af95b427d15cd52b52120500c43e03cbd19a9e3537834e9",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig12-fish.svg",
-    "svg_sha256": "a14718d46539368f43214efe5b0ea9edd47fa79894ea99b566a70ed551157413",
+    "svg_sha256": "4497a7c740edcb702053417c694ebce370296d579de184e27432d4dc20a2fe41",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 117 295"
+    "view_box": "0 0 234 590",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "a14718d46539368f43214efe5b0ea9edd47fa79894ea99b566a70ed551157413",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      124
+    ],
+    "mask_sha256": "3547cc123da4850e16624776ebe9afa4fc7296238216a9dfb291d98d9d955afe"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig13-fish",
@@ -337,23 +516,35 @@
       963,
       859
     ],
-    "geometry_sha256": "48f49b76a476bd52332501ca37f516bf138c0ca869fe0f737f7841b4435fc6c0",
+    "geometry_sha256": "7d48e04854ec0e7b5d7c02165dd5483ff4eed3fe4cd3da3268e1b2a3b96e8fe0",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig13-fish.svg",
-    "svg_sha256": "c8cd9bab309e163af2a29387e1ddbe0e8bb3ffef16bb55f06b512e8fc3f2b308",
+    "svg_sha256": "fc0cfecfe3a9b910cd1813d5996c7075a5f5119c515bc9480ae3a4c40e705877",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 88 164"
+    "view_box": "0 0 176 328",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "c8cd9bab309e163af2a29387e1ddbe0e8bb3ffef16bb55f06b512e8fc3f2b308",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      149
+    ],
+    "mask_sha256": "ba939ea63591518468cbdb3b3e931b81d316c94fd7d1f5231856a32dd9ebb7af"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig14-boomerang",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig14-boomerang",
-    "label": "curved boomerang carving (Fig. 14) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "boomerang beside a male figure (Fig. 14) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -364,50 +555,77 @@
       1131,
       680
     ],
-    "geometry_sha256": "a74cb9989b8bc718871fbaf2dccf56f77671df4dc4403cbf18a18099977bdfe8",
+    "geometry_sha256": "901fe7599d22d30ae7832c0d0da2674b70e557e182732ab7fee47e4c5d1dd20e",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig14-boomerang.svg",
-    "svg_sha256": "634992ad3fc923511b23e1caa70258e6916e81f3784d3240811ec008cfd24a81",
+    "svg_sha256": "0b0d7e1167d4425cb6255b4c45a77da7e53f3cbe70dab3167954dd568a8e4a0b",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "weapon",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 160 58"
+    "view_box": "0 0 320 116",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "634992ad3fc923511b23e1caa70258e6916e81f3784d3240811ec008cfd24a81",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      140
+    ],
+    "mask_sha256": "e3857a18aaab815eeb4a9e6b0efa9bcb0847f62b55c9e593f4b1573ce02935f3",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig15-kangaroo",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig15-kangaroo",
-    "label": "buck kangaroo carving (Fig. 15) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "buck kangaroo (Fig. 15) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       1208,
-      230,
+      147,
       1735,
       508
     ],
-    "geometry_sha256": "789529aab394cc326e5d9163e16f06c30f654dd1bb3850dff6ee1519be6b6b15",
+    "geometry_sha256": "094566ef0dfdd0d176483321237ac292e80b021596dccc7290bba1f2f68da373",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig15-kangaroo.svg",
-    "svg_sha256": "edb2a1d2fbe6b0999b3e1ba06cfe875b1f2f811c87c25ecd6b95fac69c5b14d9",
+    "svg_sha256": "e08c966d5ad32180a0aa129c5bc1df578b5ce199b856100feb2bab5660acff92",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 527 278"
+    "view_box": "0 0 1054 722",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "edb2a1d2fbe6b0999b3e1ba06cfe875b1f2f811c87c25ecd6b95fac69c5b14d9",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      57,
+      96
+    ],
+    "mask_sha256": "55d3b2550d84490d64a1874197a37063beae60ae0daa65b5eb55cd8b2b55856c",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig16-fish",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig16-fish",
-    "label": "large barred fish carving (Fig. 16) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "fish with boomerangs and a smaller fish (Fig. 16) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -418,23 +636,42 @@
       1629,
       757
     ],
-    "geometry_sha256": "ca17d252c667ab5349b866ac255a1c5b4d4bc4aa1ee4cd2e6fd9ab3cbdf19798",
+    "geometry_sha256": "6fd2e7edb7ef92b0f85e05128e9983ca8464997baf49a4da45b92b07433ad89f",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig16-fish.svg",
-    "svg_sha256": "af00dd214f0a5958a95f7803e6f51822fd228f0c7ce655c5330ffe1c39fa4dc8",
+    "svg_sha256": "e70b385b440fcd57eb27d411681703ae1d5200f930594178cb29fe213e18f461",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 521 231"
+    "view_box": "0 0 1042 462",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "af00dd214f0a5958a95f7803e6f51822fd228f0c7ce655c5330ffe1c39fa4dc8",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      119,
+      133,
+      137,
+      138,
+      139,
+      142,
+      143
+    ],
+    "mask_sha256": "fbd06b013594c2e852fa2efe85a8a702e1ab472251d5c27d4f75022bfd8c1749",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig17a-macropod",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig17a-macropod",
-    "label": "small kangaroo-rat carving (Fig. 17a) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible kangaroo rat (Fig. 17a) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -445,23 +682,36 @@
       1979,
       441
     ],
-    "geometry_sha256": "77c1f8fc1b7be95a0b485d2de5836aac23411f298a9a90adfcd289401c9bbf9f",
+    "geometry_sha256": "28b2128e88bf5f74be692af8c7c929d9b16247e09aaa8a3caad1bd5316f5989b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig17a-macropod.svg",
-    "svg_sha256": "bd9832c116934936883d98fe1cd2cc0e14668b64e8e478d63aca26d9434508af",
+    "svg_sha256": "bd91f3936054f8308f5d942021d2abe316082f397b709704840a91bb924ca661",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 115 75"
+    "view_box": "0 0 230 150",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "bd9832c116934936883d98fe1cd2cc0e14668b64e8e478d63aca26d9434508af",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      100
+    ],
+    "mask_sha256": "a0e93db6c2fdcf6d16d49d9002775d777723f2c4e4e1c967a3045152da34cbd9",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig17b-macropod",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig17b-macropod",
-    "label": "small kangaroo-rat carving (Fig. 17b) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible kangaroo rat (Fig. 17b) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -472,50 +722,76 @@
       1902,
       479
     ],
-    "geometry_sha256": "9d10e5d92f8b8e7f8d92b3af02c1dd3fe9781ac9dba366f9671b6588154a867d",
+    "geometry_sha256": "b112dc11a6feb4e295cbdeda1b5bb29c24b45ef4fe266a66f8ee94be708c64e0",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig17b-macropod.svg",
-    "svg_sha256": "99c529dffc1445b1603533a8e0f982589d8f091392834d2a528caebbd23ce58c",
+    "svg_sha256": "2ffbe0bd018738accb4a63a0790eccacced4505fa9074452adcfc557861f4aa2",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 117 67"
+    "view_box": "0 0 234 134",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "99c529dffc1445b1603533a8e0f982589d8f091392834d2a528caebbd23ce58c",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      104
+    ],
+    "mask_sha256": "2734243a3045a0fd0aef9927b695ca5427d234f26233d163e8597d1835f4ef61",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig18-marine",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig18-marine",
-    "label": "marine creature carving (Fig. 18) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible fish (Fig. 18) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      1655,
-      230,
+      1654,
+      151,
       2028,
       365
     ],
-    "geometry_sha256": "213a30621adf4f98f916cfe5a9a1519c4895ea1ace99333e41958c116d06eff3",
+    "geometry_sha256": "f2ddd7a847bf23d36419cc1ae46810df9b31849fffae2a5631fb317bec249fc5",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig18-marine.svg",
-    "svg_sha256": "b5488057e2f83d5e24dda0a6d6876485fbb4fd7b6b11d99400defada362e31bc",
+    "svg_sha256": "7bcc8ca3d06c01323827692f8096a33739d5f6c07cae785d0cceae6873fc8ba1",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "zoomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 373 135"
+    "view_box": "0 0 748 428",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b5488057e2f83d5e24dda0a6d6876485fbb4fd7b6b11d99400defada362e31bc",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      59
+    ],
+    "mask_sha256": "7a02b48edd34083dac7f1cb254fb9c928a0f62ca31327b83daaa7c284fb90de3",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig19-wallaby",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig19-wallaby",
-    "label": "wallaby carving (Fig. 19) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "wallaby (Fig. 19) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -526,18 +802,31 @@
       1962,
       712
     ],
-    "geometry_sha256": "3a11177bcb2871ce70a03ab1b84c53871878a24218409957daa663434f3e5178",
+    "geometry_sha256": "f99f6cc712a5343594f3489b82f7577c12775a688599d04e9d183214af5e7b8c",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig19-wallaby.svg",
-    "svg_sha256": "93970af5af78dc8dcac5aa198c230019357432df28b7793d500a07b29c1a48ad",
+    "svg_sha256": "4ca7aa1f4661fba79ca72f4399489cb7a0c8c64713781d474cf0ce3a54896c90",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 309 201"
+    "view_box": "0 0 618 402",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "93970af5af78dc8dcac5aa198c230019357432df28b7793d500a07b29c1a48ad",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      116
+    ],
+    "mask_sha256": "b98f5061312fa6f65dc9b3a5293b6d583d2cd9a1628d11849acc4ac3c0d9f594",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig20-human",
@@ -548,23 +837,35 @@
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      2027,
-      230,
+      1998,
+      160,
       2307,
       431
     ],
-    "geometry_sha256": "ed2b5d7872dd67bcd4af3bf9afc583ac7d0c56549f48a9c3bc646c93b80db149",
+    "geometry_sha256": "a036781ce9c6f938ac36a96db685ef9e8ef52d72ac8772678b8e58d6aceaf12e",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig20-human.svg",
-    "svg_sha256": "175c26c45d66e0cca02d9871ab17088419d073e9c699224ae2db79de31bc7b2d",
+    "svg_sha256": "305885e49135242333722333e8765b172f5ec7d5916c34e2a31c04ac909ded5b",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 280 201"
+    "view_box": "0 0 618 542",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "175c26c45d66e0cca02d9871ab17088419d073e9c699224ae2db79de31bc7b2d",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      65
+    ],
+    "mask_sha256": "ec3ab09eca3e19af568f4d139b20141c159b5d8c442b04eb5b79ad17a24b3203"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig21-man",
@@ -576,22 +877,36 @@
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       2219,
-      304,
-      2400,
-      704
+      155,
+      2519,
+      707
     ],
-    "geometry_sha256": "983e93c25097bda20f3f54e0e15c73cae11a87158690700a6fd4e37f5133fa8b",
+    "geometry_sha256": "d4afb5c64d9aeb6080185a003fa349ca437e2b69d4458693b101fbe426842edc",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig21-man.svg",
-    "svg_sha256": "8bf53c59d4260d6481db18c0cdcc451ef267451cebe4d8583e09ec1f7b8d238a",
+    "svg_sha256": "8bf552f270eb085352121dc9bf9141b2f318ad13460eeaa88ff2590f648e5e6b",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 181 400"
+    "view_box": "0 0 600 1104",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "8bf53c59d4260d6481db18c0cdcc451ef267451cebe4d8583e09ec1f7b8d238a",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      61,
+      94,
+      95
+    ],
+    "mask_sha256": "d69cc4e1b855b5bac5fd13563087ee803403d4255984e9680071600f7f01d0ae"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig22-man",
@@ -607,18 +922,33 @@
       2291,
       864
     ],
-    "geometry_sha256": "acb2e66497b9a073f4020ed90937d4a97bd659b5899ed174d5933e44b2baef3d",
+    "geometry_sha256": "2a77ed7a87c7f8efa87ed6b242e690f0f19c8cc2b059d4ce0e199e19139fab1a",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig22-man.svg",
-    "svg_sha256": "5412e529d787230de228bd9f583b96df46e155d32774a02e04fd63bac0cfb1a0",
+    "svg_sha256": "8b9cfb1900d13e60d7e51e5a42346a1e8086f0c39e0b4aa3dc40391d709b606d",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 367 415"
+    "view_box": "0 0 734 830",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "5412e529d787230de228bd9f583b96df46e155d32774a02e04fd63bac0cfb1a0",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      110,
+      112,
+      113,
+      115
+    ],
+    "mask_sha256": "d80a78fdad607ff94bbabf58c6246e23bf9a11977ce2e6b0cfe90dcb51194288"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig23-woman",
@@ -629,23 +959,35 @@
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      1910,
+      1911,
       688,
       1988,
       798
     ],
-    "geometry_sha256": "5551a05f9544c601c583f33ba7c35b98bd25579dc03f742b8513d25dfe3371f3",
+    "geometry_sha256": "96593dddc00dbccd45e900d6ddf252bdb77bf0ffec757d9c0b1a9368856dfcae",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig23-woman.svg",
-    "svg_sha256": "506e56dd49ea76c9dfa7504edb7065ec42dd9298931906249072b458b18ecd59",
+    "svg_sha256": "a0cdc3a07495c6b5baf4763264e8a870737d70dc0f3d9aef105dbd6729e23396",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 78 110"
+    "view_box": "0 0 154 220",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "506e56dd49ea76c9dfa7504edb7065ec42dd9298931906249072b458b18ecd59",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      148
+    ],
+    "mask_sha256": "a7733c17171bb9a412683c8138feed5b0b4b69be28ff4ca0d003e13ceff695bc"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig24-man",
@@ -657,22 +999,34 @@
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       2175,
-      763,
-      2400,
-      1204
+      736,
+      2521,
+      1205
     ],
-    "geometry_sha256": "522c56c8319ceeff35a616071868349f978200973247b553cdfe9722a26d4fc3",
+    "geometry_sha256": "2ce8c375be72dce138cc88ae889529410a9bbb8dd92e72e98de470b94d3c90ca",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig24-man.svg",
-    "svg_sha256": "0f7602a3d8434127d4f9585d2a52ce67b202c42f6201bba12e4488188d8c021b",
+    "svg_sha256": "cdc47c850b26d0f758acdfa15a6d7db42ea16aad5fb9ab313e51ec6436a463dc",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 225 441"
+    "view_box": "0 0 692 938",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "0f7602a3d8434127d4f9585d2a52ce67b202c42f6201bba12e4488188d8c021b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      154
+    ],
+    "mask_sha256": "8e28c2bb07739d01f75e6fda40d2facdb21580eb96c3b30e005d90cf9e889b05"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig25-human",
@@ -688,23 +1042,35 @@
       2252,
       1185
     ],
-    "geometry_sha256": "49d21ec402f7e002cb07e36c54c2739554455d50dfa011b4dfe50f72f4d40a1d",
+    "geometry_sha256": "bd36fb4213824b35667f12dc4112de87c2a5ebeeaafe865efab69b12f789c031",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig25-human.svg",
-    "svg_sha256": "5b9db2d6facecc78512a1a5944f5e6be0bb5c83eeaa5f09f93d882b2bc29c0a1",
+    "svg_sha256": "efc17ac4bbbef8437184f2f87152c6773d0a5b1c38ea752b8ddc58192d5f3e9f",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 217 230"
+    "view_box": "0 0 434 460",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "5b9db2d6facecc78512a1a5944f5e6be0bb5c83eeaa5f09f93d882b2bc29c0a1",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      196
+    ],
+    "mask_sha256": "dfefcbf607082929ff59bcbe17f894a76a9e38d8fffadbcde44da9806ef97fd9"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig26-animal",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig26-animal",
-    "label": "large quadruped carving (Fig. 26) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible wombat with an internal sinuous line (Fig. 26) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -715,23 +1081,36 @@
       2013,
       1194
     ],
-    "geometry_sha256": "053534525d32df10ac813bd97697fd3fe315e552fb1ec7b8ed15662b852ca9f9",
+    "geometry_sha256": "4a46c5c889bca4e04624422e753ae07590330534cafa6d0680f1d98c2839e8e0",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig26-animal.svg",
-    "svg_sha256": "314ab9d1e9d6060d4b84db79dad84dde6e572e7cca7052e1d95fbb6702a4559c",
+    "svg_sha256": "52ca42b7148b177f327209c37e89ef5cdd8ce628683b29a0c200f446c2588c00",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 683 475"
+    "view_box": "0 0 1366 950",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "314ab9d1e9d6060d4b84db79dad84dde6e572e7cca7052e1d95fbb6702a4559c",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      151
+    ],
+    "mask_sha256": "be509c7d3772887639737ad14e07f548598457271328979241d7750c60c8f58a",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig27-shark",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig27-shark",
-    "label": "large shark carving (Fig. 27) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "probable shark with associated forms (Fig. 27) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -742,18 +1121,31 @@
       1837,
       1397
     ],
-    "geometry_sha256": "6d71d150f7a7a4027d26180b74c7e415799ce36f24a6519f4b2b9a3915a8b0e8",
+    "geometry_sha256": "60b926a463c3efd3bb3f4e3026735df0e18662221d49da2b481931abc85ec4e2",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig27-shark.svg",
-    "svg_sha256": "302f4d1b9d7fb00ed89d01033ae9da6e1d76693ca6f9f8781af5d6ace4dec28b",
+    "svg_sha256": "5829bc8d9d399c4e51789eeaea1fe26ebfb86092c5d43c77228463e993d298a4",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 778 324"
+    "view_box": "0 0 1556 648",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "302f4d1b9d7fb00ed89d01033ae9da6e1d76693ca6f9f8781af5d6ace4dec28b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      215
+    ],
+    "mask_sha256": "19d6197bbc11e94757d565f8bbfa8bbfc3d1f827894f4a7f17d6778fcbbacd64",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig28-man",
@@ -769,23 +1161,37 @@
       1372,
       1120
     ],
-    "geometry_sha256": "6fbaa0ae8271f5de7072a398d3f840f0721233c728461a98f80726008b989af2",
+    "geometry_sha256": "a317829de8b3d99ecea3acf027ef410263122097372ee8e52d58ce624846c02d",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig28-man.svg",
-    "svg_sha256": "ed9de23b613b24e0acd1adc754d9e109a598505c3b9ed03d4d13b593bcb3cbd6",
+    "svg_sha256": "2a8da05e661976fdf08c149925bc659e0d218ac966d9534c8c0e0f2c90bf7d22",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 277 348"
+    "view_box": "0 0 554 696",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "ed9de23b613b24e0acd1adc754d9e109a598505c3b9ed03d4d13b593bcb3cbd6",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      162,
+      179,
+      181
+    ],
+    "mask_sha256": "278b86600af051a8b4983a1eb2fc5c35e060db14762ce291a5ecd8edf6c7068d"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig29-emu",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig29-emu",
-    "label": "emu or large bird carving (Fig. 29) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "two emus and a smaller bird (Fig. 29) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -793,26 +1199,41 @@
     "crop_xyxy_pixels": [
       536,
       914,
-      956,
+      1112,
       1251
     ],
-    "geometry_sha256": "6c7970b6b3e837b729fa03beac0d6ada2548804f670dce5885c3b63eb39d4687",
+    "geometry_sha256": "6cda9f812381ce77e6322ae0a8102d523589e1dcf8b23961850128c7d6f4e92e",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig29-emu.svg",
-    "svg_sha256": "4cae7a3c540722ff5c65bf518b91a7d0be588fb95c23544b5bf8ee0522d32cf1",
+    "svg_sha256": "18b6c33258d9e32f9f20b48f31874d0bf59d6d2a997a37fa12941014e2514c0b",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "bird",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 420 337"
+    "view_box": "0 0 1152 674",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "4cae7a3c540722ff5c65bf518b91a7d0be588fb95c23544b5bf8ee0522d32cf1",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      191,
+      197,
+      216
+    ],
+    "mask_sha256": "6a15e86abc3f03a0dafab084f35c15cb6e7a13eab3c7a39b1ceb59f6f966c096",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig30-figure",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig30-figure",
-    "label": "three-pronged figure carving (Fig. 30) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "striped form with four limbs and a tail (Fig. 30) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -823,18 +1244,35 @@
       662,
       1318
     ],
-    "geometry_sha256": "a6aa66960c2aca9cd21039c1eaa38ba5037a6aaad2be42d26326ef90643f45c0",
+    "geometry_sha256": "b4cf165c7d89e016feb0e329728670bcdc893eb3e5bbb94becbe6e7835fc6ed3",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig30-figure.svg",
-    "svg_sha256": "7e98cc031dbaa97b8cdb759c9cf6f2fc4739a75400acc62355ab4a668cb9bafe",
+    "svg_sha256": "d7f383ce7b18359ff18d713312a18ade441ecbe4d9e135d208fc6c978b2a2c9e",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "unclassified_motif",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 97 179"
+    "view_box": "0 0 194 358",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "7e98cc031dbaa97b8cdb759c9cf6f2fc4739a75400acc62355ab4a668cb9bafe",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      217,
+      218,
+      219,
+      220,
+      221
+    ],
+    "mask_sha256": "f4850236751fe58f40c6479ade67b4778394b4fd6c20ec0cf2e382a540a850f4",
+    "family": "scene_or_unclassified"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig31-animal",
@@ -850,18 +1288,32 @@
       604,
       1172
     ],
-    "geometry_sha256": "5a9afd8bfe57a0dd92cb4634f97a0e85a236e95a34d923c3ee49cbb379fc944e",
+    "geometry_sha256": "868194bc38fd5cfab8714bb9cf42613998b7c983c8b4d8bbca6778d0b4f19c95",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig31-animal.svg",
-    "svg_sha256": "ce85e90748d119968c853c9adb7552ab2c4153651e49ba011a4b625125d8363a",
+    "svg_sha256": "3815dc6ecd513a991a4b7b16e9ddaddfc366347a93b1337b90aab64a1edd18f0",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "quadruped_other",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 313 159"
+    "view_box": "0 0 626 318",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "ce85e90748d119968c853c9adb7552ab2c4153651e49ba011a4b625125d8363a",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      200,
+      209,
+      212
+    ],
+    "mask_sha256": "787ba631b94d9e920c25a4d15cb53b377f7c1f90a6f7499e84f5e9b0cb4823b3"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig32-bird",
@@ -877,18 +1329,30 @@
       503,
       1338
     ],
-    "geometry_sha256": "16ad5c3c6147b32b408a3ef03089d17af49f93aa46f18fcd9b8f2027cf7cbbf5",
+    "geometry_sha256": "a2e36e3c474d83c9151a1a4e2d90de963e509a1ec300c96760855ff1bcb6a049",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig32-bird.svg",
-    "svg_sha256": "7ca07c13cd0a7b107fdf9bcf5e6422bcb09d89fd970cfe8002d3f2a41cff4c48",
+    "svg_sha256": "ffa1c8ec0e087d5a893cfb0829654ce9ad74ff485c2bc965fa1950e63564ccb1",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "bird",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 211 138"
+    "view_box": "0 0 422 276",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "7ca07c13cd0a7b107fdf9bcf5e6422bcb09d89fd970cfe8002d3f2a41cff4c48",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      225
+    ],
+    "mask_sha256": "e4a9f8bddc0410b5cb8050edcef161cec6e8859fbe49ce56e61d0fce696dfdd0"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig33-lowerbody",
@@ -899,55 +1363,80 @@
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      140,
-      1039,
+      56,
+      1022,
       309,
       1219
     ],
-    "geometry_sha256": "48b8d1828ca53d3e97a7ff5acfbe51cc38060a254316bbb74af4044655275162",
+    "geometry_sha256": "ffb96aec830739dda349c3744746acc78924c511632a6669cd1a14cdaa2df945",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig33-lowerbody.svg",
-    "svg_sha256": "da51ea1a5e0ee4ef1c3bb1d0efddbb9999c3c4e691e2824c6a7a16b5e22b76d8",
+    "svg_sha256": "741ed73d864acb18b285934a1de4c046186115dc8c6e3f1a96323d9c57626c68",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 169 180"
+    "view_box": "0 0 506 394",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "da51ea1a5e0ee4ef1c3bb1d0efddbb9999c3c4e691e2824c6a7a16b5e22b76d8",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      203
+    ],
+    "mask_sha256": "865cb078e71d9528c623141fa50c47d00f1d177d3df920d822acf492eef5ae77"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig34-figure",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig34-figure",
-    "label": "small figure carving (Fig. 34) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "small anthropomorph with extended arms (Fig. 34) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      140,
-      1369,
-      179,
-      1411
+      47,
+      1236,
+      158,
+      1353
     ],
-    "geometry_sha256": "265f2fea70a36b0752300e6d2941d816391994894ecbe97556401a344c16b9eb",
+    "geometry_sha256": "8c984131e0f54e8ce74bd2738b3ee31a24a3a24c9a3cdc8eef82523edc63e87e",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig34-figure.svg",
-    "svg_sha256": "ff87f77a0ca5ba0e1563436088bdbcf5892aa90b59ebfeb50272f5f26fec3f65",
+    "svg_sha256": "490e3a08d9d3c127f81a2994d8afe7b31151ff218178c39f7533be058038e8e5",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 39 42"
+    "view_box": "0 0 222 234",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "ff87f77a0ca5ba0e1563436088bdbcf5892aa90b59ebfeb50272f5f26fec3f65",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      230
+    ],
+    "mask_sha256": "55cc21f28ca398d2455b94f2a477efa6215de0954a5253a29fe35d30990da392",
+    "family": "human"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig35-shield",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig35-shield",
-    "label": "ornamented shield carving (Fig. 35) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "banded form, possibly an echidna or bag (Fig. 35) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -956,52 +1445,99 @@
       183,
       1253,
       292,
-      1334
+      1335
     ],
-    "geometry_sha256": "38823361985e03582de25312402840c94f7e3adedb887248b3bb5bb3a2cbf6fd",
+    "geometry_sha256": "45d911a2e018f83fbbf5734ad82c9ac8c94d3a328bfaf98a6342e0a50ddb5d2b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig35-shield.svg",
-    "svg_sha256": "87c661cedfd83302472bc11fc6b3f483f825857843e6cb7956b4c143066a1eae",
+    "svg_sha256": "10a6ce6d289ba70efb9980c5181aba7cbad4250884a3480334b62553d42245b3",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "shield",
+    "motif_class": "unclassified_motif",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 109 81"
+    "view_box": "0 0 218 164",
+    "exclude_xyxy_pixels": [
+      [
+        220,
+        1331,
+        250,
+        1333
+      ],
+      [
+        220,
+        1333,
+        288,
+        1355
+      ]
+    ],
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "87c661cedfd83302472bc11fc6b3f483f825857843e6cb7956b4c143066a1eae",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      233,
+      235,
+      236,
+      239
+    ],
+    "mask_sha256": "59711281b34c606a4583f63513a3e35095bbfefd4886695f4217ab4963ec2114",
+    "family": "scene_or_unclassified"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig36-woman",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig36-woman",
-    "label": "female human carving (Fig. 36) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "female figure with a separate mark above the head (Fig. 36) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      140,
-      1375,
+      37,
+      1369,
       251,
-      1597
+      1599
     ],
-    "geometry_sha256": "e9c1bdcc009fd3e8d5921fb7e76713922d840c0d55ac98de2ac6dd05623de741",
+    "geometry_sha256": "1d9188ebfa6a9cab84f995a03e8f2ae399af9851217526d61c7aa0363fbe9dee",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig36-woman.svg",
-    "svg_sha256": "50c4160ef2dcfce4e0b71068884af39d2b369665e26da979ccefc00e3cf82fbd",
+    "svg_sha256": "d205e8889fd5501acc1c9033a5a89ab03796058a3f07158e48d39d06b430032c",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 111 222"
+    "view_box": "0 0 428 460",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "50c4160ef2dcfce4e0b71068884af39d2b369665e26da979ccefc00e3cf82fbd",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      243,
+      244,
+      249,
+      253,
+      254
+    ],
+    "mask_sha256": "c9830bbf96421564a5a3cc9ebd44d207d4590fdb4a7760f0b4010ddbdd7121aa",
+    "family": "human"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig37-human",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig37-human",
-    "label": "human figure carving (Fig. 37) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "anthropomorph with a mark beside the foot (Fig. 37) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1010,25 +1546,39 @@
       268,
       1368,
       405,
-      1513
+      1591
     ],
-    "geometry_sha256": "d46e72824253d37e8eacf56439387de9c0f79c231c617b51a3742e0d9eea2399",
+    "geometry_sha256": "3a892ddc77e1722aa56e30da9880b92bc89979ff9db370198adbd2de187adb31",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig37-human.svg",
-    "svg_sha256": "414f54e31672acdb49e4bebb5e201216306706768e73706b950646a4fe5ebcb6",
+    "svg_sha256": "76e64345a302f9c78a948268f37fd6350fd108fef36ed0011ce7ac7070498210",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 137 145"
+    "view_box": "0 0 274 446",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "414f54e31672acdb49e4bebb5e201216306706768e73706b950646a4fe5ebcb6",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      242,
+      258
+    ],
+    "mask_sha256": "a156c2aa47245c61a14706fdcd1adc153d85a7c757eb7530ad7b1c01302d7a74",
+    "family": "human"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig38-shark",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig38-shark",
-    "label": "large shark carving (Fig. 38) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "large fish, possibly a shark (Fig. 38) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1039,23 +1589,36 @@
       1480,
       1634
     ],
-    "geometry_sha256": "6dc0c5c5f297456474707c79485bb0882a23bba8a9cccd3ab2141aac90bce327",
+    "geometry_sha256": "8a3b379b5f6e8265159647a46e5952a9a9cde6e81d13f611cd1fe40310d04c9f",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig38-shark.svg",
-    "svg_sha256": "180ed6ad18db9e08ff9954d8f43e6eb0c450923ab261464bd9094713a076e0e4",
+    "svg_sha256": "7ab02c7d57667ff42cc3bc586f38fe7807a0a24df224b0f0f5cc4c355874cbc3",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 1046 434"
+    "view_box": "0 0 2092 868",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "180ed6ad18db9e08ff9954d8f43e6eb0c450923ab261464bd9094713a076e0e4",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      226
+    ],
+    "mask_sha256": "d6e5c19dab3d8f8e7a1fddbc76d18ff2ff6e68f2ab63f460cbb25da31040eed6",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig39-zigzag",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig39-zigzag",
-    "label": "zigzag and hand motif (Fig. 39) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "hands or animal paws (Fig. 39) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1066,23 +1629,45 @@
       412,
       1643
     ],
-    "geometry_sha256": "7c7aeac539bdb49a44b65087273a7023c6401bee5d77277dd85d741097971b8c",
+    "geometry_sha256": "750f799f03e1cfa5943ac33483024a33d740c7e229e8032342184155c286b656",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig39-zigzag.svg",
-    "svg_sha256": "b8616cb15016a8cc3a84ebf9d9888c52760e3c08450cb637dea4e18540a74fcd",
+    "svg_sha256": "1e3b9c963d09a1c24e653f9f7bd687b7959aa1698814e739632da4a0f7cc7267",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "handprint",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 52 109"
+    "view_box": "0 0 104 218",
+    "exclude_xyxy_pixels": [
+      [
+        367,
+        1575,
+        411,
+        1596
+      ]
+    ],
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b8616cb15016a8cc3a84ebf9d9888c52760e3c08450cb637dea4e18540a74fcd",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      257,
+      261
+    ],
+    "mask_sha256": "1d8d8f5086038d922b37a6159dda9997895ee3b3f306c9087dacff67d63e2f7a",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig40-fish",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig40-fish",
-    "label": "elongated fish carving (Fig. 40) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "fish with a long line from its mouth (Fig. 40) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1093,50 +1678,76 @@
       861,
       1713
     ],
-    "geometry_sha256": "984350f7de6b2160c9069bdb8b6dc4b5540f99adb7bf334e21eab7772bcb58c1",
+    "geometry_sha256": "b0a68bab50ad8f48d0333fda4b04b6be03b9461595f766d7f2ca350dce627e70",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig40-fish.svg",
-    "svg_sha256": "dbfc71cf99d685629de8291a5be9103efe3d60dd284ee9fde6810dd2b2c54b2d",
+    "svg_sha256": "8da6190fa499f132776fb2564853ca4d0c8f0e12933fedbc52e96a5287517dc5",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 428 190"
+    "view_box": "0 0 856 380",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "dbfc71cf99d685629de8291a5be9103efe3d60dd284ee9fde6810dd2b2c54b2d",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      256
+    ],
+    "mask_sha256": "823a7c166276bc3c2a623ebe816f6883fcf6cb2652b6287e16940388145ae8e4",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig41-spiral",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig41-spiral",
-    "label": "circle and winding line carving (Fig. 41) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "circle joined to a second form by a winding line (Fig. 41) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      140,
+      37,
       1613,
       334,
-      1722
+      1748
     ],
-    "geometry_sha256": "e4fc75654241f8d02f71120e2da3fd546302fa8856b5657cf8a1876f9e773c84",
+    "geometry_sha256": "c94ff7dd765fab420832527a252cd39b616b4758bccb95180f870434246f2201",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig41-spiral.svg",
-    "svg_sha256": "eea677684e717484ec33fff2194013362950b8d8b5b72265f537dc43d580ab35",
+    "svg_sha256": "4b31f679074c7906c4c5256eb635cca3803ed25982486b8be2952a7eb6382c26",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "geometric_spiral",
+    "motif_class": "geometric",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 194 109"
+    "view_box": "0 0 594 270",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "eea677684e717484ec33fff2194013362950b8d8b5b72265f537dc43d580ab35",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      264
+    ],
+    "mask_sha256": "0170845a952db0b53311ee881ecb48a5b58a0a466740ace735f3e71f2ea93d16",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig42-hand",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig42-hand",
-    "label": "human hand carving (Fig. 42) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "hand and partial forearm (Fig. 42) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1147,23 +1758,50 @@
       442,
       1780
     ],
-    "geometry_sha256": "d2e02d7ea04fb90aea8e9a7c11205f3809e75c487cc93e91f4c6a6a449db1a9b",
+    "geometry_sha256": "fc54ee88fe02f11c3ece87eb43085fbeabafec7081339bb932003eceb486ef9a",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig42-hand.svg",
-    "svg_sha256": "b0342592f27f45f5261f93badc6a5b7be3303ab607c6468162f14ab434df2902",
+    "svg_sha256": "000ec368cb150fb198311afcebb6fe4ca7d3cc5f756a1f0efd6b6e476f4283c5",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "anthropomorph",
+    "motif_class": "handprint",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 61 112"
+    "view_box": "0 0 122 224",
+    "exclude_xyxy_pixels": [
+      [
+        397,
+        1698,
+        422,
+        1710
+      ],
+      [
+        396,
+        1710,
+        421,
+        1718
+      ]
+    ],
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b0342592f27f45f5261f93badc6a5b7be3303ab607c6468162f14ab434df2902",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      272
+    ],
+    "mask_sha256": "e24937e3e974cec41f242a9a32387b1d8be73a3d887fa2af4ad73c628b4c834e",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig43-club",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig43-club",
-    "label": "elongated motif carving (Fig. 43) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "unidentified elongated form (Fig. 43) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1174,18 +1812,31 @@
       375,
       1813
     ],
-    "geometry_sha256": "08daa5923844e7b9780001796e8349961e69071e8e83a6efe5684fbdfa15ce01",
+    "geometry_sha256": "2a9f0ec72d2ce6c2dc35bb7cbd5e416a14505a28b712d66a6577f98b5bfd124c",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig43-club.svg",
-    "svg_sha256": "d8329e6dcbb2cf9546bc30e24ce555a15ee7e14f8f5c667b97a580f2b5085080",
+    "svg_sha256": "937ffa28f78fd0d347a662757799dc19e3ff93dd37af42dd8ca64b833f85b98d",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "unclassified_motif",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 68 91"
+    "view_box": "0 0 136 182",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "d8329e6dcbb2cf9546bc30e24ce555a15ee7e14f8f5c667b97a580f2b5085080",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      280
+    ],
+    "mask_sha256": "2eb058a56ed4d4a92ccc49f43c716343cbe83277c318598b7590f5e407eef613",
+    "family": "scene_or_unclassified"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig44-fish",
@@ -1201,18 +1852,30 @@
       270,
       1908
     ],
-    "geometry_sha256": "221506b12480e79a0b9ccba5fb0ca6995da8668107248a6ce885ef3c80d5b3f1",
+    "geometry_sha256": "bb43ce7b5ef88da40fadbc4c34802ba088725b97ba93afd3847fdd0c4e348533",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig44-fish.svg",
-    "svg_sha256": "fcb936a3a5c0401dd23287ab2f8c3a9714d7fd23bdf5a1685a60946e966146a5",
+    "svg_sha256": "3be76f7daa9b5efd47b4d8a9a65cf1fd077ecd3e8e53367184a48b1708904c9e",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 90 151"
+    "view_box": "0 0 180 302",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "fcb936a3a5c0401dd23287ab2f8c3a9714d7fd23bdf5a1685a60946e966146a5",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      288
+    ],
+    "mask_sha256": "843743f6fdc2c6f7728e9dd8d3a843b8c8a56fcbcdf1337ae672c6664dcc3aaa"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig46-fish",
@@ -1228,18 +1891,30 @@
       347,
       2201
     ],
-    "geometry_sha256": "b4edb8e2e84f632f2a7c476db5ad020b353c71c20e5f7995ea8bbc0cf3509369",
+    "geometry_sha256": "0235ed7db31a9109cdfd1e59f395b0ecb291b87afd74d35ab74fb7cf12faf2c6",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig46-fish.svg",
-    "svg_sha256": "02f340c3de00965ce2e71101306f6db0f71026dfa7a23fa170d68fc6a53f9c16",
+    "svg_sha256": "e4917dea9f69e5512ca22b90987be3508e11e3633d18deacc79e8a526e142f82",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 145 289"
+    "view_box": "0 0 290 578",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "02f340c3de00965ce2e71101306f6db0f71026dfa7a23fa170d68fc6a53f9c16",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      316
+    ],
+    "mask_sha256": "6ef545c33387093198e543d5789d770894190b28722cf7548fbeba69796680eb"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig47-fish",
@@ -1255,18 +1930,30 @@
       525,
       2201
     ],
-    "geometry_sha256": "0ec2503e779105d575128a3f0ef1a92f69903995a78bf6d6ca27eb85565b590d",
+    "geometry_sha256": "0789178e324073c293d959a295cfff57a3f840f2257e6b3e64c338234ac6891c",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig47-fish.svg",
-    "svg_sha256": "c4083efdc9871146100311752da8f32c5ebd9da53851226c5d83d79c6dc055ee",
+    "svg_sha256": "601c1ecb07354d9f2eeb63ac7ea833690a3b84cfe154135f813f692a6b74c62a",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 168 414"
+    "view_box": "0 0 336 828",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "c4083efdc9871146100311752da8f32c5ebd9da53851226c5d83d79c6dc055ee",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      294
+    ],
+    "mask_sha256": "81a2e9550026ac2972ebe30ad550fde2b13d4f17e1c2985d53b1fbb93c003748"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig48-man",
@@ -1282,23 +1969,38 @@
       802,
       2133
     ],
-    "geometry_sha256": "8ae19d830b992ce90e2a46cc004e3b1f4ccff9ec4a7fc21ee9c2cba45c7de05a",
+    "geometry_sha256": "f6dd7f76e76302223246ef331e71ebdc227dd52f9cce05d9b4ee0b5339ec9cdb",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig48-man.svg",
-    "svg_sha256": "69bd4743e24edf08a6fc372750cc0ea13cbd324acb9d2954d95ede1e40dc190e",
+    "svg_sha256": "46ed1a08046a394e71f2b5d9c2b683dff4c01232084781e9bc89cf72e0135fb5",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 360 403"
+    "view_box": "0 0 720 806",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "69bd4743e24edf08a6fc372750cc0ea13cbd324acb9d2954d95ede1e40dc190e",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      281,
+      285,
+      286,
+      292
+    ],
+    "mask_sha256": "c44536e92c415f3768ac87a3d04f21cf5fdf6a4af1243722e94afeb9ec96f2d4"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig49-shield",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig49-shield",
-    "label": "half-finished shield carving (Fig. 49) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible unfinished shield (Fig. 49) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1309,23 +2011,36 @@
       721,
       1713
     ],
-    "geometry_sha256": "094c5fd5dbac7db53f2202be9d7d3ba67f275494b425aa20ba40628e6fba483b",
+    "geometry_sha256": "6070bb5fe2dc30fde3ef3a627a7b02950fd69e48b0ebf0663fb26c241aff8ae1",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig49-shield.svg",
-    "svg_sha256": "d1f147f7cf1d4f86def83cc0475da543b3795e0d98a6dbbac308f575d719f7fe",
+    "svg_sha256": "9d6fd5eb41da451c52c9ef961509a06713e54764e77c45cd0580770795c8c8e1",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "shield",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 171 74"
+    "view_box": "0 0 342 148",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "d1f147f7cf1d4f86def83cc0475da543b3795e0d98a6dbbac308f575d719f7fe",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      266
+    ],
+    "mask_sha256": "d139de167946d4e788583ac68e52f6216eb761548b9cd3ec9520b576391e8037",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig50-fish",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig50-fish",
-    "label": "barred fish carving (Fig. 50) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "fish with two eyes (Fig. 50) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1336,23 +2051,38 @@
       1077,
       1768
     ],
-    "geometry_sha256": "9fd3df25b005f2287fb93f141c0fa7e29821a49637a776698aecc3a7dbff8c85",
+    "geometry_sha256": "db65b47ee5fd26537d8798f3a5491e8634eae3e1a844c0acae1fd3e5e9d77f61",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig50-fish.svg",
-    "svg_sha256": "6482e587b55b1601e3f0ec798df82a4e06d4c7545edd4db23aad62dceff1f8ee",
+    "svg_sha256": "e69b78d8f1bed2e2f91b0cf99d3063ef55d0a2173d08fec5a458a0a641dacd05",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 324 126"
+    "view_box": "0 0 648 252",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "6482e587b55b1601e3f0ec798df82a4e06d4c7545edd4db23aad62dceff1f8ee",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      267,
+      277,
+      278
+    ],
+    "mask_sha256": "03da65c2a0ebcf93d883b2e0fe33c8f8f6d04b0f11c205059955aea0f8a8f4fe",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig51-fish",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig51-fish",
-    "label": "whale or fish carving (Fig. 51) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "fish with an incomplete tail (Fig. 51) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1361,20 +2091,39 @@
       1111,
       1607,
       1417,
-      1767
+      1771
     ],
-    "geometry_sha256": "0607ab406bdc4c7711ec43da4c8168487ff386c35a692219f2b24cf28f7c1a89",
+    "geometry_sha256": "a6106602248c9819377020e608801584a434ec8ddfea4276b00ac3081a52af4a",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig51-fish.svg",
-    "svg_sha256": "d16bfc6cae974b795d4df1491bf6c366ad64a7870cb7c758054828d56caf825b",
+    "svg_sha256": "33a2c1b9b6490dc6a9088e23c3ab264aedef4b97be1afddc7c2d3284c7cf3c60",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "whale_cetacean",
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 306 160"
+    "view_box": "0 0 612 328",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "d16bfc6cae974b795d4df1491bf6c366ad64a7870cb7c758054828d56caf825b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      263,
+      282,
+      283,
+      284,
+      287,
+      289,
+      291
+    ],
+    "mask_sha256": "5cdc1434b9c51a6bda58f41fed5e40e3999480707fe4a9fb90ca2415ec13dc99",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig52-shield",
@@ -1390,18 +2139,30 @@
       910,
       1980
     ],
-    "geometry_sha256": "0454e3a5cf5e338a644ed9543a01d5eb7bf8be0ab547a232cb63821585965047",
+    "geometry_sha256": "6137e3075c45a210664dd610fb3bbe66359fa9f59baebdabcffd8dd8de90d71b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig52-shield.svg",
-    "svg_sha256": "b0959ebabde66a22079ae8fe7b6cfd4f1f91fffa147063e3681c0308ffcde363",
+    "svg_sha256": "30a48829db2fd857e7c62d9ebdffa0d1ab5dfcd7e84a8cc87e8ae06fae7a7b53",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "shield",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 213 166"
+    "view_box": "0 0 426 332",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b0959ebabde66a22079ae8fe7b6cfd4f1f91fffa147063e3681c0308ffcde363",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      299
+    ],
+    "mask_sha256": "39676b5bf84c5881ef7478f1a42873c46407b6895981e4928e1dd6398e1336da"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig53-shield",
@@ -1417,23 +2178,35 @@
       991,
       2130
     ],
-    "geometry_sha256": "7a58fc23bd9bb0e9e3cd83daa688d969cd6a8532fe3cf6b810c960189e942c8b",
+    "geometry_sha256": "59fea964ad791804f3603962c7c2d453e3ec4fe91340f24297f701ce64a097aa",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig53-shield.svg",
-    "svg_sha256": "36915b1939a0d5e9358528d88644be35b380a84e5ac37744fa83c2c120d21bdc",
+    "svg_sha256": "f981d798eef5e2c13ecb2282a3f37aee83cc6098f1c128a46d44f958b6328874",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "shield",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 298 125"
+    "view_box": "0 0 596 250",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "36915b1939a0d5e9358528d88644be35b380a84e5ac37744fa83c2c120d21bdc",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      333
+    ],
+    "mask_sha256": "5e5bb45922b90a396960985230c143c6afd36a7ec2acf9a4acc8d4c02a319fe0"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig54-figure",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig54-figure",
-    "label": "rayed or stingray-like carving (Fig. 54) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible fish or animal skin (Fig. 54) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1444,18 +2217,31 @@
       1197,
       2035
     ],
-    "geometry_sha256": "f0afa8bb2b3bfb45abbb687b0c1a2df86848983e7e2d3c702d31ff7e6b7016f2",
+    "geometry_sha256": "dd593c4230721460ce6fadbbd94d74fb0f2b4d000adac2860029a1ec5c3a208b",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig54-figure.svg",
-    "svg_sha256": "5a4ea8f346856c304e4369981b76abfedd9ed81692439924c810629c669b6ff4",
+    "svg_sha256": "1e23a757d1ebd0e45d3d1e47b769d05d0f86381f7e96fca31bca8fe999dea180",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "unclassified_motif",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 300 248"
+    "view_box": "0 0 600 496",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "5a4ea8f346856c304e4369981b76abfedd9ed81692439924c810629c669b6ff4",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      295
+    ],
+    "mask_sha256": "f86aeef0748124ab0687bb67c2b5df54b830287b3876cf754bd31ac108958ba6",
+    "family": "scene_or_unclassified"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig55-man",
@@ -1471,23 +2257,35 @@
       1406,
       2131
     ],
-    "geometry_sha256": "edc42180f98a0270f1580f5fb744313f6a0bba3d3cda103d6196e30d6e8ff6b9",
+    "geometry_sha256": "5536a4297ec5416b7105c404fac5c59feba5b59a6f0f6f46237d9b38b4657345",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig55-man.svg",
-    "svg_sha256": "b8062fd47853fd125fe667baa2c4710b254cb41e9b22b3ddf253c091f0401858",
+    "svg_sha256": "c17e32f21e8761572c4f3c7a1b107981eb03b5540240780be961642aa9e3f1ff",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 310 349"
+    "view_box": "0 0 620 698",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "b8062fd47853fd125fe667baa2c4710b254cb41e9b22b3ddf253c091f0401858",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      293
+    ],
+    "mask_sha256": "00ba99c119bfe941324be9e65ec8e5ff982bc8804a40a16efe4b26a40f41e1fb"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig56-club",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig56-club",
-    "label": "club or spoon carving (Fig. 56) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible hafted axe (Fig. 56) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1498,23 +2296,36 @@
       1174,
       2063
     ],
-    "geometry_sha256": "15c20c91e0668a96bdfd8339264b0ba394d8328b553b288ae61242bb711b65bf",
+    "geometry_sha256": "245c65438b51f0a6c54489d11dc38fdf8bf418950a36def283bd49c25a08fba1",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig56-club.svg",
-    "svg_sha256": "97781eb40c327cc58c27490344ce2c8e53bfad6d2242f467cdd120353f3d904a",
+    "svg_sha256": "334ac9c7b8ed912ea233fe00ab403d8cdc92f8d3cca29ca3c0ee4d13b50c43c1",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "axe_weapon",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 64 109"
+    "view_box": "0 0 128 218",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "97781eb40c327cc58c27490344ce2c8e53bfad6d2242f467cdd120353f3d904a",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      326
+    ],
+    "mask_sha256": "b27c91f61864fb2ec7c5e98f7ea59b60ef652f0eb21c379788bdde5930068433",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig57-club",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig57-club",
-    "label": "club or stick carving (Fig. 57) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "possible club or axe (Fig. 57) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1525,23 +2336,36 @@
       1092,
       2129
     ],
-    "geometry_sha256": "b8eaaae6ca22101ef3df9b108de70f05862319dd392545aac90c52b018391ec2",
+    "geometry_sha256": "6f3c24c0c8eceaaae336fa2dbb2748a7c5691f47cd38cd2242361a2982e57ecd",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig57-club.svg",
-    "svg_sha256": "31ab7bcb9a72946f89795e28dc1e351523833623ee90dafd2073e87a8e2d7fd0",
+    "svg_sha256": "bc265077a7b3529b16b8d0e34b73adc1e523dce4e2dcba503b82c8ada0dda163",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "weapon",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 42 124"
+    "view_box": "0 0 84 248",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "31ab7bcb9a72946f89795e28dc1e351523833623ee90dafd2073e87a8e2d7fd0",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      334
+    ],
+    "mask_sha256": "9719a11fe467c5c577f1d1f088dd1a1c4cd1c3e1f3f63fbc6911218c3e59d4b1",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig58-whale",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig58-whale",
-    "label": "giant whale carving (Fig. 58) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "large fish (Fig. 58) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1549,26 +2373,41 @@
     "crop_xyxy_pixels": [
       1327,
       1206,
-      2400,
+      2514,
       2184
     ],
-    "geometry_sha256": "4e8ab03f5521c8790d1333a5f7e69e8f69fcfbecb7e18f621a529a27ce19f86b",
+    "geometry_sha256": "d7b76291c47b3e7f7ea2ef6361194fd0c85e043434652a34e68cab96d1dadced",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig58-whale.svg",
-    "svg_sha256": "ae2fb3317663de24b5349dfca8293c9aeb6ac41b8dabd092d1394e0728443019",
+    "svg_sha256": "93775c0221fcff1bd42e4411f37fa6f9f1d1c542fc47d51dbb64eac6ac535b01",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": "whale_cetacean",
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 1073 978"
+    "view_box": "0 0 2374 1956",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "ae2fb3317663de24b5349dfca8293c9aeb6ac41b8dabd092d1394e0728443019",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      227,
+      234,
+      238
+    ],
+    "mask_sha256": "295cc765db48b42684d886e3d03d98294da1c79bf9c2cd75eda6247bc9a1c1b3",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig59-eel",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig59-eel",
-    "label": "eel carving (Fig. 59) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "eel with four transverse bands (Fig. 59) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1579,23 +2418,36 @@
       1976,
       2109
     ],
-    "geometry_sha256": "61e09ec6928d2aa69d937232d877951e8202f758d186d3171754430f223a1467",
+    "geometry_sha256": "0be90006ab52b3a71bf0cf2638bd51d255a321dadf57f789e08ccb547961c151",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig59-eel.svg",
-    "svg_sha256": "54eeefd22cb850c11210c1796e7b928d505adf0da1ddd8ab5c854301f748ec3c",
+    "svg_sha256": "8242ab77bd85a42a33714147c7cd156bc0ae7a5d3b56ec59b8b9d8a686635149",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "fish",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 100 216"
+    "view_box": "0 0 200 432",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "54eeefd22cb850c11210c1796e7b928d505adf0da1ddd8ab5c854301f748ec3c",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      313
+    ],
+    "mask_sha256": "16cf4fff0fe9573b0a94fc37579a53a3f188bf180052aeb8ded0d63b1d38dd1b",
+    "family": "animal"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig60-pole",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig60-pole",
-    "label": "long pole carving (Fig. 60) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "two long narrow forms (Fig. 60) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1603,21 +2455,35 @@
     "crop_xyxy_pixels": [
       1507,
       2139,
-      2200,
-      2169
+      2376,
+      2211
     ],
-    "geometry_sha256": "a31145897578970f435b911bf3c9e90a04886ae101fe44754eec7f3f8f284cdd",
+    "geometry_sha256": "f61ce9b265ae0f16f913f8469e6690a7af9aafcde801a23ffdf224bab86915d0",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig60-pole.svg",
-    "svg_sha256": "1afa0f9955c10db4d0ee260a4d6a3fb2f5c19fc6c44cff62580848138506b4c6",
+    "svg_sha256": "40a00a1b37489506af88452c4f555d0295dc107df28316cbef13effc311412f1",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
-    "motif_class": null,
+    "motif_class": "unclassified_motif",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "1507 2139 693 30"
+    "view_box": "0 0 1738 144",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "1afa0f9955c10db4d0ee260a4d6a3fb2f5c19fc6c44cff62580848138506b4c6",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      348,
+      367
+    ],
+    "mask_sha256": "5106919609849aa5799915c467677dbcd0d9b1343c1a61d4edbb03de5439f558",
+    "family": "scene_or_unclassified"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig61-man",
@@ -1629,54 +2495,79 @@
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
       2211,
-      1719,
-      2400,
-      2172
+      1709,
+      2498,
+      2174
     ],
-    "geometry_sha256": "08b16049d6f96fe9b47876fd0430c088541d2ff1972c60a23404a49be229004e",
+    "geometry_sha256": "920420442aea3e2ed0bbf22b34fb37e94eac6246953c7dde6557a8417e664eb5",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig61-man.svg",
-    "svg_sha256": "877308f02e44ea7e00643ba43f37d83ab606df3f0e67e07ad840040fd7773c4b",
+    "svg_sha256": "f588c8c19aca60140668255c891051d05bff7ec7bf508fe015d651f3e4553e3a",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 189 453"
+    "view_box": "0 0 574 930",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "877308f02e44ea7e00643ba43f37d83ab606df3f0e67e07ad840040fd7773c4b",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      279
+    ],
+    "mask_sha256": "60a57aafdb8cabc884b15a9205f13b215af5a8654ffaf69986c01e9b96ecff2e"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig-man-upper",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig-man-upper",
-    "label": "large anthropomorph carving (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "male figure with arms extended (Fig. 14) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
     "source_image_sha256": "cb6cacd8e66d50bebad17e53ad8de2c4ba951e9437b21675d36bcbe2cf7030ec",
     "crop_xyxy_pixels": [
-      1003,
-      230,
-      1328,
+      965,
+      157,
+      1329,
       558
     ],
-    "geometry_sha256": "24a364551f1d9d254438ff1105e7f1e87f136e05a8331149b2d509631668dbae",
+    "geometry_sha256": "121a9698abfcd6ad20667a0af25c2e95b4b533022cde236a9a75d5941c609921",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig-man-upper.svg",
-    "svg_sha256": "a40571cad8b04d50d85cf856e4d417411a8c2af76b02fb528ee527a08a78a97d",
+    "svg_sha256": "31172b2761e0a677079d6e8bdec74eb07d965bcb3a50a3d486919a3ced1e8544",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 325 328"
+    "view_box": "0 0 728 802",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "a40571cad8b04d50d85cf856e4d417411a8c2af76b02fb528ee527a08a78a97d",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      63
+    ],
+    "mask_sha256": "efcb7b536573e31c17fdf1a5f75b6aadd7651b3a538270f594299b5fa5291442",
+    "family": "human"
   },
   {
     "id": "americas-svg-au-nsw-mathews1897-pl4-fig-oval-small",
     "motif_id": "au:au-nsw-mathews1897-pl4:fig-oval-small",
-    "label": "small oval ring carving (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
+    "label": "oval beside the human figure (Fig. 28) (Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV)",
     "source_url": "https://archive.org/details/jstor-983654/page/n2/mode/1up",
     "download_url": "https://archive.org/download/jstor-983654/page/n2_w2000.jpg",
     "source_locator": "Mathews (1897), Australian Rock Carvings, Proc. Am. Phil. Soc. 36(155), Plate IV",
@@ -1687,18 +2578,31 @@
       1073,
       844
     ],
-    "geometry_sha256": "6cd5c06445b4f957dd791aaf45b605d2c3e8e5d34be77242a17dafb31ff2e645",
+    "geometry_sha256": "5fcbec9fa2900ec7ddd5badd63b9e300a03fbc4c9eefb02be0ba564426afd179",
     "mask_iou": 1.0,
     "rights": "Public domain (R. H. Mathews, 1897)",
     "svg": "americas-svg-au-nsw-mathews1897-pl4-fig-oval-small.svg",
-    "svg_sha256": "cc8878964c7d79e87ef462ead2618b26be4d3e9b1bb1ce97b611df40907df2d1",
+    "svg_sha256": "99072d3eba2c2f44888367a17c7c2c99f9819d54581b4631e4cf9e33776f9a51",
     "site": "New South Wales (Mathews 1897)",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "ring",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 60 70"
+    "view_box": "0 0 120 140",
+    "source_image_size": [
+      2550,
+      2700
+    ],
+    "previous_svg_sha256": "cc8878964c7d79e87ef462ead2618b26be4d3e9b1bb1ce97b611df40907df2d1",
+    "source_threshold": 152,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      164
+    ],
+    "mask_sha256": "5819d50e13d6542308a02dc20f2116e5fffdd4cc0a5c568534f301f588cab4e1",
+    "family": "symbol"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig10",
@@ -1766,20 +2670,32 @@
       444,
       1592,
       2137,
-      2065
+      2185
     ],
-    "geometry_sha256": "97a3f915a21e5d57112e39f3e5fb1aa259cdfd5e51b32847377680b84dd75071",
+    "geometry_sha256": "38607c460b3526b80f44e18b8e32c23c7595f4c894462ea54f129518e12dcbc4",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig12.svg",
-    "svg_sha256": "591797a726c7fe48a4449c2be9eb0bdb04ddc41bbd118d31b8b461867c1ea138",
+    "svg_sha256": "73edaffff6452fc5047b5bfe98bc62592f7c0ecb72b3391932300ad13f3a74f5",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": "geometric_spiral",
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 1693 473"
+    "view_box": "0 0 3386 1186",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "591797a726c7fe48a4449c2be9eb0bdb04ddc41bbd118d31b8b461867c1ea138",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      153
+    ],
+    "mask_sha256": "61a7163840a1a6325b336a79f83bf98000720a65b15dd5ce3069a7d9542bb4fe"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig13",
@@ -1793,20 +2709,37 @@
       579,
       2342,
       1874,
-      3300
+      3293
     ],
-    "geometry_sha256": "517059ee22ed90f3733b156bec6d44f2c8c4ccaa3949474eed1c221285678f1d",
+    "geometry_sha256": "bcf0e3961cebab1d04ce6de42c855c8e0dbab27ad0bf4df20a8810f0c58e34ec",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig13.svg",
-    "svg_sha256": "0f577fb9499632e9d2f363b6bd0e420b0dd2b05f68a3417a91c084228e8d68ad",
+    "svg_sha256": "47cfbe39ca0919c727c5713b0e128805b323ea159ebdcb0fad53752c07b0db65",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 1295 958"
+    "view_box": "0 0 2590 1902",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "0f577fb9499632e9d2f363b6bd0e420b0dd2b05f68a3417a91c084228e8d68ad",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      167,
+      175,
+      176,
+      177,
+      178,
+      194
+    ],
+    "mask_sha256": "7582f4d26ab4e680c8488a9eba0b1c9893e1faccd10746e953125edea9c9597b"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig14",
@@ -1871,23 +2804,42 @@
     "source_locator": "Fewkes (1903), Prehistoric Porto Rican Pictographs, Am. Anthrop. 5(3), Plate XLVI",
     "source_image_sha256": "98b51d4a3f6077972b4aa19bfc7ff752dd4eb4ed25809867a08f7ad1d99e5720",
     "crop_xyxy_pixels": [
-      2426,
-      1465,
+      2425,
+      1423,
       2819,
       2298
     ],
-    "geometry_sha256": "3d3d23d3cce9fc32391b91bc384f4438814ea19a036c4090ec711207ab3b4900",
+    "geometry_sha256": "8e8ffb7382d014774c1baa5972921bd174bd6a5ee79cdc35690bb5bfbf46d3b2",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig16.svg",
-    "svg_sha256": "94f71fd66cda6e641a1ea85e266fa68849d5260d87fcf0cdab15b0fb8241c057",
+    "svg_sha256": "512f9b60090b62270007e69a9534f0895f105306d535c9bd933249157a1494b0",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 393 833"
+    "view_box": "0 0 788 1750",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "94f71fd66cda6e641a1ea85e266fa68849d5260d87fcf0cdab15b0fb8241c057",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      146,
+      148,
+      152,
+      155,
+      156,
+      157,
+      161,
+      162
+    ],
+    "mask_sha256": "87f5eed130ea06680b7ec0696a19985da4a8295f9ca4c65a6893bdcaaffd269e"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig17",
@@ -1903,18 +2855,43 @@
       2828,
       3245
     ],
-    "geometry_sha256": "7e1e9eaf039ecf4e3db184dec70b37b1f6498e68124a667399a28447d37c8f77",
+    "geometry_sha256": "dc548f6571cb172bd6cb7efe1bca22eef78e48cc393fb52d42e43139384a1682",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig17.svg",
-    "svg_sha256": "42dbc64dc2cd9b6af03cbd0d221403c922f7163d39c2b5b59404d47270d97578",
+    "svg_sha256": "fac8ddb6c78056257c8fc876771d51c28b77cc8fd3f98f54c2eb22eca7b04b45",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 839 733"
+    "view_box": "0 0 1678 1466",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "42dbc64dc2cd9b6af03cbd0d221403c922f7163d39c2b5b59404d47270d97578",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      173,
+      174,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      190,
+      191,
+      192,
+      195,
+      196,
+      197
+    ],
+    "mask_sha256": "a7f0bad3340043ed9f08cf3afcf18991c2d5f349056a3edf5476a27638913134"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig18",
@@ -1925,23 +2902,37 @@
     "source_locator": "Fewkes (1903), Prehistoric Porto Rican Pictographs, Am. Anthrop. 5(3), Plate XLVI",
     "source_image_sha256": "98b51d4a3f6077972b4aa19bfc7ff752dd4eb4ed25809867a08f7ad1d99e5720",
     "crop_xyxy_pixels": [
-      2220,
+      2248,
       3462,
       2688,
       4159
     ],
-    "geometry_sha256": "582ac38607d7dc1a557b6826b0997d2951c50abe4f826dda0554be1055474101",
+    "geometry_sha256": "10cfdaa963bd25f7a67781ae6bc03a6716e8040c3f17d546024d0b724b92b0c2",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig18.svg",
-    "svg_sha256": "da5ae248557562f3c32a2b003ee9691105460a18e1d9639542546d783703ff11",
+    "svg_sha256": "cd61f09f57fe477fe953ac4f37aeed785198d66144b99c423d2af5b501ad8933",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 468 697"
+    "view_box": "0 0 880 1394",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "da5ae248557562f3c32a2b003ee9691105460a18e1d9639542546d783703ff11",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      236,
+      246,
+      250
+    ],
+    "mask_sha256": "547861d6823b576c2a9a70348672da2fb6b5a763da118b351012d27259750d34"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig19",
@@ -1953,22 +2944,41 @@
     "source_image_sha256": "98b51d4a3f6077972b4aa19bfc7ff752dd4eb4ed25809867a08f7ad1d99e5720",
     "crop_xyxy_pixels": [
       537,
-      3340,
-      1170,
+      3369,
+      1151,
       4173
     ],
-    "geometry_sha256": "ae235ac85129258f59b50ed9a150cd7888ae70acb8446a0b13ccf36a1cca79de",
+    "geometry_sha256": "5186d0345a7dda481ac475189e81223cc393fbe2986c0b3428f523c2550a5d2c",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig19.svg",
-    "svg_sha256": "d25987708a331d7e35993dfd63109e6fbb4b9da543f9f1f6f6e9e62751a9e534",
+    "svg_sha256": "e1fb1f82d80600303b04e17937c9f0641b809361cb3fd1b3d6dd40ab71916ab7",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 633 833"
+    "view_box": "0 0 1228 1608",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "d25987708a331d7e35993dfd63109e6fbb4b9da543f9f1f6f6e9e62751a9e534",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      220,
+      228,
+      232,
+      261,
+      272,
+      273,
+      274,
+      278
+    ],
+    "mask_sha256": "782c6d1ab0f095ba551af12599deddd73636834c8dd0d7d66784739f0d556c5b"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig20",
@@ -1982,20 +2992,37 @@
       1114,
       3263,
       1372,
-      3530
+      3599
     ],
-    "geometry_sha256": "23d786e0ee2720c0479ece31c5e20c1d53b300d4d7469c9c42d2c6c5dca388df",
+    "geometry_sha256": "707cb3fb1b54976eb98b5ea211ac7e317ee8e5a1e627ae01a05e796dc9c4bc1d",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig20.svg",
-    "svg_sha256": "fbce4f8f1679a2a6bf9d58fad626a81292c663231b18d2f0d21a9535d01e4f87",
+    "svg_sha256": "cd8c0a84f09391ccb82ce85cc7bae5546cea64e078c18c53b0093a058e596c60",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 258 267"
+    "view_box": "0 0 516 672",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "fbce4f8f1679a2a6bf9d58fad626a81292c663231b18d2f0d21a9535d01e4f87",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      208,
+      210,
+      213,
+      214,
+      229,
+      231
+    ],
+    "mask_sha256": "66beff759a87a1099796bcc3250d78dfaaa57b3b9150cca49e3337d3d57a4564"
   },
   {
     "id": "americas-svg-pr-fewkes1903-pl46-fig21",
@@ -2038,18 +3065,33 @@
       2243,
       4077
     ],
-    "geometry_sha256": "3ca14e438963f930db2af91f62f5096bbc86079ef09d1ca9308538724a38048d",
+    "geometry_sha256": "01879105e1146f95fab567b7f54a892959cffae40eddddf4585681059cdbb27f",
     "mask_iou": 1.0,
     "rights": "Public domain (J. W. Fewkes, 1903)",
     "svg": "americas-svg-pr-fewkes1903-pl46-fig22.svg",
-    "svg_sha256": "83f793ddb7cc24927b41e8753c27b20031316373a9658e606c41df8c68522a93",
+    "svg_sha256": "dbe8426a1a85d63a4f5fba6aa8791716af68660f238c8d4a150773382049dead",
     "site": "Puerto Rico",
     "region": "Puerto Rico",
     "country": "PR",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 251 256"
+    "view_box": "0 0 502 512",
+    "source_image_size": [
+      3313,
+      5024
+    ],
+    "previous_svg_sha256": "83f793ddb7cc24927b41e8753c27b20031316373a9658e606c41df8c68522a93",
+    "source_threshold": 154,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      279,
+      285,
+      290,
+      291
+    ],
+    "mask_sha256": "e9a407a8e3acad5feb5244ad68579cc986197bf33d7919d55ae2107a26ba1897"
   },
   {
     "id": "americas-svg-gd-huckerby1921-pl3-mtrich-01",
@@ -2495,20 +3537,32 @@
       1241,
       1096,
       1626,
-      1565
+      1555
     ],
-    "geometry_sha256": "7a31bf5f91b04467b7f3264fb2974ab4fc195d553eb67acd40fdbf04a098850c",
+    "geometry_sha256": "7d2098d1bcc51e7ad6355fef62c77ab24bc6539a2dc0553ea3df70cae0355ad7",
     "mask_iou": 1.0,
     "rights": "Public domain (T. Huckerby, 1921)",
     "svg": "americas-svg-vc-huckerby1921-pl9-f.svg",
-    "svg_sha256": "4ebb640385d43e94aae374f72e28318c69e6d1e652d238e44770d51adb7f4c32",
+    "svg_sha256": "a2aba9fec4ff1a8294c4c03aedf0459a0afdf320752045aad702fda3f56ecfb5",
     "site": "St. Vincent",
     "region": "Lesser Antilles",
     "country": "VC",
     "motif_class": "shield",
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 385 469"
+    "view_box": "0 0 770 918",
+    "source_image_size": [
+      1850,
+      2984
+    ],
+    "previous_svg_sha256": "4ebb640385d43e94aae374f72e28318c69e6d1e652d238e44770d51adb7f4c32",
+    "source_threshold": 138,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      45
+    ],
+    "mask_sha256": "0a9fe1d18aa12da1ceccdc6cb55e5768537fbb2fd2a6bc63d250cb286224f72e"
   },
   {
     "id": "americas-svg-vc-huckerby1921-pl9-g",
@@ -2519,23 +3573,35 @@
     "source_locator": "Huckerby (1921), Petroglyphs of Grenada and St. Vincent, Plate IX (Colonarie, St. Vincent)",
     "source_image_sha256": "3ac7c1f425c4fc063c1bd047d282e4f8839c22c14b97ec95de0f9763dc975a5f",
     "crop_xyxy_pixels": [
-      368,
+      250,
       1740,
       727,
-      1972
+      1986
     ],
-    "geometry_sha256": "58e0f7ff87bb1fc2f7ce96d025c248e94d9a7987067ceccd62e6ec1bde9483dc",
+    "geometry_sha256": "a317683c72c55512b5711697e4952c31fd694c5725012c0aa67699c4cc44859f",
     "mask_iou": 1.0,
     "rights": "Public domain (T. Huckerby, 1921)",
     "svg": "americas-svg-vc-huckerby1921-pl9-g.svg",
-    "svg_sha256": "420e9bc20c07b6d991ddebdd6896ea4b152f7e24204e1a94c346ffa9cdb34393",
+    "svg_sha256": "bd532cda40c354eb943ec9b3b618e06cbf5d79b09cefa67a33cedeb128db3523",
     "site": "St. Vincent",
     "region": "Lesser Antilles",
     "country": "VC",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 359 232"
+    "view_box": "0 0 954 492",
+    "source_image_size": [
+      1850,
+      2984
+    ],
+    "previous_svg_sha256": "420e9bc20c07b6d991ddebdd6896ea4b152f7e24204e1a94c346ffa9cdb34393",
+    "source_threshold": 138,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      52
+    ],
+    "mask_sha256": "58a3850bbaf4d31280661f49f6570a5f1815667c8c5cbd7ea54f2312d0ef81ae"
   },
   {
     "id": "americas-svg-vc-huckerby1921-pl9-h",
@@ -2574,22 +3640,34 @@
     "source_image_sha256": "3ac7c1f425c4fc063c1bd047d282e4f8839c22c14b97ec95de0f9763dc975a5f",
     "crop_xyxy_pixels": [
       1267,
-      1515,
+      1528,
       1565,
       1837
     ],
-    "geometry_sha256": "c7ec7a53410731d0e068be16d7a1d7c29e3c23073c0c4110573dbc84a667fb0b",
+    "geometry_sha256": "d9dc2f11ae7c143145ff00197ffd7a38c22395408408710cd5962922026c9dbf",
     "mask_iou": 1.0,
     "rights": "Public domain (T. Huckerby, 1921)",
     "svg": "americas-svg-vc-huckerby1921-pl9-i.svg",
-    "svg_sha256": "0adcf74274bdc568c174f770a7c358241d5edac503e97d1754bf4dd5cadb2f2f",
+    "svg_sha256": "0d3dda2f9819ec48319184f0cdefd6cae359ac121f9e3bbbda48f894d34b6921",
     "site": "St. Vincent",
     "region": "Lesser Antilles",
     "country": "VC",
     "motif_class": null,
     "period": "taino_ceramic_caribbean",
     "technique": "engraving",
-    "view_box": "0 0 298 322"
+    "view_box": "0 0 596 618",
+    "source_image_size": [
+      1850,
+      2984
+    ],
+    "previous_svg_sha256": "0adcf74274bdc568c174f770a7c358241d5edac503e97d1754bf4dd5cadb2f2f",
+    "source_threshold": 138,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      50
+    ],
+    "mask_sha256": "1feb7c0d1a9cab6bfc49e5c1d9b9fb688716f85ca6a5070ef1417105d6186d31"
   },
   {
     "id": "americas-svg-vc-huckerby1921-pl9-j",
@@ -2708,23 +3786,35 @@
     "source_locator": "Etheridge (1904), Rec. Aust. Mus. 5, Plate XIII (Kuringai)",
     "source_image_sha256": "266328fa1c9151c24122101bf0f823fca67d26ebc6cb8172b2170eeeac2e3526",
     "crop_xyxy_pixels": [
-      320,
+      331,
       406,
       1576,
-      1690
+      1680
     ],
-    "geometry_sha256": "608efd36494e830b7e5ce3466468fce46433d6dc32e4b823dab44a0949b1fd62",
+    "geometry_sha256": "e482d5a48f2fb23a3ef697f4934bc8024ce7a59f50cfd0e8874ce2206cedd962",
     "mask_iou": 1.0,
     "rights": "Public domain (R. Etheridge, 1904)",
     "svg": "americas-svg-au-nsw-etheridge1904-pl13-man-pair.svg",
-    "svg_sha256": "e340c71ce47b07c0381e11a9edcdc1063fbd473eadda723cbde05e76eb9dd4b1",
+    "svg_sha256": "cf801b22fffcb2f29f36aaed9b372fa2bdd5af1a793f912aad530909299ecf9e",
     "site": "Ku-ring-gai / Sydney Basin",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 1256 1284"
+    "view_box": "0 0 2490 2548",
+    "source_image_size": [
+      1820,
+      2859
+    ],
+    "previous_svg_sha256": "e340c71ce47b07c0381e11a9edcdc1063fbd473eadda723cbde05e76eb9dd4b1",
+    "source_threshold": 153,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      51
+    ],
+    "mask_sha256": "04e4f44d936cf16c94ff61ff7bd0a58061dd7770b70805f30edf29643c1fde75"
   },
   {
     "id": "americas-svg-au-nsw-etheridge1904-pl13-boomerang",
@@ -2740,18 +3830,30 @@
       386,
       1060
     ],
-    "geometry_sha256": "5a7dbb026fb1769a278f21a8e94ad80b36b4e3f0519f961c36e6d9448f4fe3b9",
+    "geometry_sha256": "3f1d2150ff8ebcb124ea263e35c8a712c7c85c75c0f390bb5b52d5fe9a3ab25f",
     "mask_iou": 1.0,
     "rights": "Public domain (R. Etheridge, 1904)",
     "svg": "americas-svg-au-nsw-etheridge1904-pl13-boomerang.svg",
-    "svg_sha256": "27b17190c8d52d1350d5a3776f4a53dddf5e789d79a31c71aa45e7a0e78e9265",
+    "svg_sha256": "d68576afeefd04e13ace07e85b99370bcb271903ca725e14e32889543ec84bb5",
     "site": "Ku-ring-gai / Sydney Basin",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": null,
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 145 306"
+    "view_box": "0 0 290 612",
+    "source_image_size": [
+      1820,
+      2859
+    ],
+    "previous_svg_sha256": "27b17190c8d52d1350d5a3776f4a53dddf5e789d79a31c71aa45e7a0e78e9265",
+    "source_threshold": 153,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      105
+    ],
+    "mask_sha256": "e6d1d549b4ed2f4b7bef48801b7763b7f0c32022c4667fccf51b25e149b624e2"
   },
   {
     "id": "americas-svg-au-nsw-etheridge1904-pl13-woman",
@@ -2767,18 +3869,30 @@
       1395,
       1917
     ],
-    "geometry_sha256": "9a1a3e454648ff381f3c3fd2d377eddcdf544944c229e60a5555bfaf942a6c30",
+    "geometry_sha256": "01b81aa2a7cd24edf8b64c3c7f194dee6f1f1b8b9b7a64ebcee818242fff8654",
     "mask_iou": 1.0,
     "rights": "Public domain (R. Etheridge, 1904)",
     "svg": "americas-svg-au-nsw-etheridge1904-pl13-woman.svg",
-    "svg_sha256": "ff92aef14a5a1beab54f147af72f3095ee7b6e4e4c2da2f4a3fe03fb582cb748",
+    "svg_sha256": "aa79adb8198278567ea4847b598105d324d981859205532863b6032990ea5c7b",
     "site": "Ku-ring-gai / Sydney Basin",
     "region": "New South Wales",
     "country": "AU",
     "motif_class": "anthropomorph",
     "period": "pre_contact_australia",
     "technique": "engraving",
-    "view_box": "0 0 661 395"
+    "view_box": "0 0 1322 790",
+    "source_image_size": [
+      1820,
+      2859
+    ],
+    "previous_svg_sha256": "ff92aef14a5a1beab54f147af72f3095ee7b6e4e4c2da2f4a3fe03fb582cb748",
+    "source_threshold": 153,
+    "source_channel": "opencv_rgb2gray",
+    "method": "source_components_8connected_wu",
+    "component_ids": [
+      163
+    ],
+    "mask_sha256": "8ff3c2e37b583592db54c6b34bb2dd8567dc5c1c709516bd7b409a824c8ceea0"
   },
   {
     "id": "americas-svg-au-nsw-etheridge1904-pl13-footprint-left",

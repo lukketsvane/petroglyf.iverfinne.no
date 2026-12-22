@@ -19,6 +19,7 @@ import pyarrow.parquet as pq
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research import bohuslan, ireland, public_catalogue, uk_measurements
 from research.catalog import ATLAS, read_json, require, sha256 as file_hash
+from scripts import tracing_placements
 from scripts.build_vector_rich_metadata import METADATA_KEYS
 from scripts.vector_archive import svg, write_archive
 
@@ -28,8 +29,10 @@ REPO = 'lukketsvane/petroglyf'
 FIELDS = ('country', 'region', 'site', 'family', 'motif_class', 'period', 'technique')
 COLUMNS = ['id', 'label', 'collection', *FIELDS, 'view_box', 'path_d', 'fill_rule', 'svg_sha256']
 GEOMETRY = pa.schema([(key, pa.string()) for key in COLUMNS] +
-                     [('date_from', pa.int32()), ('date_to', pa.int32())])
-TABLES = ('catalogue', 'tracings', 'britain_records', 'britain_panel_counts', 'britain_panel_features',
+                     [(key, pa.int32()) for key in ('date_from', 'date_to', 'height_mm', 'width_mm')])
+PLACEMENTS = pa.schema([(key, pa.int32() if key.endswith('_px') else pa.string())
+                        for key in tracing_placements.COLUMNS])
+TABLES = ('catalogue', 'tracings', 'placements', 'britain_records', 'britain_panel_counts', 'britain_panel_features',
           'bohuslan_counts', 'bohuslan_tracings', 'ireland_observations',
           *(f'britain_{k}' for k in uk_measurements.COLUMNS))
 FILES = {f'{key}.parquet' for key in TABLES} | {'tracings.zip', 'britain.zip', bohuslan.BUNDLE, ireland.BUNDLE}
@@ -183,20 +186,46 @@ def check_swedish_links(out):
 def vector_tables(source, out):
     metadata = json.loads(gzip.decompress((source / 'metadata.json.gz').read_bytes()))
     pending = metadata['items']
+    sizes = metadata.get('sizes_mm', {})
     with pq.ParquetWriter(out / 'tracings.parquet', GEOMETRY, compression='zstd') as writer:
         def save(records):
             rows = []
             for key, label, group, box, path, rule, digest in records:
                 require(key in pending, 'Mismatched tracing IDs')
                 meta = pending.pop(key)
+                size = sizes.pop(key, {})
                 fields = {field: metadata[table][i] for field, table, i in zip(FIELDS, METADATA_KEYS, meta[:7], strict=True)}
                 rows.append(dict(id=key, label=label, collection=group, **fields, date_from=meta[7], date_to=meta[8],
+                                 height_mm=size.get('height'), width_mm=size.get('width'),
                                  view_box=box, path_d=path, fill_rule=rule, svg_sha256=digest))
             writer.write_table(pa.Table.from_pylist(rows, schema=GEOMETRY))
 
         groups = write_archive(source, out / 'tracings.zip', save)
-    require(not pending and sum(groups.values()) == metadata['total'], 'Mismatched tracing IDs')
+    require(not pending and not sizes and sum(groups.values()) == metadata['total'], 'Mismatched tracing IDs')
     return groups
+
+
+def placement_table(source, out):
+    with (source / tracing_placements.FILENAME).open(encoding='ascii', newline='') as stream:
+        rows = csv.DictReader(stream)
+        require(rows.fieldnames == PLACEMENTS.names, 'Unexpected placement header')
+        records = [{k: int(v) if k.endswith('_px') else v for k, v in row.items()} for row in rows]
+    pq.write_table(pa.Table.from_pylist(records, schema=PLACEMENTS), out / 'placements.parquet', compression='zstd')
+
+
+def check_placements(out):
+    table = pq.read_table(out / 'placements.parquet')
+    require(table.schema == PLACEMENTS, 'Unexpected placement schema')
+    tracings = pq.read_table(out / 'tracings.parquet', columns=['id', 'view_box'])
+    boxes = dict(zip(tracings['id'].to_pylist(), tracings['view_box'].to_pylist(), strict=True))
+    layouts = defaultdict(set)
+    for row in table.to_pylist():
+        key, layout, *rect = row.values()
+        require(key in boxes and tracing_placements.aligns(boxes.pop(key), *rect), 'Invalid tracing placement')
+        require(layout and len(layout) == 32 and all(c in '0123456789abcdef' for c in layout)
+                and tuple(rect) not in layouts[layout], 'Invalid image layout')
+        layouts[layout].add(tuple(rect))
+    require(all(len(rects) >= 2 for rects in layouts.values()), 'Single tracing in image layout')
 
 
 def check_vectors(out, counts):
@@ -209,6 +238,8 @@ def check_vectors(out, counts):
             for row in batch.to_pylist():
                 key = row['id']
                 group = row['collection']
+                require(all(row[k] is None or row[k] > 0 for k in ('height_mm', 'width_mm')),
+                        'Invalid reported metric dimensions')
                 data = z.read(f'{group}/{key}.svg')
                 require(key not in seen and sha256(data).hexdigest() == row['svg_sha256'] and
                         data == svg(row['view_box'], row['path_d'], row['fill_rule']), 'Mismatched SVG')
@@ -230,6 +261,7 @@ def validate(out):
     check_irish_links(out, catalogue)
     check_swedish_links(out)
     check_vectors(out, manifest['collections'])
+    check_placements(out)
     return manifest
 
 
@@ -244,13 +276,17 @@ def build(out, public=PUBLIC):
         irish_table(public / 'catalogue-data', stage)
         swedish_tables(public / 'catalogue-data', stage)
         groups = vector_tables(public / 'vector-data', stage)
+        placement_table(public / 'vector-data', stage)
         manifest = {
             'schema': 1,
             'rows': {name: pq.read_metadata(stage / f'{name}.parquet').num_rows for name in TABLES},
             'catalogue_kinds': dict(Counter(catalogue.values())),
             'collections': groups,
             'units': ('Each SVG represents a recorded drawing or outline. Catalogue rows cover multiple units. '
-                      'The two inventories can overlap. UK and Irish records link to the catalogue by observation ID. '
+                      'The two inventories can overlap. Placements give crop rectangles in source image pixels, '
+                      'measured from the top left. A single image can combine drawings from several rocks. '
+                      'Height and width in millimetres are reported measurements of the motifs. '
+                      'UK and Irish records link to the catalogue by observation ID. '
                       'Panel features are survey codes. Irish measurements use millimetres. '
                       'Bohuslän counts link to a subset of tracings by ID. Counts can span several surfaces '
                       'and include overlapping categories. Do not add counts to individual records.'),

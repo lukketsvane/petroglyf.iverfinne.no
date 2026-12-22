@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {imageLayouts, layoutMarkup} from '../app/vectors/image-layout.mjs';
 
 const policyPatternPage=/\b(?:creative\s+commons|cc\s*by(?:\s*-?[a-z0-9.]+)*|cc0|contributor\s*:|licen[cs]e[ds]?|attribution)\b/i;
 const read = path => JSON.parse(readFileSync(path,'utf8'));
@@ -44,6 +45,16 @@ const vectorsHtml=readFileSync('out/vectors/index.html','utf8');
 assert(vectorsHtml.includes(number(vectorIndex.total)+' published vectors'),'missing formatted vector total on /vectors/');
 assert(vectorsHtml.includes('<details class="vector-archives"'),'missing collapsible supplement archive list');
 assert(vectorsHtml.includes('href="/vector-data/tracings.zip"'), 'missing complete gallery download');
+assert(vectorsHtml.includes('href="/vector-data/placements.csv"'), 'missing image positions');
+const positions = readFileSync('out/vector-data/placements.csv', 'ascii');
+const placementIndex = imageLayouts(positions, new Map(vectorIndex.records.map(row => [row[0], row])));
+assert.equal(placementIndex.size, positions.trim().split('\n').length - 1);
+const ships = placementIndex.get('nordin-1911-155-1-231-673');
+assert.equal(ships.viewBox, '231 673 1001 717');
+assert.equal(ships.items.length, 2);
+const together = layoutMarkup(ships, id => id, id => `<svg viewBox="0 0 1 1"><title>${id}</title></svg>`);
+assert(together.includes('id="nordin-1911-155-1-231-673" x="231" y="673" width="959" height="309"'));
+assert(together.includes('id="nordin-1911-155-1-247-1143" x="247" y="1143" width="985" height="247"'));
 const svgArchive = readFileSync('out/vector-data/tracings.zip');
 assert.equal(svgArchive.readUInt32LE(0), 0x04034b50);
 assert.equal(readFileSync('out/vector-data/tracings.zip.sha256','ascii').trim(),

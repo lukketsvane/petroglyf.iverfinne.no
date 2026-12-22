@@ -46,6 +46,7 @@ class PublicSnapshotTests(unittest.TestCase):
             z.writestr('panel-features.csv', f'panel_observation_id,feature_group,reported_feature\n{panel},Group,Test\n')
         self.lib = self.public / 'vector-data'
         self.lib.mkdir()
+        (self.lib / 'placements.csv').write_text(','.join(snapshot.PLACEMENTS.names) + '\n')
         index = dict(records=[['one', 'A drawing', 'test', 0]], chunks=[dict(file='one.json.gz', count=1)],
                      groups=[dict(key='test', count=1)], total=1)
         (self.lib / 'index.json').write_text(json.dumps(index))
@@ -61,7 +62,7 @@ class PublicSnapshotTests(unittest.TestCase):
 
     def test_round_trip_preserves_units_and_geometry(self):
         manifest = snapshot.build(self.out, self.public)
-        self.assertEqual(manifest['rows'], dict(catalogue=4, tracings=1, britain_records=2, britain_panel_counts=1,
+        self.assertEqual(manifest['rows'], dict(catalogue=4, tracings=1, placements=0, britain_records=2, britain_panel_counts=1,
                                                 britain_panel_features=1, bohuslan_counts=1, bohuslan_tracings=1,
                                                 ireland_observations=1, britain_rock_dimensions=0,
                                                 britain_cup_reports=0, britain_cup_measurements=0))
@@ -78,6 +79,13 @@ class PublicSnapshotTests(unittest.TestCase):
         (self.out / 'tracings.zip').write_bytes(b'incomplete')
         with self.assertRaisesRegex(ValueError, 'hash mismatch'):
             snapshot.validate(self.out)
+
+    def test_unrelated_geometry_cannot_enter_a_layout(self):
+        with (self.lib / 'placements.csv').open('a') as stream:
+            stream.write('one,' + 'b' * 32 + ',0,0,11,10\n')
+        with self.assertRaisesRegex(ValueError, 'Invalid tracing placement'):
+            snapshot.build(self.out, self.public)
+        self.assertFalse(self.out.exists())
 
     def test_malformed_path_and_stale_index_do_not_publish(self):
         self.set_geometry('M0 0" onload="x')

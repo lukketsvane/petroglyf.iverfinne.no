@@ -1502,6 +1502,8 @@ def build_metadata():
         "periods": periods.values,
         "techniques": techniques.values,
         "items": items,
+        "sizes_mm": {k: rec["reported_size_mm"] for k, rec in ts_by_id.items()
+                     if k in items and "reported_size_mm" in rec},
     }
     return write_metadata(payload, coverage, VECTOR_DATA_DIR, AUDIT_PATH)
 
@@ -1513,6 +1515,10 @@ def write_metadata(payload, coverage, directory, audit_path):
     items = payload["items"]
     if len(items) != payload["total"]:
         raise ValueError("Mismatched metadata row count")
+    for key, size in payload.get("sizes_mm", {}).items():
+        if (key not in items or set(size) != {"height", "width"} or not any(size.values())
+                or any(v is not None and (type(v) is not int or v <= 0) for v in size.values())):
+            raise ValueError(f"Invalid reported metric dimensions for {key}")
     raw_bytes = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     gz_bytes = gzip.compress(raw_bytes, compresslevel=9, mtime=0)
     if len(gz_bytes) >= MAX_GZIP_BYTES:
