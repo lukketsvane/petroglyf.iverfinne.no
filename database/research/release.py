@@ -3,7 +3,6 @@ from collections import Counter
 from contextlib import closing
 from hashlib import sha256 as hash_bytes
 import json
-import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -442,28 +441,12 @@ def build(archive=ARCHIVE, database=DATABASE, atlas=ATLAS, output=DEFAULT_OUTPUT
     return manifest
 
 
-def publish(repo=None):
-    """Build the release from the live catalogue and replace the Hugging Face dataset with it."""
-    from huggingface_hub import HfApi
-    api = HfApi()
-    repo = repo or os.environ.get("PETROGLYF_HF_REPO") or api.whoami()["name"] + "/petroglyf"
-    DEFAULT_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="hub-", dir=DEFAULT_OUTPUT.parent) as temp:
-        folder = Path(temp) / "release"
-        manifest = build(output=folder)
-        api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
-        commit = api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=folder, delete_patterns=["*.parquet"],
-            commit_message=f"Catalogue update: {manifest['rows']['figures']:,} figures, {manifest['rows']['elements']:,} elements")
-    return {"repo": repo, "revision": commit.oid, "rows": manifest["rows"]}
-
-
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["build", "check", "publish"], default="build", nargs="?")
+    parser.add_argument("action", choices=["build", "check"], default="build", nargs="?")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--repo", help="Hugging Face dataset repository (default: PETROGLYF_HF_REPO or <user>/petroglyf)")
     args = parser.parse_args()
-    manifest = publish(args.repo) if args.action == "publish" else build(output=args.output) if args.action == "build" else validate_export(args.output)
+    manifest = build(output=args.output) if args.action == "build" else validate_export(args.output)
     print(json.dumps(manifest, indent=2))
 
 

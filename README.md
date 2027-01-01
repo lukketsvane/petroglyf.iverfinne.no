@@ -67,7 +67,7 @@ The clone includes the public catalogue, its downloads and the atlas build input
 
 Run the Python commands below from `database/`. Run the web commands from `website/`.
 
-`database/data/catalog.sqlite3` is the single source. Every catalogue cut-over (`python scripts/catalog_cutover.py swap --push`) regenerates the website's data from it, commits and pushes `main` (Vercel deploys), and replaces the Hugging Face dataset with a fresh release. New catalogue entries need no website code.
+`database/data/catalog.sqlite3` is the single source. Every catalogue cut-over (`python scripts/catalog_cutover.py swap --push`) regenerates the website's data from it, commits and pushes `main` (Vercel deploys), and replaces the [dataset on Hugging Face](https://huggingface.co/datasets/lukketsvane/petroglyf) with one made from the files of the site. New catalogue entries need no website code.
 
 - Website data only: `python -m research.scenes export`, `python -m research.public_catalogue`, then `python -m research.workbench check`.
-- Dataset only: `python -m research.release publish`. Log in once with `hf auth login`; the repository is `PETROGLYF_HF_REPO` or `<your user>/petroglyf`.
+- Dataset only: `python scripts/hub_dataset.py publish <new folder>`. Log in once with `hf auth login`; the repository is `PETROGLYF_HF_REPO` or `lukketsvane/petroglyf`.

@@ -209,7 +209,7 @@ WIDTHS = {
 }
 
 
-def read_me(columns, drawing_count, country_count, place_count):
+def read_me(columns, drawing_count, country_count, place_count, maker):
     # The same version as on the pages of the site (website/app/library.js).
     today = datetime.now(timezone.utc)
     commit = os.environ.get('VERCEL_GIT_COMMIT_SHA') or subprocess.run(
@@ -226,7 +226,7 @@ def read_me(columns, drawing_count, country_count, place_count):
         ('', 'No check by a rock art specialist is recorded, so go back to the source named on a drawing before you build on it.'),
         ('What you may do', 'We ask for no payment and no credit. The drawings were traced from books and archives, and some of those '
                             'have their own terms, so check the source named on a drawing before you print or sell it.'),
-        ('How to refer to it', f'Iver Finne ({today.year}). Petroglyf, a library of rock art drawings. Version of {today.day} {today:%B %Y} '
+        ('How to refer to it', f'{maker} ({today.year}). Petroglyf, a library of rock art drawings. Version of {today.day} {today:%B %Y} '
                                f'({commit[:9]}). https://petroglyf.iverfinne.no'),
         ('', 'The library changes. The letters and numbers in brackets name the version that this file was made from. It is kept at '
              f'https://github.com/lukketsvane/petroglyf.iverfinne.no/tree/{commit[:9]}, so others can find exactly what you used.'),
@@ -326,7 +326,7 @@ def write_layer(path, name, description, points):
         out.write('\n]}\n')
 
 
-def write_files(output):
+def write_files(output, maker='Iver Finne'):
     output.mkdir(parents=True, exist_ok=True)
     columns = read('app/data-columns.json')
     drawing_names, place_names = ([column['name'] for column in columns[key]] for key in ('drawings', 'places'))
@@ -338,7 +338,7 @@ def write_files(output):
         'petroglyf.xlsx', 'petroglyf-drawings.csv', 'petroglyf-nordic-places.geojson', 'petroglyf-drawing-places.geojson')]
 
     write_workbook(workbook, [
-        ('Read me', [22, 90, 42], list(read_me(columns, len(drawing_rows), len(countries), len(place_rows))), False),
+        ('Read me', [22, 90, 42], list(read_me(columns, len(drawing_rows), len(countries), len(place_rows), maker)), False),
         ('Drawings', [WIDTHS.get(name, 14) for name in drawing_names], table(drawing_names, drawing_rows), True),
         ('Nordic places', [WIDTHS.get(name, 14) for name in place_names], table(place_names, place_rows), True)
     ])
