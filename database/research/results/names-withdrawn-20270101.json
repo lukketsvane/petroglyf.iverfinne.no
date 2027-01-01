@@ -1,0 +1,558 @@
+{
+  "date": "2027-01-01",
+  "rule": "A drawing keeps its name only where a book, a person or a review vouched for it, or where a sample of its collection fits its names more often than not.",
+  "collections": {
+    "altai-kyzyl-kel-wave1": "outline",
+    "altai-kyzyl-kel-wave2": "outline",
+    "altai-kyzyl-kel-wave3": "outline",
+    "altai-kyzyl-kel-wave4": "outline",
+    "armenia-geghama-1971-wave1": "outline",
+    "armenia-syunik-wave1": "outline",
+    "armenia-syunik-wave2": "outline",
+    "armenia-syunik-wave3": "outline",
+    "armenia-syunik-wave4": "outline",
+    "armenia-syunik-wave5": "outline",
+    "armenia-syunik-wave6": "outline",
+    "baltzer-1911-wave1": "outline",
+    "brandberg-naib-circus-dome-wave2": "outline",
+    "caucasus-dagestan-1976-wave1": "outline",
+    "india-neumayer-wave1": "outline",
+    "india-neumayer-wave2": "outline",
+    "owens-valley-werlhof1965-wave1": "outline",
+    "owens-valley-werlhof1965-wave2": "outline",
+    "siberia-amur-sikachi-wave1": "outline",
+    "siberia-devlet-2011-wave1": "outline",
+    "siberia-lena-shishkino-wave1": "outline",
+    "siberia-olekma-1976-wave1": "outline",
+    "siberia-priamurye-mazin-1986-wave1": "outline",
+    "siberia-tomskaya-aldan-wave1": "outline",
+    "siberia-transbaikalia-wave1": "outline",
+    "south-asia-tamil-nadu-2026-wave1": "outline",
+    "steward-1929-wave1": "outline",
+    "altai-kubarev-1992-wave1": "sample",
+    "andes-south-wave2": "sample",
+    "arnhem-gabarnmang-wave1": "sample",
+    "australia-mootwingee-gtvs-wave1": "sample",
+    "australia-port-hedland-wave1": "sample",
+    "australia-qld-sa-pilbara-wave2": "sample",
+    "baltzer-1911-wave2": "sample",
+    "finland-lahelma-2008-wave1": "sample",
+    "geghama-martirosyan-wave6": "sample",
+    "mallery-1886-1893-wave5": "sample",
+    "mallery-1893-wave4": "sample",
+    "mont-bego-wave2": "sample",
+    "murujuga-appendix-wave1": "sample",
+    "murujuga-skv-gabarnmang-wave2": "sample",
+    "namforsen-2011-wave1": "sample",
+    "namforsen-2011-wave2": "sample",
+    "namforsen-2011-wave3": "sample",
+    "nevada-lagomarsino-1958-wave1": "sample",
+    "nordic-unimus-wave4": "sample",
+    "north-america-wave5": "sample",
+    "norway-classics-nb-wave1": "sample",
+    "oceania-batch2-wave1": "sample",
+    "pilbara-depuch-murujuga-wave1": "sample",
+    "shfa-hi-wave1": "sample",
+    "shfa-hi-wave2": "sample",
+    "shfa-hi-wave6": "sample",
+    "siberia-boyarskaya-1976-wave1": "sample",
+    "siberia-ulug-khem-1990-wave1": "sample",
+    "siberia-yenisei-sayan-wave1": "sample",
+    "siberia-zaika-angara-2012-wave1": "sample",
+    "upper-indus-anp-jebel-wave1": "sample",
+    "ural-pisanitsa-2011-wave1": "sample"
+  },
+  "outline": {
+    "method": "In these 27 collections the class can be told from the width, height and size of the outline alone (a small decision tree, tried on drawings it had not seen, agrees with the class at kappa 0.57 to 0.99), so it was set by the proportions and not by what is drawn.",
+    "looked_at": 96,
+    "fits": 28,
+    "arguable": 10,
+    "does_not_fit": 58
+  },
+  "sample": {
+    "method": "Collections where the source does not name each figure. 12 random named drawings from each (cup marks left out), then 18 to 24 more from the 24 where that was too few to tell or that had not been looked at. Judged by two independent sets of AI readers, and by a third where those two found many wrong; the answer of one reader counts as its share of a drawing. A collection is listed above when its readers together found as many wrong as fitting, or more. Model-assisted visual review, not archaeological validation.",
+    "result": {
+      "altai-kubarev-1992-wave1": {
+        "drawings": 12,
+        "fits": 4.0,
+        "wrong": 6.7
+      },
+      "americas-svg-wave1": {
+        "drawings": 13,
+        "fits": 10.0,
+        "wrong": 2.0
+      },
+      "andes-boman-strube-wave1": {
+        "drawings": 14,
+        "fits": 9.5,
+        "wrong": 0.0
+      },
+      "andes-peru-wave1": {
+        "drawings": 36,
+        "fits": 18.3,
+        "wrong": 12.0
+      },
+      "andes-south-wave2": {
+        "drawings": 12,
+        "fits": 2.3,
+        "wrong": 8.3
+      },
+      "arnhem-gabarnmang-wave1": {
+        "drawings": 12,
+        "fits": 1.7,
+        "wrong": 3.7
+      },
+      "australia-arnhem-spearthrowers-wave1": {
+        "drawings": 24,
+        "fits": 8.3,
+        "wrong": 3.3
+      },
+      "australia-campbell-1899": {
+        "drawings": 14,
+        "fits": 7.3,
+        "wrong": 3.0
+      },
+      "australia-mootwingee-gtvs-wave1": {
+        "drawings": 12,
+        "fits": 1.0,
+        "wrong": 7.3
+      },
+      "australia-port-hedland-wave1": {
+        "drawings": 34,
+        "fits": 8.2,
+        "wrong": 16.3
+      },
+      "australia-qld-sa-pilbara-wave2": {
+        "drawings": 27,
+        "fits": 2.0,
+        "wrong": 20.0
+      },
+      "australia-regional-pilbara-sa-nt-wave1": {
+        "drawings": 34,
+        "fits": 15.7,
+        "wrong": 5.2
+      },
+      "australia-sa-museum-wave1": {
+        "drawings": 16,
+        "fits": 5.5,
+        "wrong": 1.0
+      },
+      "baltzer-1911-wave2": {
+        "drawings": 12,
+        "fits": 3.0,
+        "wrong": 5.7
+      },
+      "brandberg-amis-wave1": {
+        "drawings": 15,
+        "fits": 9.0,
+        "wrong": 2.0
+      },
+      "brandberg-amis-wave2": {
+        "drawings": 17,
+        "fits": 10.0,
+        "wrong": 1.5
+      },
+      "brandberg-dampier-wave1": {
+        "drawings": 17,
+        "fits": 10.0,
+        "wrong": 1.5
+      },
+      "brandberg-hungorob-wave1": {
+        "drawings": 25,
+        "fits": 17.5,
+        "wrong": 2.5
+      },
+      "brandberg-hungorob-wave2": {
+        "drawings": 14,
+        "fits": 11.5,
+        "wrong": 0.5
+      },
+      "brandberg-naib-circus-dome-wave1": {
+        "drawings": 22,
+        "fits": 10.5,
+        "wrong": 2.0
+      },
+      "brandberg-naib-nw-wave1": {
+        "drawings": 18,
+        "fits": 10.5,
+        "wrong": 2.5
+      },
+      "brandberg-southern-wave1": {
+        "drawings": 17,
+        "fits": 12.0,
+        "wrong": 2.3
+      },
+      "brandberg-southern-wave2": {
+        "drawings": 19,
+        "fits": 15.5,
+        "wrong": 1.0
+      },
+      "brandberg-umuab-karoab-wave1": {
+        "drawings": 21,
+        "fits": 13.5,
+        "wrong": 2.0
+      },
+      "britain-cup-rings-1865-1895": {
+        "drawings": 12,
+        "fits": 12.0,
+        "wrong": 0.0
+      },
+      "central-asia-sher1980-wave1": {
+        "drawings": 14,
+        "fits": 10.0,
+        "wrong": 0.0
+      },
+      "chile-hurtado-wave1": {
+        "drawings": 18,
+        "fits": 10.0,
+        "wrong": 3.0
+      },
+      "egypt-winkler-1938-wave1": {
+        "drawings": 25,
+        "fits": 17.0,
+        "wrong": 3.5
+      },
+      "fezzan-ekade-ektab-1937-wave1": {
+        "drawings": 14,
+        "fits": 8.5,
+        "wrong": 1.0
+      },
+      "finland-lahelma-2008-wave1": {
+        "drawings": 33,
+        "fits": 8.3,
+        "wrong": 13.0
+      },
+      "geghama-martirosyan-wave6": {
+        "drawings": 12,
+        "fits": 3.7,
+        "wrong": 4.3
+      },
+      "global-americas-plates-wave6": {
+        "drawings": 31,
+        "fits": 16.3,
+        "wrong": 6.2
+      },
+      "global-europe-alpine-raa-wave5": {
+        "drawings": 12,
+        "fits": 5.3,
+        "wrong": 2.3
+      },
+      "global-koch-grunberg-1907-wave1": {
+        "drawings": 30,
+        "fits": 16.2,
+        "wrong": 10.5
+      },
+      "global-koch-grunberg-1907-wave2": {
+        "drawings": 13,
+        "fits": 9.0,
+        "wrong": 2.0
+      },
+      "global-north-america-rock-art-wave4": {
+        "drawings": 12,
+        "fits": 7.0,
+        "wrong": 3.0
+      },
+      "gum-tree-valley-wave1": {
+        "drawings": 27,
+        "fits": 8.5,
+        "wrong": 7.0
+      },
+      "holmberg-1848-wave4": {
+        "drawings": 33,
+        "fits": 16.0,
+        "wrong": 10.2
+      },
+      "kalbak-tash-kubarev-wave1": {
+        "drawings": 14,
+        "fits": 4.0,
+        "wrong": 1.0
+      },
+      "kalbak-tash-kubarev-wave2": {
+        "drawings": 18,
+        "fits": 11.0,
+        "wrong": 0.5
+      },
+      "kalbak-tash-kubarev-wave3": {
+        "drawings": 15,
+        "fits": 10.5,
+        "wrong": 1.0
+      },
+      "kalbak-tash-kubarev-wave4": {
+        "drawings": 15,
+        "fits": 7.5,
+        "wrong": 1.5
+      },
+      "mallery-1886-1893-wave5": {
+        "drawings": 42,
+        "fits": 12.0,
+        "wrong": 22.2
+      },
+      "mallery-1893-wave2": {
+        "drawings": 12,
+        "fits": 9.0,
+        "wrong": 0.0
+      },
+      "mallery-1893-wave3": {
+        "drawings": 13,
+        "fits": 8.0,
+        "wrong": 1.0
+      },
+      "mallery-1893-wave4": {
+        "drawings": 41,
+        "fits": 11.5,
+        "wrong": 22.0
+      },
+      "mont-bego-wave2": {
+        "drawings": 25,
+        "fits": 8.0,
+        "wrong": 9.3
+      },
+      "murujuga-appendix-wave1": {
+        "drawings": 33,
+        "fits": 10.3,
+        "wrong": 13.3
+      },
+      "murujuga-skv-gabarnmang-wave2": {
+        "drawings": 12,
+        "fits": 2.0,
+        "wrong": 4.0
+      },
+      "na-schaafsma-1963-wave1": {
+        "drawings": 13,
+        "fits": 8.0,
+        "wrong": 2.0
+      },
+      "namforsen-2011-wave1": {
+        "drawings": 12,
+        "fits": 3.3,
+        "wrong": 6.3
+      },
+      "namforsen-2011-wave2": {
+        "drawings": 12,
+        "fits": 0.0,
+        "wrong": 8.0
+      },
+      "namforsen-2011-wave3": {
+        "drawings": 12,
+        "fits": 3.3,
+        "wrong": 6.7
+      },
+      "near-east-ladakh-arabia-oa-wave1": {
+        "drawings": 30,
+        "fits": 13.7,
+        "wrong": 10.3
+      },
+      "nepena-andes-wave1": {
+        "drawings": 34,
+        "fits": 15.5,
+        "wrong": 9.8
+      },
+      "nevada-lagomarsino-1958-wave1": {
+        "drawings": 32,
+        "fits": 12.7,
+        "wrong": 16.3
+      },
+      "nordic-unimus-wave4": {
+        "drawings": 12,
+        "fits": 3.7,
+        "wrong": 4.0
+      },
+      "north-america-wave5": {
+        "drawings": 12,
+        "fits": 1.0,
+        "wrong": 8.7
+      },
+      "norway-classics-nb-wave1": {
+        "drawings": 12,
+        "fits": 2.3,
+        "wrong": 4.7
+      },
+      "oceania-batch2-wave1": {
+        "drawings": 12,
+        "fits": 1.0,
+        "wrong": 7.7
+      },
+      "pilbara-depuch-murujuga-wave1": {
+        "drawings": 12,
+        "fits": 2.7,
+        "wrong": 5.0
+      },
+      "scotland-pictish-wave1": {
+        "drawings": 13,
+        "fits": 13.0,
+        "wrong": 0.0
+      },
+      "scotland-stuart-1867": {
+        "drawings": 12,
+        "fits": 11.0,
+        "wrong": 0.0
+      },
+      "shfa-hi-wave1": {
+        "drawings": 12,
+        "fits": 5.3,
+        "wrong": 5.3
+      },
+      "shfa-hi-wave2": {
+        "drawings": 12,
+        "fits": 3.3,
+        "wrong": 7.7
+      },
+      "shfa-hi-wave3": {
+        "drawings": 35,
+        "fits": 15.3,
+        "wrong": 12.3
+      },
+      "shfa-hi-wave4": {
+        "drawings": 34,
+        "fits": 15.0,
+        "wrong": 11.8
+      },
+      "shfa-hi-wave5": {
+        "drawings": 30,
+        "fits": 20.2,
+        "wrong": 5.3
+      },
+      "shfa-hi-wave6": {
+        "drawings": 12,
+        "fits": 3.3,
+        "wrong": 5.0
+      },
+      "shfa-wave6": {
+        "drawings": 33,
+        "fits": 11.2,
+        "wrong": 8.8
+      },
+      "shfa-wave7": {
+        "drawings": 17,
+        "fits": 8.5,
+        "wrong": 2.5
+      },
+      "siberia-baikal-wave1": {
+        "drawings": 12,
+        "fits": 8.5,
+        "wrong": 2.0
+      },
+      "siberia-boyarskaya-1976-wave1": {
+        "drawings": 12,
+        "fits": 1.0,
+        "wrong": 8.0
+      },
+      "siberia-ulug-khem-1990-wave1": {
+        "drawings": 12,
+        "fits": 2.7,
+        "wrong": 4.7
+      },
+      "siberia-yenisei-sayan-wave1": {
+        "drawings": 35,
+        "fits": 12.3,
+        "wrong": 14.3
+      },
+      "siberia-zaika-angara-2012-wave1": {
+        "drawings": 12,
+        "fits": 2.0,
+        "wrong": 6.0
+      },
+      "stow-1930-wave4": {
+        "drawings": 32,
+        "fits": 10.0,
+        "wrong": 8.0
+      },
+      "upper-indus-anp-jebel-wave1": {
+        "drawings": 12,
+        "fits": 4.0,
+        "wrong": 6.0
+      },
+      "ural-pisanitsa-2011-wave1": {
+        "drawings": 12,
+        "fits": 1.3,
+        "wrong": 7.0
+      },
+      "whitesea-ravdonikas-1938-wave1": {
+        "drawings": 19,
+        "fits": 11.8,
+        "wrong": 2.3
+      }
+    }
+  },
+  "review": "legibility-20261209.json",
+  "one_by_one": {
+    "method": "Three collections where one word stood on forms unlike that word everywhere else: wheels and rings in Holmberg 1848, wheels at Nepeña, geometric signs at Rocotuyoc. Each drawing was looked at, and the word is taken away where the drawing plainly shows something else, such as a person, a dog or a llama. Model-assisted visual review, not archaeological validation.",
+    "drawings": [
+      "holmberg1848-p049-06",
+      "holmberg1848-p049-11",
+      "holmberg1848-p049-16",
+      "holmberg1848-p051-26",
+      "holmberg1848-p055-12",
+      "holmberg1848-p055-25",
+      "holmberg1848-p055-30",
+      "holmberg1848-p057-24",
+      "holmberg1848-p057-28",
+      "holmberg1848-p067-47",
+      "holmberg1848-p067-89",
+      "holmberg1848-p101-15",
+      "holmberg1848-p101-21",
+      "holmberg1848-p115-30",
+      "holmberg1848-p115-38",
+      "holmberg1848-p217-30",
+      "holmberg1848-p217-55",
+      "holmberg1848-p225-17",
+      "holmberg1848-p225-35",
+      "holmberg1848-p225-37",
+      "pe-nepena-p186-m01",
+      "pe-nepena-p229-m01",
+      "pe-nepena-p240-m01",
+      "pe-nepena-p312-m01",
+      "pe-nepena-p318-m01",
+      "pe-nepena-p318-m02",
+      "pe-nepena-p318-m03",
+      "pe-nepena-p318-m04",
+      "pe-nepena-p318-m05",
+      "pe-nepena-p402-m01",
+      "pe-nepena-p404-m01",
+      "pe-nepena-p424-m01",
+      "pe-nepena-p428-m01",
+      "pe-nepena-p436-m01",
+      "pe-nepena-p438-m01",
+      "pe-nepena-p458-m01",
+      "pe-nepena-p505-m01",
+      "pe-nepena-p542-m01",
+      "pe-rocotuyoc-rp1-p209-m01",
+      "pe-rocotuyoc-rp1-p209-m02",
+      "pe-rocotuyoc-rp1-p209-m03",
+      "pe-rocotuyoc-rp1-p209-m05",
+      "pe-rocotuyoc-rp1-p209-m07",
+      "pe-rocotuyoc-rp1-p209-m08",
+      "pe-rocotuyoc-rp1-p209-m12",
+      "pe-rocotuyoc-rp1-p209-m13",
+      "pe-rocotuyoc-rp1-p209-m14",
+      "pe-rocotuyoc-rp1-p209-m15",
+      "pe-rocotuyoc-rp1-p209-m16",
+      "pe-rocotuyoc-rp1-p209-m17",
+      "pe-rocotuyoc-rp1-p209-m18",
+      "pe-rocotuyoc-rp1-p209-m19",
+      "pe-rocotuyoc-rp1-p211-m02",
+      "pe-rocotuyoc-rp4c-p250-m01",
+      "pe-rocotuyoc-rp4c-p250-m02",
+      "pe-rocotuyoc-rp4c-p250-m06",
+      "pe-rocotuyoc-rp4c-p250-m09",
+      "pe-rocotuyoc-rp4c-p250-m11",
+      "pe-rocotuyoc-rp4c-p250-m12"
+    ]
+  },
+  "archive": "A drawing cut from an archive picture was given the word the archive has for the whole picture. It keeps that word only where the review named above found the drawing recognisable or a near-copy of one that is, or where a model named the drawing itself.",
+  "names_taken_away": {
+    "archive": 7530,
+    "one_by_one": 59,
+    "outline": 22299,
+    "sample": 15310,
+    "total": 45198
+  },
+  "kept": {
+    "named": 42286,
+    "method": "384 random drawings out of the 42,345 that kept their name before the last 59 were taken away one by one, judged by the same two independent sets of AI readers.",
+    "looked_at": 384,
+    "both_say_it_fits": 250,
+    "both_say_it_does_not": 34,
+    "unsure_or_split": 100
+  }
+}

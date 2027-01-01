@@ -4,12 +4,16 @@ import hashlib
 import json
 import math
 import re
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "database" / "scripts"))
+from build_vector_rich_metadata import withdrawn_names  # noqa: E402
+
 VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
 SUPPLEMENTS_DIR = REPO_ROOT / "website" / "public" / "vector-supplements"
 EXCLUSIONS_PATH = Path(__file__).with_name("fixtures") / "confirmed_exclusions.json"
@@ -243,6 +247,25 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
             with self.subTest(key):
                 self.assertEqual(meta["classes"][meta["items"][key][4]], classes[word.rstrip("?")])
                 self.assertEqual(register.get(number, word), word)
+
+    def test_guessed_names_are_not_published(self):
+        figures = json.loads((REPO_ROOT / "website/atlas/figures.json").read_text(encoding="utf-8"))
+        records, meta = self._load_index()["records"], self._load_metadata()
+        withdrawn = withdrawn_names(records, figures)
+        self.assertEqual(len(withdrawn), 54_528)
+        unnamed = {"unclassified_motif", "fragment_unreadable", "non_motif_artifact"}
+        guess = re.compile(r"(?:\) | — )(?!(?:unclassified )?motif)[a-z ]+ #\d+$| — (?:human figure|anthropomorph|quadruped|caprid|bronze age ship)\b[^—]* \[", re.I)
+        named = 0
+        for rec_id, label, group, _chunk in records:
+            row = meta["items"][rec_id]
+            family, motif_class = meta["families"][row[3]], meta["classes"][row[4]]
+            named += motif_class not in unnamed
+            if rec_id in withdrawn:
+                self.assertIn(motif_class, unnamed, rec_id)
+                self.assertEqual(family, "scene_or_unclassified", rec_id)
+                self.assertNotRegex(label, guess)
+                self.assertTrue(group != "figures" or label == "unclassified motif", rec_id)
+        self.assertEqual(named, 42_286)
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()
