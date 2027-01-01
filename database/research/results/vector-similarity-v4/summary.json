@@ -202,18 +202,18 @@
     "whitesea-ravdonikas-1938-wave1": 477
   },
   "category_counts": {
-    "animal": 28939,
-    "human": 20403,
+    "animal": 28876,
+    "human": 20426,
     "ship": 8244,
-    "symbol": 27489,
-    "unclassified": 23767
+    "symbol": 27497,
+    "unclassified": 23799
   },
   "supplement_category_counts": {
-    "animal": 26687,
-    "human": 18295,
+    "animal": 26624,
+    "human": 18318,
     "ship": 2928,
-    "symbol": 26750,
-    "unclassified": 14136
+    "symbol": 26758,
+    "unclassified": 14168
   },
   "supplement_total": 88796,
   "countries_represented": 47,
@@ -273,10 +273,10 @@
       "optimized_mean_adj_sim": 0.619932
     },
     "animals": {
-      "count": 28939,
-      "baseline_mean_adj_sim": 0.179197,
-      "greedy_mean_adj_sim": 0.74293,
-      "optimized_mean_adj_sim": 0.744667
+      "count": 28876,
+      "baseline_mean_adj_sim": 0.178849,
+      "greedy_mean_adj_sim": 0.743001,
+      "optimized_mean_adj_sim": 0.744734
     },
     "ships": {
       "count": 8244,
@@ -285,16 +285,16 @@
       "optimized_mean_adj_sim": 0.823477
     },
     "humans": {
-      "count": 20403,
-      "baseline_mean_adj_sim": 0.293877,
-      "greedy_mean_adj_sim": 0.767125,
-      "optimized_mean_adj_sim": 0.768796
+      "count": 20426,
+      "baseline_mean_adj_sim": 0.293703,
+      "greedy_mean_adj_sim": 0.767037,
+      "optimized_mean_adj_sim": 0.76878
     },
     "symbols": {
-      "count": 27489,
-      "baseline_mean_adj_sim": 0.422517,
-      "greedy_mean_adj_sim": 0.812812,
-      "optimized_mean_adj_sim": 0.814621
+      "count": 27497,
+      "baseline_mean_adj_sim": 0.422963,
+      "greedy_mean_adj_sim": 0.813023,
+      "optimized_mean_adj_sim": 0.814763
     },
     "new_global": {
       "count": 88796,
