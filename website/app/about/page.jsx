@@ -18,7 +18,7 @@ const json = (...path) => JSON.parse(readFileSync(join(process.cwd(), ...path), 
 const THREE = [['shfa-111040-c122', 'Book of 1848'], ['baltzer1911-p070-033', 'Book of 1911'], ['hr_d87e5b3c4aed_005', 'On plastic, 2015', {box: '122 122 534 867'}]];
 // Countries with well known rock art that had no drawing here when this was written. Those that get one leave the sentence.
 const WANTED = ['CN', 'SD', 'MA', 'NE', 'TD', 'ML', 'ZW', 'TZ', 'BO', 'TR', 'AZ', 'ID'];
-const THIN = ['CA', 'MN', 'SA', 'DZ'];
+const THIN = ['CN', 'CA', 'SA', 'DZ', 'MN'];
 const list = words => words.slice(0, -1).join(', ') + ' and ' + words.at(-1);
 const inHundred = (n, all) => Math.round(n / all * 100);
 const record = (words, file) => <a href={`${REPO}/blob/${version.commit}/database/research/${file}`}>{words}</a>;
@@ -147,7 +147,7 @@ export default async function Page() {
 
       <Part id="wrong" title="Something is wrong, or should not be shown">
         <p><Report subject="About Petroglyf">Tell us</Report>. You can also do it from the drawing itself. We compare it with the source and correct it, and every change stays visible in <a href={REPO + '/commits/main'}>the list of changes</a>.</p>
-        <p>On 1 January 2027 we read the books that show many places again, page by page. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are {record('moved', 'results/places-settled-20270101.json')}, each with the page it was read on. Others were no rock art at all: drawings on hide and paper, tattoos, printed words and pieces of maps. With those found before, {number(held)} are {record('taken out', 'tracing-holds/not-rock-art.json')}.</p>
+        <p>On 1 January 2027 we read the books that show many places again, page by page. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are {record('moved', 'results/places-settled-20270101.json')}, each with the page it was read on. Others were no rock art at all: drawings on hide and paper, tattoos, printed words, pieces of maps, cracks and damage in the rock. With those found before, {number(held)} are {record('taken out', 'tracing-holds/not-rock-art.json')}. More are left, so open the source before you use a drawing.</p>
         <p>If a drawing or a place should not be open to everyone, say so. We hide it while we look into it.</p>
       </Part>
       <Ways here="about" className="rd-ways"/>

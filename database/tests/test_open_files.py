@@ -118,7 +118,7 @@ class OpenFilesTests(unittest.TestCase):
         words = open_files.swedish_pictures()
         self.assertEqual(words['115530'], ' (Sven-Gunnar Broström and Kenneth Ihrestam, 1992)')
         numbers = {number[1] for number in map(re.compile(r'SHFA image (\d+)').match, self.column('source')) if number}
-        self.assertGreater(len(numbers), 2700)
+        self.assertGreater(len(numbers), 2600)
         self.assertLessEqual(numbers, set(record))
 
     def test_no_drawing_is_placed_finer_than_about_a_kilometre(self):

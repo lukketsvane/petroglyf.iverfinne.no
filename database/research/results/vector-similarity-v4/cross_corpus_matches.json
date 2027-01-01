@@ -116,52 +116,6 @@
   },
   {
     "rank": 6,
-    "id_a": "manp3-t067-12",
-    "group_a": "manp-indus-wave7",
-    "label_a": "Hodar, Upper Indus (PK) — Circle [MANP III, Pl. 67]",
-    "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Hodar",
-    "id_b": "nt-willeroo-p724-m004",
-    "group_b": "australia-sa-museum-wave1",
-    "label_b": "Willeroo & Mountain Creek Waterhole (Fig. 5, Ingaladdi Rock Shelter, Willeroo, NT) motif 4",
-    "category_b": "symbol",
-    "country_b": "AU",
-    "continent_b": "Oceania",
-    "site_b": "Willeroo & Mountain Creek Waterhole",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.925507,
-    "cosine_sim": 0.967108,
-    "soft_iou": 0.855201,
-    "chamfer_sim": 0.954939
-  },
-  {
-    "rank": 7,
-    "id_a": "holmberg1848-p217-18",
-    "group_a": "holmberg-1848-wave4",
-    "label_a": "Holmberg Tab. 37 & 38 (Bro, Brastad & Lyse, Stångenäs, Bohuslän), p.217 — ring #18",
-    "category_a": "symbol",
-    "country_a": "SE",
-    "continent_a": "Europe",
-    "site_a": "Bro, Brastad & Lyse, Stångenäs, Bohuslän",
-    "id_b": "nt-willeroo-p724-m021",
-    "group_b": "australia-sa-museum-wave1",
-    "label_b": "Willeroo & Mountain Creek Waterhole (Fig. 5, Ingaladdi Rock Shelter, Willeroo, NT) motif 21",
-    "category_b": "symbol",
-    "country_b": "AU",
-    "continent_b": "Oceania",
-    "site_b": "Willeroo & Mountain Creek Waterhole",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.923783,
-    "cosine_sim": 0.968087,
-    "soft_iou": 0.846962,
-    "chamfer_sim": 0.958536
-  },
-  {
-    "rank": 8,
     "id_a": "hr_c85929c00830_006",
     "group_a": "figures",
     "label_a": "unclassified motif",
@@ -184,7 +138,7 @@
     "chamfer_sim": 0.965948
   },
   {
-    "rank": 9,
+    "rank": 7,
     "id_a": "holmberg1848-p219-21",
     "group_a": "holmberg-1848-wave4",
     "label_a": "Holmberg Tab. 39 & 40 (Lyse & Foss, Bohuslän), p.219 — ring #21",
@@ -207,7 +161,7 @@
     "chamfer_sim": 0.954608
   },
   {
-    "rank": 10,
+    "rank": 8,
     "id_a": "manp9-t036-15",
     "group_a": "manp-indus-wave4",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 36]",
@@ -217,11 +171,11 @@
     "site_a": "Thalpan",
     "id_b": "nt-willeroo-p724-m008",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Willeroo & Mountain Creek Waterhole (Fig. 5, Ingaladdi Rock Shelter, Willeroo, NT) motif 8",
+    "label_b": "Papua (Fig. 5) motif 8",
     "category_b": "symbol",
-    "country_b": "AU",
+    "country_b": "PG",
     "continent_b": "Oceania",
-    "site_b": "Willeroo & Mountain Creek Waterhole",
+    "site_b": "Papua",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.911602,
@@ -230,7 +184,7 @@
     "chamfer_sim": 0.95982
   },
   {
-    "rank": 11,
+    "rank": 9,
     "id_a": "hr_e32f680f5832_002",
     "group_a": "figures",
     "label_a": "bronze age ship",
@@ -253,7 +207,7 @@
     "chamfer_sim": 0.960905
   },
   {
-    "rank": 12,
+    "rank": 10,
     "id_a": "manp9-t036-13",
     "group_a": "manp-indus-wave4",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 36]",
@@ -276,7 +230,7 @@
     "chamfer_sim": 0.960628
   },
   {
-    "rank": 13,
+    "rank": 11,
     "id_a": "manp7-t030-13",
     "group_a": "manp-indus-wave2",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP VII, Pl. 30]",
@@ -299,7 +253,7 @@
     "chamfer_sim": 0.973782
   },
   {
-    "rank": 14,
+    "rank": 12,
     "id_a": "whitesea-rav1938-pl28-022",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Zoomorph or figure [Ravdonikas 1938 Pl. 28]",
@@ -322,7 +276,7 @@
     "chamfer_sim": 0.956227
   },
   {
-    "rank": 15,
+    "rank": 13,
     "id_a": "pe-nepena-p513-m02",
     "group_a": "nepena-andes-wave1",
     "label_a": "Cerro Pocos petroglyph motif 2 (Miranda 2021, p. 513)",
@@ -345,7 +299,7 @@
     "chamfer_sim": 0.953319
   },
   {
-    "rank": 16,
+    "rank": 14,
     "id_a": "manp9-t036-14",
     "group_a": "manp-indus-wave4",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 36]",
@@ -368,30 +322,7 @@
     "chamfer_sim": 0.955715
   },
   {
-    "rank": 17,
-    "id_a": "manp7-t029-05",
-    "group_a": "manp-indus-wave2",
-    "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP VII, Pl. 29]",
-    "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Thalpan",
-    "id_b": "shfa-127640-c31",
-    "group_b": "shfa-hi-wave3",
-    "label_b": "Råghult Tossene (SE) — Circle motif [shfa_127640, c31]",
-    "category_b": "symbol",
-    "country_b": "SE",
-    "continent_b": "Europe",
-    "site_b": "Råghult Tossene",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.894991,
-    "cosine_sim": 0.958446,
-    "soft_iou": 0.785753,
-    "chamfer_sim": 0.943383
-  },
-  {
-    "rank": 18,
+    "rank": 15,
     "id_a": "whitesea-rav1938-pl32-022",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Beluga whale or sea mammal [Ravdonikas 1938 Pl. 32]",
@@ -414,7 +345,7 @@
     "chamfer_sim": 0.924995
   },
   {
-    "rank": 19,
+    "rank": 16,
     "id_a": "hr_248d4f5eb92c_004",
     "group_a": "figures",
     "label_a": "sun wheel",
@@ -437,7 +368,7 @@
     "chamfer_sim": 0.941702
   },
   {
-    "rank": 20,
+    "rank": 17,
     "id_a": "manp3-t068-07",
     "group_a": "manp-indus-wave7",
     "label_a": "Hodar, Upper Indus (PK) — Solar wheel / rosette [MANP III, Pl. 68]",
@@ -460,7 +391,7 @@
     "chamfer_sim": 0.965743
   },
   {
-    "rank": 21,
+    "rank": 18,
     "id_a": "manp8-t036-05",
     "group_a": "manp-indus-wave3",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / spiral [MANP VIII, Pl. 36]",
@@ -483,7 +414,7 @@
     "chamfer_sim": 0.935852
   },
   {
-    "rank": 22,
+    "rank": 19,
     "id_a": "pe-nepena-p544-m02",
     "group_a": "nepena-andes-wave1",
     "label_a": "Cerro Pocos petroglyph motif 2 (Miranda 2021, p. 544)",
@@ -506,7 +437,7 @@
     "chamfer_sim": 0.943563
   },
   {
-    "rank": 23,
+    "rank": 20,
     "id_a": "manp9-t036-12",
     "group_a": "manp-indus-wave4",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 36]",
@@ -529,7 +460,7 @@
     "chamfer_sim": 0.94802
   },
   {
-    "rank": 24,
+    "rank": 21,
     "id_a": "manp7-t029-17",
     "group_a": "manp-indus-wave2",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP VII, Pl. 29]",
@@ -552,7 +483,7 @@
     "chamfer_sim": 0.950819
   },
   {
-    "rank": 25,
+    "rank": 22,
     "id_a": "global-it-valcamonica-campanine-r1-cup-02",
     "group_a": "global-europe-alpine-raa-wave5",
     "label_a": "pecked ovoid cup B (Valcamonica Campanine R1 (SHFA 135181))",
@@ -562,11 +493,11 @@
     "site_a": "Campanine, Valcamonica",
     "id_b": "sa-pitcairn-p716-m041",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 3, Pitcairn Station) motif 41",
+    "label_b": "Hillgrange Station, Olary (Fig. 3) motif 41",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
+    "site_b": "Hillgrange Station, Olary",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.887957,
@@ -575,7 +506,7 @@
     "chamfer_sim": 0.92945
   },
   {
-    "rank": 26,
+    "rank": 23,
     "id_a": "whitesea-rav1938-pl25-020",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Beluga whale or sea mammal [Ravdonikas 1938 Pl. 25]",
@@ -598,7 +529,30 @@
     "chamfer_sim": 0.937745
   },
   {
-    "rank": 27,
+    "rank": 24,
+    "id_a": "manp3-t067-12",
+    "group_a": "manp-indus-wave7",
+    "label_a": "Hodar, Upper Indus (PK) — Circle [MANP III, Pl. 67]",
+    "category_a": "symbol",
+    "country_a": "PK",
+    "continent_a": "Asia",
+    "site_a": "Hodar",
+    "id_b": "sa-orroroo-p408-m014",
+    "group_b": "australia-sa-museum-wave1",
+    "label_b": "Upper Wepowie Creek, Orroroo (Fig. 4, Upper Wepowie Creek, Orroroo) motif 14",
+    "category_b": "symbol",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Upper Wepowie Creek, Orroroo",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.886517,
+    "cosine_sim": 0.942475,
+    "soft_iou": 0.787297,
+    "chamfer_sim": 0.934245
+  },
+  {
+    "rank": 25,
     "id_a": "manp8-t010-09",
     "group_a": "manp-indus-wave3",
     "label_a": "Thalpan, Upper Indus (PK) — Footprint / sandal [MANP VIII, Pl. 10]",
@@ -621,7 +575,7 @@
     "chamfer_sim": 0.936129
   },
   {
-    "rank": 28,
+    "rank": 26,
     "id_a": "whitesea-rav1938-pl27-051",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Beluga whale or sea mammal [Ravdonikas 1938 Pl. 27]",
@@ -644,7 +598,7 @@
     "chamfer_sim": 0.931745
   },
   {
-    "rank": 29,
+    "rank": 27,
     "id_a": "gunn-1887-677-1-1023-2478",
     "group_a": "england-northern-1880-1887",
     "label_a": "Fowberry Park, Northumberland — cup mark (survey symbol)",
@@ -667,7 +621,7 @@
     "chamfer_sim": 0.945286
   },
   {
-    "rank": 30,
+    "rank": 28,
     "id_a": "manp10-t027-06",
     "group_a": "manp-indus-wave8",
     "label_a": "Ziyarat, Upper Indus (PK) — Solar wheel / rosette [MANP X, Pl. 27]",
@@ -690,7 +644,7 @@
     "chamfer_sim": 0.946787
   },
   {
-    "rank": 31,
+    "rank": 29,
     "id_a": "gum-tree-valley-gtvk-p426-i0-08",
     "group_a": "gum-tree-valley-wave1",
     "label_a": "Gum Tree Valley — Kangaroo Group (GTVK) (AU) — Marine turtle [GTVK Fig. 5.9, motif 8]",
@@ -713,7 +667,7 @@
     "chamfer_sim": 0.925324
   },
   {
-    "rank": 32,
+    "rank": 30,
     "id_a": "global-us-ca-santabarbara-pl2-disc-f",
     "group_a": "global-north-america-rock-art-wave4",
     "label_a": "ringed disc (fig. f) (Mallery (1886) 4th BAE Annual Report, Plate II, Pictographs in Painted Cave, near San Marcos Pass, California)",
@@ -736,7 +690,7 @@
     "chamfer_sim": 0.936049
   },
   {
-    "rank": 33,
+    "rank": 31,
     "id_a": "chile-hurtado-1999-p44-m002",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.44, motif 2]",
@@ -759,7 +713,7 @@
     "chamfer_sim": 0.936723
   },
   {
-    "rank": 34,
+    "rank": 32,
     "id_a": "whitesea-rav1938-pl25-059",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Zoomorph or figure [Ravdonikas 1938 Pl. 25]",
@@ -769,11 +723,11 @@
     "site_a": "White Sea — Besovy Sledki",
     "id_b": "sa-pitcairn-p717-m089",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 4, Mannahill Springs & Porcupine Range) motif 89",
+    "label_b": "Porcupine Range, Pitcairn (Fig. 4) motif 89",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
+    "site_b": "Porcupine Range, Pitcairn",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.8786,
@@ -782,7 +736,30 @@
     "chamfer_sim": 0.931221
   },
   {
-    "rank": 35,
+    "rank": 33,
+    "id_a": "holmberg1848-p217-35",
+    "group_a": "holmberg-1848-wave4",
+    "label_a": "Holmberg Tab. 37 & 38 (Bro, Brastad & Lyse, Stångenäs, Bohuslän), p.217 — sun wheel #35",
+    "category_a": "symbol",
+    "country_a": "SE",
+    "continent_a": "Europe",
+    "site_a": "Bro, Brastad & Lyse, Stångenäs, Bohuslän",
+    "id_b": "manp10-t068-05",
+    "group_b": "manp-indus-wave8",
+    "label_b": "Khomar Das, Upper Indus (PK) — Solar wheel / rosette [MANP X, Pl. 68]",
+    "category_b": "symbol",
+    "country_b": "PK",
+    "continent_b": "Asia",
+    "site_b": "Khomar Das",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.877061,
+    "cosine_sim": 0.945256,
+    "soft_iou": 0.756494,
+    "chamfer_sim": 0.934616
+  },
+  {
+    "rank": 34,
     "id_a": "manp5-t029-01",
     "group_a": "manp-indus-wave10",
     "label_a": "Dadam Das, Upper Indus (PK) — Tamga / trident / swastika [MANP V, Pl. 29]",
@@ -805,7 +782,7 @@
     "chamfer_sim": 0.942006
   },
   {
-    "rank": 36,
+    "rank": 35,
     "id_a": "pe-nepena-p243-m03",
     "group_a": "nepena-andes-wave1",
     "label_a": "Cerro San Juan petroglyph motif 3 (Miranda 2021, p. 243)",
@@ -815,11 +792,11 @@
     "site_a": "Cerro San Juan, Nepeña Valley",
     "id_b": "nt-willeroo-p724-m016",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Willeroo & Mountain Creek Waterhole (Fig. 5, Ingaladdi Rock Shelter, Willeroo, NT) motif 16",
+    "label_b": "Papua (Fig. 5) motif 16",
     "category_b": "symbol",
-    "country_b": "AU",
+    "country_b": "PG",
     "continent_b": "Oceania",
-    "site_b": "Willeroo & Mountain Creek Waterhole",
+    "site_b": "Papua",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.873807,
@@ -828,7 +805,7 @@
     "chamfer_sim": 0.930887
   },
   {
-    "rank": 37,
+    "rank": 36,
     "id_a": "manp4-t051-08",
     "group_a": "manp-indus-wave5",
     "label_a": "Shing Nala, Upper Indus (PK) — Solar wheel / spiral / rosette [MANP IV, Pl. 51]",
@@ -851,7 +828,7 @@
     "chamfer_sim": 0.949188
   },
   {
-    "rank": 38,
+    "rank": 37,
     "id_a": "allen-1896-7-2-1458-1894",
     "group_a": "england-ilkley-1879-1896",
     "label_a": "Green Crag, Ilkley — cup mark (survey symbol)",
@@ -872,6 +849,29 @@
     "cosine_sim": 0.925142,
     "soft_iou": 0.776546,
     "chamfer_sim": 0.922139
+  },
+  {
+    "rank": 38,
+    "id_a": "manp9-t041-04",
+    "group_a": "manp-indus-wave4",
+    "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 41]",
+    "category_a": "symbol",
+    "country_a": "PK",
+    "continent_a": "Asia",
+    "site_a": "Thalpan",
+    "id_b": "sa-orroroo-p408-m005",
+    "group_b": "australia-sa-museum-wave1",
+    "label_b": "Upper Wepowie Creek, Orroroo (Fig. 4, Upper Wepowie Creek, Orroroo) motif 5",
+    "category_b": "symbol",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Upper Wepowie Creek, Orroroo",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.872443,
+    "cosine_sim": 0.940142,
+    "soft_iou": 0.763538,
+    "chamfer_sim": 0.910702
   },
   {
     "rank": 39,
@@ -898,52 +898,6 @@
   },
   {
     "rank": 40,
-    "id_a": "sa-orroroo-p408-m005",
-    "group_a": "australia-sa-museum-wave1",
-    "label_a": "Upper Wepowie Creek, Orroroo (Fig. 4, Upper Wepowie Creek, Orroroo) motif 5",
-    "category_a": "symbol",
-    "country_a": "AU",
-    "continent_a": "Oceania",
-    "site_a": "Upper Wepowie Creek, Orroroo",
-    "id_b": "shfa-127588-c29",
-    "group_b": "shfa-hi-wave4",
-    "label_b": "Hogsäm Tossene (SE) — Circle motif [shfa_127588, c29]",
-    "category_b": "symbol",
-    "country_b": "SE",
-    "continent_b": "Europe",
-    "site_b": "Hogsäm Tossene",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.869644,
-    "cosine_sim": 0.952074,
-    "soft_iou": 0.736249,
-    "chamfer_sim": 0.917621
-  },
-  {
-    "rank": 41,
-    "id_a": "sa-orroroo-p408-m014",
-    "group_a": "australia-sa-museum-wave1",
-    "label_a": "Upper Wepowie Creek, Orroroo (Fig. 4, Upper Wepowie Creek, Orroroo) motif 14",
-    "category_a": "symbol",
-    "country_a": "AU",
-    "continent_a": "Oceania",
-    "site_a": "Upper Wepowie Creek, Orroroo",
-    "id_b": "friesen-1915-20-1-503-849",
-    "group_b": "sweden-flyhov-hummelsta",
-    "label_b": "Hummelsta, Litslena — cup mark",
-    "category_b": "symbol",
-    "country_b": "SE",
-    "continent_b": "Europe",
-    "site_b": "Hummelsta, Litslena",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.869144,
-    "cosine_sim": 0.90662,
-    "soft_iou": 0.784318,
-    "chamfer_sim": 0.933267
-  },
-  {
-    "rank": 42,
     "id_a": "whitesea-rav1938-pl30-013",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Footprint [Ravdonikas 1938 Pl. 30]",
@@ -953,7 +907,7 @@
     "site_a": "White Sea — Besovy Sledki",
     "id_b": "nt-sleisbeck-p189-m010",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Sleisbeck (Plate X, Sleisbeck, NT) motif 10",
+    "label_b": "Sleisbeck (Plate X) motif 10",
     "category_b": "human",
     "country_b": "AU",
     "continent_b": "Oceania",
@@ -966,7 +920,7 @@
     "chamfer_sim": 0.927477
   },
   {
-    "rank": 43,
+    "rank": 41,
     "id_a": "pe-rocotuyoc-rp3-p218-m10",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP3 painted motif 10 (Norabuena 2020, p. 218)",
@@ -989,7 +943,7 @@
     "chamfer_sim": 0.93962
   },
   {
-    "rank": 44,
+    "rank": 42,
     "id_a": "manp4-t011-04",
     "group_a": "manp-indus-wave5",
     "label_a": "Shing Nala, Upper Indus (PK) — Solar wheel / spiral / rosette [MANP IV, Pl. 11]",
@@ -1012,7 +966,7 @@
     "chamfer_sim": 0.958524
   },
   {
-    "rank": 45,
+    "rank": 43,
     "id_a": "shfa-122357-c132",
     "group_a": "shfa-hi-wave3",
     "label_a": "Askum (SE) — Bronze Age ship [shfa_122357, c132]",
@@ -1035,7 +989,7 @@
     "chamfer_sim": 0.920521
   },
   {
-    "rank": 46,
+    "rank": 44,
     "id_a": "gum-tree-valley-gtve-p307-i0-09",
     "group_a": "gum-tree-valley-wave1",
     "label_a": "Gum Tree Valley — Eagle Group (GTVE) (AU) — Fish or marine animal [GTVE Fig. 4.23, motif 9]",
@@ -1053,12 +1007,12 @@
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.866035,
-    "cosine_sim": 0.943644,
+    "cosine_sim": 0.943643,
     "soft_iou": 0.729592,
     "chamfer_sim": 0.930192
   },
   {
-    "rank": 47,
+    "rank": 45,
     "id_a": "waldburg-boomboom-p008-m092",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
     "label_a": "Boom Boom Spring, Waldburg Range (Fig. 4, Boom Boom Spring) motif 92",
@@ -1081,7 +1035,7 @@
     "chamfer_sim": 0.945275
   },
   {
-    "rank": 48,
+    "rank": 46,
     "id_a": "wilson02-p208-m003",
     "group_a": "pacific-vanuatu-melanesia-wave1",
     "label_a": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 208)",
@@ -1104,14 +1058,14 @@
     "chamfer_sim": 0.937378
   },
   {
-    "rank": 49,
+    "rank": 47,
     "id_a": "sa-pitcairn-p716-m148",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Pitcairn Station (Fig. 3, Pitcairn Station) motif 148",
+    "label_a": "Hillgrange Station, Olary (Fig. 3) motif 148",
     "category_a": "symbol",
     "country_a": "AU",
     "continent_a": "Oceania",
-    "site_a": "Pitcairn Station",
+    "site_a": "Hillgrange Station, Olary",
     "id_b": "boyd-smith-1889-129-1-1332-827",
     "group_b": "scotland-blackshaw-1889",
     "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
@@ -1127,7 +1081,7 @@
     "chamfer_sim": 0.93363
   },
   {
-    "rank": 50,
+    "rank": 48,
     "id_a": "hr_b829ed3f693e_012",
     "group_a": "figures",
     "label_a": "anthropomorph",
@@ -1137,11 +1091,11 @@
     "site_a": "figures:hr_b829ed3f693e_012",
     "id_b": "pilbara-roebourne-p011-m002",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Roebourne-Hamersley Range (Fig. 7, Hamersley Range) motif 2",
+    "label_b": "Hamersley Station, Pilbara (Fig. 7) motif 2",
     "category_b": "human",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Roebourne-Hamersley Range",
+    "site_b": "Hamersley Station, Pilbara",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.862266,
@@ -1150,7 +1104,7 @@
     "chamfer_sim": 0.925026
   },
   {
-    "rank": 51,
+    "rank": 49,
     "id_a": "pe-rocotuyoc-rp11-p293-m47",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP11 painted motif 47 (Norabuena 2020, p. 293)",
@@ -1173,7 +1127,7 @@
     "chamfer_sim": 0.919832
   },
   {
-    "rank": 52,
+    "rank": 50,
     "id_a": "wilson02-p210-m031",
     "group_a": "pacific-vanuatu-melanesia-wave1",
     "label_a": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 210)",
@@ -1196,7 +1150,7 @@
     "chamfer_sim": 0.936679
   },
   {
-    "rank": 53,
+    "rank": 51,
     "id_a": "shfa-127412-c14",
     "group_a": "shfa-hi-wave4",
     "label_a": "Prästgärde Tossene (SE) — Quadruped animal [shfa_127412, c14]",
@@ -1219,7 +1173,7 @@
     "chamfer_sim": 0.94546
   },
   {
-    "rank": 54,
+    "rank": 52,
     "id_a": "kalbak-tash-kubarev-p174-01",
     "group_a": "kalbak-tash-kubarev-wave1",
     "label_a": "Kalbak-Tash I, Rock II, Altai (RU) — Geometric sign [Pl. p. 174]",
@@ -1229,7 +1183,7 @@
     "site_a": "Kalbak-Tash I",
     "id_b": "nt-sleisbeck-p189-m017",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Sleisbeck (Plate X, Sleisbeck, NT) motif 17",
+    "label_b": "Sleisbeck (Plate X) motif 17",
     "category_b": "animal",
     "country_b": "AU",
     "continent_b": "Oceania",
@@ -1242,37 +1196,37 @@
     "chamfer_sim": 0.928462
   },
   {
-    "rank": 55,
-    "id_a": "manp9-t041-04",
-    "group_a": "manp-indus-wave4",
-    "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP IX, Pl. 41]",
+    "rank": 53,
+    "id_a": "shfa-122394-c131",
+    "group_a": "shfa-hi-wave3",
+    "label_a": "Gidderöd Askum (SE) — Circle motif [shfa_122394, c131]",
     "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Thalpan",
-    "id_b": "ie84-p195-02",
-    "group_b": "ireland-megalithic-1984-wave1",
-    "label_b": "Knowth, kerbstone SE4 (Brennan 1984, p. 195) Geometric #2",
+    "country_a": "SE",
+    "continent_a": "Europe",
+    "site_a": "Gidderöd Askum",
+    "id_b": "campbell-1899-89-1-1530-2370",
+    "group_b": "australia-campbell-1899",
+    "label_b": "Port Jackson and Broken Bay — geometric motif",
     "category_b": "symbol",
-    "country_b": "IE",
-    "continent_b": "Europe",
-    "site_b": "Knowth, kerbstone SE4",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Port Jackson and Broken Bay",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.859024,
-    "cosine_sim": 0.950089,
-    "soft_iou": 0.702329,
-    "chamfer_sim": 0.928344
+    "combined_sim": 0.861174,
+    "cosine_sim": 0.950064,
+    "soft_iou": 0.707215,
+    "chamfer_sim": 0.9306
   },
   {
-    "rank": 56,
+    "rank": 54,
     "id_a": "kimberley-worrora-p014-m031",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Worrora Country, West Kimberley (Plate IV, Worrora spirit figures) motif 31",
+    "label_a": "Aïr Mountains (Plate IV) motif 31",
     "category_a": "symbol",
-    "country_a": "AU",
-    "continent_a": "Oceania",
-    "site_a": "Worrora Country, West Kimberley",
+    "country_a": "NE",
+    "continent_a": "Africa",
+    "site_a": "Aïr Mountains",
     "id_b": "ie84-p205-08",
     "group_b": "ireland-megalithic-1984-wave1",
     "label_b": "Knowth, kerbstone SW2 (Brennan 1984, p. 205) Geometric #8",
@@ -1288,7 +1242,30 @@
     "chamfer_sim": 0.927024
   },
   {
-    "rank": 57,
+    "rank": 55,
+    "id_a": "aspeberget-moyano-70b3f47967",
+    "group_a": "aspeberget-moyano-2025-wave1",
+    "label_a": "Aspeberget Tanum 120:1 — Footprint (70b3f47967)",
+    "category_a": "symbol",
+    "country_a": "SE",
+    "continent_a": "Europe",
+    "site_a": "Aspeberget, Tanum 120:1",
+    "id_b": "sa-nackara-p034-m062",
+    "group_b": "australia-sa-museum-wave1",
+    "label_b": "Nackara Springs (Fig. 3, Nackara Springs) motif 62",
+    "category_b": "symbol",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Nackara Springs",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.858705,
+    "cosine_sim": 0.899862,
+    "soft_iou": 0.766057,
+    "chamfer_sim": 0.928237
+  },
+  {
+    "rank": 56,
     "id_a": "whitesea-rav1938-pl31-002",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Bear or quadruped [Ravdonikas 1938 Pl. 31]",
@@ -1306,19 +1283,19 @@
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.857701,
-    "cosine_sim": 0.943371,
+    "cosine_sim": 0.94337,
     "soft_iou": 0.720099,
     "chamfer_sim": 0.905747
   },
   {
-    "rank": 58,
+    "rank": 57,
     "id_a": "kimberley-worrora-p014-m034",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Worrora Country, West Kimberley (Plate IV, Worrora spirit figures) motif 34",
+    "label_a": "Aïr Mountains (Plate IV) motif 34",
     "category_a": "symbol",
-    "country_a": "AU",
-    "continent_a": "Oceania",
-    "site_a": "Worrora Country, West Kimberley",
+    "country_a": "NE",
+    "continent_a": "Africa",
+    "site_a": "Aïr Mountains",
     "id_b": "ie84-p165-01",
     "group_b": "ireland-megalithic-1984-wave1",
     "label_b": "Loughcrew, Cairn X1 (Brennan 1984, p. 165) Geometric #1",
@@ -1334,7 +1311,7 @@
     "chamfer_sim": 0.928548
   },
   {
-    "rank": 59,
+    "rank": 58,
     "id_a": "sa-orroroo-p408-m004",
     "group_a": "australia-sa-museum-wave1",
     "label_a": "Upper Wepowie Creek, Orroroo (Fig. 4, Upper Wepowie Creek, Orroroo) motif 4",
@@ -1357,14 +1334,14 @@
     "chamfer_sim": 0.9177
   },
   {
-    "rank": 60,
+    "rank": 59,
     "id_a": "sa-mountford-caves-p129-m012",
     "group_a": "australia-sa-museum-wave1",
-    "label_a": "South Australia Cave Painting Shelters (Fig. 5, Good Hill, SA) motif 12",
+    "label_a": "Cook Hill, Mount Pleasant (Fig. 5) motif 12",
     "category_a": "symbol",
     "country_a": "AU",
     "continent_a": "Oceania",
-    "site_a": "South Australia Cave Painting Shelters",
+    "site_a": "Cook Hill, Mount Pleasant",
     "id_b": "boyd-smith-1889-128-1-1536-1093",
     "group_b": "scotland-blackshaw-1889",
     "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
@@ -1380,7 +1357,7 @@
     "chamfer_sim": 0.920327
   },
   {
-    "rank": 61,
+    "rank": 60,
     "id_a": "kalbak-tash-kubarev-w2-p214-02",
     "group_a": "kalbak-tash-kubarev-wave2",
     "label_a": "Kalbak-Tash I, Rock IV, Altai (RU) — Weapon / staff [Pl. p. 214]",
@@ -1403,7 +1380,7 @@
     "chamfer_sim": 0.916437
   },
   {
-    "rank": 62,
+    "rank": 61,
     "id_a": "nubia-verner-p087-10",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 143 (EG) — Symbols and signs unidentified [es-Singäb, p. 85]",
@@ -1426,6 +1403,29 @@
     "chamfer_sim": 0.958007
   },
   {
+    "rank": 62,
+    "id_a": "shfa-113379-c102",
+    "group_a": "shfa-wave6",
+    "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c102]",
+    "category_a": "symbol",
+    "country_a": "SE",
+    "continent_a": "Europe",
+    "site_a": "Jörlanda Källsby",
+    "id_b": "kimberley-worrora-p014-m033",
+    "group_b": "australia-regional-pilbara-sa-nt-wave1",
+    "label_b": "Aïr Mountains (Plate IV) motif 33",
+    "category_b": "symbol",
+    "country_b": "NE",
+    "continent_b": "Africa",
+    "site_b": "Aïr Mountains",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.855167,
+    "cosine_sim": 0.944706,
+    "soft_iou": 0.699509,
+    "chamfer_sim": 0.926108
+  },
+  {
     "rank": 63,
     "id_a": "brandberg-ap7-sesaub4-p369-10",
     "group_a": "brandberg-southern-wave2",
@@ -1436,11 +1436,11 @@
     "site_a": "Brandberg — Sesaub 4",
     "id_b": "sa-pitcairn-p719-m034",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 5-6, Pitcairn Station) motif 34",
+    "label_b": "Hillgrange Station, Olary (Fig. 5-6) motif 34",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
+    "site_b": "Hillgrange Station, Olary",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.855045,
@@ -1450,6 +1450,52 @@
   },
   {
     "rank": 64,
+    "id_a": "sa-pitcairn-p719-m022",
+    "group_a": "australia-regional-pilbara-sa-nt-wave1",
+    "label_a": "Porcupine Range, Pitcairn (Fig. 5-6) motif 22",
+    "category_a": "symbol",
+    "country_a": "AU",
+    "continent_a": "Oceania",
+    "site_a": "Porcupine Range, Pitcairn",
+    "id_b": "holmberg1848-p217-18",
+    "group_b": "holmberg-1848-wave4",
+    "label_b": "Holmberg Tab. 37 & 38 (Bro, Brastad & Lyse, Stångenäs, Bohuslän), p.217 — ring #18",
+    "category_b": "symbol",
+    "country_b": "SE",
+    "continent_b": "Europe",
+    "site_b": "Bro, Brastad & Lyse, Stångenäs, Bohuslän",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.854943,
+    "cosine_sim": 0.914015,
+    "soft_iou": 0.74179,
+    "chamfer_sim": 0.920045
+  },
+  {
+    "rank": 65,
+    "id_a": "manp7-t029-05",
+    "group_a": "manp-indus-wave2",
+    "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP VII, Pl. 29]",
+    "category_a": "symbol",
+    "country_a": "PK",
+    "continent_a": "Asia",
+    "site_a": "Thalpan",
+    "id_b": "ie84-p175-05",
+    "group_b": "ireland-megalithic-1984-wave1",
+    "label_b": "Knowth, kerbstone SW5 (Brennan 1984, p. 175) Geometric #5",
+    "category_b": "symbol",
+    "country_b": "IE",
+    "continent_b": "Europe",
+    "site_b": "Knowth, kerbstone SW5",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.854895,
+    "cosine_sim": 0.909034,
+    "soft_iou": 0.735065,
+    "chamfer_sim": 0.942785
+  },
+  {
+    "rank": 66,
     "id_a": "global-koch-grunberg-1907-t08-l",
     "group_a": "global-koch-grunberg-1907-wave1",
     "label_a": "Koch-Grünberg 1907, Tafel 8 fig. l (Yuruparý-Cachoeira, Rio Aiarý), ring motif",
@@ -1472,7 +1518,7 @@
     "chamfer_sim": 0.933591
   },
   {
-    "rank": 65,
+    "rank": 67,
     "id_a": "chile-hurtado-1999-p21-m011",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.21, motif 11]",
@@ -1495,7 +1541,7 @@
     "chamfer_sim": 0.922131
   },
   {
-    "rank": 66,
+    "rank": 68,
     "id_a": "manp3-t050-09",
     "group_a": "manp-indus-wave6",
     "label_a": "Hodar, Upper Indus (PK) — Quadruped [MANP III, Pl. 50]",
@@ -1518,7 +1564,7 @@
     "chamfer_sim": 0.89239
   },
   {
-    "rank": 67,
+    "rank": 69,
     "id_a": "chile-hurtado-1999-p44-m003",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.44, motif 3]",
@@ -1541,7 +1587,7 @@
     "chamfer_sim": 0.925497
   },
   {
-    "rank": 68,
+    "rank": 70,
     "id_a": "mont-bego-bicknell1913-p079-m39",
     "group_a": "mont-bego-wave1",
     "label_a": "Mont Bego — Vallee des Merveilles (FR) — Weapon [Bicknell 1913, Plate XI, motif 39]",
@@ -1551,7 +1597,7 @@
     "site_a": "Mont Bego — Vallee des Merveilles",
     "id_b": "nt-sleisbeck-p189-m015",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Sleisbeck (Plate X, Sleisbeck, NT) motif 15",
+    "label_b": "Sleisbeck (Plate X) motif 15",
     "category_b": "animal",
     "country_b": "AU",
     "continent_b": "Oceania",
@@ -1564,7 +1610,7 @@
     "chamfer_sim": 0.913627
   },
   {
-    "rank": 69,
+    "rank": 71,
     "id_a": "manp9-t002-05",
     "group_a": "manp-indus-wave4",
     "label_a": "Thalpan, Upper Indus (PK) — Hunter / archer / warrior [MANP IX, Pl. 2]",
@@ -1574,11 +1620,11 @@
     "site_a": "Thalpan",
     "id_b": "sa-pitcairn-p717-m044",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 4, Mannahill Springs & Porcupine Range) motif 44",
+    "label_b": "Porcupine Range, Pitcairn (Fig. 4) motif 44",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
+    "site_b": "Porcupine Range, Pitcairn",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.851226,
@@ -1587,7 +1633,7 @@
     "chamfer_sim": 0.906773
   },
   {
-    "rank": 70,
+    "rank": 72,
     "id_a": "kalbak-tash-kubarev-p170-01",
     "group_a": "kalbak-tash-kubarev-wave1",
     "label_a": "Kalbak-Tash I, Rock II, Altai (RU) — Bovid / bull [Pl. p. 170, Fig. 159]",
@@ -1610,14 +1656,37 @@
     "chamfer_sim": 0.890959
   },
   {
-    "rank": 71,
+    "rank": 73,
+    "id_a": "manp8-t035-10",
+    "group_a": "manp-indus-wave3",
+    "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / spiral [MANP VIII, Pl. 35]",
+    "category_a": "symbol",
+    "country_a": "PK",
+    "continent_a": "Asia",
+    "site_a": "Thalpan",
+    "id_b": "sa-pitcairn-p716-m013",
+    "group_b": "australia-regional-pilbara-sa-nt-wave1",
+    "label_b": "Hillgrange Station, Olary (Fig. 3) motif 13",
+    "category_b": "symbol",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Hillgrange Station, Olary",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.849933,
+    "cosine_sim": 0.944218,
+    "soft_iou": 0.687296,
+    "chamfer_sim": 0.922407
+  },
+  {
+    "rank": 74,
     "id_a": "baikal-okladnikov1974-p133-05",
     "group_a": "siberia-baikal-wave1",
-    "label_a": "Lake Baikal (Sagan-Zaba / Olkhon), Siberia (RU) — Elk / moose [Okladnikov 1974, p. 133]",
+    "label_a": "Sagan-Zaba, Lake Baikal (RU) — Elk / moose [Okladnikov 1974, p. 133]",
     "category_a": "animal",
     "country_a": "RU",
     "continent_a": "Asia",
-    "site_a": "Lake Baikal (Sagan-Zaba, Aya, Olkhon)",
+    "site_a": "Sagan-Zaba, Lake Baikal",
     "id_b": "pe-rocotuyoc-rp11-p292-m55",
     "group_b": "andes-peru-wave1",
     "label_b": "Rocotuyoc RP11 painted motif 55 (Norabuena 2020, p. 292)",
@@ -1633,7 +1702,7 @@
     "chamfer_sim": 0.884553
   },
   {
-    "rank": 72,
+    "rank": 75,
     "id_a": "manp7-t028-06",
     "group_a": "manp-indus-wave2",
     "label_a": "Thalpan, Upper Indus (PK) — Solar wheel / rosette / mandala [MANP VII, Pl. 28]",
@@ -1656,30 +1725,30 @@
     "chamfer_sim": 0.926297
   },
   {
-    "rank": 73,
-    "id_a": "shfa-113379-c102",
-    "group_a": "shfa-wave6",
-    "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c102]",
+    "rank": 76,
+    "id_a": "kalbak-tash-kubarev-w3-p158-03",
+    "group_a": "kalbak-tash-kubarev-wave3",
+    "label_a": "Kalbak-Tash I, Rock II, Altai (RU) — Ring / circle [Pl. p. 158]",
     "category_a": "symbol",
-    "country_a": "SE",
-    "continent_a": "Europe",
-    "site_a": "Jörlanda Källsby",
-    "id_b": "chile-hurtado-1999-p20-m015",
-    "group_b": "chile-hurtado-wave1",
-    "label_b": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.20, motif 15]",
+    "country_a": "RU",
+    "continent_a": "Asia",
+    "site_a": "Kalbak-Tash I",
+    "id_b": "friesen-1915-20-1-503-849",
+    "group_b": "sweden-flyhov-hummelsta",
+    "label_b": "Hummelsta, Litslena — cup mark",
     "category_b": "symbol",
-    "country_b": "CL",
-    "continent_b": "South America",
-    "site_b": "Valle del Río Hurtado Superior",
+    "country_b": "SE",
+    "continent_b": "Europe",
+    "site_b": "Hummelsta, Litslena",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.847629,
-    "cosine_sim": 0.930767,
-    "soft_iou": 0.697722,
-    "chamfer_sim": 0.922905
+    "combined_sim": 0.848082,
+    "cosine_sim": 0.909165,
+    "soft_iou": 0.731545,
+    "chamfer_sim": 0.914582
   },
   {
-    "rank": 74,
+    "rank": 77,
     "id_a": "hr_c89a76bd1e2b_005",
     "group_a": "figures",
     "label_a": "quadruped other",
@@ -1702,7 +1771,7 @@
     "chamfer_sim": 0.92792
   },
   {
-    "rank": 75,
+    "rank": 78,
     "id_a": "mallery-1893-fig116-small-ringed-dot",
     "group_a": "mallery-1893-wave3",
     "label_a": "Araras rapids, Madeira River small ringed dot, Mallery (1893) fig116",
@@ -1725,7 +1794,7 @@
     "chamfer_sim": 0.91092
   },
   {
-    "rank": 76,
+    "rank": 79,
     "id_a": "shfa-114000-c392",
     "group_a": "shfa-wave6",
     "label_a": "Hoghem, Tanum, Tanum 161:1 (SE) — Footprint / sole [shfa_114000, c392]",
@@ -1748,7 +1817,7 @@
     "chamfer_sim": 0.947773
   },
   {
-    "rank": 77,
+    "rank": 80,
     "id_a": "schaafsma1963-fig20-03",
     "group_a": "na-schaafsma-1963-wave1",
     "label_a": "Navajo Reservoir — LA 3044 (Pine River Canyon) — U-shaped arc motif [Schaafsma 1963 Fig. 20]",
@@ -1758,11 +1827,11 @@
     "site_a": "Navajo Reservoir — LA 3044 (Pine River Canyon)",
     "id_b": "sa-pitcairn-p717-m003",
     "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 4, Mannahill Springs & Porcupine Range) motif 3",
+    "label_b": "Manunda Springs (Fig. 4) motif 3",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
+    "site_b": "Manunda Springs",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.846964,
@@ -1771,7 +1840,7 @@
     "chamfer_sim": 0.918242
   },
   {
-    "rank": 78,
+    "rank": 81,
     "id_a": "manp10-t027-07",
     "group_a": "manp-indus-wave8",
     "label_a": "Ziyarat, Upper Indus (PK) — Solar wheel / rosette [MANP X, Pl. 27]",
@@ -1794,7 +1863,7 @@
     "chamfer_sim": 0.927075
   },
   {
-    "rank": 79,
+    "rank": 82,
     "id_a": "mont-bego-bicknell1913-p079-m61",
     "group_a": "mont-bego-wave1",
     "label_a": "Mont Bego — Vallee des Merveilles (FR) — Weapon [Bicknell 1913, Plate XI, motif 61]",
@@ -1817,7 +1886,7 @@
     "chamfer_sim": 0.914239
   },
   {
-    "rank": 80,
+    "rank": 83,
     "id_a": "manp10-t008-06",
     "group_a": "manp-indus-wave8",
     "label_a": "Ziyarat, Upper Indus (PK) — Anthropomorph / adorant [MANP X, Pl. 8]",
@@ -1840,7 +1909,7 @@
     "chamfer_sim": 0.9102
   },
   {
-    "rank": 81,
+    "rank": 84,
     "id_a": "manp7-t005-06",
     "group_a": "manp-indus-wave2",
     "label_a": "Thalpan, Upper Indus (PK) — Buddhist figure / worshipper [MANP VII, Pl. 5]",
@@ -1863,7 +1932,7 @@
     "chamfer_sim": 0.923443
   },
   {
-    "rank": 82,
+    "rank": 85,
     "id_a": "brandberg-ap12-naib40-p248-03",
     "group_a": "brandberg-naib-nw-wave1",
     "label_a": "Brandberg — Naib 40 (NA) — Human figure [Naib 40, Plate 1, p. 248, motif 3]",
@@ -1873,11 +1942,11 @@
     "site_a": "Brandberg — Naib 40",
     "id_b": "arnsp-p100-23",
     "group_b": "australia-arnhem-spearthrowers-wave1",
-    "label_b": "Mirarr Gunwarddebim (Arnhem Land, p. 100) Object Weapon #23",
+    "label_b": "Mirarr Country, western Arnhem Land (Arnhem Land, p. 100) Object Weapon #23",
     "category_b": "symbol",
     "country_b": "AU",
     "continent_b": "Oceania",
-    "site_b": "Mirarr Gunwarddebim (Arnhem Land, p. 100)",
+    "site_b": "Mirarr Country, western Arnhem Land",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.844179,
@@ -1886,7 +1955,7 @@
     "chamfer_sim": 0.930858
   },
   {
-    "rank": 83,
+    "rank": 86,
     "id_a": "manp4-t053-06",
     "group_a": "manp-indus-wave5",
     "label_a": "Shing Nala, Upper Indus (PK) — Solar wheel / spiral / rosette [MANP IV, Pl. 53]",
@@ -1909,7 +1978,7 @@
     "chamfer_sim": 0.91666
   },
   {
-    "rank": 84,
+    "rank": 87,
     "id_a": "nubia-verner-p087-21",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 38 (EG) — Symbols and signs unidentified [Khôr Rahma el-Qiblî, p. 85]",
@@ -1932,7 +2001,7 @@
     "chamfer_sim": 0.922826
   },
   {
-    "rank": 85,
+    "rank": 88,
     "id_a": "global-us-ca-santabarbara-pl2-star-disc-w",
     "group_a": "global-north-america-rock-art-wave4",
     "label_a": "toothed disc with four-pointed star (fig. w) (Mallery (1886) 4th BAE Annual Report, Plate II, Pictographs in Painted Cave, near San Marcos Pass, California)",
@@ -1955,7 +2024,7 @@
     "chamfer_sim": 0.908849
   },
   {
-    "rank": 86,
+    "rank": 89,
     "id_a": "manp4-t066-10",
     "group_a": "manp-indus-wave5",
     "label_a": "Gichi Nala, Upper Indus (PK) — Quadruped / zoomorph [MANP IV, Pl. 66]",
@@ -1978,30 +2047,7 @@
     "chamfer_sim": 0.914773
   },
   {
-    "rank": 87,
-    "id_a": "chile-hurtado-1999-p44-m007",
-    "group_a": "chile-hurtado-wave1",
-    "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.44, motif 7]",
-    "category_a": "symbol",
-    "country_a": "CL",
-    "continent_a": "South America",
-    "site_a": "Valle del Río Hurtado Superior",
-    "id_b": "kimberley-worrora-p014-m033",
-    "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Worrora Country, West Kimberley (Plate IV, Worrora spirit figures) motif 33",
-    "category_b": "symbol",
-    "country_b": "AU",
-    "continent_b": "Oceania",
-    "site_b": "Worrora Country, West Kimberley",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.842944,
-    "cosine_sim": 0.933604,
-    "soft_iou": 0.68323,
-    "chamfer_sim": 0.918459
-  },
-  {
-    "rank": 88,
+    "rank": 90,
     "id_a": "brandberg-ap7-gaaseb5-p066-02",
     "group_a": "brandberg-southern-wave1",
     "label_a": "Brandberg — Ga'aseb 5 (NA) — Human figure [Ga'aseb 5, Plate 3, p. 66, motif 2]",
@@ -2024,7 +2070,7 @@
     "chamfer_sim": 0.905929
   },
   {
-    "rank": 89,
+    "rank": 91,
     "id_a": "pe-rocotuyoc-rp4a-p228-m02",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP4A painted motif 2 (Norabuena 2020, p. 228)",
@@ -2047,7 +2093,7 @@
     "chamfer_sim": 0.899911
   },
   {
-    "rank": 90,
+    "rank": 92,
     "id_a": "whitesea-rav1938-pl26-023",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Beluga whale or sea mammal [Ravdonikas 1938 Pl. 26]",
@@ -2070,7 +2116,7 @@
     "chamfer_sim": 0.925095
   },
   {
-    "rank": 91,
+    "rank": 93,
     "id_a": "chile-hurtado-1999-p20-m005",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.20, motif 5]",
@@ -2093,7 +2139,7 @@
     "chamfer_sim": 0.925794
   },
   {
-    "rank": 92,
+    "rank": 94,
     "id_a": "pe-rocotuyoc-rp5-p257-m02",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP5 painted motif 2 (Norabuena 2020, p. 257)",
@@ -2116,14 +2162,37 @@
     "chamfer_sim": 0.908739
   },
   {
-    "rank": 93,
+    "rank": 95,
+    "id_a": "manp10-t076-08",
+    "group_a": "manp-indus-wave8",
+    "label_a": "Gichoi Das, Upper Indus (PK) — Solar wheel / rosette [MANP X, Pl. 76]",
+    "category_a": "symbol",
+    "country_a": "PK",
+    "continent_a": "Asia",
+    "site_a": "Gichoi Das",
+    "id_b": "vedel-1886-65-1-814-1502",
+    "group_b": "denmark-bornholm-vedel",
+    "label_b": "Allinge–Sandvig, S. B. 129 — cup mark",
+    "category_b": "symbol",
+    "country_b": "DK",
+    "continent_b": "Europe",
+    "site_b": "Allinge–Sandvig, S. B. 129",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.841518,
+    "cosine_sim": 0.887874,
+    "soft_iou": 0.73852,
+    "chamfer_sim": 0.917463
+  },
+  {
+    "rank": 96,
     "id_a": "pilbara-roebourne-p009-m026",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Roebourne-Hamersley Range (Fig. 6, Hooley Station) motif 26",
+    "label_a": "Hamersley Station, Pilbara (Fig. 6) motif 26",
     "category_a": "human",
     "country_a": "AU",
     "continent_a": "Oceania",
-    "site_a": "Roebourne-Hamersley Range",
+    "site_a": "Hamersley Station, Pilbara",
     "id_b": "brandberg-ap12-naib5-p115-21",
     "group_b": "brandberg-naib-nw-wave1",
     "label_b": "Brandberg — Naib 5 (NA) — Human figure [Naib 5, Plate 4, p. 115, motif 21]",
@@ -2139,14 +2208,37 @@
     "chamfer_sim": 0.88657
   },
   {
-    "rank": 94,
+    "rank": 97,
+    "id_a": "sa-pitcairn-p719-m078",
+    "group_a": "australia-regional-pilbara-sa-nt-wave1",
+    "label_a": "Porcupine Range, Pitcairn (Fig. 5-6) motif 78",
+    "category_a": "symbol",
+    "country_a": "AU",
+    "continent_a": "Oceania",
+    "site_a": "Porcupine Range, Pitcairn",
+    "id_b": "boyd-smith-1889-129-1-821-2226",
+    "group_b": "scotland-blackshaw-1889",
+    "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
+    "category_b": "symbol",
+    "country_b": "GB",
+    "continent_b": "Europe",
+    "site_b": "Blackshaw, West Kilbride",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.841214,
+    "cosine_sim": 0.923226,
+    "soft_iou": 0.695104,
+    "chamfer_sim": 0.912381
+  },
+  {
+    "rank": 98,
     "id_a": "pilbara-roebourne-p011-m006",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Roebourne-Hamersley Range (Fig. 7, Hamersley Range) motif 6",
+    "label_a": "Hamersley Station, Pilbara (Fig. 7) motif 6",
     "category_a": "human",
     "country_a": "AU",
     "continent_a": "Oceania",
-    "site_a": "Roebourne-Hamersley Range",
+    "site_a": "Hamersley Station, Pilbara",
     "id_b": "brandberg-ap12-naib35-p229-13",
     "group_b": "brandberg-naib-nw-wave1",
     "label_b": "Brandberg — Naib 35 (NA) — Human figure [Naib 35, Plate 1, p. 229, motif 13]",
@@ -2162,7 +2254,7 @@
     "chamfer_sim": 0.892514
   },
   {
-    "rank": 95,
+    "rank": 99,
     "id_a": "kalbak-tash-kubarev-p158-02",
     "group_a": "kalbak-tash-kubarev-wave1",
     "label_a": "Kalbak-Tash I, Rock II, Altai (RU) — Circular / solar sign [Pl. p. 158]",
@@ -2185,7 +2277,7 @@
     "chamfer_sim": 0.908649
   },
   {
-    "rank": 96,
+    "rank": 100,
     "id_a": "skew-valley-p089-i1-10",
     "group_a": "brandberg-dampier-wave1",
     "label_a": "Skew Valley (AU) — Bird or animal track [SKV Fig. 2.36, motif 10]",
@@ -2208,7 +2300,7 @@
     "chamfer_sim": 0.905128
   },
   {
-    "rank": 97,
+    "rank": 101,
     "id_a": "holmberg1848-p115-18",
     "group_a": "holmberg-1848-wave4",
     "label_a": "Holmberg Tab. 24 (Tanum, Bohuslän), p.115 — quadruped other #18",
@@ -2231,30 +2323,30 @@
     "chamfer_sim": 0.928077
   },
   {
-    "rank": 98,
-    "id_a": "manp10-t076-08",
-    "group_a": "manp-indus-wave8",
-    "label_a": "Gichoi Das, Upper Indus (PK) — Solar wheel / rosette [MANP X, Pl. 76]",
+    "rank": 102,
+    "id_a": "sa-pitcairn-p714-m052",
+    "group_a": "australia-regional-pilbara-sa-nt-wave1",
+    "label_a": "Pitcairn Station (Fig. 2, Twelve Mile, Pitcairn Station) motif 52",
     "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Gichoi Das",
-    "id_b": "whitesea-rav1938-pl31-003",
-    "group_b": "whitesea-ravdonikas-1938-wave1",
-    "label_b": "White Sea — Besovy Sledki, Karelia (RU) — Geometric or solar sign [Ravdonikas 1938 Pl. 31]",
+    "country_a": "AU",
+    "continent_a": "Oceania",
+    "site_a": "Pitcairn Station",
+    "id_b": "boyd-smith-1889-129-1-814-1531",
+    "group_b": "scotland-blackshaw-1889",
+    "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
     "category_b": "symbol",
-    "country_b": "RU",
+    "country_b": "GB",
     "continent_b": "Europe",
-    "site_b": "White Sea — Besovy Sledki",
+    "site_b": "Blackshaw, West Kilbride",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.839703,
-    "cosine_sim": 0.875127,
-    "soft_iou": 0.746018,
-    "chamfer_sim": 0.92395
+    "combined_sim": 0.839478,
+    "cosine_sim": 0.904973,
+    "soft_iou": 0.701926,
+    "chamfer_sim": 0.932832
   },
   {
-    "rank": 99,
+    "rank": 103,
     "id_a": "holmberg1848-p225-45",
     "group_a": "holmberg-1848-wave4",
     "label_a": "Holmberg Tab. 44 & 45 (Kiviksgraven, Kivik), p.225 — anthropomorph #45",
@@ -2277,30 +2369,7 @@
     "chamfer_sim": 0.915089
   },
   {
-    "rank": 100,
-    "id_a": "manp1-t023-15",
-    "group_a": "manp-indus-wave10",
-    "label_a": "Oshibat, Upper Indus (PK) — Solar wheel / rosette [MANP I, Pl. 23]",
-    "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Oshibat",
-    "id_b": "sa-pitcairn-p717-m101",
-    "group_b": "australia-regional-pilbara-sa-nt-wave1",
-    "label_b": "Pitcairn Station (Fig. 4, Mannahill Springs & Porcupine Range) motif 101",
-    "category_b": "symbol",
-    "country_b": "AU",
-    "continent_b": "Oceania",
-    "site_b": "Pitcairn Station",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.837906,
-    "cosine_sim": 0.835614,
-    "soft_iou": 0.782524,
-    "chamfer_sim": 0.93998
-  },
-  {
-    "rank": 101,
+    "rank": 104,
     "id_a": "wilson02-p208-m034",
     "group_a": "pacific-vanuatu-melanesia-wave1",
     "label_a": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 208)",
@@ -2323,7 +2392,7 @@
     "chamfer_sim": 0.922108
   },
   {
-    "rank": 102,
+    "rank": 105,
     "id_a": "chile-hurtado-1999-p44-m011",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.44, motif 11]",
@@ -2346,7 +2415,53 @@
     "chamfer_sim": 0.915729
   },
   {
-    "rank": 103,
+    "rank": 106,
+    "id_a": "wilson02-p081-m002",
+    "group_a": "pacific-vanuatu-melanesia-wave1",
+    "label_a": "Western Pacific / Vanuatu rock-art motif (Figs. 6.27-6.44, p. 81)",
+    "category_a": "symbol",
+    "country_a": "VU",
+    "continent_a": "Oceania",
+    "site_a": "Vanuatu Rock-Art Sites (Maewo, Malakula, Lelepa, Erromango, Aneityum)",
+    "id_b": "boyd-smith-1889-128-1-885-1313",
+    "group_b": "scotland-blackshaw-1889",
+    "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
+    "category_b": "symbol",
+    "country_b": "GB",
+    "continent_b": "Europe",
+    "site_b": "Blackshaw, West Kilbride",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.836625,
+    "cosine_sim": 0.947334,
+    "soft_iou": 0.654034,
+    "chamfer_sim": 0.907065
+  },
+  {
+    "rank": 107,
+    "id_a": "chile-hurtado-1999-p20-m015",
+    "group_a": "chile-hurtado-wave1",
+    "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.20, motif 15]",
+    "category_a": "symbol",
+    "country_a": "CL",
+    "continent_a": "South America",
+    "site_a": "Valle del Río Hurtado Superior",
+    "id_b": "ie84-p195-04",
+    "group_b": "ireland-megalithic-1984-wave1",
+    "label_b": "Knowth, kerbstone SE4 (Brennan 1984, p. 195) Geometric #4",
+    "category_b": "symbol",
+    "country_b": "IE",
+    "continent_b": "Europe",
+    "site_b": "Knowth, kerbstone SE4",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.83657,
+    "cosine_sim": 0.932371,
+    "soft_iou": 0.667427,
+    "chamfer_sim": 0.917017
+  },
+  {
+    "rank": 108,
     "id_a": "shfa-122125-c141",
     "group_a": "shfa-hi-wave3",
     "label_a": "Trättelanda Tanum (SE) — Anthropomorph [shfa_122125, c141]",
@@ -2369,7 +2484,7 @@
     "chamfer_sim": 0.918648
   },
   {
-    "rank": 104,
+    "rank": 109,
     "id_a": "pe-rocotuyoc-rp9-p287-m17",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP9 painted motif 17 (Norabuena 2020, p. 287)",
@@ -2392,7 +2507,7 @@
     "chamfer_sim": 0.912132
   },
   {
-    "rank": 105,
+    "rank": 110,
     "id_a": "pe-rocotuyoc-rp4a-p227-m13",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP4A painted motif 13 (Norabuena 2020, p. 227)",
@@ -2415,30 +2530,7 @@
     "chamfer_sim": 0.901899
   },
   {
-    "rank": 106,
-    "id_a": "kalbak-tash-kubarev-w4-p325-02",
-    "group_a": "kalbak-tash-kubarev-wave4",
-    "label_a": "Kalbak-Tash I, Rock XV, Altai (RU) — Quadruped [Pl. p. 325]",
-    "category_a": "animal",
-    "country_a": "RU",
-    "continent_a": "Asia",
-    "site_a": "Kalbak-Tash I",
-    "id_b": "holmberg1848-p055-10",
-    "group_b": "holmberg-1848-wave4",
-    "label_b": "Holmberg Tab. 4 (Skee, Vette, Bohuslän), p.55 — bronze age ship #10",
-    "category_b": "ship",
-    "country_b": "SE",
-    "continent_b": "Europe",
-    "site_b": "Skee, Vette, Bohuslän",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.83589,
-    "cosine_sim": 0.955174,
-    "soft_iou": 0.64597,
-    "chamfer_sim": 0.899858
-  },
-  {
-    "rank": 107,
+    "rank": 111,
     "id_a": "wilson02-p210-m030",
     "group_a": "pacific-vanuatu-melanesia-wave1",
     "label_a": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 210)",
@@ -2461,7 +2553,7 @@
     "chamfer_sim": 0.88853
   },
   {
-    "rank": 108,
+    "rank": 112,
     "id_a": "pe-rocotuyoc-rp4a-p230-m28",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP4A painted motif 28 (Norabuena 2020, p. 230)",
@@ -2484,7 +2576,7 @@
     "chamfer_sim": 0.903815
   },
   {
-    "rank": 109,
+    "rank": 113,
     "id_a": "whitesea-rav1938-pl27-047",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Reindeer or elk [Ravdonikas 1938 Pl. 27]",
@@ -2501,13 +2593,13 @@
     "site_b": "Brandberg — Maerchenschlucht 2",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.833553,
+    "combined_sim": 0.833552,
     "cosine_sim": 0.927464,
     "soft_iou": 0.676504,
     "chamfer_sim": 0.897087
   },
   {
-    "rank": 110,
+    "rank": 114,
     "id_a": "pe-rocotuyoc-rp6-p266-m02",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP6 painted motif 2 (Norabuena 2020, p. 266)",
@@ -2530,7 +2622,7 @@
     "chamfer_sim": 0.90587
   },
   {
-    "rank": 111,
+    "rank": 115,
     "id_a": "manp8-t011-09",
     "group_a": "manp-indus-wave3",
     "label_a": "Thalpan, Upper Indus (PK) — Handprint [MANP VIII, Pl. 11]",
@@ -2553,14 +2645,14 @@
     "chamfer_sim": 0.932807
   },
   {
-    "rank": 112,
+    "rank": 116,
     "id_a": "kimberley-worrora-p014-m032",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Worrora Country, West Kimberley (Plate IV, Worrora spirit figures) motif 32",
+    "label_a": "Aïr Mountains (Plate IV) motif 32",
     "category_a": "symbol",
-    "country_a": "AU",
-    "continent_a": "Oceania",
-    "site_a": "Worrora Country, West Kimberley",
+    "country_a": "NE",
+    "continent_a": "Africa",
+    "site_a": "Aïr Mountains",
     "id_b": "ie84-p150-19",
     "group_b": "ireland-megalithic-1984-wave1",
     "label_b": "Knowth, kerbstone NW4 (Brennan 1984, p. 150) Geometric #19",
@@ -2576,7 +2668,7 @@
     "chamfer_sim": 0.937087
   },
   {
-    "rank": 113,
+    "rank": 117,
     "id_a": "schaafsma1963-fig37-10",
     "group_a": "na-schaafsma-1963-wave1",
     "label_a": "Navajo Reservoir — LA 3017 (Frances Canyon) — Navajo arched headdress [Schaafsma 1963 Fig. 37]",
@@ -2599,7 +2691,7 @@
     "chamfer_sim": 0.88762
   },
   {
-    "rank": 114,
+    "rank": 118,
     "id_a": "manp3-t065-01",
     "group_a": "manp-indus-wave7",
     "label_a": "Hodar, Upper Indus (PK) — Architectural motif [MANP III, Pl. 65]",
@@ -2622,7 +2714,7 @@
     "chamfer_sim": 0.899216
   },
   {
-    "rank": 115,
+    "rank": 119,
     "id_a": "naquane-naq1-p151",
     "group_a": "valcamonica-wave1",
     "label_a": "Naquane Roccia 1 (IT) — Geometric [NAQ001-P151, fig. 1492]",
@@ -2645,7 +2737,7 @@
     "chamfer_sim": 0.895977
   },
   {
-    "rank": 116,
+    "rank": 120,
     "id_a": "hr_fc275dccf0f7_006",
     "group_a": "figures",
     "label_a": "anthropomorph",
@@ -2668,7 +2760,7 @@
     "chamfer_sim": 0.908807
   },
   {
-    "rank": 117,
+    "rank": 121,
     "id_a": "global-am-stonegrave-cross",
     "group_a": "global-europe-alpine-raa-wave5",
     "label_a": "small solid cross (Armenian highland petroglyphs (Stonegrave swastikas))",
@@ -2691,30 +2783,7 @@
     "chamfer_sim": 0.92794
   },
   {
-    "rank": 118,
-    "id_a": "manp4-t011-08",
-    "group_a": "manp-indus-wave5",
-    "label_a": "Shing Nala, Upper Indus (PK) — Solar wheel / spiral / rosette [MANP IV, Pl. 11]",
-    "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Shing Nala",
-    "id_b": "ie84-p195-09",
-    "group_b": "ireland-megalithic-1984-wave1",
-    "label_b": "Knowth, kerbstone SE4 (Brennan 1984, p. 195) Geometric #9",
-    "category_b": "symbol",
-    "country_b": "IE",
-    "continent_b": "Europe",
-    "site_b": "Knowth, kerbstone SE4",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.830621,
-    "cosine_sim": 0.909916,
-    "soft_iou": 0.682699,
-    "chamfer_sim": 0.911074
-  },
-  {
-    "rank": 119,
+    "rank": 122,
     "id_a": "hr_4fa521d5936b_007",
     "group_a": "figures",
     "label_a": "bronze age ship",
@@ -2737,7 +2806,7 @@
     "chamfer_sim": 0.908479
   },
   {
-    "rank": 120,
+    "rank": 123,
     "id_a": "schaafsma1963-fig26-21",
     "group_a": "na-schaafsma-1963-wave1",
     "label_a": "Navajo Reservoir — LA 4072 (Frances Canyon) — circular mask or face [Schaafsma 1963 Fig. 26]",
@@ -2760,7 +2829,7 @@
     "chamfer_sim": 0.904194
   },
   {
-    "rank": 121,
+    "rank": 124,
     "id_a": "brandberg-amis3-p096-05",
     "group_a": "brandberg-amis-wave1",
     "label_a": "Brandberg — Amis 3 (NA) — Human figure [Amis 3, Plate 2, p. 96, motif 5]",
@@ -2783,7 +2852,7 @@
     "chamfer_sim": 0.913096
   },
   {
-    "rank": 122,
+    "rank": 125,
     "id_a": "coles-1906-370-1-555-1554",
     "group_a": "scotland-avochie-1906",
     "label_a": "Avochie, Rothiemay — cup and ring (survey symbol)",
@@ -2806,7 +2875,53 @@
     "chamfer_sim": 0.91863
   },
   {
-    "rank": 123,
+    "rank": 126,
+    "id_a": "kimberley-worrora-p014-m014",
+    "group_a": "australia-regional-pilbara-sa-nt-wave1",
+    "label_a": "Aïr Mountains (Plate IV) motif 14",
+    "category_a": "symbol",
+    "country_a": "NE",
+    "continent_a": "Africa",
+    "site_a": "Aïr Mountains",
+    "id_b": "shfa-110154-c2979",
+    "group_b": "shfa-wave7",
+    "label_b": "Gisslegärde Bottna (SE) — Circle motif [shfa_110154, c2979]",
+    "category_b": "symbol",
+    "country_b": "SE",
+    "continent_b": "Europe",
+    "site_b": "Gisslegärde Bottna",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.829634,
+    "cosine_sim": 0.935485,
+    "soft_iou": 0.6496,
+    "chamfer_sim": 0.906527
+  },
+  {
+    "rank": 127,
+    "id_a": "whitesea-rav1938-pl25-054",
+    "group_a": "whitesea-ravdonikas-1938-wave1",
+    "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Zoomorph or figure [Ravdonikas 1938 Pl. 25]",
+    "category_a": "animal",
+    "country_a": "RU",
+    "continent_a": "Europe",
+    "site_a": "White Sea — Besovy Sledki",
+    "id_b": "manp4-t078-14",
+    "group_b": "manp-indus-wave5",
+    "label_b": "Gichi Nala, Upper Indus (PK) — Tamga / clan emblem [MANP IV, Pl. 78]",
+    "category_b": "symbol",
+    "country_b": "PK",
+    "continent_b": "Asia",
+    "site_b": "Gichi Nala",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.829477,
+    "cosine_sim": 0.907156,
+    "soft_iou": 0.685488,
+    "chamfer_sim": 0.906681
+  },
+  {
+    "rank": 128,
     "id_a": "shfa-115835-c308",
     "group_a": "shfa-wave7",
     "label_a": "Stenstuan Gladsax (SE) — Footprint / sole [shfa_115835, c308]",
@@ -2829,7 +2944,7 @@
     "chamfer_sim": 0.914283
   },
   {
-    "rank": 124,
+    "rank": 129,
     "id_a": "global-us-ca-santabarbara-pl2-wheel-y",
     "group_a": "global-north-america-rock-art-wave4",
     "label_a": "toothed four-spoked wheel (fig. y) (Mallery (1886) 4th BAE Annual Report, Plate II, Pictographs in Painted Cave, near San Marcos Pass, California)",
@@ -2852,7 +2967,7 @@
     "chamfer_sim": 0.921859
   },
   {
-    "rank": 125,
+    "rank": 130,
     "id_a": "kalbak-tash-kubarev-p214-02",
     "group_a": "kalbak-tash-kubarev-wave1",
     "label_a": "Kalbak-Tash I, Rock IV, Altai (RU) — Anthropomorph [Pl. p. 214]",
@@ -2875,30 +2990,30 @@
     "chamfer_sim": 0.916944
   },
   {
-    "rank": 126,
-    "id_a": "ie84-p193-11",
-    "group_a": "ireland-megalithic-1984-wave1",
-    "label_a": "Knowth, kerbstone SW18 (Brennan 1984, p. 193) Geometric #11",
+    "rank": 131,
+    "id_a": "global-fr-montbego-weapon-18",
+    "group_a": "global-europe-alpine-raa-wave5",
+    "label_a": "horizontal long-bladed dagger (Vallee des Merveilles (Mont Bego), Alpes-Maritimes, France)",
     "category_a": "symbol",
-    "country_a": "IE",
+    "country_a": "FR",
     "continent_a": "Europe",
-    "site_a": "Knowth, kerbstone SW18",
-    "id_b": "campbell-1899-89-1-1530-2370",
-    "group_b": "australia-campbell-1899",
-    "label_b": "Port Jackson and Broken Bay — geometric motif",
-    "category_b": "symbol",
-    "country_b": "AU",
-    "continent_b": "Oceania",
-    "site_b": "Port Jackson and Broken Bay",
+    "site_a": "Vallée des Merveilles, Mont Bego",
+    "id_b": "kalbak-tash-kubarev-p302-01",
+    "group_b": "kalbak-tash-kubarev-wave1",
+    "label_b": "Kalbak-Tash I, Rock XI, Altai (RU) — Snake [Pl. p. 302]",
+    "category_b": "animal",
+    "country_b": "RU",
+    "continent_b": "Asia",
+    "site_b": "Kalbak-Tash I",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.827492,
-    "cosine_sim": 0.897803,
-    "soft_iou": 0.678086,
-    "chamfer_sim": 0.930753
+    "combined_sim": 0.827466,
+    "cosine_sim": 0.920949,
+    "soft_iou": 0.642032,
+    "chamfer_sim": 0.941641
   },
   {
-    "rank": 127,
+    "rank": 132,
     "id_a": "whitesea-rav1938-pl24-001",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Beluga whale or sea mammal [Ravdonikas 1938 Pl. 24]",
@@ -2921,7 +3036,7 @@
     "chamfer_sim": 0.916228
   },
   {
-    "rank": 128,
+    "rank": 133,
     "id_a": "mallery-1893-fig116-concentric-spiral-1",
     "group_a": "mallery-1893-wave3",
     "label_a": "Araras rapids, Madeira River small concentric spiral, Mallery (1893) fig116",
@@ -2944,7 +3059,7 @@
     "chamfer_sim": 0.914975
   },
   {
-    "rank": 129,
+    "rank": 134,
     "id_a": "mallery-1893-fig127-lower-left-ring",
     "group_a": "mallery-1893-wave2",
     "label_a": "Huaytara lower-left oval, Mallery (1893) Fig. 127",
@@ -2967,7 +3082,7 @@
     "chamfer_sim": 0.898309
   },
   {
-    "rank": 130,
+    "rank": 135,
     "id_a": "global-it-valcamonica-campanine-r1-bar-left",
     "group_a": "global-europe-alpine-raa-wave5",
     "label_a": "pecked vertical club-bar (Valcamonica Campanine R1 (SHFA 135181))",
@@ -2990,7 +3105,7 @@
     "chamfer_sim": 0.921798
   },
   {
-    "rank": 131,
+    "rank": 136,
     "id_a": "manp1-t003-14",
     "group_a": "manp-indus-wave10",
     "label_a": "Oshibat, Upper Indus (PK) — Anthropomorph / adorant [MANP I, Pl. 3]",
@@ -3013,7 +3128,7 @@
     "chamfer_sim": 0.904778
   },
   {
-    "rank": 132,
+    "rank": 137,
     "id_a": "brandberg-ap12-naib58-p331-21",
     "group_a": "brandberg-naib-nw-wave1",
     "label_a": "Brandberg — Naib 58 (NA) — Human figure [Naib 58, Plate 1, p. 331, motif 21]",
@@ -3036,7 +3151,7 @@
     "chamfer_sim": 0.892944
   },
   {
-    "rank": 133,
+    "rank": 138,
     "id_a": "hr_8643e842aaa4_006",
     "group_a": "figures",
     "label_a": "bronze age ship",
@@ -3059,7 +3174,7 @@
     "chamfer_sim": 0.881091
   },
   {
-    "rank": 134,
+    "rank": 139,
     "id_a": "holmberg1848-p219-32",
     "group_a": "holmberg-1848-wave4",
     "label_a": "Holmberg Tab. 39 & 40 (Lyse & Foss, Bohuslän), p.219 — bronze age ship #32",
@@ -3069,11 +3184,11 @@
     "site_a": "Lyse & Foss, Bohuslän",
     "id_b": "winkler-egypt-v1-p61-03",
     "group_b": "egypt-winkler-1938-wave1",
-    "label_b": "Southern Upper Egypt — Eastern Desert & Upper Egypt (EG) — Sickle-boat petroglyph [Vol. I, Pl. XXXIII, motif 3]",
+    "label_b": "Winkler Site 10, Qef el-'Igul (EG) — Sickle-boat petroglyph [Vol. I, Pl. XXXIII, motif 3]",
     "category_b": "ship",
     "country_b": "EG",
     "continent_b": "Africa",
-    "site_b": "Southern Upper Egypt — Eastern Desert & Upper Egypt",
+    "site_b": "Winkler Site 10, Qef el-'Igul",
     "is_cross_country": true,
     "is_cross_continent": true,
     "combined_sim": 0.824505,
@@ -3082,7 +3197,7 @@
     "chamfer_sim": 0.908617
   },
   {
-    "rank": 135,
+    "rank": 140,
     "id_a": "brandberg-amis60-p326-13",
     "group_a": "brandberg-amis-wave2",
     "label_a": "Brandberg — Amis 60 (NA) — Antelope / quadruped [Amis 60, Plate 4, p. 326, motif 13]",
@@ -3105,7 +3220,7 @@
     "chamfer_sim": 0.89431
   },
   {
-    "rank": 136,
+    "rank": 141,
     "id_a": "whitesea-rav1938-pl26-013",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Zoomorph or figure [Ravdonikas 1938 Pl. 26]",
@@ -3128,53 +3243,7 @@
     "chamfer_sim": 0.87312
   },
   {
-    "rank": 137,
-    "id_a": "mont-bego-bicknell1913-p079-m77",
-    "group_a": "mont-bego-wave1",
-    "label_a": "Mont Bego — Vallee des Merveilles (FR) — Weapon [Bicknell 1913, Plate XI, motif 77]",
-    "category_a": "symbol",
-    "country_a": "FR",
-    "continent_a": "Europe",
-    "site_a": "Mont Bego — Vallee des Merveilles",
-    "id_b": "brandberg-ap12-naib38-p243-16",
-    "group_b": "brandberg-naib-nw-wave1",
-    "label_b": "Brandberg — Naib 38 (NA) — Human figure [Naib 38, Plate 3, p. 243, motif 16]",
-    "category_b": "human",
-    "country_b": "NA",
-    "continent_b": "Africa",
-    "site_b": "Brandberg — Naib 38",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.823217,
-    "cosine_sim": 0.917539,
-    "soft_iou": 0.655245,
-    "chamfer_sim": 0.904943
-  },
-  {
-    "rank": 138,
-    "id_a": "naquane-naq1-p13",
-    "group_a": "valcamonica-wave1",
-    "label_a": "Naquane Roccia 1 (IT) — Canid [NAQ001-P13, fig. 1354]",
-    "category_a": "animal",
-    "country_a": "IT",
-    "continent_a": "Europe",
-    "site_a": "Naquane — Grande Roccia (Roccia 1)",
-    "id_b": "brandberg-ap7-eros18-p222-09",
-    "group_b": "brandberg-southern-wave2",
-    "label_b": "Brandberg — Eros 18 (NA) — Human figure [Eros 18, Plate 3, p. 222, motif 9]",
-    "category_b": "human",
-    "country_b": "NA",
-    "continent_b": "Africa",
-    "site_b": "Brandberg — Eros 18",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.82286,
-    "cosine_sim": 0.889357,
-    "soft_iou": 0.681113,
-    "chamfer_sim": 0.921297
-  },
-  {
-    "rank": 139,
+    "rank": 142,
     "id_a": "stow-1930-p54-w4-09",
     "group_a": "stow-1930-wave4",
     "label_a": "South Africa — San Rock Painting (Human figure with weapon) [Plate 54, motif 9]",
@@ -3184,7 +3253,7 @@
     "site_a": "South Africa — Site",
     "id_b": "nt-sleisbeck-p190-m007",
     "group_b": "australia-sa-museum-wave1",
-    "label_b": "Sleisbeck (Plate XI, Sleisbeck, NT) motif 7",
+    "label_b": "Sleisbeck (Plate XI) motif 7",
     "category_b": "human",
     "country_b": "AU",
     "continent_b": "Oceania",
@@ -3197,7 +3266,7 @@
     "chamfer_sim": 0.898471
   },
   {
-    "rank": 140,
+    "rank": 143,
     "id_a": "chile-hurtado-1999-p35-m019",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.35, motif 19]",
@@ -3220,7 +3289,7 @@
     "chamfer_sim": 0.914421
   },
   {
-    "rank": 141,
+    "rank": 144,
     "id_a": "chile-hurtado-1999-p35-m003",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.35, motif 3]",
@@ -3243,7 +3312,30 @@
     "chamfer_sim": 0.900575
   },
   {
-    "rank": 142,
+    "rank": 145,
+    "id_a": "pe-rocotuyoc-rp11-p292-m56",
+    "group_a": "andes-peru-wave1",
+    "label_a": "Rocotuyoc RP11 painted motif 56 (Norabuena 2020, p. 292)",
+    "category_a": "animal",
+    "country_a": "PE",
+    "continent_a": "South America",
+    "site_a": "Rocotuyoc (RP11), Marcará",
+    "id_b": "sa-pitcairn-p717-m117",
+    "group_b": "australia-regional-pilbara-sa-nt-wave1",
+    "label_b": "Porcupine Range, Pitcairn (Fig. 4) motif 117",
+    "category_b": "symbol",
+    "country_b": "AU",
+    "continent_b": "Oceania",
+    "site_b": "Porcupine Range, Pitcairn",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.818731,
+    "cosine_sim": 0.880724,
+    "soft_iou": 0.695658,
+    "chamfer_sim": 0.894628
+  },
+  {
+    "rank": 146,
     "id_a": "skew-valley-p088-i0-04",
     "group_a": "brandberg-dampier-wave1",
     "label_a": "Skew Valley (AU) — Turtle track or linear groove [SKV Fig. 2.34, motif 4]",
@@ -3266,30 +3358,7 @@
     "chamfer_sim": 0.908172
   },
   {
-    "rank": 143,
-    "id_a": "mallery-1893-fig142-standing-figure-mid",
-    "group_a": "mallery-1893-wave2",
-    "label_a": "Thaba Phatšoa standing figure, Mallery (1893) Fig. 142",
-    "category_a": "human",
-    "country_a": "LS",
-    "continent_a": "Africa",
-    "site_a": "Thaba Phatšoa",
-    "id_b": "shfa-122447-c82",
-    "group_b": "shfa-hi-wave4",
-    "label_b": "Rished Askum (SE) — Anthropomorph [shfa_122447, c82]",
-    "category_b": "human",
-    "country_b": "SE",
-    "continent_b": "Europe",
-    "site_b": "Rished Askum",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.815622,
-    "cosine_sim": 0.912417,
-    "soft_iou": 0.644227,
-    "chamfer_sim": 0.897774
-  },
-  {
-    "rank": 144,
+    "rank": 147,
     "id_a": "nubia-verner-p087-05",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 31 (EG) — Symbols and signs unidentified [Khôr Rahma el-Qiblî, p. 85]",
@@ -3312,53 +3381,30 @@
     "chamfer_sim": 0.907077
   },
   {
-    "rank": 145,
-    "id_a": "hr_a75f31a105e6_006",
-    "group_a": "figures",
-    "label_a": "bronze age ship",
-    "category_a": "ship",
-    "country_a": "SE",
-    "continent_a": "Europe",
-    "site_a": "figures:hr_a75f31a105e6_006",
-    "id_b": "stow-1930-p04-w4-09",
-    "group_b": "stow-1930-wave4",
-    "label_b": "South Africa — San Rock Painting (Antelope / quadruped) [Plate 4, motif 9]",
-    "category_b": "animal",
-    "country_b": "ZA",
-    "continent_b": "Africa",
-    "site_b": "South Africa — Site",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.81228,
-    "cosine_sim": 0.865403,
-    "soft_iou": 0.693137,
-    "chamfer_sim": 0.901253
-  },
-  {
-    "rank": 146,
-    "id_a": "brandberg-ap4-hungorob14-p103-04",
-    "group_a": "brandberg-hungorob-wave1",
-    "label_a": "Brandberg — Hungorob 14 (NA) — Human figure [Hungorob 14, Plate 1, p. 103, motif 4]",
+    "rank": 148,
+    "id_a": "mallery-1893-fig142-standing-figure-mid",
+    "group_a": "mallery-1893-wave2",
+    "label_a": "Thaba Phatšoa standing figure, Mallery (1893) Fig. 142",
     "category_a": "human",
-    "country_a": "NA",
+    "country_a": "LS",
     "continent_a": "Africa",
-    "site_a": "Brandberg — Hungorob 14",
-    "id_b": "mont-bego-bicknell1913-p081-m57",
-    "group_b": "mont-bego-wave1",
-    "label_b": "Mont Bego — Vallee des Merveilles (FR) — Weapon [Bicknell 1913, Plate XII, motif 57]",
-    "category_b": "symbol",
-    "country_b": "FR",
-    "continent_b": "Europe",
-    "site_b": "Mont Bego — Vallee des Merveilles",
+    "site_a": "Thaba Phatšoa",
+    "id_b": "baikal-okladnikov1974-p132-02",
+    "group_b": "siberia-baikal-wave1",
+    "label_b": "Sagan-Zaba, Lake Baikal (RU) — Anthropomorph / horned shaman [Okladnikov 1974, p. 132]",
+    "category_b": "human",
+    "country_b": "RU",
+    "continent_b": "Asia",
+    "site_b": "Sagan-Zaba, Lake Baikal",
     "is_cross_country": true,
     "is_cross_continent": true,
-    "combined_sim": 0.811293,
-    "cosine_sim": 0.940584,
-    "soft_iou": 0.589734,
-    "chamfer_sim": 0.908119
+    "combined_sim": 0.81268,
+    "cosine_sim": 0.931792,
+    "soft_iou": 0.620127,
+    "chamfer_sim": 0.881647
   },
   {
-    "rank": 147,
+    "rank": 149,
     "id_a": "schaafsma1963-fig36-03",
     "group_a": "na-schaafsma-1963-wave1",
     "label_a": "Navajo Reservoir — LA 3017 (Frances Canyon) — Twin War Gods circular shield [Schaafsma 1963 Fig. 36]",
@@ -3381,7 +3427,7 @@
     "chamfer_sim": 0.913378
   },
   {
-    "rank": 148,
+    "rank": 150,
     "id_a": "nubia-verner-p031-01",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 32 (EG) — Foot or sandal print, type II (II/1) [Nag' Khôr Rahma el-Qiblî, p. 29]",
@@ -3404,7 +3450,7 @@
     "chamfer_sim": 0.916869
   },
   {
-    "rank": 149,
+    "rank": 151,
     "id_a": "manp3-t013-11",
     "group_a": "manp-indus-wave6",
     "label_a": "Hodar, Upper Indus (PK) — Anthropomorph / adorant [MANP III, Pl. 13]",
@@ -3427,7 +3473,7 @@
     "chamfer_sim": 0.891711
   },
   {
-    "rank": 150,
+    "rank": 152,
     "id_a": "brandberg-ap4-hungorob11-p438-14",
     "group_a": "brandberg-hungorob-wave2",
     "label_a": "Brandberg — Hungorob 11 (NA) — Antelope / quadruped [Hungorob 11, Plate 1, p. 438, motif 14]",
@@ -3450,7 +3496,7 @@
     "chamfer_sim": 0.879566
   },
   {
-    "rank": 151,
+    "rank": 153,
     "id_a": "brandberg-ap7-sesaub1-p356-06",
     "group_a": "brandberg-southern-wave2",
     "label_a": "Brandberg — Sesaub 1 (NA) — Human figure [Sesaub 1, Plate 1, p. 356, motif 6]",
@@ -3473,7 +3519,7 @@
     "chamfer_sim": 0.917861
   },
   {
-    "rank": 152,
+    "rank": 154,
     "id_a": "nubia-verner-p032-03",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 47 (EG) — Sandal print, type III (III/4) [Nag' Khor Rahma el-Qiblî, p. 30]",
@@ -3496,7 +3542,7 @@
     "chamfer_sim": 0.905412
   },
   {
-    "rank": 153,
+    "rank": 155,
     "id_a": "gum-tree-valley-gtvk-p427-i1-14",
     "group_a": "gum-tree-valley-wave1",
     "label_a": "Gum Tree Valley — Kangaroo Group (GTVK) (AU) — Animal track or print [GTVK Fig. 5.11, motif 14]",
@@ -3519,7 +3565,7 @@
     "chamfer_sim": 0.916584
   },
   {
-    "rank": 154,
+    "rank": 156,
     "id_a": "mallery-1893-fig116-small-spiral",
     "group_a": "mallery-1893-wave3",
     "label_a": "Araras rapids, Madeira River small spiral, Mallery (1893) fig116",
@@ -3542,7 +3588,7 @@
     "chamfer_sim": 0.905529
   },
   {
-    "rank": 155,
+    "rank": 157,
     "id_a": "brandberg-ap7-gaaseb8-p089-09",
     "group_a": "brandberg-southern-wave1",
     "label_a": "Brandberg — Ga'aseb 8 (NA) — Human figure [Ga'aseb 8, Plate 3, p. 89, motif 9]",
@@ -3565,7 +3611,7 @@
     "chamfer_sim": 0.890891
   },
   {
-    "rank": 156,
+    "rank": 158,
     "id_a": "pe-rocotuyoc-rp12-p299-m09",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP12 painted motif 9 (Norabuena 2020, p. 299)",
@@ -3588,7 +3634,7 @@
     "chamfer_sim": 0.886615
   },
   {
-    "rank": 157,
+    "rank": 159,
     "id_a": "pe-rocotuyoc-rp6-p266-m01",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP6 painted motif 1 (Norabuena 2020, p. 266)",
@@ -3611,7 +3657,7 @@
     "chamfer_sim": 0.885471
   },
   {
-    "rank": 158,
+    "rank": 160,
     "id_a": "wilson02-p208-m035",
     "group_a": "pacific-vanuatu-melanesia-wave1",
     "label_a": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 208)",
@@ -3634,7 +3680,7 @@
     "chamfer_sim": 0.915441
   },
   {
-    "rank": 159,
+    "rank": 161,
     "id_a": "shu16-p014-05",
     "group_a": "near-east-ladakh-arabia-oa-wave1",
     "label_a": "Shuwaymis (Guagnin 2016, p. 14) Quadruped Other #5",
@@ -3655,52 +3701,6 @@
     "cosine_sim": 0.83578,
     "soft_iou": 0.676078,
     "chamfer_sim": 0.906529
-  },
-  {
-    "rank": 160,
-    "id_a": "stow-1905-thorn-river-lower-right-dark-animal",
-    "group_a": "stow-1905",
-    "label_a": "Thorn River paintings, lower right dark animal",
-    "category_a": "animal",
-    "country_a": "ZA",
-    "continent_a": "Africa",
-    "site_a": "Thorn River, Cathcart",
-    "id_b": "kalbak-tash-kubarev-w2-p279-01",
-    "group_b": "kalbak-tash-kubarev-wave2",
-    "label_b": "Kalbak-Tash I, Rock VIII, Altai (RU) — Anthropomorph [Pl. p. 279]",
-    "category_b": "human",
-    "country_b": "RU",
-    "continent_b": "Asia",
-    "site_b": "Kalbak-Tash I",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.79193,
-    "cosine_sim": 0.878654,
-    "soft_iou": 0.627815,
-    "chamfer_sim": 0.884
-  },
-  {
-    "rank": 161,
-    "id_a": "nubia-verner-p031-05",
-    "group_a": "nubia-verner-wave1",
-    "label_a": "Lower Nubia, Cat. 407 (EG) — Foot or sandal print, type II (II/4) [Korosko East Station, p. 29]",
-    "category_a": "human",
-    "country_a": "EG",
-    "continent_a": "Africa",
-    "site_a": "Korosko East Station",
-    "id_b": "wilson02-p104-m007",
-    "group_b": "pacific-vanuatu-melanesia-wave1",
-    "label_b": "Western Pacific / Vanuatu rock-art motif (Figs. 6.27-6.44, p. 104)",
-    "category_b": "symbol",
-    "country_b": "VU",
-    "continent_b": "Oceania",
-    "site_b": "Vanuatu Rock-Art Sites (Maewo, Malakula, Lelepa, Erromango, Aneityum)",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.791811,
-    "cosine_sim": 0.95146,
-    "soft_iou": 0.532823,
-    "chamfer_sim": 0.885827
   },
   {
     "rank": 162,
@@ -3980,29 +3980,6 @@
   },
   {
     "rank": 174,
-    "id_a": "shfa-113379-c35",
-    "group_a": "shfa-wave6",
-    "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c35]",
-    "category_a": "symbol",
-    "country_a": "SE",
-    "continent_a": "Europe",
-    "site_a": "Jörlanda Källsby",
-    "id_b": "ie84-p175-05",
-    "group_b": "ireland-megalithic-1984-wave1",
-    "label_b": "Knowth, kerbstone SW5 (Brennan 1984, p. 175) Geometric #5",
-    "category_b": "symbol",
-    "country_b": "IE",
-    "continent_b": "Europe",
-    "site_b": "Knowth, kerbstone SW5",
-    "is_cross_country": true,
-    "is_cross_continent": false,
-    "combined_sim": 0.881593,
-    "cosine_sim": 0.96582,
-    "soft_iou": 0.741869,
-    "chamfer_sim": 0.936598
-  },
-  {
-    "rank": 175,
     "id_a": "whitesea-rav1938-pl08-006",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Zalavruga, Karelia (RU) — Boat [Ravdonikas 1938 Pl. 8]",
@@ -4025,30 +4002,7 @@
     "chamfer_sim": 0.922694
   },
   {
-    "rank": 176,
-    "id_a": "ie84-p195-04",
-    "group_a": "ireland-megalithic-1984-wave1",
-    "label_a": "Knowth, kerbstone SE4 (Brennan 1984, p. 195) Geometric #4",
-    "category_a": "symbol",
-    "country_a": "IE",
-    "continent_a": "Europe",
-    "site_a": "Knowth, kerbstone SE4",
-    "id_b": "boyd-smith-1889-128-1-885-1313",
-    "group_b": "scotland-blackshaw-1889",
-    "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
-    "category_b": "symbol",
-    "country_b": "GB",
-    "continent_b": "Europe",
-    "site_b": "Blackshaw, West Kilbride",
-    "is_cross_country": true,
-    "is_cross_continent": false,
-    "combined_sim": 0.867461,
-    "cosine_sim": 0.95711,
-    "soft_iou": 0.713272,
-    "chamfer_sim": 0.935579
-  },
-  {
-    "rank": 177,
+    "rank": 175,
     "id_a": "shfa-113379-c120",
     "group_a": "shfa-wave6",
     "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c120]",
@@ -4071,7 +4025,7 @@
     "chamfer_sim": 0.942632
   },
   {
-    "rank": 178,
+    "rank": 176,
     "id_a": "ie84-p165-08",
     "group_a": "ireland-megalithic-1984-wave1",
     "label_a": "Loughcrew, Cairn X1 (Brennan 1984, p. 165) Geometric #8",
@@ -4094,7 +4048,30 @@
     "chamfer_sim": 0.944076
   },
   {
-    "rank": 179,
+    "rank": 177,
+    "id_a": "shfa-127640-c31",
+    "group_a": "shfa-hi-wave3",
+    "label_a": "Råghult Tossene (SE) — Circle motif [shfa_127640, c31]",
+    "category_a": "symbol",
+    "country_a": "SE",
+    "continent_a": "Europe",
+    "site_a": "Råghult Tossene",
+    "id_b": "ie84-p153-05",
+    "group_b": "ireland-megalithic-1984-wave1",
+    "label_b": "Knowth, kerbstone NW19 (Brennan 1984, p. 153) Geometric #5",
+    "category_b": "symbol",
+    "country_b": "IE",
+    "continent_b": "Europe",
+    "site_b": "Knowth, kerbstone NW19",
+    "is_cross_country": true,
+    "is_cross_continent": false,
+    "combined_sim": 0.862222,
+    "cosine_sim": 0.94286,
+    "soft_iou": 0.716323,
+    "chamfer_sim": 0.936111
+  },
+  {
+    "rank": 178,
     "id_a": "shfa-113379-c243",
     "group_a": "shfa-wave6",
     "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c243]",
@@ -4111,36 +4088,36 @@
     "site_b": "Knowth, kerbstone NW23",
     "is_cross_country": true,
     "is_cross_continent": false,
-    "combined_sim": 0.86138,
+    "combined_sim": 0.861381,
     "cosine_sim": 0.958387,
     "soft_iou": 0.695147,
     "chamfer_sim": 0.934023
   },
   {
-    "rank": 180,
-    "id_a": "holmberg1848-p053-34",
-    "group_a": "holmberg-1848-wave4",
-    "label_a": "Holmberg Tab. 3 (Skee, Vette, Bohuslän), p.53 — ring #34",
+    "rank": 179,
+    "id_a": "ie84-p150-24",
+    "group_a": "ireland-megalithic-1984-wave1",
+    "label_a": "Knowth, kerbstone NW4 (Brennan 1984, p. 150) Geometric #24",
     "category_a": "symbol",
-    "country_a": "SE",
+    "country_a": "IE",
     "continent_a": "Europe",
-    "site_a": "Skee, Vette, Bohuslän",
-    "id_b": "ie84-p150-24",
-    "group_b": "ireland-megalithic-1984-wave1",
-    "label_b": "Knowth, kerbstone NW4 (Brennan 1984, p. 150) Geometric #24",
+    "site_a": "Knowth, kerbstone NW4",
+    "id_b": "shfa-127588-c29",
+    "group_b": "shfa-hi-wave4",
+    "label_b": "Hogsäm Tossene (SE) — Circle motif [shfa_127588, c29]",
     "category_b": "symbol",
-    "country_b": "IE",
+    "country_b": "SE",
     "continent_b": "Europe",
-    "site_b": "Knowth, kerbstone NW4",
+    "site_b": "Hogsäm Tossene",
     "is_cross_country": true,
     "is_cross_continent": false,
-    "combined_sim": 0.857548,
-    "cosine_sim": 0.927313,
-    "soft_iou": 0.728301,
-    "chamfer_sim": 0.92676
+    "combined_sim": 0.859436,
+    "cosine_sim": 0.930102,
+    "soft_iou": 0.729239,
+    "chamfer_sim": 0.928283
   },
   {
-    "rank": 181,
+    "rank": 180,
     "id_a": "shfa-113379-c106",
     "group_a": "shfa-wave6",
     "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c106]",
@@ -4163,7 +4140,7 @@
     "chamfer_sim": 0.932869
   },
   {
-    "rank": 182,
+    "rank": 181,
     "id_a": "naquane-naq1-p21",
     "group_a": "valcamonica-wave1",
     "label_a": "Naquane Roccia 1 (IT) — Hut Structure [NAQ001-P21, fig. 1362]",
@@ -4186,7 +4163,7 @@
     "chamfer_sim": 0.900488
   },
   {
-    "rank": 183,
+    "rank": 182,
     "id_a": "sc-pictish-p536-c2299",
     "group_a": "scotland-pictish-wave1",
     "label_a": "Carved stone concentric circles",
@@ -4209,7 +4186,7 @@
     "chamfer_sim": 0.927705
   },
   {
-    "rank": 184,
+    "rank": 183,
     "id_a": "kinahan-1888-484-2-1744-2007",
     "group_a": "ireland-donegal-1888",
     "label_a": "Barnesbeg, Kilmacrenan — cup mark",
@@ -4232,7 +4209,7 @@
     "chamfer_sim": 0.946694
   },
   {
-    "rank": 185,
+    "rank": 184,
     "id_a": "kalbak-tash-kubarev-p249-01",
     "group_a": "kalbak-tash-kubarev-wave1",
     "label_a": "Kalbak-Tash I, Rock VI, Altai (RU) — Bovid / bull [Pl. p. 249]",
@@ -4255,7 +4232,7 @@
     "chamfer_sim": 0.920626
   },
   {
-    "rank": 186,
+    "rank": 185,
     "id_a": "manp4-t060-06",
     "group_a": "manp-indus-wave5",
     "label_a": "Gichi Nala, Upper Indus (PK) — Handprint [MANP IV, Pl. 60]",
@@ -4265,11 +4242,11 @@
     "site_a": "Gichi Nala",
     "id_b": "ca-sher1980-p083-08",
     "group_b": "central-asia-sher1980-wave1",
-    "label_b": "Langar-Kisht and Kyzyl-Jar, Pamir (TJ) — Handprint [Sher 1980, Fig. 19]",
+    "label_b": "Yazgulem Valley (TJ) — Handprint [Sher 1980, Fig. 19]",
     "category_b": "symbol",
     "country_b": "TJ",
     "continent_b": "Asia",
-    "site_b": "Langar-Kisht and Kyzyl-Jar, Pamir",
+    "site_b": "Yazgulem Valley",
     "is_cross_country": true,
     "is_cross_continent": false,
     "combined_sim": 0.849877,
@@ -4278,7 +4255,7 @@
     "chamfer_sim": 0.913008
   },
   {
-    "rank": 187,
+    "rank": 186,
     "id_a": "ie84-p178-07",
     "group_a": "ireland-megalithic-1984-wave1",
     "label_a": "Knowth, eastern passage tomb, stone basin in right recess (Brennan 1984, p. 178) Geometric #7",
@@ -4299,6 +4276,29 @@
     "cosine_sim": 0.936877,
     "soft_iou": 0.703164,
     "chamfer_sim": 0.899862
+  },
+  {
+    "rank": 187,
+    "id_a": "ie84-p195-09",
+    "group_a": "ireland-megalithic-1984-wave1",
+    "label_a": "Knowth, kerbstone SE4 (Brennan 1984, p. 195) Geometric #9",
+    "category_a": "symbol",
+    "country_a": "IE",
+    "continent_a": "Europe",
+    "site_a": "Knowth, kerbstone SE4",
+    "id_b": "boyd-smith-1889-129-1-911-1399",
+    "group_b": "scotland-blackshaw-1889",
+    "label_b": "Blackshaw, West Kilbride — cup mark (survey symbol)",
+    "category_b": "symbol",
+    "country_b": "GB",
+    "continent_b": "Europe",
+    "site_b": "Blackshaw, West Kilbride",
+    "is_cross_country": true,
+    "is_cross_continent": false,
+    "combined_sim": 0.847551,
+    "cosine_sim": 0.929869,
+    "soft_iou": 0.693284,
+    "chamfer_sim": 0.9323
   },
   {
     "rank": 188,
@@ -4465,11 +4465,11 @@
     "rank": 195,
     "id_a": "sa-pitcairn-p717-m032",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
-    "label_a": "Pitcairn Station (Fig. 4, Mannahill Springs & Porcupine Range) motif 32",
+    "label_a": "Porcupine Range, Pitcairn (Fig. 4) motif 32",
     "category_a": "symbol",
     "country_a": "AU",
     "continent_a": "Oceania",
-    "site_a": "Pitcairn Station",
+    "site_a": "Porcupine Range, Pitcairn",
     "id_b": "wilson02-p087-m009",
     "group_b": "pacific-vanuatu-melanesia-wave1",
     "label_b": "Western Pacific / Vanuatu rock-art motif (Figs. 6.27-6.44, p. 87)",

@@ -1207,6 +1207,14 @@ def settled_region(region, rules):
     return region
 
 
+REFERENCE = re.compile(r"\s*\((?=[^()]*(?:\b(?:1[6-9]|20)\d\d\b|\bpp?\. ?\d|\bVol\. ?\d|\bcorpus\b))[^()]*\)")
+
+
+def without_reference(site):
+    """A place name is a place. The book and page it was cut from stand in the locator."""
+    return REFERENCE.sub("", re.sub(r", p\. \d+(?=\))", "", site)).strip()
+
+
 NORDIC = {"SE", "NO", "DK", "FI", "NO/SE"}
 
 
@@ -1494,6 +1502,7 @@ def build_metadata():
             if "locator" in figure:
                 locator = locator.replace(*figure["locator"])
         region = settled_region(region, places["regions"])
+        site = without_reference(site)
         if lat is not None:
             lat, lon = published_point(country, lat, lon)
 

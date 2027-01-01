@@ -18,15 +18,15 @@ const PLACES = [[/^(Hjemmeluft|Amtmannsn|Storsteinen|Transfarelv|Isnestoften)/, 
   [/Mont Bego/, 'Monte Bego'], [/Murujuga|Gum Tree Valley/, 'Burrup Peninsula Murujuga'], [/Côa/, 'Coa Valley']];
 // What people also say for a country, by the part of the world it lies in.
 const WORLD = {
-  'Europe European': {ES: 'Spanish', FR: 'French', GB: 'Great Britain British', IE: '', IM: '', IT: 'Italian', PT: 'Portuguese', RU: 'Russian'},
+  'Europe European': {CH: 'Swiss', ES: 'Spanish', FR: 'French', GB: 'Great Britain British', IE: '', IM: '', IT: 'Italian', MT: 'Maltese', PT: 'Portuguese', RU: 'Russian'},
   'Europe European Nordic': {FI: 'Finnish'},
   'Europe European Nordic Scandinavia Scandinavian': {DK: 'Danish', NO: 'Norwegian', 'NO/SE': '', SE: 'Swedish'},
-  'Asia Asian': {AM: 'Armenian', IN: 'Indian', IR: '', JO: '', KG: '', KZ: '', MN: '', PK: 'Pakistani', RU: '', SA: '', TJ: '', UZ: ''},
-  'Africa African': {DZ: '', EG: 'Egyptian', LS: '', LY: '', NA: 'Namibian', ZA: ''},
+  'Asia Asian': {AM: 'Armenian', CN: 'Chinese', IN: 'Indian', IR: '', JO: '', KG: '', KR: 'Korean', KZ: '', MN: '', PK: 'Pakistani', RU: '', SA: '', TJ: '', UZ: ''},
+  'Africa African': {DZ: '', EG: 'Egyptian', LS: '', LY: '', NA: 'Namibian', NE: '', ZA: ''},
   'America American': {CA: 'Canadian', MX: 'Mexican', NI: '', US: ''},
   'America American Caribbean': {BS: '', GD: '', GP: '', PR: '', VC: ''},
-  'South America American': {AR: 'Argentinian', BR: 'Brazilian', CL: 'Chilean', CO: '', GY: '', PE: 'Peruvian', VE: ''},
-  Oceania: {AU: 'Australian', VU: ''}
+  'South America American': {AR: 'Argentinian', BR: 'Brazilian', CL: 'Chilean', CO: '', GY: '', PE: 'Peruvian', SR: '', VE: ''},
+  Oceania: {AU: 'Australian', PG: '', VU: ''}
 };
 const LANGUAGES = ['en', 'nb', 'nn', 'sv', 'da', 'de'];
 

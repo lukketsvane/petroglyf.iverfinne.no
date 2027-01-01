@@ -22,7 +22,7 @@ PRIVATE_EXCLUSIONS_PATH = (
 )
 
 MIN_EXPECTED_TOTAL = 84264
-EXPECTED_FIGURES_COUNT = 19588
+EXPECTED_FIGURES_COUNT = 19170
 EXPECTED_ARCHIVE_COUNT = 20302
 MIN_EXPECTED_GROUPS_COUNT = 150
 MIN_EXPECTED_CHUNKS_COUNT = 278
@@ -30,8 +30,8 @@ MAX_METADATA_GZIP_BYTES = 1_500_000
 
 PROMOTED_WAVES = {
     "central-asia-sher1980-wave1": {
-        "count": 253,
-        "sha256": "cddd9057f39dea064325128f7e9d58a02af307267d9f7c549981755a2f1a81ea",
+        "count": 252,
+        "sha256": "44652333aed89f1f9fdeea92a0ebc2e0e4d1147a4fc68e44c5e035b36f2bff98",
     },
     "fezzan-ekade-ektab-1937-wave1": {
         "count": 152,
@@ -199,8 +199,8 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         load = lambda path: json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
         held = load("database/research/tracing-holds/not-rock-art.json")
         ids = {key for entry in held for key in entry["ids"]}
-        self.assertEqual(sum(len(entry["ids"]) for entry in held), 1_213)
-        self.assertEqual(len(ids), 1_213)
+        self.assertEqual(sum(len(entry["ids"]) for entry in held), 2_216)
+        self.assertEqual(len(ids), 2_216)
         self.assertTrue(ids.isdisjoint(r[0] for r in self._load_index()["records"]))
         self.assertTrue(ids.isdisjoint(self._load_metadata()["items"]))
         decided = {**load("website/atlas/excluded-figures.json"), **load("website/atlas/review-figures.json")}
@@ -274,7 +274,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         figures = json.loads((REPO_ROOT / "website/atlas/figures.json").read_text(encoding="utf-8"))
         records, meta = self._load_index()["records"], self._load_metadata()
         withdrawn = withdrawn_names(records, figures)
-        self.assertEqual(len(withdrawn), 53_498)
+        self.assertEqual(len(withdrawn), 53_016)
         unnamed = {"unclassified_motif", "fragment_unreadable", "non_motif_artifact"}
         guess = re.compile(r"(?:\) | — )(?!(?:unclassified )?motif)[a-z ]+ #\d+$| — (?:human figure|anthropomorph|quadruped|caprid|bronze age ship)\b[^—]* \[", re.I)
         named = 0
@@ -287,7 +287,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
                 self.assertEqual(family, "scene_or_unclassified", rec_id)
                 self.assertNotRegex(label, guess)
                 self.assertTrue(group != "figures" or label == "unclassified motif", rec_id)
-        self.assertEqual(named, 42_193)
+        self.assertEqual(named, 42_019)
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()
@@ -369,7 +369,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         self.assertIn("Schaafsma", na["locator"])
 
         # Spot-checks on enriched figures locators and country fixes
-        self.assertEqual(decode("hr_001e9016dc21_001")["locator"], "Askeladden:285553")
+        self.assertEqual(decode("hr_8091246f28fc_001")["locator"], "Askeladden:102659")
         self.assertEqual(decode("hr_009a563ccc28_000")["locator"], "L1935:5803 (Ådals-Liden 193:1)")
         self.assertEqual(decode("global-scand-wellcome-m0015074-upper-whale-elks")["country"], "NO/SE")
         self.assertEqual(decode("global-scand-wellcome-m0015074-lower-reindeer-group")["country"], "NO/SE")

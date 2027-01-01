@@ -21,13 +21,13 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 WEBSITE = Path(__file__).resolve().parents[2] / 'website'
 COUNTRIES = {
-    'AM': 'Armenia', 'AR': 'Argentina', 'AU': 'Australia', 'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CL': 'Chile',
+    'AM': 'Armenia', 'AR': 'Argentina', 'AU': 'Australia', 'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CH': 'Switzerland', 'CL': 'Chile',
     'CN': 'China', 'CO': 'Colombia', 'DK': 'Denmark', 'DZ': 'Algeria', 'EG': 'Egypt', 'ES': 'Spain', 'FI': 'Finland', 'FR': 'France',
     'GB': 'United Kingdom', 'GD': 'Grenada', 'GP': 'Guadeloupe', 'GY': 'Guyana', 'IE': 'Ireland', 'IM': 'Isle of Man',
     'IN': 'India', 'IR': 'Iran', 'IT': 'Italy', 'JO': 'Jordan', 'KG': 'Kyrgyzstan', 'KR': 'South Korea', 'KZ': 'Kazakhstan', 'LS': 'Lesotho',
-    'LY': 'Libya', 'MN': 'Mongolia', 'MT': 'Malta', 'MX': 'Mexico', 'NA': 'Namibia', 'NI': 'Nicaragua', 'NO': 'Norway',
-    'NO/SE': 'Norway or Sweden', 'PE': 'Peru', 'PK': 'Pakistan', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RU': 'Russia',
-    'SA': 'Saudi Arabia', 'SE': 'Sweden', 'TJ': 'Tajikistan', 'US': 'United States', 'UZ': 'Uzbekistan',
+    'LY': 'Libya', 'MN': 'Mongolia', 'MT': 'Malta', 'MX': 'Mexico', 'NA': 'Namibia', 'NE': 'Niger', 'NI': 'Nicaragua', 'NO': 'Norway',
+    'NO/SE': 'Norway or Sweden', 'PE': 'Peru', 'PG': 'Papua New Guinea', 'PK': 'Pakistan', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RU': 'Russia',
+    'SA': 'Saudi Arabia', 'SE': 'Sweden', 'SR': 'Suriname', 'TJ': 'Tajikistan', 'US': 'United States', 'UZ': 'Uzbekistan',
     'VC': 'St. Vincent & Grenadines', 'VE': 'Venezuela', 'VU': 'Vanuatu', 'ZA': 'South Africa'
 }
 # The words of the library page (website/app/vectors/english-labels.mjs) for these codes.

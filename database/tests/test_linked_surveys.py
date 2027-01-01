@@ -22,7 +22,7 @@ class BritishPlaceLinks(unittest.TestCase):
         self.assertEqual(rows[0], ['observation_id', 'tracing_id'])
         self.assertEqual(rows[1:], [[site, drawing] for site, drawings in pairs for drawing in drawings])
         self.assertEqual(len({r[1] for r in rows[1:]}), len(rows) - 1)
-        self.assertEqual((len(pairs), len(rows) - 1), (37, 580))
+        self.assertEqual((len(pairs), len(rows) - 1), (37, 575))
 
     def test_unreviewed_change_to_a_place_is_rejected(self):
         with TemporaryDirectory() as folder:

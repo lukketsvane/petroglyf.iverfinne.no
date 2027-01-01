@@ -238,6 +238,16 @@ class NormalizationUnitTests(unittest.TestCase):
         self.assertEqual(meta_builder.normalize_period(""), "")
         self.assertEqual(meta_builder.normalize_period(None), "")
 
+    def test_a_place_name_is_a_place(self):
+        for name, place in (
+            ("Shishkino Cliffs (Okladnikov 1959, p. 49)", "Shishkino Cliffs"),
+            ("Syunik / Ukhtasar (Karakhanian & Safian 1970, pl. 12)", "Syunik / Ukhtasar"),
+            ("Mugur-Sargol (Devlet 1980, p. 31), stone 4", "Mugur-Sargol, stone 4"),
+            ("Oakley Springs (Tutuveni)", "Oakley Springs (Tutuveni)"),
+            ("Naquane — Grande Roccia (Roccia 1)", "Naquane — Grande Roccia (Roccia 1)"),
+        ):
+            self.assertEqual(meta_builder.without_reference(name), place)
+
     def test_clean_date_and_valid_coords(self):
         self.assertEqual(meta_builder.clean_date(-30000), -30000)
         self.assertEqual(meta_builder.clean_date(-28000), -28000)
@@ -345,6 +355,8 @@ class LiveMetadataBundleTests(unittest.TestCase):
             self.assertEqual(meta_builder.normalize_period(period), period, f"Non-canonical period: {period!r}")
         for tech in techniques:
             self.assertEqual(meta_builder.normalize_technique(tech), tech, f"Non-canonical technique: {tech!r}")
+        for site in self.meta["sites"]:
+            self.assertEqual(meta_builder.without_reference(site), site, f"A book in a place name: {site!r}")
 
     def test_row_invariants_and_spot_checks(self):
         # A country or a technique is empty only where the book itself does not say.
@@ -415,7 +427,7 @@ class LiveMetadataBundleTests(unittest.TestCase):
         self.assertEqual(len(held_ids), 53)
         not_rock_art = json.loads((REPO_ROOT / "database/research/tracing-holds/not-rock-art.json").read_bytes())
         held_ids |= {key for entry in not_rock_art for key in entry["ids"]}
-        self.assertEqual(len(held_ids), 53 + 1_213)
+        self.assertEqual(len(held_ids), 53 + 2_216)
         self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
         # Arcà records D157 as style XX (undetermined).
         missing.remove("naquane-naq1-d157")
