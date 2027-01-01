@@ -63,6 +63,7 @@ export default async function Page() {
   const review = json('..', 'database', 'research', 'results', 'legibility-20261209.json');
   const {names_taken_away: taken, kept} = json('..', 'database', 'research', 'results', 'names-withdrawn-20270101.json');
   const {changed} = json('..', 'database', 'research', 'results', 'places-settled-20270101.json');
+  const redated = json('..', 'database', 'research', 'results', 'dates-settled-20270101.json'), template = redated.rows.filter(({was}) => was.from === -1300 && was.to === -1100);
   const held = json('..', 'database', 'research', 'tracing-holds', 'not-rock-art.json').flatMap(entry => entry.ids).length;
   const [clear, unclear, copies] = ['discernible', 'not_discernible', 'duplicate'].map(key => review[key].filter(id => meta.items[id]).length);
   const register = json('atlas', 'register.json').rows.length;
@@ -112,6 +113,7 @@ export default async function Page() {
         <p>A date here belongs to a tradition, a region or a site. It is hardly ever a date for the single figure. The years come from books about the rock art, and they rest on clues such as how high the rock lies above the old shore, or dated things with the same pictures on them. <Link href="/for/teachers/#age" prefetch={false}>How that works for ships</Link></p>
         <Ages rows={dated}/>
         <p>{number(dated.length)} drawings have a date, and they share {ranges} ranges. {number(rows.length - dated.length)} have none. The source itself dates the single figure for only {number(each)} of them, at Naquane in Italy and Aspeberget in Sweden.</p>
+        <p>On 1 January 2027 we tried the ranges against books and registers, and changed them for {number(redated.drawings)} drawings. Before that, {number(template.reduce((n, row) => n + row.drawings, 0))} drawings from Norway and Sweden said 1300 to 1100 BCE. That was our own guess. Nearly all of them now say 1700 to 200 BCE, the whole time people carved like this in southern Scandinavia.</p>
       </Part>
 
       <Part id="places" title="Where exactly are they?">

@@ -2,8 +2,8 @@
   "version": 1,
   "total": 106682,
   "items_count": 106682,
-  "raw_bytes": 13900621,
-  "gzip_bytes": 864890,
+  "raw_bytes": 13961741,
+  "gzip_bytes": 865194,
   "policy_hits": 0,
   "dictionary_counts": {
     "countries": 55,
@@ -11,7 +11,7 @@
     "sites": 5417,
     "families": 5,
     "classes": 84,
-    "periods": 117,
+    "periods": 120,
     "techniques": 7
   },
   "field_nonempty_counts": {
@@ -21,9 +21,9 @@
     "family": 106682,
     "motif_class": 106682,
     "period": 106682,
-    "technique": 104266,
-    "date_from": 97927,
-    "date_to": 97927,
+    "technique": 104014,
+    "date_from": 105772,
+    "date_to": 105772,
     "coordinates": 93634,
     "locator": 106671
   },

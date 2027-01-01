@@ -63,7 +63,7 @@ export default function Page() {
         <div className="rd-stone te-rise" role="img" aria-label="A carved ship just above the edge of the old sea. The sea of today is 17 metres lower."><Glyph {...drawing(SHIPS[3])}/><p>The sea about 1700 BCE</p><p>The sea today, 17 metres lower</p></div>
         <h3>Bronze swords have similar ships</h3>
         <p>Ships were cut into swords and razors too, and their shape changed with time. A sword from Rørby in Denmark, <a href="https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-bronze-age/the-roerby-swords/ship-images-in-the-bronze-age/">about 1600 BCE</a>, has one with 31 lines for the crew. Carved ships of that shape are about as old, within a few hundred years.</p>
-        <p>“1700 BCE to 500 BCE” on a drawing only means the Nordic Bronze Age. <Link href="/about/#dates" prefetch={false}>More on dates</Link></p>
+        <p>“1700 BCE to 200 BCE” on a drawing is the whole time people carved like this in southern Scandinavia. It is not the age of that ship. <Link href="/about/#dates" prefetch={false}>More on dates</Link></p>
       </Part>
 
       <Part id="meaning" title="What did the ships mean?">

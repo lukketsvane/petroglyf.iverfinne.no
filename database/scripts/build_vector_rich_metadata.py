@@ -24,6 +24,7 @@ STOW_BATCH_JSON = REPO_ROOT / "database" / ".local" / "stow-1930" / "stow-1930-b
 AUDIT_PATH = REPO_ROOT / "database" / "research" / "results" / "vector-metadata-audit.json"
 WITHDRAWN_NAMES_PATH = REPO_ROOT / "database" / "research" / "results" / "names-withdrawn-20270101.json"
 PLACES_SETTLED_PATH = REPO_ROOT / "database" / "research" / "results" / "places-settled-20270101.json"
+DATES_SETTLED_PATH = REPO_ROOT / "database" / "research" / "results" / "dates-settled-20270101.json"
 
 POLICY_RE = re.compile(
     r"creative\s*commons|\bcc\s*by\b|\bcc0\b|public\s+domain|contributor:|licen[cs]|attribution|credit|europeana",
@@ -1216,6 +1217,12 @@ def without_reference(site):
 
 
 NORDIC = {"SE", "NO", "DK", "FI", "NO/SE"}
+# The picture list of the map knows four kinds of period. These ranges have a name of their own.
+NORDIC_PERIODS = {
+    (-5200, -200): "Nordic Stone Age – Early Metal Age",
+    (-1700, -200): "Nordic Bronze Age – Early Iron Age",
+    (-1100, -200): "Early Metal Age",
+}
 
 
 def published_point(country, lat, lon):
@@ -1230,6 +1237,8 @@ def build_metadata():
     withdrawn = withdrawn_names(index["records"], fig)
     places = json.loads(PLACES_SETTLED_PATH.read_text(encoding="utf-8"))
     settled = {rec_id: figure for figure in places["figures"] for rec_id in figure["ids"]}
+    dates = json.loads(DATES_SETTLED_PATH.read_text(encoding="utf-8"))
+    dated = {rec_id: row["now"] for row in dates["rows"] for rec_id in row.get("ids", ())}
     by_sid, by_sha12 = load_source_manifests()
 
     # Load figures.json lookup
@@ -1357,6 +1366,7 @@ def build_metadata():
                 technique = "engraving" if media_type in ("bw_tracing", "rubbing_frottage", "rti_3d", "svg_vector") else ""
                 date_from = clean_date(row[13], min_year=-8999)
                 date_to = clean_date(row[14], min_year=-8999)
+                period = NORDIC_PERIODS.get((date_from, date_to), period)
             else:
                 coverage["figures_unmatched"] += 1
             locator = fig_locators.get(rec_id, "")
@@ -1501,6 +1511,10 @@ def build_metadata():
                 period, date_from, date_to = normalize_period(figure["period"]), figure["date_from"], figure["date_to"]
             if "locator" in figure:
                 locator = locator.replace(*figure["locator"])
+        if rec_id in dated:  # where no source record carries the change
+            now = dated[rec_id]
+            period, date_from, date_to = normalize_period(now["period"]), now["from"], now["to"]
+            technique = normalize_technique(now.get("technique", technique))
         region = settled_region(region, places["regions"])
         site = without_reference(site)
         if lat is not None:

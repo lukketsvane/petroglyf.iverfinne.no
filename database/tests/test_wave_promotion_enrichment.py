@@ -6,13 +6,14 @@ import math
 import re
 import sys
 import unittest
+from collections import Counter
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "database" / "scripts"))
-from build_vector_rich_metadata import NORDIC, published_point, withdrawn_names  # noqa: E402
+from build_vector_rich_metadata import NORDIC, NORDIC_PERIODS, normalize_period, published_point, withdrawn_names  # noqa: E402
 
 VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
 SUPPLEMENTS_DIR = REPO_ROOT / "website" / "public" / "vector-supplements"
@@ -229,6 +230,26 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
                 self.assertEqual([meta["countries"][row[0]], meta["sites"][row[2]], row[9:11]], [figure["country"], figure["site"], point], rec_id)
         self.assertEqual(len(seen), record["changed"]["drawings_read_again"])
 
+    def test_settled_dates_are_the_published_ones(self):
+        load = lambda path: json.loads((REPO_ROOT / path).read_bytes())
+        meta, group_of = self._load_metadata(), {r[0]: r[2] for r in self._load_index()["records"]}
+        dated = lambda row: (meta["periods"][row[5]], row[7], row[8])
+        have = Counter((group_of[i], meta["countries"][row[0]], meta["regions"][row[1]], *dated(row)) for i, row in meta["items"].items())
+        for entry in load("database/research/results/dates-settled-20270101.json")["rows"]:
+            now = (entry["now"]["period"], entry["now"]["from"], entry["now"]["to"])
+            self.assertGreaterEqual(have[(entry["collection"], entry["country"], entry["region"], *now)], entry["drawings"])
+            for rec_id in entry.get("ids", ()):
+                self.assertEqual(dated(meta["items"][rec_id]), now, rec_id)
+        # The map gives a picture drawing the same years as the library. It has no years after the Iron Age.
+        figures = load("website/atlas/figures.json")
+        at = [figures["fields"].index(name) for name in ("id", "period", "date_from", "date_to")]
+        for rec_id, period, *years in ([row[n] for n in at] for row in figures["rows"]):
+            if rec_id in meta["items"]:
+                name, *published = dated(meta["items"][rec_id])
+                self.assertEqual(years, published if (published[1] or 0) <= 0 else [None, None], rec_id)
+                if years[0] is not None:
+                    self.assertEqual(NORDIC_PERIODS.get(tuple(years), normalize_period(figures["periods"][period])), name, rec_id)
+
     def test_points_outside_the_nordic_countries_are_about_a_kilometre(self):
         meta = self._load_metadata()
         fine = {meta["countries"][row[0]] for row in meta["items"].values() if row[9] is not None and [round(v, 2) for v in row[9:11]] != row[9:11]}
@@ -315,6 +336,8 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         # A country or a technique is empty only where the book itself does not say.
         record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
         silent = {key: {rec_id for figure in record["figures"] if figure[key] == word for rec_id in figure["ids"]} for key, word in (("country", ""), ("made", "unknown"))}
+        dates = json.loads((REPO_ROOT / "database/research/results/dates-settled-20270101.json").read_bytes())
+        silent["made"] |= {rec_id for row in dates["rows"] if row["now"].get("technique") == "unknown" for rec_id in row["ids"]}
         for rec_id, row in items.items():
             country_i, region_i, site_i, family_i, class_i, period_i, tech_i, d_from, d_to, _lat, _lon, locator = row
             self.assertTrue(country_i or rec_id in silent["country"], f"Empty country for {rec_id}")

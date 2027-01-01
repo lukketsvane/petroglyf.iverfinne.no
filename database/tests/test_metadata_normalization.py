@@ -362,6 +362,8 @@ class LiveMetadataBundleTests(unittest.TestCase):
         # A country or a technique is empty only where the book itself does not say.
         record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
         silent = {key: {rec_id for figure in record["figures"] if figure[key] == word for rec_id in figure["ids"]} for key, word in (("country", ""), ("made", "unknown"))}
+        dates = json.loads((REPO_ROOT / "database/research/results/dates-settled-20270101.json").read_bytes())
+        silent["made"] |= {rec_id for row in dates["rows"] if row["now"].get("technique") == "unknown" for rec_id in row["ids"]}
         for rec_id, row in self.meta["items"].items():
             c_i, r_i, s_i, f_i, cl_i, p_i, t_i, d_from, d_to, lat, lon, _loc = row
             self.assertTrue(c_i or rec_id in silent["country"], f"Empty country on {rec_id}")
@@ -399,15 +401,13 @@ class LiveMetadataBundleTests(unittest.TestCase):
         # Top-level lat/lon recovery spot-check (scotland-pictish-wave2)
         if "sc3-p009-01" in self.meta["items"]:
             pict = self._decode("sc3-p009-01")
-            self.assertEqual((pict["country"], pict["technique"]), ("GB", "incised"))
+            self.assertEqual((pict["country"], pict["technique"]), ("GB", ""))
             self.assertAlmostEqual(pict["lat"], 56.8, places=4)
             self.assertAlmostEqual(pict["lon"], -3.4, places=4)
 
         # Pleistocene date_from recovery spot-check (arnhem-gabarnmang-wave1)
-        if "ag-p01-01" in self.meta["items"]:
-            gab = self._decode("ag-p01-01")
-            self.assertEqual(gab["country"], "AU")
-            self.assertEqual(gab["date_from"], -28000)
+        gab = self._decode("gabarnmang-a5-p323-m001")
+        self.assertEqual((gab["country"], gab["date_from"]), ("AU", -28000))
 
         # The original corpus had 100,123 date pairs and 151 undated entries.
         # Survey illustration years are not archaeological dates.
@@ -445,7 +445,9 @@ class LiveMetadataBundleTests(unittest.TestCase):
                 self.assertEqual([record["date_from"], record["date_to"]], [None, None])
                 self.assertEqual(self.meta["items"][rec_id][7:9], [None, None])
                 missing.remove(rec_id)
-        self.assertLessEqual(len(missing), 151)
+        # On 1 January 2027 the years that no source gives were taken away.
+        taken_away = sum(row["drawings"] for row in dates["rows"] if row["now"]["from"] is None)
+        self.assertLessEqual(len(missing), 151 + taken_away)
 
     def test_naquane_phase_and_size_alignment(self):
         path = REPO_ROOT / "database/research/tracing-sources/valcamonica-wave1.json"
