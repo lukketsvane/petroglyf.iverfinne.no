@@ -1,3 +1,4 @@
+import csv
 import gzip
 import hashlib
 import json
@@ -217,6 +218,31 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
             self.assertNotEqual(meta["sites"][row[2]], "NW Argentina (Boman 1908, p. 375)")
         classes = {k: meta["classes"][meta["items"][f"manp3-{k}"][4]] for k in ("t064-06", "t064-11", "t065-09", "t066-09")}
         self.assertEqual(classes, {"t064-06": "architecture", "t064-11": "architecture", "t065-09": "architecture", "t066-09": "floral_vase"})
+
+    def test_hodar_classes_follow_the_book(self):
+        classes = {
+            "Tier": "quadruped_other", "Pferd": "horse", "Hund": "canid", "Wolf": "canid", "Felide": "feline_predator",
+            "Löwe": "feline_predator", "Raubtier": "feline_predator", "Vogel": "bird", "Greifvogel": "bird", "Schlange": "snake",
+            "Echse": "lizard", "Kamel": "camel", "Cervide": "deer", "Buckelrind": "bovid", "Bovide": "bovid", "Caprinus": "caprid",
+            "Drache": "zoomorph", "Fabeltier": "zoomorph", "Anthropomorphes Symbol": "anthropomorph", "Axt": "weapon", "Baum": "tree",
+            "Bauwerk": "architecture", "Blume": "floral_vase", "Blüte": "floral_vase", "Gefäß": "floral_vase", "Dreizack": "trident",
+            "Svastika": "swastika", "Scheibe": "solar_symbol", "Kreis": "circle", "Kreuz": "cross", "Spirale": "geometric_spiral",
+            "Ornament": "geometric", "Punkt": "geometric", "Wagen": "chariot_plough", "Unklar": "unclassified_motif",
+            "Markhor": "caprid", "Reiter": "rider", "Krieger": "hunter_warrior", "Jäger": "hunter_warrior",
+            "Mensch": "anthropomorph", "Gehörntes(?) anthrop. Wesen": "anthropomorph",
+        }
+        path = REPO_ROOT / "database/research/source-inventories/hodar-heidelberg-manp3.csv"
+        with path.open(encoding="utf-8", newline="") as handle:
+            register = {row["source_code"]: row["reported_motif_class"] for row in csv.DictReader(handle)}
+        meta = self._load_metadata()
+        found = {k: re.search(r", engraving (\d+:\d+) \((.+)\)$", row[11]) for k, row in meta["items"].items() if k.startswith("manp3-")}
+        named = {k: match.groups() for k, match in found.items() if match}
+        self.assertEqual(len(named), 365)
+        self.assertEqual(sum(number in register for number, _ in named.values()), 277)
+        for key, (number, word) in named.items():
+            with self.subTest(key):
+                self.assertEqual(meta["classes"][meta["items"][key][4]], classes[word.rstrip("?")])
+                self.assertEqual(register.get(number, word), word)
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()
