@@ -27,11 +27,11 @@ class PictureTests(unittest.TestCase):
 class OrderTests(unittest.TestCase):
     def test_countries_take_turns_and_the_named_and_clear_drawings_come_first(self):
         people, unsure = open_files.FAMILIES['human'], open_files.FAMILIES['scene_or_unclassified']
-        rows = [{'id': key, 'country': country, 'name_basis': basis, 'family': family} for key, country, basis, family in (
-            ('no name', 'Sweden', 'none', unsure), ('in pieces', 'Sweden', 'plate', people), ('clear', 'Sweden', 'plate', people),
-            ('only one', 'Norway', 'none', unsure))]
+        rows = [{'id': key, 'country': country, 'name_basis': basis, 'family': family, 'class': ''} for key, country, basis, family in (
+            ('a swastika', 'Sweden', 'plate', people), ('no name', 'Sweden', 'none', unsure), ('in pieces', 'Sweden', 'plate', people),
+            ('clear', 'Sweden', 'plate', people), ('only one', 'Norway', 'none', unsure))]
         shapes = {row['id']: ('0 0 9 9', 'M0 0H9V9Z' * (2 if row['id'] == 'in pieces' else 1), 'evenodd') for row in rows}
-        self.assertEqual([row['id'] for row in hub_dataset.in_turn(rows, shapes)], ['clear', 'only one', 'in pieces', 'no name'])
+        self.assertEqual([row['id'] for row in hub_dataset.in_turn(rows, shapes)], ['clear', 'only one', 'in pieces', 'no name', 'a swastika'])
 
 
 class ContentTests(unittest.TestCase):

@@ -42,7 +42,7 @@ configs:
 
 Petroglyf is an open library of rock art. It holds $drawings drawings of carvings and paintings from $countries countries and territories, each with its outline, place, period and source, and a catalogue of $records records from registers and surveys.
 
-Use it for anything. It is free, and we ask for no credit. There is no photograph and no book page in it, only outlines, small pictures drawn from the outlines, and tables.
+Find parallels for a figure, compare how one motif was drawn from place to place, teach a program to read line drawings, or cut a ship in wood. Use it for anything: it is free, and we ask for no credit. There is no photograph and no book page in it, only outlines, small pictures drawn from the outlines, and tables.
 
 ## Open it without programming
 
@@ -68,12 +68,15 @@ This fetches every picture and every outline. With pandas you fetch only the col
 ```python
 import pandas as pd
 
-table = pd.read_parquet("hf://datasets/$repo/drawings", columns=["country", "family"])
+table = pd.read_parquet(
+    "hf://datasets/$repo/drawings",
+    columns=["country", "family"],
+)
 ships = table[table.family == "ships and boats"]
 print(ships.country.value_counts())
 ```
 
-The catalogue is a table of its own: `load_dataset("$repo", "catalogue", split="train")`.
+The catalogue is a table of its own: `load_dataset("$repo", "catalogue", split="train")`. Both ways work after `pip install datasets pandas`.
 
 ## What is in it
 
@@ -159,14 +162,14 @@ A computer program cut almost every outline out of a picture: a printed plate, a
 - Choose your labels by `name_basis`. `source` gives the fewest and the surest.
 - `shape` holds 64 numbers for the form of each drawing, and `similar_ids` the twelve drawings most like it.
 
-![A grid of carved ships that rock as if on a swell](images/ships.gif)
+<img src="https://huggingface.co/datasets/$repo/resolve/main/images/ships.gif" width="400" alt="A grid of carved ships that rock as if on a swell">
 
 *1,600 ships from the dataset. None is turned: each place in the grid goes through the ships by the way they lean.*
 
 ## What is left out
 
 - $no_rock_art drawings that turned out to be no rock art: printed letters, scale bars, maps and cracks in the stone.
-- $hidden drawings from Australia, Arizona and New Mexico. We hold them back until the people whose places they are from have been asked.
+- $hidden drawings from Australia, Arizona and New Mexico, most of them of people and holy figures. We hold them back until the people whose places they are from have been asked, and nobody has been asked yet.
 
 ## The version before this one
 

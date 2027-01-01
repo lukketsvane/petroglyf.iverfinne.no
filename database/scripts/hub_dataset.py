@@ -116,13 +116,17 @@ def likeness(ids):
 
 
 def in_turn(rows, shapes):
-    """One drawing from each country, then a second from each. First those that have a name and the clearest: figures in few pieces."""
+    """One drawing from each country, then a second from each. First those that have a name and the clearest: figures in few pieces.
+
+    The hooked cross is an old sign in many countries. It comes last, so that nobody meets it on the first pages without a word about it.
+    """
     best = {key: n for n, key in enumerate(open_files.read('atlas/best-figures.json')['order'])}
     figures = [open_files.FAMILIES[name] for name in ('human', 'animal', 'vessel')]
 
     def unclear(row):
         path = shapes[row['id']][1]
-        return row['name_basis'] == 'none', best.get(row['id'], len(best)), row['family'] not in figures, path.upper().count('M'), -len(path)
+        hooked = 'swastika' in row['id'] + row['class']
+        return hooked, row['name_basis'] == 'none', best.get(row['id'], len(best)), row['family'] not in figures, path.upper().count('M'), -len(path)
 
     turns, order = Counter(), []
     for row in sorted(rows, key=unclear):
@@ -209,7 +213,7 @@ def card(output, rows, places, records):
         'ready': kinds['model'] + kinds['catalogue'],
         'no_rock_art': f"{held['not-rock-art']:,}", 'hidden': f"{held['custodians']:,}",
         'placed': f"{sum(bool(row['country_code']) for row in records):,}",
-        'files': '\n'.join(f'| [{name}]({link}{name}?download=true) | {(output / name).stat().st_size / 1e6:,.1f} MB | {what} |'
+        'files': '\n'.join(f'| [{name}]({link}{name}?download=true) | {(output / name).stat().st_size / 1e6:,.1f}&nbsp;MB | {what} |'
                            for name, what in FILES.items()),
         **{kind: f'{number:,}' for kind, number in Counter(row['record_kind'] for row in records).items()},
         'columns': '\n'.join(f'| `{name}` | {meaning[name]} |' for name in DRAWINGS.names),
