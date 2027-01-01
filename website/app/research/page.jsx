@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import Link from 'next/link';
 import {drawing,mapFigures} from '../library';
+import {TECHNIQUES} from '../vectors/english-labels.mjs';
 import {imageLayouts} from '../vectors/image-layout.mjs';
 import {pageMeta} from '../share.mjs';
 import {MAKER} from '../site.mjs';
@@ -114,7 +115,7 @@ export default function Page() {
     .map(([code,count])=>({code,name:formatCountry(code)||code,count}));
   const topTechniques=[...techniqueCounts.entries()]
     .sort((a,b)=>b[1]-a[1])
-    .map(([key,count])=>({key,name:formatToken(key),count}));
+    .map(([key,count])=>({key,name:TECHNIQUES[key]||formatToken(key),count}));
   const unspecifiedTechniques=Math.max(0,vectorIndex.total-documentedTechniques);
   // Each number is the one the visitor meets after the click, with a plain line on what it counts.
   const metrics=[
@@ -253,7 +254,8 @@ export default function Page() {
             </ul>
           </div>
           <div className="pr-cov-panel">
-            <h3>Recording &amp; carving techniques</h3>
+            <h3>How the sources say they were made</h3>
+            <p>Most of these words are for a whole collection. They were not checked for the single figure.</p>
             <ul className="pr-cov-list">
               {topTechniques.map(t=>{
                 const share=vectorIndex.total?((t.count/vectorIndex.total)*100):0;
@@ -265,7 +267,7 @@ export default function Page() {
                 </li>;
               })}
               {unspecifiedTechniques>0&&<li className="pr-cov-muted">
-                <span className="pr-cov-row"><span>Unspecified in source</span><span>{number(unspecifiedTechniques)} <small>({((unspecifiedTechniques/vectorIndex.total)*100).toFixed(1)}%)</small></span></span>
+                <span className="pr-cov-row"><span>The source does not say</span><span>{number(unspecifiedTechniques)} <small>({((unspecifiedTechniques/vectorIndex.total)*100).toFixed(1)}%)</small></span></span>
                 <span className="pr-cov-bar" aria-hidden="true"><span style={{width:Math.max(1.5,(unspecifiedTechniques/vectorIndex.total)*100)+'%'}}/></span>
               </li>}
             </ul>

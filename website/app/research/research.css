@@ -93,6 +93,7 @@
 .pr-pair svg{display:block;width:100%;height:112px;color:var(--pg-ink)}
 .pr-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .pr-cov-panel h3{font-size:14px;font-weight:600;margin:0 0 10px}
+.pr-cov-panel p{margin:-4px 0 12px;font-size:14px;color:var(--pg-muted)}
 .pr-cov-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .pg-research a.pr-cov-link{display:block;text-decoration:none;padding:3px 5px;margin:-3px -5px;border-radius:4px;transition:background .12s}
 .pg-research a.pr-cov-link:hover,.pg-research a.pr-cov-link:focus-visible{text-decoration:none;background:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.06))}

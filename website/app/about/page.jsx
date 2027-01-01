@@ -25,10 +25,10 @@ const record = (words, file) => <a href={`${REPO}/blob/${version.commit}/databas
 const SECTIONS = [['made', 'How they were made'], ['names', 'Names'], ['dates', 'Dates'], ['places', 'Places'], ['numbers', 'Numbers'], ['missing', 'What is missing'],
   ['use', 'What you may do'], ['refer', 'How to refer to it'], ['wrong', 'Mistakes and removal']];
 
-// Every drawing with a date is a thin line from its earliest to its latest year, in four groups by the length of that line.
+// Every drawing with a date is a thin line from its earliest to its latest year, in three groups by the length of that line.
 const LEFT = -12000;
 function Ages({rows}) {
-  const groups = [[0, 'Under 1,000 years'], [1000, '1,000 to 2,000 years'], [2000, '2,000 to 5,000 years'], [5000, 'Over 5,000 years']].map(([from, name], i, all) => {
+  const groups = [[0, 'Under 2,000 years'], [2000, '2,000 to 5,000 years'], [5000, 'Over 5,000 years']].map(([from, name], i, all) => {
     const ranges = new Map();
     for (const row of rows) {
       const length = row[8] - row[7];

@@ -96,7 +96,7 @@ export default async function Page() {
         <p>Draw it as you remember it. The drawings most like yours appear under it, and the map shows where they come from.</p>
         <Stone className="wa-go">Draw it on our stone</Stone>
         <p>Only outlines are compared, so some will be something else, and many have no name.</p>
-        <p>Was it a long curved line with many short upright strokes? That is <Link href="/vectors/?class=bronze_age_ship" prefetch={false}>a ship</Link>, and the strokes are read as its crew.</p>
+        <p>Was it a long curved line with many short upright strokes? That is probably <Link href="/vectors/?class=bronze_age_ship" prefetch={false}>a ship</Link> if you were in Scandinavia, and the strokes are read as its crew. But look twice: <a href="https://www.rockart.scot/record/finding-rock-art/">ice, frost and ploughs</a> make lines and hollows too.</p>
       </Part>
 
       <Part id="near" title="What is near me?">

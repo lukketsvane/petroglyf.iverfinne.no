@@ -344,12 +344,12 @@ function placeOf(...names) {
 }
 
 // A collection can hold several works. The drawing is from the one whose year its own entry names, or that it begins with,
-// or that is on its place ("Gunn and others 2011, on the Kybra site").
+// or that is on its place ("Gunn and others 2011, on the Kybra site"). "Hamersley Station" is not "Pitcairn Station", so such words do not count.
 function workOf(source, locator, site) {
   const text = foldSearch(locator), works = source.includes('; all in ') ? [] : source.split('; ');
   const dated = works.filter(work => work.match(/\b\d{4}\b/g)?.some(year => new RegExp(`(^|\\D)${year}(?!\\d)`).test(text)));
   const named = (dated.length ? dated : works).filter(work => text.startsWith(foldSearch(work).split(' ').slice(0, dated.length ? 1 : 2).join(' ') + ' '));
-  const there = works.filter(work => work.split(', on ')[1]?.match(/\p{Lu}\p{L}{4,}/gu)?.some(name => foldSearch(site).includes(foldSearch(name))));
+  const there = works.filter(work => work.split(', on ')[1]?.match(/\p{Lu}\p{L}{4,}/gu)?.some(name => !/^(Station|Spring|Range|Island)$/.test(name) && foldSearch(site).includes(foldSearch(name))));
   return [dated, named, there].find(found => found.length === 1)?.[0] || source;
 }
 

@@ -34,7 +34,7 @@ export default async function Page() {
       <p className="rd-lead">Petroglyf holds {number(index.total)} outlines of carved and painted figures from {countries.length} countries and territories. Search them by name or place, or draw the shape you have in front of you. Use it to find figures worth looking up. Then go back to the source, which is named on each drawing.</p>
 
       <Part id="trust" title="Can I trust the drawings?">
-        <p>Trust them to lead you to a source. A computer program cut almost every one out of a published plate, an archive tracing or a rubbing. It shows what the first recorder drew, without depth, colour or the order of lines. No check by a rock art specialist is recorded.</p>
+        <p>Trust them to lead you to a source. A computer program cut almost every one out of a published plate, an archive tracing or a rubbing. It shows what the first recorder drew, without depth, colour or the order of lines. If our place name and the caption in the book disagree, trust the caption. No check by a rock art specialist is recorded.</p>
         <ul>
           <li>Names are there for searching. They are not identifications. <Link href="/about/#names" prefetch={false}>Who gave them</Link></li>
           <li>Dates belong to a tradition, a region or a site, hardly ever to the single figure. {number(dated.length)} drawings share {ranges} ranges. <Link href="/about/#dates" prefetch={false}>How wide they are</Link></li>
