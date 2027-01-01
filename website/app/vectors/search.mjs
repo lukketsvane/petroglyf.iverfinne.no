@@ -15,7 +15,7 @@ const IGNORED = new Set(('a an and at from in of on or the to with i og på fra 
 export {collections};
 // The first places lie in Alta in Norway, and not every entry says so. The others are known under two names.
 const PLACES = [[/^(Hjemmeluft|Amtmannsn|Storsteinen|Transfarelv|Isnestoften)/, 'Alta'],
-  [/Mont Bego/, 'Monte Bego'], [/Murujuga|Gum Tree Valley/, 'Burrup Peninsula'], [/Côa/, 'Coa Valley']];
+  [/Mont Bego/, 'Monte Bego'], [/Murujuga|Gum Tree Valley/, 'Burrup Peninsula Murujuga'], [/Côa/, 'Coa Valley']];
 // What people also say for a country, by the part of the world it lies in.
 const WORLD = {
   'Europe European': {ES: 'Spanish', FR: 'French', GB: 'Great Britain British', IE: '', IM: '', IT: 'Italian', PT: 'Portuguese', RU: 'Russian'},
@@ -93,8 +93,15 @@ function standsIn(text, word) {
 // rest of the line names places, and would find drawings from other places in the same book.
 const authorsOf = source => source.split(';').map(work => work.match(/^.*?\d{4}/)?.[0]).filter(Boolean).join(' ');
 
+// Who made a picture of the Swedish archive, and when. Only the last names, because "Lasse" would find what "las" finds, and no
+// museums, because one of them has Tanum in its name.
+function makingOf(pictures, number) {
+  const [maker, year] = pictures?.shfa.pictures[number] || [];
+  return [/museum/.test(pictures?.shfa.makers[maker]) ? '' : pictures?.shfa.makers[maker]?.split(/, | and /).map(name => name.split(' ').pop()).join(' '), year];
+}
+
 // One short text for every entry in the lists of the metadata, and one for every drawing: ID, caption, locator, authors, and the
-// archive and number of the picture it was drawn from (pictures.json).
+// archive and number of the picture it was drawn from, with its maker and year (pictures.json).
 export async function prepareSearch(records, metadata, signal, pictures) {
   const join = (...words) => foldSearch(words.filter(Boolean).join(' | '));
   const regions = LANGUAGES.map(language => new Intl.DisplayNames([language], {type: 'region'}));
@@ -128,8 +135,10 @@ export async function prepareSearch(records, metadata, signal, pictures) {
     }
     const [id, label, group] = records[i];
     const [archive, number] = pictures?.pictures[id.slice(0, id.lastIndexOf('_'))] || [];
+    const swedish = pictures?.archives[archive] === 'shfa' ? number : id.match(/^shfa-(\d+)-/)?.[1];
     texts[i] = join(id, label, metadata?.items[id]?.[11], authors[group], ARCHIVE_PICTURES[pictures?.archives[archive]],
-      /^[\w.]*\d{5}[\w.]*$/.test(number) && number); // some are a file name, a code or an address
+      /^[\w.]*\d{5}[\w.]*$/.test(number) && number, // some are a file name, a code or an address
+      ...makingOf(pictures, swedish));
     for (const [k, , counts] of uses) counts[metadata.items[id]?.[k]]++;
   }
   return {lists, texts, uses};
@@ -172,8 +181,8 @@ function wordTests({lists, texts, uses}, search) {
 // The collections that are parts of the same work have one title, and are one choice.
 export const sameWork = (a, b) => a === b || Boolean(collections[a] && collections[a].title === collections[b]?.title);
 
-export function filterVectorRecords(records, {group, ids, country, family, tech, motifClass, scope, search, metadata, searchIndex}) {
-  if (!group && !ids && !country && !family && !tech && !motifClass && !scope && !search) return records;
+export function filterVectorRecords(records, {group, ids, at, country, family, tech, motifClass, scope, search, metadata, searchIndex}) {
+  if (!group && !ids && !at && !country && !family && !tech && !motifClass && !scope && !search) return records;
   if (search && !searchIndex) return [];
   const wanted = [[0, 'countries', country], [3, 'families', family], [6, 'techniques', tech]]
     .filter(([, , value]) => value).map(([k, list, value]) => [k, metadata[list].indexOf(value)]);
@@ -189,6 +198,7 @@ export function filterVectorRecords(records, {group, ids, country, family, tech,
     }
     if (ids && !ids.has(id)) return false;
     const row = metadata?.items[id];
+    if (at && !(row && at.every((value, k) => Math.abs(row[9 + k] - value) < 6e-5))) return false; // the map has four decimals
     if (wanted.some(([k, value]) => row?.[k] !== value)) return false;
     if (classes && !classes.has(row?.[4])) return false;
     if (scope === 'coords' && !(row && hasPoint(row))) return false;

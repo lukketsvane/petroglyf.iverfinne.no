@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {version} from '../library';
 import {pageMeta} from '../share.mjs';
 import Vectors from './vectors-client';
 import '../catalogue/catalogue.css';
@@ -15,6 +16,6 @@ export default function Page() {
   }
   const {total, archive, archive_count, groups} = index;
   return <main className="catalogue"><div className="catalogue-content vector-content">
-    <Vectors summary={{total, archive, archive_count, groups}}/>
+    <Vectors summary={{total, archive, archive_count, groups}} version={version.day}/>
   </div></main>;
 }

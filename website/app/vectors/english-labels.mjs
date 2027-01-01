@@ -110,7 +110,7 @@ export const NAMED = {
   spot: 'The source names the figure at this spot on the rock. The outline was cut from the plan afterwards and can show its neighbour.',
   plate: 'The name was given to a whole plate or collection, so it can be wrong for this drawing.',
   archive: 'The name came with the archive picture. How it was set is not recorded.',
-  model: 'Suggested by an AI model from a contact sheet, not checked by a person.',
+  model: 'Suggested by an AI model that saw a small picture of it, not checked by a person.',
   unknown: 'Who or what set this name is not recorded.'
 };
 

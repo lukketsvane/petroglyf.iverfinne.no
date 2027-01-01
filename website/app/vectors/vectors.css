@@ -21,11 +21,32 @@
 .vector-filters-toggle[aria-expanded="true"]{background:light-dark(#1a1a1a,#eee);color:light-dark(#fff,#111);border-color:transparent}
 .vector-filter-drawer{display:contents}
 .catalogue-controls .vector-search-field{flex:2 1 250px}
+@media(min-width:721px) and (max-width:1399px){
+  .catalogue-controls .vector-search-field{flex:0 1 560px}
+  .vector-filter-drawer{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
+  .catalogue-controls .vector-filter-drawer label{flex-basis:128px;max-width:260px}
+}
 .catalogue-clear{align-self:center;min-height:32px;white-space:nowrap;flex:0 0 auto}
 .vector-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,188px),1fr));gap:8px;padding:0;margin:6px 0;list-style:none}
 .vector-grid li{position:relative;min-width:0;padding:0;border:0}
 .vector-found{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0}
 .vector-found span{font-size:.8125rem;color:var(--pg-muted)}
+.vector-others{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0}
+.vector-empty .vector-others{flex:1 0 100%;order:1;margin:4px 0 0}
+.vector-others p{flex:1 0 100%;margin:0;font-size:.875rem;line-height:1.5}
+.vector-others button{text-align:left}
+.vector-asked{margin:10px 0;font-size:.875rem;line-height:1.5}
+.vector-asked a{color:var(--pg-accent);text-underline-offset:3px}
+.vector-origins{margin:10px 0;font-size:.875rem}
+.vector-origins summary{width:max-content;max-width:100%;padding:8px 0;cursor:pointer}
+.vector-origins>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 36px;max-width:960px;padding:2px 0 10px}
+.vector-origins h2{margin:6px 0 4px;font-size:.875rem;font-weight:600}
+.vector-origins ol{margin:0;padding:0;list-style:none}
+.vector-origins li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid var(--pg-edge)}
+.vector-origins li span{overflow-wrap:anywhere}
+.vector-origins li span:last-child{flex:none;color:var(--pg-muted);font-variant-numeric:tabular-nums}
+.catalogue .vector-origins button{min-height:0;padding:0;border:0;background:none;color:var(--pg-accent);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.vector-origins p{margin:6px 0 0;font-size:.8125rem;color:var(--pg-muted)}
 .vector-tick{position:absolute;bottom:2px;right:0;display:grid;place-items:center;width:40px;height:44px;cursor:pointer}
 .vector-grid .vector-caption,.vector-sim-card-body{padding-inline-end:26px}
 .catalogue .vector-tick input,.catalogue .vector-pick input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--pg-accent);cursor:pointer}
@@ -75,11 +96,11 @@
 .vector-site-filter strong{font-weight:600;overflow-wrap:anywhere}
 .vector-site-filter div>span{display:block;color:var(--pg-muted);font-size:.8rem}
 .vector-site-filter a{display:inline-flex;align-items:center;gap:5px;justify-self:start;min-height:38px;color:var(--pg-accent);font-size:.8125rem;text-underline-offset:3px}
-.catalogue .vector-site-filter button{width:40px;min-height:40px;padding:0;font-size:1.3rem;line-height:1}
+.catalogue .vector-site-filter button:last-child{width:40px;min-height:40px;padding:0;font-size:1.3rem;line-height:1}
 @media(max-width:540px){
   .vector-site-filter{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 8px 4px 10px}
-  .vector-site-filter button{grid-column:2;grid-row:1;align-self:start}
-  .vector-site-filter a{grid-column:1/-1}
+  .vector-site-filter button:last-child{grid-column:2;grid-row:1;align-self:start}
+  .vector-site-filter :is(a,button:not(:last-child)){grid-column:1/-1;justify-self:start;margin-bottom:6px}
 }
 
 /* The bar with the tabs lies above the page. While a window is open the page lies above the bar, or the bar would cover the title and Close. */

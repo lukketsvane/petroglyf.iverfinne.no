@@ -3,7 +3,8 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import drawings from './drawings.json';
-import Ways from '../for/ways';
+import {READERS} from '../for/readers';
+import {MAKER} from '../site.mjs';
 import {CLOSEST, FIELD, MEMORY, SHOWN, cut, maskOf} from './front.mjs';
 import {lightsOver} from './lights.mjs';
 import './front-door.css';
@@ -264,7 +265,7 @@ export default function FrontDoor({total, countries, largest}) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
       </button>
       <h1><span>Draw something. </span><span>See where people carved it.</span></h1>
-      <p>Petroglyf is a free library of {number.format(total)} drawings of rock carvings and paintings from {countries} countries and territories.</p>
+      <p>Petroglyf is a free library of {number.format(total)} drawings of rock carvings and paintings from {countries} countries and territories, made by {MAKER}. <Link href="/about/" prefetch={false}>How far to trust it</Link></p>
       <div className="front-stone">
         <canvas ref={stone} role="img" aria-label="Stone to draw on, with a finger, a pen or a mouse. The buttons below draw examples."/>
         {(state === 'yours' || state === 'empty') && <p>{state === 'yours' ? <>Your turn<span>: draw on the stone</span></> : 'Draw here'}</p>}
@@ -284,9 +285,11 @@ export default function FrontDoor({total, countries, largest}) {
         </Link></li>)}
       </ul>
       <p className="front-note">Compared by outline only. {number.format(largest[1])} of the drawings come from {inCountry(largest[0])}, so it lights up easily.</p>
-      <Ways/>
     </main>
-    <Ways className="front-ways"/>
+    <nav className="front-guides" aria-label="Guides for different readers">
+      <span>Guides</span>
+      {READERS.map(([slug, , name]) => <Link key={slug} href={`/for/${slug}/`} prefetch={false}>{name}</Link>)}
+    </nav>
   </>;
 }
 

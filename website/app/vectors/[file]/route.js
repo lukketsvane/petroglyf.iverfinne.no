@@ -10,7 +10,7 @@ const read = (...path) => JSON.parse(readFileSync(join(process.cwd(), ...path), 
 const records = () => read('public', 'vector-data', 'index.json').records;
 
 // The picture behind each archive drawing, whose ID is "hr_<picture>_<number>": [archive, its number there, kind of picture,
-// the numbers of the drawings that an AI model gave a name].
+// the numbers of the drawings that an AI model gave a name]. For the Swedish archive also who made the picture, its year and what it is.
 function pictures() {
   const {fields, rows, archives, media_types, url_prefixes, motif_sources} = read('atlas', 'figures.json');
   const [ID, ARCHIVE, KIND, PREFIX, NUMBER, NAMED] = ['id', 'archive', 'media_type', 'url_prefix', 'url_id', 'motif_source']
@@ -25,7 +25,8 @@ function pictures() {
     if (motif_sources[row[NAMED]] !== 'archive') entry[3].push(Number(row[ID].slice(end + 1)));
   }
   if (wanted.size) throw Error('No picture is known for ' + [...wanted].slice(0, 3));
-  return {archives, kinds: media_types, links, pictures: list};
+  const {makers, kinds, pictures} = read('..', 'database', 'research', 'results', 'shfa-pictures-20270101.json');
+  return {archives, kinds: media_types, links, pictures: list, shfa: {makers, kinds, pictures}};
 }
 
 // What our own review of December 2026 said about every drawing, in the order of the index, two bits each:

@@ -28,6 +28,9 @@ const countryNames = new Intl.DisplayNames(['en'], {type: 'region'});
 export const countryName = code => /^[A-Z]{2}$/.test(code) ? countryNames.of(code) : '';
 export const placeName = site => englishPlace(site).replace(/\s*[(—[].*$/, '').split(' / ')[0].trim();
 
+// A point as the files give it, to about a kilometre, so that the pages count the same points as whoever opens the files.
+export const pointOf = row => row[9].toFixed(2) + ' ' + row[10].toFixed(2);
+
 // How many drawings are in the collections where one fact is what we ask for, such as their kind or who named them.
 export const drawingsWhere = (fact, value) => index.groups.reduce((sum, {key, count}) => collections[key]?.[fact] === value ? sum + count : sum, 0);
 
@@ -63,8 +66,18 @@ export function panel(id) {
   return {viewBox, items: items.map(({id, x, y, width, height}) => ({...drawing(id), x, y, width, height}))};
 }
 
-// What a visitor finds behind a link to the library, with the same words and filters: {q, country, family, tech, class, group, scope}.
 let searchIndex;
+// For the place search of the map: every name that the library finds the drawings at a point by. The map has only the first of them.
+export async function pointNames() {
+  const {lists} = await (searchIndex ??= prepareSearch(index.records, meta)), names = {};
+  for (const row of Object.values(meta.items)) if (Number.isFinite(row[9])) {
+    const words = names[row[9].toFixed(4) + ',' + row[10].toFixed(4)] ??= new Set();
+    for (const word of (lists.regions[row[1]] + ' ' + lists.sites[row[2]]).split(/[^\p{L}]+/u)) if (word.length > 2) words.add(word);
+  }
+  return Object.fromEntries(Object.entries(names).map(([point, words]) => [point, [...words].join(' ')]));
+}
+
+// What a visitor finds behind a link to the library, with the same words and filters: {q, country, family, tech, class, group, scope}.
 export async function find(wanted) {
   searchIndex ??= prepareSearch(index.records, meta);
   const {q, class: motifClass, ...filters} = wanted;

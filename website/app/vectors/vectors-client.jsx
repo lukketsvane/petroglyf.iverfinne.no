@@ -13,7 +13,7 @@ import {imageLayouts, layoutMarkup} from './image-layout.mjs';
 import plainNames from './plain-names.json';
 import {collections, countChoices, filterVectorRecords, foldSearch, lookupDict, prepareSearch, resolveMeta, sameWork, searchWords, thingWords} from './search.mjs';
 import {workbook, WORKBOOK, zipPieces} from './zip.mjs';
-import {CONTACT, SITE, reportUrl} from '../site.mjs';
+import {CONTACT, MAKER, SITE, reportUrl} from '../site.mjs';
 import {
   DEFAULT_SIMILARITY_BASE,
   extractQueryVectorFromEmbeddings,
@@ -32,7 +32,7 @@ const TICKED = 'petroglyf.ticked'; // where the browser remembers the ticked dra
 const scrolled = new Map(); // how far down each list was read, for those who go to another page and come back
 const here = () => window.location.pathname + window.location.search;
 const validFillRules = new Set(['nonzero', 'evenodd']);
-const SORT_OPTIONS = new Set(['', 'site', 'oldest', 'newest', 'collection', 'similar']);
+const SORT_OPTIONS = new Set(['', 'countries', 'site', 'oldest', 'newest', 'collection', 'similar']);
 const SCOPE_OPTIONS = new Set(['', 'coords', 'dated', 'nameless']);
 const EXCLUDED_CLASSES = new Set([
   '',
@@ -41,6 +41,8 @@ const EXCLUDED_CLASSES = new Set([
   'scene_composite',
   'non_motif_artifact'
 ]);
+// A search for a deer also finds no drawing that is only called "four-legged animal", and some of those are deer.
+const FOUR_LEGGED = new Set(['caprid', 'elk_moose', 'deer', 'bovid', 'canid', 'horse', 'feline_predator', 'reindeer', 'camel', 'antelope', 'bear', 'elephant', 'bison', 'giraffe', 'equid', 'boar']);
 const today = () => new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 const regionNames = typeof Intl?.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], {type: 'region'}) : null;
 // More drawings than this are saved as a table only: packing them would take too long in a browser.
@@ -275,8 +277,21 @@ function formatCardSubtitle(meta, title) {
   return capital([plainName(meta), title.includes(country) ? '' : country].filter(Boolean).join(', '));
 }
 
+// The archive pictures have a list of their own (pictures.json).
+const isFromArchive = ([id, , group]) => group === 'figures' || id.startsWith('shfa-');
+
+// A picture of the Swedish archive: who made it, when, and what it is.
+function makingOf(pictures, number) {
+  const {makers, kinds, pictures: made} = pictures?.shfa || {}, [maker, year, kind] = made?.[number] || [];
+  const who = makers?.[maker], by = [who, year].filter(Boolean).join(', ');
+  return {
+    short: `${ARCHIVE_PICTURES.shfa} ${number}${by && ` (${by})`}`,
+    made: kinds?.[kind] && [kinds[kind] + (who ? ' by ' + who : ''), year].filter(Boolean).join(', ')
+  };
+}
+
 // Who or what gave a drawing its name, and the picture it was cut from, as far as that is recorded.
-// The archive pictures have a list of their own (pictures.json), undefined while it is on its way.
+// The list of pictures is undefined while it is on its way.
 function originOf([id, , group], metadata, pictures) {
   const collection = collections[group] || {}, isArchive = group === 'figures', meta = resolveMeta(metadata, id);
   const end = id.lastIndexOf('_');
@@ -300,7 +315,7 @@ function originOf([id, , group], metadata, pictures) {
       source: `picture ${number} in ${ARCHIVES[later]}`,
       short: `${ARCHIVE_PICTURES[later]} ${number}`,
       link: {shfa: 'https://shfa.dh.gu.se/image/', wikimedia: 'https://commons.wikimedia.org/?curid='}[later]?.concat(code),
-      picture: later === 'shfa' ? 'bw_tracing' : undefined
+      ...(later === 'shfa' && {picture: 'bw_tracing', ...makingOf(pictures, code)})
     };
   }
   if (!entry) return origin;
@@ -313,7 +328,8 @@ function originOf([id, , group], metadata, pictures) {
     short: `${ARCHIVE_PICTURES[pictures.archives[archive]]} ${decodeURIComponent(number.replace(/^http.*\/(item|html)\/|\?.*/g, ''))}`,
     link: pictures.links[pictures.archives[archive]] + number,
     // In the small archives nobody has looked whether the picture is a tracing, a plate from a book or a photo.
-    picture: pictures.kinds[kind] !== 'bw_tracing' || /^(altarockart|shfa|unimus)$/.test(pictures.archives[archive]) ? pictures.kinds[kind] : undefined
+    picture: pictures.kinds[kind] !== 'bw_tracing' || /^(altarockart|shfa|unimus)$/.test(pictures.archives[archive]) ? pictures.kinds[kind] : undefined,
+    ...(pictures.archives[archive] === 'shfa' && makingOf(pictures, number))
   };
 }
 
@@ -350,10 +366,11 @@ function citationOf(source, page, site) {
 
 const addressOf = id => SITE + '/vectors/?inspect=' + encodeURIComponent(id);
 
-function referenceOf([id], meta, {source, short}) {
+function referenceOf([id], meta, {source, short, made}, version) {
   const place = placeOf(once(withoutBook(englishPlace(meta?.site))), formatCountry(meta?.country));
-  const from = citationOf(source, short ? '' : englishCaption(meta?.locator), meta?.site).replace(/\.$/, '');
-  return `${['Petroglyf', 'drawing ' + id, place, 'drawn from ' + from].filter(Boolean).join(', ')}. ${addressOf(id)} (read ${today()}).`;
+  const from = citationOf(source + (made ? ` (${made})` : ''), short ? '' : englishCaption(meta?.locator), meta?.site).replace(/\.$/, '')
+    .replace(/\bmotif \d+$/, '$& in our own count');
+  return `${MAKER} (${version.slice(-4)}). ${['Petroglyf', 'drawing ' + id, place, 'drawn from ' + from].filter(Boolean).join(', ')}. ${addressOf(id)} (version of ${version}, read ${today()}).`;
 }
 
 const fileOf = id => 'drawings/' + id + '.svg';
@@ -416,6 +433,15 @@ function sortVectorRecords(records, sort, metadata, similarityScores, reviewOf) 
     return decorated.map(entry => entry.row);
   }
   if (!metadata) return records;
+  if (sort === 'countries') {
+    // One from each country, then a second from each: the first page shows how many peoples drew the same thing.
+    const turns = new Map();
+    return sortVectorRecords(records, '', metadata, null, reviewOf).map(row => {
+      const country = metadata.items[row[0]]?.[0], turn = turns.get(country) || 0;
+      turns.set(country, turn + 1);
+      return [turn, row];
+    }).sort((a, b) => a[0] - b[0]).map(([, row]) => row);
+  }
   if (sort === 'site') {
     const decorated = records.map((row, idx) => {
       const item = metadata.items[row[0]];
@@ -492,7 +518,7 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
   </div>;
 }
 
-export default function Vectors({summary}) {
+export default function Vectors({summary, version}) {
   const {data: loadedIndex, error: indexError, retry: retryIndex} = useVectorFile('index.json', summary.total);
   const {data: loadedMetadata, error: metaError, retry: retryMetadata} = useVectorFile('metadata.json.gz', summary.total);
   const index = useMemo(() => loadedIndex || {...summary, records: [], chunks: []}, [loadedIndex, summary]);
@@ -501,6 +527,7 @@ export default function Vectors({summary}) {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
   const [ukSite, setUkSite] = useState('');
+  const [at, setAt] = useState(''); // a point on the map, "61.8457,5.3361"
   const [country, setCountry] = useState('');
   const [family, setFamily] = useState('');
   const [tech, setTech] = useState('');
@@ -584,9 +611,13 @@ export default function Vectors({summary}) {
   }, [groups, group]);
 
   const search = useDeferredValue(foldSearch(query)); // typing goes before counting
+  const activePoint = useMemo(() => {
+    const point = at.split(',').map(Number);
+    return at && point.length === 2 && point.every(Number.isFinite) ? point : null;
+  }, [at]);
   const searchIndex = preparedSearch?.metadata === metadata ? preparedSearch.terms : null;
-  const needsSearch = Boolean(loadedIndex && search && !searchIndex && metaStatus !== 'loading');
-  const archivePictures = useSmallFile('pictures.json', Boolean(search)); // the search knows their numbers
+  const needsSearch = Boolean(loadedIndex && (search || activePoint) && !searchIndex && metaStatus !== 'loading');
+  const archivePictures = useSmallFile('pictures.json', Boolean(search || activePoint)); // the search knows their numbers
   useEffect(() => {
     if (!needsSearch || archivePictures === undefined) return;
     const controller = new AbortController();
@@ -708,6 +739,7 @@ export default function Vectors({summary}) {
       setQuery(nextQuery);
       setGroup(nextGroup);
       setUkSite(params.get('ukSite') ?? '');
+      setAt(params.get('at') ?? '');
       setCountry(nextCountry);
       setFamily(nextFamily);
       setTech(nextTech);
@@ -755,6 +787,21 @@ export default function Vectors({summary}) {
     const places = ukDrawings.get(activeUkSite).map(id => englishPlace(resolveMeta(metadata, id)?.site));
     return [...new Set(places.filter(Boolean))].join(', ');
   }, [activeUkSite, metadata]);
+  // The links on the map ask for one point. Most places have more than one, so the library says how many it has by that name.
+  const pointPlace = useMemo(() => {
+    if (!activePoint || !metadata) return null;
+    const here = filterVectorRecords(index.records, {at: activePoint, metadata}), sites = new Map();
+    for (const [id] of here) sites.set(metadata.items[id][2], (sites.get(metadata.items[id][2]) || 0) + 1);
+    const [most, times] = [...sites].sort((a, b) => b[1] - a[1])[0] || [];
+    const meta = resolveMeta(metadata, here.find(([id]) => metadata.items[id][2] === most)?.[0]);
+    // Many valleys in one point, as at Murujuga: then it is the area that has a name.
+    const site = times * 2 > here.length ? placeOnly(englishPlace(meta?.site)) : '', region = smallFirst(englishRegion(meta?.region));
+    const word = (site || region).split(/,| \/ | \(/)[0].replace(/ \d+(:\d+)?\w?$/, '').trim();
+    return {
+      count: here.length, name: placeOf(site, region, formatCountry(meta?.country)), word,
+      all: word && searchIndex ? filterVectorRecords(index.records, {search: foldSearch(word), metadata, searchIndex}).length : 0
+    };
+  }, [activePoint, metadata, index.records, searchIndex]);
   const activeCountry = metadata && !countrySet.has(country) ? '' : country;
   const activeFamily = metadata && !familySet.has(family) ? '' : family;
   const activeTech = metadata && !techSet.has(tech) ? '' : tech;
@@ -763,7 +810,7 @@ export default function Vectors({summary}) {
   const activeSimilar = similarId && recordMap.has(similarId) ? similarId : '';
   const activeSort = SORT_OPTIONS.has(sort) ? (sort === 'similar' && !activeSimilar ? '' : sort) : '';
   const needsMetadata = Boolean(
-    activeCountry || activeFamily || activeTech || activeClass || activeScope || (activeSort && activeSort !== 'similar')
+    activePoint || activeCountry || activeFamily || activeTech || activeClass || activeScope || (activeSort && activeSort !== 'similar')
   );
   const blocked = indexError || (metaError && needsMetadata);
   const loading = !urlReady || !loadedIndex || metaStatus === 'loading' || review === undefined || (search && !searchIndex)
@@ -834,6 +881,7 @@ export default function Vectors({summary}) {
   const filters = useMemo(() => ({
     group,
     ids: activeUkSite ? new Set(ukDrawings.get(activeUkSite)) : null,
+    at: metadata ? activePoint : null,
     country: metadata ? activeCountry : '',
     family: metadata ? activeFamily : '',
     tech: metadata ? activeTech : '',
@@ -841,14 +889,15 @@ export default function Vectors({summary}) {
     scope: metadata ? activeScope : '',
     metadata,
     searchIndex
-  }), [group, activeUkSite, activeCountry, activeFamily, activeTech, activeClass, activeScope, metadata, searchIndex]);
+  }), [group, activeUkSite, activePoint, activeCountry, activeFamily, activeTech, activeClass, activeScope, metadata, searchIndex]);
   const filtered = useMemo(() => filterVectorRecords(index.records, {...filters, search}), [index.records, filters, search]);
 
-  const hasSelection = Boolean(group || activeUkSite || activeCountry || activeFamily || activeTech || activeClass || activeScope || search);
+  const hasSelection = Boolean(group || activeUkSite || activePoint || activeCountry || activeFamily || activeTech || activeClass || activeScope || search);
   // The numbers in the menus follow the search. They are counted when the typing rests.
   const [choices, setChoices] = useState(null);
   // Who looks for a ship finds only drawings with a name: how many more fit the rest of the search, and have none?
   const [nameless, setNameless] = useState(null);
+  const [originsOpen, setOriginsOpen] = useState(false);
   useEffect(() => {
     if (!hasSelection) setChoices(null);
     if (!hasSelection || !metadata || waiting) return undefined;
@@ -858,7 +907,10 @@ export default function Vectors({summary}) {
       if (!things.length && !filters.motifClass && (!filters.family || filters.family === 'scene_or_unclassified')) return;
       const rest = query.trim().split(/\s+/).filter(word => !things.includes(searchWords(foldSearch(word))[0])).join(' ');
       const others = {...filters, motifClass: '', family: '', scope: 'nameless', search: foldSearch(rest)};
-      setNameless({found: filtered, rest, count: filterVectorRecords(index.records, others).length});
+      const [named] = filters.motifClass ? [] : filterVectorRecords(index.records, {metadata, searchIndex, search: things.join(' ')});
+      const animal = FOUR_LEGGED.has(filters.motifClass || named && metadata.classes[metadata.items[named[0]][4]]);
+      const count = other => filterVectorRecords(index.records, {...others, ...other}).length;
+      setNameless({found: filtered, rest, count: count(), animals: animal ? count({scope: filters.scope, motifClass: 'quadruped_other'}) : 0});
     }, 400);
     return () => clearTimeout(timer);
   }, [hasSelection, metadata, waiting, index.records, filters, search, searchIndex, query, filtered]);
@@ -884,18 +936,39 @@ export default function Vectors({summary}) {
     return words.length < 2 && tried[0] === words[0] ? [] : tried.map(word => [word, count(word)]);
   }, [filtered, searchIndex, search, index.records, filters]);
 
+  // Where the drawings of a search come from, counted when somebody asks for it.
+  const origins = useMemo(() => {
+    if (!originsOpen || !metadata) return null;
+    const sites = new Map(), places = new Map(), titles = new Map(works.flatMap(work => work.keys.map(key => [key, work]))), counts = new Map();
+    for (const [id, , key] of filtered) {
+      const row = metadata.items[id] || [], site = [row[2], row[0], metadata.sites[row[2]] ? '' : row[1]].join('|');
+      if (!sites.has(site)) sites.set(site, [id, 0]);
+      sites.get(site)[1]++;
+      const work = titles.get(key);
+      if (work) counts.set(work, (counts.get(work) || 0) + 1);
+    }
+    for (const [id, count] of sites.values()) {
+      const meta = resolveMeta(metadata, id), site = placeOnly(englishPlace(meta?.site));
+      const name = placeOf(site || smallFirst(englishRegion(meta?.region)), formatCountry(meta?.country)) || 'Place not known';
+      places.set(name, (places.get(name) || 0) + count);
+    }
+    const most = map => [...map].sort((a, b) => b[1] - a[1]);
+    return {places: most(places), works: most(counts)};
+  }, [originsOpen, metadata, filtered, works]);
+
   const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
   const safePage = waiting ? page : clampPage(page, pageCount);
 
   useEffect(() => {
     if (waiting) return;
     const params = new URLSearchParams(window.location.search);
-    for (const key of ['q', 'group', 'ukSite', 'country', 'family', 'tech', 'class', 'scope', 'sort', 'similar', 'inspect', 'layout', 'page']) {
+    for (const key of ['q', 'group', 'ukSite', 'at', 'country', 'family', 'tech', 'class', 'scope', 'sort', 'similar', 'inspect', 'layout', 'page']) {
       params.delete(key);
     }
     if (query) params.set('q', query);
     if (group) params.set('group', group);
     if (activeUkSite) params.set('ukSite', activeUkSite);
+    if (activePoint) params.set('at', at);
     if (activeCountry) params.set('country', activeCountry);
     if (activeFamily) params.set('family', activeFamily);
     if (activeTech) params.set('tech', activeTech);
@@ -910,12 +983,12 @@ export default function Vectors({summary}) {
     const next = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) window.history.replaceState(null, '', next);
-  }, [waiting, query, group, activeUkSite, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
+  }, [waiting, query, group, activeUkSite, activePoint, at, activeCountry, activeFamily, activeTech, activeClass, activeScope, activeSort, activeSimilar, inspectedId, safePage, recordMap, viewTogether, layouts]);
 
   const visible = waiting ? [] : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize);
   const inspectedRecord = inspectedId && metaStatus !== 'loading' ? recordMap.get(inspectedId) || null : null;
   const isInspectorOpen = Boolean(inspectedRecord);
-  const pictures = useSmallFile('pictures.json', inspectedRecord?.[2] === 'figures');
+  const pictures = useSmallFile('pictures.json', Boolean(inspectedRecord) && isFromArchive(inspectedRecord));
   useEffect(() => {
     if (!isInspectorOpen) return;
     const dark = matchMedia('(prefers-color-scheme: dark)');
@@ -1172,6 +1245,7 @@ export default function Vectors({summary}) {
     setQuery('');
     setGroup('');
     setUkSite('');
+    setAt('');
     setCountry('');
     setFamily('');
     setTech('');
@@ -1207,7 +1281,7 @@ export default function Vectors({summary}) {
     const total = records.length, asFiles = total <= MOST_FILES, name = fileName(title);
     setSaving({done: 0, total});
     try {
-      const table = workbook(tableOf(records, metadata, records.some(([, , group]) => group === 'figures') ? await loadSmallFile('pictures.json') : null, asFiles));
+      const table = workbook(tableOf(records, metadata, records.some(isFromArchive) ? await loadSmallFile('pictures.json') : null, asFiles));
       if (asFiles) {
         const files = [[name + '.xlsx', table]], parts = new Map();
         records.forEach((record, i) => parts.set(record[3], [...parts.get(record[3]) || [], [record[0], i + 1]]));
@@ -1257,13 +1331,15 @@ export default function Vectors({summary}) {
   const origin = inspectedRecord ? originOf(inspectedRecord, metadata, pictures) : {};
   const inspectedPlace = placeOf(placeOnly(englishPlace(inspectedMeta?.site)), smallFirst(englishRegion(inspectedMeta?.region)), formatCountry(inspectedMeta?.country));
   const inspectedDate = formatDateRange(inspectedMeta?.dateFrom, inspectedMeta?.dateTo).replace('–', ' to ').replace(/\b(\d),(\d{3})\b/g, '$1$2');
-  const inspectedPeriod = /^(Unknown|Mixed)?$/.test(inspectedMeta?.period || '') ? '' : inspectedMeta.period.replace(/ – /g, ' to ');
+  // The years stand beside it, so those in the name of the period are left out.
+  const inspectedPeriod = /^(Unknown|Mixed)?$/.test(inspectedMeta?.period || '') ? '' : inspectedMeta.period
+    .replace(inspectedDate ? /(?: \((?:c\. )?\d[^()]*\)|,[^,()]*\b(?:BCE|CE)(?=\)))$|,[^,()]*\b(?:BCE|CE)(?=\)$)/ : '', '').replace(/ – /g, ' to ');
   const inspectedCoords = formatCoordinates(inspectedMeta?.lat, inspectedMeta?.lon);
   const reportedSize = metadata?.sizes_mm?.[inspectedId];
   const inspectedUkSite = ukSiteOf.get(inspectedId);
   const isArchiveDrawing = inspectedRecord?.[2] === 'figures';
   const isNameChosen = Boolean(activeClass) && plainNames[activeClass]?.name === inspectedName;
-  const reference = inspectedRecord ? referenceOf(inspectedRecord, inspectedMeta, origin) : '';
+  const reference = inspectedRecord ? referenceOf(inspectedRecord, inspectedMeta, origin, version) : '';
   const inspectedDetails = inspectedRecord ? [
     ['ID', inspectedRecord[0]],
     ['Caption', englishCaption(inspectedRecord[1])],
@@ -1288,7 +1364,7 @@ export default function Vectors({summary}) {
     ? formatCardTitle(similarRecord[0], similarRecord[1], similarMeta, similarRecord[2])
     : activeSimilar;
 
-  const activeFilterCount = [group, activeUkSite, activeCountry, activeFamily, activeClass, activeTech, activeScope, activeSort].filter(Boolean).length;
+  const activeFilterCount = [group, activeUkSite, activePoint, activeCountry, activeFamily, activeClass, activeTech, activeScope, activeSort].filter(Boolean).length;
 
   // A choice that finds nothing with this search is not offered (Safari shows it in grey).
   const choice = (menu, key, text, total, chosen, keys = [key]) => {
@@ -1298,16 +1374,22 @@ export default function Vectors({summary}) {
   const chosenClass = classOptions.find(({keys}) => keys.includes(activeClass))?.key || '';
   const optionWord = word => metadata ? word : metaStatus === 'error' ? 'Unavailable' : 'Loading';
   const drawingsWord = n => `${format.format(n)} ${n === 1 ? 'drawing' : 'drawings'}`;
-  const namelessLine = nameless?.found === filtered && nameless.count > 0 && <div className="vector-found">
-    <span>{`Only drawings with a name are found this way. ${format.format(nameless.count)} more${nameless.rest && ` for "${nameless.rest}"`} have no name yet.`}</span>
-    <button type="button" onClick={() => {
+  const others = nameless?.found === filtered && [
+    [nameless.animals, 'named only “four-legged animal”', 'quadruped_other', activeScope],
+    [nameless.count, 'without a name', '', 'nameless']
+  ].filter(([count]) => count > 0);
+  const namelessLine = others && others.length > 0 && <div className="vector-others">
+    <p>A search by name misses these. Some may be what you look for.</p>
+    {others.map(([count, words, name, wanted]) => <button key={words} type="button" onClick={() => {
       setQuery(nameless.rest);
-      setMotifClass('');
+      setMotifClass(name);
       setFamily('');
-      setScope('nameless');
+      setScope(wanted);
       setPage(0);
-    }}>Show those</button>
+    }}>{`${drawingsWord(count)}${nameless.rest && ` for “${nameless.rest}”`} ${words}`}</button>)}
   </div>;
+  // Most of what was found is from Australia: then the same words stand here as beside each drawing, before the pictures.
+  const australian = activeCountry ? activeCountry === 'AU' : choices?.country?.AU * 2 > filtered.length;
   const DONE = {svg: 'SVG file saved', png: 'Picture saved', reference: 'Reference copied', code: 'SVG code copied', id: 'ID copied'};
   // What a screen reader says, and the bar at the foot with what is ticked and what is being saved. Both stand inside the window while it is open.
   const said = <span className="catalogue-sr-only" role="status" aria-live="polite">
@@ -1354,7 +1436,7 @@ export default function Vectors({summary}) {
               <li><a href={base + 'placements.csv'} download>Where each drawing stood in its picture</a>, in pixels (CSV)</li>
               <li><a href={base + 'tracings.zip.sha256'} download>Checksum of the ZIP file with all drawings</a> (SHA-256)</li>
               <li><a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
-                rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>Older version, 5 December 2026</a>{` (ZIP, ${format.format(coreCount)} drawings)`}</li>
+                rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>Older version, 5 December 2026</a>{` (ZIP, ${format.format(coreCount)} drawings, ${format.format(coreCount - (index.total - supplementTotal))} of them since taken out)`}</li>
             </ul>
             <details className="vector-more">
               <summary>{`The parts added since then: ${format.format(supplementTotal)} drawings in ${format.format(supplements.length)} ZIP files`}</summary>
@@ -1428,6 +1510,7 @@ export default function Vectors({summary}) {
           <select id="vector-sort" value={activeSort} onChange={event => { setSort(event.target.value); setPage(0); }}>
             <option value="">Clearest first</option>
             {activeSimilar && <option value="similar">Most alike first</option>}
+            <option value="countries" disabled={!metadata}>Countries in turn</option>
             <option value="site" disabled={!metadata}>Places from A to Z</option>
             <option value="oldest" disabled={!metadata}>Oldest first</option>
             <option value="newest" disabled={!metadata}>Newest first</option>
@@ -1444,6 +1527,22 @@ export default function Vectors({summary}) {
       <Link href={ukSiteUrl(activeUkSite)} prefetch={false}>What the catalogue says about it</Link>
       <button type="button" aria-label="Remove UK site filter" title="Remove UK site filter" onClick={() => {
         setUkSite('');
+        setPage(0);
+        document.getElementById('vector-search')?.focus({preventScroll: true});
+      }}>×</button>
+    </div>}
+    {pointPlace?.count > 0 && <div className="vector-site-filter" role="group" aria-label="One point on the map">
+      <div>
+        <strong>{pointPlace.name}</strong>
+        <span>{`${drawingsWord(pointPlace.count)} at this one point on the map`}</span>
+      </div>
+      {pointPlace.all > pointPlace.count && <button type="button" onClick={() => {
+        setAt('');
+        setQuery(pointPlace.word);
+        setPage(0);
+      }}>{`See all ${format.format(pointPlace.all)} from ${pointPlace.word}`}</button>}
+      <button type="button" aria-label="Remove the point" title="Remove the point" onClick={() => {
+        setAt('');
         setPage(0);
         document.getElementById('vector-search')?.focus({preventScroll: true});
       }}>×</button>
@@ -1493,7 +1592,19 @@ export default function Vectors({summary}) {
           ? `Up to ${format.format(MOST_FILES)} drawings can be saved as files. The whole library is under Download.`
           : 'One ZIP file: an SVG file for each drawing, and a table.'}</span>
       </div>}
+      {hasSelection && sorted.length > 0 && <details className="vector-origins" onToggle={event => setOriginsOpen(event.currentTarget.open)}>
+        <summary>From which places and books?</summary>
+        {origins && <div>
+          <section><h2>{`${format.format(origins.places.length)} ${origins.places.length === 1 ? 'place' : 'places'}`}</h2>
+            <ol>{origins.places.slice(0, 20).map(([name, count]) => <li key={name}><span>{name}</span> <span>{format.format(count)}</span></li>)}</ol>
+            {origins.places.length > 20 && <p>The 20 with most drawings. The table has them all.</p>}</section>
+          <section><h2>{`${format.format(origins.works.length)} ${origins.works.length === 1 ? 'book or archive' : 'books and archives'}`}</h2>
+            <ol>{origins.works.slice(0, 20).map(([work, count]) => <li key={work.key}><button type="button" onClick={() => { setGroup(work.key); setPage(0); }}>{work.title}</button> <span>{format.format(count)}</span></li>)}</ol>
+            {origins.works.length > 20 && <p>The 20 with most drawings. The table has them all.</p>}</section>
+        </div>}
+      </details>}
       {sorted.length > 0 && namelessLine}
+      {australian && sorted.length > 0 && <p className="vector-asked">{activeCountry === 'AU' ? 'These' : 'Most of these'} are from Australia, and we have not asked the people of these places. <Link href="/for/communities/" prefetch={false}>What that means</Link></p>}
       {failed.length > 0 && <div className="catalogue-alert" role="alert">
         <p>Some pictures could not be fetched.</p>
         <button type="button" onClick={() => { setFailed([]); setRetry(r => r + 1); }}>Try again</button>
@@ -1599,7 +1710,7 @@ export default function Vectors({summary}) {
             <div className="vector-inspector-actions">
               <button type="button" disabled={!(showLayout ? layoutReady : inspectedData)} onClick={() => saveShown('svg')}>{done === 'svg' ? 'Saved' : 'Save as SVG'}</button>
               <button type="button" disabled={!(showLayout ? layoutReady : inspectedData)} onClick={() => saveShown('png')}>{done === 'png' ? 'Saved' : 'Save as picture'}</button>
-              <button type="button" disabled={isArchiveDrawing && pictures === undefined} onClick={() => handleCopy('reference', reference)}>{done === 'reference' ? 'Copied' : 'Copy reference'}</button>
+              <button type="button" disabled={isFromArchive(inspectedRecord) && pictures === undefined} onClick={() => handleCopy('reference', reference)}>{done === 'reference' ? 'Copied' : 'Copy reference'}</button>
               {isArchiveDrawing && <>
                 <Link className="vector-action-link" href={'/?figure=' + encodeURIComponent(inspectedId)} prefetch={false}>Show on map</Link>
                 <Link className="vector-action-link" href={'/view/?q=' + encodeURIComponent(inspectedId)} prefetch={false}>Show in Forms</Link>
@@ -1645,8 +1756,8 @@ export default function Vectors({summary}) {
                 <dd>
                   <p>{capital(workOf(origin.source, inspectedMeta?.locator, inspectedMeta?.site))}</p>
                   {origin.link && <p><a href={origin.link} target="_blank" rel="noreferrer">Open that picture in the archive</a></p>}
-                  {!isArchiveDrawing && inspectedMeta?.locator && <p className="vector-sure">{`Place in the source: ${englishCaption(placeInSource(inspectedMeta))}`}</p>}
-                  <p className="vector-sure">{origin.picture && `The picture is ${PICTURE_KINDS[origin.picture]}. `}{origin.kind === 'model'
+                  {!isArchiveDrawing && inspectedMeta?.locator && <p className="vector-sure">{`Place in the source: ${englishCaption(placeInSource(inspectedMeta))}`}{/\bmotif \d+$/.test(inspectedMeta.locator) && '. The number of the motif is our own count on that page.'}</p>}
+                  <p className="vector-sure">{origin.picture && `The picture is ${origin.made || PICTURE_KINDS[origin.picture]}. `}{origin.kind === 'model'
                     ? 'The outline is the one in that map file.'
                     : `The outline follows ${origin.picture === 'rti_3d' ? '' : 'the ink on '}that picture, not the ${inspectedMeta?.technique === 'painting' ? 'paint on' : 'groove in'} the rock.`} <Link href="/about/#made" prefetch={false}>How the drawings were made</Link></p>
                 </dd>

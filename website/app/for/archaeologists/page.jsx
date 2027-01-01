@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {closest, countries, countryName, drawing, find, index, meta, number, panel} from '../../library';
+import {closest, countries, countryName, drawing, find, index, meta, number, panel, pointOf} from '../../library';
 import {pageMeta} from '../../share.mjs';
 import {inspect, Part, Refer, Report, Row} from '../reading';
 import {Stone} from '../walkers/go';
@@ -19,7 +19,7 @@ export default async function Page() {
   const {viewBox, items} = panel(FIRST), [, , width, height] = viewBox.split(' ');
   const searches = await Promise.all(SEARCHES.map(async ([q, what]) => ({q, what, ...await find({q})})));
   const rows = Object.values(meta.items), dated = rows.filter(row => row[7] != null), placed = rows.filter(row => row[9] != null);
-  const ranges = new Set(dated.map(row => row[7] + ' ' + row[8])).size, points = new Set(placed.map(row => row[9] + ' ' + row[10])).size;
+  const ranges = new Set(dated.map(row => row[7] + ' ' + row[8])).size, points = new Set(placed.map(pointOf)).size;
   return <main className="rd">
     <div className="rd-stone" tabIndex={0} role="region" aria-label="A panel at Nämforsen">
       <Link className="rd-panel" href={inspect(FIRST) + '&layout=1'} prefetch={false}>
@@ -38,7 +38,7 @@ export default async function Page() {
         <ul>
           <li>Names are there for searching. They are not identifications. <Link href="/about/#names" prefetch={false}>Who gave them</Link></li>
           <li>Dates belong to a tradition, a region or a site, hardly ever to the single figure. {number(dated.length)} drawings share {ranges} ranges. <Link href="/about/#dates" prefetch={false}>How wide they are</Link></li>
-          <li>Points on the map stand for a site, a parish or a region. {number(placed.length)} drawings share {number(points)} points. <Link href="/about/#places" prefetch={false}>What a point means</Link></li>
+          <li>Points on the map stand for a site, a parish or a region. Counted to about a kilometre, {number(placed.length)} drawings share {number(points)} points. <Link href="/about/#places" prefetch={false}>What a point means</Link></li>
           <li>The size on the rock is known for very few drawings.</li>
         </ul>
       </Part>

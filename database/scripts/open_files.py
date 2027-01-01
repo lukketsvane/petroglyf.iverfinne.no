@@ -54,25 +54,33 @@ def read(name):
     return json.loads(gzip.decompress(data) if name.endswith('.gz') else data)
 
 
-def archive_pictures():
+def swedish_pictures():
+    """For each picture of the Swedish archive who made it, and the year, in brackets to stand behind its number."""
+    record = read('../database/research/results/shfa-pictures-20270101.json')
+    words = ([maker is not None and record['makers'][maker], year and str(year)] for maker, year, _ in record['pictures'].values())
+    return {number: f" ({', '.join(filter(None, both))})" if any(both) else '' for number, both in zip(record['pictures'], words)}
+
+
+def archive_pictures(made):
     """For each drawing from the picture archives: the picture in words, and what gave the drawing its name."""
     figures = read('atlas/figures.json')
     found = {}
     for values in figures['rows']:
         row = dict(zip(figures['fields'], values))
-        archive = PICTURES[figures['archives'][row['archive']]]
+        archive = figures['archives'][row['archive']]
         number = unquote(re.sub(r'^http.*/(item|html)/|\?.*', '', row['url_id']))  # some archives give a whole address
         named = 'archive' if figures['motif_sources'][row['motif_source']] == 'archive' else 'AI model'
-        found[row['id']] = f'{archive} {number}', named
+        found[row['id']] = f"{PICTURES[archive]} {number}{made.get(number, '') if archive == 'shfa' else ''}", named
     return found
 
 
-def source_words(key, locator, work):
+def source_words(key, locator, work, made):
     """For a drawing from a book, a survey or an archive that was added later: where it was cut from."""
     later = re.match(r'(shfa|wikimedia|unimus)(-[a-z]+)?-(\d+)-', key)
     if later:  # the number of the picture stands in the ID
         archive, museum, number = later.groups('')
         place = re.sub(r'^\w+ \((shfa_|unimus:)[^)]*\), ', '', locator)
+        number += made.get(number, '') if archive == 'shfa' else ''
         return f"{PICTURES[archive]}{museum.replace('-', ' ').upper()} {number}, {place}"
     if ' ' in locator:
         return locator
@@ -86,7 +94,8 @@ def rounded(degrees):
 
 def drawings():
     index, meta = read('public/vector-data/index.json'), read('public/vector-data/metadata.json.gz')
-    collections, names, pictures = read('app/collections.json'), read('app/vectors/plain-names.json'), archive_pictures()
+    collections, names, made = read('app/collections.json'), read('app/vectors/plain-names.json'), swedish_pictures()
+    pictures = archive_pictures(made)
     lists = [meta[name] for name in ('countries', 'regions', 'sites', 'families', 'classes', 'periods', 'techniques')]
     for key, _, group, _ in index['records']:
         *numbers, date_from, date_to, latitude, longitude, locator = meta['items'][key]
@@ -98,7 +107,7 @@ def drawings():
             if re.match(r'L\d|Askeladden', locator):  # the number of the place in the national register
                 source += ', ' + locator
         else:
-            source = source_words(key, locator, collection['source'])
+            source = source_words(key, locator, collection['source'], made)
             if re.search(r', engraving \d+:\d+ \(', locator):  # checked against the book, whose own word stands in the brackets
                 named = 'source'
         if dated == 'name' and motif == 'unclassified_motif':  # no name, so nothing follows from it

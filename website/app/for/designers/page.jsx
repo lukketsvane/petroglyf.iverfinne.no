@@ -16,7 +16,7 @@ const SEARCHES = [
   ['reindeer Russia', ['whitesea-rav1938-pl05-006', 'whitesea-rav1938-pl16-004', 'whitesea-rav1938-pl16-006']],
   ['ship Tanum', ['hr_44e67e004bbe_000', 'hr_864fce8d754e_008', 'hr_094410a3dcd7_005']],
   ['Steinbock Pakistan', ['manp6-t008-03', 'manp10-t024-07', 'manp10-t074-03'], 'German words work too'],
-  ['footprint', ['hr_fc2cc08f9136_001', 'hr_34d4b015b2b0_003', 'hr_832e4c8c88cf_000']]
+  ['rider', ['manp3-t106-09', 'manp9-t009-04', 'holmberg1848-p067-69']]
 ];
 
 // The corners of an outline made of straight lines only.
@@ -46,7 +46,7 @@ export default async function Page() {
 
       <Part id="sell" title="May I sell a poster with them?">
         <p>We ask for no payment and no credit. The drawings were traced from books and archives, and some of those have their own terms, so check the source named on a drawing before you print or sell it.</p>
-        <p>Some figures in the library belong to living peoples, for instance in Australia, who want to be asked first. We have not asked them. The <a href="https://www.theicod.org/resources/international-indigenous-design-charter">International Indigenous Design Charter</a> tells designers how, in ten steps. See <Link href="/for/communities/" prefetch={false}>the places in Australia</Link>.</p>
+        <p>Some figures belong to living peoples. At Murujuga in Australia they ask that faces and human figures are <a href="https://murujuga.org.au/rock-art-tours-and-cultural-training/">not photographed or shared</a>. We have not asked anyone. The <a href="https://www.theicod.org/resources/international-indigenous-design-charter">International Indigenous Design Charter</a> sets out ten points for design work that shows Indigenous cultures. See <Link href="/for/communities/" prefetch={false}>the places in Australia</Link>.</p>
       </Part>
 
       <Part id="file" title="What is in a file?">

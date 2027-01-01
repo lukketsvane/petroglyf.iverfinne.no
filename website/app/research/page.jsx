@@ -54,11 +54,13 @@ export default function Page() {
     {key:'symbol',name:'Symbol',examples:['hr_1bda13c35ecd_001','hr_82f3249bedb0_009','hr_3b78c1dc9c56_000']}
   ].map(f=>({...f,count:0,samples:[]}));
   const junk=catalogue.motif_classes.indexOf('non_motif_artifact');
+  const shown=[];
   catalogue.rows.forEach((row,i)=>{
     const id=row[17],reviewed=Object.hasOwn(review,id);
     if(Object.hasOwn(excluded,id)||(!reviewed&&row[7]===junk)||row[14]<-9000||row[13]>0)return;
     const family=families[reviewed?0:row[6]];
     family.count++;
+    shown.push(id);
     if(family.examples.includes(id)){
       const page=Math.floor(i/1000);
       if(!pages.has(page))pages.set(page,read('atlas','thumbs-'+page+'.json'));
@@ -75,6 +77,7 @@ export default function Page() {
 
   const recordById=new Map();
   for(const rec of vectorIndex.records||[])recordById.set(rec[0],rec);
+  const outside=shown.filter(id=>!recordById.has(id)).length;
 
   const chunkCache=new Map();
   const svgOf=side=>{
@@ -117,7 +120,7 @@ export default function Page() {
   const metrics=[
     ['drawings',vectorIndex.total,'drawings','/vectors/','Outlines in the library, of carvings and paintings.'],
     ['countries',countryCounts.size,'countries and territories','#coverage','Each has at least one drawing. Some have only a few.'],
-    ['places',register,'places in the Nordic registers','/','Entries from Sweden, Norway, Finland and Denmark. All of them are on the map.']
+    ['places',register,'places in the Nordic countries','/','From the registers and archives of Sweden, Norway, Finland and Denmark. All of them are on the map.']
   ];
   // The files made when the site is built. Column names are explained on the page for people who work with data.
   const files=[
@@ -161,6 +164,7 @@ export default function Page() {
       <p className="pr-note">A drawing is not the same as a carving: one carving can have several drawings. <Link href="/about/" prefetch={false}>How the drawings were made and how far to trust them</Link></p>
       <section className="pr-section" aria-labelledby="motifs">
         <div className="pr-heading"><h2 id="motifs">Browse by motif</h2><span data-count="figures">{number(families.reduce((sum,f)=>sum+f.count,0))} figures from Nordic pictures</span></div>
+        <p className="pr-note">These are the figures of the page Forms. {number(outside)} of them are not among the drawings of the library.</p>
         <div className="pr-families">
           {[3,1,2,4,0].map(i=>{
             const family=families[i];

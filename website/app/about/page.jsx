@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Link from 'next/link';
-import {countries, countryName, drawing, drawingsWhere, find, index, meta, number, version} from '../library';
+import {countries, countryName, drawing, drawingsWhere, find, index, meta, number, pointOf, version} from '../library';
 import {pageMeta} from '../share.mjs';
 import {MAKER, REPO, SITE} from '../site.mjs';
 import {collections} from '../vectors/search.mjs';
@@ -21,6 +21,7 @@ const WANTED = ['CN', 'SD', 'MA', 'NE', 'TD', 'ML', 'ZW', 'TZ', 'BO', 'TR', 'AZ'
 const THIN = ['CA', 'MN', 'SA', 'DZ'];
 const list = words => words.slice(0, -1).join(', ') + ' and ' + words.at(-1);
 const inHundred = (n, all) => Math.round(n / all * 100);
+const record = (words, file) => <a href={`${REPO}/blob/${version.commit}/database/research/${file}`}>{words}</a>;
 const SECTIONS = [['made', 'How they were made'], ['names', 'Names'], ['dates', 'Dates'], ['places', 'Places'], ['numbers', 'Numbers'], ['missing', 'What is missing'],
   ['use', 'What you may do'], ['refer', 'How to refer to it'], ['wrong', 'Mistakes and removal']];
 
@@ -39,24 +40,26 @@ function Ages({rows}) {
     return {name, count, d};
   });
   return <figure className="rd-ages">
+    <figcaption><strong>How wide are the ranges?</strong></figcaption>
     <div style={{gridTemplateRows: groups.map(({count}) => count + 'fr').join(' ')}}>
       {groups.map(({name, count, d}) => <div key={name}>
-        <p>{name}<small>{inHundred(count, rows.length)} in 100 drawings</small></p>
+        <p>{name} wide<small>{inHundred(count, rows.length)} in 100 drawings</small></p>
         <svg viewBox={`${LEFT} 0 14000 ${count}`} preserveAspectRatio="none" aria-hidden="true"><path d={d}/></svg>
       </div>)}
     </div>
     <ol aria-hidden="true"><li>10,000 BCE</li><li>5,000 BCE</li><li>1 CE</li></ol>
-    <figcaption>How long the date ranges are. Each drawing with a date is a thin line from the earliest to the latest year it may be from. The right edge is the year 2000. A few ranges begin further back than the left edge.</figcaption>
+    <p>Each drawing with a date is a thin line from the earliest to the latest year it may be from. The right edge is the year 2000. A few ranges begin further back than the left edge.</p>
   </figure>;
 }
 
 export default async function Page() {
   const rows = Object.values(meta.items), dated = rows.filter(row => row[7] != null), placed = rows.filter(row => row[9] != null);
   const ranges = new Set(dated.map(row => row[7] + ' ' + row[8])).size;
-  const points = placed.reduce((found, row) => found.set(row[9] + ' ' + row[10], (found.get(row[9] + ' ' + row[10]) || 0) + 1), new Map());
+  const points = placed.map(pointOf).reduce((found, point) => found.set(point, (found.get(point) || 0) + 1), new Map());
   const nameless = await find({scope: 'nameless'}), named = index.total - nameless.count;
+  const vague = (await find({family: 'scene_or_unclassified'})).count - nameless.count;
   const each = index.records.filter(([id, , group]) => collections[group]?.dated === 'figure' && meta.items[id][7] != null).length;
-  const counted = Object.fromEntries(countries);
+  const counted = Object.fromEntries(countries), homeless = code => rows.filter(row => meta.countries[row[0]] === code).length;
   const review = json('..', 'database', 'research', 'results', 'legibility-20261209.json');
   const {names_taken_away: taken, kept} = json('..', 'database', 'research', 'results', 'names-withdrawn-20270101.json');
   const {changed} = json('..', 'database', 'research', 'results', 'places-settled-20270101.json');
@@ -101,27 +104,27 @@ export default async function Page() {
         <p>Use them to search. Do not take them as identifications.</p>
         <Row drawings={[['manp3-t065-04', 'building'], ['manp3-t044-10', 'dog'], ['manp3-t100-05', 'lion'], ['manp3-t030-06', 'horse'], ['manp3-t061-10', 'axe'], ['manp3-t066-09', 'flower']]}/>
         <p>Until 1 January 2027 these six stood here as goats. They are from Hodar on the upper Indus in Pakistan. When we checked the goats from there against the book they were drawn from, 225 of 584 turned out to be something else. Most other collections have not been checked like this.</p>
-        <p>Many other names were never given to the figure itself. A program had guessed them from the outline, or they belonged to a whole page or picture. Where we took samples, they were wrong at least as often as right, so we took {number(taken.total)} of them away.</p>
-        <p>{number(named)} drawings still have a name. An AI model judged {kept.looked_at} of these twice, picked at random. Both times it found the name right for {kept.both_say_it_fits} and wrong for {kept.both_say_it_does_not}. A drawing without a name can still be found by its place and its source, or by <Stone>drawing something like it</Stone>.</p>
+        <p>Many other names were never given to the figure itself. A program had guessed them from the outline, or they belonged to a whole page or picture. We took {number(taken.total)} of them away: every kind that was wrong at least as often as right in our samples, and those that nobody had vouched for.</p>
+        <p>{number(named)} drawings still have a name, and for {number(vague)} of them it only says that they are a scene or a piece of something. An AI model judged {kept.looked_at} of these twice, picked at random. Both times it found the name right for {kept.both_say_it_fits} and wrong for {kept.both_say_it_does_not}. A drawing without a name can still be found by its place and its source, or by <Stone>drawing something like it</Stone>.</p>
       </Part>
 
       <Part id="dates" title="How old are they?">
-        <p>A date here belongs to a tradition, a region or a site. It is hardly ever a date for the single figure.</p>
+        <p>A date here belongs to a tradition, a region or a site. It is hardly ever a date for the single figure. The years come from books about the rock art, and they rest on clues such as how high the rock lies above the old shore, or dated things with the same pictures on them. <Link href="/for/teachers/#age" prefetch={false}>How that works for ships</Link></p>
         <Ages rows={dated}/>
         <p>{number(dated.length)} drawings have a date, and they share {ranges} ranges. {number(rows.length - dated.length)} have none. The source itself dates the single figure for only {number(each)} of them, at Naquane in Italy and Aspeberget in Sweden.</p>
       </Part>
 
       <Part id="places" title="Where exactly are they?">
         <p>A drawing’s point stands for a site, a parish or a whole region. It is not the spot where you will find the carving.</p>
-        <p>{number(placed.length)} drawings share {number(points.size)} points. One point in Armenia carries {number(Math.max(...points.values()))} of them. {number(rows.length - placed.length)} drawings have no point.</p>
-        <p>The {number(register)} Nordic places on the map come from public registers, and nearly all of those points should be right within 25 metres.</p>
+        <p>Counted to about a kilometre, {number(placed.length)} drawings share {number(points.size)} points. One point in Armenia carries {number(Math.max(...points.values()))} of them. {number(rows.length - placed.length)} drawings have no point.</p>
+        <p>The {number(register)} Nordic places on the map come from public registers and archives, and nearly all of those points should be right within 25 metres.</p>
       </Part>
 
       <Part id="numbers" title="What do the numbers count?">
         <Counts rows={[
           [index.total, 'drawings. One carving can have several.', '/vectors/'],
           [countries.length, 'countries and territories with at least one drawing.', '#missing'],
-          [register, 'places in the registers of Sweden, Norway, Finland and Denmark, with or without a drawing here.', '/']
+          [register, 'places with rock art in Sweden, Norway, Finland and Denmark, with or without a drawing here.', '/']
         ]}/>
         <p>None of them is a number of carvings. Nobody knows how many there are.</p>
       </Part>
@@ -129,10 +132,12 @@ export default async function Page() {
       <Part id="missing" title="What is missing?">
         <p>More than is here. There is nothing yet from {list(WANTED.filter(code => !counted[code]).map(countryName))}, which all have well known rock art, and next to nothing from {list(THIN.map(code => `${countryName(code)} (${counted[code] || 0})`))}. So the counts below say where we have found drawings. They do not say where people carved the most.</p>
         <p className="rd-countries">{countries.map(([code, n], i) => <span key={code}><Link href={'/vectors/?country=' + code} prefetch={false}>{countryName(code)}</Link> {number(n)}{i < countries.length - 1 && ', '}</span>)}</p>
+        <p>{number(homeless('NO/SE'))} more are from Norway or Sweden, and we do not know which. For {number(homeless(''))} we do not know the country.</p>
       </Part>
 
       <Part id="use" title="What may I do with them?">
         <p>We ask for no payment and no credit. The drawings were traced from books and archives, and some of those have their own terms, so check the source named on a drawing before you print or sell it.</p>
+        <p>Where whoever made the picture died more than 70 years ago, as with the books of 1848 and 1911 above, most countries let anyone use it.</p>
       </Part>
 
       <Part id="refer" title="How do I refer to it?">
@@ -142,7 +147,7 @@ export default async function Page() {
 
       <Part id="wrong" title="Something is wrong, or should not be shown">
         <p><Report subject="About Petroglyf">Tell us</Report>. You can also do it from the drawing itself. We compare it with the source and correct it, and every change stays visible in <a href={REPO + '/commits/main'}>the list of changes</a>.</p>
-        <p>On 1 January 2027 we read the books that show many places again, page by page. {number(held)} drawings turned out to be something else, such as drawings on hide and paper, tattoos, printed words and pieces of maps. They are <a href={REPO + '/blob/main/database/research/tracing-holds/not-rock-art.json'}>taken out</a>. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are <a href={REPO + '/blob/main/database/research/results/places-settled-20270101.json'}>moved</a>, each with the page it was read on.</p>
+        <p>On 1 January 2027 we read the books that show many places again, page by page. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are {record('moved', 'results/places-settled-20270101.json')}, each with the page it was read on. Others were no rock art at all: drawings on hide and paper, tattoos, printed words and pieces of maps. With those found before, {number(held)} are {record('taken out', 'tracing-holds/not-rock-art.json')}.</p>
         <p>If a drawing or a place should not be open to everyone, say so. We hide it while we look into it.</p>
       </Part>
       <Ways here="about" className="rd-ways"/>

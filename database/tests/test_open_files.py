@@ -113,6 +113,14 @@ class OpenFilesTests(unittest.TestCase):
             self.assertEqual((name == 'no name yet', basis == 'none'), (motif == NAMELESS, motif == NAMELESS))
             self.assertFalse(motif == NAMELESS and dated == 'name')
 
+    def test_pictures_of_the_swedish_archive_say_who_made_them_and_when(self):
+        record = open_files.read('../database/research/results/shfa-pictures-20270101.json')['pictures']
+        words = open_files.swedish_pictures()
+        self.assertEqual(words['115530'], ' (Sven-Gunnar Broström and Kenneth Ihrestam, 1992)')
+        numbers = {number[1] for number in map(re.compile(r'SHFA image (\d+)').match, self.column('source')) if number}
+        self.assertGreater(len(numbers), 2700)
+        self.assertLessEqual(numbers, set(record))
+
     def test_no_drawing_is_placed_finer_than_about_a_kilometre(self):
         # The same numbers as on the pages, where a half goes away from zero.
         self.assertEqual([open_files.rounded(degrees) for degrees in (-20.625, 20.625, 58.6, None)], [-20.63, 20.63, 58.6, None])

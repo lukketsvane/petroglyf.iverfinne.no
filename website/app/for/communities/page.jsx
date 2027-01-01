@@ -16,7 +16,7 @@ const AUSTRALIA = [
     ['Roebourne', 'Wright 1964'], ['Gallery Hill, Woodstock-Abydos', 'Mountford 1965']]],
   ['The rest of Western Australia', /Western Australia/, [['Kybra', 'Gunn and others 2011'], ['Boom Boom Spring, Waldburg Range', 'McCaskill 1968'], ['Worrora Country', 'Love 1930']]],
   ['Northern Territory', /Northern Territory/, [['Nawarla Gabarnmang', 'Gunn 2016'], ['Yingalarri', 'David and others 1990'], ['Mirarr Gunwarddebim', 'David and others 2017'],
-    ['Sleisbeck', 'Mountford 1958'], ['Willeroo and Mountain Creek', 'Mountford and Brandl 1968'], ['Kakadu', 'A paper whose author we did not note']]],
+    ['Sleisbeck', 'Mountford 1958'], ['Willeroo and Mountain Creek', 'Mountford and Brandl 1968'], ['Kakadu', 'A source we cannot trace']]],
   ['New South Wales', /New South Wales/, [['Mutawintji', 'McCarthy and Macintosh 1962'], ['Port Jackson and Broken Bay', 'Campbell 1899'],
     ['Sydney', 'McCarthy 1956 and 1959, McDonald 2008, Etheridge 1904, Mallery 1893'], ['Mathews Proc', 'Mathews 1897', 'Place not noted'], ['Conjola', 'McCarthy 1959']]],
   ['South Australia', /South Australia/, [['Mount Lofty and Flinders Ranges', 'Mountford 1957 to 1960'], ['Pitcairn Station', 'Edwards 1964'], ['Nackara Springs', 'Edwards 1965'],
@@ -46,7 +46,7 @@ export default async function Page() {
 
       <Part id="here" title="What is here from our country?">
         <p>{number(total)} drawings from Australia, and the rest from <a href="#others">{others.length} other countries and territories</a>.</p>
-        <p>The links open pictures. Some may be for certain people only, and we do not know which. The <a href="https://journals.australian.museum/lorblanchet-2018-tech-rep-aust-mus-online-27-59161/">Australian Museum warns</a> that the book behind our Murujuga drawings “may relate to religious beliefs, death, burial practices or initiation ceremonies and rites”.</p>
+        <p>The links open pictures. Some may be for certain people only, and we do not know which. The Australian Museum warns Aboriginal and Torres Strait Islander readers that the works behind our drawings from <a href="https://journals.australian.museum/lorblanchet-2018-tech-rep-aust-mus-online-27-59161/">Murujuga</a> and <a href="https://journals.australian.museum/mccarthy-and-macintosh-1962-rec-aust-mus-2513-249298/">Mutawintji</a> “may relate to religious beliefs, death, burial practices or initiation ceremonies and rites”.</p>
         <table className="co-places">
           <caption><h3><Link href="/vectors/?country=AU" prefetch={false}>Australia</Link></h3></caption>
           <thead><tr><th scope="col">Place</th><th scope="col">Drawings</th><th scope="col">Drawn from</th></tr></thead>
