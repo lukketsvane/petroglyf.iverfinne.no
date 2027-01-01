@@ -164,7 +164,7 @@
     "rank": 8,
     "id_a": "manp3-t067-12",
     "group_a": "manp-indus-wave7",
-    "label_a": "Hodar, Upper Indus (PK) — Solar wheel / rosette [MANP III, Pl. 67]",
+    "label_a": "Hodar, Upper Indus (PK) — Circle [MANP III, Pl. 67]",
     "category_a": "symbol",
     "country_a": "PK",
     "continent_a": "Asia",
@@ -1183,7 +1183,7 @@
     "site_a": "Cerro Pocos, Nepeña Valley",
     "id_b": "manp3-t067-16",
     "group_b": "manp-indus-wave7",
-    "label_b": "Hodar, Upper Indus (PK) — Solar wheel / rosette [MANP III, Pl. 67]",
+    "label_b": "Hodar, Upper Indus (PK) — Circle [MANP III, Pl. 67]",
     "category_b": "symbol",
     "country_b": "PK",
     "continent_b": "Asia",
@@ -3244,29 +3244,6 @@
   },
   {
     "rank": 142,
-    "id_a": "manp3-t091-01",
-    "group_a": "manp-indus-wave7",
-    "label_a": "Hodar, Upper Indus (PK) — Geometric motif / shield / axe [MANP III, Pl. 91]",
-    "category_a": "symbol",
-    "country_a": "PK",
-    "continent_a": "Asia",
-    "site_a": "Hodar",
-    "id_b": "wilson02-p209-m054",
-    "group_b": "pacific-vanuatu-melanesia-wave1",
-    "label_b": "Western Pacific / Vanuatu rock-art motif (Appendix 6.4, p. 209)",
-    "category_b": "symbol",
-    "country_b": "VU",
-    "continent_b": "Oceania",
-    "site_b": "Vanuatu Rock-Art Motif Corpus",
-    "is_cross_country": true,
-    "is_cross_continent": true,
-    "combined_sim": 0.860089,
-    "cosine_sim": 0.930443,
-    "soft_iou": 0.716574,
-    "chamfer_sim": 0.952943
-  },
-  {
-    "rank": 143,
     "id_a": "us-co-mckern78-p046-m07",
     "group_a": "north-america-wave5",
     "label_a": "Western Colorado (Mesa Verde & Craig) rock-art motif 7 (McKern 1978, Fig. 19)",
@@ -3289,7 +3266,7 @@
     "chamfer_sim": 0.930506
   },
   {
-    "rank": 144,
+    "rank": 143,
     "id_a": "pe-rocotuyoc-rp3-p219-m09",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP3 painted motif 9 (Norabuena 2020, p. 219)",
@@ -3312,7 +3289,7 @@
     "chamfer_sim": 0.919369
   },
   {
-    "rank": 145,
+    "rank": 144,
     "id_a": "whitesea-rav1938-pl31-002",
     "group_a": "whitesea-ravdonikas-1938-wave1",
     "label_a": "White Sea — Besovy Sledki, Karelia (RU) — Bear or quadruped [Ravdonikas 1938 Pl. 31]",
@@ -3335,7 +3312,7 @@
     "chamfer_sim": 0.905747
   },
   {
-    "rank": 146,
+    "rank": 145,
     "id_a": "pe-rocotuyoc-rp12-p299-m06",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP12 painted motif 6 (Norabuena 2020, p. 299)",
@@ -3358,7 +3335,7 @@
     "chamfer_sim": 0.923729
   },
   {
-    "rank": 147,
+    "rank": 146,
     "id_a": "nubia-verner-p087-10",
     "group_a": "nubia-verner-wave1",
     "label_a": "Lower Nubia, Cat. 143 (EG) — Symbols and signs unidentified [es-Singäb, p. 85]",
@@ -3381,7 +3358,7 @@
     "chamfer_sim": 0.958007
   },
   {
-    "rank": 148,
+    "rank": 147,
     "id_a": "mont-bego-bicknell1913-p081-m25",
     "group_a": "mont-bego-wave1",
     "label_a": "Mont Bego — Vallee des Merveilles (FR) — Weapon [Bicknell 1913, Plate XII, motif 25]",
@@ -3404,7 +3381,7 @@
     "chamfer_sim": 0.910995
   },
   {
-    "rank": 149,
+    "rank": 148,
     "id_a": "global-koch-grunberg-1907-t08-l",
     "group_a": "global-koch-grunberg-1907-wave1",
     "label_a": "Koch-Grünberg 1907, Tafel 8 fig. l (Yuruparý-Cachoeira, Rio Aiarý), ring motif",
@@ -3427,7 +3404,7 @@
     "chamfer_sim": 0.933591
   },
   {
-    "rank": 150,
+    "rank": 149,
     "id_a": "mootwingee-mccarthy-1962-p14-m075",
     "group_a": "australia-mootwingee-gtvs-wave1",
     "label_a": "Mootwingee (Mutawintji) (AU) — Boomerangs, tracks and geometric motifs [Fig. 6, motif 75]",
@@ -3450,7 +3427,7 @@
     "chamfer_sim": 0.917602
   },
   {
-    "rank": 151,
+    "rank": 150,
     "id_a": "chile-hurtado-1999-p21-m011",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.21, motif 11]",
@@ -3473,7 +3450,7 @@
     "chamfer_sim": 0.922131
   },
   {
-    "rank": 152,
+    "rank": 151,
     "id_a": "pe-nepena-p413-m01",
     "group_a": "nepena-andes-wave1",
     "label_a": "Cerro Vinchamarca petroglyph motif 1 (Miranda 2021, p. 413)",
@@ -3496,7 +3473,7 @@
     "chamfer_sim": 0.938787
   },
   {
-    "rank": 153,
+    "rank": 152,
     "id_a": "brandberg-amis25-p191-05",
     "group_a": "brandberg-amis-wave1",
     "label_a": "Brandberg — Amis 25 (NA) — Antelope / quadruped [Amis 25, Plate 2, p. 191, motif 5]",
@@ -3519,7 +3496,7 @@
     "chamfer_sim": 0.914973
   },
   {
-    "rank": 154,
+    "rank": 153,
     "id_a": "stow-1930-p04-w4-09",
     "group_a": "stow-1930-wave4",
     "label_a": "South Africa — San Rock Painting (Antelope / quadruped) [Plate 4, motif 9]",
@@ -3542,7 +3519,7 @@
     "chamfer_sim": 0.918905
   },
   {
-    "rank": 155,
+    "rank": 154,
     "id_a": "us-ca-werlhof65-f39-m23",
     "group_a": "owens-valley-werlhof1965-wave2",
     "label_a": "Owens Valley, Inyo County petroglyph (Fig. 39, m23)",
@@ -3565,7 +3542,7 @@
     "chamfer_sim": 0.912003
   },
   {
-    "rank": 156,
+    "rank": 155,
     "id_a": "pe-rocotuyoc-rp12-p300-m14",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP12 painted motif 14 (Norabuena 2020, p. 300)",
@@ -3588,7 +3565,7 @@
     "chamfer_sim": 0.924851
   },
   {
-    "rank": 157,
+    "rank": 156,
     "id_a": "chile-hurtado-1999-p44-m003",
     "group_a": "chile-hurtado-wave1",
     "label_a": "Valle del Río Hurtado Superior (CL) — Petroglyph [Ballereau & Niemeyer 1999, Plate p.44, motif 3]",
@@ -3611,7 +3588,7 @@
     "chamfer_sim": 0.925497
   },
   {
-    "rank": 158,
+    "rank": 157,
     "id_a": "na-mallery1893-p114-m20",
     "group_a": "mallery-1893-wave4",
     "label_a": "Owens Valley, California petroglyph motif 20 (Mallery 1893, PDF p. 114)",
@@ -3634,7 +3611,7 @@
     "chamfer_sim": 0.912128
   },
   {
-    "rank": 159,
+    "rank": 158,
     "id_a": "pe-rocotuyoc-rp4a-p227-m13",
     "group_a": "andes-peru-wave1",
     "label_a": "Rocotuyoc RP4A painted motif 13 (Norabuena 2020, p. 227)",
@@ -3657,7 +3634,7 @@
     "chamfer_sim": 0.907162
   },
   {
-    "rank": 160,
+    "rank": 159,
     "id_a": "sa-pitcairn-p719-m017",
     "group_a": "australia-regional-pilbara-sa-nt-wave1",
     "label_a": "Pitcairn Station (Fig. 5-6, Pitcairn Station) motif 17",
@@ -3680,7 +3657,7 @@
     "chamfer_sim": 0.933138
   },
   {
-    "rank": 161,
+    "rank": 160,
     "id_a": "brandberg-amis3-p096-05",
     "group_a": "brandberg-amis-wave1",
     "label_a": "Brandberg — Amis 3 (NA) — Human figure [Amis 3, Plate 2, p. 96, motif 5]",
@@ -3703,7 +3680,7 @@
     "chamfer_sim": 0.909831
   },
   {
-    "rank": 162,
+    "rank": 161,
     "id_a": "shfa-113379-c102",
     "group_a": "shfa-wave6",
     "label_a": "Jörlanda Källsby, Jörlanda 46:1 (SE) — Spiral / ring motif [shfa_113379, c102]",
@@ -3726,7 +3703,7 @@
     "chamfer_sim": 0.922905
   },
   {
-    "rank": 163,
+    "rank": 162,
     "id_a": "mallery-1893-fig116-small-ringed-dot",
     "group_a": "mallery-1893-wave3",
     "label_a": "Araras rapids small ringed dot, Mallery (1893) fig116",
@@ -3747,6 +3724,29 @@
     "cosine_sim": 0.901897,
     "soft_iou": 0.740852,
     "chamfer_sim": 0.91092
+  },
+  {
+    "rank": 163,
+    "id_a": "finland-lahelma2008-p276-04",
+    "group_a": "finland-lahelma-2008-wave1",
+    "label_a": "Voikoski, Valkeala (Finland), Lahelma 2008 p.276 — elk moose #4",
+    "category_a": "animal",
+    "country_a": "FI",
+    "continent_a": "Europe",
+    "site_a": "Voikoski, Valkeala",
+    "id_b": "brandberg-ap20-dome1-p442-14",
+    "group_b": "brandberg-naib-circus-dome-wave2",
+    "label_b": "Brandberg — Dome 1 (NA) — Antelope / quadruped [Dome 1, Plate 3, p. 442, motif 14]",
+    "category_b": "animal",
+    "country_b": "NA",
+    "continent_b": "Africa",
+    "site_b": "Brandberg — Dome 1",
+    "is_cross_country": true,
+    "is_cross_continent": true,
+    "combined_sim": 0.845353,
+    "cosine_sim": 0.941195,
+    "soft_iou": 0.69019,
+    "chamfer_sim": 0.901245
   },
   {
     "rank": 164,
