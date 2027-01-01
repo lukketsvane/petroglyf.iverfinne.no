@@ -79,7 +79,7 @@ export default async function Page() {
         <dl className="rd-counts">{[
           [<Link href={namibia.href} prefetch={false}>{number(namibia.count)}</Link>, `rows are from ${countryName('NA')}. Pandas reads its code, NA, as missing unless told not to.`],
           [facts.years, `pairs of years are all the dates there are. Only ${number(facts.dated)} drawings were dated one by one.`],
-          [facts.points, `points are all the positions there are. One in ${crowded} has ${number(crowd)} drawings.`],
+          [number(facts.points), `points are all the positions there are, rounded to about a kilometre. One in ${crowded} has ${number(crowd)} drawings.`],
           [number(unclear), <>of {number(clear + unclear + copies)} drawings, most of them Nordic, showed an AI model nothing it could recognise, and {number(copies)} were near-copies. <a href={`${REPO}/blob/${version.commit}/database/research/results/legibility-20261209.json`}>This list has their IDs</a>.</>],
           [kept.both_say_it_fits, `of ${kept.looked_at} names picked at random looked right to an AI model twice, and ${kept.both_say_it_does_not} wrong twice.`],
           [Math.round(many / rows * 100), `rows in 100 are from ${countryName(most)}. Counts by country show where we have looked.`],
@@ -100,7 +100,7 @@ export default async function Page() {
           ['/data/petroglyf.xlsx', 'The same rows, the Nordic places, and what the columns mean', 'Opens in Excel and LibreOffice'],
           ['/data/petroglyf-drawing-places.geojson', `Where the drawings are from, as ${number(facts.points)} points`, 'Opens in QGIS and GeoPandas'],
           ['/data/petroglyf-nordic-places.geojson', 'Rock art places in Sweden, Norway, Finland and Denmark', 'Opens in QGIS and GeoPandas'],
-          ['/data/SHA256SUMS.txt', 'The checksum of each file above', 'For sha256sum -c'],
+          ['/data/SHA256SUMS.txt', 'The checksum of each of these files', 'For sha256sum -c'],
           ['/vector-data/tracings.zip', <>Every outline as an SVG file, named in the column <code>svg_file</code></>, 'Unpack it, and any browser opens them', `about ${Math.round(facts.outlines * 4 / 3 / 1e7) * 10} MB`]
         ].map(([href, what, opens, about]) => <li key={href}><a href={href} download>{href.split('/').at(-1)}</a> <small>{about ?? size(sizes[href.split('/').at(-1)])}</small><span>{what}</span> <small>{opens}</small></li>)}</ul>
         <p>A table you save from <Link href="/vectors/" prefetch={false}>the library</Link> is an Excel workbook with the same columns. Drawings from the picture archives have two more there, <code>picture_number</code> and <code>picture_link</code>.</p>
