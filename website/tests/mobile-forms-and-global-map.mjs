@@ -111,7 +111,7 @@ try {
   await send('Page.enable');
   await send('Network.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', {
-    source: "document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"
+    source: "try{localStorage.setItem('petroglyf.front.v1','closed')}catch{};document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"
   });
 
   // =========================================================================
@@ -125,7 +125,7 @@ try {
   await until("!!window.__testMap", 50);
 
   const navigation = await ev("Array.from(document.querySelectorAll('.pg-bar a'),a=>[a.getBoundingClientRect().left,a.getBoundingClientRect().right,a.textContent])");
-  assert.equal(navigation.length,6);
+  assert.equal(navigation.length,8);
   assert(navigation.every(([left,right])=>left >= 0 && right <= 390),'All navigation links must fit the phone screen');
   const placeSearch = async value => ev("(()=>{const input=document.getElementById('placeQuery');input.focus();input.value="+JSON.stringify(value)+";input.dispatchEvent(new Event('input'));return document.getElementById('placeList').innerText})()");
   assert((await placeSearch('')).includes('UK sites and panels'));
@@ -195,7 +195,7 @@ try {
   // =========================================================================
   // 2. GLOBAL WORLD MAP CHECKS (Mobile + Desktop, 5 continents)
   // =========================================================================
-  await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");
+  await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");
   await until("!document.body.classList.contains('forms')", 100);
   await sleep(300);
 
@@ -252,7 +252,7 @@ try {
   await until("!document.querySelector('#card').hidden", 40);
   const cardInfo = await ev("({ info: document.querySelector('#info').textContent, href: document.querySelector('#acts a')?.getAttribute('href') || '' })");
   console.log('Namibia global site card:', cardInfo);
-  assert(cardInfo.info.includes('Brandberg') && cardInfo.info.includes('NA'), 'Expected Brandberg Namibia site card, got: ' + cardInfo.info);
+  assert(cardInfo.info.includes('Brandberg') && cardInfo.info.includes('Namibia'), 'Expected Brandberg Namibia site card, got: ' + cardInfo.info);
   assert(cardInfo.href.startsWith('/vectors/?q='), 'Expected vector library link on global site card');
   assert(!/\b(creative commons|cc by|cc0|licen[cs]e|attribution)\b/i.test(cardInfo.info), 'Policy violation in site card');
   await ev("dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");

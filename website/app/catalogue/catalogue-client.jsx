@@ -69,9 +69,9 @@ function Pagination({idPrefix, page, pageCount, total, onPageChange, announce, s
 
   const statusText = total
     ? `${format.format(start + 1)}–${format.format(Math.min(start + pageSize, total))} of ${format.format(total)}`
-    : 'No matching records';
+    : 'Nothing found';
 
-  return <div className="catalogue-pagination" aria-label="Record pages" role="group">
+  return <div className="catalogue-pagination" aria-label="Pages" role="group">
     <button type="button" disabled={page === 0} onClick={e => goTo(page - 1, e.currentTarget)} aria-label="Previous page">‹ Prev</button>
     <p role={announce ? 'status' : undefined}>{statusText}</p>
     {pageCount > 1 && <form className="catalogue-jump" onSubmit={e => {
@@ -107,7 +107,7 @@ function SurveyEntry({id, data, onSite, siteRecords}) {
       Map · {data.register_id} <span aria-hidden="true">→</span>
     </Link>
     {siteRecords > 1 && <button type="button" onClick={() => onSite(data.register_id)}>
-      View all site records ({siteRecords})
+      View all entries for this site ({siteRecords})
     </button>}
     <code>{id}</code>
   </div>;
@@ -120,7 +120,7 @@ function SurveyEntry({id, data, onSite, siteRecords}) {
     {data.cup_depth_mm && <span>Cup depth {data.cup_depth_mm} mm</span>}
     {data.explicit_rings && <span>{data.explicit_rings} {data.explicit_rings === 1 ? 'ring' : 'rings'}</span>}
     {data.panel_records > 1 && <button type="button" onClick={() => onSite(data.panel_id)}>
-      View panel records ({data.panel_records})
+      View all entries for this panel ({data.panel_records})
     </button>}
     <code>{id}</code>
   </div>;
@@ -233,7 +233,7 @@ function SwedenNote({scope, stats}) {
     A cup group’s largest diameter and greatest depth may come from different cups. Sorting uses the upper end of each range.
   </>;
   return <>
-    Feature records show which types occur at {format.format(stats.siteRecords.size)} sites. {format.format(stats.scopeRows.measured.size)} rows include cup measurements.
+    The entries for features show which types occur at {format.format(stats.siteRecords.size)} sites. {format.format(stats.scopeRows.measured.size)} rows include cup measurements.
     {' '}Named surfaces and reported counts describe these same sites. Counts can overlap.
   </>;
 }
@@ -527,11 +527,11 @@ export default function Catalogue({manifest, surveys}) {
     <div className="catalogue-topbar">
       <div className="catalogue-heading">
         <h1>Catalogue</h1>
-        <span className="catalogue-count">{`${format.format(manifest.total)} records`}</span>
+        <span className="catalogue-count">{`${format.format(manifest.total)} lines`}</span>
       </div>
       <div className="catalogue-topbar-actions">
         <Link href={uk ? '/vectors/?country=GB' : irish ? '/vectors/?country=IE' : swedish ? '/vectors/?country=SE' : '/vectors/'} prefetch={false} className="catalogue-top-link">
-          {uk ? 'UK drawings' : irish ? 'Irish drawings' : swedish ? 'Swedish drawings' : 'Vectors'}
+          {uk ? 'UK drawings' : irish ? 'Irish drawings' : swedish ? 'Swedish drawings' : 'Drawings'}
         </Link>
         <details className="catalogue-downloads-menu">
           <summary>Downloads</summary>
@@ -548,6 +548,7 @@ export default function Catalogue({manifest, surveys}) {
         </details>
       </div>
     </div>
+    <p className="catalogue-filter-summary">Registers and surveys of rock art in words, without pictures. The count is of lines, which is not a number of carvings, and most lines have no name or place: only a code, a kind and sometimes a count. If you are looking for pictures, go to <Link href="/vectors/" prefetch={false}>Drawings</Link>.</p>
     {category && <>
       <div className="catalogue-switch" role="group" aria-label="Browse surveys">
         <button type="button" aria-pressed={!survey} onClick={() => chooseCategory(defaultKind)}>By category</button>
@@ -576,7 +577,7 @@ export default function Catalogue({manifest, surveys}) {
             setClassification(event.target.value);
             setPage(0);
           }}>
-            <option value="">{uk ? 'All nations' : swedish ? 'All features' : 'All records'} ({format.format(rows.length)})</option>
+            <option value="">{uk ? 'All nations' : swedish ? 'All features' : 'All entries'} ({format.format(rows.length)})</option>
             {classStats.unclassifiedCount > 0 && <>
               <option value="__classified__">Classified only ({format.format(classStats.classifiedCount)})</option>
               <option value="__unclassified__">Unclassified only ({format.format(classStats.unclassifiedCount)})</option>
@@ -592,7 +593,7 @@ export default function Catalogue({manifest, surveys}) {
             setScope(event.target.value);
             setPage(0);
           }}>
-            <option value="">{uk ? 'All sites and panels' : 'All record types'}</option>
+            <option value="">{uk ? 'All sites and panels' : 'All types'}</option>
             {Object.entries(scopes[kind]).map(([value, name]) =>
               <option key={value} value={value}>{name} ({format.format(classStats.scopeRows[value].size)})</option>)}
           </select>
@@ -623,18 +624,18 @@ export default function Catalogue({manifest, surveys}) {
         {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
       </div>
       {survey && <p className="catalogue-filter-summary">{uk
-        ? 'Site and panel records can overlap. Cup reports may cover only part of a rock. Drawings link to the same site and may show a different panel or motif.'
+        ? 'Entries for sites and panels can overlap. Cup reports may cover only part of a rock. Drawings link to the same site and may show a different panel or motif.'
         : irish ? 'Diameter covers the entire motif. A reported group may cover only part of a panel. Most measured motifs are from Kerry.'
         : swedish ? rows && <SwedenNote scope={scope} stats={classStats}/>
         : 'A survey entry can span several surfaces. Linked tracings are examples included in the reported count.'}</p>}
       {filtered && hasFilters && <p className="catalogue-filter-summary" role="status">
-        {`${format.format(filtered.length)} of ${format.format(rows.length)} matching records`}
+        {`${format.format(filtered.length)} of ${format.format(rows.length)} entries match`}
         {activeClassification ? ` · ${activeClassification === '__classified__' ? 'classified' : activeClassification === '__unclassified__' ? 'unclassified' : activeClassification}` : ''}
         {scope ? ` · ${scopes[kind][scope]}` : ''}
         {query.trim() ? ` · “${query.trim()}”` : ''}
         {sort ? ` · ${sortLabels[sort]}` : ''}
       </p>}
-      {rows === undefined && <p role="status">Loading records…</p>}
+      {rows === undefined && <p role="status">Loading…</p>}
       {rows === null && <div className="catalogue-alert" role="alert">
         <p>The category could not be loaded.</p>
         <button type="button" onClick={() => { setResult(null); setRetry(r => r + 1); }}>Retry</button>
@@ -642,7 +643,7 @@ export default function Catalogue({manifest, surveys}) {
       {filtered && <>
         <Pagination idPrefix="catalogue-top" page={safePage} pageCount={pageCount} total={filtered.length} onPageChange={setPage} announce/>
         {filtered.length === 0 ? <div className="catalogue-empty" role="status">
-          <p>No records match your current search or filters.</p>
+          <p>Nothing fits this search and these filters.</p>
           {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
         </div> : <>
           <div className="catalogue-table-wrap">

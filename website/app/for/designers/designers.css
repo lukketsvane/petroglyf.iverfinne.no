@@ -1,0 +1,31 @@
+/* Ten deer in two rows. On a phone the herd is wider than the screen and can be pushed sideways on the stone. */
+@media(max-width:820px){.de-herd .rd-stand{grid-template-columns:repeat(5,minmax(clamp(96px,17vw,128px),1fr))}}
+/* Black, so that the names are clear on the darker stone of the dark theme too. “Deer from” is for those who listen to the page. */
+.de-herd .rd-stand a{position:relative;color:#000}
+.de-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.de-herd+.rd-wrap h1{max-width:none;text-wrap:wrap}
+.rd .de-take{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:22px 0 0}
+.rd .de-take a{display:flex;align-items:center;height:54px;padding:0 28px;border-radius:8px;background:var(--pg-ink);color:light-dark(#fff,#000);font-size:1.125rem;font-weight:650;text-decoration:none}
+
+/* The file as it opens, on the squares that stand for nothing, and a part of its outline up close with its points. */
+.rd .de-file{max-width:none}
+.de-file>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rd .de-file svg{box-sizing:border-box;width:100%;height:auto;aspect-ratio:6/5;overflow:hidden;border-radius:6px}
+.de-file svg:first-child{padding:7%;color:#000;background:repeating-conic-gradient(light-dark(#e9e9e9,#9c9c9c) 0 25%,light-dark(#fff,#b4b4b4) 0 50%) 0 0/22px 22px}
+.de-file svg:last-child{background:var(--pg-surface);box-shadow:inset 0 0 0 1px var(--pg-edge)}
+.de-file svg:last-child path{fill:color-mix(in srgb,currentColor 12%,transparent);stroke:currentColor;stroke-width:1px;vector-effect:non-scaling-stroke}
+.de-file svg:last-child path+path{stroke:var(--pg-accent);stroke-width:5px;stroke-linecap:square}
+
+/* Under each thing to write, some of what it finds. */
+.de-tries{grid-template-columns:1fr 1fr;gap:38px 34px;margin:16px 0 32px}
+.de-tries li{display:flex;flex-wrap:wrap;align-items:baseline;align-content:start;gap:9px 10px}
+.de-tries li>a{flex:0 0 100%}
+.rd-tries .de-found{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:auto;margin-top:8px;padding:0;border:0;background:none}
+.de-found svg{width:100%;height:104px}
+
+.de-client{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px 28px;align-items:center;margin:18px 0 20px}
+.de-client svg{width:170px;height:auto}
+.de-client .rd-copy button{height:40px}
+@media(max-width:640px){.de-tries,.de-client{grid-template-columns:1fr}}
+@media(max-width:480px){.de-file>div{grid-template-columns:1fr}}

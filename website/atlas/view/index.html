@@ -14,6 +14,8 @@ button,select,a{font:inherit;color:inherit}button,select{border:0;background:var
 .icon{width:32px;height:32px;min-height:32px;display:grid;place-items:center;padding:0;flex:none}.icon svg{width:16px;height:16px}.maplink{background:var(--fill);border-radius:50%;text-decoration:none}
 #status{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));font-size:11px;color:var(--muted);pointer-events:none;background:var(--glass);padding:3px 6px;border-radius:4px}
 #status:empty{display:none}
+#grid{outline:none}
+#said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #dateFilter{font-size:11px;min-height:28px;background:transparent;color:var(--muted)}
 #dateFilter[hidden]{display:none}
 @media(pointer:coarse){.row select,#formSearch{font-size:16px}}
@@ -41,7 +43,7 @@ button,select,a{font:inherit;color:inherit}button,select{border:0;background:var
  #filters .family small{font-size:11px;margin:0;font-variant-numeric:tabular-nums}
 }
 @media(max-width:350px){#filters .family{padding:0;font-size:10px}#filters .family small{font-size:10px}}
-#pick{flex:1 1 auto;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:8px}#pick[hidden],.row[hidden]{display:none}#pickText{margin:0;min-width:0;display:grid;font-size:12px;color:var(--muted)}#pickText b{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pick{flex:1 1 auto;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:8px}#pick[hidden],#filters[hidden],.row[hidden]{display:none}#pickText{margin:0;min-width:0;display:grid;font-size:12px;color:var(--muted)}#pickText b{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #formSearch{flex:1 1 140px;min-width:0;width:170px;height:32px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:0 8px}
 @media(max-width:600px){#formSearch{flex-basis:100%;height:34px}}
 #formSearch:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
@@ -56,7 +58,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 button:hover{background:light-dark(#dcdddb,#323337)}
 @media(min-width:601px){button,select,.icon,.family,#formSearch{min-height:38px}.icon{width:38px}.family{font-size:13px}}
 </style></head><body>
-<canvas id="grid" aria-label="Pannable atlas of rock art forms"></canvas>
+<canvas id="grid" tabindex="0" role="application" aria-label="Forms. The arrow keys go from form to form, Enter opens one, plus and minus zoom."></canvas>
+<p id="said" role="status"></p>
 <div id="status" role="status">Loading forms …</div>
 <div class="panel glass" id="panel">
 <div class="row" id="filters" aria-label="Motif filters"></div><div class="row" id="pick" hidden><p id="pickText"></p><span style="display:flex;gap:4px;flex:none"><button class="icon" id="pickVec" aria-label="Open in vector library" title="Open in vector library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 17v2a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-2"/></svg></button><button class="icon" id="pickMap" aria-label="Show on map" title="Show on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button></span></div>
@@ -71,8 +74,8 @@ button:hover{background:light-dark(#dcdddb,#323337)}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),cv=$('grid'),ctx=cv.getContext('2d'),nf=new Intl.NumberFormat('en-GB');
-const FAM=['unclassified / fragment','human','boat','animal','symbol'],ORDER=[3,1,2,4,0];
-const SHORT=['fragment','human','boat','animal','symbol'];const compact=n=>n>=1000?(n/1000).toFixed(1)+'k':nf.format(n);
+const FAM=['no name','human','boat','animal','symbol'],ORDER=[3,1,2,4,0];
+const SHORT=['no name','human','boat','animal','symbol'];const compact=n=>n>=1000?(n/1000).toFixed(1)+'k':nf.format(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const siteLabel = s => (s || 'Unnamed site')
   .replace(/^Enligt AB Flygtrafik Bengtsfors: "Tanum Vitlycke hällristn\. vid stugan Bohuslän"\.$/,'Tanum Vitlycke, rock carving by the cottage, Bohuslän')
@@ -149,7 +152,7 @@ function arrange(first=false){
  const prev=anchor(),saved=first?session.get(CAMKEY,null):null;
  const [,xs,ys]=ARRANGE[$('arrange').value],a=all.filter(a=>inScope(a)&&active[a.r[6]]&&inTime(a)).sort((a,b)=>xs(a)-xs(b)||a.i-b.i);
  rows=Math.max(1,Math.ceil(Math.sqrt(a.length/Math.max(.65,Math.min(2.2,W/Math.max(1,usableH()))))));
- columns=Math.max(1,Math.ceil(a.length/rows));items=[];
+ columns=Math.max(1,Math.ceil(a.length/rows));items=[];here=null;
  for(let j=0;j<columns;j++)items.push(a.slice(j*rows,(j+1)*rows).sort((a,b)=>ys(a)-ys(b)||a.i-b.i));
  $('status').textContent=terms.length?(a.length?nf.format(a.length)+(a.length===1?' form':' forms'):'No matching forms'):(a.length?(scope?nf.format(a.length)+(a.length===1?' form in group':' forms in group'):''):'No forms');stopMomentum();
  let z=cam.z,u=columns*cell/2,v=rows*cell/2;
@@ -184,7 +187,7 @@ function draw(){
  if(g<(isMobile?8:4)){
   const d=Math.max(1,g*.6),marks=colors.map(()=>new Path2D()),faint=colors.map(()=>new Path2D());
   for(let j=c0;j<=c1;j++)for(let k=r0;k<=r1;k++){const a=items[j]?.[k];if(!a)continue;(sel&&sel!==a?faint:marks)[a.r[6]].rect(x+(j+.5)*c-d/2,y+(k+.5)*c-d/2,d,d)}
-  colors.forEach((col,f)=>{ctx.fillStyle=col;ctx.globalAlpha=.22;ctx.fill(faint[f]);ctx.globalAlpha=1;ctx.fill(marks[f])});
+  colors.forEach((col,f)=>{ctx.fillStyle=col;ctx.globalAlpha=.22;ctx.fill(faint[f]);ctx.globalAlpha=1;ctx.fill(marks[f])});ring(x,y,c,ink);
   return;
  }
  let last='';
@@ -197,7 +200,7 @@ function draw(){
   else if(MAX_SPRITES>0&&g<25)ctx.drawImage(sprite(a,color,g<12?20:48),left,top,g,g);
   else{if(color!==last){ctx.fillStyle=last=color}ctx.setTransform(D*g/100,0,0,D*g/100,D*left,D*top);ctx.fill(sh,'evenodd');ctx.setTransform(D,0,0,D,0,0)}
  }
- ctx.globalAlpha=1;if(want.size){for(const p of want)queuePage(p);want.clear()}
+ ring(x,y,c,ink);ctx.globalAlpha=1;if(want.size){for(const p of want)queuePage(p);want.clear()}
 }
 // Every form starts as a light silhouette; full tracings arrive on demand only when zoomed in close, with bounded concurrency and LRU eviction.
 const want=new Set(),shardLru=new Map(),shardQueue=[];let inFlight=0,byIndex=[];
@@ -272,7 +275,28 @@ function pick(a){sel=a&&a!==sel?a:null;$('pick').hidden=!sel;$('filters').hidden
 $('pickVec').addEventListener('click',()=>{if(!sel)return;const href='/vectors/?q='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 $('pickMap').addEventListener('click',()=>{if(!sel)return;const href='/?figure='+encodeURIComponent(sel.r[17]);if(embedded)parent.postMessage({type:'ha:navigate',href},location.origin);else location.href=href});
 $('searchToggle').addEventListener('click',()=>{const panel=$('panel');const open=panel.classList.toggle('searching');$('searchToggle').setAttribute('aria-expanded',String(open));if(open){search.focus()}else if(search.value){clearTimeout(searchTimer);setSearch('');filters();arrange(true);writeLink()}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)pick(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){pick(null);cv.focus({preventScroll:true})}});
+// The same with the keyboard: the arrows go from form to form, Enter opens one, plus and minus zoom.
+let here=null;
+function go(j,k){
+ j=Math.max(0,Math.min(columns-1,j));k=Math.max(0,Math.min(items[j].length-1,k));here=[j,k];
+ const z=Math.max(cam.z,.7),c=cell*z,h=usableH();
+ if(z!==cam.z)cam={x:W/2-(j+.5)*c,y:h/2-(k+.5)*c,z};
+ const x=cam.x+j*c,y=cam.y+k*c;cam.x+=Math.max(0,8-x)+Math.min(0,W-8-x-c);cam.y+=Math.max(0,8-y)+Math.min(0,h-8-y-c);
+ const r=items[j][k].r;$('said').textContent=[siteLabel(r[4]).split(' / ')[0],countries[r[3]],FAM[r[6]],dateSpan(r[13],r[14])].filter(Boolean).join(', ');
+ stopMomentum();render();
+}
+function ring(x,y,c,ink){if(!here||!cv.matches(':focus-visible'))return;const s=Math.max(c,16);ctx.globalAlpha=1;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.strokeRect(x+(here[0]+.5)*c-s/2+1,y+(here[1]+.5)*c-s/2+1,s-2,s-2)}
+cv.addEventListener('blur',render);
+cv.addEventListener('keydown',e=>{
+ const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(e.ctrlKey||e.metaKey||e.altKey||!items.length||!(step||['Enter','+','=','-'].includes(e.key)))return;
+ e.preventDefault();
+ const c=cell*cam.z,m=center(),[j,k]=here||[Math.floor((m.x-cam.x)/c),Math.floor((m.y-cam.y)/c)];
+ if(step)return here?go(j+step[0],k+step[1]):go(j,k);
+ if(e.key==='Enter'){if(!here)return go(j,k);pick(items[j][k]);if(sel)$('pickVec').focus();return}
+ zoom(cam.x+(j+.5)*c,cam.y+(k+.5)*c,e.key==='-'?1/1.4:1.4);
+});
 addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;if(scope)return;e.preventDefault();if(sel)pick(null);$('panel').classList.add('searching');$('searchToggle').setAttribute('aria-expanded','true');search.focus()});
 function release(e,cancelled=false){
  if(!pointers.has(e.pointerId))return;

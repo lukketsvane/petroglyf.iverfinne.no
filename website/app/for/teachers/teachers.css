@@ -1,0 +1,57 @@
+/* One long ship with two others on each side of it. On a phone they stand below it. */
+.te-ships li:first-child{grid-column:1/-1}
+.te-ships li small{color:inherit}
+@media(min-width:821px){
+  .te-ships .rd-stand{grid-template-columns:1fr 2.6fr 1fr;gap:20px 34px}
+  .te-ships li:first-child{grid-area:1/2/3/3;align-self:center}
+  .te-ships li:first-child svg{height:170px}
+}
+@media(max-width:820px){.te-ships .rd-stand{row-gap:14px}}
+.te-under{text-wrap:balance}
+.te-jump a{padding:8px 0}
+
+/* A rock seen from the water: the ship at the edge of the old sea, and the sea of today far below. */
+.te-rise{position:relative;max-width:690px;height:220px;margin:20px 0 26px;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3}
+.te-rise svg{width:150px;height:72px;margin:10px 0 0 15%}
+.rd .te-rise p{position:absolute;inset:82px 0 0;max-width:none;margin:0;padding:8px 14px;border-top:2px dashed #1d1c1a;background:rgba(190,217,230,.62);color:#1d1c1a}
+.rd .te-rise p+p{inset:auto 0 0;border:0;background:#2b4d5f;color:#fff}
+
+.te-print{border:0;font-family:inherit;cursor:pointer}
+
+/* The sheet to print, in millimetres of paper. On the page it stands in a smaller scale. */
+.te-sheet{--scale:.4157;display:flex;gap:clamp(10px,2vw,22px);margin:22px 0 24px}
+@media(max-width:1099px){.te-sheet{--scale:.255}}
+@media(min-width:740px) and (max-width:820px){.te-sheet{--scale:.4157}}
+@media(max-width:459px){.te-sheet{--scale:.214}}
+@media(max-width:385px){.te-sheet{--scale:.197}}
+@media(max-width:358px){.te-sheet{--scale:.171}}
+.te-side{flex:none;width:calc(210mm*var(--scale));height:calc(297mm*var(--scale));background:#fff;color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 22px rgba(0,0,0,.16)}
+.te-side>div{box-sizing:border-box;width:210mm;height:297mm;padding:15mm;transform:scale(var(--scale));transform-origin:0 0;font-size:4.2mm;line-height:1.35}
+.te-side .te-ask{max-width:none;margin:0 0 7mm;font-size:7.4mm;line-height:1.2;font-weight:650;letter-spacing:-.02em}
+.te-ask span+span{margin-left:.7em}
+.te-side .te-twelve{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 9mm;margin:0;padding:0;list-style:none}
+.te-side .te-twelve li{max-width:none;margin:0}
+.te-twelve a{display:block;position:relative;text-decoration:none}
+.te-twelve b{position:absolute;font-size:5mm;line-height:1}
+.te-twelve svg{width:42mm;height:36mm;margin:0 auto}
+.te-twelve i{display:block;height:9mm;border-bottom:.25mm solid #888}
+.te-side table{width:100%;border-collapse:collapse;text-align:left}
+.te-side :is(td,th){padding:1mm 2.5mm 1mm 0;border-bottom:.25mm solid #aaa;font-weight:400}
+.te-side tbody :is(td,th){height:15.5mm}
+.te-side tbody :is(th,td:nth-child(3)){font-weight:650}
+.te-side td:last-child{white-space:nowrap}
+.te-side td svg{width:22mm;height:13.5mm}
+.te-side .te-foot{max-width:none;margin:5mm 0 0}
+.rd .te-side :focus-visible{outline:1.5mm solid #9f341d}
+
+/* Only the sheet goes to the printer. The rules ask for the sheet, because styles stay when the visitor goes on to another page. */
+@page te{size:A4;margin:15mm}
+@media print{
+  :root:has(.te-sheet){color-scheme:light}
+  body:has(.te-sheet) :not(:has(.te-sheet),.te-sheet,.te-sheet *){display:none!important}
+  :is(html,body,body *):has(.te-sheet){display:block;position:static;width:auto;height:auto;max-width:none;margin:0;padding:0;overflow:visible;background:none;animation:none}
+  .te-sheet{display:block;margin:0}
+  .te-side{page:te;width:auto;height:auto;box-shadow:none}
+  .te-side+.te-side{break-before:page}
+  .te-side>div{width:auto;height:auto;padding:0;transform:none}
+}

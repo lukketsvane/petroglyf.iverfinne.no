@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { MEMORY as FRONT } from './front/front.mjs';
+import { TITLE } from './site.mjs';
 
 // One persistent frame for every view: the tab row stays on top and the map
 // (with its form explorer) stays mounted, so switching views never reloads data.
@@ -11,8 +13,9 @@ const TABS = [
   ['forms', '/view/', 'Forms', 'M3 3h7v7H3zM14 6.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0zM6.5 13l4 8h-8zM13 17.5l4.5-4.5 4.5 4.5-4.5 4.5z'],
   ['reconstructions', '/reconstructions/', 'Reconstructions', 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'],
   ['catalogue', '/catalogue/', 'Catalogue', 'M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11'],
-  ['vectors', '/vectors/', 'Vectors', 'M4 17C4 9 9 4 17 4M2 17h4v4H2zM17 2h4v4h-4zM10 15l5-5 5 2 2 10-10-2zM16 16l6 6'],
+  ['vectors', '/vectors/', 'Drawings', 'M4 17C4 9 9 4 17 4M2 17h4v4H2zM17 2h4v4h-4zM10 15l5-5 5 2 2 10-10-2zM16 16l6 6'],
   ['research', '/research/', 'Research', 'M12 6c-3-2-6-2.5-10-2v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v15'],
+  ['about', '/about/', 'About', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5.5M12 7.5v.1'],
 ];
 const MEMORY = 'petroglyf.tabs.v1';
 const trim = path => (path || '/').replace(/\/+$/, '') || '/';
@@ -24,6 +27,7 @@ const sectionOf = path => {
   if (p === '/catalogue') return 'catalogue';
   if (p.startsWith('/vectors')) return 'vectors';
   if (p === '/research' || p === '/levin' || p.startsWith('/levin/')) return 'research';
+  if (p === '/about' || p.startsWith('/for/')) return 'about';
   return null;
 };
 const remembered = () => { try { return JSON.parse(sessionStorage.getItem(MEMORY)) || {}; } catch { return {}; } };
@@ -41,7 +45,7 @@ export default function Shell({ atlas, children }) {
   useEffect(() => {
     if (onAtlas) {
       setBooted(true);
-      document.title = section === 'forms' ? 'Petroglyf | Form Explorer' : 'Petroglyf | Rock Art Atlas';
+      document.title = section === 'forms' ? 'Petroglyf | Form Explorer' : TITLE;
     }
     document.documentElement.dataset.view = section || '';
     // The map engine reads this on boot and reacts to later route changes.
@@ -59,28 +63,32 @@ export default function Shell({ atlas, children }) {
   // Remember where each tab was left, so returning to it resumes there.
   const leave = (e, name) => {
     if (name === section) {
-      if (section !== 'research' || trim(pathname) === '/research') e.preventDefault();
+      if (trim(pathname) === trim(TABS.find(([tab]) => tab === name)[1]) || !['research', 'about'].includes(name)) e.preventDefault();
       return;
     }
-    if (!section || section === 'map' || section === 'research') return;
+    if (!section || ['map', 'research', 'about'].includes(section)) return;
     const hasQuery = new URLSearchParams(location.search).has('q');
     const search = section === 'forms' && !hasQuery ? '' : location.search;
     const next = { ...remembered(), [section]: location.pathname + search };
     try { sessionStorage.setItem(MEMORY, JSON.stringify(next)); } catch {}
     setHrefs(next);
   };
+  // The name leads to the front page with its drawing pad, also for those who have closed the pad before.
+  const home = () => { try { localStorage.setItem(FRONT, 'open'); } catch {} dispatchEvent(new Event('petroglyf:home')); };
   return <>
-    {!onAtlas && <a className="pg-skip" href="#pg-main">Skip to content</a>}
+    {section !== 'forms' && <a className="pg-skip" href="#pg-main">Skip to content</a>}
     <nav className="pg-bar" aria-label="Atlas views">
-      <span className="pg-name"><img src="/icons/icon-192.png" width="32" height="32" alt=""/>Petroglyf</span>
-      {TABS.map(([name, href, label, path]) => <Link key={name} href={name === 'research' ? href : hrefs[name] || href}
+      <Link className="pg-name" href="/" prefetch={false} onClick={home} title="Front page"><img src="/icons/icon-192.png" width="32" height="32" alt=""/>Petroglyf</Link>
+      {TABS.map(([name, href, label, path]) => <Link key={name} href={hrefs[name] || href}
         prefetch={false} onClick={e => leave(e, name)} aria-label={name === 'reconstructions' ? 'Relief reconstructions' : label} title={label}
         aria-current={section === name ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
         {name === 'reconstructions' ? <><span className="pg-long">{label}</span><span className="pg-short">Relief</span></> : label}
       </Link>)}
     </nav>
-    <div className="pg-atlas" data-active={onAtlas}>{booted && atlas}</div>
+    {section === 'forms' && <h1 className="pg-unseen">Forms</h1>}
+    <div className="pg-atlas" role={section === 'forms' ? 'main' : undefined} data-active={onAtlas}>{booted && atlas}</div>
+    {section === 'map' && children}
     {!onAtlas && <div className="pg-page" id="pg-main" tabIndex={-1}>{children}</div>}
   </>;
 }

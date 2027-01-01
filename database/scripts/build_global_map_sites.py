@@ -8,6 +8,8 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +19,21 @@ OUT_PATH = ROOT / "website" / "atlas" / "global-sites.json"
 # metadata.json.gz families: ['', 'scene_or_unclassified', 'human', 'animal', 'symbol', 'vessel']
 # atlas FAM order: 0=unclassified, 1=human, 2=boat, 3=animal, 4=symbol
 FAM_MAP = {0: 0, 1: 0, 2: 1, 3: 3, 4: 4, 5: 2}
+PAGE = re.compile(r" \(p\. \d[^()]*\)|, p\. \d[^()]*(?=\))")
+
+
+def shared_name(names: Counter[str]) -> str:
+    """The longest beginning of a name that at least half of the drawings at a point share.
+
+    One point can stand for a whole mountain: 1,765 drawings from 81 named sites hang on one point in the Brandberg.
+    """
+    begins: Counter[str] = Counter()
+    for name, n in names.items():
+        words = name.split(" ")
+        for i in range(len(words)):
+            begins[" ".join(words[: i + 1])] += n
+    best = max((part for part, n in begins.items() if 2 * n >= names.total()), key=len, default="")
+    return best if best in names else re.sub(r"\s*\([^)]*$", "", best).rstrip(" ,/—&-")
 
 
 def main() -> None:
@@ -48,7 +65,7 @@ def main() -> None:
                 "lat": round(lat, 4),
                 "lng": round(lng, 4),
                 "c": country,
-                "site": site,
+                "names": Counter(),
                 "region": region,
                 "n": 0,
                 "fam_mask": 0,
@@ -57,8 +74,7 @@ def main() -> None:
             }
             by_coord[key] = rec
         rec["n"] += 1
-        if not rec["site"] and site:
-            rec["site"] = site
+        rec["names"][PAGE.sub("", site)] += 1
         if not rec["region"] and region:
             rec["region"] = region
         f_idx = FAM_MAP.get(v[3], 0)
@@ -68,6 +84,8 @@ def main() -> None:
         if isinstance(v[8], (int, float)) and math.isfinite(v[8]):
             rec["to"] = max(rec["to"], v[8])
 
+    for r in by_coord.values():
+        r["site"] = shared_name(r["names"])
     rows = [
         [
             r["lat"],

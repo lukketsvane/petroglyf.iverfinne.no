@@ -1,0 +1,51 @@
+/* The picture is the file that the lines below it drew, links and all. */
+.da-ships{padding:clamp(18px,3vw,34px) clamp(12px,4vw,48px)}
+.da-ships>svg{width:100%;max-width:1080px;height:auto;margin:0 auto}
+.da-ships svg svg{mix-blend-mode:normal}
+/* A finger can hit the whole box of a ship. Firefox does not know that, and gets a wide rim round the ship that is never painted. */
+.da-ships a{pointer-events:bounding-box}
+.da-ships path{stroke-width:80;pointer-events:all}
+.da-ships a:is(:hover,:focus-visible){fill:#1d1c1a}
+.da-ships a:focus-visible{outline-width:6px;outline-offset:9px}
+
+.da-page :is(p,dd){text-wrap:pretty}
+/* Everything in a box has one width. */
+.da-page .rd-copy{box-sizing:border-box}
+.da-page .rd-part :is(details,dl,ul){box-sizing:border-box;max-width:690px}
+
+.da-code .rd-copy{position:relative;display:block;max-width:none;padding:0}
+.da-code p{max-width:none;padding:15px 18px;overflow-x:auto;white-space:pre;overflow-wrap:normal;font:.8125rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.da-page code{font:.92em/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.da-page .da-code code{font:inherit}
+.da-code button{position:absolute;top:10px;right:10px}
+.da-more .da-code p{padding-top:58px}
+
+/* One row, and the outline it is about. */
+.da-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 44px;align-items:center;max-width:690px;margin:22px 0 18px}
+.da-row svg{width:100%;height:auto}
+.da-row dl{display:grid;gap:3px;margin:0;font:.8125rem/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.da-row div{display:grid;grid-template-columns:7.4em 1fr;gap:14px}
+.da-row dt{color:var(--pg-muted)}
+.da-row dd{margin:0}
+
+/* How many rows have a hole, on a track as long as the table. */
+.da-missing{display:grid;gap:9px;margin:16px 0 20px}
+.da-missing div{display:grid;grid-template-columns:6.6em 1fr;gap:14px;align-items:center}
+.da-missing dd{display:grid;grid-template-columns:1fr 4.6em;gap:14px;align-items:center;margin:0;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.da-page dl a{display:inline-block;margin:-10px 0;padding:10px 0}
+.da-missing i{--bar:light-dark(#9f341d,#e8775b);height:16px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--bar) 15%,transparent)}
+.da-missing i::before{content:"";display:block;width:calc(var(--share)*100%);height:100%;border-radius:0 4px 4px 0;background:var(--bar)}
+
+.da-more{margin:0 0 14px}
+.da-more summary{padding:8px 0;font-weight:600;cursor:pointer}
+.da-columns{display:grid;gap:14px;margin:12px 0 22px}
+.da-columns div{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:4px 18px}
+.da-columns dt{font:600 .875rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.da-columns dd{margin:0;font-size:.9375rem;line-height:1.5}
+.da-columns code{display:block;margin-top:3px;font-size:.8125rem;color:var(--pg-muted);overflow-wrap:anywhere}
+
+.da-page .rd-part .da-files{display:grid;gap:8px;margin:-8px 0 22px;padding:0;list-style:none}
+.rd .da-files li{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;align-items:baseline;max-width:none;margin:0}
+.da-files a{padding:8px 0 7px;font-weight:600;overflow-wrap:anywhere}
+.da-files span{flex:0 0 100%}
+@media(max-width:480px){.da-row,.da-columns div{grid-template-columns:1fr}}

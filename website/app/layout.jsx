@@ -1,25 +1,12 @@
 import Atlas from './atlas';
+import {pageMeta} from './share.mjs';
 import Shell from './shell';
+import {SITE, TITLE} from './site.mjs';
 import './shell.css';
 
-const description = 'An atlas of rock-art forms, their archaeological contexts, vector reconstructions and morphological research.';
 export const metadata = {
-  metadataBase: new URL('https://petroglyf.iverfinne.no'),
-  title: 'Petroglyf | Rock Art Atlas',
-  description,
-  openGraph: {
-    type: 'website',
-    siteName: 'Petroglyf',
-    title: 'Petroglyf | Rock Art Atlas',
-    description,
-    images: [{ url: '/icons/icon-512.png', width: 512, height: 512, alt: 'Petroglyf' }],
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Petroglyf | Rock Art Atlas',
-    description,
-    images: ['/icons/icon-512.png'],
-  },
+  metadataBase: new URL(SITE),
+  ...pageMeta(TITLE, 'Draw something and see where people carved it. More than 100,000 drawings of rock carvings and paintings, free to search, with their places on a map.', 'home'),
   appleWebApp: { capable: true },
   formatDetection: { telephone: false },
 };
@@ -34,5 +21,5 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body><Shell atlas={<Atlas kind="map" />}>{children}</Shell></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><Shell atlas={<Atlas kind="map" />}>{children}</Shell></body></html>;
 }

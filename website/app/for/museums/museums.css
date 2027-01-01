@@ -1,0 +1,26 @@
+/* The visitor's own place, sent to the page with all the drawings. */
+.mu-find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;max-width:560px;margin:16px 0 26px}
+.mu-find label{grid-column:1/-1;font-size:.875rem;font-weight:600}
+.mu-find input{height:48px;min-width:0;box-sizing:border-box;padding:0 14px;border:1px solid light-dark(rgba(0,0,0,.45),rgba(255,255,255,.5));border-radius:7px;background:var(--pg-surface);color:inherit;font:inherit}
+.mu-find button{height:48px;padding:0 18px;border:0;border-radius:7px;background:var(--pg-ink);color:light-dark(#fff,#000);font-family:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+
+.mu-places{columns:2;column-gap:44px;max-width:560px;margin:0 0 22px;padding:0;list-style:none}
+.mu-places li{border-bottom:1px solid var(--pg-edge);break-inside:avoid}
+.rd .mu-places li+li{margin:0}
+.mu-places a{display:flex;gap:8px;align-items:center;min-height:42px;text-decoration:none}
+.mu-places span{text-decoration:underline;text-decoration-color:inherit}
+.mu-places b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+
+.mu-heads>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px);max-width:520px}
+.mu-heads a{font-size:.9375rem;line-height:1.35;text-wrap:balance}
+.rd .mu-heads svg{overflow:hidden;width:100%;height:auto;aspect-ratio:1;margin-bottom:10px;background:var(--pg-surface)}
+
+/* Norway has the accent colour, because the filter above keeps its points. */
+.mu-dots svg{width:100%;max-width:400px;height:auto}
+.mu-dots path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.mu-dots .NO path{stroke:var(--pg-accent)}
+.mu-dots text{font-size:12px;font-weight:600}
+.mu-dots .NO text{fill:var(--pg-accent)}
+.mu-dots tspan{font-weight:400;font-variant-numeric:tabular-nums}
+
+@media(max-width:480px){.mu-places{columns:1}.mu-find{grid-template-columns:1fr}.mu-dots text{font-size:13.4px}}

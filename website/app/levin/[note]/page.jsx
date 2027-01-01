@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { marked } from 'marked';
 import '../levin.css';
 import './note.css';
+import { pageMeta } from '../../share.mjs';
 
 const notes = {
   'report': 'Report on both rounds',
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { note } = await params;
-  return { title: notes[note] + ' | Petroglyf' };
+  return pageMeta(notes[note] + ' | Petroglyf', notes[note] + ', a note to the study Petroglyphs as minds.', 'research');
 }
 
 export default async function Note({ params }) {

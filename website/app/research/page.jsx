@@ -2,12 +2,13 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import Link from 'next/link';
-import SimilarityPairs from './similarity-pairs';
-import {englishPlace} from '../vectors/english-labels.mjs';
+import {drawing,mapFigures} from '../library';
 import {imageLayouts} from '../vectors/image-layout.mjs';
+import {pageMeta} from '../share.mjs';
+import {MAKER} from '../site.mjs';
 import './research.css';
 
-export const metadata = {title:'Petroglyf | Research',description:'Explore the geometry, composition and evidence of documented rock art.'};
+export const metadata = pageMeta('Petroglyf | Research','The files behind Petroglyf, and what we have measured in the drawings, with how far to trust it.','research');
 
 const read = (...path) => JSON.parse(readFileSync(join(process.cwd(),...path),'utf8'));
 const readGz = (...path) => JSON.parse(gunzipSync(readFileSync(join(process.cwd(),...path))).toString('utf8'));
@@ -16,23 +17,6 @@ const percent = n => Math.round(n*100)+'%';
 const github = 'https://github.com/lukketsvane/petroglyf.iverfinne.no';
 const evidence = name => github+'/blob/main/database/research/results/'+name+'-20261202.json';
 const regionNames = new Intl.DisplayNames(['en'], {type: 'region'});
-const FAMILY_MAP = {
-  animal: 'animal',
-  human: 'human',
-  vessel: 'vessel',
-  ship: 'vessel',
-  boat: 'vessel',
-  symbol: 'symbol',
-  scene_or_unclassified: 'scene_or_unclassified',
-  unclassified: 'scene_or_unclassified'
-};
-const FAMILY_LABELS = {
-  animal: 'Animal',
-  human: 'Human',
-  vessel: 'Boat',
-  symbol: 'Symbol',
-  scene_or_unclassified: 'Unclassified'
-};
 const lookupDict = (list, idx) => Number.isInteger(idx) && idx >= 0 && Array.isArray(list) ? (list[idx] || '') : '';
 const formatCountry = code => {
   if (!code || code === 'NON_NORDIC' || !/^[A-Z]{2}$/.test(code)) return '';
@@ -48,13 +32,22 @@ const formatToken = value => {
 };
 const normalizeFillRule = rule => rule === 'nonzero' ? 'nonzero' : 'evenodd';
 
+// Pairs picked by eye among the closest outlines from two countries. What they show is read off the drawings themselves.
+const ALIKE = [
+  ['Two boats','whitesea-rav1938-pl08-006','aspeberget-moyano-e4f9235561'],
+  ['Two hands','manp1-t010-02','norway-onsoy2000-p091-01'],
+  ['Two birds','baikal-okladnikov1974-p137-05','geghama-martirosyan1981-w6-p149-09'],
+  ['A ship and a goat','holmberg1848-p065-14','manp10-t017-04'],
+  ['A hand and a boat with its crew','manp5-t009-09','kola-kan12-p176-003'],
+  ['A tree and a stupa','kalbak-tash-kubarev-p224-01','manp7-t059-05']
+];
+
 export default function Page() {
-  const catalogue=read('atlas','figures.json');
-  const figures=catalogue.rows.length;
+  const catalogue=mapFigures();
   const excluded=read('atlas','excluded-figures.json'),review=read('atlas','review-figures.json');
   const pages=new Map();
   const families=[
-    {key:'fragment',name:'Unclassified',examples:['hr_40686f7c403d_019','hr_3f1bc44697e1_004','hr_42dfdadb0ae5_022']},
+    {key:'fragment',name:'No name',examples:['hr_40686f7c403d_019','hr_3f1bc44697e1_004','hr_42dfdadb0ae5_022']},
     {key:'human',name:'Human',examples:['hr_67329436c8ba_004','hr_2c6450b9a0b7_010','hr_3b44b4cc636d_006']},
     {key:'boat',name:'Boat',examples:['hr_7fa929c70d71_002','hr_638be77509e4_008','hr_bb50840c896b_002']},
     {key:'animal',name:'Animal',examples:['hr_2fd460cead1e_000','hr_9ac438d8f484_002','hr_bf11409de730_000']},
@@ -73,64 +66,15 @@ export default function Page() {
     }
   });
   const register=read('atlas','register.json').rows.length;
-  const scenes=read('atlas','scenes.json').scenes.length;
   const vectorIndex=read('public','vector-data','index.json');
   const vectorMeta=readGz('public','vector-data','metadata.json.gz');
   const similarityV4=read('..','database','research','results','vector-similarity-v4','summary.json');
-  const crossCorpusRaw=read('..','database','research','results','vector-similarity-v4','cross_corpus_matches.json');
   const persistence=read('..','database','research','results','form-persistence-20261202.json').summaries.overall;
   const structural=read('..','database','research','results','structural-atlas-20261202.json').overall;
   const human=read('..','database','research','results','human-morphospace-20261202.json');
 
   const recordById=new Map();
   for(const rec of vectorIndex.records||[])recordById.set(rec[0],rec);
-
-  const resolveSide=(id,matchGroup,matchCat,matchCountry,matchSite)=>{
-    const metaRow=vectorMeta.items?.[id];
-    const rec=recordById.get(id);
-    const metaCountry=lookupDict(vectorMeta.countries,metaRow?.[0]);
-    const countryCode=(matchCountry&&matchCountry!=='NON_NORDIC'&&/^[A-Z]{2}$/.test(matchCountry))
-      ? matchCountry
-      : (metaCountry&&metaCountry!=='NON_NORDIC'&&/^[A-Z]{2}$/.test(metaCountry)?metaCountry:'');
-    const familyRaw=lookupDict(vectorMeta.families,metaRow?.[3])||matchCat||'';
-    const family=FAMILY_MAP[familyRaw]||'scene_or_unclassified';
-    const rawClass=lookupDict(vectorMeta.classes,metaRow?.[4]);
-    const motifClass=(!rawClass||rawClass==='unclassified_motif'||rawClass==='unclassified'||rawClass==='non_motif_artifact')
-      ? ''
-      : rawClass.replace(/[_-]+/g,' ');
-    return {
-      id,
-      chunkIdx:rec?.[3],
-      countryCode,
-      country:formatCountry(countryCode),
-      site:englishPlace(matchSite||lookupDict(vectorMeta.sites,metaRow?.[2])||''),
-      family,
-      familyLabel:FAMILY_LABELS[family]||'Unclassified',
-      motifClass,
-      group:matchGroup||rec?.[2]||''
-    };
-  };
-
-  const matchRows=(Array.isArray(crossCorpusRaw)?crossCorpusRaw:(crossCorpusRaw?.matches||[]))
-    .filter(m=>m?.id_a&&m?.id_b&&recordById.has(m.id_a)&&recordById.has(m.id_b))
-    .slice()
-    .sort((a,b)=>(a.rank??1e9)-(b.rank??1e9)||(b.combined_sim??0)-(a.combined_sim??0))
-    .map((m,idx)=>{
-      const a=resolveSide(m.id_a,m.group_a,m.category_a,m.country_a,m.site_a);
-      const b=resolveSide(m.id_b,m.group_b,m.category_b,m.country_b,m.site_b);
-      const crossCountry=Boolean(a.countryCode&&b.countryCode&&a.countryCode!==b.countryCode);
-      return {
-        rank:m.rank??(idx+1),
-        sim:m.combined_sim??m.cosine_sim??0,
-        cosine:typeof m.cosine_sim==='number'?m.cosine_sim:null,
-        softIou:typeof m.soft_iou==='number'?m.soft_iou:null,
-        chamfer:typeof m.chamfer_sim==='number'?m.chamfer_sim:null,
-        crossCountry,
-        families:a.family===b.family?[a.family]:[a.family,b.family],
-        a,
-        b
-      };
-    });
 
   const chunkCache=new Map();
   const svgOf=side=>{
@@ -142,47 +86,6 @@ export default function Page() {
     }
     return chunkCache.get(cIdx)[side.id]||null;
   };
-  const cross2=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);
-  const solidity=d=>{
-    const subs=String(d).split(/(?=M)/).map(s=>(s.match(/-?\d*\.?\d+/g)||[]).map(Number)).map(n=>{const pts=[];for(let i=0;i+1<n.length;i+=2)pts.push([n[i],n[i+1]]);return pts;}).filter(p=>p.length>=3);
-    if(!subs.length)return 0;
-    const area=pts=>Math.abs(pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
-    const all=subs.flat().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-    const hull=[];
-    for(const p of all){while(hull.length>=2&&cross2(hull[hull.length-2],hull[hull.length-1],p)<=0)hull.pop();hull.push(p);}
-    const lower=hull.length+1;
-    for(let i=all.length-2;i>=0;i--){const p=all[i];while(hull.length>=lower&&cross2(hull[hull.length-2],hull[hull.length-1],p)<=0)hull.pop();hull.push(p);}
-    hull.pop();
-    const hullArea=area(hull);
-    if(!hullArea)return 0;
-    return Math.max(...subs.map(area))/hullArea;
-  };
-  const isBlob=side=>{const s=svgOf(side);return !s||solidity(s[1])>0.9;};
-  const usable=matchRows.filter(p=>!(isBlob(p.a)&&isBlob(p.b)));
-  const classified=p=>p.a.family!=='scene_or_unclassified'||p.b.family!=='scene_or_unclassified';
-  const chosen=[];
-  const picked=new Set();
-  const addPair=pair=>{
-    const key=pair.a.id+'--'+pair.b.id;
-    if(picked.has(key)||chosen.length>=24)return false;
-    picked.add(key);
-    chosen.push(pair);
-    return true;
-  };
-  const pairCountryCounts=new Map();
-  for(const tier of [usable.filter(classified),usable.filter(p=>!classified(p))]){
-    const cross=tier.filter(p=>p.crossCountry),same=tier.filter(p=>!p.crossCountry);
-    for(const p of cross){
-      if(chosen.length>=24)break;
-      const ck=[p.a.countryCode,p.b.countryCode].sort().join('-');
-      const seen=pairCountryCounts.get(ck)||0;
-      if(seen<2&&addPair(p))pairCountryCounts.set(ck,seen+1);
-    }
-    for(const p of cross)addPair(p);
-    for(const p of same)addPair(p);
-  }
-  chosen.sort((a,b)=>a.rank-b.rank);
-
   const toSvgTuple=raw=>[Array.isArray(raw[0])?raw[0].join(' '):String(raw[0]),String(raw[1]),normalizeFillRule(raw[2])];
   const placements=imageLayouts(readFileSync(join(process.cwd(),'public','vector-data','placements.csv'),'ascii'),recordById);
   const examples=[
@@ -190,23 +93,6 @@ export default function Page() {
     ['wood-martin-1887-332-2-1113-2232','Ryfad, Stone 2','County Fermanagh, Northern Ireland','Six cup and ring drawings spread across the illustration'],
     ['nordin-1911-155-1-231-673','Hägvide','Gotland, Sweden','Two ships with their keels facing each other']
   ];
-  const similarityPairs=chosen.map(pair=>{
-    const svgA=chunkCache.get(pair.a.chunkIdx)?.[pair.a.id];
-    const svgB=chunkCache.get(pair.b.chunkIdx)?.[pair.b.id];
-    if(!svgA||!svgB)return null;
-    return {
-      rank:pair.rank,
-      sim:pair.sim,
-      cosine:pair.cosine,
-      softIou:pair.softIou,
-      chamfer:pair.chamfer,
-      crossCountry:pair.crossCountry,
-      families:pair.families,
-      a:{id:pair.a.id,site:pair.a.site,country:pair.a.country,family:pair.a.family,familyLabel:pair.a.familyLabel,motifClass:pair.a.motifClass,group:pair.a.group,svg:toSvgTuple(svgA)},
-      b:{id:pair.b.id,site:pair.b.site,country:pair.b.country,family:pair.b.family,familyLabel:pair.b.familyLabel,motifClass:pair.b.motifClass,group:pair.b.group,svg:toSvgTuple(svgB)}
-    };
-  }).filter(Boolean);
-
   const countryCounts=new Map();
   const techniqueCounts=new Map();
   let documentedTechniques=0;
@@ -227,19 +113,24 @@ export default function Page() {
     .sort((a,b)=>b[1]-a[1])
     .map(([key,count])=>({key,name:formatToken(key),count}));
   const unspecifiedTechniques=Math.max(0,vectorIndex.total-documentedTechniques);
-  const simHeadingLabel=similarityV4.total_vectors===vectorIndex.total
-    ? number(similarityV4.total_vectors)+' published vectors'
-    : number(similarityV4.total_vectors)+'-vector study snapshot';
+  // Each number is the one the visitor meets after the click, with a plain line on what it counts.
   const metrics=[
-    ['forms',figures,'figure records','/view/'],
-    ['register',register,'Nordic register entries','/'],
-    ['scenes',scenes,'mapped compositions','/'],
-    ['vectors',vectorIndex.total,'downloadable SVGs','/vectors/']
+    ['drawings',vectorIndex.total,'drawings','/vectors/','Outlines in the library, of carvings and paintings.'],
+    ['countries',countryCounts.size,'countries and territories','#coverage','Each has at least one drawing. Some have only a few.'],
+    ['places',register,'places in the Nordic registers','/','Entries from Sweden, Norway, Finland and Denmark. All of them are on the map.']
+  ];
+  // The files made when the site is built. Column names are explained on the page for people who work with data.
+  const files=[
+    ['/data/petroglyf.xlsx','Excel workbook','To sort and filter in a spreadsheet.'],
+    ['/data/petroglyf-drawings.csv','Drawings as a table (CSV)','One line for each drawing: where it is from, its name and its date, as far as we know.'],
+    ['/data/petroglyf-nordic-places.geojson','Nordic places for a map (GeoJSON)','The register entries as points, for QGIS and other map programs.'],
+    ['/data/petroglyf-drawing-places.geojson','Places of the drawings for a map (GeoJSON)','Points that many drawings share. A point is a site or a region, never one carving.'],
+    ['/vector-data/tracings.zip','All the drawings (ZIP)','One SVG file for each drawing.']
   ];
   const studies=[
-    {name:'Persistence of enclosed space',image:'/form-persistence.png',href:'/form-persistence.png',result:'form-persistence',finding:percent(persistence.record_rates[0])+' of '+number(persistence.records)+' screened records contain enclosed space. '+percent(persistence.record_rates[2])+' retain it under 4% virtual dilation.',key:'persistence'},
-    {name:'Structural atlas',image:'/structural-atlas.png',href:'/structural-atlas.html',result:'structural-atlas',finding:number(structural.stable)+' of '+number(structural.records)+' screened forms retain their structural category across the tested perturbations.',key:'structure'},
-    {name:'Human morphospace',image:'/human-morphospace-glyphs.png',href:'/human-morphospace.html',result:'human-morphospace',finding:number(human.displayed)+' screened human-like forms compared by silhouette fill, adjusted reflection overlap and enclosures.',key:'human'}
+    {name:'Persistence of enclosed space',image:'/form-persistence.png',href:'/form-persistence.png',result:'form-persistence',finding:percent(persistence.record_rates[0])+' of '+number(persistence.records)+' Nordic figures that were checked have a closed hole inside the shape, and '+percent(persistence.record_rates[2])+' still have one after every line is thickened on each side by a fiftieth of the figure’s length.',key:'persistence'},
+    {name:'Structural atlas',image:'/structural-atlas.png',href:'/structural-atlas.html',result:'structural-atlas',finding:number(structural.stable)+' of '+number(structural.records)+' shapes stay the same kind (loop, fork, branching and so on) when the picture is made smaller or the line a little thicker.',key:'structure'},
+    {name:'Human morphospace',image:'/human-morphospace-glyphs.png',href:'/human-morphospace.html',result:'human-morphospace',finding:number(human.displayed)+' figures that look like people, set side by side by how solid they are, how alike their two halves are and how many holes they have.',key:'human'}
   ];
   return <main className="pg-research">
     <div className="pr-wrap">
@@ -255,6 +146,7 @@ export default function Page() {
           <span className="pr-kicker">Interactive study</span>
           <h2 id="study-title"><Link href="/levin/" prefetch={false}>Petroglyphs as minds</Link></h2>
           <p>A crack crosses the keel of a ship. Where would you make the next cut? Compare two records of a Danish carving, then try changing the curve of its hull.</p>
+          <p className="pr-byline">Written by {MAKER}, 2 December 2026. It has not been reviewed by others.</p>
           <div className="pr-actions">
             <Link href="/levin/" prefetch={false}>Explore the study <span aria-hidden="true">→</span></Link>
             <a href="/levin/petroglyphs-as-minds.pdf">Read the PDF · 11 pages</a>
@@ -262,13 +154,13 @@ export default function Page() {
         </div>
         <img src="/levin/figurar/engelstrup-grafikk.webp" alt="Two ships, crew marks and human figures at Engelstrup, Denmark."/>
       </section>
-      <div className="pr-heading pr-atlas"><h2>The atlas</h2><span>{countryCounts.size} countries and territories · {vectorIndex.groups.length} collections</span></div>
-      <div className="pr-counts" aria-label="Current web catalogue">
-        {metrics.map(([key,value,label,href])=><Link key={key} href={href} prefetch={false}><strong data-count={key}>{number(value)}</strong><span>{label}</span></Link>)}
+      <div className="pr-heading pr-atlas"><h2>What is here</h2></div>
+      <div className="pr-counts">
+        {metrics.map(([key,value,label,href,what])=><Link key={key} href={href} prefetch={false}><strong data-count={key}>{number(value)}</strong><span>{label}</span><small>{what}</small></Link>)}
       </div>
-      <p className="pr-note">A single carving can appear in several records. Some drawings show only part of a composition.</p>
+      <p className="pr-note">A drawing is not the same as a carving: one carving can have several drawings. <Link href="/about/" prefetch={false}>How the drawings were made and how far to trust them</Link></p>
       <section className="pr-section" aria-labelledby="motifs">
-        <div className="pr-heading"><h2 id="motifs">Browse by motif</h2><span>{number(families.reduce((sum,f)=>sum+f.count,0))} browsable form records</span></div>
+        <div className="pr-heading"><h2 id="motifs">Browse by motif</h2><span data-count="figures">{number(families.reduce((sum,f)=>sum+f.count,0))} figures from Nordic pictures</span></div>
         <div className="pr-families">
           {[3,1,2,4,0].map(i=>{
             const family=families[i];
@@ -310,7 +202,7 @@ export default function Page() {
         </div>
       </section>
       <section className="pr-section" aria-labelledby="findings">
-        <div className="pr-heading"><h2 id="findings">Findings</h2><span>2 December 2026 · research snapshots</span></div>
+        <div className="pr-heading"><h2 id="findings">Findings</h2><span>Measured on 2 December 2026</span></div>
         <div className="pr-studies">
           {studies.map(s=><article key={s.key}>
             <a className="pr-image" href={s.href} aria-label={s.name}><img src={s.image} alt="" loading="lazy" decoding="async"/></a>
@@ -319,34 +211,28 @@ export default function Page() {
             <a className="pr-evidence" href={evidence(s.result)}>Method &amp; evidence ↗</a>
           </article>)}
         </div>
-        <p className="pr-note">Measurements describe documented vector representations. They do not establish the age, meaning, authenticity or historical evolution of the carvings.</p>
+        <p className="pr-note">These measurements describe the drawings. They say nothing about the age, meaning or authenticity of the carvings.</p>
       </section>
       <section className="pr-section" aria-labelledby="similarity">
-        <div className="pr-heading"><h2 id="similarity">Vector similarity &amp; corpus walks</h2><span>{simHeadingLabel} · {similarityV4.group_count} collections · {similarityV4.countries_represented} countries and territories</span></div>
-        <div className="pr-studies pr-studies-two">
-          <article>
-            <a className="pr-image pr-image-light" href="/vector-similarity-matches.png" aria-label="Cross-corpus morphological matches"><img src="/vector-similarity-matches.png" alt="" loading="lazy" decoding="async"/></a>
-            <h3><a href="/vector-similarity-matches.png">Cross-corpus morphological matches</a></h3>
-            <p data-study="similarity-matches">{number(similarityV4.top1_cross_group_count)} drawings have their closest match in another collection. Browse the {number(similarityV4.cross_corpus_matches_count)} highest-ranked pairs in the data file.</p>
-            <div className="pr-downloads">
-              <a className="pr-evidence" href="/vector-similarity-matches.gif">Animated GIF preview</a>
-              <a className="pr-evidence" href={github+'/blob/main/database/research/results/vector-similarity-v4/cross_corpus_matches.json'}>Pairs JSON ↗</a>
-            </div>
-          </article>
-          <article>
-            <a className="pr-image pr-image-light" href="/vector-similarity-walks.png" aria-label="Nearest-neighbor corpus walks"><img src="/vector-similarity-walks.png" alt="" loading="lazy" decoding="async"/></a>
-            <h3><a href="/vector-similarity-walks.png">Nearest-neighbor corpus walks</a></h3>
-            <p data-study="similarity-walks">{similarityV4.embedding_dim}-D PCA silhouette embeddings ({percent(similarityV4.pca_explained_variance_ratio_sum)} variance explained) ordered via 2-opt walks (adjacent similarity {similarityV4.walks.entire_corpus.baseline_mean_adj_sim.toFixed(2)} → {similarityV4.walks.entire_corpus.optimized_mean_adj_sim.toFixed(2)}).</p>
-            <div className="pr-downloads">
-              <Link className="pr-evidence" href="/vectors/" prefetch={false}>Browse {number(vectorIndex.total)} vectors</Link>
-              <a className="pr-evidence" href={github+'/blob/main/database/research/results/vector-similarity-v4/summary.json'}>Metrics JSON ↗</a>
-            </div>
-          </article>
+        <div className="pr-heading"><h2 id="similarity">Drawings that look alike</h2><span>Six of the closest pairs from different countries</span></div>
+        <p>A program has compared the outlines of all <span data-study="similarity-walks">{number(similarityV4.total_vectors)}</span> drawings, and nothing else about them. Sometimes the closest outline is the same thing, carved far away. Sometimes it is something else entirely.</p>
+        <div className="pr-pairs">
+          {ALIKE.map(([what,...ids])=><figure key={what} className="pr-pair">
+            <figcaption>{what}</figcaption>
+            {ids.map(drawing).map(({id,box,d,rule,place,country})=><Link key={id} href={'/vectors/?inspect='+id} prefetch={false}>
+              <svg viewBox={box} aria-hidden="true"><path d={d} fillRule={rule} fill="currentColor"/></svg>
+              <span>{place}, {country}</span>
+            </Link>)}
+          </figure>)}
         </div>
-        <SimilarityPairs pairs={similarityPairs} />
+        <p>So a close match is a place to start looking. It does not tell us whether two carvers ever met. The closest match of <span data-study="similarity-matches">{number(similarityV4.top1_cross_group_count)}</span> drawings is in another collection, which can be another part of the same book.</p>
+        <div className="pr-downloads">
+          <Link href="/vectors/" prefetch={false}>Open a drawing and see the ones closest to it</Link>
+          <a href={github+'/blob/main/database/research/results/vector-similarity-v4/cross_corpus_matches.json'}>The {number(similarityV4.cross_corpus_matches_count)} closest pairs as a data file</a>
+        </div>
       </section>
       <section className="pr-section" aria-labelledby="coverage">
-        <div className="pr-heading"><h2 id="coverage">Global vector coverage</h2><span>{number(vectorIndex.total)} published vectors · {countryCounts.size} countries and territories</span></div>
+        <div className="pr-heading"><h2 id="coverage">Where the drawings come from</h2><span>{number(countryCounts.size)} countries and territories</span></div>
         <div className="pr-coverage">
           <div className="pr-cov-panel">
             <h3>Most represented countries and territories</h3>
@@ -393,19 +279,21 @@ export default function Page() {
       </section>
       <section className="pr-section" aria-labelledby="data">
         <div className="pr-heading"><h2 id="data">Data &amp; method</h2></div>
-        <p>The catalogue records observations. The vector library contains editable drawings. Use the record IDs to trace each finding back to its evidence.</p>
+        <p>Files you can open. <Link href="/for/data/#columns" prefetch={false}>What the columns mean</Link> and <Link href="/about/" prefetch={false}>how the drawings were made</Link>.</p>
         <div className="pr-links">
-          <a href={github+'/blob/main/database/docs/DATA_MODEL.md'}><strong>Data model</strong><span>Records, provenance and uncertainty</span></a>
+          {files.map(([href,name,what])=><a key={href} href={href} download><strong>{name}</strong><span>{what}</span></a>)}
+        </div>
+        <h3 className="pr-sub">For programmers</h3>
+        <div className="pr-links">
+          <a href={github+'/blob/main/database/docs/DATA_MODEL.md'}><strong>Data model</strong><span>How sources and doubt are written down</span></a>
           <a href={github+'/blob/main/database/docs/DATABASE_WORKFLOW.md'}><strong>Workflow</strong><span>Tracing, integration and review</span></a>
           <a href="https://huggingface.co/datasets/lukketsvane/petroglyf"><strong>Hugging Face</strong><span>Earlier dataset snapshot</span></a>
           <a href={github}><strong>Repository</strong><span>Code, methods and research results</span></a>
           <a href="https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2"><strong>Figma</strong><span>Editable reconstructions and review workspace</span></a>
-          <a href={github+'/tree/main/database/research/results'}><strong>Research results</strong><span>Versioned machine-readable evidence</span></a>
+          <a href={github+'/tree/main/database/research/results'}><strong>Research results</strong><span>The numbers behind the findings</span></a>
         </div>
-        <div className="pr-downloads" aria-label="Published web data">
-          <Link href="/vectors/" prefetch={false}>Browse {number(vectorIndex.total)} vectors and download SVGs</Link>
+        <div className="pr-downloads" aria-label="Raw web data">
           <a href="/catalogue-data/catalogue.csv" download>Catalogue CSV</a><a href="/figures.json">Figures JSON</a><a href="/register.json">Atlas register JSON</a><a href="/scenes.json">Compositions JSON</a>
-          <a href="https://huggingface.co/datasets/lukketsvane/petroglyf/resolve/main/registry_records.parquet">Earlier registry snapshot (Parquet)</a>
         </div>
       </section>
     </div>
