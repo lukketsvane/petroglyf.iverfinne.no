@@ -16,7 +16,7 @@ Petroglyf is a free library of 105,857 drawings of rock carvings and paintings f
 
 We traced nothing from the rock itself: almost every drawing is an outline that a computer program cut out of a picture someone else had made, such as a printed plate, a tracing on plastic, a rubbing or an image of a 3D scan. Many drawings from the image archives show nothing you can recognise, and the names, such as goat, person or ship, are there to search by and are not identifications. A date is a range for a tradition, a region or a site and hardly ever for the single figure, and a point on the map stands for a site, a parish or a whole region and not for the exact spot of a carving. No check by a rock art specialist is recorded, the same carving can be here several times and whole regions are missing, so go back to the source named with a drawing before you build on it.
 
-We ask for no payment and no credit. The drawings were traced from books and archives, and some of those have their own terms, so check the source named on a drawing before you print or sell it.
+We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.
 
 ## How to refer to it
 

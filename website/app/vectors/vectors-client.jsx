@@ -774,7 +774,7 @@ export default function Vectors({summary, version}) {
       setSort(prev => prev === 'similar' ? '' : prev);
     }
     if (inspectedId && !recordMap.has(inspectedId)) {
-      warnings.push(`There is no drawing "${inspectedId}" in the library.`);
+      warnings.push(`There is no drawing "${inspectedId}" in the library. We may have taken it out or hidden it.`);
       setInspectedId(null);
       setViewTogether(false);
     }
@@ -1717,7 +1717,7 @@ export default function Vectors({summary, version}) {
               </>}
               <label className="vector-pick"><input type="checkbox" checked={chosen.has(inspectedId)} onChange={() => choose(inspectedId)}/>Choose this drawing</label>
             </div>
-            <p className="vector-sure">We ask for no payment and no credit. Some books and archives have their own terms, so check the source before you print or sell it. <Link href="/about/#use" prefetch={false}>More about use</Link></p>
+            <p className="vector-sure">Use it for anything. We ask for no payment and no credit. <Link href="/about/#use" prefetch={false}>More about use</Link></p>
             <p className="vector-sure">Something wrong, or should this not be here? <a href={reportUrl('Drawing ' + inspectedId, 'What is wrong? If it should not be shown, you need not say why.')} target="_blank" rel="noreferrer">Tell us</a>{!CONTACT && ' (a public form on GitHub, which asks for an account there)'}</p>
           </div>
           <div className="vector-inspector-details">

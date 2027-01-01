@@ -138,8 +138,8 @@ export default async function Page() {
       </Part>
 
       <Part id="use" title="What may I do with them?">
-        <p>We ask for no payment and no credit. The drawings were traced from books and archives, and some of those have their own terms, so check the source named on a drawing before you print or sell it.</p>
-        <p>Where whoever made the picture died more than 70 years ago, as with the books of 1848 and 1911 above, most countries let anyone use it.</p>
+        <p>Anything, as far as we are concerned. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
+        <p>Where whoever made the picture died more than 70 years ago, as with the books of 1848 and 1911 above, most countries let anyone use the picture too.</p>
       </Part>
 
       <Part id="refer" title="How do I refer to it?">

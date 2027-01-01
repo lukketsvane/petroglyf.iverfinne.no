@@ -224,8 +224,8 @@ def read_me(columns, drawing_count, country_count, place_count, maker):
         ('How far to trust it', 'Use the names to search, and do not take them as identifications.'),
         ('', 'The years are a range for a tradition, a region or a site, hardly ever for the single figure.'),
         ('', 'No check by a rock art specialist is recorded, so go back to the source named on a drawing before you build on it.'),
-        ('What you may do', 'We ask for no payment and no credit. The drawings were traced from books and archives, and some of those '
-                            'have their own terms, so check the source named on a drawing before you print or sell it.'),
+        ('What you may do', 'We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from '
+                            'belong to the archives and books named on the drawings.'),
         ('How to refer to it', f'{maker} ({today.year}). Petroglyf, a library of rock art drawings. Version of {today.day} {today:%B %Y} '
                                f'({commit[:9]}). https://petroglyf.iverfinne.no'),
         ('', 'The library changes. The letters and numbers in brackets name the version that this file was made from. It is kept at '

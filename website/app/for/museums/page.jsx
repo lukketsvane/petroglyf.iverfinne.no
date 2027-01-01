@@ -61,7 +61,7 @@ export default async function Page() {
       </Part>
 
       <Part id="print" title="Can we print one on a sign or a wall?">
-        <p>As far as we are concerned, yes. We ask for no payment and no credit. The drawings were traced from books and archives, and some of those have their own terms, so check the source named on a drawing before you print or sell it.</p>
+        <p>As far as we are concerned, yes. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
         <p>Press “Save as SVG” on a drawing. The file works in Illustrator, Inkscape and Word and prints sharp at any size. But drawings cut from small pictures go in steps.</p>
         <figure className="mu-heads">
           <div>{HEADS.map(([id, box, words]) => <Link key={id} href={inspect(id)} prefetch={false}><Glyph {...drawing(id)} box={box}/>{words}</Link>)}</div>
