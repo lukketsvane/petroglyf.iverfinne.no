@@ -86,6 +86,8 @@ canvas.glyphs,.names,.you{pointer-events:none}
 .names,.you{font-size:12px;line-height:14px;font-weight:600;white-space:nowrap;text-shadow:0 0 2px var(--land),0 0 2px var(--land),0 0 3px var(--land),0 0 5px var(--land)}
 .names :is(b,span){position:absolute;left:0;top:0;font-weight:inherit}
 .names span{font-weight:500;color:var(--ink2)}
+.names em{position:absolute;left:0;top:0;padding-left:10px;font-style:normal;font-weight:400;color:var(--ink2)}
+.names em::before{content:"";position:absolute;left:0;top:4px;width:4px;height:4px;border:1px solid}
 .you{width:0;height:0;color:var(--pg-accent)}
 .you::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--pg-accent);box-shadow:0 0 0 3px var(--land),0 0 0 4px var(--ink2)}
 .you span{position:absolute;top:13px;transform:translateX(-50%)}
@@ -149,6 +151,16 @@ html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms
 #info p:first-child{color:var(--ink)}
 #info p+p{margin-top:2px}
 #acts .site-link{display:inline-flex;align-items:center;min-height:38px;color:var(--pg-accent);font-weight:550;text-underline-offset:3px;padding:0 6px}
+#acts button.site-link{border:0;background:none;font:inherit;font-weight:550;cursor:pointer}
+.near{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;flex-basis:100%;order:3;border-top:1px solid var(--edge);margin-top:3px;padding-top:5px}
+.near button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:36px;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.near button:hover,.near [aria-current]{background:var(--fill)}
+.near [aria-current]{font-weight:600}
+.near button:focus-visible{outline:2px solid var(--pg-accent,#ff987e);outline-offset:-2px}
+.near span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near small{flex:none;font-size:12px;font-weight:400;color:var(--ink2)}
+.near p{grid-column:1/-1;margin:2px 6px;font-size:12px;color:var(--ink2)}
+@media(min-width:681px){.docked .register-controls:has(.near){flex-wrap:wrap}.docked #info{flex-basis:0}.docked #acts:has(.near){display:contents}}
 #timeBtn[aria-expanded=true],#timeBtn[data-filtered=true]{color:var(--pg-accent,#ff987e);background:rgba(255,152,126,.15)}
 .date-ends{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;margin:0 2px;font-variant-numeric:tabular-nums}
 .date-ends button{background:transparent;border:none;cursor:pointer;font:inherit;color:var(--pg-accent,#ff987e);min-height:30px}
@@ -176,6 +188,7 @@ html[data-view="forms"]:not(:has(body.forms)) #map::after{content:"Loading forms
   .docked #acts:empty{display:none}
   .docked #acts:not(:empty){order:2;flex-basis:100%;justify-content:flex-start}
   .card{max-height:calc(100dvh - var(--ph,100px) - var(--pg-top,40px) - 90px)}
+  .near{grid-template-columns:1fr;gap:0;max-height:34dvh;overflow:auto;overscroll-behavior:contain}
 }
 /* "Draw and compare" (the front page) makes room for an open card, and stands above the panel where the panel would cover it. */
 html:has(.card:not([hidden])) .front-again{display:none}
@@ -196,7 +209,7 @@ html:has(.card:not([hidden])) .front-again{display:none}
   <div id="placeSearch" role="search">
     <div class="place-box glass">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-      <input type="search" role="combobox" id="placeQuery" autocomplete="off" spellcheck="false" placeholder="Find a place" aria-label="Find a place" aria-expanded="false" aria-autocomplete="list" aria-controls="placeList" aria-keyshortcuts="/" enterkeyhint="search">
+      <input type="search" role="combobox" id="placeQuery" autocomplete="off" spellcheck="false" placeholder="Find a place or a town" aria-label="Find a place with rock art, or a Nordic town" aria-expanded="false" aria-autocomplete="list" aria-controls="placeList" aria-keyshortcuts="/" enterkeyhint="search">
       <kbd aria-hidden="true">/</kbd>
       <button type="button" id="placeClear" aria-label="Clear place search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
     </div>
@@ -243,7 +256,7 @@ const siteLabel = s => (s || 'Unnamed site')
   .replace(/ häll(\d+)/g, ' panel $1').replace(/\(del (\d+)\)/g, '(part $1)').replace(/\bnr\s*(?=\d)/g, 'no. ')
   .replace(/\blok(\d+)_fig(\d+)/g, 'site $1, figure $2').replace('Bru sogn, Kinn pgd.', 'Bru Parish, Kinn parish district')
   // "Askum / Askum 65:2" says it twice, and "Askeladden 146534-34" is a number in the Norwegian register
-  .replace(/ \/( As(ke\w*)?( [\d-]*)?)?$/, '').replace(/^(.+?) \/ (?=\1(?![\p{L}\d]))/u, '').replace(/ — /g, ', ');
+  .replace(/ \/( As(ke\w*)?( [\d-]*)?)?$/, '').replace(/^(.+?) \/ (?=\1(?![\p{L}\d]))/u, '').replace(/ — /g, ', ').replace(/ +\)/g, ')');
 const regionLabel = s => (s || '').replace(/https?:\/\/\S+/g, '').trim().replace('Sverige Sweden Sverige', 'Sweden').replace(/s? län\b/g, ' County')
   .replace(/^Land: Sverige, Län: (.+?), Kommun: (.+?), Socken: (.+?), Ort: (.+)$/, '$4, $3 Parish, $2 Municipality, $1 County, Sweden').replace(/ — /g, ', ');
 const registerLabel = s => siteLabel(s)
@@ -579,7 +592,7 @@ function paintCluster(ctx,q,x,y,g,dpr,rows){
    only where nothing else is in the way. A sheet of pictures has the name of its largest place. From further off a
    name goes without its number and stands once: "Tanum" for Tanum 1:1 to Tanum 2364. They are text above the canvas,
    written when the map comes to rest; a drag takes them along, so that moving the map costs nothing more. */
-const NAMED=9,CLOSE=13.5,names=L.DomUtil.create('div','names'),pen=document.createElement('canvas').getContext('2d'),nameCache=new Map();
+const NAMED=9,TOWNS=6,CLOSE=13.5,names=L.DomUtil.create('div','names'),pen=document.createElement('canvas').getContext('2d'),nameCache=new Map();
 names.setAttribute('aria-hidden','true');pen.font='600 12px '+getComputedStyle(document.body).fontFamily;
 // Names that say what a thing is and not where: "Group A", "Cup mark", "Askeladden 102661-1", "R1".
 const DULL=/^(?:(?:group|cup|rock|possible|stone|area|site|unnamed|askeladden|findspot|heritage)(?!\p{L})|l\d{4}:|\P{L}*$|\p{L}{1,2}\d+$)/iu;
@@ -621,8 +634,17 @@ function writeNames(items,g,z,covered){
       html.push(`<${tag} style="transform:translate(${Math.round(l+o.x)}px,${Math.round(t+o.y)}px)">${esc(name)}</${tag}>`);return;
     }
   };
-  S.globalHit.forEach(write('b',[0,1],r=>r[3]&&r[3].split(' (')[0]!==r[4]?r[3]:'')); // the name of a whole region belongs to no point
-  S.siteHit.forEach(write('span',[0],r=>r[4]));
+  if(z>=NAMED)S.globalHit.forEach(write('b',[0,1],r=>r[3]&&r[3].split(' (')[0]!==r[4]?r[3]:'')); // the name of a whole region belongs to no point
+  // Towns help to see where one is. They have a small square, the largest come first, and more of them the closer the map is.
+  for(const {t:[name,lat,lng]} of S.marks?.slice(0,z<7?20:z<8?60:z<9?150:z<10?400:z<11?1000:z<12?2600:Infinity)||[]){
+    const {x,y}=map.latLngToContainerPoint([lat,lng]);
+    if(x<8||y<8||y>sz.y-8||x>sz.x-20)continue;
+    const w=Math.ceil(pen.measureText(name).width)+10;
+    if(x+w>sz.x-5||said.has(name.toLowerCase())||covered(x,y-7,w,14)||[0,1].every(most=>squares(x-4,y-7,x+w,y+7,k=>full[k]>most)))continue;
+    said.add(name.toLowerCase());take(2,x-5,y-8,x+w+3,y+8);
+    html.push(`<em style="transform:translate(${Math.round(x-3+o.x)}px,${Math.round(y-7+o.y)}px)">${esc(name)}</em>`);
+  }
+  if(z>=NAMED)S.siteHit.forEach(write('span',[0],r=>r[4]));
   names.innerHTML=html.join('');names.zoom=z;names.hidden=false;
 }
 
@@ -668,7 +690,7 @@ const Glyphs = L.Layer.extend({
     }
     S.hit = {items, g};
     if(names.zoom!==z)names.hidden=true;
-    clearTimeout(this._n);if(z>=NAMED)this._n=setTimeout(writeNames,150,items,g,z,covered);
+    clearTimeout(this._n);if(z>=(S.marks?TOWNS:NAMED))this._n=setTimeout(writeNames,150,items,g,z,covered);
   }
 });
 const layer = new Glyphs();
@@ -706,12 +728,27 @@ const registerLink=r=>/^https?:/.test(r[11]||'')?`<a class="site-link" href="${e
 const samePoint=(a,b)=>Math.abs(a[0]-b[0])<6e-5&&Math.abs(a[1]-b[1])<6e-5;
 const metres=m=>m<950?Math.max(10,Math.round(m/10)*10)+'\u00a0m':nf.format(m<9950?Math.round(m/100)/10:Math.round(m/1000))+'\u00a0km';
 const WAYS=['north','north-east','east','south-east','south','south-west','west','north-west'];
-function fromYou(r){
-  if(!S.you)return '';
-  const {lat,lng,nearest}=S.you,k=Math.PI/180,e=(r[1]-lng)*k;
+function wayTo(r){
+  const {lat,lng}=S.you,k=Math.PI/180,e=(r[1]-lng)*k;
   const way=Math.atan2(Math.sin(e)*Math.cos(r[0]*k),Math.cos(lat*k)*Math.sin(r[0]*k)-Math.sin(lat*k)*Math.cos(r[0]*k)*Math.cos(e))/k;
-  return ` This ${samePoint(r,nearest)?'is the nearest registered place,':'place is'} ${metres(map.distance(S.you,[r[0],r[1]]))} ${WAYS[(Math.round(way/45)+8)%8]} of you.`;
+  return metres(map.distance(S.you,[r[0],r[1]]))+' '+WAYS[(Math.round(way/45)+8)%8];
 }
+const fromYou=r=>S.you?` This ${samePoint(r,S.you.near[0].r)?'is the nearest registered place,':'place is'} ${wayTo(r)} of ${esc(S.you.name||'you')}.`:'';
+// The places nearest to the person, or to a town, stand as buttons on the card of each of them.
+function nearList(r){
+  const {near,cups,name}=S.you||{};
+  if(!near?.some(p=>p.r===r))return '';
+  return `<div class="near" role="group" aria-label="The places nearest to ${esc(name||'you')}">${near.map((p,i)=>`<button type="button" data-near="${i}"${p.r===r?' aria-current="true"':''}><span>${esc(p.world?titleOf(p.r).split(' / ')[0]:registerLabel(p.r[4]).replace(/, Group .$/,''))}</span><small>${p.cups?'cup marks only, ':p.world?drawings(p.r[5])+', ':''}${wayTo(p.r)}</small></button>`).join('')}${cups?`<p>Not in the list: ${nf.format(cups)} ${cups===1?'place':'places'} with only cup marks. The map has ${cups===1?'it':'them'}.</p>`:''}</div>`;
+}
+function openNear({r,world}){
+  world?openGlobalSite(r):openSite(r);
+  map.panInside([r[0],r[1]],{paddingTopLeft:[50,topInset()+76],paddingBottomRight:[50,$('panel').offsetHeight+50]});
+}
+const drawings=n=>nf.format(n)+(n===1?' drawing':' drawings');
+// A point with drawings: its name, its area and country, and the way to all its drawings in the library.
+const titleOf=r=>r[3]&&r[3]!==r[4]?siteLabel(r[3]):regionLabel(r[4])||countryLabel(r[2])||'Rock art site';
+const areaOf=r=>{const country=countryLabel(r[2]),region=regionLabel(r[4]),area=region!==titleOf(r)?region:'';return [area,area===country||area.endsWith(', '+country)?'':country].filter(Boolean).join(', ')};
+const libraryLink=r=>{const at=S.globalSites.find(a=>samePoint(a.r,r))?.r;return at?`<a class="site-link" data-nav href="/vectors/?at=${at[0]},${at[1]}">See ${at[5]===1?'the drawing':at[5]===2?'both drawings':'all '+drawings(at[5])}</a>`:''};
 const setCard=kind=>{card.removeAttribute('aria-busy');card.removeAttribute('data-error');card.className='card glass'+(kind?' '+kind:'');delete card.dataset.scene;S.sel=null;S.siteSel=null;S.globalSel=null;S.compSel=null;S.locSel=null};
 function openCard(i){
   if(!visible(i))return;setCard('');const F = S.F, r = F.rows[i];
@@ -751,7 +788,7 @@ function openComp(c){
   const link=/^https?:\/\//.test(sc.source_url||'')?sc.source_url:'';
   card.innerHTML=`<div class="fig">${compSvg(c)}</div>
     <div class="meta"><p class="name" title="${esc(siteLabel(sc.site))}">${esc(c.name)}</p><p class="q">${facts}</p><p class="q">${esc(where)}</p><p class="q">${pointLine(r,false,r[16])}</p>
-      <div class="row acts">${S.relief?.has(sc.source_id)?act('data-nav','Relief reconstruction','scene','/reconstructions/?source='+encodeURIComponent(sc.source_id)):''}${act('data-explore','See these drawings on the Forms page','forms')}${act('data-zoom','Zoom to this picture','zoom')}${link?act('','Open the source page','link',link,true):''}${mapsLink(r)}</div></div>`;
+      <div class="row acts">${S.relief?.has(sc.source_id)?act('data-nav','Relief reconstruction','scene','/reconstructions/?source='+encodeURIComponent(sc.source_id)):''}${act('data-explore','See these drawings on the Forms page','forms')}${act('data-zoom','Zoom to this picture','zoom')}${link?act('','Open the source page','link',link,true):''}${libraryLink(r)}${mapsLink(r)}</div></div>`;
   card.hidden=false;dock();layer.draw();
 }
 // The location card: every composition at a stack or point, each one tap from its own card.
@@ -760,12 +797,12 @@ function openLoc(p){
   if(!cs.length)return closeCard();
   if(cs.length===1)return openComp(S.comps[cs[0]]);
   setCard('loc');S.locSel={cs,loc:p.loc};
-  const ids=cs.flatMap(k=>S.comps[k].vis),names=new Map();
+  const names=new Map();
   for(const k of cs){const nm=S.comps[k].name.split(', ')[0];names.set(nm,(names.get(nm)||0)+1)}
   const title=[...names].sort((a,b)=>b[1]-a[1])[0][0]+(names.size>1?` and ${names.size-1} more`:'');
   card.innerHTML=`<div class="thumbs" role="group" aria-label="Pictures from the archives. Choose one to see it large.">${cs.map(k=>`<button type="button" data-comp="${k}" aria-label="${esc(siteLabel(S.comps[k].scene?.site||S.comps[k].name))}" title="${esc(siteLabel(S.comps[k].scene?.site||S.comps[k].name))}"><canvas></canvas></button>`).join('')}</div>
-    <div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(cs.length)} pictures, ${nf.format(ids.length)} drawings shown</p>
-      <div class="row acts">${act('data-zoom','Zoom in to these pictures','zoom')}${act('data-explore','See these drawings on the Forms page','forms')}</div></div>`;
+    <div class="meta"><p class="name">${esc(title)}</p><p class="q">${nf.format(cs.length)} pictures from the archives</p>
+      <div class="row acts">${act('data-zoom','Zoom in to these pictures','zoom')}${act('data-explore','See these drawings on the Forms page','forms')}${p.locs?.length>1?'':libraryLink(S.locs[p.loc].ll)}</div></div>`;
   card.hidden=false;dock();layer.draw();
   const selected=S.locSel;
   if(S.preview)paintThumbs();
@@ -787,18 +824,12 @@ function paintThumbs(){
 }
 function openGlobalSite(r){
   setCard('site');S.globalSel=S.globalSites.find(a=>a.r===r);
-  const region=regionLabel(r[4]),country=countryLabel(r[2]);
-  const title=r[3]&&r[3]!==r[4]?siteLabel(r[3]):region||country||'Rock art site';
-  const area=region!==title?region:'';
-  const place=[area,area===country||area.endsWith(', '+country)?'':country].filter(Boolean).join(', ');
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'no date';
-  const query=r[3]||r[4]||r[2]||'';
-  // Most of the Nordic ones stand on a registered point, and it is known how good that is. The library finds drawings by name.
+  // Most of the Nordic ones stand on a registered point, and it is known how good that is.
   const known=S.register.find(a=>samePoint(a.r,r))?.r;
-  card.innerHTML=`<div class="meta"><p class="name">${esc(title)}</p><p>${esc([place,when].filter(Boolean).join(', '))}</p>
-    <p>${nf.format(r[5])} ${r[5]===1?'drawing in our library stands':'drawings in our library stand'} at this point.</p>
+  card.innerHTML=`<div class="meta"><p class="name">${esc(titleOf(r))}</p><p>${esc([areaOf(r),when].filter(Boolean).join(', '))}</p>
     <p>${known?pointLine(known,known[10]==='panel_exact',known[9]):'The point marks the site, parish or region that the source names. The carvings can lie some way from it.'+fromYou(r)}</p>
-    <div class="row acts">${query?`<a class="site-link" data-nav href="/vectors/?q=${esc(encodeURIComponent(query))}">See drawings with this name</a>`:''}${known?mapsLink(known):''}</div></div>`;
+    <div class="row acts">${libraryLink(r)}${known?mapsLink(known):''}${nearList(r)}</div></div>`;
   card.hidden=false;dock();layer.draw();
 }
 let swedishTypes;
@@ -818,14 +849,15 @@ async function showTypes(r){
     link.dataset.nav='';
     link.href='/catalogue/?kind=sweden&q='+encodeURIComponent(r[3]);
     link.textContent='More in the catalogue';
-    $('acts').append(link);
+    $('acts').insertBefore(link,$('acts').querySelector('.near'));
   }catch{swedishTypes=null}
 }
+const kindsOf=r=>r[6]&8?'type not stated':r[6]===2?'cup marks only':[[1,'carvings'],[2,'cup marks'],[4,'rock paintings']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' and ');
 function openSite(r){
   setCard('site');S.siteSel=S.register.find(a=>a.r===r);
-  const kind=r[6]&8?', type not stated':' as '+(r[6]===2?'cup marks only':[[1,'carvings'],[2,'cup marks'],[4,'rock paintings']].filter(([k])=>r[6]&k).map(([,name])=>name).join(' and '));
+  const kind=r[6]&8?', type not stated':' as '+kindsOf(r);
   const when=Number.isFinite(r[7])&&Number.isFinite(r[8])?span(r[7],r[8]):'no date';
-  card.innerHTML='<div class="meta"><p class="name">'+esc(registerLabel(r[4]))+'</p><p>Registered'+kind+', '+esc(when)+'</p><p>'+esc([...new Set([regionLabel(r[5]),countryLabel(r[2])])].filter(Boolean).join(', '))+'</p><p>'+pointLine(r,r[10]==='panel_exact',r[9])+'</p><div class="row acts">'+mapsLink(r)+registerLink(r)+'</div></div>';
+  card.innerHTML='<div class="meta"><p class="name">'+esc(registerLabel(r[4]))+'</p><p>Registered'+kind+', '+esc(when)+'</p><p>'+esc([...new Set([regionLabel(r[5]),countryLabel(r[2])])].filter(Boolean).join(', '))+'</p><p>'+pointLine(r,r[10]==='panel_exact',r[9])+'</p><div class="row acts">'+mapsLink(r)+registerLink(r)+nearList(r)+'</div></div>';
   card.hidden=false;dock();layer.draw();
   if(r[3]?.startsWith('raa:'))showTypes(r);
 }
@@ -889,6 +921,9 @@ const onCard = e => {
   if(nav&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();return go(nav.getAttribute('href'))}
   const comp=e.target.closest('[data-comp]');
   if(comp)return openComp(S.comps[+comp.dataset.comp]);
+  const near=e.target.closest('[data-near]')?.dataset.near;
+  if(near){openNear(S.you.near[near]);return $('acts').querySelector(`[data-near="${near}"]`).focus()}
+  if(e.target.closest('[data-seek]')){closeCard();return query.focus()}
   if(e.target.closest('[data-zoom]')){if(S.compSel!=null)return focusComp(S.comps[S.compSel],true);if(S.locSel)return zoomToLoc(S.locSel);return}
   if(e.target.closest('[data-explore]')){
     const ids=S.compSel!=null?S.comps[S.compSel].ids:S.locSel?S.locSel.cs.flatMap(k=>S.comps[k].ids):[];
@@ -980,23 +1015,25 @@ const collections=[
   ['Sweden','Drawings','/vectors/?country=SE','nordic'],
   ['Denmark','Drawings','/vectors/?country=DK','nordic']
 ].map(([name,detail,href,alias])=>({name,detail,href,key:fold(name+' '+alias)}));
-let places=null,results=[],highlight=-1;
+let places=null,results=[],highlight=-1,towns;
+// The towns, and the other names of the points with drawings: fetched when the search is used, or when the map comes close to the Nordic countries.
+const loadTowns=()=>towns??=get('/towns.json').then(({rows,names})=>{
+  S.towns=rows.map(t=>({t,key:fold(t[0])}));S.marks=S.towns.filter(({t})=>!t[4]);S.pointNames=names;
+  places=null;showPlaces();layer.requestDraw();
+}).catch(err=>{towns=null;console.error(err)});
+const spot=(lat,lng)=>lat.toFixed(4)+','+lng.toFixed(4);
+// One row for each point with drawings, the largest first, and then one for each place in the registers.
 function placeIndex(){
-  const rows=[];
+  const rows=[],pictures=new Map(S.locs.map(loc=>[spot(...loc.ll),loc]));
   const add=(name,detail,alias,target)=>{
     if(!name)return;
     rows.push({name,detail,target,label:fold(name),key:fold(name+' '+detail+' '+alias)});
   };
-  for(const loc of S.locs){
-    const cs=loc.comps.filter(c=>c.ids.some(drawn));
-    if(!cs.length)continue;
-    const r=S.F.rows[cs[0].ids.find(drawn)],region=regionLabel(S.F.regions[r[5]]);
-    const names=[...new Set(cs.map(c=>siteLabel(c.scene?.site||S.F.rows[c.ids[0]][4])))];
-    add(names[0],[region.replace(/\s*\([^)]*\),.*$/,''),countryLabel(S.F.countries[r[3]]),nf.format(cs.length)+(cs.length===1?' picture':' pictures')].filter(Boolean).join(' · '),
-      region+' '+names.join(' ')+' '+cs.map(c=>c.scene?.site||'').join(' '),{loc,cs});
+  for(const {r} of S.globalSites){
+    const at=spot(r[0],r[1]),loc=pictures.get(at),cs=loc?.comps.filter(c=>c.ids.some(drawn))||[];
+    add(titleOf(r),[areaOf(r),drawings(r[5])].filter(Boolean).join(', '),[r[3],r[4],...cs.map(c=>c.scene?.site),S.pointNames?.[at]].join(' '),{loc,cs,global:r});
   }
-  for(const {r} of S.globalSites)add(siteLabel(r[3]||r[4]),[countryLabel(r[2]),nf.format(r[5])+(r[5]===1?' drawing':' drawings')].filter(Boolean).join(' · '),r[3]+' '+r[4],{global:r});
-  for(const {r} of S.register)add(registerLabel(r[4]),[regionLabel(r[5]),countryLabel(r[2]),r[3]].filter(Boolean).join(' · '),r[4]||'',{register:r});
+  for(const {r} of S.register)add(registerLabel(r[4]),[regionLabel(r[5]),countryLabel(r[2]),kindsOf(r)].filter(Boolean).join(', '),(r[4]||'')+' '+r[3],{register:r});
   return rows;
 }
 function highlightPlace(i){
@@ -1010,27 +1047,38 @@ function highlightPlace(i){
 }
 function showPlaces(){
   if(document.activeElement!==query)return;
-  const raw=query.value.trim(),q=fold(raw);
-  const terms=q.split(' '),matches=row=>terms.every(term=>row.key.includes(term));
-  results=collections.filter(matches);
+  const raw=query.value.trim(),q=fold(raw),terms=q.split(' ');
+  // At the start of a word, so that "Alta" does not find Håltane. Inside a word only when nothing else has it.
+  const matches=(row,gap=' ')=>terms.every(term=>(gap+row.key).includes(gap+term));
+  results=collections.filter(row=>matches(row));
   let count=0;
+  // A town comes first when it is just what was typed. A village that only looks like it ("Tånum" for "Tanum") comes after the places.
+  const towns=test=>S.towns?.filter(test).slice(0,2).map(({t})=>({name:'Near '+t[0],detail:countryLabel(t[3])+', the nearest places with rock art',town:t}))||[];
+  const town=(same=>same.length?same:towns(({key},i)=>i<1000&&key===q))(towns(({t})=>t[0].toLowerCase()===raw.toLowerCase()));
+  results.push(...town);
   if(q){
     if(S.ready){
       places??=placeIndex();
-      const ranked=[[],[],[],[]];
-      for(const row of places)if(matches(row)){
-        count++;
-        const bucket=ranked[row.label===q?0:row.label.startsWith(q)?1:row.label.includes(q)?2:3];
+      let found=places.filter(row=>matches(row));
+      if(!found.length)found=places.filter(row=>matches(row,''));
+      count=found.length;
+      // The name itself, then whole words of the name, then whole words of the area ("Alta" has Hjemmeluft), then beginnings ("Altai").
+      // A place with drawings comes before a farm in the registers that fits as well, or a little better.
+      const ranked=Array.from({length:12},()=>[]);
+      for(const row of found){
+        const fit=row.label===q?0:(row.label+' ').startsWith(q+' ')?1:(' '+row.label+' ').includes(' '+q+' ')?2:(' '+row.key+' ').includes(' '+q+' ')?3:(' '+row.label).includes(' '+q)?4:5;
+        const bucket=ranked[(row.target.register?[2,4,6,8,10,11]:[0,1,3,5,7,9])[fit]];
         if(bucket.length<8)bucket.push(row);
       }
       results.push(...ranked.flat().slice(0,8));
     }
+    if(!town.length&&q.length>1)results.push(...(same=>same.length?same:towns(({key})=>key.startsWith(q)).slice(0,1))(towns(({key})=>key===q)));
     results.push({name:'Search all drawings',detail:raw,href:'/vectors/?q='+encodeURIComponent(raw)});
     results.push({name:'Search UK sites and panels',detail:raw,href:'/catalogue/?kind=uk&q='+encodeURIComponent(raw)});
   }
-  $('placeStatus').textContent=!q?'Browse collections':!S.ready?'Loading the places…':count>8?'Showing 8 of '+nf.format(count)+' places':count===1?'1 place':count?count+' places':'No place on the map with that name';
+  $('placeStatus').textContent=!q?'Type a place with rock art or a Nordic town, or choose a collection':!S.ready?'Loading the places…':count>8?'Showing 8 of '+nf.format(count)+' places':count===1?'1 place':count?count+' places':'No place with rock art has that name';
   $('placeClear').hidden=!query.value;
-  list.innerHTML=results.map((item,i)=>'<div role="option" aria-selected="false" id="place-'+i+'" data-index="'+i+'"><span>'+esc(item.name)+'</span><small>'+esc(item.detail)+'</small></div>').join('');
+  list.innerHTML=results.map((item,i)=>'<div role="option" aria-selected="false" id="place-'+i+'" data-index="'+i+'"><span>'+esc(item.name)+'</span><small>'+esc(item.detail+(item.target?.register&&/\d{3}/.test(q)?', '+item.target.register[3]:''))+'</small></div>').join('');
   highlightPlace(-1);menu.hidden=false;menu.scrollTop=0;query.setAttribute('aria-expanded','true');
 }
 function hidePlaces(){
@@ -1047,10 +1095,14 @@ function choosePlace(i){
   const item=results[i];if(!item)return;
   query.blur();hidePlaces();
   if(item.href)return go(item.href);
-  query.value=item.name;$('placeClear').hidden=false;
-  const {loc,cs,global,register}=item.target;
+  query.value=item.town?.[0]||item.name;$('placeClear').hidden=false;
   closeCard();
-  if(loc){
+  if(item.town){
+    const [name,latitude,longitude]=item.town;
+    return Promise.all([registerReady,worldReady]).then(()=>showNear({latitude,longitude},name));
+  }
+  const {loc,cs,global,register}=item.target;
+  if(cs?.length){
     reveal(cs[0]);
     map.setView(loc.ll,11,{animate:false});
     openLoc({loc:loc.k,cs:cs.map(c=>c.k)});
@@ -1067,7 +1119,7 @@ function choosePlace(i){
 }
 const sizeMenu=()=>{if(window.visualViewport)menu.style.setProperty('--place-height',visualViewport.height+'px')};
 window.visualViewport?.addEventListener('resize',sizeMenu);
-query.addEventListener('focus',()=>{sizeMenu();showPlaces()});
+query.addEventListener('focus',()=>{sizeMenu();loadTowns();showPlaces()});
 query.addEventListener('click',showPlaces);
 query.addEventListener('input',showPlaces);
 query.addEventListener('keydown',e=>{
@@ -1098,36 +1150,41 @@ map.on('zoomend',zoomButtons);zoomButtons();
 
 /* Near me. The browser is asked for the position only when the button is pressed. It is kept in S.you while the page
    is open: it is not stored and not sent. */
-const tell=(head,text)=>{setCard('site');card.innerHTML=`<div class="meta"><p class="name">${head}</p><p>${text}</p></div>`;card.hidden=false;dock();layer.draw()};
+const tell=(head,text,seek)=>{setCard('site');card.innerHTML=`<div class="meta"><p class="name">${head}</p><p>${text}</p>${seek?'<div class="row acts"><button type="button" class="site-link" data-seek>Search for a town or a place</button></div>':''}</div>`;card.hidden=false;dock();layer.draw()};
 const NO_POSITION={
-  1:['Your position was not shared','Allow it for this site in the settings of your browser or phone and press again, or search for a place by its name.'],
-  2:['Your position could not be found','Try again in a little while, or search for a place by its name.'],
-  3:['Finding your position took too long','Try again outdoors, or search for a place by its name.']};
+  1:['Your position was not shared','Allow it for this site in the settings of your browser or phone and press again, or search for your town.',true],
+  2:['Your position could not be found','Try again in a little while, or search for your town.',true],
+  3:['Finding your position took too long','Try again outdoors, or search for your town.',true]};
 let youMark=null;
 $('nearMe').addEventListener('click',()=>{
-  if(!navigator.geolocation)return tell('This browser cannot tell where you are','Search for a place by its name instead.');
+  if(!navigator.geolocation)return tell('This browser cannot tell where you are','Search for your town instead.',true);
   tell('Finding where you are…','Your position stays on this device.');
   // With only one of the two lists here, the nearest place could be on the wrong side of the world.
   navigator.geolocation.getCurrentPosition(({coords})=>Promise.all([registerReady,worldReady]).then(()=>showNear(coords)),err=>tell(...NO_POSITION[err.code]),{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
 });
-function showNear({latitude:lat,longitude:lng,accuracy}){
+function showNear({latitude:lat,longitude:lng,accuracy},name){
   // Only the Nordic registers say where a carving is. Any other point stands for a site, an island or a region, some of
   // them sacred, so it is never shown as the way to go. Of two at the same point, the one with drawings comes first.
-  const away=(a,less)=>({a,less,d:map.distance([lat,lng],[a.r[0],a.r[1]])-less});
-  const all=[...S.globalSites.filter(a=>globalSiteVisible(a.r)).map(a=>away(a,10)),...S.register.filter(a=>siteVisible(a.r)).map(a=>away(a,0))].sort((p,q)=>p.d-q.d);
-  const near=[];
+  const gap=(a,b)=>map.distance([a[0],a[1]],[b[0],b[1]]),away=(r,world)=>({r,world,d:gap([lat,lng],r)-(world?10:0)});
+  const all=[...S.globalSites.filter(a=>globalSiteVisible(a.r)).map(a=>away(a.r,true)),...S.register.filter(a=>siteVisible(a.r)).map(a=>away(a.r,false))].sort((p,q)=>p.d-q.d);
+  // First the nearest of all. Then the nearest with more than cup marks, and of the parts of one place only the first.
+  const near=[],cups=new Set();
   for(const p of all){
     if(near.length===6||p.d>3e5)break;
-    if(!p.less||S.register.some(b=>samePoint(b.r,p.a.r)))near.push(p);
+    const known=p.world?S.register.find(b=>samePoint(b.r,p.r))?.r:p.r;
+    if(!known)continue;
+    p.cups=known[6]===2;
+    if(p.cups&&near.length&&siteMode.value!=='2'){if(!samePoint(known,near[0].r))cups.add(spot(known[0],known[1]))}
+    else if(near.every(q=>q.cups&&!p.cups||gap(q.r,p.r)>200))near.push(p);
   }
-  if(!near.length)return all.some(p=>!p.less)?tell('No registered places near you','The map knows where the carvings are in Sweden, Norway, Finland and Denmark only. Elsewhere a point stands for a site, an island or a region, and cannot show the way.')
+  if(!near.length)return all.some(p=>!p.world)?tell('No registered places near you','The map knows where the carvings are in Sweden, Norway, Finland and Denmark only. Elsewhere a point stands for a site, an island or a region, and cannot show the way.')
     :tell('No places are shown','Close this, put the registered places on again, and press once more.');
-  const first=near[0].a;S.you={lat,lng,nearest:first.r};
+  S.you={lat,lng,near,cups:cups.size,name};
   // The words keep clear of the nearest place.
   youMark?.remove();
-  youMark=L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:first.r[0]<lat?'you above':'you',iconSize:null,html:`<span>You are here${accuracy>200?', give or take '+metres(accuracy):''}</span>`})}).addTo(map);
-  S.globalSites.includes(first)?openGlobalSite(first.r):openSite(first.r);
-  map.fitBounds([[lat,lng],...near.map(({a})=>[a.r[0],a.r[1]])],{paddingTopLeft:[50,topInset()+76],paddingBottomRight:[50,$('panel').offsetHeight+50],maxZoom:14,animate:false});
+  youMark=L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:near[0].r[0]<lat?'you above':'you',iconSize:null,html:`<span>${name?esc(name):'You are here'+(accuracy>200?', give or take '+metres(accuracy):'')}</span>`})}).addTo(map);
+  near[0].world?openGlobalSite(near[0].r):openSite(near[0].r);
+  map.fitBounds([[lat,lng],...near.map(({r})=>[r[0],r[1]])],{paddingTopLeft:[50,topInset()+98],paddingBottomRight:[50,$('panel').offsetHeight+50],maxZoom:14,animate:false});
 }
 
 const boot=$('boot');
@@ -1183,6 +1240,7 @@ Promise.all([get('/outline.json'), coreData, get('/scenes.json').catch(err=>{con
   };
   const inView=()=>{
     const z=map.getZoom();
+    if(z>=TOWNS&&map.getBounds().intersects([[54.5,4],[71.5,31.5]]))loadTowns();
     if(z<ZSTACK-.5)return;
     const bounds=map.getBounds().pad(.2);
     const here=S.locs.filter(loc=>bounds.contains(loc.ll));

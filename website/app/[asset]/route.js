@@ -1,11 +1,11 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { mapFigures } from '../library';
+import { mapFigures, pointNames } from '../library';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 const directory = join(process.cwd(), 'atlas');
-const isAsset = name => /^(figures|best-figures|outline|sites|register|global-sites|excluded-figures|review-figures|shape-metrics|forms-lite|scenes|thumbs-\d+)\.json$/.test(name);
+const isAsset = name => /^(figures|best-figures|outline|sites|register|global-sites|excluded-figures|review-figures|shape-metrics|forms-lite|scenes|towns|thumbs-\d+)\.json$/.test(name);
 
 // The register file calls every Swedish place a carving. The types noted at each place (the Swedish survey on the
 // catalogue page) say where there are cup marks, alone (2) or beside something else (3). They are put in here, when the
@@ -19,7 +19,13 @@ async function registerWithCupMarks() {
   return JSON.stringify(register);
 }
 
-const made = { 'register.json': registerWithCupMarks, 'figures.json': () => JSON.stringify(mapFigures()) };
+// What only the place search needs, so that it is not fetched before: the towns, and the other names of the points.
+async function townsAndNames() {
+  const { rows } = JSON.parse(await readFile(join(directory, 'towns.json'), 'utf8'));
+  return JSON.stringify({ rows, names: await pointNames() });
+}
+
+const made = { 'register.json': registerWithCupMarks, 'figures.json': () => JSON.stringify(mapFigures()), 'towns.json': townsAndNames };
 
 export async function generateStaticParams() {
   return (await readdir(directory)).filter(isAsset).map(asset => ({ asset }));

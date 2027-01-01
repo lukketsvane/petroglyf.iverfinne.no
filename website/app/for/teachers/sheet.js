@@ -6,15 +6,16 @@ import {SITE} from '../../site.mjs';
 const TWELVE = ['hr_4309aa3b2544_000', 'ca-sher1980-p198-03', 'nubia-verner-p083-06', 'bom08-p372-03', 'aspeberget-moyano-0242dfb62a', 'sc-pictish-p224-c165',
   'naquane-naq1-a3', 'aspeberget-moyano-777352061a', 'onega-tul22-p05-003', 'whitesea-rav1938-pl04-007', 'manp3-t066-08', 'onega-pe2019-bp7-053'];
 export const ASK = [['en', 'What do you see?'], ['nb', 'Hva ser du?'], ['sv', 'Vad ser du?']];
-export const TELL = 'Nobody can ask the people who carved them, so these names are guesses too.';
+export const TELL = 'Nobody can ask the people who made them, so these names are guesses too.';
 export const HEADS = ['Name in the library', 'Where', 'When'];
 export const NOTES = ['Most of these dates are for a place or a style as a whole.', SITE.replace('https://', '') + '/for/teachers/'];
 export const PDF = 'petroglyf-sheet.pdf';
 
 export const yearsOf = id => meta.items[id].slice(7, 9);
 export const inWords = ([from, to]) => to < 0 ? `${-from} to ${-to} BCE` : from < 0 ? `${-from} BCE to ${to} CE` : `${from} to ${to} CE`;
-// A place without its number in a register.
-export const placeOf = id => drawing(id).place.replace(/ ?\d+(:\d+)?/g, '');
+// A place without its number in a register. The book leaves one of the twelve between two places.
+const BETWEEN = {'sc-pictish-p224-c165': 'Aberdeenshire or Ross-shire'};
+export const placeOf = id => BETWEEN[id] ?? drawing(id).place.replace(/ ?\d+(:\d+)?/g, '');
 
 export const sheet = TWELVE.map(id => {
   const {name, country, ...figure} = drawing(id), place = placeOf(id);

@@ -19,6 +19,8 @@ NOT_ROCK_ART = {'se:carving gourd material gourd hoarding patterns drawing drawi
 WRONG_POINT = {'shfa:52'}  # on Zealand by its name, in Jutland by its point
 # Names and types of the Danish places in the register's own words. Europeana, where they come from, gives the names in machine English.
 DENMARK = ROOT/'research/results/places-denmark-20270101.json'
+# What the whole place is called in the Norwegian register, where a part had only "Gruppe A" or a number for a name.
+NORWAY = ROOT/'research/results/places-norway-20270101.json'
 # Numbers a picture archive took from the wrong parish, and carvings the Swedish register calls medieval, later or recent.
 SWEDEN = ROOT/'research/results/places-sweden-20270101.json'
 DANISH = {'Helleristning/billedsten': 1, 'Skåltegn': 2}
@@ -35,7 +37,7 @@ def category(r):
 
 def settled(rows, rejected):
     """One row for each place: Europeana and the picture archives list again what a national register has."""
-    danish, swedish = (json.loads(path.read_text(encoding='utf8')) for path in (DENMARK, SWEDEN))
+    danish, norwegian, swedish = (json.loads(path.read_text(encoding='utf8')) for path in (DENMARK, NORWAY, SWEDEN))
     registered = [row for row in rows if row[3].startswith(REGISTERS)]
     first, places = {(*row[:3], row[4].casefold()): row for row in registered}, []
     by_id = {row[3]: row for row in rows}
@@ -68,6 +70,8 @@ def settled(rows, rejected):
         if row[3] in danish['places']:
             row[4], row[12] = danish['places'][row[3]]
             row[6] = DANISH.get(row[12], 8)
+        elif row[3] in norwegian['places']:
+            row[4] = norwegian['places'][row[3]]
         elif row[3] in KNOWN_AS:
             row[4] = f'{KNOWN_AS[row[3]]}, {row[4]}'
         elif row[3] in swedish['later']:

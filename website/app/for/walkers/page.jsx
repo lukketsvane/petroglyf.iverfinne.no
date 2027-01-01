@@ -4,7 +4,7 @@ import {pageMeta} from '../../share.mjs';
 import Copy from '../copy';
 import {Part, Stand} from '../reading';
 import Ways from '../ways';
-import {Near, Stone} from './go';
+import {Near, Stone, Town} from './go';
 import './walkers.css';
 
 export const metadata = pageMeta('Petroglyf for people who have found a carving', 'Find out what the shape is called, see which places are near you, and learn whom to tell about a new find.', 'walkers');
@@ -27,7 +27,7 @@ const roomy = (box, by) => { const [x, y, w, h] = box.split(' ').map(Number); re
 // Where known places can be looked up, and who takes word of a new one. Each page was opened and read on 1 January 2027.
 // &shy; lets a long word break where it should on the narrowest phones.
 const OFFICES = [
-  ['Norway', <a href="https://www.kulturminnesok.no/kart/">Kulturminne&shy;søk</a>, <>The county (fylkes&shy;kommunen), for example <a href="https://ofk.no/tjenester/kulturminner/arkeologi/funn-og-metallsok/">Østfold</a></>],
+  ['Norway', <a href="https://www.kulturminnesok.no/kart/">Kulturminne&shy;søk</a>, <>The county (fylkes&shy;kommunen), for example <a href="https://ofk.no/tjenester/kulturminner/arkeologi/funn-og-metallsok/">Østfold</a>. For Sámi sites, the <a href="https://sametinget.no/kulturminne-og-bygningsvern/har-du-funnet-noe-gammelt/funn-av-kulturminner/">Sámi Parliament</a> (Same&shy;tinget)</>],
   ['Sweden', <a href="https://app.raa.se/open/fornsok/">Fornsök</a>, <>The <a href="https://www.lansstyrelsen.se/">county board</a> (läns&shy;styrelsen). Tanum is in <a href="https://www.lansstyrelsen.se/vastra-gotaland/samhalle/kulturmiljo/fornlamningar-och-fornfynd.html">Västra Götaland</a></>],
   ['Denmark', <a href="https://slks.dk/omraader/kulturarv/databaserne/fund-og-fortidsminder/">Fund og Fortids&shy;minder</a>, <>The archaeological museum for the area, for example <a href="https://bornholmsmuseum.dk/da/museet/fund-og-byggeplaner/">Bornholms Museum</a></>],
   ['Finland', <a href="https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_default.aspx">kyppi.fi</a>, <a href="https://www.museovirasto.fi/en/cultural-environment/archaeological-cultural-heritage/reporting-a-discovery">Finnish Heritage Agency</a>],
@@ -100,9 +100,10 @@ export default async function Page() {
       </Part>
 
       <Part id="near" title="What is near me?">
-        <p>The map finds the closest place, and says how far it is and which way. Your position stays on your phone.</p>
+        <p>The map lists the closest places, and says how far they are and which way. Your position stays on your phone.</p>
         <Near>Show the places near me</Near>
-        <p>It has places from the national registers of Sweden, Norway, Finland and Denmark, but hardly any in Britain and Ireland. There, use <a href="#offices">the registers below</a>.</p>
+        <p>Planning a trip? <Town>Type the name of a town</Town>, for example Halden or Tanumshede.</p>
+        <p>It has places from the registers of Sweden, Norway, Finland and Denmark, and none in Britain or Ireland. There, use <a href="#offices">the registers below</a>.</p>
         <p>The map does not say which places have a path or a sign. In Tanum, Sweden, four have both, and parking: <a href="https://www.vitlyckemuseum.se/tanums-varldsarv/">Vitlycke, Aspeberget, Litsleby and Fossum</a>.</p>
       </Part>
 

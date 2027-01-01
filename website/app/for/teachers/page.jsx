@@ -5,7 +5,7 @@ import {drawing, index, meta, number} from '../../library';
 import {pageMeta} from '../../share.mjs';
 import {MAKER} from '../../site.mjs';
 import {Glyph, inspect, Part, Stand} from '../reading';
-import {Near, Stone} from '../walkers/go';
+import {Near, Stone, Town} from '../walkers/go';
 import '../walkers/walkers.css';
 import Ways from '../ways';
 import Print from './print';
@@ -59,7 +59,7 @@ export default function Page() {
       <Part id="age" title="How old are they, and how does anybody know?">
         <p>Between {youngest} and {oldest} years. There are two clues.</p>
         <h3>The land has risen</h3>
-        <p>Heavy ice pressed the land down in the Ice Age. Since it melted, the land has risen. At Vitlycke in Sweden the rocks came out of the sea when the Bronze Age began. Nobody carves under water, so no carving there can be older. More from <a href="https://www.vitlyckemuseum.se/kunskap--fakta/vad-sager-hallritsningarna/hur-gamla-ar-hallristningarna/" hrefLang="sv">Vitlycke Museum</a> (Swedish) and <a href="https://www.altamuseum.no/en/the-rock-art-of-alta/dating">Alta Museum</a> (English).</p>
+        <p>Heavy ice pressed the land down in the Ice Age. Since it melted, the land has risen. Around Tanum in Sweden the sea stood <a href="https://www.ucl.ac.uk/social-historical-sciences/sites/social_historical_sciences/files/The__Stranger_King__and_Rock_art.pdf">about 17 metres higher</a> than today when the Bronze Age began. Nobody carves under water, so the lowest carvings there cannot be much older than that. More from <a href="https://www.vitlyckemuseum.se/kunskap--fakta/vad-sager-hallritsningarna/hur-gamla-ar-hallristningarna/" hrefLang="sv">Vitlycke Museum</a> (Swedish) and <a href="https://www.altamuseum.no/en/the-rock-art-of-alta/dating">Alta Museum</a> (English).</p>
         <div className="rd-stone te-rise" role="img" aria-label="A carved ship just above the edge of the old sea. The sea of today is 17 metres lower."><Glyph {...drawing(SHIPS[3])}/><p>The sea about 1700 BCE</p><p>The sea today, 17 metres lower</p></div>
         <h3>Bronze swords have similar ships</h3>
         <p>Ships were cut into swords and razors too, and their shape changed with time. A sword from Rørby in Denmark, <a href="https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-bronze-age/the-roerby-swords/ship-images-in-the-bronze-age/">about 1600 BCE</a>, has one with 31 lines for the crew. Carved ships of that shape are about as old, within a few hundred years.</p>
@@ -76,8 +76,9 @@ export default function Page() {
       </Part>
 
       <Part id="near" title="Is there one near us?">
-        <p>Ask the map. It is best in the Nordic countries.</p>
+        <p>Ask the map. It knows the towns and the registered places of the Nordic countries.</p>
         <Near>Show places near me</Near>
+        <p>Or <Town>type the name of your town</Town>, and it lists the closest places.</p>
         <p>Around Halden in Norway it has {near} places within 10&nbsp;kilometres. Many have only cup marks, small round hollows, but <Link href={'/?figure=' + HOV} prefetch={false}>{placeOf(HOV).split(',')[0]}</Link>, {hov}&nbsp;kilometres away, has ships and animals.</p>
         <p>The map does not say which places you can visit. On <a href="https://www.visitfredrikstadhvaler.com/en/articles/The-Ancient-Trail">The Ancient Trail</a> near Sarpsborg, a path leads to 22 ships at Hornnes. Most carvings there are covered in winter.</p>
         <p>Do not step on, wet, chalk or scratch a carving. <Link href="/for/walkers/#dont" prefetch={false}>What the law says</Link></p>

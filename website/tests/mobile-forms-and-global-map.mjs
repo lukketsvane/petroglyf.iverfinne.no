@@ -132,6 +132,9 @@ try {
   assert((await placeSearch('Bohuslan')).includes('Bohuslän'));
   const registerId = JSON.parse(readFileSync(join(outDir, 'register.json'),'utf8')).rows[0][3];
   assert((await placeSearch(registerId)).includes(registerId));
+  await placeSearch('Halden'); // a town leads to the places close to it
+  await until("document.getElementById('placeList').innerText.startsWith('Near Halden')", 50);
+  assert((await placeSearch('Tanum')).startsWith('Tanum'), 'A place comes before a town that only looks like it');
   await ev("document.getElementById('placeQuery').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
   assert(await ev("document.getElementById('placeMenu').hidden"));
   await ev("document.getElementById('placeQuery').value='';document.getElementById('placeQuery').focus();document.getElementById('placeQuery').blur()");
@@ -253,7 +256,7 @@ try {
   const cardInfo = await ev("({ info: document.querySelector('#info').textContent, href: document.querySelector('#acts a')?.getAttribute('href') || '' })");
   console.log('Namibia global site card:', cardInfo);
   assert(cardInfo.info.includes('Brandberg') && cardInfo.info.includes('Namibia'), 'Expected Brandberg Namibia site card, got: ' + cardInfo.info);
-  assert(cardInfo.href.startsWith('/vectors/?q='), 'Expected vector library link on global site card');
+  assert(cardInfo.href.startsWith('/vectors/?at='), 'Expected a link from the point to just its drawings, got: ' + cardInfo.href);
   assert(!/\b(creative commons|cc by|cc0|licen[cs]e|attribution)\b/i.test(cardInfo.info), 'Policy violation in site card');
   await ev("dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");
 
