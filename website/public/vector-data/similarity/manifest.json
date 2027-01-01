@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "total": 108898,
-  "ids_sha256": "e0303e90b44b64ad88af2b9f1a2b16f3de806ed3ea63589102a53eeb60be65c9",
+  "total": 108842,
+  "ids_sha256": "681c0521b5e605e7e2cac7f7a2e843088f063f44dfb648ddfe5f2fed0f15f9b5",
   "pca_dim": 128,
   "web_dim": 64,
   "nn_k": 12,
@@ -540,14 +540,14 @@
     {
       "file": "nn-106.json.gz",
       "offset": 108544,
-      "count": 354
+      "count": 298
     }
   ],
   "embeddings": {
     "file": "embeddings-64d-int8.bin.gz",
     "dtype": "int8",
     "dim": 64,
-    "count": 108898,
+    "count": 108842,
     "scale": 127
   },
   "pca_model": {
