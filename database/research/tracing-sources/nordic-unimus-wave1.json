@@ -3381,7 +3381,11 @@
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 103 50"
+    "view_box": "0 0 103 50",
+    "coordinates": {
+      "lat": 60.0123,
+      "lon": 10.2639
+    }
   },
   {
     "id": "unimus-khm-8432638-c953",
@@ -3405,7 +3409,11 @@
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 125 58"
+    "view_box": "0 0 125 58",
+    "coordinates": {
+      "lat": 60.0123,
+      "lon": 10.2639
+    }
   },
   {
     "id": "unimus-khm-8432638-c1539",
@@ -3429,7 +3437,11 @@
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 982 267"
+    "view_box": "0 0 982 267",
+    "coordinates": {
+      "lat": 60.0123,
+      "lon": 10.2639
+    }
   },
   {
     "id": "unimus-khm-16002222-c20",
@@ -3625,11 +3637,11 @@
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c139",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c139",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c139",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       50,
@@ -3641,19 +3653,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c139.svg",
     "svg_sha256": "4fb5280300491ea608a5239e93f3cbada158592785ad6227383dad1406c11bf6",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 261 213"
+    "view_box": "0 0 261 213",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c235",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c235",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c235",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       274,
@@ -3665,19 +3681,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c235.svg",
     "svg_sha256": "d07b253c641d6eb1568c3c31fab548b10789ae89be0f7ab605d27e267964868d",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 75 35"
+    "view_box": "0 0 75 35",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c257",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c257",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c257",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       584,
@@ -3689,19 +3709,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c257.svg",
     "svg_sha256": "7a5f2e6646a82d0fabdedcc7827d8d8bdf085feea2ffc53e0e4448a67af457bb",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 81 96"
+    "view_box": "0 0 81 96",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c262",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c262",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c262",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       1485,
@@ -3713,19 +3737,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c262.svg",
     "svg_sha256": "a2911cde30964f05316d83f10148fe1fae5f955f7afe5c61a46050da941a1484",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 130 191"
+    "view_box": "0 0 130 191",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c273",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c273",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c273",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       1652,
@@ -3737,19 +3765,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c273.svg",
     "svg_sha256": "69be140f30d6a8cb34cffd03faf9e5436d63fe550cc9b50b2170da888ee35787",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 40 45"
+    "view_box": "0 0 40 45",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c283",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c283",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c283",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       1631,
@@ -3761,19 +3793,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c283.svg",
     "svg_sha256": "e2883f59e548a795351f2893d56b9c71914c04db21069083c3a363d7231e3c34",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 223 159"
+    "view_box": "0 0 223 159",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c314",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c314",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c314",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       1801,
@@ -3785,19 +3821,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c314.svg",
     "svg_sha256": "dfbc9599a9eb86b9fc203edc083f2df0b822206a4c6e1bea910ffa1257fe2dcf",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 280 206"
+    "view_box": "0 0 280 206",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c353",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c353",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c353",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       2282,
@@ -3809,19 +3849,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c353.svg",
     "svg_sha256": "4abe321baf3e1b41660fcbeacae0a075a13760b1780d10b0577099a51860cc53",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 142 99"
+    "view_box": "0 0 142 99",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c360",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c360",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c360",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       2144,
@@ -3833,19 +3877,23 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c360.svg",
     "svg_sha256": "6088d4d0bdb5dfb5ca9ae5d61a7c874422dbaa49259ccd893d59974534c64206",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 120 44"
+    "view_box": "0 0 120 44",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c369",
-    "label": "Ort: Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c369",
+    "label": "Torrböle (ksamsok_http_kulturarvsdata_se_skm_item_171130), motif c369",
     "source_id": "ksamsok_http_kulturarvsdata_se_skm_item_171130",
     "source_url": "http://kulturarvsdata.se/skm/item/html/171130",
     "source_image_sha256": "915535d9a0c4cbc06217b1daac8cb047d42247290a68f7685aa9ad941d4b6363",
-    "site": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "site": "Torrböle, Nordmaling",
     "country": "SE",
     "crop_xyxy_pixels": [
       2310,
@@ -3857,11 +3905,15 @@
     "mask_iou": 1.0,
     "svg": "ksamsok-http-kulturarvsdata-se-skm-item-171130-c369.svg",
     "svg_sha256": "eea75abdee2651db75b34af135e72ac97c8688f6a23242c659f0e31f9fae9996",
-    "region": "Land: Sverige, Län: Västerbotten, Kommun: Nordmaling, Socken: Nordmaling, Ort: Torrböle",
+    "region": "Västerbotten — Nordmaling",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 47 30"
+    "view_box": "0 0 47 30",
+    "coordinates": {
+      "lat": 63.6966,
+      "lon": 19.5993
+    }
   },
   {
     "id": "unimus-khm-14307104-c3",

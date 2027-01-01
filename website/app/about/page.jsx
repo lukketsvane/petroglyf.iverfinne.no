@@ -59,6 +59,8 @@ export default async function Page() {
   const counted = Object.fromEntries(countries);
   const review = json('..', 'database', 'research', 'results', 'legibility-20261209.json');
   const {names_taken_away: taken, kept} = json('..', 'database', 'research', 'results', 'names-withdrawn-20270101.json');
+  const {changed} = json('..', 'database', 'research', 'results', 'places-settled-20270101.json');
+  const held = json('..', 'database', 'research', 'tracing-holds', 'not-rock-art.json').flatMap(entry => entry.ids).length;
   const [clear, unclear, copies] = ['discernible', 'not_discernible', 'duplicate'].map(key => review[key].filter(id => meta.items[id]).length);
   const register = json('atlas', 'register.json').rows.length;
   const [first] = THREE, old = drawing(first[0]);
@@ -139,7 +141,8 @@ export default async function Page() {
       </Part>
 
       <Part id="wrong" title="Something is wrong, or should not be shown">
-        <p><Report subject="About Petroglyf">Tell us</Report>. You can also do it from the drawing itself. We compare it with the source and correct it, and every change stays visible in <a href={REPO + '/commits/main'}>the list of changes</a>. On 1 January 2027 we took out 56 drawings that were not rock art, moved 30 to the right place and gave 369 from Hodar the name they have in the book.</p>
+        <p><Report subject="About Petroglyf">Tell us</Report>. You can also do it from the drawing itself. We compare it with the source and correct it, and every change stays visible in <a href={REPO + '/commits/main'}>the list of changes</a>.</p>
+        <p>On 1 January 2027 we read the books that show many places again, page by page. {number(held)} drawings turned out to be something else, such as drawings on hide and paper, tattoos, printed words and pieces of maps. They are <a href={REPO + '/blob/main/database/research/tracing-holds/not-rock-art.json'}>taken out</a>. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are <a href={REPO + '/blob/main/database/research/results/places-settled-20270101.json'}>moved</a>, each with the page it was read on.</p>
         <p>If a drawing or a place should not be open to everyone, say so. We hide it while we look into it.</p>
       </Part>
       <Ways here="about" className="rd-ways"/>

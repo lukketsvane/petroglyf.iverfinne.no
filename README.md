@@ -1,6 +1,6 @@
 # Petroglyf
 
-Petroglyf is a free library of 108,842 drawings of rock carvings and paintings from 47 countries and territories, with a world map and a register of 26,233 places in the Nordic countries.
+Petroglyf is a free library of 107,685 drawings of rock carvings and paintings from 50 countries and territories, with a world map and a register of 26,029 places in the Nordic countries.
 
 ![Somebody draws a ship on a stone, and the map lights up where the closest carvings are](docs/front.gif)
 

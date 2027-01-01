@@ -17,7 +17,7 @@
     "mask_iou": 1.0,
     "svg": "shfa-122648-c83.svg",
     "svg_sha256": "fc0cc9158db3577da2ed61a670a14e0f84c76a33fbd6bb76bd11e680f93f644c",
-    "region": "Södermanlands län — Skogs-Tibble",
+    "region": "Uppsala län (Uppland) — Skogs-Tibble",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
@@ -41,7 +41,7 @@
     "mask_iou": 1.0,
     "svg": "shfa-122648-c111.svg",
     "svg_sha256": "e39f0d2a6d78adbf4b127c98955b7f32c62f57830aeabb4711c7ca6db126ba39",
-    "region": "Södermanlands län — Skogs-Tibble",
+    "region": "Uppsala län (Uppland) — Skogs-Tibble",
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
@@ -885,7 +885,11 @@
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 53 120"
+    "view_box": "0 0 53 120",
+    "coordinates": {
+      "lat": 61.8096,
+      "lon": 6.5333
+    }
   },
   {
     "id": "unimus-um-13054166-c68",
@@ -909,7 +913,11 @@
     "motif_class": null,
     "period": "bronze_age_agrarian",
     "technique": "engraving",
-    "view_box": "0 0 370 159"
+    "view_box": "0 0 370 159",
+    "coordinates": {
+      "lat": 61.8096,
+      "lon": 6.5333
+    }
   },
   {
     "id": "shfa-134327-c2",

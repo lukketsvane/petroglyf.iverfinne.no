@@ -347,15 +347,18 @@ class LiveMetadataBundleTests(unittest.TestCase):
             self.assertEqual(meta_builder.normalize_technique(tech), tech, f"Non-canonical technique: {tech!r}")
 
     def test_row_invariants_and_spot_checks(self):
+        # A country or a technique is empty only where the book itself does not say.
+        record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
+        silent = {key: {rec_id for figure in record["figures"] if figure[key] == word for rec_id in figure["ids"]} for key, word in (("country", ""), ("made", "unknown"))}
         for rec_id, row in self.meta["items"].items():
             c_i, r_i, s_i, f_i, cl_i, p_i, t_i, d_from, d_to, lat, lon, _loc = row
-            self.assertGreater(c_i, 0, f"Empty country on {rec_id}")
+            self.assertTrue(c_i or rec_id in silent["country"], f"Empty country on {rec_id}")
             self.assertGreater(r_i, 0, f"Empty region on {rec_id}")
             self.assertGreater(s_i, 0, f"Empty site on {rec_id}")
             self.assertGreater(f_i, 0, f"Empty family on {rec_id}")
             self.assertGreater(cl_i, 0, f"Empty motif_class on {rec_id}")
             self.assertGreater(p_i, 0, f"Empty period on {rec_id}")
-            self.assertGreater(t_i, 0, f"Empty technique on {rec_id}")
+            self.assertTrue(t_i or rec_id in silent["made"], f"Empty technique on {rec_id}")
             if d_from is not None and d_to is not None:
                 self.assertLessEqual(d_from, d_to, f"Inverted date range on {rec_id}: {d_from} > {d_to}")
             if lat is not None or lon is not None:
@@ -412,7 +415,7 @@ class LiveMetadataBundleTests(unittest.TestCase):
         self.assertEqual(len(held_ids), 53)
         not_rock_art = json.loads((REPO_ROOT / "database/research/tracing-holds/not-rock-art.json").read_bytes())
         held_ids |= {key for entry in not_rock_art for key in entry["ids"]}
-        self.assertEqual(len(held_ids), 53 + 56)
+        self.assertEqual(len(held_ids), 53 + 1_213)
         self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
         # Arcà records D157 as style XX (undetermined).
         missing.remove("naquane-naq1-d157")

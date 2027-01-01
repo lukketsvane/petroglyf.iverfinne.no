@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "database" / "scripts"))
-from build_vector_rich_metadata import withdrawn_names  # noqa: E402
+from build_vector_rich_metadata import NORDIC, published_point, withdrawn_names  # noqa: E402
 
 VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
 SUPPLEMENTS_DIR = REPO_ROOT / "website" / "public" / "vector-supplements"
@@ -22,7 +22,7 @@ PRIVATE_EXCLUSIONS_PATH = (
 )
 
 MIN_EXPECTED_TOTAL = 84264
-EXPECTED_FIGURES_COUNT = 19609
+EXPECTED_FIGURES_COUNT = 19588
 EXPECTED_ARCHIVE_COUNT = 20302
 MIN_EXPECTED_GROUPS_COUNT = 150
 MIN_EXPECTED_CHUNKS_COUNT = 278
@@ -199,8 +199,8 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         load = lambda path: json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
         held = load("database/research/tracing-holds/not-rock-art.json")
         ids = {key for entry in held for key in entry["ids"]}
-        self.assertEqual(sum(len(entry["ids"]) for entry in held), 56)
-        self.assertEqual(len(ids), 56)
+        self.assertEqual(sum(len(entry["ids"]) for entry in held), 1_213)
+        self.assertEqual(len(ids), 1_213)
         self.assertTrue(ids.isdisjoint(r[0] for r in self._load_index()["records"]))
         self.assertTrue(ids.isdisjoint(self._load_metadata()["items"]))
         decided = {**load("website/atlas/excluded-figures.json"), **load("website/atlas/review-figures.json")}
@@ -208,9 +208,31 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
             if entry["group"] == "figures":
                 self.assertLessEqual(set(entry["ids"]), decided.keys())
                 continue
-            self.assertTrue(ids.isdisjoint(r["id"] for r in load(f"database/research/tracing-sources/{entry['group']}.json")))
-            with zipfile.ZipFile(SUPPLEMENTS_DIR / f"{entry['group']}.zip") as zf:
-                self.assertTrue(ids.isdisjoint(Path(name).stem for name in zf.namelist()))
+            source = REPO_ROOT / f"database/research/tracing-sources/{entry['group']}.json"
+            if source.is_file():
+                self.assertTrue(ids.isdisjoint(r["id"] for r in json.loads(source.read_bytes())))
+            archive = SUPPLEMENTS_DIR / f"{entry['group']}.zip"
+            if archive.is_file():
+                with zipfile.ZipFile(archive) as zf:
+                    self.assertTrue(ids.isdisjoint(Path(name).stem for name in zf.namelist()))
+
+    def test_settled_places_are_the_published_ones(self):
+        meta = self._load_metadata()
+        record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
+        seen = set()
+        for figure in record["figures"]:
+            point = list(published_point(figure["country"], figure["lat"], figure["lon"]))
+            for rec_id in figure["ids"]:
+                self.assertNotIn(rec_id, seen)
+                seen.add(rec_id)
+                row = meta["items"][rec_id]
+                self.assertEqual([meta["countries"][row[0]], meta["sites"][row[2]], row[9:11]], [figure["country"], figure["site"], point], rec_id)
+        self.assertEqual(len(seen), record["changed"]["drawings_read_again"])
+
+    def test_points_outside_the_nordic_countries_are_about_a_kilometre(self):
+        meta = self._load_metadata()
+        fine = {meta["countries"][row[0]] for row in meta["items"].values() if row[9] is not None and [round(v, 2) for v in row[9:11]] != row[9:11]}
+        self.assertLessEqual(fine, NORDIC)
 
     def test_boman_plate_places_and_hodar_classes(self):
         meta = self._load_metadata()
@@ -252,7 +274,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         figures = json.loads((REPO_ROOT / "website/atlas/figures.json").read_text(encoding="utf-8"))
         records, meta = self._load_index()["records"], self._load_metadata()
         withdrawn = withdrawn_names(records, figures)
-        self.assertEqual(len(withdrawn), 54_528)
+        self.assertEqual(len(withdrawn), 53_498)
         unnamed = {"unclassified_motif", "fragment_unreadable", "non_motif_artifact"}
         guess = re.compile(r"(?:\) | — )(?!(?:unclassified )?motif)[a-z ]+ #\d+$| — (?:human figure|anthropomorph|quadruped|caprid|bronze age ship)\b[^—]* \[", re.I)
         named = 0
@@ -265,7 +287,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
                 self.assertEqual(family, "scene_or_unclassified", rec_id)
                 self.assertNotRegex(label, guess)
                 self.assertTrue(group != "figures" or label == "unclassified motif", rec_id)
-        self.assertEqual(named, 42_286)
+        self.assertEqual(named, 42_193)
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()
@@ -290,15 +312,18 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
             for val in meta[dict_name]:
                 self.assertIsNone(POLICY_RE.search(val), f"Policy hit in {dict_name}: {val!r}")
 
+        # A country or a technique is empty only where the book itself does not say.
+        record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
+        silent = {key: {rec_id for figure in record["figures"] if figure[key] == word for rec_id in figure["ids"]} for key, word in (("country", ""), ("made", "unknown"))}
         for rec_id, row in items.items():
             country_i, region_i, site_i, family_i, class_i, period_i, tech_i, d_from, d_to, _lat, _lon, locator = row
-            self.assertGreater(country_i, 0, f"Empty country for {rec_id}")
+            self.assertTrue(country_i or rec_id in silent["country"], f"Empty country for {rec_id}")
             self.assertGreater(family_i, 0, f"Empty family for {rec_id}")
             self.assertGreater(class_i, 0, f"Empty motif_class for {rec_id}")
             self.assertGreater(region_i, 0, f"Empty region for {rec_id}")
             self.assertGreater(site_i, 0, f"Empty site for {rec_id}")
             self.assertGreater(period_i, 0, f"Empty period for {rec_id}")
-            self.assertGreater(tech_i, 0, f"Empty technique for {rec_id}")
+            self.assertTrue(tech_i or rec_id in silent["made"], f"Empty technique for {rec_id}")
             if d_from is not None and d_to is not None:
                 self.assertLessEqual(d_from, d_to, f"Inverted date range for {rec_id}: {d_from} > {d_to}")
             if locator:
@@ -325,7 +350,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         ca = decode("ca-sher1980-p082-01")
         self.assertEqual((ca["country"], ca["family"], ca["motif_class"]), ("TJ", "human", "anthropomorph"))
         self.assertEqual((ca["date_from"], ca["date_to"]), (-8000, -4000))
-        self.assertAlmostEqual(ca["lat"], 38.0167, places=4)
+        self.assertAlmostEqual(ca["lat"], 38.02, places=4)
         self.assertAlmostEqual(ca["lon"], 73.95, places=4)
         self.assertIn("Fig. 18", ca["locator"])
 
@@ -339,8 +364,8 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         na = decode("schaafsma1963-fig03-01")
         self.assertEqual((na["country"], na["family"], na["motif_class"]), ("US", "human", "anthropomorph"))
         self.assertEqual((na["date_from"], na["date_to"]), (700, 1050))
-        self.assertAlmostEqual(na["lat"], 36.8012, places=4)
-        self.assertAlmostEqual(na["lon"], -107.6415, places=4)
+        self.assertAlmostEqual(na["lat"], 36.8, places=4)
+        self.assertAlmostEqual(na["lon"], -107.64, places=4)
         self.assertIn("Schaafsma", na["locator"])
 
         # Spot-checks on enriched figures locators and country fixes
