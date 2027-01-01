@@ -138,7 +138,7 @@ export default async function Page() {
       </Part>
 
       <Part id="use" title="What may I do with them?">
-        <p>Anything, as far as we are concerned. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
+        <p>Anything, as far as we are concerned. We ask for no payment and no credit. What we share is outlines, not the pictures they were cut from. Those belong to the archives and books named on the drawings.</p>
         <p>Where whoever made the picture died more than 70 years ago, as with the books of 1848 and 1911 above, most countries let anyone use the picture too.</p>
       </Part>
 

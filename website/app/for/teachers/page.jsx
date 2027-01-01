@@ -102,7 +102,7 @@ export default function Page() {
       </Part>
 
       <Part id="use" title="May I print these?">
-        <p>As far as we are concerned, yes. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
+        <p>As far as we are concerned, yes. We ask for no payment and no credit. What we share is outlines, not the pictures they were cut from. Those belong to the archives and books named on the drawings.</p>
         <p>Press a drawing on the sheet to see its source.</p>
       </Part>
       <Ways here="teachers" className="rd-ways"/>

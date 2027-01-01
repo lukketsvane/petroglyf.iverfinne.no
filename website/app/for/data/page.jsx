@@ -109,7 +109,7 @@ export default async function Page() {
       </Part>
 
       <Part id="use" title="What may I do with it?">
-        <p>Anything, as far as we are concerned. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
+        <p>Anything, as far as we are concerned. We ask for no payment and no credit. What we share is outlines, not the pictures they were cut from. Those belong to the archives and books named on the drawings.</p>
       </Part>
       <Ways here="data" className="rd-ways"/>
     </div>

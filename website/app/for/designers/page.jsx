@@ -45,7 +45,7 @@ export default async function Page() {
       <p className="de-take"><a href={'/for/designers/' + ZIP} download>Take these ten</a> <small>One ZIP file, {Math.ceil(zip().size / 1000)} KB, with a table of the sources</small></p>
 
       <Part id="sell" title="May I sell a poster with them?">
-        <p>As far as we are concerned, yes. We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from belong to the archives and books named on the drawings.</p>
+        <p>As far as we are concerned, yes. We ask for no payment and no credit. What we share is outlines, not the pictures they were cut from. Those belong to the archives and books named on the drawings.</p>
         <p>Some figures belong to living peoples. At Murujuga in Australia they ask that faces and human figures are <a href="https://murujuga.org.au/rock-art-tours-and-cultural-training/">not photographed or shared</a>. We have not asked anyone. The <a href="https://www.theicod.org/resources/international-indigenous-design-charter">International Indigenous Design Charter</a> sets out ten points for design work that shows Indigenous cultures. See <Link href="/for/communities/" prefetch={false}>the places in Australia</Link>.</p>
       </Part>
 

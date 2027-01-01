@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "total": 105857,
-  "items_count": 105857,
-  "raw_bytes": 13840310,
-  "gzip_bytes": 860021,
+  "total": 105849,
+  "items_count": 105849,
+  "raw_bytes": 13839542,
+  "gzip_bytes": 859994,
   "policy_hits": 0,
   "dictionary_counts": {
     "countries": 55,
@@ -15,17 +15,17 @@
     "techniques": 7
   },
   "field_nonempty_counts": {
-    "country": 105287,
-    "region": 105857,
-    "site": 105857,
-    "family": 105857,
-    "motif_class": 105857,
-    "period": 105857,
-    "technique": 103189,
-    "date_from": 104947,
-    "date_to": 104947,
-    "coordinates": 92824,
-    "locator": 105846
+    "country": 105279,
+    "region": 105849,
+    "site": 105849,
+    "family": 105849,
+    "motif_class": 105849,
+    "period": 105849,
+    "technique": 103181,
+    "date_from": 104939,
+    "date_to": 104939,
+    "coordinates": 92816,
+    "locator": 105838
   },
   "coverage": {
     "achnabreck-right-1893_via_tracing_sources": 2,

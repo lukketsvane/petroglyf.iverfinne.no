@@ -44,7 +44,11 @@ class ContentTests(unittest.TestCase):
     def test_nearly_every_drawing_leads_back_to_its_source(self):
         links = [row['source_url'] for row in self.rows]
         self.assertTrue(all(link is None or re.match(r'https?://[^/@]+/', link) for link in links))
-        self.assertGreater(len(links) - links.count(None), .99 * len(links))
+        self.assertGreater(len(links) - links.count(None), .98 * len(links))
+        for cleared in ('iealbacetenses.dipualba.es', 'digar.ee/arhiiv/en/books', 'krc.karelia.ru', 'lasarga.org', 'libreria.cultura.gob.es'):
+            self.assertFalse(any(link and cleared in link for link in links), cleared)
+        self.assertTrue(any(link and 'unimus.no/portal/#/photos/' in link for link in links))
+        self.assertFalse(any(link and re.fullmatch(r'https?://[^/#?]+/?', link) for link in links))
 
     def test_the_catalogue_is_whole_and_the_open_surveys_say_where(self):
         about = json.loads((hub_dataset.REGISTERS / 'manifest.json').read_bytes())
@@ -60,11 +64,45 @@ class ContentTests(unittest.TestCase):
                 (Path(folder) / name).write_bytes(b'0' * 250_000)
             card = hub_dataset.card(Path(folder), self.rows, self.places, self.records)
         self.assertNotIn('$', card)
+        self.assertIn('pip install datasets pandas pillow', card)
+        self.assertIn('usecols=', card)
+        self.assertIn('Iver Finne', card)
+        self.assertNotIn('https://petroglyf.iverfinne.no', card)
+        self.assertNotIn('on the site', card)
         for number in (len(self.rows), len(self.places), len(self.records)):
             self.assertIn(f'{number:,}', card)
         for table in (hub_dataset.DRAWINGS, hub_dataset.PLACES):
             for name in table.names:
                 self.assertRegex(card, rf'(?m)^\| `{name}` \| .+\|$')
+
+    def test_publish_refuses_an_unfinished_folder(self):
+        with TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(AssertionError, 'The folder is not finished: build it again'):
+                hub_dataset.publish(Path(folder))
+
+    def test_dataset_csv_and_workbook_include_source_url_without_site_links(self):
+        import csv
+        from xml.etree import ElementTree as ET
+        from zipfile import ZipFile
+        links = {row['id']: row['source_url'] for row in self.rows}
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            open_files.write_files(out, hub_dataset.MAKER, dataset=hub_dataset.REPO, links=links)
+            with (out / 'petroglyf-drawings.csv').open(encoding='utf-8-sig', newline='') as stream:
+                header = next(csv.reader(stream))
+            self.assertIn('source_url', header)
+            with ZipFile(out / 'petroglyf.xlsx') as book:
+                sheet = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+                strings = [item.find(sheet + 't').text for item in ET.fromstring(book.read('xl/sharedStrings.xml'))]
+                read_me = ' '.join(
+                    strings[int(cell.find(sheet + 'v').text)]
+                    for row in ET.fromstring(book.read('xl/worksheets/sheet1.xml')).iter(sheet + 'row')
+                    for cell in row if cell.get('t') == 's'
+                )
+        self.assertIn('source_url', read_me)
+        self.assertIn('Iver Finne', read_me)
+        self.assertNotIn('https://petroglyf.iverfinne.no', read_me)
+        self.assertNotIn('on the site', read_me)
 
 
 if __name__ == '__main__':

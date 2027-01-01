@@ -197,7 +197,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         self.assertEqual(set(metadata["items"].keys()) & excluded_ids, set(), "Excluded IDs still in metadata.json.gz")
 
     def test_material_that_is_not_rock_art_stays_out(self):
-        self._assert_stays_out("not-rock-art", 2_216)
+        self._assert_stays_out("not-rock-art", 2_224)
 
     def test_drawings_that_wait_for_their_custodians_stay_out(self):
         self._assert_stays_out("custodians", 825)
@@ -301,7 +301,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         figures = json.loads((REPO_ROOT / "website/atlas/figures.json").read_text(encoding="utf-8"))
         records, meta = self._load_index()["records"], self._load_metadata()
         withdrawn = withdrawn_names(records, figures)
-        self.assertEqual(len(withdrawn), 52_485)
+        self.assertEqual(len(withdrawn), 52_477)
         unnamed = {"unclassified_motif", "fragment_unreadable", "non_motif_artifact"}
         guess = re.compile(r"(?:\) | — )(?!(?:unclassified )?motif)[a-z ]+ #\d+$| — (?:human figure|anthropomorph|quadruped|caprid|bronze age ship)\b[^—]* \[", re.I)
         named = 0

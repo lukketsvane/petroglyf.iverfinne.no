@@ -205,15 +205,16 @@ STYLES = f'''<styleSheet xmlns="{SHEETS}">
 UNPRINTABLE = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f]')  # XML has no place for these
 WIDTHS = {
     'id': 30, 'country': 20, 'region': 34, 'place': 36, 'name': 28, 'class': 22, 'family': 24, 'period': 32, 'technique': 24,
-    'source': 60, 'collection': 48, 'svg_file': 50, 'recorded_types': 32, 'register_words': 28, 'position': 20, 'register_link': 60
+    'source': 60, 'source_url': 60, 'collection': 48, 'svg_file': 50, 'recorded_types': 32, 'register_words': 28, 'position': 20, 'register_link': 60
 }
 
 
-def read_me(columns, drawing_count, country_count, place_count, maker):
+def read_me(columns, drawing_count, country_count, place_count, maker, dataset=None):
     # The same version as on the pages of the site (website/app/library.js).
     today = datetime.now(timezone.utc)
     commit = os.environ.get('VERCEL_GIT_COMMIT_SHA') or subprocess.run(
         ['git', 'rev-parse', 'HEAD'], cwd=WEBSITE, capture_output=True, text=True, check=True).stdout
+    hub = f'https://huggingface.co/datasets/{dataset}' if dataset else None
     lines = [
         ('What this is', f'Petroglyf is a free library of {drawing_count:,} drawings of rock carvings and paintings from {country_count} '
                          f'countries and territories, with a register of {place_count:,} places in the Nordic countries.'),
@@ -224,17 +225,20 @@ def read_me(columns, drawing_count, country_count, place_count, maker):
         ('How far to trust it', 'Use the names to search, and do not take them as identifications.'),
         ('', 'The years are a range for a tradition, a region or a site, hardly ever for the single figure.'),
         ('', 'No check by a rock art specialist is recorded, so go back to the source named on a drawing before you build on it.'),
-        ('What you may do', 'We ask for no payment and no credit. What we share is our own outlines. The pictures they were traced from '
-                            'belong to the archives and books named on the drawings.'),
+        ('What you may do', 'We ask for no payment and no credit. What we share is outlines, not the pictures they were cut from. '
+                            'Those belong to the archives and books named on the drawings.'),
         ('How to refer to it', f'{maker} ({today.year}). Petroglyf, a library of rock art drawings. Version of {today.day} {today:%B %Y} '
-                               f'({commit[:9]}). https://petroglyf.iverfinne.no'),
+                               f'({commit[:9]}). {hub or "https://petroglyf.iverfinne.no"}'),
         ('', 'The library changes. The letters and numbers in brackets name the version that this file was made from. It is kept at '
              f'https://github.com/lukketsvane/petroglyf.iverfinne.no/tree/{commit[:9]}, so others can find exactly what you used.'),
-        ('', 'For one drawing, add its ID, the source named on it and its own address, https://petroglyf.iverfinne.no/vectors/?inspect=ID.'),
+        ('', 'For one drawing, add its ID and the source named on it.' if hub else
+             'For one drawing, add its ID, the source named on it and its own address, https://petroglyf.iverfinne.no/vectors/?inspect=ID.'),
         ('Positions', 'The positions of the drawings are rounded to two decimals, about a kilometre, in the same way for every country. '
                       'A point stands for a site, a parish or a region, never for the exact spot of a carving, and some places are better '
                       'not pointed out. The Nordic places keep the position that the public registers give.'),
-        ('Mistakes', 'If something is wrong, or should not be shown, tell us: https://petroglyf.iverfinne.no/about/#wrong')
+        ('Mistakes', f'If something is wrong, or should not be shown, tell us: {hub}/discussions or '
+                     'https://github.com/lukketsvane/petroglyf.iverfinne.no/issues/new' if hub else
+                     'If something is wrong, or should not be shown, tell us: https://petroglyf.iverfinne.no/about/#wrong')
     ]
     yield [TITLE], ['Petroglyf']
     yield from (([HEADING, TEXT], line) for line in lines)
@@ -326,11 +330,33 @@ def write_layer(path, name, description, points):
         out.write('\n]}\n')
 
 
-def write_files(output, maker='Iver Finne'):
+def write_files(output, maker='Iver Finne', dataset=None, links=None):
     output.mkdir(parents=True, exist_ok=True)
-    columns = read('app/data-columns.json')
+    columns = json.loads(json.dumps(read('app/data-columns.json')))
+    all_drawings = list(drawings())
+    if links is not None:
+        where = [c['name'] for c in columns['drawings']].index('source') + 1
+        columns['drawings'].insert(where, {
+            'name': 'source_url',
+            'meaning': 'The address of the picture, the page or the book that the drawing was cut from.',
+            'empty': 'We have no address on the web for the source.'
+        })
+        for row in all_drawings:
+            row['source_url'] = links.get(row['id']) or ''
+    if dataset:
+        hub = f'https://huggingface.co/datasets/{dataset}'
+        for column in columns['drawings']:
+            if column['name'] == 'id':
+                column['meaning'] = 'The ID of the drawing.'
+            elif column['name'] == 'source':
+                column['meaning'] = column['meaning'].replace(
+                    'Where a collection holds several books or papers, the page of the drawing on the site names them.',
+                    'Where a collection holds several books or papers, source_url leads to the one it is from, and the table collections names them.')
+            elif column['name'] == 'svg_file':
+                column['meaning'] = column['meaning'].replace(
+                    'https://petroglyf.iverfinne.no/vector-data/tracings.zip', f'{hub}/resolve/main/tracings.zip')
     drawing_names, place_names = ([column['name'] for column in columns[key]] for key in ('drawings', 'places'))
-    drawing_rows = [[row[name] for name in drawing_names] for row in drawings()]
+    drawing_rows = [[row[name] for name in drawing_names] for row in all_drawings]
     drawing_rows.sort(key=itemgetter(*map(drawing_names.index, ('country', 'region', 'place', 'id'))))  # one rock after the other
     place_rows = [[row[name] for name in place_names] for row in nordic_places()]
     countries = {row[drawing_names.index('country_code')] for row in drawing_rows} - {'', 'NO/SE'}
@@ -338,7 +364,7 @@ def write_files(output, maker='Iver Finne'):
         'petroglyf.xlsx', 'petroglyf-drawings.csv', 'petroglyf-nordic-places.geojson', 'petroglyf-drawing-places.geojson')]
 
     write_workbook(workbook, [
-        ('Read me', [22, 90, 42], list(read_me(columns, len(drawing_rows), len(countries), len(place_rows), maker)), False),
+        ('Read me', [22, 90, 42], list(read_me(columns, len(drawing_rows), len(countries), len(place_rows), maker, dataset)), False),
         ('Drawings', [WIDTHS.get(name, 14) for name in drawing_names], table(drawing_names, drawing_rows), True),
         ('Nordic places', [WIDTHS.get(name, 14) for name in place_names], table(place_names, place_rows), True)
     ])

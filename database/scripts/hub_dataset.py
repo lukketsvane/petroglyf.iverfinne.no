@@ -31,8 +31,7 @@ from scripts.vector_similarity_walk import replay_ops_to_cairo, tokenize_svg_pat
 
 
 REPO = os.environ.get('PETROGLYF_HF_REPO', 'lukketsvane/petroglyf')
-# The account there does not show who it belongs to, so the reference in the dataset names the library only.
-MAKER = 'Petroglyf'
+MAKER = 'Iver Finne'
 LIBRARY, REGISTERS = (open_files.WEBSITE / 'public' / name for name in ('vector-data', 'catalogue-data'))
 SOURCES, PICTURES = ROOT / 'research' / 'tracing-sources', ROOT / 'docs' / 'images' / 'dataset'
 SIDE, MARGIN = 256, 8
@@ -201,6 +200,9 @@ def card(output, rows, places, records):
         'similar_ids': 'The twelve drawings that are most like this one, the closest first.',
         'similar_scores': 'How alike they are, from 0 to 1.'
     }
+    meaning['source'] = meaning['source'].replace(
+        'Where a collection holds several books or papers, the page of the drawing on the site names them.',
+        'Where a collection holds several books or papers, `source_url` leads to the one it is from, and the table `collections` names them.')
     return Template(Path(__file__).with_name('hub_card.md').read_text(encoding='utf-8')).substitute({
         'repo': REPO, 'maker': MAKER, 'commit': commit, 'short': commit[:9], 'day': day, 'year': year,
         'drawings': f'{len(rows):,}', 'countries': len(lands), 'places': f'{len(places):,}', 'records': f'{len(records):,}',
@@ -208,11 +210,13 @@ def card(output, rows, places, records):
         'lands': ', '.join(f'{name} ({number:,})' for name, number in lands.most_common(12)),
         'named': f"{len(rows) - names['none']:,}", **{'named_' + name.replace(' ', '_'): f'{number:,}' for name, number in names.items()},
         'dated_self': f"{sum(row['date_basis'] == 'figure' for row in rows):,}",
+        'unplaced': f"{sum(row['latitude'] is None for row in rows):,}",
         'linked': f"{sum(row['source_url'] is not None for row in rows):,}",
         'book': f"{kinds['book']:,}", 'archive': f"{kinds['archive']:,}", 'survey': f"{kinds['survey']:,}",
         'ready': kinds['model'] + kinds['catalogue'],
         'no_rock_art': f"{held['not-rock-art']:,}", 'hidden': f"{held['custodians']:,}",
         'placed': f"{sum(bool(row['country_code']) for row in records):,}",
+        'bare_counts': f"{sum(row['record_kind'] == 'panel_motif_count' and not row['classification'] and not row['country_code'] for row in records):,}",
         'files': '\n'.join(f'| [{name}]({link}{name}?download=true) | {(output / name).stat().st_size / 1e6:,.1f}&nbsp;MB | {what} |'
                            for name, what in FILES.items()),
         **{kind: f'{number:,}' for kind, number in Counter(row['record_kind'] for row in records).items()},
@@ -251,7 +255,7 @@ def build(output):
         {'class': code, 'name': names[code]['name'], 'plural': names[code]['many'], 'other_words': names[code]['also'], 'drawings': number}
         for code, number in classes.most_common()])
 
-    open_files.write_files(output, MAKER)
+    open_files.write_files(output, MAKER, dataset=REPO, links={row['id']: row['source_url'] for row in rows})
     (output / 'SHA256SUMS.txt').unlink()  # Hugging Face shows its own
     (output / 'surveys').mkdir()
     for name in ('britain', 'bohuslan', 'ireland', 'sweden'):
@@ -264,12 +268,17 @@ def build(output):
 
 def publish(folder):
     """One commit that puts every file of the folder there and takes away the files that are not in it."""
+    assert (folder / 'README.md').is_file(), 'The folder is not finished: build it again'
     from huggingface_hub import HfApi
     api = HfApi()
-    commit = api.upload_folder(repo_id=REPO, repo_type='dataset', folder_path=folder, delete_patterns='*',
-                               commit_message=f'The library of {version()[1]}, made from commit {version()[0][:9]}')
-    there = {file.rfilename: file for file in api.dataset_info(REPO, revision=commit.oid, files_metadata=True).siblings}
-    here = {path.relative_to(folder).as_posix(): path for path in folder.rglob('*') if path.is_file()}
+    commit, day, _ = version()
+    tag = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    message = f'The library of {day}, made from commit {commit[:9]}'
+    uploaded = api.upload_folder(repo_id=REPO, repo_type='dataset', folder_path=folder, delete_patterns='*',
+                                 ignore_patterns=['.*', '*/.*'], commit_message=message)
+    there = {file.rfilename: file for file in api.dataset_info(REPO, revision=uploaded.oid, files_metadata=True).siblings}
+    here = {path.relative_to(folder).as_posix(): path for path in folder.rglob('*')
+            if path.is_file() and not any(part.startswith('.') for part in path.relative_to(folder).parts)}
     assert there.keys() - {'.gitattributes'} == here.keys(), 'Other files there than here'
     for name, path in here.items():
         assert there[name].size == path.stat().st_size, f'{name} has another size there'
@@ -279,7 +288,10 @@ def publish(folder):
                 for block in iter(lambda: stream.read(2 ** 20), b''):
                     check.update(block)
             assert there[name].lfs.sha256 == check.hexdigest(), f'{name} is another file there'
-    return commit.oid
+    api.super_squash_history(REPO, repo_type='dataset', commit_message=message)
+    oid = api.dataset_info(REPO).sha
+    api.create_tag(REPO, tag=tag, revision=oid, repo_type='dataset', exist_ok=True)
+    return oid
 
 
 if __name__ == '__main__':

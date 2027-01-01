@@ -63,20 +63,20 @@ drawing["image"].save("drawing.png")
 open("drawing.svg", "w").write(drawing["svg"])
 ```
 
-This fetches every picture and every outline. With pandas you fetch only the columns you name:
+This fetches every picture and every outline. For the table alone, read the CSV file with pandas:
 
 ```python
 import pandas as pd
 
-table = pd.read_parquet(
-    "hf://datasets/$repo/drawings",
-    columns=["country", "family"],
+table = pd.read_csv(
+    "https://huggingface.co/datasets/$repo/resolve/main/petroglyf-drawings.csv",
+    usecols=["country", "family"],
 )
 ships = table[table.family == "ships and boats"]
 print(ships.country.value_counts())
 ```
 
-The catalogue is a table of its own: `load_dataset("$repo", "catalogue", split="train")`. Both ways work after `pip install datasets pandas`.
+The catalogue is a table of its own: `load_dataset("$repo", "catalogue", split="train")`. Both ways work after `pip install datasets pandas pillow`.
 
 ## What is in it
 
@@ -92,7 +92,7 @@ A carving can have both a drawing and a record, so do not add the two numbers to
 
 Most of the drawings are from $lands. The numbers tell which books and archives were open to us. They do not tell where people carved the most.
 
-The folder `surveys` holds four open surveys in full, with measurements: Britain, Bohuslän in Sweden, Ireland, and Sweden.
+The folder `surveys` holds four open surveys in full: Britain, Bohuslän in Sweden, Ireland, and Sweden. All but Bohuslän have measurements.
 
 <details>
 <summary>The columns of <code>drawings</code></summary>
@@ -129,7 +129,7 @@ $place_columns
 | `rock_art_scene` | $rock_art_scene | One scene of several figures. |
 | `rock_art_zone` | $rock_art_zone | One zone with rock art. |
 
-`reported_count` says how many figures a record counts. $placed records, from the four open surveys, say where they are. The others hold only a code, a kind and sometimes a class or a count.
+`reported_count` says how many figures a record counts. $placed records, from the four open surveys, say where they are. The others hold only a code, a kind and sometimes a class or a count. Of the $panel_motif_count `panel_motif_count` rows, $bare_counts say neither which kind of figure was counted nor where.
 
 </details>
 
@@ -140,8 +140,9 @@ A computer program cut almost every outline out of a picture: a printed plate, a
 ## How far to trust it
 
 - **The names are for searching.** Only $named drawings have one, and the table below tells how much each is worth.
-- **The years are wide.** They belong to a tradition, a region or a site, and hardly ever to the single figure: only $dated_self drawings have years of their own. A minus sign means BCE.
-- **The places are rounded** to about a kilometre, and a point can stand for a site, a parish or a whole region.
+- **The years are wide.** They belong to a tradition, a region or a site, and hardly ever to the single figure: only $dated_self drawings have years of their own. A minus sign means BCE, and the period `Unknown` means that we have none.
+- **The places are rounded** to about a kilometre, and a point can stand for a site, a parish or a whole region. $unplaced drawings have no point on the map.
+- **Many outlines are small** and show steps from the pixels of the picture when printed large.
 - **One carving can have several drawings**, made by different people in different years.
 - **No rock art specialist has checked the whole.** Go back to the source before you build on a single drawing.
 
@@ -173,23 +174,23 @@ A computer program cut almost every outline out of a picture: a printed plate, a
 
 ## The version before this one
 
-This version of $day replaces the one of 5 December 2026, which had 20,302 drawings in fourteen tables. Names, places and years have been corrected since then. If your program reads the old tables, ask for the old version: `revision="40b8c01b81d22f0069c5644d79731bb38f84f37c"`.
+This version of $day replaces the one of 5 December 2026, which had 20,302 drawings in fourteen tables. In the new tables `figures` is called `drawings`, `catalogue_observations` is `catalogue`, and `figure_id` is `id`. Names, places and years have been corrected since then; 703 of the old drawings are gone from `tracings.zip`, and 3,120 have changed. The older versions on Hugging Face have been deleted so that six of the hidden drawings do not remain open there.
 
 ## How to refer to it
 
-$maker ($year). *A library of rock art drawings*. Version of $day ($short). https://huggingface.co/datasets/$repo
+$maker ($year). *Petroglyf, a library of rock art drawings*. Version of $day ($short). https://huggingface.co/datasets/$repo
 
 ```bibtex
 @misc{petroglyf,
-  author = {{$maker}},
-  title = {A library of rock art drawings},
+  author = {$maker},
+  title = {Petroglyf, a library of rock art drawings},
   year = {$year},
   note = {Version of $day ($short)},
   url = {https://huggingface.co/datasets/$repo}
 }
 ```
 
-For a single drawing, add its `id` and the `source` named on it. The program that made these files, and the history of every correction, are [on GitHub](https://github.com/lukketsvane/petroglyf.iverfinne.no/tree/$commit). The library also has [a map and a search of its own](https://petroglyf.iverfinne.no/).
+For a single drawing, add its `id` and the `source` named on it. The program that made these files, and the history of every correction, are [on GitHub](https://github.com/lukketsvane/petroglyf.iverfinne.no/tree/$commit).
 
 ## Mistakes
 

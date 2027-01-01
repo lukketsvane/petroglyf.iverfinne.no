@@ -427,7 +427,7 @@ class LiveMetadataBundleTests(unittest.TestCase):
         self.assertEqual(len(held_ids), 53)
         for name in ("not-rock-art", "custodians"):
             held_ids |= {key for entry in json.loads((REPO_ROOT / f"database/research/tracing-holds/{name}.json").read_bytes()) for key in entry["ids"]}
-        self.assertEqual(len(held_ids), 53 + 2_216 + 825)
+        self.assertEqual(len(held_ids), 53 + 2_224 + 825)
         self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
         # Arcà records D157 as style XX (undetermined).
         missing.remove("naquane-naq1-d157")
