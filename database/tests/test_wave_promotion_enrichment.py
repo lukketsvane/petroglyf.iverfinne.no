@@ -39,8 +39,8 @@ PROMOTED_WAVES = {
         "sha256": "c41cf839a71dd675fad78d0d5051e37f058868defb1c8fc067fecfa37047cbcb",
     },
     "na-schaafsma-1963-wave1": {
-        "count": 266,
-        "sha256": "91d80cc0234b90ecfc40aea395b3a4abdb580d1246ca1c543fa285fab9bed2ad",
+        "count": 226,
+        "sha256": "c35cc3428d765d806a5c9ae93d97aac31835150bffee599b0c72e8671baafbe0",
     },
 }
 
@@ -197,11 +197,17 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         self.assertEqual(set(metadata["items"].keys()) & excluded_ids, set(), "Excluded IDs still in metadata.json.gz")
 
     def test_material_that_is_not_rock_art_stays_out(self):
+        self._assert_stays_out("not-rock-art", 2_216)
+
+    def test_drawings_that_wait_for_their_custodians_stay_out(self):
+        self._assert_stays_out("custodians", 825)
+
+    def _assert_stays_out(self, name, count):
         load = lambda path: json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
-        held = load("database/research/tracing-holds/not-rock-art.json")
+        held = load(f"database/research/tracing-holds/{name}.json")
         ids = {key for entry in held for key in entry["ids"]}
-        self.assertEqual(sum(len(entry["ids"]) for entry in held), 2_216)
-        self.assertEqual(len(ids), 2_216)
+        self.assertEqual(sum(len(entry["ids"]) for entry in held), count)
+        self.assertEqual(len(ids), count)
         self.assertTrue(ids.isdisjoint(r[0] for r in self._load_index()["records"]))
         self.assertTrue(ids.isdisjoint(self._load_metadata()["items"]))
         decided = {**load("website/atlas/excluded-figures.json"), **load("website/atlas/review-figures.json")}
@@ -295,7 +301,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
         figures = json.loads((REPO_ROOT / "website/atlas/figures.json").read_text(encoding="utf-8"))
         records, meta = self._load_index()["records"], self._load_metadata()
         withdrawn = withdrawn_names(records, figures)
-        self.assertEqual(len(withdrawn), 53_016)
+        self.assertEqual(len(withdrawn), 52_485)
         unnamed = {"unclassified_motif", "fragment_unreadable", "non_motif_artifact"}
         guess = re.compile(r"(?:\) | — )(?!(?:unclassified )?motif)[a-z ]+ #\d+$| — (?:human figure|anthropomorph|quadruped|caprid|bronze age ship)\b[^—]* \[", re.I)
         named = 0
@@ -308,7 +314,7 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
                 self.assertEqual(family, "scene_or_unclassified", rec_id)
                 self.assertNotRegex(label, guess)
                 self.assertTrue(group != "figures" or label == "unclassified motif", rec_id)
-        self.assertEqual(named, 42_019)
+        self.assertEqual(named, 41_741)
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()

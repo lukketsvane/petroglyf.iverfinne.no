@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {Fragment} from 'react';
 import Link from 'next/link';
 import {countries, countryName, find, index, meta, number} from '../../library';
@@ -12,6 +14,10 @@ export const metadata = pageMeta('Petroglyf for the communities the carvings bel
 
 // The form on GitHub can be read by everyone, so it asks for the drawing or the place and for nothing else.
 const ASK = '?' + new URLSearchParams({[CONTACT ? 'subject' : 'title']: 'Please hide', body: 'Drawing or place: \n\nYou need not say why.' + (CONTACT ? '' : ' Everyone can read what is written here.')}).toString().replaceAll('+', '%20');
+
+// The drawings that wait for an answer, each group under the place it is from.
+const waiting = JSON.parse(readFileSync(join(process.cwd(), '..', 'database', 'research', 'tracing-holds', 'custodians.json'), 'utf8'));
+const hidden = place => waiting.filter(({reason}) => reason.startsWith(place)).reduce((sum, {ids}) => sum + ids.length, 0);
 
 // How many drawings each part of a country has, and each place in it.
 async function partsOf(country, list) {
@@ -44,7 +50,6 @@ const Places = ({code, parts}) => <>
 export default async function Page() {
   const [australia, states] = await Promise.all([partsOf('AU', AUSTRALIA), partsOf('US', STATES)]), all = Object.fromEntries(countries);
   const others = countries.filter(([code]) => code !== 'AU' && code !== 'US').map(([code, n]) => [countryName(code), code, n]).sort(([a], [b]) => a.localeCompare(b, 'en'));
-  const people = await find({q: 'Murujuga', class: 'anthropomorph'}), nameless = await find({q: 'Murujuga', scope: 'nameless'});
   return <main className="rd">
     <div className="rd-stone co-stone"/>
     <div className="rd-wrap">
@@ -62,6 +67,18 @@ export default async function Page() {
         <p className="rd-countries">{others.map(([name, code, n], i) => <Fragment key={code}>{i > 0 && ', '}<Link href={'/vectors/?country=' + code} prefetch={false}>{name}</Link>{'\u00a0' + number(n)}</Fragment>)}</p>
         <form className="co-find" action="/vectors/"><label htmlFor="co-place">Name of a place</label><input id="co-place" name="q" type="search" required autoComplete="off" enterKeyHint="search"/><button>Show the drawings</button></form>
         <p>Most names are from the books, so look under the country too.</p>
+      </Part>
+
+      <Part id="hidden" title="What have we hidden already?">
+        <p>{number(hidden(''))} drawings, until the people whose places they are from have answered. We have not asked them yet.</p>
+        <ul>
+          <li>{number(hidden('Murujuga'))} from Murujuga: every one that shows a person, or may show one. The <a href="https://murujuga.org.au/rock-art-tours-and-cultural-training/">Murujuga Aboriginal Corporation</a> asks visitors not to “photograph or share images of rock art depicting faces or humanoid figures”.</li>
+          <li>{number(hidden('Port Hedland'))} from Port Hedland, from the pages where the book shows sacred boards.</li>
+          <li>{number(hidden('Worrorra'))} from Worrorra Country, all from a Wanjina rock.</li>
+          <li>{number(hidden('Tutuveni'))} from Tutuveni in Arizona, which show masks or the face of the sun.</li>
+          <li>{number(hidden('Navajo'))} from the Navajo Reservoir in New Mexico: holy people, masks and headdresses, and other figures like them.</li>
+        </ul>
+        <p>We chose them from the books and the pictures, so there may be more.</p>
       </Part>
 
       <Part id="hide" title="Can we have something taken down?">
@@ -82,7 +99,6 @@ export default async function Page() {
 
       <Part id="use" title="What may others do with them?">
         <p>We have set no limits, not even on selling. We ask people to check the terms of the book or archive. Our page <Link href="/for/designers/" prefetch={false}>for designers</Link> says that some peoples want to be asked first, and the library says beside drawings from Australia that we have not asked.</p>
-        {people.count > 0 && <p>The <a href="https://murujuga.org.au/rock-art-tours-and-cultural-training/">Murujuga Aboriginal Corporation</a> asks visitors not to “photograph or share images of rock art depicting faces or humanoid figures”. We show {number(people.count)} from Murujuga named “person”, and some of the {number(nameless.count)} without a name may show people.</p>}
       </Part>
       <Ways here="communities" className="rd-ways"/>
     </div>

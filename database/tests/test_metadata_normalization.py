@@ -425,9 +425,9 @@ class LiveMetadataBundleTests(unittest.TestCase):
         self.assertEqual({r["rights"] for r in held}, {"http://rightsstatements.org/vocab/InC/1.0/"})
         held_ids = {key for image in held for key in image["ids"]}
         self.assertEqual(len(held_ids), 53)
-        not_rock_art = json.loads((REPO_ROOT / "database/research/tracing-holds/not-rock-art.json").read_bytes())
-        held_ids |= {key for entry in not_rock_art for key in entry["ids"]}
-        self.assertEqual(len(held_ids), 53 + 2_216)
+        for name in ("not-rock-art", "custodians"):
+            held_ids |= {key for entry in json.loads((REPO_ROOT / f"database/research/tracing-holds/{name}.json").read_bytes()) for key in entry["ids"]}
+        self.assertEqual(len(held_ids), 53 + 2_216 + 825)
         self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
         # Arcà records D157 as style XX (undetermined).
         missing.remove("naquane-naq1-d157")

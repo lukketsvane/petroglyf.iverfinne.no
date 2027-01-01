@@ -1,5 +1,5 @@
 {
-  "total_vectors": 106682,
+  "total_vectors": 105857,
   "group_count": 198,
   "groups": {
     "achnabreck-right-1893": 2,
@@ -25,16 +25,16 @@
     "aspeberget-moyano-2025-wave1": 471,
     "australia-arnhem-spearthrowers-wave1": 85,
     "australia-campbell-1899": 279,
-    "australia-mootwingee-gtvs-wave1": 705,
-    "australia-port-hedland-wave1": 1144,
+    "australia-mootwingee-gtvs-wave1": 635,
+    "australia-port-hedland-wave1": 988,
     "australia-qld-sa-pilbara-wave2": 491,
-    "australia-regional-pilbara-sa-nt-wave1": 853,
+    "australia-regional-pilbara-sa-nt-wave1": 838,
     "australia-sa-museum-wave1": 595,
     "baltzer-1911-wave1": 910,
     "baltzer-1911-wave2": 713,
     "brandberg-amis-wave1": 494,
     "brandberg-amis-wave2": 731,
-    "brandberg-dampier-wave1": 351,
+    "brandberg-dampier-wave1": 276,
     "brandberg-hungorob-wave1": 509,
     "brandberg-hungorob-wave2": 466,
     "brandberg-naib-circus-dome-wave1": 778,
@@ -66,20 +66,20 @@
     "finland-lahelma-2008-wave1": 285,
     "franco-cantabria-wave1": 285,
     "geghama-martirosyan-wave6": 1032,
-    "global-americas-plates-wave6": 148,
+    "global-americas-plates-wave6": 136,
     "global-europe-alpine-raa-wave5": 249,
     "global-europe-raa-wave3": 3,
     "global-koch-grunberg-1907-wave1": 75,
     "global-koch-grunberg-1907-wave2": 97,
-    "global-north-america-rock-art-wave4": 91,
-    "gum-tree-valley-wave1": 382,
+    "global-north-america-rock-art-wave4": 60,
+    "gum-tree-valley-wave1": 267,
     "holmberg-1848-wave1": 225,
     "holmberg-1848-wave2": 294,
     "holmberg-1848-wave3": 243,
     "holmberg-1848-wave4": 631,
     "iberia-wave1": 527,
     "iberia-wave2": 143,
-    "illustrations": 395,
+    "illustrations": 389,
     "india-neumayer-wave1": 921,
     "india-neumayer-wave2": 920,
     "ireland-donegal-1888": 52,
@@ -107,9 +107,9 @@
     "manp-indus-wave9": 760,
     "mont-bego-wave1": 891,
     "mont-bego-wave2": 379,
-    "murujuga-appendix-wave1": 794,
-    "murujuga-skv-gabarnmang-wave2": 62,
-    "na-schaafsma-1963-wave1": 266,
+    "murujuga-appendix-wave1": 562,
+    "murujuga-skv-gabarnmang-wave2": 40,
+    "na-schaafsma-1963-wave1": 226,
     "namforsen-2011-wave1": 576,
     "namforsen-2011-wave2": 608,
     "namforsen-2011-wave3": 674,
@@ -131,7 +131,7 @@
     "owens-valley-werlhof1965-wave1": 1120,
     "owens-valley-werlhof1965-wave2": 1376,
     "pacific-vanuatu-melanesia-wave1": 1242,
-    "pilbara-depuch-murujuga-wave1": 641,
+    "pilbara-depuch-murujuga-wave1": 590,
     "roughting-linn": 1,
     "scotland-avochie-1906": 71,
     "scotland-blackshaw-1889": 184,
@@ -202,30 +202,30 @@
     "whitesea-ravdonikas-1938-wave1": 477
   },
   "category_counts": {
-    "animal": 9278,
-    "human": 9574,
+    "animal": 9269,
+    "human": 9366,
     "ship": 3102,
-    "symbol": 18447,
-    "unclassified": 66281
+    "symbol": 18388,
+    "unclassified": 65732
   },
   "supplement_category_counts": {
-    "animal": 8738,
-    "human": 9111,
+    "animal": 8729,
+    "human": 8903,
     "ship": 1413,
-    "symbol": 18268,
-    "unclassified": 49547
+    "symbol": 18209,
+    "unclassified": 49004
   },
-  "supplement_total": 87077,
+  "supplement_total": 86258,
   "countries_represented": 54,
   "top_countries": {
     "SE": 30553,
     "RU": 14159,
     "PK": 9526,
     "AM": 8177,
-    "AU": 7446,
     "NA": 7211,
+    "AU": 6710,
     "NO": 6515,
-    "US": 6138,
+    "US": 6049,
     "IT": 3052,
     "IN": 2975,
     "GB": 1606,
@@ -249,58 +249,58 @@
   "pca_64_explained_variance_ratio_sum": 0.91638,
   "empty_masks": 0,
   "nan_count": 0,
-  "top1_mean_combined_sim": 0.721484,
-  "top1_mean_cosine_sim": 0.83014,
-  "top1_mean_soft_iou": 0.521606,
-  "top1_mean_chamfer_sim": 0.826796,
-  "top1_cross_group_count": 87605,
-  "near_duplicate_pairs_count": 30938,
-  "near_duplicate_cross_group_count": 30065,
+  "top1_mean_combined_sim": 0.722083,
+  "top1_mean_cosine_sim": 0.830318,
+  "top1_mean_soft_iou": 0.522775,
+  "top1_mean_chamfer_sim": 0.827343,
+  "top1_cross_group_count": 86793,
+  "near_duplicate_pairs_count": 30931,
+  "near_duplicate_cross_group_count": 30058,
   "cross_corpus_matches_count": 200,
   "cross_country_matches_count": 200,
   "cross_continent_matches_count": 161,
   "walks": {
     "entire_corpus": {
-      "count": 106682,
-      "baseline_mean_adj_sim": 0.237463,
-      "greedy_mean_adj_sim": 0.798062,
-      "optimized_mean_adj_sim": 0.799417
+      "count": 105857,
+      "baseline_mean_adj_sim": 0.237289,
+      "greedy_mean_adj_sim": 0.798088,
+      "optimized_mean_adj_sim": 0.799486
     },
     "entire_corpus_highlight": {
       "count": 450,
-      "baseline_mean_adj_sim": 0.063086,
-      "greedy_mean_adj_sim": 0.606111,
-      "optimized_mean_adj_sim": 0.615837
+      "baseline_mean_adj_sim": 0.071818,
+      "greedy_mean_adj_sim": 0.602156,
+      "optimized_mean_adj_sim": 0.61488
     },
     "animals": {
-      "count": 9278,
-      "baseline_mean_adj_sim": 0.218512,
-      "greedy_mean_adj_sim": 0.73054,
-      "optimized_mean_adj_sim": 0.733957
+      "count": 9269,
+      "baseline_mean_adj_sim": 0.218648,
+      "greedy_mean_adj_sim": 0.730906,
+      "optimized_mean_adj_sim": 0.734366
     },
     "ships": {
       "count": 3102,
       "baseline_mean_adj_sim": 0.559158,
       "greedy_mean_adj_sim": 0.827114,
-      "optimized_mean_adj_sim": 0.831569
+      "optimized_mean_adj_sim": 0.831824
     },
     "humans": {
-      "count": 9574,
-      "baseline_mean_adj_sim": 0.27963,
-      "greedy_mean_adj_sim": 0.749221,
-      "optimized_mean_adj_sim": 0.752512
+      "count": 9366,
+      "baseline_mean_adj_sim": 0.279289,
+      "greedy_mean_adj_sim": 0.749527,
+      "optimized_mean_adj_sim": 0.752576
     },
     "symbols": {
-      "count": 18447,
-      "baseline_mean_adj_sim": 0.535392,
-      "greedy_mean_adj_sim": 0.848688,
-      "optimized_mean_adj_sim": 0.850545
+      "count": 18388,
+      "baseline_mean_adj_sim": 0.536219,
+      "greedy_mean_adj_sim": 0.849057,
+      "optimized_mean_adj_sim": 0.850904
     },
     "new_global": {
-      "count": 87077,
-      "baseline_mean_adj_sim": 0.23725,
-      "greedy_mean_adj_sim": 0.794657,
-      "optimized_mean_adj_sim": 0.796093
+      "count": 86258,
+      "baseline_mean_adj_sim": 0.237042,
+      "greedy_mean_adj_sim": 0.794824,
+      "optimized_mean_adj_sim": 0.796291
     }
   },
   "runtime_seconds": 641.44

@@ -64,7 +64,7 @@ export default async function Page() {
   const {names_taken_away: taken, kept} = json('..', 'database', 'research', 'results', 'names-withdrawn-20270101.json');
   const {changed} = json('..', 'database', 'research', 'results', 'places-settled-20270101.json');
   const redated = json('..', 'database', 'research', 'results', 'dates-settled-20270101.json'), template = redated.rows.filter(({was}) => was.from === -1300 && was.to === -1100);
-  const held = json('..', 'database', 'research', 'tracing-holds', 'not-rock-art.json').flatMap(entry => entry.ids).length;
+  const [held, waiting] = ['not-rock-art', 'custodians'].map(name => json('..', 'database', 'research', 'tracing-holds', name + '.json').flatMap(entry => entry.ids).length);
   const [clear, unclear, copies] = ['discernible', 'not_discernible', 'duplicate'].map(key => review[key].filter(id => meta.items[id]).length);
   const register = json('atlas', 'register.json').rows.length;
   const [first] = THREE, old = drawing(first[0]);
@@ -150,7 +150,7 @@ export default async function Page() {
       <Part id="wrong" title="Something is wrong, or should not be shown">
         <p><Report subject="About Petroglyf">Tell us</Report>. You can also do it from the drawing itself. We compare it with the source and correct it, and every change stays visible in <a href={REPO + '/commits/main'}>the list of changes</a>.</p>
         <p>On 1 January 2027 we read the books that show many places again, page by page. {number(changed.in_another_country)} drawings stood in the wrong country, and another {number(changed.moved_more_than_10_km)} lay more than 10 kilometres from the place their book names. They are {record('moved', 'results/places-settled-20270101.json')}, each with the page it was read on. Others were no rock art at all: drawings on hide and paper, tattoos, printed words, pieces of maps, cracks and damage in the rock. With those found before, {number(held)} are {record('taken out', 'tracing-holds/not-rock-art.json')}. More are left, so open the source before you use a drawing.</p>
-        <p>If a drawing or a place should not be open to everyone, say so. We hide it while we look into it.</p>
+        <p>If a drawing or a place should not be open to everyone, say so. We hide it while we look into it. {number(waiting)} drawings from Australia, Arizona and New Mexico are <Link href="/for/communities/#hidden" prefetch={false}>hidden already</Link>, until the people whose places they are from have answered.</p>
       </Part>
       <Ways here="about" className="rd-ways"/>
     </div>

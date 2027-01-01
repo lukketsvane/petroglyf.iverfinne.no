@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "total": 106682,
-  "ids_sha256": "2700bdd3c51b0be32fb440b6a175384aae733892698f3a223ffc9f801596d3f3",
+  "total": 105857,
+  "ids_sha256": "fdfbac4246c840019011ed3aed5b1d5b213f4a1d2a8eeec65cbfb4b542e7038f",
   "pca_dim": 128,
   "web_dim": 64,
   "nn_k": 12,
@@ -525,19 +525,14 @@
     {
       "file": "nn-103.json.gz",
       "offset": 105472,
-      "count": 1024
-    },
-    {
-      "file": "nn-104.json.gz",
-      "offset": 106496,
-      "count": 186
+      "count": 385
     }
   ],
   "embeddings": {
     "file": "embeddings-64d-int8.bin.gz",
     "dtype": "int8",
     "dim": 64,
-    "count": 106682,
+    "count": 105857,
     "scale": 127
   },
   "pca_model": {
