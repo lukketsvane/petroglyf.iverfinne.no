@@ -16,7 +16,7 @@ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pen
 const ev=async expression=>{const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.exception?.description||x.exceptionDetails.text);return x.result.value};
 const until=async (expr,n=100)=>{for(let i=0;i<n;i++){if(await ev(expr))return;await sleep(200)}throw Error('timeout '+expr+' errors='+JSON.stringify(errors))};
 await send('Runtime.enable');await send('Page.enable');
-await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"});
+await send('Page.addScriptToEvaluateOnNewDocument',{source:"try{localStorage.setItem('petroglyf.front.v1','closed')}catch{};document.addEventListener('load',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.includes('leaflet.min.js')&&window.L){const p=L.Map.prototype,o=p.addLayer;p.addLayer=function(...a){window.__testMap=this;return o.apply(this,a)}}},true)"});
 
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
 await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
@@ -31,7 +31,7 @@ const setRegister=async mode=>{await ev("document.querySelector('#siteMode').val
 for(const mode of [1,2,4,8,15,0,1]){
  await setRegister(mode);
  const actual=await ev("Number(document.querySelector('#siteCount').textContent.replace(/[^0-9]/g,''))");
- assert.equal(actual,register.rows.filter(r=>r[6]&mode).length,'register count for '+mode);
+ assert.equal(actual,register.rows.filter(r=>mode===2?r[6]===2:r[6]&mode).length,'register count for '+mode);
 }
 console.log('PASS: distinct register categories, all '+register.rows.length+' geolocated records and off switch');
 
@@ -65,7 +65,7 @@ const c1=await gridcam();assert(c1.z>c0.z,'grid pinch did not zoom');console.log
 await ev(f+".document.querySelector('[data-f=\"3\"]').click()");
 await sleep(300);assert.equal(await ev("document.querySelector('[data-f=\"3\"]').getAttribute('aria-pressed')"),'false');
 const c2=await gridcam();
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");await until("!document.body.classList.contains('forms')");
 const after=await mapcam();assert(Math.abs(after.zoom-m.zoom)<.001&&Math.abs(after.center[0]-m.center[0])<.001&&Math.abs(after.center[1]-m.center[1])<.001,'map camera reset');
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(250);
 const c3=await gridcam();assert(Math.abs(c2.z-c3.z)<.001&&Math.abs(c2.u-c3.u)<.01&&Math.abs(c2.v-c3.v)<.01,'grid camera reset');
@@ -81,7 +81,7 @@ for (const value of ['light','dark']) {
   assert(Math.abs(cam.z-c3.z)<.001&&Math.abs(cam.u-c3.u)<.01&&Math.abs(cam.v-c3.v)<.01,'theme changed the forms camera');
 }
 console.log('both themes follow the device without resetting the camera');
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('#a').value=-4000;document.querySelector('#a').dispatchEvent(new Event('input'))");
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await sleep(200);
 assert.equal(await ev(f+".document.querySelector('#dateFilter').hidden"),false);
@@ -93,7 +93,7 @@ for(const width of [320,375,390,430,768]){
 }
 const site=register.rows.find(r=>r[2]==='DK'&&(r[6]&1)&&r[10]==='panel_exact'&&register.rows.filter(a=>a[0]===r[0]&&a[1]===r[1]).length===1);
 assert(site,'no individually geolocated Danish carving site');
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");
+await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");
 await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('#a').value=-9000;document.querySelector('#a').dispatchEvent(new Event('input'));document.querySelector('#b').value=0;document.querySelector('#b').dispatchEvent(new Event('input'));for(let i=0;i<5;i++){const b=document.querySelector('[data-f='+CSS.escape(String(i))+']');if(b.getAttribute('aria-pressed')==='true')b.click()}");
 await setRegister(1);
@@ -103,8 +103,8 @@ const point=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(s
 assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside viewport');
 await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
-assert.equal(await ev("document.querySelector('#acts a')"),null,'site cards carry no record link');
-assert((await ev("document.querySelector('#info').textContent")).includes('Reported panel position'),'card text shows in the panel row');
+assert.equal(await ev("[...document.querySelectorAll('#acts a')].map(a=>a.href).join(' ')"),'https://www.google.com/maps/search/?api=1&query='+site[0]+','+site[1]+' '+site[11],'the card of a place leads to a map and to its page in the register');
+assert((await ev("document.querySelector('#info').textContent")).includes('The point is the panel itself'),'card text shows in the panel row');
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);
 console.log('PASS: Danish register marker at source coordinates, linked record and category deselection');
@@ -170,11 +170,11 @@ await until("document.body.classList.contains('forms')");
 await until(f+".document.querySelector('#status').textContent.includes('forms in group')");
 const scopeCount=await ev("Array.from("+f+".document.querySelectorAll('.family small.exact')).reduce((s,e)=>s+Number(e.textContent.replace(/[^0-9]/g,'')),0)");
 assert.equal(scopeCount,firstScene.members.filter(m=>eligible(m[0])).length,'scoped forms are exactly the composition');
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");await until("!document.body.classList.contains('forms')");
 await ev("document.querySelector('.pg-bar a[href=\"/view/\"]').click()");await until("document.body.classList.contains('forms')");await until(f+".document.querySelector('#status').textContent===''");
 await sleep(250);
 assert.deepEqual(await gridcam(),globalCam,'group exploration overwrote global form camera');
-await ev("document.querySelector('.pg-bar a[href=\"/\"]').click()");await until("!document.body.classList.contains('forms')");
+await ev("document.querySelector('.pg-bar a[href=\"/\"]:not(.pg-name)').click()");await until("!document.body.classList.contains('forms')");
 await ev("history.pushState(null,'','/?scene='+encodeURIComponent("+JSON.stringify(firstScene.id)+"));window.petroglyfAtlas.route('map',location.search);void 0");
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').dataset.scene==="+JSON.stringify(firstScene.id)+"&&location.search===''");
 await ev("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");

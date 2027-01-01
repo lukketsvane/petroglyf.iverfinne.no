@@ -43,9 +43,9 @@ The last three directories are excluded from Git and from deployment. The public
 
 ## Research baseline
 
-The imported source snapshot contains 26,260 figure records, 27,136 site records, 7,007 source records and 1,314 independent dual-trace comparisons. These are record counts, not counts of distinct authenticated carvings or unique archaeological sites.
+The imported source snapshot contains 26,260 figure records, 27,136 site records, 7,007 source records and 1,314 independent dual-trace comparisons. These are record counts, not counts of distinct authenticated carvings or unique archaeological sites. The web library has since grown to 108,842 drawings, 19,609 of them from this snapshot.
 
-The initial local release candidate contains 26,026 vector tracings and the linked site, source and QA tables. It is not yet published. Known atlas exclusions are withheld; other uncertainties remain explicit. The scene-aware catalogue adds 3,937 partial source compositions with original element placements. See [Scene model](SCENES.md), [Data model](DATA_MODEL.md), [Data policy](DATA_POLICY.md) and [Release process](RELEASE.md).
+The initial local release candidate contains 26,026 vector tracings and the linked site, source and QA tables. It is not yet published. Known atlas exclusions are withheld; other uncertainties remain explicit. The scene-aware catalogue adds 3,622 partial source compositions with original element placements. See [Scene model](SCENES.md), [Data model](DATA_MODEL.md), [Data policy](DATA_POLICY.md) and [Release process](RELEASE.md).
 
 ## Tracing contributions
 

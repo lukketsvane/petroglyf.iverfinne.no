@@ -8,6 +8,11 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .open_files import rounded
+else:
+    from open_files import rounded
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACING_SOURCES_DIR = REPO_ROOT / "database" / "research" / "tracing-sources"
 VECTOR_DATA_DIR = REPO_ROOT / "website" / "public" / "vector-data"
@@ -17,6 +22,9 @@ ENRICH_DIR = REPO_ROOT / "database" / ".local" / "swarm-dataset-v2" / "metadata-
 RARAA_OUTLINES_MANIFEST = REPO_ROOT / "database" / ".local" / "raraa-vector-recovery-20261205" / "published-baseline-manifest.json"
 STOW_BATCH_JSON = REPO_ROOT / "database" / ".local" / "stow-1930" / "stow-1930-batch.json"
 AUDIT_PATH = REPO_ROOT / "database" / "research" / "results" / "vector-metadata-audit.json"
+WITHDRAWN_NAMES_PATH = REPO_ROOT / "database" / "research" / "results" / "names-withdrawn-20270101.json"
+PLACES_SETTLED_PATH = REPO_ROOT / "database" / "research" / "results" / "places-settled-20270101.json"
+DATES_SETTLED_PATH = REPO_ROOT / "database" / "research" / "results" / "dates-settled-20270101.json"
 
 POLICY_RE = re.compile(
     r"creative\s*commons|\bcc\s*by\b|\bcc0\b|public\s+domain|contributor:|licen[cs]|attribution|credit|europeana",
@@ -1165,10 +1173,72 @@ class DictTable:
         return self.index[key]
 
 
+def withdrawn_names(records, figures):
+    """IDs whose name was a guess. They are published without one; the record says why and how it was tested."""
+    record = json.loads(WITHDRAWN_NAMES_PATH.read_text(encoding="utf-8"))
+    review = json.loads((AUDIT_PATH.parent / record["review"]).read_text(encoding="utf-8"))
+    unreadable, recognised = set(review["not_discernible"]), set(review["discernible"]) | set(review["duplicate"])
+    looked_at = {row[17] for row in figures["rows"] if figures["motif_sources"][row[18]] != "archive"} - unreadable
+    vouched, seen = recognised | looked_at, set(record["one_by_one"]["drawings"])
+    return {
+        rec_id for rec_id, _label, group, _chunk_idx in records
+        if group in record["collections"] or rec_id in seen or group == "figures" and rec_id not in vouched
+    }
+
+
+TECHNIQUES_OF = {
+    "carved": ("engraving", "pecking", "incised", "pecked_and_incised"),
+    "painted": ("painting", "charcoal_drawing"),
+    "both": ("engraved_and_painted",),
+}
+
+
+def settled_technique(filed, made):
+    """The filed word when it agrees with the book, else the plain word for what the book says. A book that says nothing leaves no word for both."""
+    if made in TECHNIQUES_OF:
+        return filed if filed in TECHNIQUES_OF[made] else TECHNIQUES_OF[made][0]
+    return "" if filed == "engraved_and_painted" else filed
+
+
+def settled_region(region, rules):
+    """The county the national register files a parish under."""
+    for rule in rules:
+        if region.startswith(rule["from"]) if rule.get("start") else region == rule["from"]:
+            return rule["to"] + region[len(rule["from"]):]
+    return region
+
+
+REFERENCE = re.compile(r"\s*\((?=[^()]*(?:\b(?:1[6-9]|20)\d\d\b|\bpp?\. ?\d|\bVol\. ?\d|\bcorpus\b))[^()]*\)")
+
+
+def without_reference(site):
+    """A place name is a place. The book and page it was cut from stand in the locator."""
+    return REFERENCE.sub("", re.sub(r", p\. \d+(?=\))", "", site)).strip()
+
+
+NORDIC = {"SE", "NO", "DK", "FI", "NO/SE"}
+# The picture list of the map knows four kinds of period. These ranges have a name of their own.
+NORDIC_PERIODS = {
+    (-5200, -200): "Nordic Stone Age – Early Metal Age",
+    (-1700, -200): "Nordic Bronze Age – Early Iron Age",
+    (-1100, -200): "Early Metal Age",
+}
+
+
+def published_point(country, lat, lon):
+    """Only the Nordic registers publish where each carving is. Any other point is given to about a kilometre; its source record keeps the rest."""
+    return (lat, lon) if country in NORDIC else (rounded(lat), rounded(lon))
+
+
 def build_metadata():
     index = json.loads((VECTOR_DATA_DIR / "index.json").read_text(encoding="utf-8"))
     fig = json.loads((ATLAS_DIR / "figures.json").read_text(encoding="utf-8"))
     review_figures = json.loads((ATLAS_DIR / "review-figures.json").read_text(encoding="utf-8"))
+    withdrawn = withdrawn_names(index["records"], fig)
+    places = json.loads(PLACES_SETTLED_PATH.read_text(encoding="utf-8"))
+    settled = {rec_id: figure for figure in places["figures"] for rec_id in figure["ids"]}
+    dates = json.loads(DATES_SETTLED_PATH.read_text(encoding="utf-8"))
+    dated = {rec_id: row["now"] for row in dates["rows"] for rec_id in row.get("ids", ())}
     by_sid, by_sha12 = load_source_manifests()
 
     # Load figures.json lookup
@@ -1296,6 +1366,7 @@ def build_metadata():
                 technique = "engraving" if media_type in ("bw_tracing", "rubbing_frottage", "rti_3d", "svg_vector") else ""
                 date_from = clean_date(row[13], min_year=-8999)
                 date_to = clean_date(row[14], min_year=-8999)
+                period = NORDIC_PERIODS.get((date_from, date_to), period)
             else:
                 coverage["figures_unmatched"] += 1
             locator = fig_locators.get(rec_id, "")
@@ -1428,6 +1499,26 @@ def build_metadata():
         if not motif_class:
             motif_class = normalize_motif_class(infer_class(f"{label} {locator}") or fallback_class)
         family = normalize_family(family, motif_class=motif_class, class_to_family=class_to_family, fallback=fallback_family)
+        if rec_id in withdrawn and motif_class not in ("fragment_unreadable", "non_motif_artifact"):
+            motif_class, family = fallback_class, fallback_family
+
+        figure = settled.get(rec_id)
+        if figure:  # read from the book itself, so it wins over every list
+            country, region, site = figure["country"], clean_region(figure["region"], figure["country"]), figure["site"]
+            lat, lon = figure["lat"], figure["lon"]
+            technique = settled_technique(technique, figure["made"])
+            if "period" in figure:
+                period, date_from, date_to = normalize_period(figure["period"]), figure["date_from"], figure["date_to"]
+            if "locator" in figure:
+                locator = locator.replace(*figure["locator"])
+        if rec_id in dated:  # where no source record carries the change
+            now = dated[rec_id]
+            period, date_from, date_to = normalize_period(now["period"]), now["from"], now["to"]
+            technique = normalize_technique(now.get("technique", technique))
+        region = settled_region(region, places["regions"])
+        site = without_reference(site)
+        if lat is not None:
+            lat, lon = published_point(country, lat, lon)
 
         if locator and POLICY_RE.search(locator):
             check_policy(rec_id, "locator", locator)
@@ -1484,7 +1575,8 @@ def build_metadata():
     family_filled = sum(1 for v in items.values() if v[3] > 0)
     class_filled = sum(1 for v in items.values() if v[4] > 0)
     if enrichment_loaded:
-        if country_filled != index["total"]:
+        no_country = sum(1 for rec_id in items if rec_id in settled and not settled[rec_id]["country"])
+        if country_filled + no_country != index["total"]:
             raise ValueError(f"Country coverage below 100%: {country_filled} != {index['total']}")
         if family_filled != index["total"]:
             raise ValueError(f"Family coverage below 100%: {family_filled} != {index['total']}")

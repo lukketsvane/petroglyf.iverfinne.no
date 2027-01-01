@@ -173,6 +173,7 @@ export default function ReconstructionExplorer({sources}) {
 
   return <main className="rx" data-source={source.source_id}>
     <aside className="rx-list">
+      <a className="pg-skip" href="#rx-work">Skip the list of sources</a>
       <label className="rx-find"><Icon name="search"/><input type="search" aria-label="Search sources by site or source ID" placeholder="Search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
       <span className="rx-count" role="status">{query.trim()?filtered.length+' / '+sources.length:sources.length} sources</span>
       <div className="rx-sources" ref={list}>
@@ -182,7 +183,7 @@ export default function ReconstructionExplorer({sources}) {
         {!filtered.length&&<p className="rx-none">No match</p>}
       </div>
     </aside>
-    <section className="rx-work">
+    <section className="rx-work" id="rx-work" tabIndex={-1}>
       <header className="rx-head">
         <div className="rx-title">
           <p className="rx-kicker" title={CAVEAT_FULL}>{variant?.kind==='candidate_composition'?'Catalogue candidate · partial tracing · not archaeologically verified':CAVEAT}</p>

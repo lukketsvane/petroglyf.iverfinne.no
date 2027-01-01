@@ -1001,7 +1001,9 @@ def load_corpus(limit: int = 0, seed: int = 42) -> tuple[list[dict[str, Any]], l
             fam_v, cls_v = _vm(rec_id, 3, "families"), _vm(rec_id, 4, "classes")
             if fam_v or cls_v:
                 pq_row = {"motif_family": fam_v, "motif_class": cls_v, "country": "", "site_panel_id": "", "site": "", "source_id": ""}
-        cat = _infer_category(rec_id, label, group, pq_row, ts_row)
+        # What the library publishes without a name has no kind here either, whatever word its source had.
+        unnamed = _vm(rec_id, 4, "classes") == "unclassified_motif"
+        cat = "unclassified" if unnamed else _infer_category(rec_id, label, group, pq_row, ts_row)
         vm_country = _vm(rec_id, 0, "countries")
         country = (
             _normalize_country_code(vm_country)

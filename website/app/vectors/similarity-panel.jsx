@@ -10,11 +10,6 @@ import {
   rankByVector
 } from './similarity-engine.mjs';
 
-function pct(val) {
-  if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
-  return `${Math.round(Math.max(0, Math.min(1, val)) * 100)}%`;
-}
-
 export default function SimilarityPanel({
   inspectedId,
   inspectedIdx,
@@ -22,19 +17,19 @@ export default function SimilarityPanel({
   inspectedMeta,
   index,
   metadata,
-  groupMap,
   getGeometry,
   resolveMeta,
   formatCardTitle,
-  formatCountry,
+  formatCardSubtitle,
   normalizeFillRule,
   onPivot,
   onRankSimilar,
-  onVisibleNeighborsChange
+  onVisibleNeighborsChange,
+  chosen,
+  onChoose
 }) {
   const [scope, setScope] = useState('all');
   const [status, setStatus] = useState('loading');
-  const [errorMsg, setErrorMsg] = useState('');
   const [items, setItems] = useState([]);
 
   const inspectedCountry = inspectedMeta?.country || '';
@@ -54,7 +49,6 @@ export default function SimilarityPanel({
     const controller = new AbortController();
     let active = true;
     setStatus('loading');
-    setErrorMsg('');
 
     (async () => {
       try {
@@ -80,17 +74,10 @@ export default function SimilarityPanel({
         const seen = new Set();
 
         for (const tuple of rawNeighbors) {
-          const [nbIdx, combQ, cosQ, siouQ, chamfQ] = tuple;
+          const [nbIdx] = tuple;
           if (!matchesScope(nbIdx) || seen.has(nbIdx)) continue;
           seen.add(nbIdx);
-          collected.push({
-            idx: nbIdx,
-            combined: combQ / 1000,
-            cosine: cosQ / 1000,
-            softIou: siouQ / 1000,
-            chamfer: chamfQ / 1000,
-            fromEmbeddings: false
-          });
+          collected.push({idx: nbIdx});
           if (collected.length >= 12) break;
         }
 
@@ -104,17 +91,10 @@ export default function SimilarityPanel({
           if (allowed.length > 0) {
             const qVec = extractQueryVectorFromEmbeddings(inspectedIdx, embeddings);
             const ranked = rankByVector(qVec, embeddings, allowed, 12 - collected.length);
-            for (const {idx: nbIdx, score} of ranked) {
+            for (const {idx: nbIdx} of ranked) {
               if (seen.has(nbIdx)) continue;
               seen.add(nbIdx);
-              collected.push({
-                idx: nbIdx,
-                combined: score,
-                cosine: score,
-                softIou: null,
-                chamfer: null,
-                fromEmbeddings: true
-              });
+              collected.push({idx: nbIdx});
               if (collected.length >= 12) break;
             }
           }
@@ -124,11 +104,10 @@ export default function SimilarityPanel({
         setItems(collected);
         setStatus('ready');
         onVisibleNeighborsChange?.(collected.map(it => index.records[it.idx]).filter(Boolean));
-      } catch (err) {
+      } catch {
         if (!active || controller.signal.aborted) return;
         setItems([]);
         setStatus('error');
-        setErrorMsg(err?.message || 'Similarity index unavailable');
         onVisibleNeighborsChange?.([]);
       }
     })();
@@ -143,8 +122,8 @@ export default function SimilarityPanel({
     <section className="vector-sim-panel" aria-labelledby="vector-sim-heading">
       <div className="vector-sim-head">
         <div>
-          <h3 id="vector-sim-heading">Similar motifs</h3>
-          <p className="vector-sim-sub">Morphological nearest neighbors across published tracings</p>
+          <h3 id="vector-sim-heading">Most alike</h3>
+          <p className="vector-sim-sub">Alike in outline. That says nothing about age, meaning or contact between the people who carved.</p>
         </div>
         <button
           type="button"
@@ -152,11 +131,11 @@ export default function SimilarityPanel({
           onClick={() => onRankSimilar?.(inspectedId)}
           disabled={status === 'error'}
         >
-          Rank grid by similarity
+          Show the whole library in this order
         </button>
       </div>
 
-      <div className="vector-sim-scope" role="group" aria-label="Similarity scope">
+      <div className="vector-sim-scope" role="group" aria-label="Where to look">
         <button
           type="button"
           aria-pressed={scope === 'all'}
@@ -175,7 +154,7 @@ export default function SimilarityPanel({
           type="button"
           aria-pressed={scope === 'other-countries'}
           disabled={!inspectedCountry || !metadata}
-          title={!inspectedCountry ? 'Country metadata unavailable for this motif' : undefined}
+          title={!inspectedCountry ? 'The country of this drawing is not recorded' : undefined}
           onClick={() => setScope('other-countries')}
         >
           Other countries
@@ -183,15 +162,15 @@ export default function SimilarityPanel({
       </div>
 
       {status === 'loading' && (
-        <p className="vector-sim-status" role="status">Finding morphological parallels…</p>
+        <p className="vector-sim-status" role="status">Finding drawings like this one</p>
       )}
       {status === 'error' && (
         <p className="vector-sim-status" role="status">
-          {`Similarity matches unavailable (${errorMsg}).`}
+          The drawings like this one could not be fetched.
         </p>
       )}
       {status === 'ready' && items.length === 0 && (
-        <p className="vector-sim-status" role="status">No matching neighbors found for this scope.</p>
+        <p className="vector-sim-status" role="status">There is nothing to compare with here.</p>
       )}
 
       {items.length > 0 && (
@@ -199,20 +178,19 @@ export default function SimilarityPanel({
           {items.map(item => {
             const rec = index.records[item.idx];
             if (!rec) return null;
-            const [nbId, nbLabel, nbGroupKey, nbChunk] = rec;
+            const [nbId, nbLabel, , nbChunk] = rec;
             const nbMeta = resolveMeta(metadata, nbId);
-            const nbTitle = formatCardTitle(nbId, nbLabel, nbMeta, nbGroupKey);
-            const nbGroup = groupMap.get(nbGroupKey)?.label || nbGroupKey;
-            const nbCountry = formatCountry(nbMeta?.country);
+            const nbTitle = formatCardTitle(nbId, nbLabel, nbMeta);
+            const nbLine = formatCardSubtitle(nbMeta, nbTitle);
             const data = getGeometry(nbId, nbChunk);
 
             return (
-              <li key={nbId} className="vector-sim-card">
+              <li key={nbId} className={'vector-sim-card' + (chosen.has(nbId) ? ' is-chosen' : '')}>
                 <button
                   type="button"
                   className="vector-sim-card-btn"
                   onClick={() => onPivot?.(nbId)}
-                  aria-label={`Inspect similar motif: ${nbTitle}`}
+                  aria-label={`Open ${[nbTitle, nbLine].filter(Boolean).join(', ')}`}
                 >
                   <div className="vector-sim-thumb">
                     {data ? (
@@ -220,27 +198,32 @@ export default function SimilarityPanel({
                         <path d={data[1]} fillRule={normalizeFillRule(data[2])} />
                       </svg>
                     ) : (
-                      <span className="vector-sim-thumb-empty">Loading…</span>
+                      <span className="vector-sim-thumb-empty">Fetching</span>
                     )}
                   </div>
                   <div className="vector-sim-card-body">
                     <strong>{nbTitle}</strong>
-                    <span className="vector-sim-card-meta">
-                      {nbCountry || nbGroup}
-                    </span>
-                    <div className="vector-sim-scores" aria-label="Similarity scores">
-                      <span>{`Combined ${pct(item.combined)}`}</span>
-                      <span>{`Cosine ${pct(item.cosine)}`}</span>
-                      {item.softIou !== null && <span>{`Soft-IoU ${pct(item.softIou)}`}</span>}
-                      {item.chamfer !== null && <span>{`Chamfer ${pct(item.chamfer)}`}</span>}
-                    </div>
+                    {nbLine && <span className="vector-sim-card-meta">{nbLine}</span>}
                   </div>
                 </button>
+                <label className="vector-tick" title="Choose this drawing">
+                  <input type="checkbox" value={nbId} checked={chosen.has(nbId)} onChange={() => onChoose(nbId)} aria-label={`Choose ${nbTitle}, ${nbId}`}/>
+                </label>
               </li>
             );
           })}
         </ul>
       )}
+
+      <details className="vector-more">
+        <summary>How is likeness measured?</summary>
+        <ul>
+          <li>Numbers: 128 numbers sum up the shape of each outline, and the computer compares the numbers of two drawings. Counts for 45 per cent.</li>
+          <li>Overlap: the two outlines are laid on top of each other. How much do they share? Counts for 35 per cent.</li>
+          <li>Distance: how far does the edge of one outline lie from the edge of the other? Counts for 20 per cent.</li>
+          <li>Together: of the 50 drawings whose numbers come closest, the twelve with the highest sum of the three stand here. In other collections or other countries the list is filled up by 64 of the numbers alone, and the whole library in this order follows them too.</li>
+        </ul>
+      </details>
     </section>
   );
 }

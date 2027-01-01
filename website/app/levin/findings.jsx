@@ -126,7 +126,7 @@ export default function Findings() {
       <details><summary>A test that could weaken the hypothesis</summary>
         <p>Before taking measurements on new panels, two readers will independently assess the order of cuts in surface models. They will flag doubtful cases as uncertain. One reader will trace the gunwale with the crew hidden. Another will locate the feet with the gunwale hidden.</p>
         <p>The key prediction concerns an unexpected kink. If later feet follow that exact bend, the earlier gunwale should predict their positions better than either a straight line or a typical boat of the same phase. The advantage must hold on new panels and exceed the difference between readings. Otherwise a shared boat tradition or a single act of drawing could produce the same pattern.</p>
-        <p><a href="https://doi.org/10.2307/jj.49551374">Tanum 18:1, Figure 4.3</a> · <a href="https://doi.org/10.7146/dja.v11i1.131913">Kalleby, Figures 6–7</a></p>
+        <p><a href="https://www.jstor.org/stable/jj.49551374">Tanum 18:1, Figure 4.3</a> · <a href="https://tidsskrift.dk/dja/article/view/131913">Kalleby, Figures 6–7</a></p>
       </details>
       <details><summary>Data and replication</summary>
         <p>The boat table contains {f.ships} distinct IDs from {f.panels} panels. We read phase, hull type and crew from the versioned table. The overlaps come from a separate table in the same release. These analyses are exploratory.</p>

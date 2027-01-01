@@ -143,7 +143,7 @@ def swap(root, push=False):
         dataset = None
         if push:
             subprocess.check_call(["git", "-C", str(root), "push", "--quiet", "origin", "main"])
-            dataset = subprocess.run([sys.executable, "-m", "research.release", "publish"], cwd=root, capture_output=True, text=True).returncode == 0
+            dataset = subprocess.run([sys.executable, "scripts/hub_dataset.py", "publish", str(p["staging"].parent / "hub")], cwd=root, capture_output=True, text=True).returncode == 0
         p["previous"].unlink(missing_ok=True)
         shutil.rmtree(p["staging"].parent, ignore_errors=True)
     finally:

@@ -121,17 +121,7 @@ export async function loadNeighborsForIndex(idx, manifest, baseUrl = DEFAULT_SIM
   return shardData[localIdx] || [];
 }
 
-export async function loadEmbeddings(manifest, baseUrl = DEFAULT_SIMILARITY_BASE, signal = undefined) {
-  if (!manifest?.embeddings?.file) {
-    throw new Error('Similarity manifest missing embeddings metadata');
-  }
-  const base = normalizeBase(baseUrl);
-  const key = `${base}${manifest.embeddings.file}`;
-  const cached = embeddingsCache.get(key);
-  if (cached) return cached;
-
-  const raw = await fetchBytes(key, signal);
-  const plain = await gunzipBytes(raw);
+export function embeddingsFrom(plain, manifest) {
   const dim = manifest.embeddings.dim || 64;
   const count = manifest.embeddings.count || Math.floor(plain.byteLength / dim);
   const data = new Int8Array(plain.buffer, plain.byteOffset, count * dim);
@@ -148,7 +138,7 @@ export async function loadEmbeddings(manifest, baseUrl = DEFAULT_SIMILARITY_BASE
     rowNorms[r] = norm;
     invRowNorms[r] = norm > 1e-8 ? 1.0 / norm : 0.0;
   }
-  const bundle = {
+  return {
     data,
     dim,
     count,
@@ -156,6 +146,18 @@ export async function loadEmbeddings(manifest, baseUrl = DEFAULT_SIMILARITY_BASE
     rowNorms,
     invRowNorms
   };
+}
+
+export async function loadEmbeddings(manifest, baseUrl = DEFAULT_SIMILARITY_BASE, signal = undefined) {
+  if (!manifest?.embeddings?.file) {
+    throw new Error('Similarity manifest missing embeddings metadata');
+  }
+  const base = normalizeBase(baseUrl);
+  const key = `${base}${manifest.embeddings.file}`;
+  const cached = embeddingsCache.get(key);
+  if (cached) return cached;
+
+  const bundle = embeddingsFrom(await gunzipBytes(await fetchBytes(key, signal)), manifest);
   embeddingsCache.set(key, bundle);
   return bundle;
 }
@@ -178,18 +180,9 @@ function decodeBase64Int16(b64) {
   return out;
 }
 
-export async function loadPcaModel(manifest, baseUrl = DEFAULT_SIMILARITY_BASE, signal = undefined) {
-  if (!manifest?.pca_model?.file) {
-    throw new Error('Similarity manifest missing pca_model metadata');
-  }
-  const base = normalizeBase(baseUrl);
-  const key = `${base}${manifest.pca_model.file}`;
-  const cached = pcaCache.get(key);
-  if (cached) return cached;
-
-  const json = await fetchGzipJson(key, signal);
+export function pcaModelFrom(json) {
   const componentsI16 = decodeBase64Int16(json.components_i16_b64);
-  const model = {
+  return {
     version: json.version,
     inputDim: json.input_dim || 2094,
     dim: json.dim || 64,
@@ -199,6 +192,18 @@ export async function loadPcaModel(manifest, baseUrl = DEFAULT_SIMILARITY_BASE, 
     compScale: Number(json.comp_scale),
     componentsI16
   };
+}
+
+export async function loadPcaModel(manifest, baseUrl = DEFAULT_SIMILARITY_BASE, signal = undefined) {
+  if (!manifest?.pca_model?.file) {
+    throw new Error('Similarity manifest missing pca_model metadata');
+  }
+  const base = normalizeBase(baseUrl);
+  const key = `${base}${manifest.pca_model.file}`;
+  const cached = pcaCache.get(key);
+  if (cached) return cached;
+
+  const model = pcaModelFrom(await fetchGzipJson(key, signal));
   pcaCache.set(key, model);
   return model;
 }

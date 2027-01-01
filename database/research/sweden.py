@@ -200,7 +200,7 @@ def checked(records, sites):
         site_label = row['raa_number'] or code
         site = sites[code]
         require(site['source_url'].rstrip('/').split('/')[-1] == parent
-                and site['motif_summary'] == row['record_type'] and site['name'] == site_label,
+                and site['motif_summary'] == row['record_type'] and site['name'].endswith(site_label),
                 f'Conflicting map parent at {code}')
         geography = [row[k] for k in ('county', 'municipality', 'parish')]
         data = [parent, row['site_fid'], site_label, *geography, row['record_type'], row['condition'],

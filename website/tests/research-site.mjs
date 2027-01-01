@@ -20,22 +20,28 @@ for (const path of ['structural-atlas','human-morphospace','human-pathways','for
 }
 const number=n=>n.toLocaleString('en-US');
 const vectorIndex=read('public/vector-data/index.json');
-const counts={forms:read('atlas/figures.json').rows.length,register:read('atlas/register.json').rows.length,scenes:read('atlas/scenes.json').scenes.length,vectors:vectorIndex.total};
+const coverage=JSON.parse(gunzipSync(readFileSync('public/vector-data/metadata.json.gz')).toString('utf8'));
+const counts={drawings:vectorIndex.total,places:read('atlas/register.json').rows.length,
+  countries:new Set(Object.values(coverage.items).map(row=>coverage.countries[row[0]]).filter(code=>/^[A-Z]{2}$/.test(code))).size};
 for(const [key,value] of Object.entries(counts)){
   assert(value>0,key);
   assert(html.includes('data-count="'+key+'">'+number(value)+'</strong>'),'stale count: '+key);
 }
 const catalogue=read('atlas/figures.json'),excluded=read('atlas/excluded-figures.json'),review=read('atlas/review-figures.json');
 const familyCounts=[0,0,0,0,0];
+// The map calls a drawing what the library calls it, and nothing when the library has no name for it.
+const named=id=>Boolean(coverage.items[id])&&coverage.families[coverage.items[id][3]]!=='scene_or_unclassified';
+for(const r of read('out/figures.json').rows)assert(!r[6]||named(r[17]),'the map names a drawing that has no name in the library: '+r[17]);
 for(const r of catalogue.rows){
   if(Object.hasOwn(excluded,r[17])||r[14]<-9000||r[13]>0)continue;
   if(Object.hasOwn(review,r[17]))familyCounts[0]++;
-  else if(catalogue.motif_classes[r[7]]!=='non_motif_artifact')familyCounts[r[6]]++;
+  else if(catalogue.motif_classes[r[7]]!=='non_motif_artifact')familyCounts[named(r[17])?r[6]:0]++;
 }
 for(const [i,key] of ['fragment','human','boat','animal','symbol'].entries()){
   const link=html.split('href="/view/?motif='+key+'"')[1]?.split('</a>')[0];
   assert(link?.includes('<small>'+number(familyCounts[i])+'</small>'),'motif link or count: '+key);
 }
+assert(html.replaceAll('<!-- -->','').includes('data-count="figures">'+number(familyCounts.reduce((sum,n)=>sum+n,0))+' figures'),'stale figure total');
 const persistence=read('../database/research/results/form-persistence-20261202.json').summaries.overall;
 const structural=read('../database/research/results/structural-atlas-20261202.json').overall;
 const human=read('../database/research/results/human-morphospace-20261202.json');
@@ -44,16 +50,25 @@ assert(html.includes('data-study="persistence">'+Math.round(persistence.record_r
 assert(html.includes('data-study="structure">'+number(structural.stable)+' of '+number(structural.records)));
 assert(html.includes('data-study="human">'+number(human.displayed)));
 assert(html.includes('data-study="similarity-matches">'+number(simV4.top1_cross_group_count)));
-assert(html.includes('data-study="similarity-walks">'+simV4.embedding_dim));
-for(const file of ['form-persistence.png','structural-atlas.png','structural-atlas.html','human-morphospace-glyphs.png','human-morphospace.html','form-grammar.html','human-pathways.html','topology-test.html','morphology.html','figures.json','register.json','scenes.json','vector-similarity-matches.png','vector-similarity-walks.png','vector-similarity-matches.gif']){
+assert(html.includes('data-study="similarity-walks">'+number(simV4.total_vectors)));
+for(const file of ['form-persistence.png','structural-atlas.png','structural-atlas.html','human-morphospace-glyphs.png','human-morphospace.html','form-grammar.html','human-pathways.html','topology-test.html','morphology.html','figures.json','register.json','scenes.json']){
   assert(html.includes('/'+file+'"'),'missing research link: '+file);
   assert(existsSync('out/'+file),'missing exported asset: '+file);
 }
 assert(html.includes('database/docs/DATA_MODEL.md')&&html.includes('database/docs/DATABASE_WORKFLOW.md'),'broken repo docs links');
 assert(!html.includes('/blob/main/docs/'),'legacy docs path still present');
+for(const file of ['data/petroglyf.xlsx','data/petroglyf-drawings.csv','data/petroglyf-nordic-places.geojson','data/petroglyf-drawing-places.geojson','vector-data/tracings.zip']){
+  assert(html.includes('href="/'+file+'"')&&existsSync('out/'+file),'missing file to open: '+file);
+}
+assert(html.includes('href="/about/"')&&html.includes('href="/for/data/#columns"'),'missing links to about and data pages');
+assert(!html.includes('registry_records.parquet'),'the old registry snapshot is still linked');
+for(const route of ['','view/','reconstructions/','catalogue/','vectors/','research/','levin/']){
+  const picture=readFileSync('out/'+route+'index.html','utf8').match(/property="og:image" content="[^"]*(\/share\/[a-z]+\.jpg)"/);
+  assert(picture&&existsSync('out'+picture[1]),'missing share picture on /'+route);
+}
 assert(existsSync('out/vectors/index.html'),'missing exported vectors page');
 const vectorsHtml=readFileSync('out/vectors/index.html','utf8');
-assert(vectorsHtml.includes(number(vectorIndex.total)+' published vectors'),'missing formatted vector total on /vectors/');
+assert(vectorsHtml.includes('<span class="vector-count">'+number(vectorIndex.total)+' drawings</span>'),'missing formatted vector total on /vectors/');
 assert(vectorsHtml.includes('<details class="vector-archives"'),'missing collapsible supplement archive list');
 assert(vectorsHtml.includes('href="/vector-data/tracings.zip"'), 'missing complete gallery download');
 assert(vectorsHtml.includes('href="/vector-data/placements.csv"'), 'missing image positions');
@@ -114,7 +129,7 @@ assert.equal(formatDateRange(-9999,1200), 'Up to 1200 CE');
 assert.equal(isValidDate(-99999),false);
 
 // Shell & page Links disable static-export RSC prefetching
-for(const file of ['app/shell.jsx','app/research/page.jsx','app/research/similarity-pairs.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
+for(const file of ['app/shell.jsx','app/research/page.jsx','app/levin/page.jsx','app/reconstructions/reconstruction-explorer.jsx','app/catalogue/catalogue-client.jsx','app/vectors/vectors-client.jsx']){
   const src=readFileSync(file,'utf8');
   const links=src.match(/<Link\b[^>]*>/g)||[];
   assert(links.length>0,'expected <Link> in '+file);
@@ -125,9 +140,10 @@ for(const file of ['app/research/page.jsx','app/catalogue/catalogue-client.jsx']
   assert(!/<a\b[^>]*href=["']\/vectors\/["']/.test(src),'raw <a href="/vectors/"> remains in '+file);
 }
 
-// Cross-corpus SVG pair explorer and coverage summary on /research/
-assert(html.includes('href="/vectors/?q='),'missing /vectors/?q= cross-links on /research/');
-assert(html.includes('<svg'),'missing inline SVG pairs on /research/');
+// Look-alike pairs on /research/: both drawings of each pair open in the library
+const pairs=html.match(/<figure class="pr-pair">[\s\S]*?<\/figure>/g)||[];
+assert.equal(pairs.length,6,'look-alike pairs on /research/');
+for(const pair of pairs)assert.equal(pair.match(/href="\/vectors\/\?inspect=[^"]+"[^>]*><svg /g)?.length,2,'a pair on /research/ lacks a drawing');
 const researchText=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ');
 assert(!policyPatternPage.test(researchText),'policy string on /research/: '+(researchText.match(policyPatternPage)||[])[0]);
 assert(!/europeana/i.test(researchText),'Europeana string on /research/');
@@ -166,18 +182,16 @@ for(const file of ['human-morphospace.html','structural-atlas.html']){
 const chunksDir='out/_next/static/chunks';
 const chunkTexts=readdirSync(chunksDir).filter(f=>f.endsWith('.js')).map(f=>readFileSync(chunksDir+'/'+f,'utf8'));
 assert(chunkTexts.some(s=>s.includes('Copy SVG')&&s.includes('#000000')),'missing Copy SVG or #000000 fill in built JS chunks');
-assert(chunkTexts.some(s=>s.includes('Download rich metadata (JSON.GZ)')&&s.includes('metadata.json.gz')),'missing rich metadata download link in built JS chunks');
+assert(chunkTexts.some(s=>s.includes('Name, place, date and technique of each drawing')&&s.includes('metadata.json.gz')),'missing rich metadata download link in built JS chunks');
 const supplements=vectorIndex.groups.filter(g=>g.archive);
 const supplementTotal=supplements.reduce((sum,g)=>sum+g.count,0);
-assert(vectorsHtml.includes(number(supplementTotal)+' additional tracings'),'missing supplement total on /vectors/');
-assert(vectorsHtml.includes(number(supplements.length)+' supplement archives'),'missing supplement archive count on /vectors/');
+assert(vectorsHtml.includes('The parts added since then: '+number(supplementTotal)+' drawings in '+number(supplements.length)+' ZIP files'),'missing supplement total and archive count on /vectors/');
+for(const g of supplements)assert(vectorsHtml.includes('href="'+g.archive.url+'"'),'missing supplement archive on /vectors/: '+g.key);
 
 // Rich vector metadata bundle parity & policy cleanliness
 assert(existsSync('public/vector-data/metadata.json.gz'),'missing public/vector-data/metadata.json.gz');
 assert(existsSync('out/vector-data/metadata.json.gz'),'missing out/vector-data/metadata.json.gz');
 const vectorMeta=JSON.parse(gunzipSync(readFileSync('public/vector-data/metadata.json.gz')).toString('utf8'));
-const regions=new Set(Object.values(vectorMeta.items).map(row=>vectorMeta.countries[row[0]]).filter(code=>/^[A-Z]{2}$/.test(code)));
-assert(html.replaceAll('<!-- -->','').includes('<h2>The atlas</h2><span>'+regions.size+' countries and territories'),'Count only individual regions in atlas coverage');
 assert.equal(vectorMeta.version,1,'unexpected metadata version');
 assert.equal(vectorMeta.total,vectorIndex.total,'metadata total mismatch vs index.json');
 assert.equal(Object.keys(vectorMeta.items).length,vectorIndex.total,'metadata items length mismatch vs index.json');

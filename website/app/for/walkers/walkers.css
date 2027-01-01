@@ -1,0 +1,45 @@
+/* The page for walkers is read outdoors, with one thumb: large things to press, and strong contrast. */
+
+/* Black holds 4.5 to 1 on the stone at night too. The name alone is underlined, in its own colour. */
+.rd :is(.wa-name,.wa-many){display:inline-block;color:#000}
+.wa-name{text-decoration:underline;text-underline-offset:3px}
+.wa-many{letter-spacing:-.01em}
+a:hover .wa-name{text-decoration-thickness:2px}
+
+.rd .wa-go{display:flex;align-items:center;justify-content:center;gap:11px;width:max-content;max-width:100%;min-height:54px;box-sizing:border-box;margin:16px 0 18px;padding:8px 26px;border-radius:9px;background:var(--pg-ink);color:light-dark(#fff,#000);font-size:1.0625rem;line-height:1.25;font-weight:650;text-decoration:none}
+.wa-go svg{flex:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.wa-steps{margin:0 0 34px;padding-left:1.5em}
+.wa-steps li{padding-left:.3em}
+.wa-steps li::marker{font-weight:650}
+.rd .wa-steps li+li{margin-top:11px}
+
+.wa-offices{width:100%;max-width:690px;border-collapse:collapse;font-size:.9375rem;line-height:1.35;hyphens:none;scroll-margin-top:22px}
+.wa-offices :is(th,td){padding:12px 14px 12px 0;border-top:1px solid var(--pg-edge);font-weight:400;text-align:left;vertical-align:top}
+.wa-offices thead th{padding-top:0;border:0;font-size:.875rem;color:var(--pg-muted)}
+.wa-offices tbody th{font-weight:650}
+.wa-offices :is(th,td):last-child{padding-right:0}
+/* A link that is alone in its cell fills the height of the row. */
+.wa-offices a{padding:5px 0}
+.wa-offices a:only-child{padding:12px 0}
+
+.wa-words{max-width:690px;border-top:1px solid var(--pg-edge)}
+.wa-words:last-child{border-bottom:1px solid var(--pg-edge)}
+.wa-words summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-weight:650;cursor:pointer;list-style:none}
+.wa-words summary::-webkit-details-marker{display:none}
+.wa-words summary::after{content:"+";width:25px;font-size:1.5625rem;font-weight:400;text-align:center}
+.wa-words[open] summary::after{content:"\2212"}
+.wa-words .rd-copy{margin-top:0}
+.wa-words p{white-space:pre-line}
+.wa-words button{height:40px}
+@media(max-width:560px){
+  .rd .wa-go{width:100%}
+  .wa-words .rd-copy{display:block;padding:16px}
+  .wa-words button{width:100%;height:48px;margin-top:16px;font-size:1rem}
+}
+/* Where a shape is narrow, the number stays on one line. */
+@media(max-width:380px),(min-width:821px) and (max-width:1100px){.wa-many{font-size:.8125rem}}
+@media(max-width:360px){
+  .rd .wa-go{padding-inline:12px}
+  .wa-offices{font-size:.875rem;hyphens:manual}
+  .wa-offices :is(th,td){padding-right:9px}
+}

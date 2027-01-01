@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 
 import {
   extractFeaturesFromMask,
+  extractQueryVectorFromEmbeddings,
   loadEmbeddings,
   loadManifest,
   loadNeighborsForIndex,
@@ -17,6 +18,8 @@ import {
   rankByVector,
   rasterizeSvgPathToMask64
 } from '../app/vectors/similarity-engine.mjs';
+
+import collections from '../app/collections.json' with {type: 'json'};
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = resolve(__dirname, '..');
@@ -593,6 +596,9 @@ try {
   for (const excluded of ['unclassified_motif', 'fragment_unreadable', 'scene_composite', 'non_motif_artifact']) {
     assert(!classValues.includes(excluded), `Excluded class present in #vector-class: ${excluded}`);
   }
+  // Parts of one work are one choice, and every collection has its place in the list
+  const titles = new Set(vectorIndex.groups.map(({key}) => collections[key].title));
+  assert.equal(await ev("document.querySelectorAll('#vector-group option').length"), titles.size + 1, 'Collections missing in #vector-group');
   const firstTech = await ev("document.querySelectorAll('#vector-tech option')[1]?.value || ''");
   const firstClass = await ev("document.querySelectorAll('#vector-class option')[1]?.value || ''");
   assert(firstTech && firstClass, 'Expected non-empty technique and class options');
@@ -646,16 +652,16 @@ try {
   await ev("Array.from(document.querySelectorAll('.vector-sim-scope button')).find(b => b.textContent.includes('All collections')).click()");
   await until("document.querySelectorAll('.vector-sim-panel .vector-sim-grid .vector-sim-card').length === 12");
 
-  // Pivot + Back stack + Motif class chip + ArrowRight
+  // Pivot + Back stack + name chip + ArrowRight
   await ev("document.querySelector('.vector-sim-panel .vector-sim-card-btn').click()");
-  await until(`document.querySelector('.vector-modal-title-wrap code')?.textContent !== ${JSON.stringify(inspectId)} && !!document.querySelector('button[aria-label="Back to previous inspected motif"]')`);
-  await ev("document.querySelector('button[aria-label=\"Back to previous inspected motif\"]').click()");
+  await until(`document.querySelector('.vector-modal-title-wrap code')?.textContent !== ${JSON.stringify(inspectId)} && !!document.querySelector('button[aria-label="Back to the drawing before"]')`);
+  await ev("document.querySelector('button[aria-label=\"Back to the drawing before\"]').click()");
   await until(`document.querySelector('.vector-modal-title-wrap code')?.textContent === ${JSON.stringify(inspectId)}`);
 
   const clickedClassChip = await ev(`(() => {
     const rows = Array.from(document.querySelectorAll('.vector-inspector-meta > div'));
     for (const row of rows) {
-      if (row.querySelector('dt')?.textContent === 'Motif class') {
+      if (row.querySelector('dt')?.textContent === 'What it shows') {
         const btn = row.querySelector('button.vector-chip');
         if (btn) { btn.focus(); btn.click(); return true; }
       }
@@ -664,8 +670,8 @@ try {
   })()`);
   if (clickedClassChip) {
     await until("!!new URLSearchParams(location.search).get('class')");
-    assert(await ev("!!document.activeElement?.closest('.vector-modal')"), 'Focus escaped modal on Motif class chip click');
-    const beforeStep = await ev("({id: document.querySelector('.vector-modal-title-wrap code')?.textContent, canNext: !document.querySelector('button[aria-label=\"Next vector in filtered results\"]')?.disabled})");
+    assert(await ev("!!document.activeElement?.closest('.vector-modal')"), 'Focus escaped modal on name chip click');
+    const beforeStep = await ev("({id: document.querySelector('.vector-modal-title-wrap code')?.textContent, canNext: !document.querySelector('button[aria-label=\"Next drawing in the list\"]')?.disabled})");
     if (beforeStep.canNext) {
       await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39});
       await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39});
@@ -675,18 +681,22 @@ try {
 
   // Rank grid by similarity (?similar=<id>)
   await ev("document.querySelector('.vector-sim-rank-btn').click()");
-  await until("!document.querySelector('.vector-modal') && new URLSearchParams(location.search).get('sort') === 'similar' && document.querySelectorAll('.vector-sim-badge').length > 0");
-  const badgeText = await ev("document.querySelector('.vector-sim-badge').textContent");
-  assert(/\d+%/.test(badgeText), `Expected % badge, got ${badgeText}`);
+  await until("!document.querySelector('.vector-modal') && new URLSearchParams(location.search).get('sort') === 'similar' && document.querySelectorAll('.vector-grid li').length > 0 && document.querySelector('.vector-similar-banner')?.textContent.includes('Most alike first')");
+  const ranking = await ev("({target: new URLSearchParams(location.search).get('similar'), ids: Array.from(document.querySelectorAll('.vector-grid .vector-tick input')).map(input => input.value)})");
+  const rankingVec = extractQueryVectorFromEmbeddings(vectorIndex.records.findIndex(([id]) => id === ranking.target), embeddings);
+  const cosines = new Map(rankByVector(rankingVec, embeddings, null, embCount).map(({idx, score}) => [vectorIndex.records[idx][0], score]));
+  assert.equal(ranking.ids[0], ranking.target, 'The drawing itself is not the most alike');
+  assert(ranking.ids.every((id, i) => cosines.has(id) && (i === 0 || cosines.get(id) <= cosines.get(ranking.ids[i - 1]) + 1e-6)), 'Grid is not in order of likeness');
   console.log('PASS /vectors/ ?inspect=, 12 neighbors, Other collections/countries, Pivot + Back, and ?similar= ranking');
 
   // Sketch / SVG matcher (also verifies focus remains on #sketch-svg-text across match updates)
   await ev("document.querySelector('button.vector-sketch-launch').click()");
   await until("!!document.querySelector('#sketch-svg-text')");
+  await ev("document.querySelector('.sketch-file').open = true");
   await ev("document.querySelector('#sketch-svg-text').focus()");
   await setReactValue('#sketch-svg-text', paritySamples[0].pathD, 'input');
   await ev("document.querySelector('#sketch-svg-text').form.dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}))");
-  await until("document.querySelectorAll('.vector-sketch-grid .vector-sim-card').length > 0 && document.querySelector('.vector-sketch-results-head [role=\"status\"]')?.textContent?.includes('matches in')");
+  await until("document.querySelectorAll('.vector-sketch-grid .vector-sim-card').length > 0 && document.querySelector('.vector-sketch-results-head [role=\"status\"]')?.textContent?.includes('closest drawing')");
   await sleep(300);
   assert.equal(await ev("document.activeElement?.id"), 'sketch-svg-text', 'Focus stolen from #sketch-svg-text during match');
   const sketchCount = await ev("document.querySelectorAll('.vector-sketch-grid .vector-sim-card').length");
@@ -709,27 +719,20 @@ try {
   await until("document.querySelector('#catalogue-search').value === '' && !document.querySelector('.catalogue-search-clear')");
   console.log('PASS /catalogue/ ?sort=id, aria-sort attributes, and inline Clear button');
 
-  // 2d. /research/ counts, pair sub-metrics, and deep links
+  // 2d. /research/ counts and look-alike pairs
   await send('Page.navigate', {url: new URL('research/', baseUrl).href});
-  await until("document.querySelectorAll('.pr-pair-card').length > 0");
-  const researchCheck = await ev(`(() => {
-    const vecCount = document.querySelector('[data-count="vectors"]')?.textContent || '';
-    const simHeading = document.querySelector('#similarity')?.parentElement?.textContent || '';
-    const scores = Array.from(document.querySelectorAll('.pr-pair-scores')).map(el => el.textContent);
-    const links = Array.from(document.querySelectorAll('.pr-pair-side')).map(a => a.getAttribute('href'));
-    return {vecCount, simHeading, scoresCount: scores.length, firstScores: scores[0] || '', links};
-  })()`);
+  await until("document.querySelectorAll('.pr-pair').length > 0");
+  const researchCheck = await ev(`(() => ({
+    vecCount: document.querySelector('[data-count="drawings"]')?.textContent || '',
+    compared: document.querySelector('[data-study="similarity-walks"]')?.textContent || '',
+    links: Array.from(document.querySelectorAll('.pr-pair a')).map(a => new URL(a.href).searchParams.get('inspect'))
+  }))()`);
   const formattedTotal = formatNum(vectorIndex.total);
-  const formattedGroups = String(vectorIndex.groups.length);
   assert.equal(researchCheck.vecCount, formattedTotal);
-  assert(researchCheck.simHeading.includes(`${formattedTotal} published vectors`), `Missing published vectors heading: ${researchCheck.simHeading}`);
-  assert(researchCheck.simHeading.includes(`${formattedGroups} collections`), `Missing collection count in heading: ${researchCheck.simHeading}`);
-  assert(researchCheck.scoresCount > 0, 'Expected .pr-pair-scores elements');
-  assert(researchCheck.firstScores.includes('Cosine') && researchCheck.firstScores.includes('Soft-IoU') && researchCheck.firstScores.includes('Chamfer'),
-    `Missing sub-metrics: ${researchCheck.firstScores}`);
-  assert(researchCheck.links.length > 0 && researchCheck.links.every(h => /\/vectors\/\?q=.*&inspect=/.test(h)),
-    'Expected /vectors/?q=...&inspect=... links on /research/');
-  console.log('PASS /research/ dynamic total, collection count, Cosine/Soft-IoU/Chamfer sub-metrics, and deep links');
+  assert.equal(researchCheck.compared, formattedTotal, 'Number of compared drawings on /research/');
+  const inLibrary = new Set(vectorIndex.records.map(([id]) => id));
+  assert(researchCheck.links.length === 12 && researchCheck.links.every(id => inLibrary.has(id)), 'Expected two drawings from the library in each of the six pairs on /research/');
+  console.log('PASS /research/ dynamic total, number of compared drawings, and look-alike pairs');
 
   assert.equal(errors.length, 0, `Console/page errors detected: ${JSON.stringify(errors)}`);
   console.log('PASS Zero console/page errors across all similarity & UI E2E checks');

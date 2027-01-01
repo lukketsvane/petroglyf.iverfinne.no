@@ -238,6 +238,16 @@ class NormalizationUnitTests(unittest.TestCase):
         self.assertEqual(meta_builder.normalize_period(""), "")
         self.assertEqual(meta_builder.normalize_period(None), "")
 
+    def test_a_place_name_is_a_place(self):
+        for name, place in (
+            ("Shishkino Cliffs (Okladnikov 1959, p. 49)", "Shishkino Cliffs"),
+            ("Syunik / Ukhtasar (Karakhanian & Safian 1970, pl. 12)", "Syunik / Ukhtasar"),
+            ("Mugur-Sargol (Devlet 1980, p. 31), stone 4", "Mugur-Sargol, stone 4"),
+            ("Oakley Springs (Tutuveni)", "Oakley Springs (Tutuveni)"),
+            ("Naquane — Grande Roccia (Roccia 1)", "Naquane — Grande Roccia (Roccia 1)"),
+        ):
+            self.assertEqual(meta_builder.without_reference(name), place)
+
     def test_clean_date_and_valid_coords(self):
         self.assertEqual(meta_builder.clean_date(-30000), -30000)
         self.assertEqual(meta_builder.clean_date(-28000), -28000)
@@ -345,17 +355,24 @@ class LiveMetadataBundleTests(unittest.TestCase):
             self.assertEqual(meta_builder.normalize_period(period), period, f"Non-canonical period: {period!r}")
         for tech in techniques:
             self.assertEqual(meta_builder.normalize_technique(tech), tech, f"Non-canonical technique: {tech!r}")
+        for site in self.meta["sites"]:
+            self.assertEqual(meta_builder.without_reference(site), site, f"A book in a place name: {site!r}")
 
     def test_row_invariants_and_spot_checks(self):
+        # A country or a technique is empty only where the book itself does not say.
+        record = json.loads((REPO_ROOT / "database/research/results/places-settled-20270101.json").read_bytes())
+        silent = {key: {rec_id for figure in record["figures"] if figure[key] == word for rec_id in figure["ids"]} for key, word in (("country", ""), ("made", "unknown"))}
+        dates = json.loads((REPO_ROOT / "database/research/results/dates-settled-20270101.json").read_bytes())
+        silent["made"] |= {rec_id for row in dates["rows"] if row["now"].get("technique") == "unknown" for rec_id in row["ids"]}
         for rec_id, row in self.meta["items"].items():
             c_i, r_i, s_i, f_i, cl_i, p_i, t_i, d_from, d_to, lat, lon, _loc = row
-            self.assertGreater(c_i, 0, f"Empty country on {rec_id}")
+            self.assertTrue(c_i or rec_id in silent["country"], f"Empty country on {rec_id}")
             self.assertGreater(r_i, 0, f"Empty region on {rec_id}")
             self.assertGreater(s_i, 0, f"Empty site on {rec_id}")
             self.assertGreater(f_i, 0, f"Empty family on {rec_id}")
             self.assertGreater(cl_i, 0, f"Empty motif_class on {rec_id}")
             self.assertGreater(p_i, 0, f"Empty period on {rec_id}")
-            self.assertGreater(t_i, 0, f"Empty technique on {rec_id}")
+            self.assertTrue(t_i or rec_id in silent["made"], f"Empty technique on {rec_id}")
             if d_from is not None and d_to is not None:
                 self.assertLessEqual(d_from, d_to, f"Inverted date range on {rec_id}: {d_from} > {d_to}")
             if lat is not None or lon is not None:
@@ -384,15 +401,13 @@ class LiveMetadataBundleTests(unittest.TestCase):
         # Top-level lat/lon recovery spot-check (scotland-pictish-wave2)
         if "sc3-p009-01" in self.meta["items"]:
             pict = self._decode("sc3-p009-01")
-            self.assertEqual((pict["country"], pict["technique"]), ("GB", "incised"))
+            self.assertEqual((pict["country"], pict["technique"]), ("GB", ""))
             self.assertAlmostEqual(pict["lat"], 56.8, places=4)
             self.assertAlmostEqual(pict["lon"], -3.4, places=4)
 
         # Pleistocene date_from recovery spot-check (arnhem-gabarnmang-wave1)
-        if "ag-p01-01" in self.meta["items"]:
-            gab = self._decode("ag-p01-01")
-            self.assertEqual(gab["country"], "AU")
-            self.assertEqual(gab["date_from"], -28000)
+        gab = self._decode("gabarnmang-a5-p323-m001")
+        self.assertEqual((gab["country"], gab["date_from"]), ("AU", -28000))
 
         # The original corpus had 100,123 date pairs and 151 undated entries.
         # Survey illustration years are not archaeological dates.
@@ -410,9 +425,9 @@ class LiveMetadataBundleTests(unittest.TestCase):
         self.assertEqual({r["rights"] for r in held}, {"http://rightsstatements.org/vocab/InC/1.0/"})
         held_ids = {key for image in held for key in image["ids"]}
         self.assertEqual(len(held_ids), 53)
-        not_rock_art = json.loads((REPO_ROOT / "database/research/tracing-holds/not-rock-art.json").read_bytes())
-        held_ids |= {key for entry in not_rock_art for key in entry["ids"]}
-        self.assertEqual(len(held_ids), 53 + 56)
+        for name in ("not-rock-art", "custodians"):
+            held_ids |= {key for entry in json.loads((REPO_ROOT / f"database/research/tracing-holds/{name}.json").read_bytes()) for key in entry["ids"]}
+        self.assertEqual(len(held_ids), 53 + 2_216 + 825)
         self.assertTrue(held_ids.isdisjoint(self.meta["items"]))
         # Arcà records D157 as style XX (undetermined).
         missing.remove("naquane-naq1-d157")
@@ -430,7 +445,9 @@ class LiveMetadataBundleTests(unittest.TestCase):
                 self.assertEqual([record["date_from"], record["date_to"]], [None, None])
                 self.assertEqual(self.meta["items"][rec_id][7:9], [None, None])
                 missing.remove(rec_id)
-        self.assertLessEqual(len(missing), 151)
+        # On 1 January 2027 the years that no source gives were taken away.
+        taken_away = sum(row["drawings"] for row in dates["rows"] if row["now"]["from"] is None)
+        self.assertLessEqual(len(missing), 151 + taken_away)
 
     def test_naquane_phase_and_size_alignment(self):
         path = REPO_ROOT / "database/research/tracing-sources/valcamonica-wave1.json"

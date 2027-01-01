@@ -5,11 +5,10 @@ import { Engelstrup, ReportNotes } from './runde-to';
 import { Skipskant, YtreProve, Registratorpar } from './prover';
 import Kopiprove from './kopiprove';
 import './levin.css';
+import { pageMeta } from '../share.mjs';
 
-export const metadata = {
-  title: 'Petroglyphs as minds | Petroglyf',
-  description: 'Can the shape of a ship guide the next cut? We compare two records of the same ship and ask what happens when someone copies a bent keel.',
-};
+export const metadata = pageMeta('Petroglyphs as minds | Petroglyf',
+  'Can the shape of a ship guide the next cut? We compare two records of the same ship and ask what happens when someone copies a bent keel.', 'research');
 
 const hull = 'new-boat-hull';
 const crew = kalnes.elements.filter(e => /^new-occupant-\d+$/.test(e.id));

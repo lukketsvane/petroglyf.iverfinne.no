@@ -2,8 +2,9 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Catalogue from './catalogue-client';
 import './catalogue.css';
+import {pageMeta} from '../share.mjs';
 
-export const metadata = {title: 'Petroglyf | Catalogue'};
+export const metadata = pageMeta('Petroglyf | Catalogue', 'Lines from registers and surveys of rock art, in words and without pictures.', 'map');
 
 export default function Page() {
   const manifest = JSON.parse(readFileSync(join(process.cwd(), 'public', 'catalogue-data', 'manifest.json'), 'utf8'));

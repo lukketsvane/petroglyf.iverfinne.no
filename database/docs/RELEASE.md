@@ -11,6 +11,8 @@ The builder creates data/catalog.sqlite3 atomically. It validates primary keys, 
 
 ## Hugging Face release candidate
 
+The dataset on Hugging Face is made from the files of the site by `scripts/hub_dataset.py`. The package below was the one before it, and is kept for research on the private catalogue.
+
 ~~~powershell
 .\.venv\Scripts\python.exe -m research.release build
 .\.venv\Scripts\python.exe -m research.release check
