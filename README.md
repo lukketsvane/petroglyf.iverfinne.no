@@ -30,7 +30,7 @@ One drawing: add its ID, the source named on it and its own address, `https://pe
 
 ## For developers
 
-[Form explorer](https://petroglyf.iverfinne.no/view/), [Figma](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2), [earlier dataset snapshot](https://huggingface.co/datasets/lukketsvane/petroglyf)
+[Form explorer](https://petroglyf.iverfinne.no/view/), [Figma](https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2), [dataset on Hugging Face](https://huggingface.co/datasets/lukketsvane/petroglyf)
 
 ![Corpus-scale overview of rock-art forms](database/docs/images/morphology-20261202/corpus-overview.png)
 

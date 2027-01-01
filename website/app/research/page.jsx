@@ -293,7 +293,7 @@ export default function Page() {
         <div className="pr-links">
           <a href={github+'/blob/main/database/docs/DATA_MODEL.md'}><strong>Data model</strong><span>How sources and doubt are written down</span></a>
           <a href={github+'/blob/main/database/docs/DATABASE_WORKFLOW.md'}><strong>Workflow</strong><span>Tracing, integration and review</span></a>
-          <a href="https://huggingface.co/datasets/lukketsvane/petroglyf"><strong>Hugging Face</strong><span>Earlier dataset snapshot</span></a>
+          <a href="https://huggingface.co/datasets/lukketsvane/petroglyf"><strong>Hugging Face</strong><span>Drawings, catalogue and places</span></a>
           <a href={github}><strong>Repository</strong><span>Code, methods and research results</span></a>
           <a href="https://www.figma.com/design/dOPvaWA8tmgTXTdrdirHKz/petroglyf.iverfinne.no?node-id=3-2"><strong>Figma</strong><span>Editable reconstructions and review workspace</span></a>
           <a href={github+'/tree/main/database/research/results'}><strong>Research results</strong><span>The numbers behind the findings</span></a>

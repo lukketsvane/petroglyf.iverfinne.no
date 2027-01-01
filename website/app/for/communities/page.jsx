@@ -89,7 +89,7 @@ export default async function Page() {
 
       <Part id="stays" title="What cannot be undone?">
         <p>Copies already saved. Anyone can take thousands of drawings in one file, and we do not know who has.</p>
-        <p>Hidden drawings stay in older versions of <a href={REPO}>our files on GitHub</a>, and in <a href={index.archive.split('/resolve/')[0]}>an earlier copy</a> on the website Hugging Face, mostly Nordic, with some from Depuch Island and the Americas. Both are ours, so ask about them too.</p>
+        <p>Hidden drawings stay in older versions of <a href={REPO}>our files on GitHub</a>. The repository is ours, so ask about it too. Older versions on <a href="https://huggingface.co/datasets/lukketsvane/petroglyf">Hugging Face</a> were deleted when we updated the dataset.</p>
       </Part>
 
       <Part id="exact" title="How exact are the places on the map?">

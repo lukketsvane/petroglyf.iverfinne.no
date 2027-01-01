@@ -1234,11 +1234,6 @@ export default function Vectors({summary, version}) {
   }, []);
 
   const failedSet = useMemo(() => new Set(failed), [failed]);
-  const coreCount = index.archive_count ?? index.total;
-  const isExternalArchive = /^https?:\/\//i.test(index.archive || '');
-  const archiveHref = isExternalArchive
-    ? index.archive
-    : base + String(index.archive || '').replace(/^\/?vector-data\//, '');
 
   const hasFilters = Boolean(query || hasSelection || activeSort || activeSimilar);
   const clearFilters = () => {
@@ -1435,8 +1430,7 @@ export default function Vectors({summary, version}) {
               <li><a href={base + 'metadata.json.gz'} download="petroglyf-vector-metadata.json.gz">Name, place, date and technique of each drawing</a> (JSON.GZ)</li>
               <li><a href={base + 'placements.csv'} download>Where each drawing stood in its picture</a>, in pixels (CSV)</li>
               <li><a href={base + 'tracings.zip.sha256'} download>Checksum of the ZIP file with all drawings</a> (SHA-256)</li>
-              <li><a href={archiveHref} target={isExternalArchive ? '_blank' : undefined}
-                rel={isExternalArchive ? 'noreferrer' : undefined} download={!isExternalArchive || undefined}>Older version, 5 December 2026</a>{` (ZIP, ${format.format(coreCount)} drawings, ${format.format(coreCount - (index.total - supplementTotal))} of them since taken out)`}</li>
+              <li><a href="https://huggingface.co/datasets/lukketsvane/petroglyf" target="_blank" rel="noreferrer">Dataset on Hugging Face</a> (Parquet, CSV, Excel, GeoJSON and SVG)</li>
             </ul>
             <details className="vector-more">
               <summary>{`The parts added since then: ${format.format(supplementTotal)} drawings in ${format.format(supplements.length)} ZIP files`}</summary>
