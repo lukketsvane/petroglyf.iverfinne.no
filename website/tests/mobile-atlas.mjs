@@ -103,7 +103,7 @@ const point=await ev("window.__testMap.latLngToContainerPoint("+JSON.stringify(s
 assert(point.x>=0&&point.x<768&&point.y>=0&&point.y<844,'register marker outside viewport');
 await touch('touchStart',[[point.x,point.y,1]]);await touch('touchEnd',[]);await sleep(300);
 await until("!document.querySelector('#card').hidden&&document.querySelector('#card').classList.contains('site')",20);
-assert.equal(await ev("document.querySelector('#acts a:not([href*=\"google.com/maps\"])')"),null,'the card of a place leads only to a map');
+assert.equal(await ev("[...document.querySelectorAll('#acts a')].map(a=>a.href).join(' ')"),'https://www.google.com/maps/search/?api=1&query='+site[0]+','+site[1]+' '+site[11],'the card of a place leads to a map and to its page in the register');
 assert((await ev("document.querySelector('#info').textContent")).includes('The point is the panel itself'),'card text shows in the panel row');
 await setRegister(0);
 assert.equal(await ev("document.querySelector('#card').hidden"),true);

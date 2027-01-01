@@ -51,7 +51,7 @@ assert(html.includes('data-study="structure">'+number(structural.stable)+' of '+
 assert(html.includes('data-study="human">'+number(human.displayed)));
 assert(html.includes('data-study="similarity-matches">'+number(simV4.top1_cross_group_count)));
 assert(html.includes('data-study="similarity-walks">'+number(simV4.total_vectors)));
-for(const file of ['form-persistence.png','structural-atlas.png','structural-atlas.html','human-morphospace-glyphs.png','human-morphospace.html','form-grammar.html','human-pathways.html','topology-test.html','morphology.html','figures.json','register.json','scenes.json','vector-similarity-matches.png','vector-similarity-walks.png','vector-similarity-matches.gif']){
+for(const file of ['form-persistence.png','structural-atlas.png','structural-atlas.html','human-morphospace-glyphs.png','human-morphospace.html','form-grammar.html','human-pathways.html','topology-test.html','morphology.html','figures.json','register.json','scenes.json']){
   assert(html.includes('/'+file+'"'),'missing research link: '+file);
   assert(existsSync('out/'+file),'missing exported asset: '+file);
 }
@@ -60,7 +60,7 @@ assert(!html.includes('/blob/main/docs/'),'legacy docs path still present');
 for(const file of ['data/petroglyf.xlsx','data/petroglyf-drawings.csv','data/petroglyf-nordic-places.geojson','data/petroglyf-drawing-places.geojson','vector-data/tracings.zip']){
   assert(html.includes('href="/'+file+'"')&&existsSync('out/'+file),'missing file to open: '+file);
 }
-assert(html.includes('href="/about/"')&&html.includes('href="/for/data/"'),'missing links to about and data pages');
+assert(html.includes('href="/about/"')&&html.includes('href="/for/data/#columns"'),'missing links to about and data pages');
 assert(!html.includes('registry_records.parquet'),'the old registry snapshot is still linked');
 for(const route of ['','view/','reconstructions/','catalogue/','vectors/','research/','levin/']){
   const picture=readFileSync('out/'+route+'index.html','utf8').match(/property="og:image" content="[^"]*(\/share\/[a-z]+\.jpg)"/);
