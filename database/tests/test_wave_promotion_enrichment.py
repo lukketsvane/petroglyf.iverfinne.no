@@ -17,7 +17,7 @@ PRIVATE_EXCLUSIONS_PATH = (
 )
 
 MIN_EXPECTED_TOTAL = 84264
-EXPECTED_FIGURES_COUNT = 19625
+EXPECTED_FIGURES_COUNT = 19609
 EXPECTED_ARCHIVE_COUNT = 20302
 MIN_EXPECTED_GROUPS_COUNT = 150
 MIN_EXPECTED_CHUNKS_COUNT = 278
@@ -189,6 +189,34 @@ class WavePromotionEnrichmentAcceptanceTests(unittest.TestCase):
 
         metadata = self._load_metadata()
         self.assertEqual(set(metadata["items"].keys()) & excluded_ids, set(), "Excluded IDs still in metadata.json.gz")
+
+    def test_material_that_is_not_rock_art_stays_out(self):
+        load = lambda path: json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
+        held = load("database/research/tracing-holds/not-rock-art.json")
+        ids = {key for entry in held for key in entry["ids"]}
+        self.assertEqual(sum(len(entry["ids"]) for entry in held), 56)
+        self.assertEqual(len(ids), 56)
+        self.assertTrue(ids.isdisjoint(r[0] for r in self._load_index()["records"]))
+        self.assertTrue(ids.isdisjoint(self._load_metadata()["items"]))
+        decided = {**load("website/atlas/excluded-figures.json"), **load("website/atlas/review-figures.json")}
+        for entry in held:
+            if entry["group"] == "figures":
+                self.assertLessEqual(set(entry["ids"]), decided.keys())
+                continue
+            self.assertTrue(ids.isdisjoint(r["id"] for r in load(f"database/research/tracing-sources/{entry['group']}.json")))
+            with zipfile.ZipFile(SUPPLEMENTS_DIR / f"{entry['group']}.zip") as zf:
+                self.assertTrue(ids.isdisjoint(Path(name).stem for name in zf.namelist()))
+
+    def test_boman_plate_places_and_hodar_classes(self):
+        meta = self._load_metadata()
+        plate = {k: v for k, v in meta["items"].items() if k.startswith("bom08-p375-")}
+        countries = [meta["countries"][row[0]] for row in plate.values()]
+        self.assertEqual({c: countries.count(c) for c in countries}, {"AR": 10, "PE": 1, "CL": 2, "US": 12, "CO": 1, "BR": 4})
+        for key, row in plate.items():
+            self.assertRegex(row[11], rf"^Boman 1908 vol\. 2, p\. 375, fig\. 152 no\. \d+, motif {int(key[-2:])}$")
+            self.assertNotEqual(meta["sites"][row[2]], "NW Argentina (Boman 1908, p. 375)")
+        classes = {k: meta["classes"][meta["items"][f"manp3-{k}"][4]] for k in ("t064-06", "t064-11", "t065-09", "t066-09")}
+        self.assertEqual(classes, {"t064-06": "architecture", "t064-11": "architecture", "t065-09": "architecture", "t066-09": "floral_vase"})
 
     def test_metadata_enrichment_policy_and_spot_checks(self):
         index = self._load_index()
