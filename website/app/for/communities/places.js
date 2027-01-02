@@ -30,6 +30,8 @@ export const STATES = [
   ['Pennsylvania', /^Pennsylvania/, [['Safe Harbor', 'Mallery 1893'], ['Indian God Rock', 'Mallery 1893'], ['Big Susquehanna', 'Mallery 1893', 'Big Indian Rock'], ['Little Susquehanna', 'Mallery 1893', 'Little Indian Rock'], ['Layton', 'Mallery 1893'], ['Millsboro', 'Mallery 1893']]],
   ['Maine', /^Maine/, [['Machias Bay', 'Mallery 1893', 'Clarks Point, Machias Bay']]],
   ['Wisconsin', /^Wisconsin/, [['Samuels Cave', 'Lewis 1889, Mallery 1893'], ['Trempealeau', 'Mallery 1893']]],
-  ['Other states', /^/, [['Idaho', 'Mallery 1886 and 1893'], ['Wyoming', 'Mallery 1893'], ['Illinois', 'Mallery 1893'], ['Alaska', 'Emmons 1908'], ['Nebraska', 'Mallery 1893'], ['Minnesota', 'Mallery 1893'], ['Maryland', 'Mallery 1893'], ['Tazewell', 'Mallery 1893', 'Virginia'],
-    ['West Virginia', 'Mallery 1893'], ['Roberts County', 'Mallery 1893', 'South Dakota'], ['Oregon', 'Mallery 1893'], ['Forsyth County', 'Mallery 1893', 'Georgia'], ['North Carolina', 'Mallery 1893'], ['New York', 'Mallery 1893'], ['Twana', 'Newcombe 1907', 'Washington']]]
+  ['Oregon', /^Oregon/, [['Standing Rock Ktá-i', 'Mallery 1893', 'Standing Rock (Ktá-i Tupákshi)']]],
+  ['Washington', /^Washington/, [['Twana', 'Newcombe 1907']]],
+  ['Other states', /^/, [['Oneida Arimo', 'Mallery 1886 and 1893', 'Oneida (Arimo), Idaho'], ['Wyoming', 'Mallery 1893'], ['Illinois', 'Mallery 1893'], ['Alaska', 'Emmons 1908'], ['Nebraska', 'Mallery 1893'], ['Minnesota', 'Mallery 1893'], ['Maryland', 'Mallery 1893'], ['Tazewell', 'Mallery 1893', 'Virginia'],
+    ['West Virginia', 'Mallery 1893'], ['Roberts County', 'Mallery 1893', 'South Dakota'], ['Forsyth County', 'Mallery 1893', 'Georgia'], ['North Carolina', 'Mallery 1893'], ['New York', 'Mallery 1893']]]
 ];
