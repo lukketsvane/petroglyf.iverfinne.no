@@ -21,11 +21,11 @@ const WORLD = {
   'Europe European': {CH: 'Swiss', ES: 'Spanish', FR: 'French', GB: 'Great Britain British', IE: '', IM: '', IT: 'Italian', MT: 'Maltese', PT: 'Portuguese', RU: 'Russian'},
   'Europe European Nordic': {FI: 'Finnish'},
   'Europe European Nordic Scandinavia Scandinavian': {DK: 'Danish', NO: 'Norwegian', 'NO/SE': '', SE: 'Swedish'},
-  'Asia Asian': {AM: 'Armenian', AZ: 'Azerbaijani', CN: 'Chinese', ID: 'Indonesian', IN: 'Indian', IR: '', JO: '', KG: '', KR: 'Korean', KZ: '', MN: '', PK: 'Pakistani', RU: '', SA: '', TJ: '', UZ: ''},
-  'Africa African': {DZ: '', EG: 'Egyptian', LS: '', LY: '', MA: 'Moroccan', NA: 'Namibian', NE: '', SD: 'Sudanese', TZ: 'Tanzanian', ZA: '', ZW: 'Zimbabwean'},
+  'Asia Asian': {AM: 'Armenian', AZ: 'Azerbaijani', CN: 'Chinese', ID: 'Indonesian', IN: 'Indian', IR: '', JO: '', KG: '', KH: 'Cambodian', KR: 'Korean', KZ: '', LA: 'Lao', MM: 'Burmese', MN: '', MY: 'Malaysian', PK: 'Pakistani', RU: '', SA: '', TH: 'Thai', TJ: '', TR: 'Turkey Turkish', UZ: ''},
+  'Africa African': {DJ: 'Djiboutian', DZ: '', EG: 'Egyptian', ER: 'Eritrean', ET: 'Ethiopian', LS: '', LY: '', MA: 'Moroccan', MW: 'Malawian', NA: 'Namibian', NE: '', SD: 'Sudanese', SO: 'Somali', TZ: 'Tanzanian', ZA: '', ZW: 'Zimbabwean'},
   'America American': {CA: 'Canadian', MX: 'Mexican', NI: '', SV: 'Salvadoran', US: ''},
-  'America American Caribbean': {AW: 'Aruban', BQ: 'Bonaire', BS: '', CW: 'Curacao', GD: '', GP: '', PR: '', VC: ''},
-  'South America American': {AR: 'Argentinian', BR: 'Brazilian', CL: 'Chilean', CO: '', GY: '', PE: 'Peruvian', SR: '', VE: ''},
+  'America American Caribbean': {AW: 'Aruban', BQ: 'Bonaire', BS: '', CU: 'Cuban', CW: 'Curacao', DO: 'Dominican', GD: '', GP: '', PR: '', VC: ''},
+  'South America American': {AR: 'Argentinian', BO: 'Bolivian', BR: 'Brazilian', CL: 'Chilean', CO: '', GY: '', PE: 'Peruvian', SR: '', VE: ''},
   Oceania: {AU: 'Australian', FJ: 'Fijian', PF: 'French Polynesian', PG: '', TO: 'Tongan', VU: ''}
 };
 const LANGUAGES = ['en', 'nb', 'nn', 'sv', 'da', 'de'];

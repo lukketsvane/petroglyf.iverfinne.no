@@ -22,13 +22,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 WEBSITE = Path(__file__).resolve().parents[2] / 'website'
 COUNTRIES = {
     'AM': 'Armenia', 'AR': 'Argentina', 'AU': 'Australia', 'AW': 'Aruba', 'AZ': 'Azerbaijan', 'BQ': 'Bonaire',
-    'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CH': 'Switzerland', 'CL': 'Chile',
-    'CN': 'China', 'CO': 'Colombia', 'CW': 'Curaçao', 'DK': 'Denmark', 'DZ': 'Algeria', 'EG': 'Egypt', 'ES': 'Spain', 'FI': 'Finland', 'FJ': 'Fiji', 'FR': 'France',
+    'BO': 'Bolivia', 'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CH': 'Switzerland', 'CL': 'Chile',
+    'CN': 'China', 'CO': 'Colombia', 'CU': 'Cuba', 'CW': 'Curaçao', 'DJ': 'Djibouti', 'DK': 'Denmark', 'DO': 'Dominican Republic', 'DZ': 'Algeria', 'EG': 'Egypt', 'ER': 'Eritrea', 'ES': 'Spain',
+    'ET': 'Ethiopia', 'FI': 'Finland', 'FJ': 'Fiji', 'FR': 'France',
     'GB': 'United Kingdom', 'GD': 'Grenada', 'GP': 'Guadeloupe', 'GY': 'Guyana', 'ID': 'Indonesia', 'IE': 'Ireland', 'IM': 'Isle of Man',
-    'IN': 'India', 'IR': 'Iran', 'IT': 'Italy', 'JO': 'Jordan', 'KG': 'Kyrgyzstan', 'KR': 'South Korea', 'KZ': 'Kazakhstan', 'LS': 'Lesotho',
-    'LY': 'Libya', 'MA': 'Morocco', 'MN': 'Mongolia', 'MT': 'Malta', 'MX': 'Mexico', 'NA': 'Namibia', 'NE': 'Niger', 'NI': 'Nicaragua', 'NO': 'Norway',
+    'IN': 'India', 'IR': 'Iran', 'IT': 'Italy', 'JO': 'Jordan', 'KG': 'Kyrgyzstan', 'KH': 'Cambodia', 'KR': 'South Korea', 'KZ': 'Kazakhstan', 'LA': 'Laos', 'LS': 'Lesotho',
+    'LY': 'Libya', 'MA': 'Morocco', 'MM': 'Myanmar', 'MN': 'Mongolia', 'MT': 'Malta', 'MW': 'Malawi', 'MX': 'Mexico', 'MY': 'Malaysia', 'NA': 'Namibia', 'NE': 'Niger', 'NI': 'Nicaragua', 'NO': 'Norway',
     'NO/SE': 'Norway or Sweden', 'PE': 'Peru', 'PF': 'French Polynesia', 'PG': 'Papua New Guinea', 'PK': 'Pakistan', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RU': 'Russia',
-    'SA': 'Saudi Arabia', 'SD': 'Sudan', 'SE': 'Sweden', 'SR': 'Suriname', 'SV': 'El Salvador', 'TJ': 'Tajikistan', 'TO': 'Tonga', 'TZ': 'Tanzania', 'US': 'United States', 'UZ': 'Uzbekistan',
+    'SA': 'Saudi Arabia', 'SD': 'Sudan', 'SE': 'Sweden', 'SO': 'Somalia', 'SR': 'Suriname', 'SV': 'El Salvador', 'TH': 'Thailand', 'TJ': 'Tajikistan', 'TO': 'Tonga', 'TR': 'Türkiye', 'TZ': 'Tanzania', 'US': 'United States', 'UZ': 'Uzbekistan',
     'VC': 'St. Vincent & Grenadines', 'VE': 'Venezuela', 'VU': 'Vanuatu', 'ZA': 'South Africa', 'ZW': 'Zimbabwe'
 }
 # The words of the library page (website/app/vectors/english-labels.mjs) for these codes.
