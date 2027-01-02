@@ -21,12 +21,12 @@ const WORLD = {
   'Europe European': {CH: 'Swiss', ES: 'Spanish', FR: 'French', GB: 'Great Britain British', IE: '', IM: '', IT: 'Italian', MT: 'Maltese', PT: 'Portuguese', RU: 'Russian'},
   'Europe European Nordic': {FI: 'Finnish'},
   'Europe European Nordic Scandinavia Scandinavian': {DK: 'Danish', NO: 'Norwegian', 'NO/SE': '', SE: 'Swedish'},
-  'Asia Asian': {AM: 'Armenian', AZ: 'Azerbaijani', CN: 'Chinese', IN: 'Indian', IR: '', JO: '', KG: '', KR: 'Korean', KZ: '', MN: '', PK: 'Pakistani', RU: '', SA: '', TJ: '', UZ: ''},
-  'Africa African': {DZ: '', EG: 'Egyptian', LS: '', LY: '', MA: 'Moroccan', NA: 'Namibian', NE: '', TZ: 'Tanzanian', ZA: ''},
-  'America American': {CA: 'Canadian', MX: 'Mexican', NI: '', US: ''},
-  'America American Caribbean': {BS: '', GD: '', GP: '', PR: '', VC: ''},
+  'Asia Asian': {AM: 'Armenian', AZ: 'Azerbaijani', CN: 'Chinese', ID: 'Indonesian', IN: 'Indian', IR: '', JO: '', KG: '', KR: 'Korean', KZ: '', MN: '', PK: 'Pakistani', RU: '', SA: '', TJ: '', UZ: ''},
+  'Africa African': {DZ: '', EG: 'Egyptian', LS: '', LY: '', MA: 'Moroccan', NA: 'Namibian', NE: '', SD: 'Sudanese', TZ: 'Tanzanian', ZA: '', ZW: 'Zimbabwean'},
+  'America American': {CA: 'Canadian', MX: 'Mexican', NI: '', SV: 'Salvadoran', US: ''},
+  'America American Caribbean': {AW: 'Aruban', BQ: 'Bonaire', BS: '', CW: 'Curacao', GD: '', GP: '', PR: '', VC: ''},
   'South America American': {AR: 'Argentinian', BR: 'Brazilian', CL: 'Chilean', CO: '', GY: '', PE: 'Peruvian', SR: '', VE: ''},
-  Oceania: {AU: 'Australian', PG: '', VU: ''}
+  Oceania: {AU: 'Australian', FJ: 'Fijian', PF: 'French Polynesian', PG: '', TO: 'Tongan', VU: ''}
 };
 const LANGUAGES = ['en', 'nb', 'nn', 'sv', 'da', 'de'];
 

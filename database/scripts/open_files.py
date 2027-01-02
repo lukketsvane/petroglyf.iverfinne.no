@@ -21,14 +21,15 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 WEBSITE = Path(__file__).resolve().parents[2] / 'website'
 COUNTRIES = {
-    'AM': 'Armenia', 'AR': 'Argentina', 'AU': 'Australia', 'AZ': 'Azerbaijan', 'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CH': 'Switzerland', 'CL': 'Chile',
-    'CN': 'China', 'CO': 'Colombia', 'DK': 'Denmark', 'DZ': 'Algeria', 'EG': 'Egypt', 'ES': 'Spain', 'FI': 'Finland', 'FR': 'France',
-    'GB': 'United Kingdom', 'GD': 'Grenada', 'GP': 'Guadeloupe', 'GY': 'Guyana', 'IE': 'Ireland', 'IM': 'Isle of Man',
+    'AM': 'Armenia', 'AR': 'Argentina', 'AU': 'Australia', 'AW': 'Aruba', 'AZ': 'Azerbaijan', 'BQ': 'Bonaire',
+    'BR': 'Brazil', 'BS': 'Bahamas', 'CA': 'Canada', 'CH': 'Switzerland', 'CL': 'Chile',
+    'CN': 'China', 'CO': 'Colombia', 'CW': 'Curaçao', 'DK': 'Denmark', 'DZ': 'Algeria', 'EG': 'Egypt', 'ES': 'Spain', 'FI': 'Finland', 'FJ': 'Fiji', 'FR': 'France',
+    'GB': 'United Kingdom', 'GD': 'Grenada', 'GP': 'Guadeloupe', 'GY': 'Guyana', 'ID': 'Indonesia', 'IE': 'Ireland', 'IM': 'Isle of Man',
     'IN': 'India', 'IR': 'Iran', 'IT': 'Italy', 'JO': 'Jordan', 'KG': 'Kyrgyzstan', 'KR': 'South Korea', 'KZ': 'Kazakhstan', 'LS': 'Lesotho',
     'LY': 'Libya', 'MA': 'Morocco', 'MN': 'Mongolia', 'MT': 'Malta', 'MX': 'Mexico', 'NA': 'Namibia', 'NE': 'Niger', 'NI': 'Nicaragua', 'NO': 'Norway',
-    'NO/SE': 'Norway or Sweden', 'PE': 'Peru', 'PG': 'Papua New Guinea', 'PK': 'Pakistan', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RU': 'Russia',
-    'SA': 'Saudi Arabia', 'SE': 'Sweden', 'SR': 'Suriname', 'TJ': 'Tajikistan', 'TZ': 'Tanzania', 'US': 'United States', 'UZ': 'Uzbekistan',
-    'VC': 'St. Vincent & Grenadines', 'VE': 'Venezuela', 'VU': 'Vanuatu', 'ZA': 'South Africa'
+    'NO/SE': 'Norway or Sweden', 'PE': 'Peru', 'PF': 'French Polynesia', 'PG': 'Papua New Guinea', 'PK': 'Pakistan', 'PR': 'Puerto Rico', 'PT': 'Portugal', 'RU': 'Russia',
+    'SA': 'Saudi Arabia', 'SD': 'Sudan', 'SE': 'Sweden', 'SR': 'Suriname', 'SV': 'El Salvador', 'TJ': 'Tajikistan', 'TO': 'Tonga', 'TZ': 'Tanzania', 'US': 'United States', 'UZ': 'Uzbekistan',
+    'VC': 'St. Vincent & Grenadines', 'VE': 'Venezuela', 'VU': 'Vanuatu', 'ZA': 'South Africa', 'ZW': 'Zimbabwe'
 }
 # The words of the library page (website/app/vectors/english-labels.mjs) for these codes.
 FAMILIES = {
